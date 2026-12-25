@@ -16,6 +16,7 @@
 defmodule TileLayerPositionIntoViewPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ViewPosition
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule TileLayerPositionIntoViewPosition do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :tiledLayer, NullLayer.jm_getInstance())
+        JR.rput(this, :tiledLayer, NullLayer.jm_getInstance())
     nil
   end
 
@@ -55,42 +56,28 @@ defmodule TileLayerPositionIntoViewPosition do
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (JR.scall(ViewPosition, :jm_getX, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getXP, []))})
-    end)
+    _ = this
+    (JR.scall(ViewPosition, :jm_getX, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getXP, []))
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (JR.scall(ViewPosition, :jm_getY, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getYP, []))})
-    end)
+    _ = this
+    (JR.scall(ViewPosition, :jm_getY, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getYP, []))
   end
 
 
   def jm_getZ(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, (JR.scall(ViewPosition, :jm_getZ, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getZP, []))})
-    end)
+    _ = this
+    (JR.scall(ViewPosition, :jm_getZ, [this]) - JR.call(JR.get(this, :tiledLayer), :jm_getZP, []))
   end
 
 
   def jm_setTiledLayer(this, p_tiledLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-        JR.put(this, :tiledLayer, JR.lget(f, :tiledLayer))
+      _ = nil
+        JR.rput(this, :tiledLayer, p_tiledLayer)
     end)
   end
 end

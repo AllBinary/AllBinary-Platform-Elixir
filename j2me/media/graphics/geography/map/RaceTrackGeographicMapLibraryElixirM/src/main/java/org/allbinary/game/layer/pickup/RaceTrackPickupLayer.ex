@@ -16,13 +16,14 @@
 defmodule RaceTrackPickupLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PickupLayer
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_setTiledLayer), do: AllBinaryTiledLayer
   def jparam_type(_), do: nil
 
-def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupLayer" end)
+def jstatic_NAME(), do: "RaceTrackPickupLayer"
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
   def jdefaults(this) do
@@ -35,7 +36,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupL
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :viewPositionEventHandler, ViewPositionEventHandler.jm_getInstance())
+        JR.rput(this, :viewPositionEventHandler, ViewPositionEventHandler.jm_getInstance())
     nil
   end
 
@@ -50,7 +51,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupL
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        PickupLayer.jinit(this, RaceTrackPickupLayer.jstatic_NAME(), RemoteInfo.jstatic_REMOTE_INFO(), 0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), Rectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), TileLayerPositionIntoViewPosition.jnew())
+        PickupLayer.jinit(this, RaceTrackPickupLayer.jstatic_NAME(), RemoteInfo.jstatic_REMOTE_INFO(), 0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY(), JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), TileLayerPositionIntoViewPosition.jnew())
         RaceTrackPickupLayer.jinitfields(this)
     end)
   end
@@ -59,11 +60,9 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupL
   def jm_setTiledLayer(this, p_tiledLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-        JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
-        JR.call(JR.lget(f, :viewPosition), :jm_setTiledLayer, [JR.lget(f, :tiledLayer)])
+      _ = nil
+        l_viewPosition = JR.call(this, :jm_getViewPosition, [])
+        JR.call(l_viewPosition, :jm_setTiledLayer, [p_tiledLayer])
         JR.call(JR.get(this, :viewPositionEventHandler), :jm_addListener, [this])
     end)
   end
@@ -72,10 +71,8 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "RaceTrackPickupL
   def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyed, p_destroyed)
-        JR.scall(PickupLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
+      _ = nil
+        JR.scall(PickupLayer, :jm_setDestroyed, [this, p_destroyed])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(JR.get(this, :viewPositionEventHandler), :jm_removeListener, [this])
         end

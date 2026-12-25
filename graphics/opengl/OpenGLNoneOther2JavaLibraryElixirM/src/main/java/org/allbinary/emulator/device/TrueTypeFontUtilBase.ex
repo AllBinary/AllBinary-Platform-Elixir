@@ -14,7 +14,19 @@
 # package org.allbinary.emulator.device
 
 defmodule TrueTypeFontUtilBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,7 +46,6 @@ defmodule TrueTypeFontUtilBase do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :scale, p_scale)
       JObject.jinit(this)
       jinitfields(this)
         nil
@@ -43,24 +54,14 @@ defmodule TrueTypeFontUtilBase do
 
 
   def jm_getAsTextureSize(this, p_textureSize) when is_integer(p_textureSize) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :textureSize, p_textureSize)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_getCellSize(this, p_cellSize) when is_integer(p_cellSize) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cellSize, p_cellSize)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

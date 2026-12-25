@@ -17,6 +17,7 @@
 defmodule PathFinderGraphVisitorBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -52,11 +53,7 @@ defmodule PathFinderGraphVisitorBase do
   def jm_visit(this, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -65,11 +62,7 @@ defmodule PathFinderGraphVisitorBase do
   def jm_fixPath(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
-      JR.lset(f, :pathList, p_pathList)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -78,9 +71,7 @@ defmodule PathFinderGraphVisitorBase do
   def jm_isValid(this, p_graphPath) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -89,9 +80,7 @@ defmodule PathFinderGraphVisitorBase do
   def jm_getInvalidReason(this, p_graphPath) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

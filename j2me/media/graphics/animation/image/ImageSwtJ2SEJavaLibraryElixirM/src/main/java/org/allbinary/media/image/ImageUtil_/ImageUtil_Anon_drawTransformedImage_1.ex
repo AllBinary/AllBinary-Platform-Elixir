@@ -16,6 +16,7 @@
 defmodule ImageUtil_Anon_drawTransformedImage_1 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PaintListener
   def jstatic_method?(_, _), do: false
 
@@ -60,7 +61,7 @@ defmodule ImageUtil_Anon_drawTransformedImage_1 do
         ImageUtil_Anon_drawTransformedImage_1.jinitfields(this)
         JR.put(this, :dx, p_dx)
         JR.put(this, :dy, p_dy)
-        JR.put(this, :image, p_image)
+        JR.rput(this, :image, p_image)
         JR.put(this, :width, p_width)
         JR.put(this, :height, p_height)
     end)

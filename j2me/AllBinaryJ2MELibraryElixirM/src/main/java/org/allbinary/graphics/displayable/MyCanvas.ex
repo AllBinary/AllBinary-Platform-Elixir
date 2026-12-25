@@ -16,6 +16,7 @@
 defmodule MyCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MidpCanvas
   def jinterfaces(), do: [DisplayableInterface, MyCommandInterface]
   def jstatic_method?(_, _), do: false
@@ -50,17 +51,17 @@ defmodule MyCanvas do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
-        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
-        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :canvasStrings, CanvasStrings.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
         
         
         
-        JR.put(this, :commandListener, NullCommandListener.jstatic_NULL_COMMAND_LISTENER())
+        JR.rput(this, :commandListener, NullCommandListener.jstatic_NULL_COMMAND_LISTENER())
         
-        JR.put(this, :touchME, TouchJ2ME.jnew())
+        JR.rput(this, :touchME, TouchJ2ME.jnew())
     nil
   end
 
@@ -79,9 +80,9 @@ defmodule MyCanvas do
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         JR.call(JR.get(this, :displayInfo), :jm_update, [this, JR.get(JR.get(this, :canvasStrings), :CONSTRUCTOR)])
-        JR.put(this, :name, p_name)
-        JR.put(this, :childNameList, p_childNameList)
-        JR.put(this, :commandStack, JR.call(StdUtil.jm_getInstance(), :jm_createStack, []))
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :childNameList, p_childNameList)
+        JR.rput(this, :commandStack, JR.call(StdUtil.jm_getInstance(), :jm_createStack, []))
     end)
   end
 
@@ -160,13 +161,13 @@ defmodule MyCanvas do
       _ = this
       _ = nil
         l_size = JR.call(JR.get(this, :commandStack), :jm_size, [])
-        (jloop_n67679 = fn jloop_n67679, l_index ->
+        (jloop_n81045 = fn jloop_n81045, l_index ->
           if (l_index < l_size) do
             JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
-            jloop_n67679.(jloop_n67679, JR.int32(l_index + 1))
+            jloop_n81045.(jloop_n81045, JR.int32(l_index + 1))
           end
         end
-        jloop_n67679.(jloop_n67679, 0))
+        jloop_n81045.(jloop_n81045, 0))
     end)
   end
 
@@ -176,7 +177,7 @@ defmodule MyCanvas do
       _ = this
       _ = nil
         JR.scall(MidpCanvas, :jm_setCommandListener, [this, p_l])
-        JR.put(this, :commandListener, p_l)
+        JR.rput(this, :commandListener, p_l)
     end)
   end
 

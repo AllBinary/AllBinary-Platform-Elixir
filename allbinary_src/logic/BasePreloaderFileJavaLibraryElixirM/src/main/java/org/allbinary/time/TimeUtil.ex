@@ -16,16 +16,32 @@
 defmodule TimeUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TimeUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
-def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calendar.jm_getInstance() end)
+def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> nil end)
   def jstatic_set_calendar(value), do: JR.static_put(__MODULE__, :calendar, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TimeUtil.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :calendar, fn -> jstatic_set_calendar(J.Calendar.jm_getInstance()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -52,6 +68,7 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     TimeUtil.jstatic_instance()
   end
 
@@ -88,12 +105,12 @@ def jstatic_calendar(), do: JR.static_get(__MODULE__, :calendar, fn -> J.Calenda
     JR.method(fn ->
       _ = this
       _ = nil
-        l_year = JR.add(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_YEAR()]), JR.call(p_yearsString, :jm_intValue, []))
-        l_month = JR.add(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_MONTH()]), JR.call(p_monthsString, :jm_intValue, []))
-        l_day = JR.add(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_DAY_OF_MONTH()]), JR.call(p_daysString, :jm_intValue, []))
-        l_hour = JR.add(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_HOUR()]), JR.call(p_hoursString, :jm_intValue, []))
-        l_minute = JR.add(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_MINUTE()]), JR.call(p_minutesString, :jm_intValue, []))
-        l_second = JR.add(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_SECOND()]), JR.call(p_secondsString, :jm_intValue, []))
+        l_year = JR.int32(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_YEAR()]) + JR.call(p_yearsString, :jm_intValue, []))
+        l_month = JR.int32(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_MONTH()]) + JR.call(p_monthsString, :jm_intValue, []))
+        l_day = JR.int32(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_DAY_OF_MONTH()]) + JR.call(p_daysString, :jm_intValue, []))
+        l_hour = JR.int32(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_HOUR()]) + JR.call(p_hoursString, :jm_intValue, []))
+        l_minute = JR.int32(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_MINUTE()]) + JR.call(p_minutesString, :jm_intValue, []))
+        l_second = JR.int32(JR.call(p_calendar, :jm_get, [J.Calendar.jstatic_SECOND()]) + JR.call(p_secondsString, :jm_intValue, []))
         JR.call(p_calendar, :jm_set, [l_year, l_month, l_day, l_hour, l_minute, l_second])
     end)
   end

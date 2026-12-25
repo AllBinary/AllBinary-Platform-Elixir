@@ -1,59 +1,96 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-% 
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-% 
-% Created By: Travis Berthelot 
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.security
-% import java.io.ByteArrayOutputStream
-% import java.io.InputStream
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.system.security.crypt.jcehelper.AbCrypt
-% import org.allbinary.logic.system.security.crypt.jcehelper.KeySpecFactory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+# 
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+# 
+# Created By: Travis Berthelot 
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security
 
--module('AbCryptUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AbCryptUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'AbCryptUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, streamUtil}, 'StreamUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AbCryptUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :streamUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :streamUtil, StreamUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'AbCryptUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    AbCryptUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-decrypt(This, InputStream, Key) when (is_list(Key) orelse Key =:= undefined) ->
-        put({local, outputStream}, undefined),
-        try
-            put({local, outputStream}, (get({get({This, streamUtil}), '$class'})):get(get({This, streamUtil}), InputStream, 'ByteArrayOutputStream':new(), array:new(16384, {default, 0}))),
-            AbCrypt = 'AbCrypt':new(get({'KeySpecFactory':getInstance(), 'DESEDE'})),
-            (get({AbCrypt, '$class'})):init(AbCrypt, Key),
-            (get({AbCrypt, '$class'})):decrypt(AbCrypt, (get({get({local, outputStream}), '$class'})):toByteArray(get({local, outputStream})))
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_decrypt(this, p_inputStream, p_key) when (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :outputStream, nil)
+        try do
+            JR.lset(f, :outputStream, JR.call(JR.get(this, :streamUtil), :jm_get, [p_inputStream, J.ByteArrayOutputStream.jnew(), JR.anew(16384, 0, "B")]))
+            l_abCrypt = AbCrypt.jnew(JR.get(KeySpecFactory.jm_getInstance(), :DESEDE))
+            JR.call(l_abCrypt, :jm_init, [p_key])
+            throw({:jreturn, JR.call(l_abCrypt, :jm_decrypt, [JR.call(JR.lget(f, :outputStream), :jm_toByteArray, [])])})
         after
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, outputStream})),
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), InputStream)
-        end.
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :outputStream)])
+            JR.call(JR.get(this, :streamUtil), :jm_close, [p_inputStream])
+        end
+    end)
+  end
+end
+
 

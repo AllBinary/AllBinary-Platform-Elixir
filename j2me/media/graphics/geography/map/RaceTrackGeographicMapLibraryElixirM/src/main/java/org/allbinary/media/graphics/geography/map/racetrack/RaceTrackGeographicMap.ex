@@ -16,6 +16,7 @@
 defmodule RaceTrackGeographicMap do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseRaceTrackGeographicMap
   def jstatic_method?(_, _), do: false
 
@@ -48,27 +49,16 @@ defmodule RaceTrackGeographicMap do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :raceTrackInfo, p_raceTrackInfo)
-      JR.lset(f, :raceTrackData, p_raceTrackData)
-      JR.lset(f, :tiledLayerFactoryInterface, p_tiledLayerFactoryInterface)
-      JR.lset(f, :geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionFactoryInterface)
-      JR.lset(f, :geographicMapCellPositionBaseFactory, p_geographicMapCellPositionBaseFactory)
-      JR.lset(f, :geographicMapCellTypeFactory, p_geographicMapCellTypeFactory)
-      JR.lset(f, :customMapGeneratorBaseFactory, p_customMapGeneratorBaseFactory)
-        BaseRaceTrackGeographicMap.jinit(this, JR.lget(f, :raceTrackInfo), JR.lget(f, :raceTrackData), JR.call(JR.lget(f, :tiledLayerFactoryInterface), :jm_getInstance, [JR.lget(f, :raceTrackInfo), JR.lget(f, :raceTrackData)]), JR.call(BasicGeographicMapFactory.jnew(), :jm_getInstance, [JR.lget(f, :raceTrackInfo), JR.lget(f, :raceTrackData), JR.lget(f, :tiledLayerFactoryInterface), JR.lget(f, :geographicMapCellPositionFactoryInterface), JR.lget(f, :geographicMapCellTypeFactory)]), JR.lget(f, :geographicMapCellPositionFactoryInterface), JR.lget(f, :geographicMapCellPositionBaseFactory), JR.lget(f, :geographicMapCellTypeFactory))
+        BaseRaceTrackGeographicMap.jinit(this, p_raceTrackInfo, p_raceTrackData, JR.call(p_tiledLayerFactoryInterface, :jm_getInstance, [p_raceTrackInfo, p_raceTrackData]), JR.call(BasicGeographicMapFactory.jnew(), :jm_getInstance, [p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellTypeFactory]), p_geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionBaseFactory, p_geographicMapCellTypeFactory)
         RaceTrackGeographicMap.jinitfields(this)
-        JR.put(this, :customMapGenerator, JR.call(JR.lget(f, :customMapGeneratorBaseFactory), :jm_create, [this]))
+        JR.rput(this, :customMapGenerator, JR.call(p_customMapGeneratorBaseFactory, :jm_create, [this]))
     end)
   end
 
 
   def jm_getCustomMapGenerator(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :customMapGenerator)})
-    end)
+    _ = this
+    JR.get(this, :customMapGenerator)
   end
 
 
@@ -77,29 +67,28 @@ defmodule RaceTrackGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        JR.lset(f, :customMapArray, JR.call(JR.get(this, :customMapGenerator), :jm_getCustomMapArray, []))
-        if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) >= JR.alength(JR.aget(JR.lget(f, :customMapArray), 0))) do
+        l_customMapArray = JR.call(JR.get(this, :customMapGenerator), :jm_getCustomMapArray, [])
+        if (JR.call(p_geographicMapCellPosition, :jm_getColumn, []) >= JR.alength(JR.aget(l_customMapArray, 0))) do
             JR.lset(f, :stringBuffer, StringMaker.jnew())
             JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Column: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(p_geographicMapCellPosition, :jm_getColumn, [])])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [" not in: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.aget(JR.lget(f, :customMapArray), 0))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.aget(l_customMapArray, 0))])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
-            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []) == JR.alength(JR.aget(JR.lget(f, :customMapArray), 0))) do
+            if (JR.call(p_geographicMapCellPosition, :jm_getColumn, []) == JR.alength(JR.aget(l_customMapArray, 0))) do
                 throw({:jreturn, true})
             else
                 throw({:jreturn, false})
             end
         else
-            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) > JR.alength(JR.lget(f, :customMapArray))) do
+            if (JR.call(p_geographicMapCellPosition, :jm_getRow, []) > JR.alength(l_customMapArray)) do
             JR.lset(f, :stringBuffer, StringMaker.jnew())
             JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Row: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(p_geographicMapCellPosition, :jm_getRow, [])])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [" not in: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(JR.lget(f, :customMapArray))])
+            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.alength(l_customMapArray)])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
-            if (JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []) == JR.alength(JR.lget(f, :customMapArray))) do
+            if (JR.call(p_geographicMapCellPosition, :jm_getRow, []) == JR.alength(l_customMapArray)) do
                 throw({:jreturn, true})
             else
                 throw({:jreturn, false})

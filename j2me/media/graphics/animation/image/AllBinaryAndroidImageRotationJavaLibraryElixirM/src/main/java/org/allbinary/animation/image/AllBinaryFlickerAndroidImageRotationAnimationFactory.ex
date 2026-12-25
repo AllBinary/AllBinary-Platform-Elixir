@@ -1,65 +1,107 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationBehaviorFactory
-% import org.allbinary.animation.AnimationInterfaceFactoryInterface
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.media.image.ImageCopyUtil
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.media.ScaleProperties
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('AllBinaryFlickerAndroidImageRotationAnimationFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AnimationInterfaceFactoryInterface
+defmodule AllBinaryFlickerAndroidImageRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, image}, get({'NullImage', 'NULL_IMAGE'})),
-    put({This, angleIncrement}, 0),
-    put({This, animationBehaviorFactory}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setImage), do: MidpImage
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
 
-new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :image, nil)
+    JR.put(this, :angleIncrement, 0)
+    JR.put(this, :animationBehaviorFactory, nil)
+    nil
+  end
 
-'$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
-    init_fields(This),
-        (get({This, '$class'})):setImage(This, Image),
-        put({This, angleIncrement}, AngleIncrement),
-        put({This, animationBehaviorFactory}, AnimationBehaviorFactory).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :image, NullImage.jstatic_NULL_IMAGE())
+        
+        
+    nil
+  end
 
-% throws Exception
-getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        Image = (fun(Target_N66225) -> (get({Target_N66225, '$class'})):createImage(Target_N66225, (get({This, '$class'})):getImage(This)) end)('ImageCopyUtil':getInstance()),
-        'AllBinaryFlickerAndroidImageRotationAnimation':new((get({This, '$class'})):getImage(This), Image, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
 
-getAngleIncrement(This) ->
-        get({This, angleIncrement}).
+  def jnew(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory)
+    this
+  end
 
-setImage(This, Image) ->
-        put({This, image}, Image).
+  def jinit(this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setImage, [p_image])
+        JR.put(this, :angleIncrement, p_angleIncrement)
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+    end)
+  end
 
-getImage(This) ->
-        get({This, image}).
 
-setInitialScale(This, ScaleProperties) ->
-        ok.
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_image = JR.call(ImageCopyUtil.jm_getInstance(), :jm_createImage, [JR.call(this, :jm_getImage, [])])
+        throw({:jreturn, AllBinaryFlickerAndroidImageRotationAnimation.jnew(JR.call(this, :jm_getImage, []), l_image, AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+    end)
+  end
+
+
+  def jm_getAngleIncrement(this) do
+    _ = this
+    JR.get(this, :angleIncrement)
+  end
+
+
+  def jm_setImage(this, p_image) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :image, p_image)
+    end)
+  end
+
+
+  def jm_getImage(this) do
+    _ = this
+    JR.get(this, :image)
+  end
+
+
+  def jm_setInitialScale(this, p_scaleProperties) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

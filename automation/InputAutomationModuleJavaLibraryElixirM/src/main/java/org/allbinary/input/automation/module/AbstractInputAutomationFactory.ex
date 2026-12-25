@@ -1,68 +1,102 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module
-% import java.net.URL
-% import javax.help.HelpSet
-% import javax.swing
-% import org.allbinary.logic.java.help.JavaHelpUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
--module('AbstractInputAutomationFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbstractInputAutomationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InputAutomationModuleFactoryInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: InputAutomationModuleFactoryInterface
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, jPanel}, undefined),
-    put({This, helpSet}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Name, JPanel, HelpSet) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, JPanel, HelpSet),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :jPanel, nil)
+    JR.put(this, :helpSet, nil)
+    nil
+  end
 
-'$init'(This, Name, JPanel, HelpSet) when (is_list(Name) orelse Name =:= undefined) ->
-    'InputAutomationModuleFactoryInterface':'$init'(This),
-    init_fields(This),
-        put({This, name}, Name),
-        put({This, jPanel}, JPanel),
-        put({This, helpSet}, HelpSet).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-new(Name, JPanel) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, JPanel),
-    This.
 
-'$init'(This, Name, JPanel) when (is_list(Name) orelse Name =:= undefined) ->
-    'InputAutomationModuleFactoryInterface':'$init'(This),
-    init_fields(This),
-        put({This, name}, Name),
-        put({This, jPanel}, JPanel),
-        Url = (get({get({This, '$class'}), '$class'})):getResource(get({This, '$class'}), "/help/Help.hs"),
-        put({This, helpSet}, (fun(Target_N66074) -> (get({Target_N66074, '$class'})):getHelpSet(Target_N66074, Url) end)('JavaHelpUtil':getInstance())).
+  def jnew(p_name, p_jPanel, p_helpSet) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_jPanel, p_helpSet)
+    this
+  end
 
-getName(This) ->
-        get({This, name}).
+  def jinit(this, p_name, p_jPanel, p_helpSet) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InputAutomationModuleFactoryInterface.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :jPanel, p_jPanel)
+        JR.rput(this, :helpSet, p_helpSet)
+    end)
+  end
 
-getConfigurationJPanel(This) ->
-        get({This, jPanel}).
 
-getHelpSet(This) ->
-        get({This, helpSet}).
+  def jnew(p_name, p_jPanel) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_jPanel)
+    this
+  end
+
+  def jinit(this, p_name, p_jPanel) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InputAutomationModuleFactoryInterface.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :jPanel, p_jPanel)
+        l_url = JR.call(JR.class_name(this), :jm_getResource, ["/help/Help.hs"])
+        JR.rput(this, :helpSet, JR.call(JavaHelpUtil.jm_getInstance(), :jm_getHelpSet, [l_url]))
+    end)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_getConfigurationJPanel(this) do
+    _ = this
+    JR.get(this, :jPanel)
+  end
+
+
+  def jm_getHelpSet(this) do
+    _ = this
+    JR.get(this, :helpSet)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule XYOscillateVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicConstantVelocityMovement
   def jstatic_method?(_, _), do: false
 
@@ -77,10 +78,10 @@ defmodule XYOscillateVelocityMovement do
         end
         end
         if JR.get(this, :oscillatePositive) do
-            JR.postinc(this, :oscillate, 1)
+            JR.postinc(this, :oscillate, 1, :int32)
             JR.call(JR.call(JR.call(this, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addint, [5000])
         else
-            JR.postinc(this, :oscillate, -1)
+            JR.postinc(this, :oscillate, -1, :int32)
             JR.call(JR.call(JR.call(this, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_subtractint, [5000])
         end
     end)

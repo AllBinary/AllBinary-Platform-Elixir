@@ -16,6 +16,7 @@
 defmodule ScrollOverImmediateAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -71,10 +72,10 @@ defmodule ScrollOverImmediateAI do
             JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, 0, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
         if (l_x < 0) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
         if (l_y < 0) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, (JR.call(l_displayInfo, :jm_getLastHeight, []) - l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
     end)
   end

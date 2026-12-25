@@ -1,60 +1,81 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType
-% import org.allbinary.input.automation.module.generic.configuration.profile.SavedCaptureGenericProfileDataWorkerType
-% import org.allbinary.input.media.image.capture.CaptureWorkerInterface
-% import org.allbinary.input.media.image.capture.ScreenCaptureImagesWorker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
--module('GenericProfileCaptureWorkerFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GenericProfileCaptureWorkerFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-getInstance(GenericProfile) ->
-        try
-        Vector = (get({GenericProfile, '$class'})):getGenericProfileDataWorkerTypeVector(GenericProfile),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            GenericProfileDataWorkerType = (get({Vector, '$class'})):get(Vector, Index),
-            case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'SCREEN_CAPTURE'})) of
-                true ->
-                throw({'$return', 'ScreenCaptureImagesWorker':new()});
-                false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'SAVED_CAPTURE'})) of
-                true ->
-                throw({'$return', 'SavedCaptureImagesWorker':new(GenericProfileDataWorkerType)});
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(p_genericProfile) do
+    JR.method(fn ->
+      _ = nil
+        l_vector = JR.call(p_genericProfile, :jm_getGenericProfileDataWorkerTypeVector, [])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n68214 = fn jloop_n68214, l_index ->
+          if (l_index < l_size) do
+            l_genericProfileDataWorkerType = JR.call(l_vector, :jm_get, [l_index])
+            if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE()) do
+                throw({:jreturn, ScreenCaptureImagesWorker.jnew()})
+            else
+                if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_SAVED_CAPTURE()) do
+                throw({:jreturn, SavedCaptureImagesWorker.jnew(l_genericProfileDataWorkerType)})
             end
             end
-        end, lists:seq(0, Size - 1)),
-        erlang:error({'Exception', "No CaptureWorkerInterface specified in GenericProfile"})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n68214.(jloop_n68214, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68214.(jloop_n68214, 0))
+        throw({:jexception, JR.exception("Exception", "No CaptureWorkerInterface specified in GenericProfile")})
+    end)
+  end
+end
+
 

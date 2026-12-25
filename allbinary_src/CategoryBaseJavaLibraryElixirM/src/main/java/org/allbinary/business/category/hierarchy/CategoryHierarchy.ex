@@ -1,87 +1,184 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.hierarchy
-% import java.util.HashMap
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.hierarchy
 
--module('CategoryHierarchy').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CategoryHierarchyInterface
+defmodule CategoryHierarchy do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, rootCategoryInterface}, undefined),
-    put({This, parentCategoryInterface}, undefined),
-    put({This, level}, 0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CategoryHierarchyInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setParent), do: CategoryInterface
+  def jparam_type(:jm_setRoot), do: CategoryInterface
+  def jparam_type(_), do: nil
 
 
-new(RootCategoryInterface, ParentCategoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RootCategoryInterface, ParentCategoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rootCategoryInterface, nil)
+    JR.put(this, :parentCategoryInterface, nil)
+    JR.put(this, :level, 0)
+    nil
+  end
 
-'$init'(This, RootCategoryInterface, ParentCategoryInterface) ->
-    init_fields(This),
-        put({This, level}, 0),
-        (get({This, '$class'})):setRoot(This, RootCategoryInterface),
-        (get({This, '$class'})):setParent(This, ParentCategoryInterface).
-
-new(RootCategoryInterface, ParentCategoryInterface, Level) when is_integer(Level) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RootCategoryInterface, ParentCategoryInterface, Level),
-    This;
-new(RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap),
-    This.
-
-'$init'(This, RootCategoryInterface, ParentCategoryInterface, Level) when is_integer(Level) ->
-    init_fields(This),
-        put({This, level}, Level),
-        (get({This, '$class'})):setRoot(This, RootCategoryInterface),
-        (get({This, '$class'})):setParent(This, ParentCategoryInterface);
-'$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesHashMap) ->
-    init_fields(This),
-        LevelString = (fun(Target_N66105) -> (get({Target_N66105, '$class'})):getNonNull(Target_N66105, (get({CategoryPropertiesHashMap, '$class'})):get(CategoryPropertiesHashMap, get({'CategoryData':getInstance(), 'LEVEL'}))) end)('StringUtil':getInstance()),
-        put({This, level}, (fun(Target_N66221) -> (get({Target_N66221, '$class'})):intValue(Target_N66221) end)(allbinary_java:to_string(LevelString))),
-        (get({This, '$class'})):setRoot(This, RootCategoryInterface),
-        (get({This, '$class'})):setParent(This, ParentCategoryInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
 
-getLevel(This) ->
-        get({This, level}).
+  def jnew(p_rootCategoryInterface, p_parentCategoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rootCategoryInterface, p_parentCategoryInterface)
+    this
+  end
 
-getLevelString(This) ->
-        allbinary_java:to_string(get({This, level})).
+  def jinit(this, p_rootCategoryInterface, p_parentCategoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :level, 0)
+        JR.call(this, :jm_setRoot, [p_rootCategoryInterface])
+        JR.call(this, :jm_setParent, [p_parentCategoryInterface])
+    end)
+  end
 
-setLevel(This, Level) when is_integer(Level) ->
-        put({This, level}, Level).
 
-setParent(This, CategoryInterface) ->
-        put({This, parentCategoryInterface}, CategoryInterface).
+  def jnew(p_rootCategoryInterface, p_parentCategoryInterface, p_level) when is_integer(p_level) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_level)
+    this
+  end
 
-setRoot(This, CategoryInterface) ->
-        put({This, rootCategoryInterface}, CategoryInterface).
+  def jnew(p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap)
+    this
+  end
 
-getRoot(This) ->
-        get({This, rootCategoryInterface}).
+  def jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :level, p_level)
+        JR.call(this, :jm_setRoot, [p_rootCategoryInterface])
+        JR.call(this, :jm_setParent, [p_parentCategoryInterface])
+    end)
+  end
 
-getParent(This) ->
-        get({This, parentCategoryInterface}).
+  def jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_levelString = JR.call(StringUtil.jm_getInstance(), :jm_getNonNull, [JR.call(p_categoryPropertiesHashMap, :jm_get, [JR.get(CategoryData.jm_getInstance(), :LEVEL)])])
+        JR.put(this, :level, JR.call(l_levelString, :jm_intValue, []))
+        JR.call(this, :jm_setRoot, [p_rootCategoryInterface])
+        JR.call(this, :jm_setParent, [p_parentCategoryInterface])
+    end)
+  end
+  def jctors_3(), do: [{:jctor_N67565, [CategoryInterface, CategoryInterface, nil]}, {:jctor_N67717, [CategoryInterface, CategoryInterface, J.HashMap]}]
+
+
+  def jctor_N67565(this, p_rootCategoryInterface, p_parentCategoryInterface, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :level, p_level)
+        JR.call(this, :jm_setRoot, [p_rootCategoryInterface])
+        JR.call(this, :jm_setParent, [p_parentCategoryInterface])
+    end)
+  end
+
+  def jctor_N67717(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_levelString = JR.call(StringUtil.jm_getInstance(), :jm_getNonNull, [JR.call(p_categoryPropertiesHashMap, :jm_get, [JR.get(CategoryData.jm_getInstance(), :LEVEL)])])
+        JR.put(this, :level, JR.call(l_levelString, :jm_intValue, []))
+        JR.call(this, :jm_setRoot, [p_rootCategoryInterface])
+        JR.call(this, :jm_setParent, [p_parentCategoryInterface])
+    end)
+  end
+
+
+
+  def jm_getLevel(this) do
+    _ = this
+    JR.get(this, :level)
+  end
+
+
+  def jm_getLevelString(this) do
+    _ = this
+    JR.str(JR.get(this, :level))
+  end
+
+
+  def jm_setLevel(this, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :level, p_level)
+    end)
+  end
+
+
+  def jm_setParent(this, p_categoryInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :parentCategoryInterface, p_categoryInterface)
+    end)
+  end
+
+
+  def jm_setRoot(this, p_categoryInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :rootCategoryInterface, p_categoryInterface)
+    end)
+  end
+
+
+  def jm_getRoot(this) do
+    _ = this
+    JR.get(this, :rootCategoryInterface)
+  end
+
+
+  def jm_getParent(this) do
+    _ = this
+    JR.get(this, :parentCategoryInterface)
+  end
+end
+
 

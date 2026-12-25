@@ -16,6 +16,7 @@
 defmodule RTSLayerInfoPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: InitUpdatePaintable
   def jstatic_method?(_, _), do: false
 
@@ -35,7 +36,7 @@ defmodule RTSLayerInfoPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :initUpdatePaintable, NullInitUpdatePaintable.jm_getInstance())
+        JR.rput(this, :initUpdatePaintable, NullInitUpdatePaintable.jm_getInstance())
     nil
   end
 
@@ -60,8 +61,7 @@ defmodule RTSLayerInfoPaintable do
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :initUpdatePaintable), :jm_update, [])
     end)
   end
@@ -70,10 +70,8 @@ defmodule RTSLayerInfoPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :initUpdatePaintable), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :initUpdatePaintable), :jm_paint, [p_graphics])
     end)
   end
 
@@ -81,10 +79,8 @@ defmodule RTSLayerInfoPaintable do
   def jm_updateRTSLayerInfoInit(this, p_hudPaintable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hudPaintable, p_hudPaintable)
-        JR.put(this, :initUpdatePaintable, JR.lget(f, :hudPaintable))
+      _ = nil
+        JR.rput(this, :initUpdatePaintable, p_hudPaintable)
     end)
   end
 
@@ -92,11 +88,9 @@ defmodule RTSLayerInfoPaintable do
   def jm_updateRTSLayerInfoSelection(this, p_hudPaintable) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hudPaintable, p_hudPaintable)
-        JR.call(JR.lget(f, :hudPaintable), :jm_updateSelectionInfo, [])
-        JR.put(this, :initUpdatePaintable, JR.lget(f, :hudPaintable))
+      _ = nil
+        JR.call(p_hudPaintable, :jm_updateSelectionInfo, [])
+        JR.rput(this, :initUpdatePaintable, p_hudPaintable)
     end)
   end
 end

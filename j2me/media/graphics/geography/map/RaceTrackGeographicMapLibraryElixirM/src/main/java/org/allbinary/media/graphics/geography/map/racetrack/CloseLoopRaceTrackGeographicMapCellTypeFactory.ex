@@ -16,14 +16,25 @@
 defmodule CloseLoopRaceTrackGeographicMapCellTypeFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RaceTrackGeographicMapCellTypeFactory
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CloseLoopRaceTrackGeographicMapCellTypeFactory.jnew() end)
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> nil end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instanceC, fn -> jstatic_set_instanceC(CloseLoopRaceTrackGeographicMapCellTypeFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,11 +50,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CloseLo
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CloseLoopRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC()})
-    end)
+    JR.class_init(__MODULE__)
+    CloseLoopRaceTrackGeographicMapCellTypeFactory.jstatic_instanceC()
   end
 
 
@@ -59,9 +67,9 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> CloseLo
       _ = f
       RaceTrackGeographicMapCellTypeFactory.jinit(this)
       jinitfields(this)
-        JR.put(this, :EMPTY_CELL_TYPE, JR.get(EmptyRaceRaceTrackGeographicMapCellTypeFactory.jm_getInstance(), :EMPTY_CELL_TYPE))
-        JR.put(this, :EASY_CELL_TYPE, JR.get(this, :EMPTY_CELL_TYPE))
-        JR.put(this, :FINISH_LINE_ROAD_CELL_TYPE, JR.get(this, :START_LINE_ROAD_CELL_TYPE))
+        JR.rput(this, :EMPTY_CELL_TYPE, JR.get(EmptyRaceRaceTrackGeographicMapCellTypeFactory.jm_getInstance(), :EMPTY_CELL_TYPE))
+        JR.rput(this, :EASY_CELL_TYPE, JR.get(this, :EMPTY_CELL_TYPE))
+        JR.rput(this, :FINISH_LINE_ROAD_CELL_TYPE, JR.get(this, :START_LINE_ROAD_CELL_TYPE))
     end)
   end
 end

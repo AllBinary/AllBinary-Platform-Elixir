@@ -16,6 +16,7 @@
 defmodule HighScoresHelperBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresHelperBaseInterface]
   def jstatic_method?(_, _), do: false
@@ -35,8 +36,8 @@ defmodule HighScoresHelperBase do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :highScoresArrayP, JR.get(LastFetchHighScoresFactory.jm_getInstance(), :highScoresArray))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :highScoresArrayP, JR.get(LastFetchHighScoresFactory.jm_getInstance(), :highScoresArray))
     nil
   end
 
@@ -64,7 +65,7 @@ defmodule HighScoresHelperBase do
             JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), this, "setHighScoresArray"])
         end
-        JR.put(this, :highScoresArrayP, p_highScoresArrayP)
+        JR.rput(this, :highScoresArrayP, p_highScoresArrayP)
     end)
   end
 

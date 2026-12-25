@@ -1,157 +1,225 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('SpriteSplitterUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule SpriteSplitterUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'SpriteSplitterUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'ANIMATIONS_LABELS'}, array:from_list(["Row Total:", "Column Total:", "Column Total:", "Row Total:", "Column Total:", "Row Total:"])),
-    put({This, 'DIRECTIONAL_ANIMATIONS'}, "Directional DLRU"),
-    put({This, 'HORIZONTAL_ANIMATIONS'}, "Horizontal Animations"),
-    put({This, 'HORIZONTAL_SPRITE'}, "Horizontal A=R=Y F=C=X"),
-    put({This, 'ROW_NAME'}, array:from_list(["idle", "walk", "attack", "defeat"])),
-    put({This, '_ROW'}, "_row"),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(SpriteSplitterUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :ANIMATIONS_LABELS, nil)
+    JR.put(this, :DIRECTIONAL_ANIMATIONS, nil)
+    JR.put(this, :HORIZONTAL_ANIMATIONS, nil)
+    JR.put(this, :HORIZONTAL_SPRITE, nil)
+    JR.put(this, :ROW_NAME, nil)
+    JR.put(this, :_ROW, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :ANIMATIONS_LABELS, JR.afrom(["Row Total:", "Column Total:", "Column Total:", "Row Total:", "Column Total:", "Row Total:"]))
+        JR.rput(this, :DIRECTIONAL_ANIMATIONS, "Directional DLRU")
+        JR.rput(this, :HORIZONTAL_ANIMATIONS, "Horizontal Animations")
+        JR.rput(this, :HORIZONTAL_SPRITE, "Horizontal A=R=Y F=C=X")
+        JR.rput(this, :ROW_NAME, JR.afrom(["idle", "walk", "attack", "defeat"]))
+        JR.rput(this, :_ROW, "_row")
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'SpriteSplitterUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    SpriteSplitterUtil.jstatic_instance()
+  end
 
-% throws Exception
-process(This, ImageProcessorInput, TotalFrames, TotalAnimations, WidthReduction, HeightReduction, IncreaseWidth, IncreaseHeight, SpriteType, Visitor) when is_integer(TotalFrames), is_integer(TotalAnimations), is_integer(WidthReduction), is_integer(HeightReduction), is_integer(IncreaseWidth), is_integer(IncreaseHeight), (is_list(SpriteType) orelse SpriteType =:= undefined) ->
-        put({local, bufferedImage}, undefined),
-        put({local, generatedBufferedImageArray}, undefined),
-        BufferedImageArray = (get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
-        lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), SpriteType, This, get({get({This, commonStrings}), 'RUN'})),
-            case (SpriteType =:= get({This, 'HORIZONTAL_SPRITE'})) of
-                true ->
-                put({local, cellHeight}, ((get({get({local, bufferedImage}), '$class'})):getHeight(get({local, bufferedImage})) / TotalAnimations)),
-                put({local, cellWidth}, ((get({get({local, bufferedImage}), '$class'})):getWidth(get({local, bufferedImage})) / TotalFrames)),
-                put({local, columns}, TotalFrames),
-                put({local, rows}, TotalAnimations),
-                put({local, generatedBufferedImageArray}, array:new(get({local, rows}), {default, array:new(get({local, columns}), {default, undefined})})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Processing Individual Cells columns: ", get({local, columns})]), " rows: "]), get({local, rows})]), This, get({get({This, commonStrings}), 'RUN'})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Processing Individual Cells cellHeight: ", get({local, cellHeight})]), " cellWidth: "]), get({local, cellWidth})]), This, get({get({This, commonStrings}), 'RUN'})),
-                ImageUtil = 'ImageUtil':getInstance(),
-                put({local, nameEnding}, undefined),
-                put({local, x}, 0),
-                put({local, y}, 0),
-                lists:foreach(fun(Index2) ->
-                    put({local, y}, (get({local, cellHeight}) * Index2)),
-                    lists:foreach(fun(Index3) ->
-                        put({local, x}, (get({local, cellWidth}) * Index3)),
-                        put({local, generatedBufferedImageArray}, array:set(Index2, array:set(Index3, (get({get({local, bufferedImage}), '$class'})):getSubimage(get({local, bufferedImage}), (get({local, x}) + WidthReduction), (get({local, y}) + HeightReduction), (get({local, cellWidth}) - ((WidthReduction * 2))), (get({local, cellHeight}) - ((HeightReduction * 2)))), array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, generatedBufferedImageArray}))),
-                        case ((IncreaseWidth =/= 0) orelse (IncreaseHeight =/= 0)) of
-                            true ->
-                            put({local, generatedBufferedImageArray}, array:set(Index2, array:set(Index3, (get({ImageUtil, '$class'})):createBufferedImageAllowTranslate(ImageUtil, array:get(Index3, array:get(Index2, get({local, generatedBufferedImageArray}))), (get({local, cellWidth}) + IncreaseWidth), (get({local, cellHeight}) + IncreaseHeight), false, true), array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, generatedBufferedImageArray})));
-                            false -> ok
-                        end,
-                        put({local, nameEnding}, (fun(Target_N69837) -> (get({Target_N69837, '$class'})):toString(Target_N69837) end)((fun(Target_N69844) -> (get({Target_N69844, '$class'})):appendint(Target_N69844, Index3) end)((fun(Target_N69851) -> (get({Target_N69851, '$class'})):append(Target_N69851, get({get({This, commonSeps}), 'UNDERSCORE'})) end)((fun(Target_N69858) -> (get({Target_N69858, '$class'})):appendint(Target_N69858, Index2) end)('StringMaker':new()))))),
-                        (get({Visitor, '$class'})):visit(Visitor, array:get(Index3, array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, nameEnding}), Index)
-                    end, lists:seq(0, get({local, columns}) - 1))
-                end, lists:seq(0, get({local, rows}) - 1)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing Rows from Cells", This, get({get({This, commonStrings}), 'RUN'})),
-                put({local, imageUnifierProperties}, 'ImageUnifierProperties':new()),
-                (get({get({local, imageUnifierProperties}), '$class'})):setRows(get({local, imageUnifierProperties}), allbinary_java:to_string(1)),
-                (get({get({local, imageUnifierProperties}), '$class'})):setColumns(get({local, imageUnifierProperties}), allbinary_java:to_string(get({local, columns}))),
-                put({local, imageUnifierCell}, 'ImageUnifierCell':new(allbinary_java:to_string((get({local, cellWidth}) - ((2 * WidthReduction)))), allbinary_java:to_string((get({local, cellHeight}) - ((2 * HeightReduction)))))),
-                (get({get({local, imageUnifierProperties}), '$class'})):setImageUnifierCell(get({local, imageUnifierProperties}), get({local, imageUnifierCell})),
-                lists:foreach(fun(Index2) ->
-                    put({local, y}, (get({local, cellHeight}) * Index2)),
-                    put({local, tempBufferedImageArray}, array:new(get({local, columns}), {default, undefined})),
-                    lists:foreach(fun(Index3) ->
-                        put({local, tempBufferedImageArray}, array:set(Index3, array:get(Index3, array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, tempBufferedImageArray}))),
-                        put({local, nameEnding}, (fun(Target_N70710) -> (get({Target_N70710, '$class'})):toString(Target_N70710) end)((fun(Target_N70717) -> (get({Target_N70717, '$class'})):append(Target_N70717, get({This, '_ROW'})) end)((fun(Target_N70724) -> (get({Target_N70724, '$class'})):appendint(Target_N70724, 1) end)((fun(Target_N70731) -> (get({Target_N70731, '$class'})):append(Target_N70731, get({get({This, commonSeps}), 'UNDERSCORE'})) end)((fun(Target_N70738) -> (get({Target_N70738, '$class'})):appendint(Target_N70738, Index2) end)('StringMaker':new()))))))
-                    end, lists:seq(0, get({local, columns}) - 1)),
-                    put({local, generatedBufferedImage}, (fun(Target_N70906) -> (get({Target_N70906, '$class'})):getImage(Target_N70906, get({local, tempBufferedImageArray}), get({local, imageUnifierProperties})) end)('ImageUnifierUtil':getInstance())),
-                    (get({Visitor, '$class'})):visit(Visitor, get({local, generatedBufferedImage}), get({local, nameEnding}), Index)
-                end, lists:seq(0, get({local, rows}) - 1));
-                false ->
-                case (SpriteType =:= get({This, 'HORIZONTAL_ANIMATIONS'})) of
-                true ->
-                ok;
-                false ->
-                case (SpriteType =:= get({This, 'DIRECTIONAL_ANIMATIONS'})) of
-                true ->
-                TotalFrames2 = 4,
-                put({local, cellHeight}, ((get({get({local, bufferedImage}), '$class'})):getHeight(get({local, bufferedImage})) / TotalFrames2)),
-                put({local, cellWidth}, ((get({get({local, bufferedImage}), '$class'})):getWidth(get({local, bufferedImage})) / TotalAnimations)),
-                put({local, columns}, TotalAnimations),
-                put({local, rows}, TotalFrames2),
-                put({local, generatedBufferedImageArray}, array:new(get({local, rows}), {default, array:new(get({local, columns}), {default, undefined})})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing Individual Cells for each Direction", This, get({get({This, commonStrings}), 'RUN'})),
-                put({local, nameEnding}, undefined),
-                put({local, x}, 0),
-                put({local, y}, 0),
-                lists:foreach(fun(Index2) ->
-                    put({local, y}, (get({local, cellHeight}) * Index2)),
-                    lists:foreach(fun(Index3) ->
-                        put({local, x}, (get({local, cellWidth}) * Index3)),
-                        put({local, generatedBufferedImageArray}, array:set(Index2, array:set(Index3, (get({get({local, bufferedImage}), '$class'})):getSubimage(get({local, bufferedImage}), (get({local, x}) + WidthReduction), (get({local, y}) + HeightReduction), (get({local, cellWidth}) - ((WidthReduction * 2))), (get({local, cellHeight}) - ((HeightReduction * 2)))), array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, generatedBufferedImageArray}))),
-                        case ((IncreaseWidth =/= 0) orelse (IncreaseHeight =/= 0)) of
-                            true ->
-                            put({local, generatedBufferedImageArray}, array:set(Index2, array:set(Index3, (fun(Target_N67356) -> (get({Target_N67356, '$class'})):createBufferedImageAllowTranslate(Target_N67356, array:get(Index3, array:get(Index2, get({local, generatedBufferedImageArray}))), (get({local, cellWidth}) + IncreaseWidth), (get({local, cellHeight}) + IncreaseHeight), false, true) end)('ImageUtil':getInstance()), array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, generatedBufferedImageArray})));
-                            false -> ok
-                        end,
-                        put({local, nameEnding}, (fun(Target_N67485) -> (get({Target_N67485, '$class'})):toString(Target_N67485) end)((fun(Target_N67492) -> (get({Target_N67492, '$class'})):appendint(Target_N67492, Index3) end)((fun(Target_N67499) -> (get({Target_N67499, '$class'})):append(Target_N67499, get({get({This, commonSeps}), 'UNDERSCORE'})) end)((fun(Target_N67506) -> (get({Target_N67506, '$class'})):append(Target_N67506, array:get(Index2, get({get({This, commonStrings}), 'DIRECTION_NAME'}))) end)('StringMaker':new()))))),
-                        (get({Visitor, '$class'})):visit(Visitor, array:get(Index3, array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, nameEnding}), Index)
-                    end, lists:seq(0, get({local, columns}) - 1))
-                end, lists:seq(0, get({local, rows}) - 1)),
-                put({local, imageUnifierProperties}, 'ImageUnifierProperties':new()),
-                (get({get({local, imageUnifierProperties}), '$class'})):setRows(get({local, imageUnifierProperties}), allbinary_java:to_string(1)),
-                (get({get({local, imageUnifierProperties}), '$class'})):setColumns(get({local, imageUnifierProperties}), allbinary_java:to_string(get({local, columns}))),
-                put({local, imageUnifierCell}, 'ImageUnifierCell':new((allbinary_java:to_string((get({local, cellWidth}) - ((2 * WidthReduction)))) + IncreaseWidth), allbinary_java:to_string(((get({local, cellHeight}) - ((2 * HeightReduction))) + IncreaseHeight)))),
-                (get({get({local, imageUnifierProperties}), '$class'})):setImageUnifierCell(get({local, imageUnifierProperties}), get({local, imageUnifierCell})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing Rows from Cells for each Direction", This, get({get({This, commonStrings}), 'RUN'})),
-                lists:foreach(fun(Index2) ->
-                    put({local, y}, (get({local, cellHeight}) * Index2)),
-                    put({local, tempBufferedImageArray}, array:new(get({local, columns}), {default, undefined})),
-                    lists:foreach(fun(Index3) ->
-                        put({local, tempBufferedImageArray}, array:set(Index3, array:get(Index3, array:get(Index2, get({local, generatedBufferedImageArray}))), get({local, tempBufferedImageArray}))),
-                        put({local, nameEnding}, (fun(Target_N68407) -> (get({Target_N68407, '$class'})):toString(Target_N68407) end)((fun(Target_N68414) -> (get({Target_N68414, '$class'})):append(Target_N68414, get({This, '_ROW'})) end)((fun(Target_N68421) -> (get({Target_N68421, '$class'})):appendint(Target_N68421, 1) end)((fun(Target_N68428) -> (get({Target_N68428, '$class'})):append(Target_N68428, get({get({This, commonSeps}), 'UNDERSCORE'})) end)((fun(Target_N68435) -> (get({Target_N68435, '$class'})):append(Target_N68435, array:get(Index2, get({get({This, commonStrings}), 'DIRECTION_NAME'}))) end)('StringMaker':new()))))))
-                    end, lists:seq(0, get({local, columns}) - 1)),
-                    put({local, generatedBufferedImage}, (fun(Target_N68626) -> (get({Target_N68626, '$class'})):getImage(Target_N68626, get({local, tempBufferedImageArray}), get({local, imageUnifierProperties})) end)('ImageUnifierUtil':getInstance())),
-                    (get({Visitor, '$class'})):visit(Visitor, get({local, generatedBufferedImage}), get({local, nameEnding}), Index)
-                end, lists:seq(0, get({local, rows}) - 1));
-                false -> ok
+
+  def jm_process(this, p_imageProcessorInput, p_totalFrames, p_totalAnimations, p_widthReduction, p_heightReduction, p_increaseWidth, p_increaseHeight, p_spriteType, p_visitor) when is_integer(p_totalFrames) and is_integer(p_totalAnimations) and is_integer(p_widthReduction) and is_integer(p_heightReduction) and is_integer(p_increaseWidth) and is_integer(p_increaseHeight) and (is_binary(p_spriteType) or is_nil(p_spriteType)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :bufferedImage, nil)
+        JR.lset(f, :generatedBufferedImageArray, nil)
+        l_bufferedImageArray = JR.call(p_imageProcessorInput, :jm_getBufferedImageArray, [])
+        (jloop_n70249 = fn jloop_n70249, l_index ->
+          if (l_index < JR.alength(l_bufferedImageArray)) do
+            JR.lset(f, :bufferedImage, JR.aget(l_bufferedImageArray, l_index))
+            JR.call(JR.get(this, :logUtil), :jm_putF, [p_spriteType, this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            if (p_spriteType == JR.get(this, :HORIZONTAL_SPRITE)) do
+                JR.lset(f, :cellHeight, JR.divide(JR.call(JR.lget(f, :bufferedImage), :jm_getHeight, []), p_totalAnimations))
+                JR.lset(f, :cellWidth, JR.divide(JR.call(JR.lget(f, :bufferedImage), :jm_getWidth, []), p_totalFrames))
+                JR.lset(f, :columns, p_totalFrames)
+                JR.lset(f, :rows, p_totalAnimations)
+                JR.lset(f, :generatedBufferedImageArray, JR.anew_of(JR.lget(f, :rows), fn -> JR.anew(JR.lget(f, :columns), nil) end))
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Individual Cells columns: " <> JR.str(JR.lget(f, :columns)) <> " rows: " <> JR.str(JR.lget(f, :rows)), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Individual Cells cellHeight: " <> JR.str(JR.lget(f, :cellHeight)) <> " cellWidth: " <> JR.str(JR.lget(f, :cellWidth)), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+                l_imageUtil = ImageUtil.jm_getInstance()
+                JR.lset(f, :nameEnding, nil)
+                JR.lset(f, :x, 0)
+                JR.lset(f, :y, 0)
+                (jloop_n73213 = fn jloop_n73213, l_index2 ->
+                  if (l_index2 < JR.lget(f, :rows)) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :cellHeight) * l_index2))
+                    (jloop_n73259 = fn jloop_n73259, l_index3 ->
+                      if (l_index3 < JR.lget(f, :columns)) do
+                        JR.lset(f, :x, JR.int32(JR.lget(f, :cellWidth) * l_index3))
+                        JR.aset(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3, JR.call(JR.lget(f, :bufferedImage), :jm_getSubimage, [JR.int32(JR.lget(f, :x) + p_widthReduction), JR.int32(JR.lget(f, :y) + p_heightReduction), JR.int32(JR.lget(f, :cellWidth) - (JR.int32(p_widthReduction * 2))), JR.int32(JR.lget(f, :cellHeight) - (JR.int32(p_heightReduction * 2)))]))
+                        if ((p_increaseWidth != 0) || (p_increaseHeight != 0)) do
+                            JR.aset(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3, JR.call(l_imageUtil, :jm_createBufferedImageAllowTranslate, [JR.aget(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3), JR.int32(JR.lget(f, :cellWidth) + p_increaseWidth), JR.int32(JR.lget(f, :cellHeight) + p_increaseHeight), false, true]))
+                        end
+                        JR.lset(f, :nameEnding, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_appendint, [l_index2]), :jm_append, [JR.get(JR.get(this, :commonSeps), :UNDERSCORE)]), :jm_appendint, [l_index3]), :jm_toString, []))
+                        JR.call(p_visitor, :jm_visit, [JR.aget(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3), JR.lget(f, :nameEnding), l_index])
+                        jloop_n73259.(jloop_n73259, JR.int32(l_index3 + 1))
+                      end
+                    end
+                    jloop_n73259.(jloop_n73259, 0))
+                    jloop_n73213.(jloop_n73213, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n73213.(jloop_n73213, 0))
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Rows from Cells", this, JR.get(JR.get(this, :commonStrings), :RUN)])
+                JR.lset(f, :imageUnifierProperties, ImageUnifierProperties.jnew())
+                JR.call(JR.lget(f, :imageUnifierProperties), :jm_setRows, [1])
+                JR.call(JR.lget(f, :imageUnifierProperties), :jm_setColumns, [JR.lget(f, :columns)])
+                JR.lset(f, :imageUnifierCell, ImageUnifierCell.jnew(JR.int32(JR.lget(f, :cellWidth) - (JR.int32(2 * p_widthReduction))), JR.int32(JR.lget(f, :cellHeight) - (JR.int32(2 * p_heightReduction)))))
+                JR.call(JR.lget(f, :imageUnifierProperties), :jm_setImageUnifierCell, [JR.lget(f, :imageUnifierCell)])
+                (jloop_n74355 = fn jloop_n74355, l_index2 ->
+                  if (l_index2 < JR.lget(f, :rows)) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :cellHeight) * l_index2))
+                    JR.lset(f, :tempBufferedImageArray, JR.anew(JR.lget(f, :columns), nil))
+                    (jloop_n74467 = fn jloop_n74467, l_index3 ->
+                      if (l_index3 < JR.lget(f, :columns)) do
+                        JR.aset(JR.lget(f, :tempBufferedImageArray), l_index3, JR.aget(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3))
+                        JR.lset(f, :nameEnding, JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_appendint, [l_index2]), :jm_append, [JR.get(JR.get(this, :commonSeps), :UNDERSCORE)]), :jm_appendint, [1]), :jm_append, [JR.get(this, :_ROW)]), :jm_toString, []))
+                        jloop_n74467.(jloop_n74467, JR.int32(l_index3 + 1))
+                      end
+                    end
+                    jloop_n74467.(jloop_n74467, 0))
+                    JR.lset(f, :generatedBufferedImage, JR.call(ImageUnifierUtil.jm_getInstance(), :jm_getImage, [JR.lget(f, :tempBufferedImageArray), JR.lget(f, :imageUnifierProperties)]))
+                    JR.call(p_visitor, :jm_visit, [JR.lget(f, :generatedBufferedImage), JR.lget(f, :nameEnding), l_index])
+                    jloop_n74355.(jloop_n74355, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n74355.(jloop_n74355, 0))
+            else
+                if (p_spriteType == JR.get(this, :HORIZONTAL_ANIMATIONS)) do
+                nil
+            else
+                if (p_spriteType == JR.get(this, :DIRECTIONAL_ANIMATIONS)) do
+                l_totalFrames2 = 4
+                JR.lset(f, :cellHeight, JR.divide(JR.call(JR.lget(f, :bufferedImage), :jm_getHeight, []), l_totalFrames2))
+                JR.lset(f, :cellWidth, JR.divide(JR.call(JR.lget(f, :bufferedImage), :jm_getWidth, []), p_totalAnimations))
+                JR.lset(f, :columns, p_totalAnimations)
+                JR.lset(f, :rows, l_totalFrames2)
+                JR.lset(f, :generatedBufferedImageArray, JR.anew_of(JR.lget(f, :rows), fn -> JR.anew(JR.lget(f, :columns), nil) end))
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Individual Cells for each Direction", this, JR.get(JR.get(this, :commonStrings), :RUN)])
+                JR.lset(f, :nameEnding, nil)
+                JR.lset(f, :x, 0)
+                JR.lset(f, :y, 0)
+                (jloop_n70853 = fn jloop_n70853, l_index2 ->
+                  if (l_index2 < JR.lget(f, :rows)) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :cellHeight) * l_index2))
+                    (jloop_n70899 = fn jloop_n70899, l_index3 ->
+                      if (l_index3 < JR.lget(f, :columns)) do
+                        JR.lset(f, :x, JR.int32(JR.lget(f, :cellWidth) * l_index3))
+                        JR.aset(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3, JR.call(JR.lget(f, :bufferedImage), :jm_getSubimage, [JR.int32(JR.lget(f, :x) + p_widthReduction), JR.int32(JR.lget(f, :y) + p_heightReduction), JR.int32(JR.lget(f, :cellWidth) - (JR.int32(p_widthReduction * 2))), JR.int32(JR.lget(f, :cellHeight) - (JR.int32(p_heightReduction * 2)))]))
+                        if ((p_increaseWidth != 0) || (p_increaseHeight != 0)) do
+                            JR.aset(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3, JR.call(ImageUtil.jm_getInstance(), :jm_createBufferedImageAllowTranslate, [JR.aget(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3), JR.int32(JR.lget(f, :cellWidth) + p_increaseWidth), JR.int32(JR.lget(f, :cellHeight) + p_increaseHeight), false, true]))
+                        end
+                        JR.lset(f, :nameEnding, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.aget(JR.get(JR.get(this, :commonStrings), :DIRECTION_NAME), l_index2)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :UNDERSCORE)]), :jm_appendint, [l_index3]), :jm_toString, []))
+                        JR.call(p_visitor, :jm_visit, [JR.aget(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3), JR.lget(f, :nameEnding), l_index])
+                        jloop_n70899.(jloop_n70899, JR.int32(l_index3 + 1))
+                      end
+                    end
+                    jloop_n70899.(jloop_n70899, 0))
+                    jloop_n70853.(jloop_n70853, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n70853.(jloop_n70853, 0))
+                JR.lset(f, :imageUnifierProperties, ImageUnifierProperties.jnew())
+                JR.call(JR.lget(f, :imageUnifierProperties), :jm_setRows, [1])
+                JR.call(JR.lget(f, :imageUnifierProperties), :jm_setColumns, [JR.lget(f, :columns)])
+                JR.lset(f, :imageUnifierCell, ImageUnifierCell.jnew(JR.add(JR.int32(JR.lget(f, :cellWidth) - (JR.int32(2 * p_widthReduction))), p_increaseWidth), JR.int32(JR.int32(JR.lget(f, :cellHeight) - (JR.int32(2 * p_heightReduction))) + p_increaseHeight)))
+                JR.call(JR.lget(f, :imageUnifierProperties), :jm_setImageUnifierCell, [JR.lget(f, :imageUnifierCell)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Rows from Cells for each Direction", this, JR.get(JR.get(this, :commonStrings), :RUN)])
+                (jloop_n72052 = fn jloop_n72052, l_index2 ->
+                  if (l_index2 < JR.lget(f, :rows)) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :cellHeight) * l_index2))
+                    JR.lset(f, :tempBufferedImageArray, JR.anew(JR.lget(f, :columns), nil))
+                    (jloop_n72164 = fn jloop_n72164, l_index3 ->
+                      if (l_index3 < JR.lget(f, :columns)) do
+                        JR.aset(JR.lget(f, :tempBufferedImageArray), l_index3, JR.aget(JR.aget(JR.lget(f, :generatedBufferedImageArray), l_index2), l_index3))
+                        JR.lset(f, :nameEnding, JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.aget(JR.get(JR.get(this, :commonStrings), :DIRECTION_NAME), l_index2)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :UNDERSCORE)]), :jm_appendint, [1]), :jm_append, [JR.get(this, :_ROW)]), :jm_toString, []))
+                        jloop_n72164.(jloop_n72164, JR.int32(l_index3 + 1))
+                      end
+                    end
+                    jloop_n72164.(jloop_n72164, 0))
+                    JR.lset(f, :generatedBufferedImage, JR.call(ImageUnifierUtil.jm_getInstance(), :jm_getImage, [JR.lget(f, :tempBufferedImageArray), JR.lget(f, :imageUnifierProperties)]))
+                    JR.call(p_visitor, :jm_visit, [JR.lget(f, :generatedBufferedImage), JR.lget(f, :nameEnding), l_index])
+                    jloop_n72052.(jloop_n72052, JR.int32(l_index2 + 1))
+                  end
+                end
+                jloop_n72052.(jloop_n72052, 0))
             end
             end
             end
-        end, lists:seq(0, array:size(BufferedImageArray) - 1)).
+            jloop_n70249.(jloop_n70249, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70249.(jloop_n70249, 0))
+    end)
+  end
+end
+
 

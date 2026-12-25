@@ -1,47 +1,71 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.game
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game
 
--module('MagicGameObject').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements MagicGameObjectInterface
+defmodule MagicGameObject do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MeteredGameObject', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MeteredGameObject
+  def jinterfaces(), do: [MagicGameObjectInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'MP_LABEL'}, "MP:"),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BufferedImage, MinX, MaxX, Y),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :MP_LABEL, nil)
+    nil
+  end
 
-'$init'(This, BufferedImage, MinX, MaxX, Y) when (is_tuple(BufferedImage) orelse BufferedImage =:= undefined) ->
-        'MeteredGameObject':'$init'(This, BufferedImage, MinX, MaxX, Y),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :MP_LABEL, "MP:")
+    nil
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MP_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'MeteredGameObject':toString(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jnew(p_bufferedImage, p_minX, p_maxX, p_y) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bufferedImage, p_minX, p_maxX, p_y)
+    this
+  end
+
+  def jinit(this, p_bufferedImage, p_minX, p_maxX, p_y) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        MeteredGameObject.jinit(this, p_bufferedImage, p_minX, p_maxX, p_y)
+        MagicGameObject.jinitfields(this)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :MP_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.scall(MeteredGameObject, :jm_toString, [this])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

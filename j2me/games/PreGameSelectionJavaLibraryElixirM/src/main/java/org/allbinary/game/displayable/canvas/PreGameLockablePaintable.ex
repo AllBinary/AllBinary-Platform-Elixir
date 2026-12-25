@@ -16,6 +16,7 @@
 defmodule PreGameLockablePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: LockablePaintable
   def jstatic_method?(_, _), do: false
 
@@ -49,12 +50,10 @@ defmodule PreGameLockablePaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :paintableForm, p_paintableForm)
-      JR.lset(f, :lockedIndex, p_lockedIndex)
-        LockablePaintable.jinit(this, JR.lget(f, :lockedIndex))
+        LockablePaintable.jinit(this, p_lockedIndex)
         PreGameLockablePaintable.jinitfields(this)
-        JR.put(this, :paintableForm, JR.lget(f, :paintableForm))
-        JR.put(this, :halfWidth, JR.divide(JR.call(JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_getWithKey, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getWidth, []), 2))
+        JR.rput(this, :paintableForm, p_paintableForm)
+        JR.put(this, :halfWidth, div(JR.call(JR.call(GameFeatureImageCacheFactory.jm_getInstance(), :jm_getWithKey, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getWidth, []), 2))
     end)
   end
 
@@ -62,14 +61,9 @@ defmodule PreGameLockablePaintable do
   def jm_paint(this, p_graphics, p_currentIndex, p_x, p_y) when is_integer(p_currentIndex) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :currentIndex, p_currentIndex)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         if (JR.call(LockedUtil.jm_getInstance(), :jm_isLocked, []) && (JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getSelectedIndex, []) >= JR.call(this, :jm_getLockedIndex, []))) do
-            JR.call(JR.call(this, :jm_getAnimation, []), :jm_paintXY, [JR.lget(f, :graphics), (JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDx, []) - JR.get(this, :halfWidth)), JR.add(JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDy, []), 34)])
+            JR.call(JR.call(this, :jm_getAnimation, []), :jm_paintXY, [p_graphics, JR.int32(JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDx, []) - JR.get(this, :halfWidth)), JR.int32(JR.call(JR.call(this, :jm_getPaintableForm, []), :jm_getDy, []) + 34)])
         end
     end)
   end
@@ -78,12 +72,8 @@ defmodule PreGameLockablePaintable do
 
 
   def jm_getPaintableForm(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :paintableForm)})
-    end)
+    _ = this
+    JR.get(this, :paintableForm)
   end
 end
 

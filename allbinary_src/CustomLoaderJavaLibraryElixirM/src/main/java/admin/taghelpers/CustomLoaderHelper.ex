@@ -1,72 +1,124 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.globals.AppUrlGlobals
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('CustomLoaderHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CustomLoaderHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setWebappPath), do: String
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-% throws Exception
-getWebappPath(This) ->
-        try
-            (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getWebappPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            undefined
-        end.
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        try
-            UrlGlobals = 'AppUrlGlobals':new(),
-            (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, Path),
-            (get({get({'CustomLoaderHelper', 'URLGLOBALS'}), '$class'})):init(get({'CustomLoaderHelper', 'URLGLOBALS'}), UrlGlobals)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setWebappPath()", E);
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getWebappPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, URLGLOBALS.jm_getWebappPath()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_setWebappPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_urlGlobals = AppUrlGlobals.jnew()
+            JR.call(l_urlGlobals, :jm_setWebappPath, [p_path])
+            URLGLOBALS.jm_init(l_urlGlobals)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setWebappPath()", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

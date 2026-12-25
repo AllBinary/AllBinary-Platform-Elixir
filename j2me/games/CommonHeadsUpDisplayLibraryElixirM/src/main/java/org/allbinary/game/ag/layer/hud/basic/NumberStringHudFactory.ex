@@ -16,14 +16,25 @@
 defmodule NumberStringHudFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.jm_getInstance() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(NullUtil.jm_getInstance()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -35,7 +46,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :NULL_NUMBER_STRING_HUD, JR.call(this, :jm_createHud, []))
+        JR.rput(this, :NULL_NUMBER_STRING_HUD, JR.call(this, :jm_createHud, []))
     nil
   end
 
@@ -53,6 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
 
   def jm_getInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (NumberStringHudFactory.jstatic_instance() == NullUtil.jm_getInstance()) do
             NumberStringHudFactory.jstatic_set_instance(NumberStringHudFactory.jnew())
@@ -70,12 +82,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> NullUtil.
         try do
             throw({:jreturn, NumberStringHud.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), 9, JR.get(BasicHudFactory.jm_getInstance(), :ABSOLUTE), 1, 0, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_logUtil = LogUtil.jm_getInstance()
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CONSTRUCTOR), JR.lget(f, :e)])
             throw({:jexception, JR.exception("RuntimeException", "")})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

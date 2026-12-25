@@ -1,55 +1,89 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2026 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.util
-% import java.util.Stack
-% import jsinterop.annotations.JsType
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.util
 
--module('ABStack').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ABStack do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Stack', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: J.Stack
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'Stack':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_push), do: E
+  def jparam_type(:jm_search), do: JObject
+  def jparam_type(:jm_removeElement), do: JObject
+  def jparam_type(_), do: nil
 
 
-push(This, Item) ->
-        'Stack':push(This, Item).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-pop(This) ->
-        'Stack':pop(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-peek(This) ->
-        'Stack':peek(This).
+  def jinit(this) do
+    J.Stack.jinit(this)
+    jinitfields(this)
+  end
 
-empty(This) ->
-        'Stack':empty(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-search(This, Obj) ->
-        'Stack':search(This, Obj).
 
-removeElement(This, Obj) ->
-        'Stack':removeElement(This, Obj).
+  def jm_push(this, p_item) do
+    _ = this
+    JR.scall(J.Stack, :jm_push, [this, p_item])
+  end
+
+
+  def jm_pop(this) do
+    _ = this
+    JR.scall(J.Stack, :jm_pop, [this])
+  end
+
+
+  def jm_peek(this) do
+    _ = this
+    JR.scall(J.Stack, :jm_peek, [this])
+  end
+
+
+  def jm_empty(this) do
+    _ = this
+    JR.scall(J.Stack, :jm_empty, [this])
+  end
+
+
+  def jm_search(this, p_obj) do
+    _ = this
+    JR.scall(J.Stack, :jm_search, [this, p_obj])
+  end
+
+
+  def jm_removeElement(this, p_obj) do
+    _ = this
+    JR.scall(J.Stack, :jm_removeElement, [this, p_obj])
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule RTSFormInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -44,15 +45,15 @@ defmodule RTSFormInput do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
-        JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
-        JR.put(this, :newUnconstructedRTSLayerInterfaceArray, JR.anew(7, nil))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.rput(this, :newUnconstructedRTSLayerInterfaceArray, JR.anew(7, nil))
         
-        JR.put(this, :selectedGeographicCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.rput(this, :selectedGeographicCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
         
         
-        JR.put(this, :selectedStickyItem, ABCustomItem.jm_getNullInstance())
+        JR.rput(this, :selectedStickyItem, ABCustomItem.jm_getNullInstance())
     nil
   end
 
@@ -67,18 +68,20 @@ defmodule RTSFormInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :groupInterfaceArray, p_groupInterfaceArray)
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :size, JR.alength(JR.get(this, :newUnconstructedRTSLayerInterfaceArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.get(this, :newUnconstructedRTSLayerInterfaceArray), JR.lget(f, :index), CollidableDestroyableDamageableLayer.jm_getNullInstance())
-        end)
-        JR.put(this, :groupInterfaceArray, JR.lget(f, :groupInterfaceArray))
+        l_size = JR.alength(JR.get(this, :newUnconstructedRTSLayerInterfaceArray))
+        (jloop_n83760 = fn jloop_n83760, l_index ->
+          if (l_index < l_size) do
+            JR.aset(JR.get(this, :newUnconstructedRTSLayerInterfaceArray), l_index, CollidableDestroyableDamageableLayer.jm_getNullInstance())
+            jloop_n83760.(jloop_n83760, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n83760.(jloop_n83760, 0))
+        JR.rput(this, :groupInterfaceArray, p_groupInterfaceArray)
         JR.call(JR.get(this, :hashtable), :jm_put, [JR.get(DirectionFactory.jm_getInstance(), :NAME), JR.get(DirectionFactory.jm_getInstance(), :DOWN)])
-        if (JR.lget(f, :groupInterfaceArray) != nil) do
-            JR.call(JR.get(this, :hashtable), :jm_put, [JR.get(JR.get(this, :groupCommonFactory), :ID), JR.lget(f, :groupInterfaceArray)])
+        if (p_groupInterfaceArray != nil) do
+            JR.call(JR.get(this, :hashtable), :jm_put, [JR.get(JR.get(this, :groupCommonFactory), :ID), p_groupInterfaceArray])
         end
     end)
   end
@@ -87,9 +90,7 @@ defmodule RTSFormInput do
   def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
+      _ = nil
         nil
     end)
   end
@@ -98,22 +99,17 @@ defmodule RTSFormInput do
   def jm_processAtPoint(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :point, p_point)
-        JR.lset(f, :index, JR.call(this, :jm_getIndexAt, [JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :point)]))
-        if (JR.lget(f, :index) < 0) do
+      _ = nil
+        l_index = JR.call(this, :jm_getIndexAt, [p_rtsPlayerLayerInterface, p_point])
+        if (l_index < 0) do
             throw({:jreturn, nil})
         end
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCurrentScrollSelectionForm, []))
-        JR.lset(f, :item, JR.call(JR.lget(f, :scrollSelectionForm), :jm_get, [JR.lget(f, :index)]))
-        if (JR.lget(f, :item) == nil) do
+        l_scrollSelectionForm = JR.call(p_rtsPlayerLayerInterface, :jm_getCurrentScrollSelectionForm, [])
+        l_item = JR.call(l_scrollSelectionForm, :jm_get, [l_index])
+        if (l_item == nil) do
             throw({:jreturn, nil})
         end
-        JR.call(this, :jm_processGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+        JR.call(this, :jm_processGameSpecific, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, l_item, l_index])
     end)
   end
 
@@ -121,10 +117,8 @@ defmodule RTSFormInput do
   def jm_process(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-        JR.call(this, :jm_setAllBinaryGameLayerManager, [JR.lget(f, :layerManager)])
+      _ = nil
+        JR.call(this, :jm_setAllBinaryGameLayerManager, [p_layerManager])
     end)
   end
 
@@ -132,13 +126,7 @@ defmodule RTSFormInput do
   def jm_processGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end
@@ -147,22 +135,17 @@ defmodule RTSFormInput do
   def jm_processSticky(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :point, p_point)
-        JR.lset(f, :index, JR.call(this, :jm_getIndexAt, [JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :point)]))
-        if (JR.lget(f, :index) < 0) do
+      _ = nil
+        l_index = JR.call(this, :jm_getIndexAt, [p_rtsPlayerLayerInterface, p_point])
+        if (l_index < 0) do
             throw({:jreturn, false})
         end
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCurrentScrollSelectionForm, []))
-        JR.lset(f, :item, JR.call(JR.lget(f, :scrollSelectionForm), :jm_get, [JR.lget(f, :index)]))
-        if (JR.lget(f, :item) == nil) do
+        l_scrollSelectionForm = JR.call(p_rtsPlayerLayerInterface, :jm_getCurrentScrollSelectionForm, [])
+        l_item = JR.call(l_scrollSelectionForm, :jm_get, [l_index])
+        if (l_item == nil) do
             throw({:jreturn, false})
         end
-        JR.call(this, :jm_processStickyGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+        JR.call(this, :jm_processStickyGameSpecific, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, l_item, l_index])
         throw({:jreturn, true})
     end)
   end
@@ -171,13 +154,7 @@ defmodule RTSFormInput do
   def jm_processStickyGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end
@@ -186,13 +163,10 @@ defmodule RTSFormInput do
   def jm_getItemAt(this, p_rtsPlayerLayerInterface, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :point, p_point)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Point: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :point)])]), :jm_toString, []), this, "getItemAt"])
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCurrentScrollSelectionForm, []))
-        throw({:jreturn, JR.call(JR.lget(f, :scrollSelectionForm), :jm_getSelectedItem, [JR.lget(f, :point)])})
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Point: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_point])]), :jm_toString, []), this, "getItemAt"])
+        l_scrollSelectionForm = JR.call(p_rtsPlayerLayerInterface, :jm_getCurrentScrollSelectionForm, [])
+        throw({:jreturn, JR.call(l_scrollSelectionForm, :jm_getSelectedItem, [p_point])})
     end)
   end
 
@@ -200,13 +174,10 @@ defmodule RTSFormInput do
   def jm_getIndexAt(this, p_rtsPlayerLayerInterface, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :point, p_point)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Point: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :point)])]), :jm_toString, []), this, "getItemAt"])
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCurrentScrollSelectionForm, []))
-        throw({:jreturn, JR.call(JR.lget(f, :scrollSelectionForm), :jm_getSelectedIndexForPoint, [JR.lget(f, :point)])})
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Point: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_point])]), :jm_toString, []), this, "getItemAt"])
+        l_scrollSelectionForm = JR.call(p_rtsPlayerLayerInterface, :jm_getCurrentScrollSelectionForm, [])
+        throw({:jreturn, JR.call(l_scrollSelectionForm, :jm_getSelectedIndexForPoint, [p_point])})
     end)
   end
 
@@ -214,17 +185,13 @@ defmodule RTSFormInput do
   def jm_getInstance(this, p_layerManager, p_aItem, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :aItem, p_aItem)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        JR.lset(f, :item, JR.lget(f, :aItem))
-        JR.lset(f, :layerInterfaceFactoryInterface, JR.call(JR.lget(f, :item), :jm_getLayerInterfaceFactoryInterface, []))
-        JR.lset(f, :cellPoint, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, []))
-        if (JR.lget(f, :layerInterfaceFactoryInterface) != nil) do
-            JR.call(JR.get(this, :hashtable), :jm_put, [AllBinaryGameLayerManager.jstatic_ID(), JR.lget(f, :layerManager)])
-            throw({:jreturn, JR.call(JR.lget(f, :layerInterfaceFactoryInterface), :jm_getNextInstance, [JR.call(this, :jm_getHashtable, []), JR.call(JR.lget(f, :cellPoint), :jm_getX, []), JR.call(JR.lget(f, :cellPoint), :jm_getY, []), JR.call(JR.lget(f, :cellPoint), :jm_getZ, [])])})
+      _ = nil
+        l_item = p_aItem
+        l_layerInterfaceFactoryInterface = JR.call(l_item, :jm_getLayerInterfaceFactoryInterface, [])
+        l_cellPoint = JR.call(p_geographicMapCellPosition, :jm_getPoint, [])
+        if (l_layerInterfaceFactoryInterface != nil) do
+            JR.call(JR.get(this, :hashtable), :jm_put, [AllBinaryGameLayerManager.jstatic_ID(), p_layerManager])
+            throw({:jreturn, JR.call(l_layerInterfaceFactoryInterface, :jm_getNextInstance, [JR.call(this, :jm_getHashtable, []), JR.call(l_cellPoint, :jm_getX, []), JR.call(l_cellPoint, :jm_getY, []), JR.call(l_cellPoint, :jm_getZ, [])])})
         end
         throw({:jreturn, CollidableDestroyableDamageableLayer.jm_getNullInstance()})
     end)
@@ -232,97 +199,69 @@ defmodule RTSFormInput do
 
 
   def jm_getSelectedGeographicCellPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :selectedGeographicCellPosition)})
-    end)
+    _ = this
+    JR.get(this, :selectedGeographicCellPosition)
   end
 
 
   def jm_setSelectedGeographicCellPosition(this, p_selectedGeographicCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedGeographicCellPosition, p_selectedGeographicCellPosition)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Selected GeographicMapCellPosition: "]), :jm_append, [JR.call(JR.lget(f, :selectedGeographicCellPosition), :jm_toString, [])]), :jm_toString, []), this, "setSelectedGeographicCellPosition"])
-        JR.put(this, :selectedGeographicCellPosition, JR.lget(f, :selectedGeographicCellPosition))
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Selected GeographicMapCellPosition: "]), :jm_append, [JR.call(p_selectedGeographicCellPosition, :jm_toString, [])]), :jm_toString, []), this, "setSelectedGeographicCellPosition"])
+        JR.rput(this, :selectedGeographicCellPosition, p_selectedGeographicCellPosition)
     end)
   end
 
 
   def jm_isStickyItemSelected(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :stickyItemSelected)})
-    end)
+    _ = this
+    JR.get(this, :stickyItemSelected)
   end
 
 
   def jm_setStickyItemSelected(this, p_stickyItemSelected) when is_boolean(p_stickyItemSelected) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stickyItemSelected, p_stickyItemSelected)
-        JR.put(this, :stickyItemSelected, JR.lget(f, :stickyItemSelected))
+      _ = nil
+        JR.put(this, :stickyItemSelected, p_stickyItemSelected)
     end)
   end
 
 
   def jm_getSelectedStickyItem(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :selectedStickyItem)})
-    end)
+    _ = this
+    JR.get(this, :selectedStickyItem)
   end
 
 
   def jm_setSelectedStickyItem(this, p_selectedStickyItem) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedStickyItem, p_selectedStickyItem)
-        JR.put(this, :selectedStickyItem, JR.lget(f, :selectedStickyItem))
+      _ = nil
+        JR.rput(this, :selectedStickyItem, p_selectedStickyItem)
     end)
   end
 
 
   def jm_getSelectedStickyItemIndex(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :selectedStickyItemIndex)})
-    end)
+    _ = this
+    JR.get(this, :selectedStickyItemIndex)
   end
 
 
   def jm_setSelectedStickyItemIndex(this, p_selectedStickyItemIndex) when is_integer(p_selectedStickyItemIndex) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedStickyItemIndex, p_selectedStickyItemIndex)
-        JR.put(this, :selectedStickyItemIndex, JR.lget(f, :selectedStickyItemIndex))
+      _ = nil
+        JR.put(this, :selectedStickyItemIndex, p_selectedStickyItemIndex)
     end)
   end
 
 
   def jm_getHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :hashtable)})
-    end)
+    _ = this
+    JR.get(this, :hashtable)
   end
 end
 

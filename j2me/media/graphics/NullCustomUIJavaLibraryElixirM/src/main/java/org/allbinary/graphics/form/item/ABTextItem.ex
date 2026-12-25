@@ -2,8 +2,20 @@
 # package org.allbinary.graphics.form.item
 
 defmodule ABTextItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: CustomCustomItem
   def jinterfaces(), do: [ABCustomItemInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -23,12 +35,7 @@ defmodule ABTextItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        CustomCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        CustomCustomItem.jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
         ABTextItem.jinitfields(this)
     end)
   end
@@ -37,9 +44,7 @@ defmodule ABTextItem do
   def jm_keyPressed(this, p_keyCode) when is_integer(p_keyCode) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :keyCode, p_keyCode)
+      _ = nil
         nil
     end)
   end
@@ -50,11 +55,7 @@ defmodule ABTextItem do
   def jm_paintUnselected(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         nil
     end)
   end
@@ -63,54 +64,34 @@ defmodule ABTextItem do
 
 
   def jm_getLabelStringComponent(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ABStringComponent.jstatic_NULL_STRING_COMPONENT()})
-    end)
+    _ = this
+    ABStringComponent.jstatic_NULL_STRING_COMPONENT()
   end
 
 
   def jm_getMinimumWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CustomCustomItem.jm_getMinimumWidth(this)})
-    end)
+    _ = this
+    JR.scall(CustomCustomItem, :jm_getMinimumWidth, [this])
   end
 
 
   def jm_getMinimumHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CustomCustomItem.jm_getMinimumHeight(this)})
-    end)
+    _ = this
+    JR.scall(CustomCustomItem, :jm_getMinimumHeight, [this])
   end
 
 
   def jm_getLabel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, CustomCustomItem.jm_getLabel(this)})
-    end)
+    _ = this
+    JR.scall(CustomCustomItem, :jm_getLabel, [this])
   end
 
 
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        CustomCustomItem.jm_paintXY(this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y))
+      _ = nil
+        JR.scall(CustomCustomItem, :jm_paintXY, [this, p_graphics, p_x, p_y])
     end)
   end
 

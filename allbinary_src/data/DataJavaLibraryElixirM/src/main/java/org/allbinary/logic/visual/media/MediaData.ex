@@ -1,85 +1,143 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.media
-% import java.util.HashMap
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
 
--module('MediaData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule MediaData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, hashMap}, (fun(Target_N65652) -> (get({Target_N65652, '$class'})):createHashMap(Target_N65652) end)('StdUtil':getInstance())),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_get, 1), do: true
+  def jstatic_method?(:jm_getDefault, 0), do: true
+  def jstatic_method?(:jm_toHashMap, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, type}, undefined),
-    put({This, extension}, undefined),
-    ok.
+  def jparam_type(:jm_isConvertableTo), do: MediaData
+  def jparam_type(_), do: nil
+
+def jstatic_hashMap(), do: JR.static_get(__MODULE__, :hashMap, fn -> nil end)
+  def jstatic_set_hashMap(value), do: JR.static_put(__MODULE__, :hashMap, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :hashMap, fn -> jstatic_set_hashMap(JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :type, nil)
+    JR.put(this, :extension, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
 
-new(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, A_Name),
-    This.
+  def jnew(p_a_Name) when (is_binary(p_a_Name) or is_nil(p_a_Name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_a_Name)
+    this
+  end
 
-'$init'(This, A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
-    init_fields(This),
-        put({This, name}, A_Name),
-        put({This, extension}, lists:concat([".", get({This, name})])),
-        put({This, type}, get({'MediaTypeData':getInstance(), 'NOT_RESIZABLE_MEDIA'})),
-        (get({get({'MediaData', hashMap}), '$class'})):put(get({'MediaData', hashMap}), A_Name, This).
+  def jinit(this, p_a_Name) when (is_binary(p_a_Name) or is_nil(p_a_Name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_a_Name)
+        JR.rput(this, :extension, "." <> JR.str(JR.get(this, :name)))
+        JR.rput(this, :type, JR.get(MediaTypeData.jm_getInstance(), :NOT_RESIZABLE_MEDIA))
+        JR.call(MediaData.jstatic_hashMap(), :jm_put, [p_a_Name, this])
+    end)
+  end
 
-getName(This) ->
-        get({This, name}).
 
-getType(This) ->
-        get({This, type}).
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
 
-getExtension(This) ->
-        get({This, extension}).
 
-isConvertableTo(This, MediaData) ->
-        try
-        case ((This =:= get({'MediaDataFactory':getInstance(), 'GIF'})) andalso (MediaData =:= get({'MediaDataFactory':getInstance(), 'JPG'}))) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getType(this) do
+    _ = this
+    JR.get(this, :type)
+  end
 
-toString(This) ->
-        (get({This, '$class'})):getName(This).
 
-% throws Exception
-get(A_Name) when (is_list(A_Name) orelse A_Name =:= undefined) ->
-        try
-        MediaData = (get({get({'MediaData', hashMap}), '$class'})):get(get({'MediaData', hashMap}), A_Name),
-        case (MediaData =/= undefined) of
-            true ->
-            throw({'$return', MediaData});
-            false ->
-            erlang:error({'Exception', "No Such MediaData"})
+  def jm_getExtension(this) do
+    _ = this
+    JR.get(this, :extension)
+  end
+
+
+  def jm_isConvertableTo(this, p_mediaData) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if ((this == JR.get(MediaDataFactory.jm_getInstance(), :GIF)) && (p_mediaData == JR.get(MediaDataFactory.jm_getInstance(), :JPG))) do
+            throw({:jreturn, true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        throw({:jreturn, false})
+    end)
+  end
 
-getDefault() ->
-        get({'MediaDataFactory':getInstance(), 'JPG'}).
 
-toHashMap() ->
-        get({'MediaData', hashMap}).
+  def jm_toString(this) do
+    _ = this
+    JR.call(this, :jm_getName, [])
+  end
+
+
+  def jm_get(p_a_Name) when (is_binary(p_a_Name) or is_nil(p_a_Name)) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_mediaData = JR.call(MediaData.jstatic_hashMap(), :jm_get, [p_a_Name])
+        if (l_mediaData != nil) do
+            throw({:jreturn, l_mediaData})
+        else
+            throw({:jexception, JR.exception("Exception", "No Such MediaData")})
+        end
+    end)
+  end
+
+
+  def jm_getDefault() do
+    JR.class_init(__MODULE__)
+    JR.get(MediaDataFactory.jm_getInstance(), :JPG)
+  end
+
+
+  def jm_toHashMap() do
+    JR.class_init(__MODULE__)
+    MediaData.jstatic_hashMap()
+  end
+end
+
 

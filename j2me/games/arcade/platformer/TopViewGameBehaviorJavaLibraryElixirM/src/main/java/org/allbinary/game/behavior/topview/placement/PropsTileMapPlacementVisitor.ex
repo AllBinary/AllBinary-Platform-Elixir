@@ -16,6 +16,7 @@
 defmodule PropsTileMapPlacementVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: TileMapPlacementVisitor
   def jstatic_method?(_, _), do: false
 
@@ -33,8 +34,8 @@ defmodule PropsTileMapPlacementVisitor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :randomFactory, MyRandomFactory.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :randomFactory, MyRandomFactory.jm_getInstance())
     nil
   end
 
@@ -55,75 +56,79 @@ defmodule PropsTileMapPlacementVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :lastMap, p_lastMap)
-      JR.lset(f, :mapData, p_mapData)
-        JR.lset(f, :layerIndex, 0)
-        JR.lset(f, :tileLayer, (JR.call(JR.lget(f, :lastMap), :jm_getLayer, [JR.lget(f, :layerIndex)])))
-        JR.lset(f, :mapArray, JR.call(JR.lget(f, :tileLayer), :jm_getMapArray, []))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :mapData)))
-        JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :mapData), 0)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :index2, 0)
-            JR.jfor(fn -> (JR.lget(f, :index2) < JR.lget(f, :size2)) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 14) do
+        l_layerIndex = 0
+        l_tileLayer = (JR.call(p_lastMap, :jm_getLayer, [l_layerIndex]))
+        l_mapArray = JR.call(l_tileLayer, :jm_getMapArray, [])
+        l_size = JR.alength(p_mapData)
+        l_size2 = JR.alength(JR.aget(p_mapData, 0))
+        (jloop_n70443 = fn jloop_n70443, l_index ->
+          if (l_index < l_size) do
+            (jloop_n70451 = fn jloop_n70451, l_index2 ->
+              if (l_index2 < l_size2) do
+                if (JR.aget(JR.aget(l_mapArray, l_index), l_index2) == 14) do
                     nil
                 else
-                    JR.call(this, :jm_visit2, [JR.lget(f, :mapArray), JR.lget(f, :mapData), JR.lget(f, :index), JR.lget(f, :index2)])
+                    JR.call(this, :jm_visit2, [l_mapArray, p_mapData, l_index, l_index2])
                 end
-                if (rem(JR.lget(f, :index), 7) == 0) do
-                    if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 19) do
+                if (rem(l_index, 7) == 0) do
+                    if (JR.aget(JR.aget(l_mapArray, l_index), l_index2) == 19) do
                         JR.lset(f, :randomInt, JR.call(JR.get(this, :randomFactory), :jm_getAbsoluteNextIntAllowZero, [3]))
                         if (JR.lget(f, :randomInt) == 0) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 1)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 1)
                         else
                             if (JR.lget(f, :randomInt) == 1) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 81)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 81)
                         else
                             if (JR.lget(f, :randomInt) == 2) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 97)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 97)
                         end
                         end
                         end
                     else
-                        if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 17) do
+                        if (JR.aget(JR.aget(l_mapArray, l_index), l_index2) == 17) do
                         JR.lset(f, :randomInt, JR.call(JR.get(this, :randomFactory), :jm_getAbsoluteNextIntAllowZero, [3]))
                         if (JR.lget(f, :randomInt) == 0) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 17)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 17)
                         else
                             if (JR.lget(f, :randomInt) == 1) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 81)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 81)
                         else
                             if (JR.lget(f, :randomInt) == 2) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 97)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 97)
                         end
                         end
                         end
                     end
                     end
                 end
-                if (rem(JR.lget(f, :index2), 7) == 0) do
-                    if (JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2)) == 34) do
+                if (rem(l_index2, 7) == 0) do
+                    if (JR.aget(JR.aget(l_mapArray, l_index), l_index2) == 34) do
                         JR.lset(f, :randomInt, JR.call(JR.get(this, :randomFactory), :jm_getAbsoluteNextIntAllowZero, [4]))
                         if (JR.lget(f, :randomInt) == 0) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 33)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 33)
                         else
                             if (JR.lget(f, :randomInt) == 1) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 65)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 65)
                         else
                             if (JR.lget(f, :randomInt) == 2) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 81)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 81)
                         else
                             if (JR.lget(f, :randomInt) == 3) do
-                            JR.aset(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index)), JR.lget(f, :index2), 97)
+                            JR.aset(JR.aget(p_mapData, l_index), l_index2, 97)
                         end
                         end
                         end
                         end
                     end
                 end
-            end)
-        end)
+                jloop_n70451.(jloop_n70451, JR.int32(l_index2 + 1))
+              end
+            end
+            jloop_n70451.(jloop_n70451, 0))
+            jloop_n70443.(jloop_n70443, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70443.(jloop_n70443, 0))
     end)
   end
 
@@ -133,42 +138,47 @@ defmodule PropsTileMapPlacementVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :mapArray, p_mapArray)
-      JR.lset(f, :mapData, p_mapData)
-      JR.lset(f, :index, p_index)
-      JR.lset(f, :index2, p_index2)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        l_commonStrings = CommonStrings.jm_getInstance()
         JR.lset(f, :countX, 0)
         JR.lset(f, :countY, 0)
-        JR.lset(f, :index3, JR.int32(JR.lget(f, :index) - 1))
-        JR.lset(f, :index4, JR.int32(JR.lget(f, :index2) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index4) > 0) end, fn -> JR.lpostinc(f, :index4, -1) end, fn ->
-            JR.lpostinc(f, :index3, -1)
-            if ((JR.lget(f, :index3) < 0) || (JR.lget(f, :index4) < 0)) do
+        JR.lset(f, :index3, JR.int32(p_index - 1))
+        (jloop_n72065 = fn jloop_n72065, l_index4 ->
+          if (l_index4 > 0) do
+            JR.lpostinc(f, :index3, -1, :int32)
+            if ((JR.lget(f, :index3) < 0) || (l_index4 < 0)) do
                 throw({:jreturn, nil})
             end
-            if ((JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index3)), JR.lget(f, :index4)) != 14) || (JR.aget(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index3)), JR.lget(f, :index4)) != 0)) do
+            if ((JR.aget(JR.aget(p_mapArray, JR.lget(f, :index3)), l_index4) != 14) || (JR.aget(JR.aget(p_mapData, JR.lget(f, :index3)), l_index4) != 0)) do
                 if ((JR.lget(f, :countX) > 10) && (JR.lget(f, :countY) > 10)) do
-                    JR.lset(f, :index5, JR.int32(JR.lget(f, :index3) + 1))
-                    JR.jfor(fn -> (JR.lget(f, :index5) < JR.int32(JR.lget(f, :index) - 1)) end, fn -> JR.lpostinc(f, :index5, 1) end, fn ->
-                        JR.lset(f, :index6, JR.int32(JR.lget(f, :index4) + 1))
-                        JR.jfor(fn -> (JR.lget(f, :index6) < JR.int32(JR.lget(f, :index2) - 1)) end, fn -> JR.lpostinc(f, :index6, 1) end, fn ->
-                            if ((JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index5)), JR.lget(f, :index6)) != 14) || (JR.aget(JR.aget(JR.lget(f, :mapData), JR.lget(f, :index5)), JR.lget(f, :index6)) != 0)) do
+                    (jloop_n72285 = fn jloop_n72285, l_index5 ->
+                      if (l_index5 < JR.int32(p_index - 1)) do
+                        (jloop_n72293 = fn jloop_n72293, l_index6 ->
+                          if (l_index6 < JR.int32(p_index2 - 1)) do
+                            if ((JR.aget(JR.aget(p_mapArray, l_index5), l_index6) != 14) || (JR.aget(JR.aget(p_mapData, l_index5), l_index6) != 0)) do
                                 throw({:jreturn, nil})
                             end
-                        end)
-                    end)
-                    JR.lset(f, :x, JR.int32(JR.lget(f, :index) - (div(JR.lget(f, :countX), 2))))
-                    JR.lset(f, :y, JR.int32(JR.lget(f, :index2) - (div(JR.lget(f, :countY), 2))))
-                    if ((((JR.lget(f, :x) >= 0) && (JR.lget(f, :y) >= 0)) && (JR.lget(f, :x) < JR.alength(JR.lget(f, :mapData)))) && (JR.lget(f, :y) < JR.alength(JR.aget(JR.lget(f, :mapData), 0)))) do
+                            jloop_n72293.(jloop_n72293, JR.int32(l_index6 + 1))
+                          end
+                        end
+                        jloop_n72293.(jloop_n72293, JR.int32(l_index4 + 1)))
+                        jloop_n72285.(jloop_n72285, JR.int32(l_index5 + 1))
+                      end
+                    end
+                    jloop_n72285.(jloop_n72285, JR.int32(JR.lget(f, :index3) + 1)))
+                    l_x = JR.int32(p_index - (div(JR.lget(f, :countX), 2)))
+                    l_y = JR.int32(p_index2 - (div(JR.lget(f, :countY), 2)))
+                    if ((((l_x >= 0) && (l_y >= 0)) && (l_x < JR.alength(p_mapData))) && (l_y < JR.alength(JR.aget(p_mapData, 0)))) do
                         nil
                     end
                 end
                 throw({:jreturn, nil})
             end
-            JR.lpostinc(f, :countY, 1)
-            JR.lpostinc(f, :countX, 1)
-        end)
+            JR.lpostinc(f, :countY, 1, :int32)
+            JR.lpostinc(f, :countX, 1, :int32)
+            jloop_n72065.(jloop_n72065, JR.int32(l_index4 - 1))
+          end
+        end
+        jloop_n72065.(jloop_n72065, JR.int32(p_index2 - 1)))
     end)
   end
 

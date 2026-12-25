@@ -16,6 +16,7 @@
 defmodule AnimationInterfaceFactoryInterfaceComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -51,7 +52,7 @@ defmodule AnimationInterfaceFactoryInterfaceComposite do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
+        JR.rput(this, :animationInterfaceFactoryInterfaceArray, p_basicAnimationInterfaceFactoryInterfaceArray)
     end)
   end
 

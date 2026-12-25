@@ -1,208 +1,296 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.canvas
-% import java.util.HashMap
-% import org.allbinary.animation.vector.VectorCenterGenerator
-% import org.allbinary.dom.DomHelper
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.GraphicsStrings
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel
-% import org.allbinary.graphics.j2me.workarea.tools.GraphicItemFactory
-% import org.allbinary.graphics.j2me.workarea.tools.GraphicItemInterface
-% import org.allbinary.graphics.j2me.workarea.tools.LinesGraphicItem
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.util.BasicArrayList
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas
 
--module('CanvasDom').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule CanvasDom do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'FRAME'}, "frame"),
-    put({?MODULE, 'ROTATE'}, "rotate"),
-    put({?MODULE, 'SIZE'}, "size"),
-    put({?MODULE, 'X'}, "X"),
-    put({?MODULE, 'Y'}, "Y"),
-    put({?MODULE, 'ZOOM'}, "zoom"),
-    put({?MODULE, 'GRID'}, "grid"),
-    put({?MODULE, 'ENABLED'}, "enabled"),
-    put({?MODULE, 'POSSIBLE'}, "possible"),
-    put({?MODULE, 'GRAPHICITEMS'}, "graphicItems"),
-    put({?MODULE, 'REAL_SIZE'}, "realSize"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, graphicsStrings}, 'GraphicsStrings':getInstance()),
-    put({This, graphicItemHashMap}, undefined),
-    put({This, angle}, 0.0),
-    put({This, dimension}, undefined),
-    put({This, grid}, undefined),
-    ok.
+  def jparam_type(:jm_setDimension), do: IntegerDimension
+  def jparam_type(_), do: nil
 
+def jstatic_FRAME(), do: "frame"
+  def jstatic_set_FRAME(value), do: JR.static_put(__MODULE__, :FRAME, value)
+def jstatic_ROTATE(), do: "rotate"
+  def jstatic_set_ROTATE(value), do: JR.static_put(__MODULE__, :ROTATE, value)
+def jstatic_SIZE(), do: "size"
+  def jstatic_set_SIZE(value), do: JR.static_put(__MODULE__, :SIZE, value)
+def jstatic_X(), do: "X"
+  def jstatic_set_X(value), do: JR.static_put(__MODULE__, :X, value)
+def jstatic_Y(), do: "Y"
+  def jstatic_set_Y(value), do: JR.static_put(__MODULE__, :Y, value)
+def jstatic_ZOOM(), do: "zoom"
+  def jstatic_set_ZOOM(value), do: JR.static_put(__MODULE__, :ZOOM, value)
+def jstatic_GRID(), do: "grid"
+  def jstatic_set_GRID(value), do: JR.static_put(__MODULE__, :GRID, value)
+def jstatic_ENABLED(), do: "enabled"
+  def jstatic_set_ENABLED(value), do: JR.static_put(__MODULE__, :ENABLED, value)
+def jstatic_POSSIBLE(), do: "possible"
+  def jstatic_set_POSSIBLE(value), do: JR.static_put(__MODULE__, :POSSIBLE, value)
+def jstatic_GRAPHICITEMS(), do: "graphicItems"
+  def jstatic_set_GRAPHICITEMS(value), do: JR.static_put(__MODULE__, :GRAPHICITEMS, value)
+def jstatic_REAL_SIZE(), do: "realSize"
+  def jstatic_set_REAL_SIZE(value), do: JR.static_put(__MODULE__, :REAL_SIZE, value)
 
-new(CanvasNode) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CanvasNode),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :graphicsStrings, nil)
+    JR.put(this, :graphicItemHashMap, nil)
+    JR.put(this, :angle, 0.0)
+    JR.put(this, :dimension, nil)
+    JR.put(this, :grid, nil)
+    nil
+  end
 
-'$init'(This, CanvasNode) ->
-    init_fields(This),
-        put({This, grid}, 'Grid':new()),
-        put({get({This, grid}), grid}, (fun(Target_N66683) -> (get({Target_N66683, '$class'})):createXY(Target_N66683, 0, 0) end)('PointFactory':getInstance())),
-        put({This, dimension}, 'IntegerDimension':new(0, 0)),
-        Name = (get({CanvasNode, '$class'})):getNodeName(CanvasNode),
-        case ((get({Name, '$class'})):compareTo(Name, get({'CanvasDom', 'FRAME'})) =:= 0) of
-            true ->
-            put({This, graphicItemHashMap}, (fun(Target_N66919) -> (get({Target_N66919, '$class'})):createHashMap(Target_N66919) end)('StdUtil':getInstance())),
-            AngleNode = (fun(Target_N66956) -> (get({Target_N66956, '$class'})):searchNodeList(Target_N66956, get({?MODULE, 'ROTATE'}), (get({CanvasNode, '$class'})):getChildNodes(CanvasNode)) end)('DomHelper':getInstance()),
-            AngleTextNode = (get({AngleNode, '$class'})):getFirstChild(AngleNode),
-            Angle = (fun(Target_N67080) -> (get({Target_N67080, '$class'})):doubleValue(Target_N67080) end)((get({AngleTextNode, '$class'})):getNodeValue(AngleTextNode)),
-            (get({This, '$class'})):setAngle(This, Angle),
-            SizeNode = (fun(Target_N67168) -> (get({Target_N67168, '$class'})):searchNodeList(Target_N67168, get({?MODULE, 'SIZE'}), (get({CanvasNode, '$class'})):getChildNodes(CanvasNode)) end)('DomHelper':getInstance()),
-            XNode = (fun(Target_N67249) -> (get({Target_N67249, '$class'})):searchNodeList(Target_N67249, get({?MODULE, 'X'}), (get({SizeNode, '$class'})):getChildNodes(SizeNode)) end)('DomHelper':getInstance()),
-            XTextNode = (get({XNode, '$class'})):getFirstChild(XNode),
-            X = (fun(Target_N67373) -> (get({Target_N67373, '$class'})):intValue(Target_N67373) end)((get({XTextNode, '$class'})):getNodeValue(XTextNode)),
-            YNode = (fun(Target_N67435) -> (get({Target_N67435, '$class'})):searchNodeList(Target_N67435, get({?MODULE, 'Y'}), (get({SizeNode, '$class'})):getChildNodes(SizeNode)) end)('DomHelper':getInstance()),
-            YTextNode = (get({YNode, '$class'})):getFirstChild(YNode),
-            Y = (fun(Target_N67559) -> (get({Target_N67559, '$class'})):intValue(Target_N67559) end)((get({YTextNode, '$class'})):getNodeValue(YTextNode)),
-            (get({This, '$class'})):setWorkArea(This, X, Y),
-            ZoomNode = (fun(Target_N67655) -> (get({Target_N67655, '$class'})):searchNodeList(Target_N67655, get({?MODULE, 'ZOOM'}), (get({CanvasNode, '$class'})):getChildNodes(CanvasNode)) end)('DomHelper':getInstance()),
-            ZoomTextNode = (get({ZoomNode, '$class'})):getFirstChild(ZoomNode),
-            (get({get({This, grid}), '$class'})):setZoom(get({This, grid}), (fun(Target_N67791) -> (get({Target_N67791, '$class'})):intValue(Target_N67791) end)((get({ZoomTextNode, '$class'})):getNodeValue(ZoomTextNode))),
-            GridNode = (fun(Target_N67844) -> (get({Target_N67844, '$class'})):searchNodeList(Target_N67844, get({?MODULE, 'GRID'}), (get({CanvasNode, '$class'})):getChildNodes(CanvasNode)) end)('DomHelper':getInstance()),
-            GridSizeNode = (fun(Target_N67925) -> (get({Target_N67925, '$class'})):searchNodeList(Target_N67925, get({?MODULE, 'SIZE'}), (get({GridNode, '$class'})):getChildNodes(GridNode)) end)('DomHelper':getInstance()),
-            GridXNode = (fun(Target_N68006) -> (get({Target_N68006, '$class'})):searchNodeList(Target_N68006, get({?MODULE, 'X'}), (get({GridSizeNode, '$class'})):getChildNodes(GridSizeNode)) end)('DomHelper':getInstance()),
-            GridXTextNode = (get({GridXNode, '$class'})):getFirstChild(GridXNode),
-            GridX = (fun(Target_N68130) -> (get({Target_N68130, '$class'})):intValue(Target_N68130) end)((get({GridXTextNode, '$class'})):getNodeValue(GridXTextNode)),
-            GridYNode = (fun(Target_N68192) -> (get({Target_N68192, '$class'})):searchNodeList(Target_N68192, get({?MODULE, 'Y'}), (get({GridSizeNode, '$class'})):getChildNodes(GridSizeNode)) end)('DomHelper':getInstance()),
-            GridYTextNode = (get({GridYNode, '$class'})):getFirstChild(GridYNode),
-            GridY = (fun(Target_N68316) -> (get({Target_N68316, '$class'})):intValue(Target_N68316) end)((get({GridYTextNode, '$class'})):getNodeValue(GridYTextNode)),
-            (get({This, '$class'})):setGrid(This, GridX, GridY),
-            EnableNode = (fun(Target_N68412) -> (get({Target_N68412, '$class'})):searchNodeList(Target_N68412, get({?MODULE, 'ENABLED'}), (get({GridNode, '$class'})):getChildNodes(GridNode)) end)('DomHelper':getInstance()),
-            EnableTextNode = (get({EnableNode, '$class'})):getFirstChild(EnableNode),
-            (get({get({This, grid}), '$class'})):showGrid(get({This, grid}), (fun(Target_N68548) -> (get({Target_N68548, '$class'})):booleanValue(Target_N68548) end)((get({EnableTextNode, '$class'})):getNodeValue(EnableTextNode))),
-            PossibleNode = (fun(Target_N68601) -> (get({Target_N68601, '$class'})):searchNodeList(Target_N68601, get({?MODULE, 'POSSIBLE'}), (get({GridNode, '$class'})):getChildNodes(GridNode)) end)('DomHelper':getInstance()),
-            PossibleTextNode = (get({PossibleNode, '$class'})):getFirstChild(PossibleNode),
-            put({get({This, grid}), isGridPossible}, (fun(Target_N68740) -> (get({Target_N68740, '$class'})):booleanValue(Target_N68740) end)((get({PossibleTextNode, '$class'})):getNodeValue(PossibleTextNode))),
-            GraphicItemNodeList = (fun(Target_N68792) -> (get({Target_N68792, '$class'})):getChildrenWithoutTextNodes(Target_N68792, get({?MODULE, 'GRAPHICITEMS'}), (get({CanvasNode, '$class'})):getChildNodes(CanvasNode)) end)('DomHelper':getInstance()),
-            case (GraphicItemNodeList =/= undefined) of
-                true ->
-                put({This, graphicItemHashMap}, (fun(Target_N68904) -> (get({Target_N68904, '$class'})):getInstance(Target_N68904, GraphicItemNodeList) end)('GraphicItemFactory':getInstance()));
-                false -> ok
-            end;
-            false ->
-            erlang:error({'Exception', lists:concat(["Frame Element Not Found but Found: ", Name])})
-        end
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :graphicsStrings, GraphicsStrings.jm_getInstance())
+        
+        
+        
+        
+    nil
+  end
 
 
-getAngle(This) ->
-        get({This, angle}).
+  def jnew(p_canvasNode) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_canvasNode)
+    this
+  end
 
-getGraphicItemHashMap(This) ->
-        get({This, graphicItemHashMap}).
+  def jinit(this, p_canvasNode) do
+    cond do
+      JR.instance_of(p_canvasNode, Node) -> jctor_N74056(this, p_canvasNode)
+      true -> jctor_N76435(this, p_canvasNode)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N74056, [Node]}, {:jctor_N76435, [CanvasJPanel]}]
 
-setAngle(This, Angle) when is_number(Angle) ->
-        put({This, angle}, Angle).
 
-% throws Exception
-setWorkArea(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({This, '$class'})):setDimension(This, 'IntegerDimension':new(X, Y)).
-
-% throws Exception
-setGrid(This, GridX, GridY) when is_integer(GridX), is_integer(GridY) ->
-        put({get({This, grid}), grid}, (fun(Target_N69555) -> (get({Target_N69555, '$class'})):createXY(Target_N69555, GridX, GridY) end)('PointFactory':getInstance())).
-
-getPointNode(This, Point, PointName) when (is_list(PointName) orelse PointName =:= undefined) ->
-        Document = 'WorkAreaJPanel':getDocument(),
-        PointNode = (get({Document, '$class'})):createElement(Document, PointName),
-        XNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'X'})),
-        XTextNode = (get({Document, '$class'})):createTextNode(Document, allbinary_java:to_string((get({Point, '$class'})):getX(Point))),
-        (get({XNode, '$class'})):appendChild(XNode, XTextNode),
-        YNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'Y'})),
-        YTextNode = (get({Document, '$class'})):createTextNode(Document, allbinary_java:to_string((get({Point, '$class'})):getY(Point))),
-        (get({YNode, '$class'})):appendChild(YNode, YTextNode),
-        (get({PointNode, '$class'})):appendChild(PointNode, XNode),
-        (get({PointNode, '$class'})):appendChild(PointNode, YNode),
-        PointNode.
-
-% throws Exception
-toDom(This) ->
-        Document = 'WorkAreaJPanel':getDocument(),
-        FrameNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'FRAME'})),
-        AngleNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'ROTATE'})),
-        AngleTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N70561) -> (get({Target_N70561, '$class'})):toString(Target_N70561) end)((get({This, '$class'})):getAngle(This))),
-        (get({AngleNode, '$class'})):appendChild(AngleNode, AngleTextNode),
-        SizeNode = (get({This, '$class'})):getPointNode(This, (fun(Target_N70679) -> (get({Target_N70679, '$class'})):createXY(Target_N70679, (fun(Target_N70704) -> (get({Target_N70704, '$class'})):getWidth(Target_N70704) end)((get({This, '$class'})):getDimension(This)), (fun(Target_N70723) -> (get({Target_N70723, '$class'})):getHeight(Target_N70723) end)((get({This, '$class'})):getDimension(This))) end)('PointFactory':getInstance()), get({?MODULE, 'SIZE'})),
-        ZoomNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'ZOOM'})),
-        ZoomTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N70882) -> (get({Target_N70882, '$class'})):toString(Target_N70882) end)((fun(Target_N70902) -> (get({Target_N70902, '$class'})):getZoom(Target_N70902) end)((get({This, '$class'})):getGrid(This)))),
-        (get({ZoomNode, '$class'})):appendChild(ZoomNode, ZoomTextNode),
-        GridNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'GRID'})),
-        GridSizeNode = (get({This, '$class'})):getPointNode(This, get({(get({This, '$class'})):getGrid(This), grid}), get({?MODULE, 'SIZE'})),
-        (get({GridNode, '$class'})):appendChild(GridNode, GridSizeNode),
-        EnableNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'ENABLED'})),
-        EnableTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N71265) -> (get({Target_N71265, '$class'})):toString(Target_N71265) end)((fun(Target_N71285) -> (get({Target_N71285, '$class'})):isGridOn(Target_N71285) end)((get({This, '$class'})):getGrid(This)))),
-        (get({EnableNode, '$class'})):appendChild(EnableNode, EnableTextNode),
-        (get({GridNode, '$class'})):appendChild(GridNode, EnableNode),
-        PossibleNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'POSSIBLE'})),
-        PossibleTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N71496) -> (get({Target_N71496, '$class'})):toString(Target_N71496) end)((fun(Target_N71516) -> (get({Target_N71516, '$class'})):isGridPossible(Target_N71516) end)((get({This, '$class'})):getGrid(This)))),
-        (get({PossibleNode, '$class'})):appendChild(PossibleNode, PossibleTextNode),
-        (get({GridNode, '$class'})):appendChild(GridNode, PossibleNode),
-        RealSizeNode = (get({Document, '$class'})):createElement(Document, get({'CanvasDom', 'REAL_SIZE'})),
-        VectorCenterGenerator = 'VectorCenterGenerator':new(),
-        (get({VectorCenterGenerator, '$class'})):calculate(VectorCenterGenerator, (get({This, '$class'})):getGraphicItemHashMap(This)),
-        WidthNode = (get({Document, '$class'})):createElement(Document, get({get({This, graphicsStrings}), 'WIDTH'})),
-        WidthTextNode = (get({Document, '$class'})):createTextNode(Document, allbinary_java:to_string((get({VectorCenterGenerator, '$class'})):getWidth(VectorCenterGenerator))),
-        (get({WidthNode, '$class'})):appendChild(WidthNode, WidthTextNode),
-        (get({RealSizeNode, '$class'})):appendChild(RealSizeNode, WidthNode),
-        HeightNode = (get({Document, '$class'})):createElement(Document, get({get({This, graphicsStrings}), 'HEIGHT'})),
-        HeightTextNode = (get({Document, '$class'})):createTextNode(Document, allbinary_java:to_string((get({VectorCenterGenerator, '$class'})):getHeight(VectorCenterGenerator))),
-        (get({HeightNode, '$class'})):appendChild(HeightNode, HeightTextNode),
-        (get({RealSizeNode, '$class'})):appendChild(RealSizeNode, HeightNode),
-        (get({FrameNode, '$class'})):appendChild(FrameNode, AngleNode),
-        (get({FrameNode, '$class'})):appendChild(FrameNode, SizeNode),
-        (get({FrameNode, '$class'})):appendChild(FrameNode, ZoomNode),
-        (get({FrameNode, '$class'})):appendChild(FrameNode, GridNode),
-        (get({FrameNode, '$class'})):appendChild(FrameNode, RealSizeNode),
-        GraphicItemNode = (get({Document, '$class'})):createElement(Document, get({?MODULE, 'GRAPHICITEMS'})),
-        GraphicItemArray = (fun(Target_N72472) -> (get({Target_N72472, '$class'})):toArray(Target_N72472) end)((fun(Target_N72479) -> (get({Target_N72479, '$class'})):keySet(Target_N72479) end)((get({This, '$class'})):getGraphicItemHashMap(This))),
-        Size = array:size(GraphicItemArray),
-        lists:foreach(fun(Index) ->
-            Item = (get({get({This, graphicItemHashMap}), '$class'})):get(get({This, graphicItemHashMap}), array:get(Index, GraphicItemArray)),
-            case ((get({Item, '$class'})):getName(Item) =:= 'LinesGraphicItem':getStaticName()) of
-                true ->
-                case (get({Item, '$class'})):isValid(Item) of
-                    true ->
-                    (get({GraphicItemNode, '$class'})):appendChild(GraphicItemNode, (get({Item, '$class'})):toDom(Item, This));
-                    false -> ok
-                end;
-                false -> ok
+  def jctor_N74056(this, p_canvasNode) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :grid, Grid.jnew())
+        JR.rput(JR.get(this, :grid), :grid, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [0, 0]))
+        JR.rput(this, :dimension, IntegerDimension.jnew(0, 0))
+        l_name = JR.call(p_canvasNode, :jm_getNodeName, [])
+        if (JR.call(l_name, :jm_compareTo, [CanvasDom.jstatic_FRAME()]) == 0) do
+            JR.rput(this, :graphicItemHashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+            l_angleNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_ROTATE(), JR.call(p_canvasNode, :jm_getChildNodes, [])])
+            l_angleTextNode = JR.call(l_angleNode, :jm_getFirstChild, [])
+            l_angle = JR.call(JR.call(l_angleTextNode, :jm_getNodeValue, []), :jm_doubleValue, [])
+            JR.call(this, :jm_setAngle, [l_angle])
+            l_sizeNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_SIZE(), JR.call(p_canvasNode, :jm_getChildNodes, [])])
+            l_xNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_X(), JR.call(l_sizeNode, :jm_getChildNodes, [])])
+            l_xTextNode = JR.call(l_xNode, :jm_getFirstChild, [])
+            l_x = JR.call(JR.call(l_xTextNode, :jm_getNodeValue, []), :jm_intValue, [])
+            l_yNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_Y(), JR.call(l_sizeNode, :jm_getChildNodes, [])])
+            l_yTextNode = JR.call(l_yNode, :jm_getFirstChild, [])
+            l_y = JR.call(JR.call(l_yTextNode, :jm_getNodeValue, []), :jm_intValue, [])
+            JR.call(this, :jm_setWorkArea, [l_x, l_y])
+            l_zoomNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_ZOOM(), JR.call(p_canvasNode, :jm_getChildNodes, [])])
+            l_zoomTextNode = JR.call(l_zoomNode, :jm_getFirstChild, [])
+            JR.call(JR.get(this, :grid), :jm_setZoom, [JR.call(JR.call(l_zoomTextNode, :jm_getNodeValue, []), :jm_intValue, [])])
+            l_gridNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_GRID(), JR.call(p_canvasNode, :jm_getChildNodes, [])])
+            l_gridSizeNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_SIZE(), JR.call(l_gridNode, :jm_getChildNodes, [])])
+            l_gridXNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_X(), JR.call(l_gridSizeNode, :jm_getChildNodes, [])])
+            l_gridXTextNode = JR.call(l_gridXNode, :jm_getFirstChild, [])
+            l_gridX = JR.call(JR.call(l_gridXTextNode, :jm_getNodeValue, []), :jm_intValue, [])
+            l_gridYNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_Y(), JR.call(l_gridSizeNode, :jm_getChildNodes, [])])
+            l_gridYTextNode = JR.call(l_gridYNode, :jm_getFirstChild, [])
+            l_gridY = JR.call(JR.call(l_gridYTextNode, :jm_getNodeValue, []), :jm_intValue, [])
+            JR.call(this, :jm_setGrid, [l_gridX, l_gridY])
+            l_enableNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_ENABLED(), JR.call(l_gridNode, :jm_getChildNodes, [])])
+            l_enableTextNode = JR.call(l_enableNode, :jm_getFirstChild, [])
+            JR.call(JR.get(this, :grid), :jm_showGrid, [JR.call(JR.call(l_enableTextNode, :jm_getNodeValue, []), :jm_booleanValue, [])])
+            l_possibleNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [CanvasDom.jstatic_POSSIBLE(), JR.call(l_gridNode, :jm_getChildNodes, [])])
+            l_possibleTextNode = JR.call(l_possibleNode, :jm_getFirstChild, [])
+            JR.put(JR.get(this, :grid), :isGridPossible, JR.call(JR.call(l_possibleTextNode, :jm_getNodeValue, []), :jm_booleanValue, []))
+            l_graphicItemNodeList = JR.call(DomHelper.jm_getInstance(), :jm_getChildrenWithoutTextNodes, [CanvasDom.jstatic_GRAPHICITEMS(), JR.call(p_canvasNode, :jm_getChildNodes, [])])
+            if (l_graphicItemNodeList != nil) do
+                JR.rput(this, :graphicItemHashMap, JR.call(GraphicItemFactory.jm_getInstance(), :jm_getInstance, [l_graphicItemNodeList]))
             end
-        end, lists:seq(0, Size - 1)),
-        (get({FrameNode, '$class'})):appendChild(FrameNode, GraphicItemNode),
-        FrameNode.
+        else
+            throw({:jexception, JR.exception("Exception", "Frame Element Not Found but Found: " <> JR.str(l_name))})
+        end
+    end)
+  end
 
-getDimension(This) ->
-        get({This, dimension}).
+  def jctor_N76435(this, p_canvasJPanel) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :angle, JR.call(p_canvasJPanel, :jm_getAngle, []))
+        JR.rput(this, :graphicItemHashMap, JR.call(p_canvasJPanel, :jm_getGraphicItemHashMap, []))
+        JR.rput(this, :dimension, JR.call(p_canvasJPanel, :jm_getCanvasDimension, []))
+        JR.rput(this, :grid, Grid.jnew(JR.call(p_canvasJPanel, :jm_getGrid, [])))
+        JR.put(this, :angle, JR.call(p_canvasJPanel, :jm_getAngle, []))
+    end)
+  end
 
-setDimension(This, Dimension) ->
-        put({This, dimension}, Dimension).
 
-getGrid(This) ->
-        get({This, grid}).
+
+  def jm_getAngle(this) do
+    _ = this
+    JR.get(this, :angle)
+  end
+
+
+  def jm_getGraphicItemHashMap(this) do
+    _ = this
+    JR.get(this, :graphicItemHashMap)
+  end
+
+
+  def jm_setAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :angle, p_angle)
+    end)
+  end
+
+
+  def jm_setWorkArea(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setDimension, [IntegerDimension.jnew(p_x, p_y)])
+    end)
+  end
+
+
+  def jm_setGrid(this, p_gridX, p_gridY) when is_integer(p_gridX) and is_integer(p_gridY) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(JR.get(this, :grid), :grid, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [p_gridX, p_gridY]))
+    end)
+  end
+
+
+  def jm_getPointNode(this, p_point, p_pointName) when (is_binary(p_pointName) or is_nil(p_pointName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_document = WorkAreaJPanel.jm_getDocument()
+        l_pointNode = JR.call(l_document, :jm_createElement, [p_pointName])
+        l_xNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_X()])
+        l_xTextNode = JR.call(l_document, :jm_createTextNode, [JR.str(JR.call(p_point, :jm_getX, []))])
+        JR.call(l_xNode, :jm_appendChild, [l_xTextNode])
+        l_yNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_Y()])
+        l_yTextNode = JR.call(l_document, :jm_createTextNode, [JR.str(JR.call(p_point, :jm_getY, []))])
+        JR.call(l_yNode, :jm_appendChild, [l_yTextNode])
+        JR.call(l_pointNode, :jm_appendChild, [l_xNode])
+        JR.call(l_pointNode, :jm_appendChild, [l_yNode])
+        throw({:jreturn, l_pointNode})
+    end)
+  end
+
+
+  def jm_toDom(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_document = WorkAreaJPanel.jm_getDocument()
+        l_frameNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_FRAME()])
+        l_angleNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_ROTATE()])
+        l_angleTextNode = JR.call(l_document, :jm_createTextNode, [JR.call(JR.call(this, :jm_getAngle, []), :jm_toString, [])])
+        JR.call(l_angleNode, :jm_appendChild, [l_angleTextNode])
+        l_sizeNode = __MODULE__.jm_getPointNode(this, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(JR.call(this, :jm_getDimension, []), :jm_getWidth, []), JR.call(JR.call(this, :jm_getDimension, []), :jm_getHeight, [])]), CanvasDom.jstatic_SIZE())
+        l_zoomNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_ZOOM()])
+        l_zoomTextNode = JR.call(l_document, :jm_createTextNode, [JR.call(JR.call(JR.call(this, :jm_getGrid, []), :jm_getZoom, []), :jm_toString, [])])
+        JR.call(l_zoomNode, :jm_appendChild, [l_zoomTextNode])
+        l_gridNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_GRID()])
+        l_gridSizeNode = __MODULE__.jm_getPointNode(this, JR.get(JR.call(this, :jm_getGrid, []), :grid), CanvasDom.jstatic_SIZE())
+        JR.call(l_gridNode, :jm_appendChild, [l_gridSizeNode])
+        l_enableNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_ENABLED()])
+        l_enableTextNode = JR.call(l_document, :jm_createTextNode, [JR.call(JR.call(JR.call(this, :jm_getGrid, []), :jm_isGridOn, []), :jm_toString, [])])
+        JR.call(l_enableNode, :jm_appendChild, [l_enableTextNode])
+        JR.call(l_gridNode, :jm_appendChild, [l_enableNode])
+        l_possibleNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_POSSIBLE()])
+        l_possibleTextNode = JR.call(l_document, :jm_createTextNode, [JR.call(JR.call(JR.call(this, :jm_getGrid, []), :jm_isGridPossible, []), :jm_toString, [])])
+        JR.call(l_possibleNode, :jm_appendChild, [l_possibleTextNode])
+        JR.call(l_gridNode, :jm_appendChild, [l_possibleNode])
+        l_realSizeNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_REAL_SIZE()])
+        l_vectorCenterGenerator = VectorCenterGenerator.jnew()
+        JR.call(l_vectorCenterGenerator, :jm_calculate, [JR.call(this, :jm_getGraphicItemHashMap, [])])
+        l_widthNode = JR.call(l_document, :jm_createElement, [JR.get(JR.get(this, :graphicsStrings), :WIDTH)])
+        l_widthTextNode = JR.call(l_document, :jm_createTextNode, [JR.str(JR.call(l_vectorCenterGenerator, :jm_getWidth, []))])
+        JR.call(l_widthNode, :jm_appendChild, [l_widthTextNode])
+        JR.call(l_realSizeNode, :jm_appendChild, [l_widthNode])
+        l_heightNode = JR.call(l_document, :jm_createElement, [JR.get(JR.get(this, :graphicsStrings), :HEIGHT)])
+        l_heightTextNode = JR.call(l_document, :jm_createTextNode, [JR.str(JR.call(l_vectorCenterGenerator, :jm_getHeight, []))])
+        JR.call(l_heightNode, :jm_appendChild, [l_heightTextNode])
+        JR.call(l_realSizeNode, :jm_appendChild, [l_heightNode])
+        JR.call(l_frameNode, :jm_appendChild, [l_angleNode])
+        JR.call(l_frameNode, :jm_appendChild, [l_sizeNode])
+        JR.call(l_frameNode, :jm_appendChild, [l_zoomNode])
+        JR.call(l_frameNode, :jm_appendChild, [l_gridNode])
+        JR.call(l_frameNode, :jm_appendChild, [l_realSizeNode])
+        l_graphicItemNode = JR.call(l_document, :jm_createElement, [CanvasDom.jstatic_GRAPHICITEMS()])
+        l_graphicItemArray = JR.call(JR.call(JR.call(this, :jm_getGraphicItemHashMap, []), :jm_keySet, []), :jm_toArray, [])
+        l_size = JR.alength(l_graphicItemArray)
+        (jloop_n79957 = fn jloop_n79957, l_index ->
+          if (l_index < l_size) do
+            l_item = JR.call(JR.get(this, :graphicItemHashMap), :jm_get, [JR.aget(l_graphicItemArray, l_index)])
+            if (JR.call(l_item, :jm_getName, []) == LinesGraphicItem.jm_getStaticName()) do
+                if JR.call(l_item, :jm_isValid, []) do
+                    JR.call(l_graphicItemNode, :jm_appendChild, [JR.call(l_item, :jm_toDom, [this])])
+                end
+            end
+            jloop_n79957.(jloop_n79957, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n79957.(jloop_n79957, 0))
+        JR.call(l_frameNode, :jm_appendChild, [l_graphicItemNode])
+        throw({:jreturn, l_frameNode})
+    end)
+  end
+
+
+  def jm_getDimension(this) do
+    _ = this
+    JR.get(this, :dimension)
+  end
+
+
+  def jm_setDimension(this, p_dimension) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :dimension, p_dimension)
+    end)
+  end
+
+
+  def jm_getGrid(this) do
+    _ = this
+    JR.get(this, :grid)
+  end
+end
+
 

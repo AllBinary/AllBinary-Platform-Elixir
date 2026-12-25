@@ -16,6 +16,7 @@
 defmodule HorizontaRotationManeuverAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jinterfaces(), do: [ArtificialIntelligenceTransitionInterface]
   def jstatic_method?(_, _), do: false
@@ -38,7 +39,7 @@ defmodule HorizontaRotationManeuverAI do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(10, J.Integer.jstatic_MAX_VALUE()))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(10, J.Integer.jstatic_MAX_VALUE()))
         JR.put(this, :currentSpeedDivisor, 5)
         
         
@@ -60,10 +61,10 @@ defmodule HorizontaRotationManeuverAI do
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         HorizontaRotationManeuverAI.jinitfields(this)
         l_rotationAnimationInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        JR.put(this, :rotationAnimationInterface, JR.call(l_rotationAnimationInterfaceCompositeInterface, :jm_getRotationAnimationInterface, []))
+        JR.rput(this, :rotationAnimationInterface, JR.call(l_rotationAnimationInterfaceCompositeInterface, :jm_getRotationAnimationInterface, []))
         l_velocityInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        JR.put(this, :baseVelocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
-        JR.put(this, :velocityInterface, JR.get(this, :baseVelocityInterface))
+        JR.rput(this, :baseVelocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
+        JR.rput(this, :velocityInterface, JR.get(this, :baseVelocityInterface))
         l_rotationAnimationInterface = JR.get(this, :rotationAnimationInterface)
         l_angleIncrementInfo = JR.call(JR.call(l_rotationAnimationInterface, :jm_getAngleInfoP, []), :jm_getAngleIncrementInfo, [])
         JR.call(l_rotationAnimationInterfaceCompositeInterface, :jm_setFrame, [JR.call(JR.get(l_angleIncrementInfo, :RIGHT_FRAME), :jm_intValue, [])])
@@ -93,12 +94,12 @@ defmodule HorizontaRotationManeuverAI do
         l_angleIncrementInfo = JR.call(JR.call(l_rotationAnimationInterface, :jm_getAngleInfoP, []), :jm_getAngleIncrementInfo, [])
         l_frame = JR.call(JR.get(this, :rotationAnimationInterface), :jm_getFrame, [])
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        if (((JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.call(l_ownerLayerInterface, :jm_getWidth, [])) <= 0) && (l_frame == JR.call(JR.get(l_angleIncrementInfo, :LEFT_FRAME), :jm_intValue, []))) do
+        if ((JR.int32(JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.call(l_ownerLayerInterface, :jm_getWidth, [])) <= 0) && (l_frame == JR.call(JR.get(l_angleIncrementInfo, :LEFT_FRAME), :jm_intValue, []))) do
             JR.call(this, :jm_reverse, [])
             __MODULE__.jm_drop(this)
         end
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
-        if ((JR.add(JR.call(l_ownerLayerInterface, :jm_getX2, []), JR.call(l_ownerLayerInterface, :jm_getWidth, [])) > JR.call(l_displayInfo, :jm_getLastWidth, [])) && (l_frame == JR.call(JR.get(l_angleIncrementInfo, :RIGHT_FRAME), :jm_intValue, []))) do
+        if ((JR.int32(JR.call(l_ownerLayerInterface, :jm_getX2, []) + JR.call(l_ownerLayerInterface, :jm_getWidth, [])) > JR.call(l_displayInfo, :jm_getLastWidth, [])) && (l_frame == JR.call(JR.get(l_angleIncrementInfo, :RIGHT_FRAME), :jm_intValue, []))) do
             JR.call(this, :jm_reverse, [])
             __MODULE__.jm_accelerate(this)
             __MODULE__.jm_drop(this)
@@ -106,7 +107,7 @@ defmodule HorizontaRotationManeuverAI do
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
         if ((rem(l_index, JR.get(this, :currentSpeedDivisor)) == 0) && (rem(l_index, 2) == 0)) do
             JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_UP()])
-            JR.call(JR.get(this, :velocityInterface), :jm_limitMaxXYVelocity, [JR.divide(JR.call(JR.get(this, :velocityInterface), :jm_getMaxForwardVelocity, []), JR.get(this, :currentSpeedDivisor))])
+            JR.call(JR.get(this, :velocityInterface), :jm_limitMaxXYVelocity, [JR.idiv(JR.call(JR.get(this, :velocityInterface), :jm_getMaxForwardVelocity, []), JR.get(this, :currentSpeedDivisor))])
         end
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
         if (l_frame == JR.call(JR.get(l_angleIncrementInfo, :LEFT_FRAME), :jm_intValue, [])) do
@@ -148,7 +149,7 @@ defmodule HorizontaRotationManeuverAI do
       _ = this
       _ = nil
         if (JR.get(this, :currentSpeedDivisor) > 1) do
-            JR.postinc(this, :currentSpeedDivisor, -1)
+            JR.postinc(this, :currentSpeedDivisor, -1, :int32)
         end
     end)
   end
@@ -162,10 +163,10 @@ defmodule HorizontaRotationManeuverAI do
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         JR.lset(f, :y, JR.call(l_ownerLayerInterface, :jm_getYP, []))
-        if (JR.add(JR.call(l_ownerLayerInterface, :jm_getY2, []), JR.call(l_ownerLayerInterface, :jm_getHeight, [])) > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
+        if (JR.int32(JR.call(l_ownerLayerInterface, :jm_getY2, []) + JR.call(l_ownerLayerInterface, :jm_getHeight, [])) > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
             JR.lset(f, :y, 0)
         else
-            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.add(JR.call(l_ownerLayerInterface, :jm_getHeight, []), 1)))
+            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.int32(JR.call(l_ownerLayerInterface, :jm_getHeight, []) + 1)))
         end
         JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.call(l_ownerLayerInterface, :jm_getXP, []), JR.lget(f, :y), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
     end)

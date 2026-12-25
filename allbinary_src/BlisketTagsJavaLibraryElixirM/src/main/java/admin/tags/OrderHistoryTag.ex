@@ -1,102 +1,151 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.lang.reflect.Method
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.JspTagException
-% import admin.taghelpers.OrderHistoryHelperFactory
-% import admin.taghelpers.OrderHistoryRequestHelperFactory
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.LicensingException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('OrderHistoryTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OrderHistoryTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TableTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, status}, undefined),
-    ok.
+  def jparam_type(:jm_setStatus), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :status, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'TableTag':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'OrderHistoryHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'OrderHistoryRequestHelperFactory':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value).
 
-% throws LicensingException
-setOrderStatus(This) ->
-        try
-        try
-            Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
-            AnyType = (fun(Target_N66179) -> (get({Target_N66179, '$class'})):getInstance(Target_N66179, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('OrderHistoryRequestHelperFactory':new()),
-            case (get({This, status}) =:= undefined) of
-                true ->
-                put({local, helperClass}, get({AnyType, '$class'})),
-                put({local, method}, (get({get({local, helperClass}), '$class'})):getMethod(get({local, helperClass}), "setOrderStatus", undefined)),
-                put({local, result}, (get({get({local, method}), '$class'})):invoke(get({local, method}), AnyType, undefined)),
-                throw({'$return', get({local, result})});
-                false ->
-                put({local, helperClass}, get({AnyType, '$class'})),
-                MethodParams = array:from_list([get({get({This, status}), '$class'})]),
-                put({local, method}, (get({get({local, helperClass}), '$class'})):getMethod(get({local, helperClass}), "setOrderStatus", MethodParams)),
-                MethodArgs = array:from_list([get({This, status})]),
-                put({local, result}, (get({get({local, method}), '$class'})):invoke(get({local, method}), AnyType, MethodArgs)),
-                throw({'$return', get({local, result})})
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TableTag.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setTagHelperFactory, [OrderHistoryHelperFactory.jnew()])
+        JR.call(this, :jm_setTagRequestHelperFactory, [OrderHistoryRequestHelperFactory.jnew()])
+    end)
+  end
+
+
+  def jm_setStatus(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :status, p_value)
+    end)
+  end
+
+  def jm_setStatus(this, a1), do: JR.scall(TableTag, :jm_setStatus, [this, a1])
+
+
+  def jm_setOrderStatus(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_request = JR.call(JR.get(this, :pageContext), :jm_getRequest, [])
+            l_anyType = JR.call(OrderHistoryRequestHelperFactory.jnew(), :jm_getInstance, [JR.call(this, :jm_getPropertiesHashMap, []), JR.get(this, :pageContext)])
+            if (JR.get(this, :status) == nil) do
+                JR.lset(f, :helperClass, JR.class_name(l_anyType))
+                JR.lset(f, :method, JR.call(JR.lget(f, :helperClass), :jm_getMethod, ["setOrderStatus", nil]))
+                JR.lset(f, :result, JR.call(JR.lget(f, :method), :jm_invoke, [l_anyType, nil]))
+                throw({:jreturn, JR.lget(f, :result)})
+            else
+                JR.lset(f, :helperClass, JR.class_name(l_anyType))
+                l_methodParams = JR.afrom([JR.class_name(JR.get(this, :status))])
+                JR.lset(f, :method, JR.call(JR.lget(f, :helperClass), :jm_getMethod, ["setOrderStatus", l_methodParams]))
+                l_methodArgs = JR.afrom([JR.get(this, :status)])
+                JR.lset(f, :result, JR.call(JR.lget(f, :method), :jm_invoke, [l_anyType, l_methodArgs]))
+                throw({:jreturn, JR.lget(f, :result)})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to set Order Status"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setOrderStatus()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case (get({This, '$class'})):isEnabled(This) of
-                true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                    true ->
-                    (fun(Target_N67195) -> (get({Target_N67195, '$class'})):put(Target_N67195, get({'OrderHistoryData', 'STATUS'}), get({This, status})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                    case ((fun(Target_N67252) -> (get({Target_N67252, '$class'})):compareTo(Target_N67252, get({'OrderHistoryData', 'SETSTATUS'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                        true ->
-                        (get({This, '$class'})):setOrderStatus(This);
-                        false ->
-                        throw({'$return', 'TableTag':doStartTag(This)})
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            get({'OrderHistoryTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'OrderHistoryTag', 'SKIP_BODY'})
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(this, :jm_isEnabled, []) do
+                if (JR.call(this, :jm_getCommand, []) != nil) do
+                    JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_put, [OrderHistoryData.jstatic_STATUS(), JR.get(this, :status)])
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [OrderHistoryData.jstatic_SETSTATUS()]) == 0) do
+                        __MODULE__.jm_setOrderStatus(this)
+                    else
+                        throw({:jreturn, JR.scall(TableTag, :jm_doStartTag, [this])})
+                    end
+                end
+            end
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

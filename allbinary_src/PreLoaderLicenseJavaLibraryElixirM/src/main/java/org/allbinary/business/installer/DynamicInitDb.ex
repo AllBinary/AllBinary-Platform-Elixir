@@ -1,51 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.installer
-% import org.allbinary.business.init.db.DatabaseConnectionInfoInterface
-% import org.allbinary.business.init.db.InitDbHelperFactory
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.LicensingException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
--module('DynamicInitDb').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#Warning you must have sql root access
+defmodule DynamicInitDb do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InitDb', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: InitDb
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(AbeClientInformation) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, AbeClientInformation) ->
-    'InitDb':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new(AbeClientInformation, DatabaseConnectionInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, DatabaseConnectionInfoInterface),
-    This.
 
-'$init'(This, AbeClientInformation, DatabaseConnectionInfoInterface) ->
-    'InitDb':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setHelper(This, 'InitDbHelperFactory':getInstance(AbeClientInformation, DatabaseConnectionInfoInterface)).
+  def jnew(p_abeClientInformation) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InitDb.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setHelper, [InitDbHelperFactory.jm_getInstance(p_abeClientInformation)])
+    end)
+  end
+
+
+  def jnew(p_abeClientInformation, p_databaseConnectionInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_databaseConnectionInfoInterface)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InitDb.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setHelper, [InitDbHelperFactory.jm_getInstance(p_abeClientInformation, p_databaseConnectionInfoInterface)])
+    end)
+  end
+end
+
 

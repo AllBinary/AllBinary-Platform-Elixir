@@ -16,6 +16,7 @@
 defmodule GeographicMapInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -69,9 +70,6 @@ defmodule GeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :currentCellPositionArray, p_currentCellPositionArray)
-      JR.lset(f, :cellPositionArray, p_cellPositionArray)
       throw({:jexception, JR.exception("AbstractMethodError", "getCellPositionsAt")})
     end)
   end
@@ -82,8 +80,6 @@ defmodule GeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "getCellPositionAtXY")})
     end)
   end
@@ -94,8 +90,6 @@ defmodule GeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "getCellPositionAtXYNoThrow")})
     end)
   end
@@ -106,7 +100,6 @@ defmodule GeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cellTypeId, p_cellTypeId)
       throw({:jexception, JR.exception("AbstractMethodError", "getCellTypeFromMapCellTypeInt")})
     end)
   end
@@ -117,8 +110,6 @@ defmodule GeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "getCellTypeAtXY")})
     end)
   end
@@ -129,7 +120,6 @@ defmodule GeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "getCellTypeAt")})
     end)
   end

@@ -1,108 +1,161 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationBehaviorFactory
-% import org.allbinary.game.configuration.GameConfigurationCentral
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.graphics.opengles.OpenGLFeatureFactory
-% import org.allbinary.logic.math.PrimitiveIntUtil
-% import org.allbinary.media.image.ImageCopyUtil
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.math.AngleInfo
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('AllBinaryAndroidImageRotationAnimationFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AllBinaryAndroidImageRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseImageAnimationFactory', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BaseImageAnimationFactory
+  def jstatic_method?(:jm_createFactory, 4), do: true
+  def jstatic_method?(:jm_createFactoryA, 5), do: true
+  def jstatic_method?(:jm_createFactoryU, 2), do: true
+  def jstatic_method?(:jm_createFactoryDXYU, 4), do: true
+  def jstatic_method?(:jm_createFactoryADXY, 8), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, angleIncrement}, 0),
-    put({This, resizeCanvasForRotation}, false),
-    ok.
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-createFactory(Image, Width, Height, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height) ->
-        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N65956) -> (get({Target_N65956, '$class'})):getGameControlFidelity(Target_N65956) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :angleIncrement, 0)
+    JR.put(this, :resizeCanvasForRotation, false)
+    nil
+  end
 
-% throws Exception
-createFactoryA(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement) ->
-        'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, false).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-% throws Exception
-createFactoryU(Image, AnimationBehaviorFactory) ->
-        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66462) -> (get({Target_N66462, '$class'})):getGameControlFidelity(Target_N66462) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, (-(((get({Image, '$class'})):getWidth(Image) bsr 2))), (-(((get({Image, '$class'})):getHeight(Image) bsr 2)))),
-        AndroidImageRotationAnimationFactory.
 
-% throws Exception
-createFactoryDXYU(Image, Dx, Dy, AnimationBehaviorFactory) when is_integer(Dx), is_integer(Dy) ->
-        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, (get({Image, '$class'})):getWidth(Image), (get({Image, '$class'})):getHeight(Image), trunc(((get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}) / (fun(Target_N66831) -> (get({Target_N66831, '$class'})):getGameControlFidelity(Target_N66831) end)('GameConfigurationCentral':getInstance())))), AnimationBehaviorFactory, false),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
-        AndroidImageRotationAnimationFactory.
+  def jm_createFactory(p_image, p_width, p_height, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) do
+    AllBinaryAndroidImageRotationAnimationFactory.jnew(p_image, p_width, p_height, JR.int16((JR.idiv(JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))), p_animationBehaviorFactory, false)
+  end
 
-% throws Exception
-createFactoryADXY(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-        AndroidImageRotationAnimationFactory = 'AllBinaryAndroidImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
-        (get({AndroidImageRotationAnimationFactory, '$class'})):init(AndroidImageRotationAnimationFactory, Dx, Dy),
-        AndroidImageRotationAnimationFactory.
+  def jm_createFactory(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createFactory, [a1, a2, a3, a4])
 
-init(This, Dx, Dy) when is_integer(Dx), is_integer(Dy) ->
-        put({get({This, animationFactoryInitializationVisitor}), dx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), dy}, Dy),
-        put({get({This, animationFactoryInitializationVisitor}), originalDx}, Dx),
-        put({get({This, animationFactoryInitializationVisitor}), originalDy}, Dy).
 
-new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
-    This.
+  def jm_createFactoryA(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) do
+    AllBinaryAndroidImageRotationAnimationFactory.jnew(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, false)
+  end
 
-'$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-        'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory),
-        init_fields(This),
-        put({This, angleIncrement}, AngleIncrement),
-        put({This, resizeCanvasForRotation}, ResizeCanvasForRotation).
+  def jm_createFactoryA(a1, a2, a3, a4, a5), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryA, [a1, a2, a3, a4, a5])
 
-% throws Exception
-getCanvasImage(This) ->
-        try
-        Features = 'Features':getInstance(),
-        case (get({This, resizeCanvasForRotation}) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
-            true ->
-            throw({'$return', (fun(Target_N68154) -> (get({Target_N68154, '$class'})):createImageScale(Target_N68154, (get({This, '$class'})):getImage(This), 1.44, false) end)('ImageCopyUtil':getInstance())});
-            false ->
-            throw({'$return', (get({This, '$class'})):getImage(This)})
+
+  def jm_createFactoryU(p_image, p_animationBehaviorFactory) do
+    JR.method(fn ->
+      _ = nil
+        l_androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.jnew(p_image, JR.call(p_image, :jm_getWidth, []), JR.call(p_image, :jm_getHeight, []), JR.int16((JR.idiv(JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))), p_animationBehaviorFactory, false)
+        JR.call(l_androidImageRotationAnimationFactory, :jm_init, [JR.int32(-(Bitwise.bsr(JR.call(p_image, :jm_getWidth, []), 2))), JR.int32(-(Bitwise.bsr(JR.call(p_image, :jm_getHeight, []), 2)))])
+        throw({:jreturn, l_androidImageRotationAnimationFactory})
+    end)
+  end
+
+
+  def jm_createFactoryDXYU(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = nil
+        l_androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.jnew(p_image, JR.call(p_image, :jm_getWidth, []), JR.call(p_image, :jm_getHeight, []), JR.int16((JR.idiv(JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))), p_animationBehaviorFactory, false)
+        JR.call(l_androidImageRotationAnimationFactory, :jm_init, [p_dx, p_dy])
+        throw({:jreturn, l_androidImageRotationAnimationFactory})
+    end)
+  end
+
+  def jm_createFactoryDXYU(a1, a2, a3, a4), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryDXYU, [a1, a2, a3, a4])
+
+
+  def jm_createFactoryADXY(p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) and is_integer(p_angleIncrement) and is_boolean(p_resizeCanvasForRotation) do
+    JR.method(fn ->
+      _ = nil
+        l_androidImageRotationAnimationFactory = AllBinaryAndroidImageRotationAnimationFactory.jnew(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation)
+        JR.call(l_androidImageRotationAnimationFactory, :jm_init, [p_dx, p_dy])
+        throw({:jreturn, l_androidImageRotationAnimationFactory})
+    end)
+  end
+
+  def jm_createFactoryADXY(a1, a2, a3, a4, a5, a6, a7, a8), do: JR.scall(BaseImageAnimationFactory, :jm_createFactoryADXY, [a1, a2, a3, a4, a5, a6, a7, a8])
+
+
+  def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, p_dx)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, p_dy)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :originalDx, p_dx)
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :originalDy, p_dy)
+    end)
+  end
+
+  def jm_init(this, a1, a2), do: JR.scall(BaseImageAnimationFactory, :jm_init, [this, a1, a2])
+
+
+  def jnew(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) and is_boolean(p_resizeCanvasForRotation) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation)
+    this
+  end
+
+  def jinit(this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) and is_boolean(p_resizeCanvasForRotation) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BaseImageAnimationFactory.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_width, p_height, 0, 0, p_animationBehaviorFactory)
+        AllBinaryAndroidImageRotationAnimationFactory.jinitfields(this)
+        JR.put(this, :angleIncrement, p_angleIncrement)
+        JR.put(this, :resizeCanvasForRotation, p_resizeCanvasForRotation)
+    end)
+  end
+
+
+  def jm_getCanvasImage(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_features = Features.jm_getInstance()
+        if (JR.get(this, :resizeCanvasForRotation) && !JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
+            throw({:jreturn, JR.call(ImageCopyUtil.jm_getInstance(), :jm_createImageScale, [JR.call(this, :jm_getImage, []), JR.f32(1.44), false])})
+        else
+            throw({:jreturn, JR.call(this, :jm_getImage, [])})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        try
-        CanvasImage = (get({This, '$class'})):getCanvasImage(This),
-        ScaledImage = (get({get({This, animationFactoryImageScaleUtil}), '$class'})):createImage(get({This, animationFactoryImageScaleUtil}), CanvasImage, get({get({This, animationFactoryInitializationVisitor}), width}), get({get({This, animationFactoryInitializationVisitor}), height}), get({get({This, scaleProperties}), scaleWidth}), get({get({This, scaleProperties}), scaleHeight})),
-        CopyOfScaledImage = (fun(Target_N68448) -> (get({Target_N68448, '$class'})):createImage(Target_N68448, ScaledImage) end)('ImageCopyUtil':getInstance()),
-        case ((get({get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (get({get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
-            true ->
-            (get({get({This, animationFactoryImageScaleUtil}), '$class'})):processAdjust(get({This, animationFactoryImageScaleUtil}), This),
-            throw({'$return', 'AllBinaryAdjustedAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), get({get({This, animationFactoryInitializationVisitor}), dx}), get({get({This, animationFactoryInitializationVisitor}), dy}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))});
-            false ->
-            throw({'$return', 'AllBinaryFlickerAndroidImageRotationAnimation':new(ScaledImage, CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrement})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_canvasImage = __MODULE__.jm_getCanvasImage(this)
+        l_scaledImage = JR.call(JR.get(this, :animationFactoryImageScaleUtil), :jm_createImage, [l_canvasImage, JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)])
+        l_copyOfScaledImage = JR.call(ImageCopyUtil.jm_getInstance(), :jm_createImage, [l_scaledImage])
+        if ((JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) != 0) || (JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy) != 0)) do
+            JR.call(JR.get(this, :animationFactoryImageScaleUtil), :jm_processAdjust, [this])
+            throw({:jreturn, AllBinaryAdjustedAndroidImageRotationAnimation.jnew(l_scaledImage, l_copyOfScaledImage, AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+        else
+            throw({:jreturn, AllBinaryFlickerAndroidImageRotationAnimation.jnew(l_scaledImage, l_copyOfScaledImage, AngleInfo.jm_getInstance(JR.get(this, :angleIncrement)), JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
+end
+
 

@@ -1,31 +1,60 @@
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.crypt
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt
 
--module('SuperCrypt').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule SuperCrypt do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'KEYMAX'}, 0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_encrypt), do: String
+  def jparam_type(:jm_decrypt), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_KEYMAX(), do: JR.static_get(__MODULE__, :KEYMAX, fn -> 0 end)
+  def jstatic_set_KEYMAX(value), do: JR.static_put(__MODULE__, :KEYMAX, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(Key) when is_integer(Key) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Key),
-    This.
+  def jnew(p_key) when is_integer(p_key) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_key)
+    this
+  end
 
-'$init'(This, Key) when is_integer(Key) ->
-    init_fields(This),
-        ok.
+  def jinit(this, p_key) when is_integer(p_key) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-encrypt(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        undefined.
 
-decrypt(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        undefined.
+  def jm_encrypt(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    _ = this
+    nil
+  end
+
+
+  def jm_decrypt(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    _ = this
+    nil
+  end
+end
+
 

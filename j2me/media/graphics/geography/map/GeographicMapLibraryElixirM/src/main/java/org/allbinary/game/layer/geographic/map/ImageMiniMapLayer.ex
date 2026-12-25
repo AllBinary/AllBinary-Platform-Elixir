@@ -16,6 +16,7 @@
 defmodule ImageMiniMapLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MiniMapLayer
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule ImageMiniMapLayer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :image, NullImage.jstatic_NULL_IMAGE())
+        JR.rput(this, :image, NullImage.jstatic_NULL_IMAGE())
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
   end
@@ -50,9 +51,7 @@ defmodule ImageMiniMapLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        MiniMapLayer.jinit(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :viewPosition))
+        MiniMapLayer.jinit(this, p_geographicMapInterface, p_viewPosition)
         ImageMiniMapLayer.jinitfields(this)
     end)
   end
@@ -61,11 +60,10 @@ defmodule ImageMiniMapLayer do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :aWidth, JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getWidth, []))
-        JR.lset(f, :aHeight, JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getHeight, []))
-        JR.put(this, :image, PaintableToImageUtil.jm_getImage(JR.get(this, :allBinaryTiledLayer), JR.lget(f, :aWidth), JR.lget(f, :aHeight)))
+      _ = nil
+        l_aWidth = JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getWidth, [])
+        l_aHeight = JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getHeight, [])
+        JR.rput(this, :image, PaintableToImageUtil.jm_getImage(JR.get(this, :allBinaryTiledLayer), l_aWidth, l_aHeight))
     end)
   end
 
@@ -73,11 +71,9 @@ defmodule ImageMiniMapLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_drawImage, [JR.get(this, :image), JR.get(this, :x), JR.get(this, :y), JR.get(this, :anchor)])
-        JR.call(this, :jm_paintDots, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(p_graphics, :jm_drawImage, [JR.get(this, :image), JR.get(this, :x), JR.get(this, :y), JR.get(this, :anchor)])
+        JR.call(this, :jm_paintDots, [p_graphics])
     end)
   end
 end

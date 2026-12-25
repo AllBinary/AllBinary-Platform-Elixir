@@ -16,22 +16,33 @@
 defmodule WeaponProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SimpleWeaponProperties
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_setSpeed), do: BasicDecimal
   def jparam_type(_), do: nil
 
-def jstatic_NULL_WEAPON_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_WEAPON_PROPERTIES, fn -> WeaponProperties.jnew(0, 0, 0, 0, JR.int16(0)) end)
+def jstatic_NULL_WEAPON_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_WEAPON_PROPERTIES, fn -> nil end)
   def jstatic_set_NULL_WEAPON_PROPERTIES(value), do: JR.static_put(__MODULE__, :NULL_WEAPON_PROPERTIES, value)
 def jstatic_messageSent(), do: JR.static_get(__MODULE__, :messageSent, fn -> false end)
   def jstatic_set_messageSent(value), do: JR.static_put(__MODULE__, :messageSent, value)
-def jstatic_DAMAGE(), do: JR.static_get(__MODULE__, :DAMAGE, fn -> "Damage: " end)
+def jstatic_DAMAGE(), do: "Damage: "
   def jstatic_set_DAMAGE(value), do: JR.static_put(__MODULE__, :DAMAGE, value)
-def jstatic_RANGE(), do: JR.static_get(__MODULE__, :RANGE, fn -> "Range: " end)
+def jstatic_RANGE(), do: "Range: "
   def jstatic_set_RANGE(value), do: JR.static_put(__MODULE__, :RANGE, value)
-def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " end)
+def jstatic_RELOAD(), do: "Reload: "
   def jstatic_set_RELOAD(value), do: JR.static_put(__MODULE__, :RELOAD, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_WEAPON_PROPERTIES, fn -> jstatic_set_NULL_WEAPON_PROPERTIES(WeaponProperties.jnew(0, 0, 0, 0, JR.int16(0))) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -49,7 +60,7 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
     _ = this
         
         
-        JR.put(this, :speed, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
+        JR.rput(this, :speed, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
         JR.put(this, :MAX, 10240)
         JR.put(this, :ZERO, 0)
     nil
@@ -80,9 +91,9 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
         JR.call(this, :jm_setDissipation, [p_dissipation])
         JR.call(this, :jm_setSpeed, [BasicDecimal.jnew(p_speed)])
         if (p_dissipation != JR.get(this, :ZERO)) do
-            l_unscaledDamage = (JR.call(JR.get(this, :speed), :jm_getUnscaled, []) * p_damage)
-            l_scaledDissipation = (p_dissipation * JR.call(JR.get(this, :speed), :jm_getScaledFactorValue, []))
-            l_value = (div(l_unscaledDamage, l_scaledDissipation))
+            l_unscaledDamage = JR.int64(JR.call(JR.get(this, :speed), :jm_getUnscaled, []) * p_damage)
+            l_scaledDissipation = JR.int32(JR.int32(p_dissipation) * JR.call(JR.get(this, :speed), :jm_getScaledFactorValue, []))
+            l_value = (JR.ldiv(l_unscaledDamage, l_scaledDissipation))
             JR.call(this, :jm_setRange, [div(JR.int32((JR.int64(l_value * 9))), 10)])
         end
     end)
@@ -133,14 +144,14 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :speed, p_speed)
+        JR.rput(this, :speed, p_speed)
     end)
   end
 
 
   def jm_getDamageI(this, p_range) when is_integer(p_range) do
     _ = this
-    (JR.call(this, :jm_getDamage, []) - (JR.divide(((JR.call(this, :jm_getDissipation, []) * p_range)), JR.call(JR.get(this, :speed), :jm_getScaled, []))))
+    JR.int32(JR.call(this, :jm_getDamage, []) - (JR.idiv((JR.int32(JR.int32(JR.call(this, :jm_getDissipation, [])) * p_range)), JR.call(JR.get(this, :speed), :jm_getScaled, []))))
   end
 
   def jm_getDamageI(this, a1), do: JR.scall(SimpleWeaponProperties, :jm_getDamageI, [this, a1])
@@ -154,11 +165,11 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
         JR.lset(f, :index, 0)
         l_stringArray = JR.anew(3, nil)
         l_stringBuffer = StringMaker.jnew()
-        JR.aset(l_stringArray, JR.lpostinc(f, :index, 1), JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_DAMAGE()]), :jm_appendint, [JR.int32(JR.call(this, :jm_getDamage, []))]), :jm_toString, []))
+        JR.aset(l_stringArray, JR.lpostinc(f, :index, 1, :int32), JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_DAMAGE()]), :jm_appendint, [JR.call(this, :jm_getDamage, [])]), :jm_toString, []))
         JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
-        JR.aset(l_stringArray, JR.lpostinc(f, :index, 1), JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RANGE()]), :jm_appendint, [JR.int32(JR.call(this, :jm_getRange, []))]), :jm_toString, []))
+        JR.aset(l_stringArray, JR.lpostinc(f, :index, 1, :int32), JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RANGE()]), :jm_appendint, [JR.call(this, :jm_getRange, [])]), :jm_toString, []))
         JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
-        JR.aset(l_stringArray, JR.lpostinc(f, :index, 1), JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RELOAD()]), :jm_appendlong, [JR.call(this, :jm_getReloadTime, [])]), :jm_toString, []))
+        JR.aset(l_stringArray, JR.lpostinc(f, :index, 1, :int32), JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RELOAD()]), :jm_appendlong, [JR.call(this, :jm_getReloadTime, [])]), :jm_toString, []))
         throw({:jreturn, l_stringArray})
     end)
   end
@@ -169,9 +180,9 @@ def jstatic_RELOAD(), do: JR.static_get(__MODULE__, :RELOAD, fn -> "Reload: " en
       _ = this
       _ = nil
         l_stringBuffer = StringMaker.jnew()
-        JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_DAMAGE()]), :jm_appendint, [JR.int32(JR.call(this, :jm_getDamage, []))])
+        JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_DAMAGE()]), :jm_appendint, [JR.call(this, :jm_getDamage, [])])
         JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-        JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RANGE()]), :jm_appendint, [JR.int32(JR.call(this, :jm_getRange, []))])
+        JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RANGE()]), :jm_appendint, [JR.call(this, :jm_getRange, [])])
         JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
         JR.call(JR.call(l_stringBuffer, :jm_append, [WeaponProperties.jstatic_RELOAD()]), :jm_appendlong, [JR.call(this, :jm_getReloadTime, [])])
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})

@@ -1,61 +1,115 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.debug
-% import android.os.Debug
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.debug
 
--module('AndroidDebug').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DebugInterface
+defmodule AndroidDebug do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, startTime}, get({'Long', 'MAX_VALUE'})),
-    put({This, running}, false),
-    put({This, bufferSize}, ((32 * 1024) * 1024)),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DebugInterface]
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-start(This) ->
-        (get({This, '$class'})):setStartTime(This, erlang:system_time(millisecond)),
-        'Debug':startMethodTracing("trace", get({This, bufferSize})),
-        (get({This, '$class'})):setRunning(This, true).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :startTime, 0)
+    JR.put(this, :running, false)
+    JR.put(this, :bufferSize, 0)
+    nil
+  end
 
-stop(This) ->
-        put({This, startTime}, get({'Long', 'MAX_VALUE'})),
-        'Debug':stopMethodTracing(),
-        (get({This, '$class'})):setRunning(This, false).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.put(this, :startTime, J.Long.jstatic_MAX_VALUE())
+        JR.put(this, :running, false)
+        JR.put(this, :bufferSize, JR.int32(JR.int32(32 * 1024) * 1024))
+    nil
+  end
 
-getMaxTime(This) ->
-        120000.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-setStartTime(This, StartTime) when is_integer(StartTime) ->
-        put({This, startTime}, StartTime).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getStartTime(This) ->
-        get({This, startTime}).
 
-setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_setStartTime(this, :os.system_time(:millisecond))
+        Debug.jm_startMethodTracing("trace", JR.get(this, :bufferSize))
+        __MODULE__.jm_setRunning(this, true)
+    end)
+  end
 
-isRunning(This) ->
-        get({This, running}).
+
+  def jm_stop(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :startTime, J.Long.jstatic_MAX_VALUE())
+        Debug.jm_stopMethodTracing()
+        __MODULE__.jm_setRunning(this, false)
+    end)
+  end
+
+
+  def jm_getMaxTime(this) do
+    _ = this
+    120000
+  end
+
+
+  def jm_setStartTime(this, p_startTime) when is_integer(p_startTime) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :startTime, p_startTime)
+    end)
+  end
+
+
+  def jm_getStartTime(this) do
+    _ = this
+    JR.get(this, :startTime)
+  end
+
+
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :running, p_running)
+    end)
+  end
+
+
+  def jm_isRunning(this) do
+    _ = this
+    JR.get(this, :running)
+  end
+end
+
 

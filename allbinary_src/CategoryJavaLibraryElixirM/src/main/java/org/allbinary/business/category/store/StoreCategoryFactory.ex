@@ -1,98 +1,144 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.store
-% import org.allbinary.business.category.Category
-% import org.allbinary.business.category.CategoryAbstractFactory
-% import org.allbinary.business.category.CategoryFactoryInterface
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.business.category.CategoryUtil
-% import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface
-% import org.allbinary.business.category.properties.root.store.RootStoreCategoryPropertiesFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.store
 
--module('StoreCategoryFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CategoryFactoryInterface
+defmodule StoreCategoryFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CategoryAbstractFactory', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CategoryAbstractFactory
+  def jinterfaces(), do: [CategoryFactoryInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, transformInfoInterface}, undefined),
-    ok.
+  def jparam_type(:jm_getRootInstance), do: AbPath
+  def jparam_type(:jm_getRootInstanceFromNode), do: Node
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :transformInfoInterface, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-    'CategoryAbstractFactory':'$init'(This),
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)");
-            false -> ok
-        end,
-        put({This, transformInfoInterface}, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-getRootInstance(This) ->
-        try
-            CategoryPropertiesFactoryInterface = 'RootStoreCategoryPropertiesFactory':new(get({This, transformInfoInterface})),
-            'Category':new(CategoryPropertiesFactoryInterface)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-getRootInstance(This, CategoryPath) ->
-        try
-            Level = 'CategoryUtil':getPathLevel(CategoryPath),
-            CategoryPropertiesFactoryInterface = 'RootStoreCategoryPropertiesFactory':new(get({This, transformInfoInterface}), CategoryPath),
-            'Category':new(CategoryPropertiesFactoryInterface, Level)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-getRootInstanceFromNode(This, Node) ->
-        try
-            CategoryPropertiesFactoryInterface = 'RootStoreCategoryPropertiesFactory':new(get({This, transformInfoInterface}), Node),
-            CategoryPath = 'AbPath':new('CategoryUtil':getNameFromNode(Node), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            Level = 'CategoryUtil':getPathLevel(CategoryPath),
-            'Category':new(CategoryPropertiesFactoryInterface, Level)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      CategoryAbstractFactory.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)"])
+        end
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+    end)
+  end
+
+
+  def jm_getRootInstance(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = RootStoreCategoryPropertiesFactory.jnew(JR.get(this, :transformInfoInterface))
+            throw({:jreturn, Category.jnew(l_categoryPropertiesFactoryInterface)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getRootInstance(this, p_categoryPath) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_level = CategoryUtil.jm_getPathLevel(p_categoryPath)
+            l_categoryPropertiesFactoryInterface = RootStoreCategoryPropertiesFactory.jnew(JR.get(this, :transformInfoInterface), p_categoryPath)
+            throw({:jreturn, Category.jnew(l_categoryPropertiesFactoryInterface, l_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getRootInstanceFromNode(this, p_node) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = RootStoreCategoryPropertiesFactory.jnew(JR.get(this, :transformInfoInterface), p_node)
+            l_categoryPath = AbPath.jnew(CategoryUtil.jm_getNameFromNode(p_node), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            l_level = CategoryUtil.jm_getPathLevel(l_categoryPath)
+            throw({:jreturn, Category.jnew(l_categoryPropertiesFactoryInterface, l_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

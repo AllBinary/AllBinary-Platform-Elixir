@@ -14,7 +14,20 @@
 # package org.allbinary.input.motion.button
 
 defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BaseResourceAnimationInterfaceFactoryInterfaceFactory
+  def jstatic_method?(:jm_createFactory, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -26,8 +39,7 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
 
   def jm_createFactory() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jreturn, TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jnew("TouchButton Animations")})
     end)
   end
@@ -43,8 +55,7 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit(this, JR.lget(f, :name), JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []), JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []), JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        BaseResourceAnimationInterfaceFactoryInterfaceFactory.jinit(this, p_name, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []), JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []), JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
         TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory.jinitfields(this)
     end)
   end
@@ -53,10 +64,8 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_init(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.call(this, :jm_initImageCache, [ImageCacheFactory.jm_getInstance(), JR.lget(f, :level)])
+      _ = nil
+        JR.call(this, :jm_initImageCache, [ImageCacheFactory.jm_getInstance(), p_level])
     end)
   end
 
@@ -66,14 +75,11 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_initImageCache(this, p_imageCache, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageCache, p_imageCache)
-      JR.lset(f, :level, p_level)
+      _ = nil
         if JR.call(this, :jm_isInitialized, []) do
             throw({:jreturn, nil})
         end
-        BaseResourceAnimationInterfaceFactoryInterfaceFactory.jm_init(this, JR.lget(f, :level))
+        JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_init, [this, p_level])
     end)
   end
 
@@ -83,14 +89,12 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_isLoadingLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.lset(f, :resourceLoadingLevelFactory, ResourceLoadingLevelFactory.jm_getInstance())
-        if (JR.lget(f, :level) == JR.call(JR.get(JR.lget(f, :resourceLoadingLevelFactory), :LOAD_TOUCH), :jm_getLevel, [])) do
+      _ = nil
+        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+        if (p_level == JR.call(JR.get(l_resourceLoadingLevelFactory, :LOAD_TOUCH), :jm_getLevel, [])) do
             throw({:jreturn, true})
         else
-            throw({:jreturn, BaseResourceAnimationInterfaceFactoryInterfaceFactory.jm_isLoadingLevel(this, JR.lget(f, :level))})
+            throw({:jreturn, JR.scall(BaseResourceAnimationInterfaceFactoryInterfaceFactory, :jm_isLoadingLevel, [this, p_level])})
         end
     end)
   end
@@ -101,8 +105,7 @@ defmodule TouchButtonResourceAnimationInterfaceFactoryInterfaceFactory do
   def jm_isFeature(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if !JR.call(Features.jm_getInstance(), :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
             throw({:jreturn, true})
         else

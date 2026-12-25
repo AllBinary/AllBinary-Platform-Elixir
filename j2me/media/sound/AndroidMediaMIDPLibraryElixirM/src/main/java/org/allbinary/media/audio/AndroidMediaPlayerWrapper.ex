@@ -1,160 +1,292 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio
-% import javax.microedition.media.MediaException
-% import javax.microedition.media.Player
-% import javax.microedition.media.PlayerListener
-% import android.media.MediaPlayer
-% import org.allbinary.android.NullAndroidCanvas
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--module('AndroidMediaPlayerWrapper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AndroidMediaPlayerWrapper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicPlayer', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicPlayer
+  def jstatic_method?(:jm_createPlayerWrapper, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'}, 'AndroidMediaPlayerWrapper':createPlayerWrapper()),
-    ok.
+  def jparam_type(:jm_addPlayerListener), do: PlayerListener
+  def jparam_type(:jm_removePlayerListener), do: PlayerListener
+  def jparam_type(:jm_update), do: String
+  def jparam_type(:jm_setMediaPlayer), do: MediaPlayer
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, mediaPlayer}, get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})),
-    ok.
+def jstatic_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(), do: JR.static_get(__MODULE__, :NULL_ANDROID_MEDIA_PLAYER_WRAPPER, fn -> nil end)
+  def jstatic_set_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(value), do: JR.static_put(__MODULE__, :NULL_ANDROID_MEDIA_PLAYER_WRAPPER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_ANDROID_MEDIA_PLAYER_WRAPPER, fn -> jstatic_set_NULL_ANDROID_MEDIA_PLAYER_WRAPPER(AndroidMediaPlayerWrapper.jm_createPlayerWrapper()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :mediaPlayer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :mediaPlayer, NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER())
+    nil
+  end
 
 
-createPlayerWrapper() ->
-        try
-            'AndroidMediaPlayerWrapper':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error({'RuntimeException'})
-        end.
-
-new(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Resource),
-    This.
-
-'$init'(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-    'BasicPlayer':'$init'(This),
-    init_fields(This),
-        try
-            case (Resource =:= get({'StringUtil':getInstance(), 'EMPTY_STRING'})) of
-                true ->
-                ok;
-                false ->
-                ResourceUtil = 'ResourceUtil':getInstance(),
-                MediaPlayer = 'MediaPlayer':create((get({ResourceUtil, '$class'})):getContext(ResourceUtil), (fun(Target_N66315) -> (get({Target_N66315, '$class'})):intValue(Target_N66315) end)((get({ResourceUtil, '$class'})):getResourceId(ResourceUtil, Resource))),
-                case (MediaPlayer =:= undefined) of
-                    true ->
-                    erlang:error({'Exception', (fun(Target_N66408) -> (get({Target_N66408, '$class'})):toString(Target_N66408) end)((fun(Target_N66415) -> (get({Target_N66415, '$class'})):append(Target_N66415, (fun(Target_N66485) -> (get({Target_N66485, '$class'})):toString(Target_N66485) end)((get({ResourceUtil, '$class'})):getResourceId(ResourceUtil, Resource))) end)((fun(Target_N66422) -> (get({Target_N66422, '$class'})):append(Target_N66422, " with id: ") end)((fun(Target_N66429) -> (get({Target_N66429, '$class'})):append(Target_N66429, Resource) end)((fun(Target_N66436) -> (get({Target_N66436, '$class'})):append(Target_N66436, "Failed to create media player for: ") end)('StringMaker':new())))))});
-                    false -> ok
-                end,
-                (get({This, '$class'})):setMediaPlayer(This, MediaPlayer),
-                (get({get({This, mediaPlayer}), '$class'})):setLooping(get({This, mediaPlayer}), false)
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), Resource]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E),
-            erlang:error(E)
-        end.
-
-setLoopCount(This, Count) when is_integer(Count) ->
-        'BasicPlayer':setLoopCount(This, Count),
-        case ((get({This, mediaPlayer}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) andalso (get({This, mediaPlayer}) =/= undefined)) of
-            true ->
-            case (Count =:= 0) of
-                true ->
-                (get({get({This, mediaPlayer}), '$class'})):setLooping(get({This, mediaPlayer}), false);
-                false ->
-                ok
-            end;
-            false -> ok
-        end.
-
-addPlayerListener(This, PlayerListener) ->
-        'BasicPlayer':addPlayerListener(This, PlayerListener).
-
-removePlayerListener(This, PlayerListener) ->
-        'BasicPlayer':removePlayerListener(This, PlayerListener).
-
-getState(This) ->
-        try
-        case (get({get({This, mediaPlayer}), '$class'})):isPlaying(get({This, mediaPlayer})) of
-            true ->
-            throw({'$return', get({'Player', 'STARTED'})});
-            false ->
-            throw({'$return', get({'Player', 'PREFETCHED'})})
+  def jm_createPlayerWrapper() do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, AndroidMediaPlayerWrapper.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.exception("RuntimeException", "")})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-close(This) ->
-        try
-            (get({get({This, mediaPlayer}), '$class'})):release(get({This, mediaPlayer})),
-            put({This, mediaPlayer}, get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CLOSE'}), E)
-        end.
 
-% throws MediaException
-start(This) ->
-        try
-            case (get({get({This, mediaPlayer}), '$class'})):isPlaying(get({This, mediaPlayer})) of
-                true ->
-                (get({get({This, mediaPlayer}), '$class'})):pause(get({This, mediaPlayer})),
-                (get({get({This, mediaPlayer}), '$class'})):seekTo(get({This, mediaPlayer}), 0);
-                false -> ok
-            end,
-            (get({get({This, mediaPlayer}), '$class'})):start(get({This, mediaPlayer})),
-            'BasicPlayer':start(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'START_METHOD_NAME'}), E)
-        end.
+  def jnew(p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_resource)
+    this
+  end
 
-% throws MediaException
-stop(This) ->
-        try
-            (get({get({This, mediaPlayer}), '$class'})):stop(get({This, mediaPlayer})),
-            (get({get({This, mediaPlayer}), '$class'})):prepare(get({This, mediaPlayer})),
-            'BasicPlayer':stop(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "stop", E)
-        end.
+  def jinit(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasicPlayer.jinit(this)
+      jinitfields(this)
+        try do
+            if (p_resource == JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) do
+                nil
+            else
+                l_resourceUtil = ResourceUtil.jm_getInstance()
+                l_mediaPlayer = MediaPlayer.jm_create(JR.call(l_resourceUtil, :jm_getContext, []), JR.call(JR.call(l_resourceUtil, :jm_getResourceId, [p_resource]), :jm_intValue, []))
+                if (l_mediaPlayer == nil) do
+                    throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Failed to create media player for: "]), :jm_append, [p_resource]), :jm_append, [" with id: "]), :jm_append, [JR.call(JR.call(l_resourceUtil, :jm_getResourceId, [p_resource]), :jm_toString, [])]), :jm_toString, []))})
+                end
+                JR.call(this, :jm_setMediaPlayer, [l_mediaPlayer])
+                JR.call(JR.get(this, :mediaPlayer), :jm_setLooping, [false])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)) <> JR.str(p_resource), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-update(This, Event) when (is_list(Event) orelse Event =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["LineEvent: ", Event]), This, get({get({This, commonStrings}), 'UPDATE'})),
-        Size = (get({get({This, listenersList}), '$class'})):size(get({This, listenersList})),
-        lists:foreach(fun(Index) ->
-            Listener = array:get(Index, get({get({This, listenersList}), objectArray})),
-            (get({Listener, '$class'})):playerUpdate(Listener, This, Event, get({'NullUtil':getInstance(), 'NULL_OBJECT'}))
-        end, lists:seq(0, Size - 1)).
 
-setVolume(This, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
-        (get({get({This, mediaPlayer}), '$class'})):setVolume(get({This, mediaPlayer}), ((float(LeftVolume)) / 100.0), ((float(RightVolume)) / 100.0)).
+  def jm_setLoopCount(this, p_count) when is_integer(p_count) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(BasicPlayer, :jm_setLoopCount, [this, p_count])
+        if ((JR.get(this, :mediaPlayer) != NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER()) && (JR.get(this, :mediaPlayer) != nil)) do
+            if (p_count == 0) do
+                JR.call(JR.get(this, :mediaPlayer), :jm_setLooping, [false])
+            else
+                nil
+            end
+        end
+    end)
+  end
 
-getDuration(This) ->
-        trunc((get({get({This, mediaPlayer}), '$class'})):getDuration(get({This, mediaPlayer}))).
+  def jm_setLoopCount(this, a1), do: JR.scall(BasicPlayer, :jm_setLoopCount, [this, a1])
 
-setMediaPlayer(This, MediaPlayer) ->
-        put({This, mediaPlayer}, MediaPlayer).
 
-getMediaPlayer(This) ->
-        get({This, mediaPlayer}).
+  def jm_addPlayerListener(this, p_playerListener) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(BasicPlayer, :jm_addPlayerListener, [this, p_playerListener])
+    end)
+  end
+
+
+  def jm_removePlayerListener(this, p_playerListener) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(BasicPlayer, :jm_removePlayerListener, [this, p_playerListener])
+    end)
+  end
+
+
+  def jm_getState(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(JR.get(this, :mediaPlayer), :jm_isPlaying, []) do
+            throw({:jreturn, Player.jstatic_STARTED()})
+        else
+            throw({:jreturn, Player.jstatic_PREFETCHED()})
+        end
+    end)
+  end
+
+
+  def jm_close(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :mediaPlayer), :jm_release, [])
+            JR.rput(this, :mediaPlayer, NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER())
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CLOSE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(JR.get(this, :mediaPlayer), :jm_isPlaying, []) do
+                JR.call(JR.get(this, :mediaPlayer), :jm_pause, [])
+                JR.call(JR.get(this, :mediaPlayer), :jm_seekTo, [0])
+            end
+            JR.call(JR.get(this, :mediaPlayer), :jm_start, [])
+            JR.scall(BasicPlayer, :jm_start, [this])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :START_METHOD_NAME), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_stop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :mediaPlayer), :jm_stop, [])
+            JR.call(JR.get(this, :mediaPlayer), :jm_prepare, [])
+            JR.scall(BasicPlayer, :jm_stop, [this])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "stop", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_update(this, p_event) when (is_binary(p_event) or is_nil(p_event)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["LineEvent: " <> JR.str(p_event), this, JR.get(JR.get(this, :commonStrings), :UPDATE)])
+        l_size = JR.call(JR.get(this, :listenersList), :jm_size, [])
+        (jloop_n75612 = fn jloop_n75612, l_index ->
+          if (l_index < l_size) do
+            l_listener = JR.aget(JR.get(JR.get(this, :listenersList), :objectArray), l_index)
+            JR.call(l_listener, :jm_playerUpdate, [this, p_event, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)])
+            jloop_n75612.(jloop_n75612, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n75612.(jloop_n75612, 0))
+    end)
+  end
+
+  def jm_update(this, a1), do: JR.scall(BasicPlayer, :jm_update, [this, a1])
+
+
+  def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :mediaPlayer), :jm_setVolume, [((JR.i2f(p_leftVolume)) / 100.0), ((JR.i2f(p_rightVolume)) / 100.0)])
+    end)
+  end
+
+  def jm_setVolume(this, a1, a2), do: JR.scall(BasicPlayer, :jm_setVolume, [this, a1, a2])
+
+
+  def jm_getDuration(this) do
+    _ = this
+    JR.call(JR.get(this, :mediaPlayer), :jm_getDuration, [])
+  end
+
+
+  def jm_setMediaPlayer(this, p_mediaPlayer) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mediaPlayer, p_mediaPlayer)
+    end)
+  end
+
+
+  def jm_getMediaPlayer(this) do
+    _ = this
+    JR.get(this, :mediaPlayer)
+  end
+end
+
 

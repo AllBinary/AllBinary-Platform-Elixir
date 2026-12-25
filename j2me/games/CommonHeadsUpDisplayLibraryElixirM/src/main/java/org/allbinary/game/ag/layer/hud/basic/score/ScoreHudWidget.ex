@@ -16,6 +16,7 @@
 defmodule ScoreHudWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: NumberStringHud
   def jstatic_method?(:jm_getInstance, 3), do: true
   def jstatic_method?(_, _), do: false
@@ -56,7 +57,7 @@ defmodule ScoreHudWidget do
       _ = f
         NumberStringHud.jinit(this, "Pts ", p_maxscore, p_location, p_direction, p_bufferZone, p_basicColor)
         ScoreHudWidget.jinitfields(this)
-        JR.put(this, :updateMaxHeight, 14)
+        JR.rput(this, :updateMaxHeight, 14)
     end)
   end
 
@@ -66,7 +67,7 @@ defmodule ScoreHudWidget do
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.put(this, :updateMaxWidth, (JR.call(l_font, :jm_getSize, []) * 5))
+        JR.rput(this, :updateMaxWidth, JR.int32(JR.call(l_font, :jm_getSize, []) * 5))
         JR.scall(NumberStringHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end

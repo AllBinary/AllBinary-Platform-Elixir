@@ -16,6 +16,7 @@
 defmodule DemoGameMidletEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule DemoGameMidletEvent do
       _ = f
         AllBinaryEventObject.jinit(this, p_anyType)
         DemoGameMidletEvent.jinitfields(this)
-        JR.put(this, :demoGameMidletState, p_demoGameMidletState)
+        JR.rput(this, :demoGameMidletState, p_demoGameMidletState)
     end)
   end
 
@@ -69,7 +70,7 @@ defmodule DemoGameMidletEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :demoGameMidletState, p_demoGameMidletState)
+        JR.rput(this, :demoGameMidletState, p_demoGameMidletState)
     end)
   end
 

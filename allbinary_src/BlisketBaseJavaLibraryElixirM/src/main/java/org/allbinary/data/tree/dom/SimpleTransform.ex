@@ -1,50 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.dom
-% import java.io.StringBufferInputStream
-% import javax.xml.transform.stream.StreamSource
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.io.AbFileLocalInputStream
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.path.AbPath
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
--module('SimpleTransform').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule SimpleTransform do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, xsltFilePath}, undefined),
-    put({This, dataFilePath}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(XsltFilePath, DataFilePath) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, XsltFilePath, DataFilePath),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :xsltFilePath, nil)
+    JR.put(this, :dataFilePath, nil)
+    nil
+  end
 
-'$init'(This, XsltFilePath, DataFilePath) ->
-    init_fields(This),
-        put({This, xsltFilePath}, XsltFilePath),
-        put({This, dataFilePath}, DataFilePath).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-% throws Exception
-transform(This) ->
-        InputStream = 'AbFileLocalInputStream':new('AbFile':createAbFileFromAbPath(get({This, xsltFilePath}))),
-        Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new('AbFile':createAbFileFromAbPath(get({This, dataFilePath})))),
-        Result = (fun(Target_N66229) -> (get({Target_N66229, '$class'})):translate(Target_N66229, 'StreamSource':new(InputStream), 'StreamSource':new('StringBufferInputStream':new('XmlDocumentHelper':toString(Document)))) end)('XslHelper':getInstance()),
-        Result.
+
+  def jnew(p_xsltFilePath, p_dataFilePath) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_xsltFilePath, p_dataFilePath)
+    this
+  end
+
+  def jinit(this, p_xsltFilePath, p_dataFilePath) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :xsltFilePath, p_xsltFilePath)
+        JR.rput(this, :dataFilePath, p_dataFilePath)
+    end)
+  end
+
+
+  def jm_transform(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_inputStream = AbFileLocalInputStream.jnew(AbFile.jm_createAbFileFromAbPath(JR.get(this, :xsltFilePath)))
+        l_document = DomDocumentHelper.jm_create(AbFileLocalInputStream.jnew(AbFile.jm_createAbFileFromAbPath(JR.get(this, :dataFilePath))))
+        l_result = JR.call(XslHelper.jm_getInstance(), :jm_translate, [StreamSource.jnew(l_inputStream), StreamSource.jnew(StringBufferInputStream.jnew(XmlDocumentHelper.jm_toString(l_document)))])
+        throw({:jreturn, l_result})
+    end)
+  end
+end
+
 

@@ -1,59 +1,88 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.event.modules.event.user
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.BasicEmail
-% import org.allbinary.logic.communication.smtp.EmailInterface
-% import org.allbinary.logic.communication.smtp.event.EmailEvent
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface
-% import org.allbinary.logic.communication.smtp.queue.EmailQueueFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event.modules.event.user
 
--module('UserEmailEventListenerModule').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UserEmailEventListenerInterface
+defmodule UserEmailEventListenerModule do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [UserEmailEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onEmailSendFailure), do: EmailEvent
+  def jparam_type(:jm_onEmailSendRequest), do: EmailEvent
+  def jparam_type(_), do: nil
 
 
-new(UserInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UserInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :userInterface, nil)
+    nil
+  end
 
-'$init'(This, UserInterface) ->
-    init_fields(This),
-        put({This, userInterface}, UserInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-onEmailSendFailure(This, EmailEvent) ->
-        To = (get({get({This, userInterface}), '$class'})):getSecondaryEmail(get({This, userInterface})),
-        Email = 'BasicEmail':new((get({EmailEvent, '$class'})):getEmailInfo(EmailEvent), To),
-        (fun(Target_N66155) -> (get({Target_N66155, '$class'})):offer(Target_N66155, (get({Email, '$class'})):getEmail(Email)) end)('EmailQueueFactory':getInstance()).
 
-% throws Exception
-onEmailSendRequest(This, EmailEvent) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Add Email To Que For Sending: ", (get({EmailEvent, '$class'})):toString(EmailEvent)]), This, "onEmailSendRequest");
-            false -> ok
-        end,
-        To = (get({get({This, userInterface}), '$class'})):getMainEmail(get({This, userInterface})),
-        Email = 'BasicEmail':new((get({EmailEvent, '$class'})):getEmailInfo(EmailEvent), To),
-        (fun(Target_N66618) -> (get({Target_N66618, '$class'})):offer(Target_N66618, (get({Email, '$class'})):getEmail(Email)) end)('EmailQueueFactory':getInstance()).
+  def jnew(p_userInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_userInterface)
+    this
+  end
+
+  def jinit(this, p_userInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userInterface, p_userInterface)
+    end)
+  end
+
+
+  def jm_onEmailSendFailure(this, p_emailEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_to = JR.call(JR.get(this, :userInterface), :jm_getSecondaryEmail, [])
+        l_email = BasicEmail.jnew(JR.call(p_emailEvent, :jm_getEmailInfo, []), l_to)
+        JR.call(EmailQueueFactory.jm_getInstance(), :jm_offer, [JR.call(l_email, :jm_getEmail, [])])
+    end)
+  end
+
+
+  def jm_onEmailSendRequest(this, p_emailEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Add Email To Que For Sending: " <> JR.str(JR.call(p_emailEvent, :jm_toString, [])), this, "onEmailSendRequest"])
+        end
+        l_to = JR.call(JR.get(this, :userInterface), :jm_getMainEmail, [])
+        l_email = BasicEmail.jnew(JR.call(p_emailEvent, :jm_getEmailInfo, []), l_to)
+        JR.call(EmailQueueFactory.jm_getInstance(), :jm_offer, [JR.call(l_email, :jm_getEmail, [])])
+    end)
+  end
+end
+
 

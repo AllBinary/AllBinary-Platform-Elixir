@@ -1,123 +1,197 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.category
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.category.Category
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.business.category.CategoryFactoryInterface
-% import org.allbinary.business.init.db.InventoryDbInitInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.category
 
--module('CategoryEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CategoryEntityInterface
+defmodule CategoryEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [CategoryEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "categories"),
-    ok.
+  def jparam_type(:jm_delete), do: String
+  def jparam_type(:jm_update), do: J.HashMap
+  def jparam_type(_), do: nil
 
 
-new(CategoryFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryFactoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :tableName, nil)
+    nil
+  end
 
-'$init'(This, CategoryFactoryInterface) ->
-        'AbSqlBean':'$init'(This, 'InventoryDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tableName, "categories")
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'InventoryDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jnew(p_categoryFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryFactoryInterface)
+    this
+  end
 
-insert(This, Category) ->
-        try
-            CategoryVector = (get({Category, '$class'})):toVector(Category),
-            Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, (get({CategoryVector, '$class'})):get(CategoryVector, 0)),
-            (get({Values, '$class'})):add(Values, (get({CategoryVector, '$class'})):get(CategoryVector, 1)),
-            'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'CategoryEntity', 'INSERT'}));
-                false -> ok
+  def jinit(this, p_categoryFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, InventoryDbInitInfo.jnew())
+        CategoryEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, InventoryDbInitInfo.jnew())
+        CategoryEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_insert(this, p_category) do
+    cond do
+      JR.instance_of(p_category, Category) -> jm_insert__LCategory_2(this, p_category)
+      true -> jm_insert__LBasicArrayList_2(this, p_category)
+    end
+  end
+
+  # Java overload insert(BasicArrayList values) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_insert__LCategory_2(this, p_category) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryVector = JR.call(p_category, :jm_toVector, [])
+            l_values = BasicArrayListD.jnew()
+            JR.call(l_values, :jm_add, [JR.call(l_categoryVector, :jm_get, [0])])
+            JR.call(l_values, :jm_add, [JR.call(l_categoryVector, :jm_get, [1])])
+            JR.scall(AbSqlBean, :jm_insert, [this, l_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(this, :INSERT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'CategoryEntity', 'INSERT'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
+                    true -> throw({:jexception, jexception})
+                end
         end
-% unreachable Java overload insert(BasicArrayList values) has the same guards as an earlier clause
-.
+    end)
+  end
 
-delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        try
-            'AbSqlBean':deleteWhere(This, get({'CategoryData':getInstance(), 'NAME'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
-                false -> ok
+  def jm_insert__LBasicArrayList_2(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+    end)
+  end
+
+
+  def jm_delete(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, JR.get(CategoryData.jm_getInstance(), :NAME), p_value])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(JR.get(this, :commonStrings), :delete)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :delete), JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-createTableStatement(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'START'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CategoryData':getInstance(), 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CategoryData':getInstance(), 'LEVEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'PRIMARY_KEY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'CategoryData':getInstance(), 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'END'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_delete(this, a1), do: JR.scall(AbSqlBean, :jm_delete, [this, a1])
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
-update(This, UpdatedValues) ->
-        'AbSqlBean':updateWhere(This, get({'CategoryData':getInstance(), 'NAME'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'CategoryData':getInstance(), 'NAME'})), UpdatedValues).
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :tableName)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CategoryData.jm_getInstance(), :NAME)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CategoryData.jm_getInstance(), :LEVEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CategoryData.jm_getInstance(), :NAME)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_update(this, p_updatedValues) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_updateWhere, [this, JR.get(CategoryData.jm_getInstance(), :NAME), JR.call(p_updatedValues, :jm_get, [JR.get(CategoryData.jm_getInstance(), :NAME)]), p_updatedValues])
+    end)
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+
+end
 
 

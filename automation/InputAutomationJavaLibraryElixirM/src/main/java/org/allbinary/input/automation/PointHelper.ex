@@ -1,43 +1,69 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation
-% import java.awt
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
--module('PointHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PointHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, two}, 2.0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getCenterPoint, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_two(), do: 2.0
+  def jstatic_set_two(value), do: JR.static_put(__MODULE__, :two, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getCenterPoint(Rectangle) ->
-        X = ((get({Rectangle, '$class'})):getX(Rectangle) + ((get({Rectangle, '$class'})):getWidth(Rectangle) / get({'PointHelper', two}))),
-        Y = ((get({Rectangle, '$class'})):getY(Rectangle) + ((get({Rectangle, '$class'})):getHeight(Rectangle) / get({'PointHelper', two}))),
-        'PointFactory':getInstance(trunc(X), trunc(Y)).
+
+  def jm_getCenterPoint(p_rectangle) do
+    JR.method(fn ->
+      _ = nil
+        l_x = ((JR.call(p_rectangle, :jm_getX, []) * 1.0) + JR.fdiv((JR.call(p_rectangle, :jm_getWidth, []) * 1.0), PointHelper.jstatic_two()))
+        l_y = ((JR.call(p_rectangle, :jm_getY, []) * 1.0) + JR.fdiv((JR.call(p_rectangle, :jm_getHeight, []) * 1.0), PointHelper.jstatic_two()))
+        throw({:jreturn, PointFactory.jm_getInstance(JR.int32(JR.d2i(l_x)), JR.int32(JR.d2i(l_y)))})
+    end)
+  end
+end
+
 

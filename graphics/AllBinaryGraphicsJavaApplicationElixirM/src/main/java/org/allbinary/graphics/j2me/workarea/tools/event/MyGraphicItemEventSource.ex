@@ -1,61 +1,111 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools.event
-% import javax.swing.tree.MutableTreeNode
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools.event
 
--module('MyGraphicItemEventSource').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MyGraphicItemEventSource do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, command}, undefined),
-    put({This, treeNode}, undefined),
-    put({This, angle}, 0.0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Command, TreeNode) when (is_list(Command) orelse Command =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Command, TreeNode),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :command, nil)
+    JR.put(this, :treeNode, nil)
+    JR.put(this, :angle, 0.0)
+    nil
+  end
 
-'$init'(This, Command, TreeNode) when (is_list(Command) orelse Command =:= undefined) ->
-    init_fields(This),
-        put({This, command}, Command),
-        put({This, treeNode}, TreeNode).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        JR.put(this, :angle, 0.0)
+    nil
+  end
 
-new(Command, Angle, TreeNode) when (is_list(Command) orelse Command =:= undefined), is_number(Angle) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Command, Angle, TreeNode),
-    This.
 
-'$init'(This, Command, Angle, TreeNode) when (is_list(Command) orelse Command =:= undefined), is_number(Angle) ->
-    init_fields(This),
-        put({This, command}, Command),
-        put({This, treeNode}, TreeNode),
-        (get({This, '$class'})):setAngle(This, Angle).
+  def jnew(p_command, p_treeNode) when (is_binary(p_command) or is_nil(p_command)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_command, p_treeNode)
+    this
+  end
 
-getCommand(This) ->
-        get({This, command}).
+  def jinit(this, p_command, p_treeNode) when (is_binary(p_command) or is_nil(p_command)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :command, p_command)
+        JR.rput(this, :treeNode, p_treeNode)
+    end)
+  end
 
-getTreeNode(This) ->
-        get({This, treeNode}).
 
-getAngle(This) ->
-        get({This, angle}).
+  def jnew(p_command, p_angle, p_treeNode) when (is_binary(p_command) or is_nil(p_command)) and is_number(p_angle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_command, p_angle, p_treeNode)
+    this
+  end
 
-setAngle(This, Angle) when is_number(Angle) ->
-        put({This, angle}, Angle).
+  def jinit(this, p_command, p_angle, p_treeNode) when (is_binary(p_command) or is_nil(p_command)) and is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :command, p_command)
+        JR.rput(this, :treeNode, p_treeNode)
+        JR.call(this, :jm_setAngle, [p_angle])
+    end)
+  end
+
+
+  def jm_getCommand(this) do
+    _ = this
+    JR.get(this, :command)
+  end
+
+
+  def jm_getTreeNode(this) do
+    _ = this
+    JR.get(this, :treeNode)
+  end
+
+
+  def jm_getAngle(this) do
+    _ = this
+    JR.get(this, :angle)
+  end
+
+
+  def jm_setAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :angle, p_angle)
+    end)
+  end
+end
+
 

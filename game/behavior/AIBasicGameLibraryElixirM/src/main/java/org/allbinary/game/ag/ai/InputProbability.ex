@@ -16,13 +16,24 @@
 defmodule InputProbability do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILITY, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]) end)
+def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILITY, fn -> nil end)
   def jstatic_set_INPUT_PROBABILITY(value), do: JR.static_put(__MODULE__, :INPUT_PROBABILITY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :INPUT_PROBABILITY, fn -> jstatic_set_INPUT_PROBABILITY(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0])) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -57,10 +68,10 @@ def jstatic_INPUT_PROBABILITY(), do: JR.static_get(__MODULE__, :INPUT_PROBABILIT
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :likelyhoodIntegerArray, p_likelyhoodIntegerArray)
-        JR.put(this, :repeatLikelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray)
+        JR.rput(this, :likelyhoodIntegerArray, p_likelyhoodIntegerArray)
+        JR.rput(this, :repeatLikelyhoodIntegerArray, p_repeatLikelyhoodIntegerArray)
         JR.put(this, :max, p_max)
-        JR.put(this, :timeDelayHelper, p_timeDelayHelper)
+        JR.rput(this, :timeDelayHelper, p_timeDelayHelper)
     end)
   end
 

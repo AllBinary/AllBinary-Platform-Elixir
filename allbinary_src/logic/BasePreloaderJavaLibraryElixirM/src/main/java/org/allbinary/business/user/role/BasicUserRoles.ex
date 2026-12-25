@@ -16,6 +16,7 @@
 defmodule BasicUserRoles do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule BasicUserRoles do
   def jparam_type(:jm_getRole), do: String
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUserRoles.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BasicUserRoles.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -36,7 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUser
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :roleVector, BasicArrayListD.jnew())
+        JR.rput(this, :roleVector, BasicArrayListD.jnew())
     nil
   end
 
@@ -53,6 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUser
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     BasicUserRoles.jstatic_instance()
   end
 
@@ -63,16 +75,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicUser
       _ = nil
         l_roleVector = JR.call(this, :jm_getAll, [])
         l_size = JR.call(l_roleVector, :jm_size, [])
-        (jloop_n65925 = fn jloop_n65925, l_index ->
+        (jloop_n66732 = fn jloop_n66732, l_index ->
           if (l_index < l_size) do
             l_userRole = JR.call(l_roleVector, :jm_get, [l_index])
             if (JR.call(p_role, :jm_compareTo, [JR.call(l_userRole, :jm_toString, [])]) == 0) do
                 throw({:jreturn, l_userRole})
             end
-            jloop_n65925.(jloop_n65925, JR.int32(l_index + 1))
+            jloop_n66732.(jloop_n66732, JR.int32(l_index + 1))
           end
         end
-        jloop_n65925.(jloop_n65925, 0))
+        jloop_n66732.(jloop_n66732, 0))
         throw({:jexception, JR.exception("Exception", "Unable to get role - Unknown Role")})
     end)
   end

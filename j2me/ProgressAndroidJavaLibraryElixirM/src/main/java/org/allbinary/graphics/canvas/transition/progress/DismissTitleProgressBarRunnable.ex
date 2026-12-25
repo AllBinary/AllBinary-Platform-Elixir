@@ -1,49 +1,81 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.canvas.transition.progress
-% import org.allbinary.animation.transition.TransistionTypes
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import android.app.Activity
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
 
--module('DismissTitleProgressBarRunnable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DismissTitleProgressBarRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProgressRunnable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ProgressRunnable
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'ZOOM_OUT_AND_IN'}, array:from_list([get({'TransistionTypes':getInstance(), 'ZOOM_OUT'}), get({'TransistionTypes':getInstance(), 'ZOOM_IN'})])),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(MidletActivity, ProgressCanvas) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MidletActivity, ProgressCanvas),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :ZOOM_OUT_AND_IN, nil)
+    nil
+  end
 
-'$init'(This, MidletActivity, ProgressCanvas) ->
-        'ProgressRunnable':'$init'(This, MidletActivity, ProgressCanvas),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :ZOOM_OUT_AND_IN, JR.afrom([JR.get(TransistionTypes.jm_getInstance(), :ZOOM_OUT), JR.get(TransistionTypes.jm_getInstance(), :ZOOM_IN)]))
+    nil
+  end
 
-run(This) ->
-        try
-            (get({get({This, midletActivity}), '$class'})):onDismissProgress(get({This, midletActivity}), get({This, 'ZOOM_OUT_AND_IN'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
-        end.
+
+  def jnew(p_midletActivity, p_progressCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_midletActivity, p_progressCanvas)
+    this
+  end
+
+  def jinit(this, p_midletActivity, p_progressCanvas) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ProgressRunnable.jinit(this, p_midletActivity, p_progressCanvas)
+        DismissTitleProgressBarRunnable.jinitfields(this)
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :midletActivity), :jm_onDismissProgress, [JR.get(this, :ZOOM_OUT_AND_IN)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

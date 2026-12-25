@@ -16,6 +16,7 @@
 defmodule ScrollOverAtHalfAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -62,17 +63,17 @@ defmodule ScrollOverAtHalfAI do
         l_halfWidth = JR.call(l_ownerLayerInterface, :jm_getHalfWidth, [])
         l_halfHeight = JR.call(l_ownerLayerInterface, :jm_getHalfHeight, [])
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
-        if (l_x > (JR.call(l_displayInfo, :jm_getLastWidth, []) - l_halfWidth)) do
+        if (l_x > JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_halfWidth)) do
             JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.int32(l_halfWidth + 1), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (l_y > (JR.call(l_displayInfo, :jm_getLastHeight, []) - l_halfHeight)) do
+        if (l_y > JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - l_halfHeight)) do
             JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.int32(l_halfHeight + 1), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (l_x < -l_halfWidth) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_halfWidth), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+        if (l_x < JR.int32(-l_halfWidth)) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_halfWidth), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (l_y < -l_halfHeight) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, (JR.call(l_displayInfo, :jm_getLastHeight, []) - l_halfHeight), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+        if (l_y < JR.int32(-l_halfHeight)) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - l_halfHeight), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
     end)
   end

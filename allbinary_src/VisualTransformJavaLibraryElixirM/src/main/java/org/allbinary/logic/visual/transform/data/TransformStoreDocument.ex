@@ -1,81 +1,109 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.data
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontViewFactory
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchRequest
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
--module('TransformStoreDocument').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TransformStoreDocument do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformHttpRequestDocument', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformHttpRequestDocument
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(PageContext, WeblisketSession) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PageContext, WeblisketSession),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, PageContext, WeblisketSession) ->
-        'TransformHttpRequestDocument':'$init'(This, PageContext, WeblisketSession),
-        init_fields(This),
-        try
-            StoreName = (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using Session StoreName: ", StoreName]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                false -> ok
-            end,
-            (fun(Target_N66232) -> (get({Target_N66232, '$class'})):appendChild(Target_N66232, (fun(Target_N66252) -> (get({Target_N66252, '$class'})):toXmlNode(Target_N66252, (get({This, '$class'})):getDoc(This)) end)('StoreFrontViewFactory':getInstance(StoreName))) end)((get({This, '$class'})):getBaseNode(This)),
-            (fun(Target_N66311) -> (get({Target_N66311, '$class'})):appendChild(Target_N66311, (fun(Target_N66331) -> (get({Target_N66331, '$class'})):toXmlNode(Target_N66331, (get({This, '$class'})):getDoc(This)) end)('RequestParams':new((get({PageContext, '$class'})):getRequest(PageContext)))) end)((get({This, '$class'})):getBaseNode(This))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-new(SearchRequest) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, SearchRequest),
-    This.
 
-'$init'(This, SearchRequest) ->
-        'TransformHttpRequestDocument':'$init'(This, SearchRequest),
-        init_fields(This),
-        try
-            (fun(Target_N66791) -> (get({Target_N66791, '$class'})):appendChild(Target_N66791, (fun(Target_N66811) -> (get({Target_N66811, '$class'})):toXmlNode(Target_N66811, (get({This, '$class'})):getDoc(This)) end)('StoreFrontViewFactory':getInstance((fun(Target_N66835) -> (get({Target_N66835, '$class'})):getName(Target_N66835) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest))))) end)((get({This, '$class'})):getBaseNode(This)),
-            (fun(Target_N66886) -> (get({Target_N66886, '$class'})):appendChild(Target_N66886, (fun(Target_N66906) -> (get({Target_N66906, '$class'})):getParamsNode(Target_N66906, (get({This, '$class'})):getDoc(This)) end)((get({SearchRequest, '$class'})):getParams(SearchRequest))) end)((get({This, '$class'})):getBaseNode(This))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jnew(p_pageContext, p_weblisketSession) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_pageContext, p_weblisketSession)
+    this
+  end
+
+  def jinit(this, p_pageContext, p_weblisketSession) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformHttpRequestDocument.jinit(this, p_pageContext, p_weblisketSession)
+        TransformStoreDocument.jinitfields(this)
+        try do
+            l_storeName = JR.call(p_weblisketSession, :jm_getStoreName, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Using Session StoreName: " <> JR.str(l_storeName), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            end
+            JR.call(JR.call(this, :jm_getBaseNode, []), :jm_appendChild, [JR.call(StoreFrontViewFactory.jm_getInstance(l_storeName), :jm_toXmlNode, [JR.call(this, :jm_getDoc, [])])])
+            JR.call(JR.call(this, :jm_getBaseNode, []), :jm_appendChild, [JR.call(RequestParams.jnew(JR.call(p_pageContext, :jm_getRequest, [])), :jm_toXmlNode, [JR.call(this, :jm_getDoc, [])])])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jnew(p_searchRequest) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_searchRequest)
+    this
+  end
+
+  def jinit(this, p_searchRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformHttpRequestDocument.jinit(this, p_searchRequest)
+        TransformStoreDocument.jinitfields(this)
+        try do
+            JR.call(JR.call(this, :jm_getBaseNode, []), :jm_appendChild, [JR.call(StoreFrontViewFactory.jm_getInstance(JR.call(JR.call(p_searchRequest, :jm_getStoreFront, []), :jm_getName, [])), :jm_toXmlNode, [JR.call(this, :jm_getDoc, [])])])
+            JR.call(JR.call(this, :jm_getBaseNode, []), :jm_appendChild, [JR.call(JR.call(p_searchRequest, :jm_getParams, []), :jm_getParamsNode, [JR.call(this, :jm_getDoc, [])])])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

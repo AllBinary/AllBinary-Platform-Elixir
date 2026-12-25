@@ -1,221 +1,435 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.order
-% import java.util.Date
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.address.BillingAddressData
-% import org.allbinary.business.user.address.ShippingAddressData
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.business.user.commerce.inventory.basket.BasketInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.business.user.commerce.money.MoneyException
-% import org.allbinary.business.user.commerce.money.payment.Payment
-% import org.allbinary.business.user.commerce.money.payment.PaymentData
-% import org.allbinary.business.user.commerce.shipping.ShippingMethodData
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
 
--module('OrderHistory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements OrderHistoryInterface
+defmodule OrderHistory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Order', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Order
+  def jinterfaces(), do: [OrderHistoryInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, userName}, undefined),
-    put({This, shippingAddress}, undefined),
-    put({This, billingAddress}, undefined),
-    put({This, payment}, undefined),
-    put({This, shipDate}, undefined),
-    put({This, orderDate}, undefined),
-    put({This, transDate}, undefined),
-    put({This, cancelDate}, undefined),
-    put({This, status}, undefined),
-    put({This, subTotal}, undefined),
-    put({This, shippingCost}, undefined),
-    put({This, taxes}, undefined),
-    put({This, total}, undefined),
-    ok.
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setDefaultShippingAddress), do: StreetAddress
+  def jparam_type(:jm_setBillingAddress), do: StreetAddress
+  def jparam_type(:jm_setPaymentInfo), do: Payment
+  def jparam_type(:jm_setShipDate), do: String
+  def jparam_type(:jm_setOrderDate), do: String
+  def jparam_type(:jm_setTransDate), do: String
+  def jparam_type(:jm_setCancelDate), do: String
+  def jparam_type(:jm_setStatus), do: String
+  def jparam_type(:jm_setSubTotal), do: Money
+  def jparam_type(:jm_setShippingCost), do: Money
+  def jparam_type(:jm_setTaxes), do: Money
+  def jparam_type(:jm_setTotal), do: Money
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(BasketInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BasketInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :userName, nil)
+    JR.put(this, :shippingAddress, nil)
+    JR.put(this, :billingAddress, nil)
+    JR.put(this, :payment, nil)
+    JR.put(this, :shipDate, nil)
+    JR.put(this, :orderDate, nil)
+    JR.put(this, :transDate, nil)
+    JR.put(this, :cancelDate, nil)
+    JR.put(this, :status, nil)
+    JR.put(this, :subTotal, nil)
+    JR.put(this, :shippingCost, nil)
+    JR.put(this, :taxes, nil)
+    JR.put(this, :total, nil)
+    nil
+  end
 
-'$init'(This, BasketInterface) ->
-        'Order':'$init'(This, BasketInterface),
-        init_fields(This).
-
-new(BasketInterface, OrderHistory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BasketInterface, OrderHistory),
-    This.
-
-'$init'(This, BasketInterface, OrderHistory) ->
-        'Order':'$init'(This, (get({OrderHistory, '$class'})):getStoreName(OrderHistory), BasketInterface, (get({OrderHistory, '$class'})):getId(OrderHistory), (get({OrderHistory, '$class'})):getShippingMethod(OrderHistory), (get({OrderHistory, '$class'})):getSpecial(OrderHistory), (get({OrderHistory, '$class'})):getPaymentMethod(OrderHistory)),
-        init_fields(This),
-        put({This, userName}, (get({OrderHistory, '$class'})):getUserName(OrderHistory)),
-        put({This, shippingAddress}, (get({OrderHistory, '$class'})):getShippingAddress(OrderHistory)),
-        put({This, billingAddress}, (get({OrderHistory, '$class'})):getBillingAddress(OrderHistory)),
-        put({This, payment}, (get({OrderHistory, '$class'})):getPaymentInfo(OrderHistory)),
-        put({This, shipDate}, (get({OrderHistory, '$class'})):getShipDate(OrderHistory)),
-        put({This, orderDate}, (get({OrderHistory, '$class'})):getOrderDate(OrderHistory)),
-        put({This, transDate}, (get({OrderHistory, '$class'})):getTransDate(OrderHistory)),
-        put({This, cancelDate}, (get({OrderHistory, '$class'})):getCancelDate(OrderHistory)),
-        put({This, status}, (get({OrderHistory, '$class'})):getStatus(OrderHistory)),
-        put({This, subTotal}, (get({OrderHistory, '$class'})):getSubTotal(OrderHistory)),
-        put({This, shippingCost}, (get({OrderHistory, '$class'})):getShippingCost(OrderHistory)),
-        put({This, taxes}, (get({OrderHistory, '$class'})):getTaxes(OrderHistory)),
-        put({This, total}, (get({OrderHistory, '$class'})):getTotal(OrderHistory)),
-        'Order':setUserComments(This, (get({OrderHistory, '$class'})):getUserComments(OrderHistory)),
-        'Order':setUserCancelComments(This, (get({OrderHistory, '$class'})):getUserCancelComments(OrderHistory)),
-        'Order':setStoreComments(This, (get({OrderHistory, '$class'})):getStoreComments(OrderHistory)),
-        'Order':setStoreCancelComments(This, (get({OrderHistory, '$class'})):getStoreCancelComments(OrderHistory))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
+  def jnew(p_basketInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basketInterface)
+    this
+  end
 
-setDefaultShippingAddress(This, ShippingAddress) ->
-        put({This, shippingAddress}, ShippingAddress).
+  def jinit(this, p_basketInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Order.jinit(this, p_basketInterface)
+        OrderHistory.jinitfields(this)
+    end)
+  end
 
-setBillingAddress(This, BillingAddress) ->
-        put({This, billingAddress}, BillingAddress).
 
-setPaymentInfo(This, Payment) ->
-        put({This, payment}, Payment).
+  def jnew(p_basketInterface, p_orderHistory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basketInterface, p_orderHistory)
+    this
+  end
 
-setShipDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, shipDate}, Value).
+  def jinit(this, p_basketInterface, p_orderHistory) do
+    cond do
+      JR.instance_of(p_orderHistory, OrderHistory) -> jctor_N73225(this, p_basketInterface, p_orderHistory)
+      true -> jctor_N74032(this, p_basketInterface, p_orderHistory)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N73225, [BasketInterface, OrderHistory]}, {:jctor_N74032, [BasketInterface, J.HashMap]}]
 
-setOrderDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, orderDate}, Value).
 
-setTransDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, transDate}, Value).
+  def jctor_N73225(this, p_basketInterface, p_orderHistory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Order.jinit(this, JR.call(p_orderHistory, :jm_getStoreName, []), p_basketInterface, JR.call(p_orderHistory, :jm_getId, []), JR.call(p_orderHistory, :jm_getShippingMethod, []), JR.call(p_orderHistory, :jm_getSpecial, []), JR.call(p_orderHistory, :jm_getPaymentMethod, []))
+        OrderHistory.jinitfields(this)
+        JR.rput(this, :userName, JR.call(p_orderHistory, :jm_getUserName, []))
+        JR.rput(this, :shippingAddress, JR.call(p_orderHistory, :jm_getShippingAddress, []))
+        JR.rput(this, :billingAddress, JR.call(p_orderHistory, :jm_getBillingAddress, []))
+        JR.rput(this, :payment, JR.call(p_orderHistory, :jm_getPaymentInfo, []))
+        JR.rput(this, :shipDate, JR.call(p_orderHistory, :jm_getShipDate, []))
+        JR.rput(this, :orderDate, JR.call(p_orderHistory, :jm_getOrderDate, []))
+        JR.rput(this, :transDate, JR.call(p_orderHistory, :jm_getTransDate, []))
+        JR.rput(this, :cancelDate, JR.call(p_orderHistory, :jm_getCancelDate, []))
+        JR.rput(this, :status, JR.call(p_orderHistory, :jm_getStatus, []))
+        JR.rput(this, :subTotal, JR.call(p_orderHistory, :jm_getSubTotal, []))
+        JR.rput(this, :shippingCost, JR.call(p_orderHistory, :jm_getShippingCost, []))
+        JR.rput(this, :taxes, JR.call(p_orderHistory, :jm_getTaxes, []))
+        JR.rput(this, :total, JR.call(p_orderHistory, :jm_getTotal, []))
+        JR.scall(Order, :jm_setUserComments, [this, JR.call(p_orderHistory, :jm_getUserComments, [])])
+        JR.scall(Order, :jm_setUserCancelComments, [this, JR.call(p_orderHistory, :jm_getUserCancelComments, [])])
+        JR.scall(Order, :jm_setStoreComments, [this, JR.call(p_orderHistory, :jm_getStoreComments, [])])
+        JR.scall(Order, :jm_setStoreCancelComments, [this, JR.call(p_orderHistory, :jm_getStoreCancelComments, [])])
+    end)
+  end
 
-setCancelDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, cancelDate}, Value).
+  def jctor_N74032(this, p_basketInterface, p_orderHistoryHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Order.jinit(this, JR.call(p_orderHistoryHashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]), p_basketInterface, JR.call(p_orderHistoryHashMap, :jm_get, [OrderData.jstatic_ID()]), JR.call(p_orderHistoryHashMap, :jm_get, [ShippingMethodData.jstatic_NAME()]), JR.call(p_orderHistoryHashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :SPECIAL)]), JR.call(p_orderHistoryHashMap, :jm_get, [PaymentData.jstatic_METHOD()]))
+        OrderHistory.jinitfields(this)
+        JR.rput(this, :shippingAddress, StreetAddress.jnew(JR.call(p_orderHistoryHashMap, :jm_get, [ShippingAddressData.jstatic_NAME()]), JR.call(p_orderHistoryHashMap, :jm_get, [ShippingAddressData.jstatic_STREET()]), JR.call(p_orderHistoryHashMap, :jm_get, [ShippingAddressData.jstatic_CITY()]), JR.call(p_orderHistoryHashMap, :jm_get, [ShippingAddressData.jstatic_STATE()]), JR.call(p_orderHistoryHashMap, :jm_get, [ShippingAddressData.jstatic_CODE()]), JR.call(p_orderHistoryHashMap, :jm_get, [ShippingAddressData.jstatic_COUNTRY()])))
+        JR.rput(this, :billingAddress, StreetAddress.jnew(JR.call(p_orderHistoryHashMap, :jm_get, [BillingAddressData.jstatic_NAME()]), JR.call(p_orderHistoryHashMap, :jm_get, [BillingAddressData.jstatic_STREET()]), JR.call(p_orderHistoryHashMap, :jm_get, [BillingAddressData.jstatic_CITY()]), JR.call(p_orderHistoryHashMap, :jm_get, [BillingAddressData.jstatic_STATE()]), JR.call(p_orderHistoryHashMap, :jm_get, [BillingAddressData.jstatic_CODE()]), JR.call(p_orderHistoryHashMap, :jm_get, [BillingAddressData.jstatic_COUNTRY()])))
+        JR.rput(this, :payment, Payment.jnew(p_orderHistoryHashMap))
+        JR.rput(this, :userName, JR.call(p_orderHistoryHashMap, :jm_get, [UserData.jstatic_USERNAME()]))
+        JR.rput(this, :orderDate, JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_ORDERDATE()]))
+        JR.rput(this, :shipDate, JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_SHIPPEDDATE()]))
+        JR.rput(this, :transDate, JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_TRANSDATE()]))
+        JR.rput(this, :cancelDate, JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_CANCELDATE()]))
+        JR.rput(this, :status, JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_STATUS()]))
+        JR.rput(this, :subTotal, Money.jnew(JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_SUBTOTAL()])))
+        JR.rput(this, :total, Money.jnew(JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_TOTAL()])))
+        JR.rput(this, :shippingCost, Money.jnew(JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_SHIPPINGCOST()])))
+        JR.rput(this, :taxes, Money.jnew(JR.call(p_orderHistoryHashMap, :jm_get, [OrderHistoryData.jstatic_TAX()])))
+        JR.scall(Order, :jm_setUserComments, [this, JR.call(p_orderHistoryHashMap, :jm_get, [OrderData.jstatic_CUSTOMERCOMMENT()])])
+        JR.scall(Order, :jm_setUserCancelComments, [this, JR.call(p_orderHistoryHashMap, :jm_get, [OrderData.jstatic_CUSTOMERCANCELCOMMENT()])])
+        JR.scall(Order, :jm_setStoreComments, [this, JR.call(p_orderHistoryHashMap, :jm_get, [OrderData.jstatic_STORECOMMENT()])])
+        JR.scall(Order, :jm_setStoreCancelComments, [this, JR.call(p_orderHistoryHashMap, :jm_get, [OrderData.jstatic_STORECANCELCOMMENT()])])
+    end)
+  end
 
-setStatus(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, status}, Value).
 
-setSubTotal(This, Value) ->
-        put({This, subTotal}, Value).
 
-setShippingCost(This, Value) ->
-        put({This, shippingCost}, Value).
+  def jm_setUserName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userName, p_value)
+    end)
+  end
 
-setTaxes(This, Value) ->
-        put({This, taxes}, Value).
+  def jm_setUserName(this, a1), do: JR.scall(Order, :jm_setUserName, [this, a1])
 
-setTotal(This, Value) ->
-        put({This, total}, Value).
 
-getUserName(This) ->
-        get({This, userName}).
+  def jm_setDefaultShippingAddress(this, p_shippingAddress) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :shippingAddress, p_shippingAddress)
+    end)
+  end
 
-getShippingAddress(This) ->
-        get({This, shippingAddress}).
 
-getBillingAddress(This) ->
-        get({This, billingAddress}).
+  def jm_setBillingAddress(this, p_billingAddress) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :billingAddress, p_billingAddress)
+    end)
+  end
 
-getPaymentInfo(This) ->
-        get({This, payment}).
 
-getShipDate(This) ->
-        get({This, shipDate}).
+  def jm_setPaymentInfo(this, p_payment) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :payment, p_payment)
+    end)
+  end
 
-getOrderDate(This) ->
-        get({This, orderDate}).
 
-getTransDate(This) ->
-        get({This, transDate}).
+  def jm_setShipDate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :shipDate, p_value)
+    end)
+  end
 
-getCancelDate(This) ->
-        get({This, cancelDate}).
+  def jm_setShipDate(this, a1), do: JR.scall(Order, :jm_setShipDate, [this, a1])
 
-getStatus(This) ->
-        get({This, status}).
 
-getSubTotal(This) ->
-        get({This, subTotal}).
+  def jm_setOrderDate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :orderDate, p_value)
+    end)
+  end
 
-getShippingCost(This) ->
-        get({This, shippingCost}).
+  def jm_setOrderDate(this, a1), do: JR.scall(Order, :jm_setOrderDate, [this, a1])
 
-getTaxes(This) ->
-        get({This, taxes}).
 
-getTotal(This) ->
-        get({This, total}).
+  def jm_setTransDate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :transDate, p_value)
+    end)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N71092) -> (get({Target_N71092, '$class'})):createHashMap(Target_N71092) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserData', 'USERNAME'}), get({This, userName})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'ORDERDATE'}), get({This, orderDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SHIPPEDDATE'}), get({This, shipDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TRANSDATE'}), get({This, transDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'CANCELDATE'}), get({This, cancelDate})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'ORDERDATEFORMATTED'}), (fun(Target_N71418) -> (get({Target_N71418, '$class'})):toString(Target_N71418) end)('Date':new((get({get({This, orderDate}), '$class'})):longValue(get({This, orderDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SHIPPEDDATEFORMATTED'}), (fun(Target_N71518) -> (get({Target_N71518, '$class'})):toString(Target_N71518) end)('Date':new((get({get({This, shipDate}), '$class'})):longValue(get({This, shipDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TRANSDATEFORMATTED'}), (fun(Target_N71614) -> (get({Target_N71614, '$class'})):toString(Target_N71614) end)('Date':new((get({get({This, transDate}), '$class'})):longValue(get({This, transDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'CANCELDATEFORMATTED'}), (fun(Target_N71710) -> (get({Target_N71710, '$class'})):toString(Target_N71710) end)('Date':new((get({get({This, cancelDate}), '$class'})):longValue(get({This, cancelDate}))))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'STATUS'}), get({This, status})),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SUBTOTAL'}), (get({get({This, subTotal}), '$class'})):toString(get({This, subTotal}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TOTAL'}), (get({get({This, total}), '$class'})):toString(get({This, total}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'SHIPPINGCOST'}), (get({get({This, shippingCost}), '$class'})):toString(get({This, shippingCost}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'OrderHistoryData', 'TAX'}), (get({get({This, taxes}), '$class'})):toString(get({This, taxes}))),
-        HashMap.
+  def jm_setTransDate(this, a1), do: JR.scall(Order, :jm_setTransDate, [this, a1])
 
-% throws Exception
-toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
-        Size = array:size(KeyArray),
-        Node = (get({Document, '$class'})):createElement(Document, get({'OrderHistoryData', 'ORDERHISTORY'})),
-        (get({Node, '$class'})):appendChild(Node, 'Order':toXmlNode(This, Document)),
-        BillingAddressNode = (get({Document, '$class'})):createElement(Document, get({'BillingAddressData', 'BILLINGADDRESS'})),
-        (get({BillingAddressNode, '$class'})):appendChild(BillingAddressNode, (get({get({This, billingAddress}), '$class'})):toXmlNode(get({This, billingAddress}), Document)),
-        ShippingAddressNode = (get({Document, '$class'})):createElement(Document, get({'ShippingAddressData', 'SHIPPINGADDRESS'})),
-        (get({ShippingAddressNode, '$class'})):appendChild(ShippingAddressNode, (get({get({This, shippingAddress}), '$class'})):toXmlNode(get({This, shippingAddress}), Document)),
-        (get({Node, '$class'})):appendChild(Node, BillingAddressNode),
-        (get({Node, '$class'})):appendChild(Node, ShippingAddressNode),
-        (get({Node, '$class'})):appendChild(Node, (get({get({This, payment}), '$class'})):toXmlNode(get({This, payment}), Document)),
-        lists:foreach(fun(I) ->
-            Name = array:get(I, KeyArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (fun(Target_N72862) -> (get({Target_N72862, '$class'})):getNonNull(Target_N72862, get({local, value})) end)('StringUtil':getInstance())),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
-        end, lists:seq(0, Size - 1)),
-        Node.
 
-getPaymentMethod(This) ->
-        'Order':getPaymentMethod(This).
+  def jm_setCancelDate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :cancelDate, p_value)
+    end)
+  end
+
+  def jm_setCancelDate(this, a1), do: JR.scall(Order, :jm_setCancelDate, [this, a1])
+
+
+  def jm_setStatus(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :status, p_value)
+    end)
+  end
+
+  def jm_setStatus(this, a1), do: JR.scall(Order, :jm_setStatus, [this, a1])
+
+
+  def jm_setSubTotal(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :subTotal, p_value)
+    end)
+  end
+
+
+  def jm_setShippingCost(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :shippingCost, p_value)
+    end)
+  end
+
+
+  def jm_setTaxes(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :taxes, p_value)
+    end)
+  end
+
+
+  def jm_setTotal(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :total, p_value)
+    end)
+  end
+
+
+  def jm_getUserName(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
+
+
+  def jm_getShippingAddress(this) do
+    _ = this
+    JR.get(this, :shippingAddress)
+  end
+
+
+  def jm_getBillingAddress(this) do
+    _ = this
+    JR.get(this, :billingAddress)
+  end
+
+
+  def jm_getPaymentInfo(this) do
+    _ = this
+    JR.get(this, :payment)
+  end
+
+
+  def jm_getShipDate(this) do
+    _ = this
+    JR.get(this, :shipDate)
+  end
+
+
+  def jm_getOrderDate(this) do
+    _ = this
+    JR.get(this, :orderDate)
+  end
+
+
+  def jm_getTransDate(this) do
+    _ = this
+    JR.get(this, :transDate)
+  end
+
+
+  def jm_getCancelDate(this) do
+    _ = this
+    JR.get(this, :cancelDate)
+  end
+
+
+  def jm_getStatus(this) do
+    _ = this
+    JR.get(this, :status)
+  end
+
+
+  def jm_getSubTotal(this) do
+    _ = this
+    JR.get(this, :subTotal)
+  end
+
+
+  def jm_getShippingCost(this) do
+    _ = this
+    JR.get(this, :shippingCost)
+  end
+
+
+  def jm_getTaxes(this) do
+    _ = this
+    JR.get(this, :taxes)
+  end
+
+
+  def jm_getTotal(this) do
+    _ = this
+    JR.get(this, :total)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_ORDERDATE(), JR.get(this, :orderDate)])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_SHIPPEDDATE(), JR.get(this, :shipDate)])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_TRANSDATE(), JR.get(this, :transDate)])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_CANCELDATE(), JR.get(this, :cancelDate)])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_ORDERDATEFORMATTED(), JR.call(J.Date.jnew(JR.call(JR.get(this, :orderDate), :jm_longValue, [])), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_SHIPPEDDATEFORMATTED(), JR.call(J.Date.jnew(JR.call(JR.get(this, :shipDate), :jm_longValue, [])), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_TRANSDATEFORMATTED(), JR.call(J.Date.jnew(JR.call(JR.get(this, :transDate), :jm_longValue, [])), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_CANCELDATEFORMATTED(), JR.call(J.Date.jnew(JR.call(JR.get(this, :cancelDate), :jm_longValue, [])), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_STATUS(), JR.get(this, :status)])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_SUBTOTAL(), JR.call(JR.get(this, :subTotal), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_TOTAL(), JR.call(JR.get(this, :total), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_SHIPPINGCOST(), JR.call(JR.get(this, :shippingCost), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [OrderHistoryData.jstatic_TAX(), JR.call(JR.get(this, :taxes), :jm_toString, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        l_keySet = JR.call(l_hashMap, :jm_keySet, [])
+        l_keyArray = JR.call(l_keySet, :jm_toArray, [])
+        l_size = JR.alength(l_keyArray)
+        l_node = JR.call(p_document, :jm_createElement, [OrderHistoryData.jstatic_ORDERHISTORY()])
+        JR.call(l_node, :jm_appendChild, [JR.scall(Order, :jm_toXmlNode, [this, p_document])])
+        l_billingAddressNode = JR.call(p_document, :jm_createElement, [BillingAddressData.jstatic_BILLINGADDRESS()])
+        JR.call(l_billingAddressNode, :jm_appendChild, [JR.call(JR.get(this, :billingAddress), :jm_toXmlNode, [p_document])])
+        l_shippingAddressNode = JR.call(p_document, :jm_createElement, [ShippingAddressData.jstatic_SHIPPINGADDRESS()])
+        JR.call(l_shippingAddressNode, :jm_appendChild, [JR.call(JR.get(this, :shippingAddress), :jm_toXmlNode, [p_document])])
+        JR.call(l_node, :jm_appendChild, [l_billingAddressNode])
+        JR.call(l_node, :jm_appendChild, [l_shippingAddressNode])
+        JR.call(l_node, :jm_appendChild, [JR.call(JR.get(this, :payment), :jm_toXmlNode, [p_document])])
+        (jloop_n79211 = fn jloop_n79211, l_i ->
+          if (l_i < l_size) do
+            l_name = JR.aget(l_keyArray, l_i)
+            JR.lset(f, :value, JR.call(l_hashMap, :jm_get, [l_name]))
+            JR.lset(f, :value, JR.call(StringUtil.jm_getInstance(), :jm_getNonNull, [JR.lget(f, :value)]))
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, l_name, JR.lget(f, :value))])
+            jloop_n79211.(jloop_n79211, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n79211.(jloop_n79211, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_getPaymentMethod(this) do
+    _ = this
+    JR.scall(Order, :jm_getPaymentMethod, [this])
+  end
+end
+
 

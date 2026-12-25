@@ -1,68 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools
-% import org.allbinary.graphics.j2me.StatusFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
--module('ToolFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ToolFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ToolFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, selectedTool}, undefined),
-    put({This, tool}, undefined),
-    put({This, 'SELECTED_LABEL'}, "Selected: "),
-    ok.
+  def jparam_type(:jm_setSelectedTool), do: String
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ToolFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :selectedTool, nil)
+    JR.put(this, :tool, nil)
+    JR.put(this, :SELECTED_LABEL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :selectedTool, nil)
+        JR.rput(this, :tool, nil)
+        JR.rput(this, :SELECTED_LABEL, "Selected: ")
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ToolFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ToolFactory.jstatic_instance()
+  end
 
-setSelectedTool(This, Tool) when (is_list(Tool) orelse Tool =:= undefined) ->
-        try
-            (fun(Target_N66018) -> (get({Target_N66018, '$class'})):setStatus(Target_N66018, lists:concat([get({This, 'SELECTED_LABEL'}), Tool])) end)('StatusFactory':getInstance()),
-            put({This, tool}, Tool)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setSelectionTool", E)
-        end.
 
-getSelectedToolFactory(This) ->
-        try
-        (fun(Target_N66240) -> (get({Target_N66240, '$class'})):setStatus(Target_N66240, lists:concat(["Tool In Use: ", get({This, tool})])) end)('StatusFactory':getInstance()),
-        case (get({This, tool}) =/= undefined) of
-            true ->
-            put({This, selectedTool}, (fun(Target_N66347) -> (get({Target_N66347, '$class'})):getInstance(Target_N66347, get({This, tool})) end)('GraphicItemFactory':getInstance())),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["New Tool: ", get({This, selectedTool})]), This, "getSelectedToolFactory"),
-            throw({'$return', get({This, selectedTool})});
-            false ->
-            throw({'$return', undefined})
+  def jm_setSelectedTool(this, p_tool) when (is_binary(p_tool) or is_nil(p_tool)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(StatusFactory.jm_getInstance(), :jm_setStatus, [JR.str(JR.get(this, :SELECTED_LABEL)) <> JR.str(p_tool)])
+            JR.rput(this, :tool, p_tool)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setSelectionTool", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_getSelectedToolFactory(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(StatusFactory.jm_getInstance(), :jm_setStatus, ["Tool In Use: " <> JR.str(JR.get(this, :tool))])
+        if (JR.get(this, :tool) != nil) do
+            JR.rput(this, :selectedTool, JR.call(GraphicItemFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :tool)]))
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["New Tool: " <> JR.str(JR.get(this, :selectedTool)), this, "getSelectedToolFactory"])
+            throw({:jreturn, JR.get(this, :selectedTool)})
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
+end
+
 

@@ -16,14 +16,25 @@
 defmodule CommonStateStrings do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonStateStrings.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(CommonStateStrings.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -46,18 +57,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonSta
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :CONTEXT, "Context: ")
-        JR.put(this, :FINISH, "finish")
-        JR.put(this, :CREATE, "onCreate")
-        JR.put(this, :START, "onStart")
-        JR.put(this, :RESTART, "onRestart")
-        JR.put(this, :RESUME, "onResume")
-        JR.put(this, :PAUSE, "onPause")
-        JR.put(this, :STOP, "onStop")
-        JR.put(this, :DESTROY, "onDestroy")
-        JR.put(this, :BIND, "onBind")
-        JR.put(this, :ON_SAVE_INSTANCE_STATE, "onSaveInstanceState")
-        JR.put(this, :ON_START_COMMAND, "onStartCommand")
+        JR.rput(this, :CONTEXT, "Context: ")
+        JR.rput(this, :FINISH, "finish")
+        JR.rput(this, :CREATE, "onCreate")
+        JR.rput(this, :START, "onStart")
+        JR.rput(this, :RESTART, "onRestart")
+        JR.rput(this, :RESUME, "onResume")
+        JR.rput(this, :PAUSE, "onPause")
+        JR.rput(this, :STOP, "onStop")
+        JR.rput(this, :DESTROY, "onDestroy")
+        JR.rput(this, :BIND, "onBind")
+        JR.rput(this, :ON_SAVE_INSTANCE_STATE, "onSaveInstanceState")
+        JR.rput(this, :ON_START_COMMAND, "onStartCommand")
     nil
   end
 
@@ -74,6 +85,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonSta
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     CommonStateStrings.jstatic_instance()
   end
 end

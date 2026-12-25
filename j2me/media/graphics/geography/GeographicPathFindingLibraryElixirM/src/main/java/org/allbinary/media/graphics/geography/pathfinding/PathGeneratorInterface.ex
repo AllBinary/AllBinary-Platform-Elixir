@@ -16,6 +16,7 @@
 defmodule PathGeneratorInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -28,10 +29,6 @@ defmodule PathGeneratorInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :totalPaths, p_totalPaths)
       throw({:jexception, JR.exception("AbstractMethodError", "createList")})
     end)
   end

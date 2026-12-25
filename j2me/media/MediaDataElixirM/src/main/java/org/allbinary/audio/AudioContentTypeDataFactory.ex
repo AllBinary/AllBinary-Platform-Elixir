@@ -16,14 +16,25 @@
 defmodule AudioContentTypeDataFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AudioContentTypeDataFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AudioContentTypeDataFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -40,17 +51,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AudioCont
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :MIME_AUDIO_TONE, AudioContentTypeData.jnew("audio/x-tone-seq"))
-        JR.put(this, :MIME_AUDIO_AMR, AudioContentTypeData.jnew("audio/amr"))
-        JR.put(this, :MIME_AUDIO_AMR_WB, AudioContentTypeData.jnew("audio/amr-wb"))
-        JR.put(this, :MIME_AUDIO_WAV, AudioContentTypeData.jnew("audio/x-wav"))
-        JR.put(this, :MIME_AUDIO_MIDI, AudioContentTypeData.jnew("audio/midi"))
-        JR.put(this, :MIME_AUDIO_SP_MIDI, AudioContentTypeData.jnew("audio/sp-midi"))
+        JR.rput(this, :MIME_AUDIO_TONE, AudioContentTypeData.jnew("audio/x-tone-seq"))
+        JR.rput(this, :MIME_AUDIO_AMR, AudioContentTypeData.jnew("audio/amr"))
+        JR.rput(this, :MIME_AUDIO_AMR_WB, AudioContentTypeData.jnew("audio/amr-wb"))
+        JR.rput(this, :MIME_AUDIO_WAV, AudioContentTypeData.jnew("audio/x-wav"))
+        JR.rput(this, :MIME_AUDIO_MIDI, AudioContentTypeData.jnew("audio/midi"))
+        JR.rput(this, :MIME_AUDIO_SP_MIDI, AudioContentTypeData.jnew("audio/sp-midi"))
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     AudioContentTypeDataFactory.jstatic_instance()
   end
 

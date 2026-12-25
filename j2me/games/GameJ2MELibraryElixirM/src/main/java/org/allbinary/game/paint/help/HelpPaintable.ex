@@ -16,6 +16,7 @@
 defmodule HelpPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -44,15 +45,15 @@ defmodule HelpPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         
-        JR.put(this, :inputInfo, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []))
+        JR.rput(this, :inputInfo, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []))
         
         
-        JR.put(this, :beginWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
+        JR.rput(this, :beginWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
         
     nil
   end
@@ -70,8 +71,8 @@ defmodule HelpPaintable do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :title, p_title)
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :title, p_title)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 
@@ -84,14 +85,14 @@ defmodule HelpPaintable do
         JR.put(this, :titleBeginWidth, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.get(this, :title)]), 1)))
         JR.put(this, :charHeight, JR.call(l_font, :jm_getHeight, []))
         l_size = JR.alength(JR.get(this, :inputInfo))
-        (jloop_n66708 = fn jloop_n66708, l_index ->
+        (jloop_n69628 = fn jloop_n69628, l_index ->
           if (l_index < l_size) do
             JR.aset(JR.get(this, :beginWidthArray), l_index, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.aget(JR.get(this, :inputInfo), l_index)]), 1)))
-            jloop_n66708.(jloop_n66708, JR.int32(l_index + 1))
+            jloop_n69628.(jloop_n69628, JR.int32(l_index + 1))
           end
         end
-        jloop_n66708.(jloop_n66708, 0))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        jloop_n69628.(jloop_n69628, 0))
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -100,9 +101,9 @@ defmodule HelpPaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :inputInfo, p_inputInfo)
-        JR.put(this, :beginWidthArray, JR.anew(JR.alength(JR.get(this, :inputInfo)), 0, "I"))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :inputInfo, p_inputInfo)
+        JR.rput(this, :beginWidthArray, JR.anew(JR.alength(JR.get(this, :inputInfo)), 0, "I"))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -116,13 +117,13 @@ defmodule HelpPaintable do
         JR.call(p_graphics, :jm_setColor, [JR.call(JR.get(this, :basicColor), :jm_intValue, [])])
         JR.call(p_graphics, :jm_drawString, [JR.get(this, :title), JR.int32(l_halfWidth - JR.get(this, :titleBeginWidth)), JR.get(this, :charHeight), JR.get(this, :anchor)])
         l_size = JR.alength(JR.get(this, :inputInfo))
-        (jloop_n67396 = fn jloop_n67396, l_index ->
+        (jloop_n70316 = fn jloop_n70316, l_index ->
           if (l_index < l_size) do
             JR.call(p_graphics, :jm_drawString, [JR.aget(JR.get(this, :inputInfo), l_index), JR.int32(l_halfWidth - JR.aget(JR.get(this, :beginWidthArray), l_index)), JR.int32((JR.int32(l_index + 3)) * JR.get(this, :charHeight)), JR.get(this, :anchor)])
-            jloop_n67396.(jloop_n67396, JR.int32(l_index + 1))
+            jloop_n70316.(jloop_n70316, JR.int32(l_index + 1))
           end
         end
-        jloop_n67396.(jloop_n67396, 0))
+        jloop_n70316.(jloop_n70316, 0))
     end)
   end
 end

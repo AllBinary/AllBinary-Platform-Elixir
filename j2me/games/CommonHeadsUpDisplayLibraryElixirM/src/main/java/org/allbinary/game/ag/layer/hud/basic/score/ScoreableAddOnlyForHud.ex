@@ -16,6 +16,7 @@
 defmodule ScoreableAddOnlyForHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Scoreable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule ScoreableAddOnlyForHud do
       _ = f
         Scoreable.jinit(this, 0)
         ScoreableAddOnlyForHud.jinitfields(this)
-        JR.put(this, :scoreHudWidget, p_scoreVectorGraphic)
+        JR.rput(this, :scoreHudWidget, p_scoreVectorGraphic)
         JR.call(JR.call(this, :jm_getScoreHudWidget, []), :jm_set, [0])
     end)
   end

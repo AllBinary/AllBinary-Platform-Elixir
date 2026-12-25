@@ -16,6 +16,7 @@
 defmodule ColorFillBasePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [ColorCompositeInterface]
   def jstatic_method?(_, _), do: false
@@ -36,7 +37,7 @@ defmodule ColorFillBasePaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         
     nil
   end
@@ -63,7 +64,7 @@ defmodule ColorFillBasePaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
         JR.call(this, :jm_setColor, [JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, [])])
     end)
   end

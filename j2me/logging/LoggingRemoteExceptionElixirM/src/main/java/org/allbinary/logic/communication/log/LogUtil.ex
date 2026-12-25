@@ -1,122 +1,168 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.log
-% import java.io.IOException
-% import org.apache.xmlrpc.XmlRpcException
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.canvas.SpecialMessageUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.time.TimeDelayHelper
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
--module('LogUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#ActualPlatform
+defmodule LogUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'LogUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'MESSAGE'}, "message"),
-    put({This, isFirstException}, true),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(200000)),
-    put({This, abeClientInformation}, undefined),
-    put({This, stringBuffer}, 'StringMaker':new()),
-    ok.
+  def jparam_type(:jm_putL), do: Log
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LogUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :MESSAGE, nil)
+    JR.put(this, :isFirstException, false)
+    JR.put(this, :timeDelayHelper, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :stringBuffer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :MESSAGE, "message")
+        JR.put(this, :isFirstException, true)
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(200000))
+        
+        JR.rput(this, :stringBuffer, StringMaker.jnew())
+    nil
+  end
 
 
-getInstance() ->
-        get({'LogUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    LogUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-putL(This, Log) ->
-        try
-        case (Log =:= undefined) of
-            true ->
-            throw({'$return', ok});
-            false -> ok
-        end,
-        SpecialMessage = (get({Log, '$class'})):getSpecialMessage(Log),
-        AnyType = (get({Log, '$class'})):getObject(Log),
-        FunctionName = (get({Log, '$class'})):getFunctionName(Log),
-        Exception = (get({Log, '$class'})):getThrowable(Log),
-        (get({This, '$class'})):put(This, SpecialMessage, AnyType, FunctionName, Exception)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-putF(This, SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        ok.
 
-putFS(This, SpecialMessage, ClassName, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        ok.
-
-put(This, SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        try
-        case (Exception =/= undefined) of
-            true ->
-            case ((get({atom_to_list(get({Exception, '$class'})), '$class'})):compareTo(atom_to_list(get({Exception, '$class'})), (get({'XmlRpcException', '$class'})):getName('XmlRpcException')) =:= 0) of
-                true ->
-                throw({'$return', ok});
-                false -> ok
-            end,
-            case ((get({atom_to_list(get({Exception, '$class'})), '$class'})):compareTo(atom_to_list(get({Exception, '$class'})), (get({'IOException', '$class'})):getName('IOException')) =:= 0) of
-                true ->
-                throw({'$return', ok});
-                false -> ok
-            end,
-            case (get({This, isFirstException}) orelse (get({get({This, timeDelayHelper}), '$class'})):isTimeTNT(get({This, timeDelayHelper}))) of
-                true ->
-                put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'})),
-                put({This, isFirstException}, false),
-                case ((AnyType =/= undefined) andalso (atom_to_list(get({AnyType, '$class'})) =/= undefined)) of
-                    true ->
-                    put({local, className}, allbinary_java:to_string(atom_to_list(get({AnyType, '$class'}))));
-                    false -> ok
-                end,
-                Message = (fun(Target_N67136) -> (get({Target_N67136, '$class'})):get(Target_N67136, get({local, className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-                try
-                    io:format("~ts~n", [allbinary_java:to_string("Eeeek")]),
-                    case (get({This, abeClientInformation}) =:= undefined) of
-                        true ->
-                        erlang:error({'RuntimeException'});
-                        false -> ok
-                    end,
-                    Hashtable = (get({get({This, abeClientInformation}), '$class'})):toHashtable(get({This, abeClientInformation})),
-                    (get({get({This, stringBuffer}), '$class'})):delete(get({This, stringBuffer}), 0, (get({get({This, stringBuffer}), '$class'})):length(get({This, stringBuffer}))),
-                    (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), Message),
-                    (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({'CommonSeps':getInstance(), 'SPACE'})),
-                    (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (fun(Target_N67532) -> (get({Target_N67532, '$class'})):get(Target_N67532) end)('SpecialMessageUtil':getInstance())),
-                    (get({Hashtable, '$class'})):put(Hashtable, get({This, 'MESSAGE'}), (get({get({This, stringBuffer}), '$class'})):toString(get({This, stringBuffer}))),
-                    (fun(Target_N67615) -> (get({Target_N67615, '$class'})):get(Target_N67615, Hashtable) end)('XmlRpcRemoteLogClient':new(get({This, abeClientInformation})))
-                catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                    io:format("~ts~n", [allbinary_java:to_string("Exception")]),
-                    io:format("~p~n", [E])
-                end;
-                false -> ok
-            end;
-            false -> ok
+  def jm_putL(this, p_log) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (p_log == nil) do
+            throw({:jreturn, nil})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        l_specialMessage = JR.call(p_log, :jm_getSpecialMessage, [])
+        l_anyType = JR.call(p_log, :jm_getObject, [])
+        l_functionName = JR.call(p_log, :jm_getFunctionName, [])
+        l_exception = JR.call(p_log, :jm_getThrowable, [])
+        JR.call(this, :jm_put, [l_specialMessage, l_anyType, l_functionName, l_exception])
+    end)
+  end
+
+
+  def jm_putF(this, p_specialMessage, p_anyType, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_putFS(this, p_specialMessage, p_className, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_put(this, p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (p_exception != nil) do
+            if (JR.call(JR.class_name(p_exception), :jm_compareTo, [JR.call("XmlRpcException", :jm_getName, [])]) == 0) do
+                throw({:jreturn, nil})
+            end
+            if (JR.call(JR.class_name(p_exception), :jm_compareTo, [JR.call("IOException", :jm_getName, [])]) == 0) do
+                throw({:jreturn, nil})
+            end
+            if (JR.get(this, :isFirstException) || JR.call(JR.get(this, :timeDelayHelper), :jm_isTimeTNT, [])) do
+                JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
+                JR.put(this, :isFirstException, false)
+                if ((p_anyType != nil) && (JR.class_name(p_anyType) != nil)) do
+                    JR.lset(f, :className, JR.new_string(JR.class_name(p_anyType)))
+                end
+                l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [JR.lget(f, :className), p_functionName, p_specialMessage, p_exception])
+                try do
+                    IO.puts(JR.str("Eeeek"))
+                    if (JR.get(this, :abeClientInformation) == nil) do
+                        throw({:jexception, JR.exception("RuntimeException", "")})
+                    end
+                    l_hashtable = JR.call(JR.get(this, :abeClientInformation), :jm_toHashtable, [])
+                    JR.call(JR.get(this, :stringBuffer), :jm_delete, [0, JR.call(JR.get(this, :stringBuffer), :jm_length, [])])
+                    JR.call(JR.get(this, :stringBuffer), :jm_append, [l_message])
+                    JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+                    JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(SpecialMessageUtil.jm_getInstance(), :jm_get, [])])
+                    JR.call(l_hashtable, :jm_put, [JR.get(this, :MESSAGE), JR.call(JR.get(this, :stringBuffer), :jm_toString, [])])
+                    JR.call(XmlRpcRemoteLogClient.jnew(JR.get(this, :abeClientInformation)), :jm_get, [l_hashtable])
+                catch
+                    jkind, jreason ->
+                        jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                        cond do
+                            true ->
+                                JR.lset(f, :e, jexception)
+                    IO.puts(JR.str("Exception"))
+                    JR.call(JR.lget(f, :e), :jm_printStackTrace, [])
+                        end
+                end
+            end
+        end
+    end)
+  end
+end
+
 

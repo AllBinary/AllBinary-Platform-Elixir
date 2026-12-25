@@ -16,18 +16,39 @@
 defmodule InGameOptionsForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CommandForm
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_initCommands), do: CommandListener
   def jparam_type(_), do: nil
 
-def jstatic_DISPLAY(), do: JR.static_get(__MODULE__, :DISPLAY, fn -> Command.jnew("Options In Game", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
+def jstatic_DISPLAY(), do: JR.static_get(__MODULE__, :DISPLAY, fn -> nil end)
   def jstatic_set_DISPLAY(value), do: JR.static_put(__MODULE__, :DISPLAY, value)
-def jstatic_SAVE(), do: JR.static_get(__MODULE__, :SAVE, fn -> Command.jnew("Save", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
+def jstatic_SAVE(), do: JR.static_get(__MODULE__, :SAVE, fn -> nil end)
   def jstatic_set_SAVE(value), do: JR.static_put(__MODULE__, :SAVE, value)
-def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> Command.jnew("Default", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
+def jstatic_DEFAULT(), do: JR.static_get(__MODULE__, :DEFAULT, fn -> nil end)
   def jstatic_set_DEFAULT(value), do: JR.static_put(__MODULE__, :DEFAULT, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :DISPLAY, fn -> jstatic_set_DISPLAY(Command.jnew("Options In Game", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1)) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SAVE, fn -> jstatic_set_SAVE(Command.jnew("Save", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1)) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :DEFAULT, fn -> jstatic_set_DEFAULT(Command.jnew("Default", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this

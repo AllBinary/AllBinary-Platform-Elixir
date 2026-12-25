@@ -1,103 +1,139 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.inventory
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.user.commerce.inventory.InventoryData
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemView
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchData
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.inventory
 
--module('InventoryView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule InventoryView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "toXmlNode");
-                false -> ok
-            end,
-            InventoryEntityInterface = (fun(Target_N66542) -> (get({Target_N66542, '$class'})):getInventoryEntityInstance(Target_N66542) end)('InventoryEntityFactory':getInstance()),
-            InventoryNode = (get({Document, '$class'})):createElement(Document, get({'InventoryData', 'INVENTORY'})),
-            ItemVector = (get({InventoryEntityInterface, '$class'})):getItems(InventoryEntityInterface, 'StoreFrontFactory':getInstance((fun(Target_N66689) -> (get({Target_N66689, '$class'})):getStoreName(Target_N66689) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-            (get({InventoryNode, '$class'})):appendChild(InventoryNode, 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'TOTAL_NUMBER_ITEMS_ON_THIS_PAGE'}), (fun(Target_N66789) -> (get({Target_N66789, '$class'})):toString(Target_N66789) end)((get({ItemVector, '$class'})):size(ItemVector)))),
-            Size = (get({ItemVector, '$class'})):size(ItemVector),
-            lists:foreach(fun(Index) ->
-                ItemInterface = (get({ItemVector, '$class'})):get(ItemVector, Index),
-                case (ItemInterface =/= undefined) of
-                    true ->
-                    Node = (fun(Target_N67036) -> (get({Target_N67036, '$class'})):toXmlNode(Target_N67036, Document) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new())),
-                    (get({InventoryNode, '$class'})):appendChild(InventoryNode, Node);
-                    false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Inventory", This, "toXmlNode")
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        InventoryView.jinitfields(this)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "toXmlNode"])
+            end
+            l_inventoryEntityInterface = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+            l_inventoryNode = JR.call(p_document, :jm_createElement, [InventoryData.jstatic_INVENTORY()])
+            l_itemVector = JR.call(l_inventoryEntityInterface, :jm_getItems, [StoreFrontFactory.jm_getInstance(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, []))])
+            JR.call(l_inventoryNode, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_TOTAL_NUMBER_ITEMS_ON_THIS_PAGE(), JR.call(JR.call(l_itemVector, :jm_size, []), :jm_toString, []))])
+            l_size = JR.call(l_itemVector, :jm_size, [])
+            (jloop_n77209 = fn jloop_n77209, l_index ->
+              if (l_index < l_size) do
+                l_itemInterface = JR.call(l_itemVector, :jm_get, [l_index])
+                if (l_itemInterface != nil) do
+                    l_node = JR.call(BasicItemView.jnew(l_itemInterface, BasicArrayListD.jnew()), :jm_toXmlNode, [p_document])
+                    JR.call(l_inventoryNode, :jm_appendChild, [l_node])
+                else
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Inventory", this, "toXmlNode"])
                 end
-            end, lists:seq(0, Size - 1)),
-            InventoryNode
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+                jloop_n77209.(jloop_n77209, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n77209.(jloop_n77209, 0))
+            throw({:jreturn, l_inventoryNode})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "toXmlNode", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
 
-view(This) ->
-        try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to view Inventory",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_addDomNodeInterfaces(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_addDomNodeInterface, [this])
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_addDomNodeInterfaces, [])
+            throw({:jreturn, JR.scall(HttpStoreComponentView, :jm_view, [this])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view Inventory"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

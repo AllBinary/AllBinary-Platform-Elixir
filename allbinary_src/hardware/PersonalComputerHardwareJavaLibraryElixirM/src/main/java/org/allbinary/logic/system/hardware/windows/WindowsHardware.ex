@@ -1,122 +1,143 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.hardware.windows
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.hardware.HardwareInterface
-% import org.allbinary.logic.system.hardware.components.ComponentFactory
-% import org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.MediaInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.UsbInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.VideoInterface
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.windows
 
--module('WindowsHardware').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements HardwareInterface
+defmodule WindowsHardware do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, componentInterfaceVector}, undefined),
-    put({This, videoInterfaceVector}, undefined),
-    put({This, hardDriveControllerInterfaceVector}, undefined),
-    put({This, cpuInterfaceVector}, undefined),
-    put({This, usbInterfaceVector}, undefined),
-    put({This, ethernetInterfaceVector}, undefined),
-    put({This, multimediaInterfaceVector}, undefined),
-    put({This, fireWireInterfaceVector}, undefined),
-    put({This, bridgeInterfaceVector}, undefined),
-    put({This, hardDriveInterfaceVector}, undefined),
-    put({This, macInterfaceVector}, undefined),
-    put({This, monitorInterfaceVector}, undefined),
-    put({This, 'NAME'}, "Windows Hardware Profile"),
-    put({This, 'MINHARDWARE'}, 0),
-    put({This, componentFactory}, 'ComponentFactory':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [HardwareInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getComponentType), do: String
+  def jparam_type(:jm_compareTo), do: HardwareInterface
+  def jparam_type(:jm_difference), do: HardwareInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :componentInterfaceVector, nil)
+    JR.put(this, :videoInterfaceVector, nil)
+    JR.put(this, :hardDriveControllerInterfaceVector, nil)
+    JR.put(this, :cpuInterfaceVector, nil)
+    JR.put(this, :usbInterfaceVector, nil)
+    JR.put(this, :ethernetInterfaceVector, nil)
+    JR.put(this, :multimediaInterfaceVector, nil)
+    JR.put(this, :fireWireInterfaceVector, nil)
+    JR.put(this, :bridgeInterfaceVector, nil)
+    JR.put(this, :hardDriveInterfaceVector, nil)
+    JR.put(this, :macInterfaceVector, nil)
+    JR.put(this, :monitorInterfaceVector, nil)
+    JR.put(this, :NAME, nil)
+    JR.put(this, :MINHARDWARE, 0)
+    JR.put(this, :componentFactory, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        try
-            put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, videoInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveControllerInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, cpuInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, usbInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, ethernetInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, multimediaInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, fireWireInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, bridgeInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, macInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, monitorInterfaceVector}, 'BasicArrayListD':new()),
-            case ((get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})) < get({This, 'MINHARDWARE'})) of
-                true ->
-                erlang:error({'Exception', "Not Enough Data For A Valid License On Windows"});
-                false -> ok
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        JR.rput(this, :NAME, "Windows Hardware Profile")
+        JR.put(this, :MINHARDWARE, 0)
+        JR.rput(this, :componentFactory, ComponentFactory.jm_getInstance())
+    nil
+  end
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.rput(this, :componentInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :videoInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :hardDriveControllerInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :cpuInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :usbInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :ethernetInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :multimediaInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :fireWireInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :bridgeInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :hardDriveInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :macInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :monitorInterfaceVector, BasicArrayListD.jnew())
+            if (JR.call(JR.get(this, :componentInterfaceVector), :jm_size, []) < JR.get(this, :MINHARDWARE)) do
+                throw({:jexception, JR.exception("Exception", "Not Enough Data For A Valid License On Windows")})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getComponentType(This, Component) when (is_list(Component) orelse Component =:= undefined) ->
-        try
-        case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'ETHERNET'}), '$class'})):toString(get({get({This, componentFactory}), 'ETHERNET'}))});
-            false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'BRIDGE'}), '$class'})):toString(get({get({This, componentFactory}), 'BRIDGE'}))});
-            false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'IDE'}), '$class'})):toString(get({get({This, componentFactory}), 'IDE'}))});
-            false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'MULTIMEDIA'}), '$class'})):toString(get({get({This, componentFactory}), 'MULTIMEDIA'}))});
-            false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'SCSI'}), '$class'})):toString(get({get({This, componentFactory}), 'SCSI'}))});
-            false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'USB'}), '$class'})):toString(get({get({This, componentFactory}), 'USB'}))});
-            false ->
-            case (allbinary_java:index_of(Component, (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))) >= 0) of
-            true ->
-            throw({'$return', (get({get({get({This, componentFactory}), 'VGA'}), '$class'})):toString(get({get({This, componentFactory}), 'VGA'}))});
-            false ->
-            throw({'$return', undefined})
+
+  def jm_getComponentType(this, p_component) when (is_binary(p_component) or is_nil(p_component)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :ETHERNET), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :ETHERNET), :jm_toString, [])})
+        else
+            if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :BRIDGE), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :BRIDGE), :jm_toString, [])})
+        else
+            if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :IDE), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :IDE), :jm_toString, [])})
+        else
+            if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :MULTIMEDIA), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :MULTIMEDIA), :jm_toString, [])})
+        else
+            if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :SCSI), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :SCSI), :jm_toString, [])})
+        else
+            if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :USB), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :USB), :jm_toString, [])})
+        else
+            if (JR.index_of(p_component, JR.call(JR.get(JR.get(this, :componentFactory), :VGA), :jm_toString, [])) >= 0) do
+            throw({:jreturn, JR.call(JR.get(JR.get(this, :componentFactory), :VGA), :jm_toString, [])})
+        else
+            throw({:jreturn, nil})
         end
         end
         end
@@ -124,57 +145,112 @@ getComponentType(This, Component) when (is_list(Component) orelse Component =:= 
         end
         end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getMultimedia(This, Index) when is_integer(Index) ->
-        (get({get({This, multimediaInterfaceVector}), '$class'})):get(get({This, multimediaInterfaceVector}), Index).
 
-getBridge(This, Index) when is_integer(Index) ->
-        (get({get({This, bridgeInterfaceVector}), '$class'})):get(get({This, bridgeInterfaceVector}), Index).
+  def jm_getMultimedia(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :multimediaInterfaceVector), :jm_get, [p_index])
+  end
 
-getCpu(This, Index) when is_integer(Index) ->
-        (get({get({This, cpuInterfaceVector}), '$class'})):get(get({This, cpuInterfaceVector}), Index).
 
-getEthernet(This, Index) when is_integer(Index) ->
-        (get({get({This, ethernetInterfaceVector}), '$class'})):get(get({This, ethernetInterfaceVector}), Index).
+  def jm_getBridge(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :bridgeInterfaceVector), :jm_get, [p_index])
+  end
 
-getFireWire(This, Index) when is_integer(Index) ->
-        (get({get({This, fireWireInterfaceVector}), '$class'})):get(get({This, fireWireInterfaceVector}), Index).
 
-getHardDriveController(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveControllerInterfaceVector}), '$class'})):get(get({This, hardDriveControllerInterfaceVector}), Index).
+  def jm_getCpu(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :cpuInterfaceVector), :jm_get, [p_index])
+  end
 
-getHardDrive(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveInterfaceVector}), '$class'})):get(get({This, hardDriveInterfaceVector}), Index).
 
-getMachineAccessControlAddress(This, Index) when is_integer(Index) ->
-        (get({get({This, macInterfaceVector}), '$class'})):get(get({This, macInterfaceVector}), Index).
+  def jm_getEthernet(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :ethernetInterfaceVector), :jm_get, [p_index])
+  end
 
-getMonitor(This, Index) when is_integer(Index) ->
-        (get({get({This, monitorInterfaceVector}), '$class'})):get(get({This, monitorInterfaceVector}), Index).
 
-getUsb(This, Index) when is_integer(Index) ->
-        (get({get({This, usbInterfaceVector}), '$class'})):get(get({This, usbInterfaceVector}), Index).
+  def jm_getFireWire(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :fireWireInterfaceVector), :jm_get, [p_index])
+  end
 
-getVideo(This, Index) when is_integer(Index) ->
-        (get({get({This, videoInterfaceVector}), '$class'})):get(get({This, videoInterfaceVector}), Index).
 
-getComponent(This, Index) when is_integer(Index) ->
-        (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index).
+  def jm_getHardDriveController(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :hardDriveControllerInterfaceVector), :jm_get, [p_index])
+  end
 
-toString(This) ->
-        HardwareBuffer = 'StringMaker':new(),
-        Size = (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})),
-        lists:foreach(fun(Index) ->
-            ComponentInterface = (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, (get({ComponentInterface, '$class'})):toString(ComponentInterface)),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'}))
-        end, lists:seq(0, Size - 1)),
-        (get({HardwareBuffer, '$class'})):toString(HardwareBuffer).
 
-compareTo(This, HardwareInterface) ->
-        true.
+  def jm_getHardDrive(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :hardDriveInterfaceVector), :jm_get, [p_index])
+  end
 
-difference(This, HardwareInterface) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+
+  def jm_getMachineAccessControlAddress(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :macInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getMonitor(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :monitorInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getUsb(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :usbInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getVideo(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :videoInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getComponent(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :componentInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hardwareBuffer = StringMaker.jnew()
+        l_size = JR.call(JR.get(this, :componentInterfaceVector), :jm_size, [])
+        (jloop_n72169 = fn jloop_n72169, l_index ->
+          if (l_index < l_size) do
+            l_componentInterface = JR.call(JR.get(this, :componentInterfaceVector), :jm_get, [l_index])
+            JR.call(l_hardwareBuffer, :jm_append, [JR.call(l_componentInterface, :jm_toString, [])])
+            JR.call(l_hardwareBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+            jloop_n72169.(jloop_n72169, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72169.(jloop_n72169, 0))
+        throw({:jreturn, JR.call(l_hardwareBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_compareTo(this, p_hardwareInterface) do
+    _ = this
+    true
+  end
+
+
+  def jm_difference(this, p_hardwareInterface) do
+    _ = this
+    JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)
+  end
+end
+
 

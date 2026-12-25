@@ -1,95 +1,137 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.generator
-% import java.io.IOException
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.AbDataInputStream
-% import org.allbinary.logic.io.AbDataOutputStream
-% import org.allbinary.logic.io.AbFileInputStream
-% import org.allbinary.logic.io.AbFileOutputStream
-% import org.allbinary.logic.io.DataOutputStreamFactory
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.generator
 
--module('UniqueIdGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements IdGeneratorInterface
+defmodule UniqueIdGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'EXT'}, ".unq"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [IdGeneratorInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, newFile}, undefined),
-    put({This, id}, 0),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_EXT(), do: ".unq"
+  def jstatic_set_EXT(value), do: JR.static_put(__MODULE__, :EXT, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :newFile, nil)
+    JR.put(this, :id, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        JR.put(this, :id, 0)
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-initialize(This, Value) when is_integer(Value) ->
-        try
-            (get({get({This, newFile}), '$class'})):createNewFile(get({This, newFile})),
-            IdData = (fun(Target_N66120) -> (get({Target_N66120, '$class'})):getInstanceForAbFile(Target_N66120, get({This, newFile})) end)('DataOutputStreamFactory':getInstance()),
-            (get({IdData, '$class'})):writeLong(IdData, Value)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'IDLOGGING'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "initialize", E);
-                false -> ok
+
+  def jm_initialize(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :newFile), :jm_createNewFile, [])
+            l_idData = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [JR.get(this, :newFile)])
+            JR.call(l_idData, :jm_writeLong, [p_value])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :IDLOGGING)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "initialize", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-setFile(This, FilePathName, Name) when (is_list(FilePathName) orelse FilePathName =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
-        put({This, newFile}, 'AbFile':createAbFile(FilePathName)).
 
-% throws IOException
-getNext(This) ->
-        put({local, idData}, undefined),
-        put({local, idOutData}, undefined),
-        try
-            IdFile = 'AbFileInputStream':createFromAbFile(get({This, newFile})),
-            put({local, idData}, 'AbDataInputStream':new(IdFile)),
-            put({This, id}, (get({get({local, idData}), '$class'})):readLong(get({local, idData}))),
-            IdOutFile = 'AbFileOutputStream':createFromAbFile(get({This, newFile})),
-            put({local, idOutData}, 'AbDataOutputStream':new(IdOutFile)),
-            (get({get({local, idOutData}), '$class'})):writeLong(get({local, idOutData}), (get({This, id}) + 1)),
-            IdLong = get({This, id}),
-            (get({IdLong, '$class'})):toString(IdLong)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'IDLOGGING'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getNext", E);
-                false -> ok
-            end,
-            "Error"
+  def jm_setFile(this, p_filePathName, p_name) when (is_binary(p_filePathName) or is_nil(p_filePathName)) and (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :newFile, AbFile.jm_createAbFile(p_filePathName))
+    end)
+  end
+
+
+  def jm_getNext(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :idData, nil)
+        JR.lset(f, :idOutData, nil)
+        try do
+            l_idFile = AbFileInputStream.jm_createFromAbFile(JR.get(this, :newFile))
+            JR.lset(f, :idData, AbDataInputStream.jnew(l_idFile))
+            JR.put(this, :id, JR.call(JR.lget(f, :idData), :jm_readLong, []))
+            l_idOutFile = AbFileOutputStream.jm_createFromAbFile(JR.get(this, :newFile))
+            JR.lset(f, :idOutData, AbDataOutputStream.jnew(l_idOutFile))
+            JR.call(JR.lget(f, :idOutData), :jm_writeLong, [JR.int64(JR.get(this, :id) + 1)])
+            l_idLong = JR.get(this, :id)
+            throw({:jreturn, JR.call(l_idLong, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :IDLOGGING)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "getNext", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error"})
+                    true -> throw({:jexception, jexception})
+                end
         after
-            (fun(Target_N66781) -> (get({Target_N66781, '$class'})):close(Target_N66781, get({local, idData})) end)('StreamUtil':getInstance()),
-            (fun(Target_N66820) -> (get({Target_N66820, '$class'})):close(Target_N66820, get({local, idOutData})) end)('StreamUtil':getInstance())
-        end.
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :idData)])
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :idOutData)])
+        end
+    end)
+  end
+end
+
 

@@ -1,44 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.search
-% import org.allbinary.logic.util.event.AllBinaryEventObject
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.search
 
--module('ImageComparisonSearchResultsEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageComparisonSearchResultsEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryEventObject', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, imageComparisonSearch}, undefined),
-    ok.
+  def jparam_type(:jm_setImageComparisonSearch), do: ImageComparisonSearch
+  def jparam_type(_), do: nil
 
 
-new(AnyType, ImageComparisonSearch) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AnyType, ImageComparisonSearch),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageComparisonSearch, nil)
+    nil
+  end
 
-'$init'(This, AnyType, ImageComparisonSearch) ->
-        'AllBinaryEventObject':'$init'(This, AnyType),
-        init_fields(This),
-        (get({This, '$class'})):setImageComparisonSearch(This, ImageComparisonSearch).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getImageComparisonSearch(This) ->
-        get({This, imageComparisonSearch}).
 
-setImageComparisonSearch(This, ImageComparisonSearch) ->
-        put({This, imageComparisonSearch}, ImageComparisonSearch).
+  def jnew(p_anyType, p_imageComparisonSearch) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_imageComparisonSearch)
+    this
+  end
+
+  def jinit(this, p_anyType, p_imageComparisonSearch) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AllBinaryEventObject.jinit(this, p_anyType)
+        ImageComparisonSearchResultsEvent.jinitfields(this)
+        __MODULE__.jm_setImageComparisonSearch(this, p_imageComparisonSearch)
+    end)
+  end
+
+
+  def jm_getImageComparisonSearch(this) do
+    _ = this
+    JR.get(this, :imageComparisonSearch)
+  end
+
+
+  def jm_setImageComparisonSearch(this, p_imageComparisonSearch) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageComparisonSearch, p_imageComparisonSearch)
+    end)
+  end
+end
+
 

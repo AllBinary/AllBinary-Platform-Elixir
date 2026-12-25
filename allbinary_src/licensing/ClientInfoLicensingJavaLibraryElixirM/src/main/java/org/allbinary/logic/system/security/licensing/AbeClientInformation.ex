@@ -17,6 +17,7 @@
 defmodule AbeClientInformation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ClientInformation
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule AbeClientInformation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -72,11 +73,16 @@ defmodule AbeClientInformation do
             JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
             PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Special Name: "]), :jm_append, [JR.call(this, :jm_getSpecialName, [])]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_logUtil = LogUtil.jm_getInstance()
             JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
             JR.call(l_logUtil, :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

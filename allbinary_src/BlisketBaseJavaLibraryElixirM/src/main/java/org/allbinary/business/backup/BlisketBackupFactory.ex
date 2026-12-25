@@ -1,190 +1,296 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.backup
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntity
-% import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory
-% import org.allbinary.globals.PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.directory.Directory
-% import org.allbinary.logic.io.file.zip.ZipFileUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.backup
 
--module('BlisketBackupFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule BlisketBackupFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'BlisketBackupFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
-    ok.
+  def jparam_type(:jm_getFileBasicArrayList), do: String
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BlisketBackupFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :stringUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :directory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :directory, Directory.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'BlisketBackupFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    BlisketBackupFactory.jstatic_instance()
+  end
 
-% throws Exception
-getFileBasicArrayList(This, PathString) when (is_list(PathString) orelse PathString =:= undefined) ->
-        Path = 'AbPath':new(PathString, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-        File = 'AbFile':createAbFileFromAbPath(Path),
-        (get({get({This, directory}), '$class'})):search(get({This, directory}), File, true).
 
-backup(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backup()"),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
-            BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            FileBasicArrayList = (get({This, '$class'})):getFileBasicArrayList(This, BackupPath),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backup.zip"]))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E)
-        end.
+  def jm_getFileBasicArrayList(this, p_pathString) when (is_binary(p_pathString) or is_nil(p_pathString)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_path = AbPath.jnew(p_pathString, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+        l_file = AbFile.jm_createAbFileFromAbPath(l_path)
+        throw({:jreturn, JR.call(JR.get(this, :directory), :jm_search, [l_file, true])})
+    end)
+  end
 
-backupViews(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backupViews()"),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
-            BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            FileBasicArrayList = 'BasicArrayListD':new(),
-            StoreFrontsEntity = (fun(Target_N67550) -> (get({Target_N67550, '$class'})):getStoreFrontsEntityInstance(Target_N67550) end)('StoreFrontsEntityFactory':getInstance()),
-            StoreFrontNamesBasicArrayList = (get({StoreFrontsEntity, '$class'})):getStoreFrontNames(StoreFrontsEntity),
-            Size = (get({StoreFrontNamesBasicArrayList, '$class'})):size(StoreFrontNamesBasicArrayList),
-            put({local, nextStore}, undefined),
-            put({local, viewsPath}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, nextStore}, (get({StoreFrontNamesBasicArrayList, '$class'})):get(StoreFrontNamesBasicArrayList, Index)),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'VIEWS_PATH'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, nextStore})),
-                put({local, viewsPath}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Backup Store Views: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, nextStore})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " from: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, viewsPath})),
-                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, "backupViews()"),
-                (get({FileBasicArrayList, '$class'})):addAllList(FileBasicArrayList, (get({This, '$class'})):getFileBasicArrayList(This, get({local, viewsPath})))
-            end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backupViews.zip"]))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backupViews()", E)
-        end.
 
-backupResources(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backupResources()"),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
-            BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            FileBasicArrayList = 'BasicArrayListD':new(),
-            StoreFrontsEntity = (fun(Target_N68873) -> (get({Target_N68873, '$class'})):getStoreFrontsEntityInstance(Target_N68873) end)('StoreFrontsEntityFactory':getInstance()),
-            StoreFrontNamesBasicArrayList = (get({StoreFrontsEntity, '$class'})):getStoreFrontNames(StoreFrontsEntity),
-            Size = (get({StoreFrontNamesBasicArrayList, '$class'})):size(StoreFrontNamesBasicArrayList),
-            put({local, nextStore}, undefined),
-            put({local, storeFrontInterface}, undefined),
-            put({local, resourcesPath}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, nextStore}, (get({StoreFrontNamesBasicArrayList, '$class'})):get(StoreFrontNamesBasicArrayList, Index)),
-                put({local, storeFrontInterface}, (get({StoreFrontsEntity, '$class'})):getStoreFrontInterface(StoreFrontsEntity, get({local, nextStore}))),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({local, storeFrontInterface}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({local, storeFrontInterface}), '$class'})):getCategoryPath(get({local, storeFrontInterface}))),
-                put({local, resourcesPath}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Backup Store Resrouces: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, nextStore})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " from: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, resourcesPath})),
-                'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), This, "backupResources()"),
-                (get({FileBasicArrayList, '$class'})):addAllList(FileBasicArrayList, (get({This, '$class'})):getFileBasicArrayList(This, get({local, resourcesPath})))
-            end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backupResources.zip"]))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backupResources()", E)
-        end.
+  def jm_backup(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "backup()"])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :BACKUP_PATH)])
+            l_backupPath = JR.call(l_stringBuffer, :jm_toString, [])
+            l_path = AbPath.jnew(l_backupPath, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            l_fileBasicArrayList = __MODULE__.jm_getFileBasicArrayList(this, l_backupPath)
+            JR.call(this, :jm_backup, [l_fileBasicArrayList, JR.str(JR.call(l_path, :jm_toFileSystemString, [])) <> "backup.zip"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "backup()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-backupJsps(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "backupJsps()"),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BlisketBackupFactory', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'BlisketBackupFactory', 'PATH_GLOBALS'})), 'BACKUP_PATH'})),
-            BackupPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            Path = 'AbPath':new(BackupPath, get({get({This, stringUtil}), 'EMPTY_STRING'})),
-            FileBasicArrayList = 'BasicArrayListD':new(),
-            StoreFrontsEntity = (fun(Target_N70267) -> (get({Target_N70267, '$class'})):getStoreFrontsEntityInstance(Target_N70267) end)('StoreFrontsEntityFactory':getInstance()),
-            StoreFrontNamesBasicArrayList = (get({StoreFrontsEntity, '$class'})):getStoreFrontNames(StoreFrontsEntity),
-            Size = (get({StoreFrontNamesBasicArrayList, '$class'})):size(StoreFrontNamesBasicArrayList),
-            put({local, nextStore}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, nextStore}, (get({StoreFrontNamesBasicArrayList, '$class'})):get(StoreFrontNamesBasicArrayList, Index)),
-                'PreLogUtil':put(lists:concat(["Backup Store Jsps: ", get({local, nextStore})]), This, "backupJsps()"),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BlisketBackupFactory', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'BlisketBackupFactory', 'URLGLOBALS'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, nextStore})),
-                (get({FileBasicArrayList, '$class'})):addAllList(FileBasicArrayList, (get({This, '$class'})):getFileBasicArrayList(This, (get({StringBuffer, '$class'})):toString(StringBuffer)))
-            end, lists:seq(0, Size - 1)),
-            (get({This, '$class'})):backup(This, FileBasicArrayList, lists:concat([(get({Path, '$class'})):toFileSystemString(Path), "backupJsps.zip"]))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backupJsps()", E)
-        end.
 
-backup(This, FileBasicArrayList, ZipFile) when (is_list(ZipFile) orelse ZipFile =:= undefined) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "ZipFile: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, ZipFile),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " BasicArrayList: "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({FileBasicArrayList, '$class'})):size(FileBasicArrayList)),
-            'PreLogUtil':put(lists:concat(["Creating Backup Zip File: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "backup()"),
-            (fun(Target_N71234) -> (get({Target_N71234, '$class'})):create(Target_N71234, ZipFile, FileBasicArrayList) end)('ZipFileUtil':getInstance()),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Created Backup Zip File", This, "backup()")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E)
-        end.
+  def jm_backupViews(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "backupViews()"])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :BACKUP_PATH)])
+            l_backupPath = JR.call(l_stringBuffer, :jm_toString, [])
+            l_path = AbPath.jnew(l_backupPath, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            l_fileBasicArrayList = BasicArrayListD.jnew()
+            l_storeFrontsEntity = JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, [])
+            l_storeFrontNamesBasicArrayList = JR.call(l_storeFrontsEntity, :jm_getStoreFrontNames, [])
+            l_size = JR.call(l_storeFrontNamesBasicArrayList, :jm_size, [])
+            JR.lset(f, :nextStore, nil)
+            JR.lset(f, :viewsPath, nil)
+            (jloop_n75515 = fn jloop_n75515, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :nextStore, JR.call(l_storeFrontNamesBasicArrayList, :jm_get, [l_index]))
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :VIEWS_PATH)])
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :nextStore)])
+                JR.lset(f, :viewsPath, JR.call(l_stringBuffer, :jm_toString, []))
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, ["Backup Store Views: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :nextStore)])
+                JR.call(l_stringBuffer, :jm_append, [" from: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :viewsPath)])
+                PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, "backupViews()")
+                JR.call(l_fileBasicArrayList, :jm_addAllList, [__MODULE__.jm_getFileBasicArrayList(this, JR.lget(f, :viewsPath))])
+                jloop_n75515.(jloop_n75515, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n75515.(jloop_n75515, 0))
+            JR.call(this, :jm_backup, [l_fileBasicArrayList, JR.str(JR.call(l_path, :jm_toFileSystemString, [])) <> "backupViews.zip"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "backupViews()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_backupResources(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "backupResources()"])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :BACKUP_PATH)])
+            l_backupPath = JR.call(l_stringBuffer, :jm_toString, [])
+            l_path = AbPath.jnew(l_backupPath, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            l_fileBasicArrayList = BasicArrayListD.jnew()
+            l_storeFrontsEntity = JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, [])
+            l_storeFrontNamesBasicArrayList = JR.call(l_storeFrontsEntity, :jm_getStoreFrontNames, [])
+            l_size = JR.call(l_storeFrontNamesBasicArrayList, :jm_size, [])
+            JR.lset(f, :nextStore, nil)
+            JR.lset(f, :storeFrontInterface, nil)
+            JR.lset(f, :resourcesPath, nil)
+            (jloop_n76865 = fn jloop_n76865, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :nextStore, JR.call(l_storeFrontNamesBasicArrayList, :jm_get, [l_index]))
+                JR.lset(f, :storeFrontInterface, JR.call(l_storeFrontsEntity, :jm_getStoreFrontInterface, [JR.lget(f, :nextStore)]))
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.lget(f, :storeFrontInterface), :jm_getCurrentHostNamePath, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.lget(f, :storeFrontInterface), :jm_getCategoryPath, [])])
+                JR.lset(f, :resourcesPath, JR.call(l_stringBuffer, :jm_toString, []))
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, ["Backup Store Resrouces: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :nextStore)])
+                JR.call(l_stringBuffer, :jm_append, [" from: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :resourcesPath)])
+                PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, "backupResources()")
+                JR.call(l_fileBasicArrayList, :jm_addAllList, [__MODULE__.jm_getFileBasicArrayList(this, JR.lget(f, :resourcesPath))])
+                jloop_n76865.(jloop_n76865, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76865.(jloop_n76865, 0))
+            JR.call(this, :jm_backup, [l_fileBasicArrayList, JR.str(JR.call(l_path, :jm_toFileSystemString, [])) <> "backupResources.zip"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "backupResources()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_backupJsps(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "backupJsps()"])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :BACKUP_PATH)])
+            l_backupPath = JR.call(l_stringBuffer, :jm_toString, [])
+            l_path = AbPath.jnew(l_backupPath, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+            l_fileBasicArrayList = BasicArrayListD.jnew()
+            l_storeFrontsEntity = JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, [])
+            l_storeFrontNamesBasicArrayList = JR.call(l_storeFrontsEntity, :jm_getStoreFrontNames, [])
+            l_size = JR.call(l_storeFrontNamesBasicArrayList, :jm_size, [])
+            JR.lset(f, :nextStore, nil)
+            (jloop_n78205 = fn jloop_n78205, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :nextStore, JR.call(l_storeFrontNamesBasicArrayList, :jm_get, [l_index]))
+                PreLogUtil.jm_put("Backup Store Jsps: " <> JR.str(JR.lget(f, :nextStore)), this, "backupJsps()")
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :nextStore)])
+                JR.call(l_fileBasicArrayList, :jm_addAllList, [__MODULE__.jm_getFileBasicArrayList(this, JR.call(l_stringBuffer, :jm_toString, []))])
+                jloop_n78205.(jloop_n78205, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n78205.(jloop_n78205, 0))
+            JR.call(this, :jm_backup, [l_fileBasicArrayList, JR.str(JR.call(l_path, :jm_toFileSystemString, [])) <> "backupJsps.zip"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "backupJsps()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_backup(this, p_fileBasicArrayList, p_zipFile) when (is_binary(p_zipFile) or is_nil(p_zipFile)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, ["ZipFile: "])
+            JR.call(l_stringBuffer, :jm_append, [p_zipFile])
+            JR.call(l_stringBuffer, :jm_append, [" BasicArrayList: "])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.call(p_fileBasicArrayList, :jm_size, [])])
+            PreLogUtil.jm_put("Creating Backup Zip File: " <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, "backup()")
+            JR.call(ZipFileUtil.jm_getInstance(), :jm_create, [p_zipFile, p_fileBasicArrayList])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Created Backup Zip File", this, "backup()"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "backup()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

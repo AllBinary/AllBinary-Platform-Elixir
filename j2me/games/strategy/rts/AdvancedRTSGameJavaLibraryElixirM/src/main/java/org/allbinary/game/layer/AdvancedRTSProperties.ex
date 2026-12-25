@@ -16,6 +16,7 @@
 defmodule AdvancedRTSProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createPropertiesSimulated, 0), do: true
   def jstatic_method?(:jm_createProperties, 0), do: true
@@ -46,20 +47,12 @@ defmodule AdvancedRTSProperties do
 
 
   def jm_createPropertiesSimulated() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AdvancedRTSProperties.jnew(NoShakeAnimationListener.jstatic_NO_SHAKE_ANIMATION_LISTENER(), AllBinaryNoVibration.jstatic_NO_VIBRATION(), 0, WaypointBehaviorBase.jnew())})
-    end)
+    AdvancedRTSProperties.jnew(NoShakeAnimationListener.jstatic_NO_SHAKE_ANIMATION_LISTENER(), AllBinaryNoVibration.jstatic_NO_VIBRATION(), 0, WaypointBehaviorBase.jnew())
   end
 
 
   def jm_createProperties() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AdvancedRTSProperties.jnew(ShakeAnimationListenerFactory.jm_getInstance(), AllBinaryVibration.jm_getInstance(), (JR.call(JR.call(JR.get(GameConfigurationCentral.jm_getInstance(), :VIBRATION), :jm_getValue, []), :jm_intValue, []) * 100), WaypointBehaviorBase.jnew())})
-    end)
+    AdvancedRTSProperties.jnew(ShakeAnimationListenerFactory.jm_getInstance(), AllBinaryVibration.jm_getInstance(), (JR.call(JR.call(JR.get(GameConfigurationCentral.jm_getInstance(), :VIBRATION), :jm_getValue, []), :jm_intValue, []) * 100), WaypointBehaviorBase.jnew())
   end
 
 
@@ -73,16 +66,12 @@ defmodule AdvancedRTSProperties do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :shakeListener, p_shakeListener)
-      JR.lset(f, :vibration, p_vibration)
-      JR.lset(f, :duration, p_duration)
-      JR.lset(f, :waypointBehaviorBase, p_waypointBehaviorBase)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :shakeListener, JR.lget(f, :shakeListener))
-        JR.put(this, :vibration, JR.lget(f, :vibration))
-        JR.put(this, :duration, JR.lget(f, :duration))
-        JR.put(this, :waypointBehaviorBase, JR.lget(f, :waypointBehaviorBase))
+        JR.rput(this, :shakeListener, p_shakeListener)
+        JR.rput(this, :vibration, p_vibration)
+        JR.put(this, :duration, p_duration)
+        JR.rput(this, :waypointBehaviorBase, p_waypointBehaviorBase)
     end)
   end
 end

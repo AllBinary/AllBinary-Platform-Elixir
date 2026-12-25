@@ -1,76 +1,121 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.log
-% import jsinterop.annotations.JsType
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import playn.core.PlayN
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
--module('PreLogUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#ActualPlatform
+defmodule PreLogUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'LOG_SUCCESS'}, "org.allbinary: "),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_put, 3), do: true
+  def jstatic_method?(:jm_putOE, 4), do: true
+  def jstatic_method?(:jm_putS, 3), do: true
+  def jstatic_method?(:jm_putSE, 4), do: true
+  def jstatic_method?(:jm_getClassName, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_LOG_SUCCESS(), do: "org.allbinary: "
+  def jstatic_set_LOG_SUCCESS(value), do: JR.static_put(__MODULE__, :LOG_SUCCESS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-put(SpecialMessage, AnyType, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        put({local, className}, 'PreLogUtil':getClassName(AnyType)),
-        case (get({local, className}) =:= undefined) of
-            true ->
-            put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'}));
-            false -> ok
-        end,
-        put({local, className}, (fun(Target_N65913) -> (get({Target_N65913, '$class'})):toString(Target_N65913) end)((fun(Target_N65920) -> (get({Target_N65920, '$class'})):append(Target_N65920, (fun(Target_N65995) -> (get({Target_N65995, '$class'})):toString(Target_N65995, AnyType) end)('StringUtil':getInstance())) end)((fun(Target_N65927) -> (get({Target_N65927, '$class'})):append(Target_N65927, get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})) end)((fun(Target_N65934) -> (get({Target_N65934, '$class'})):append(Target_N65934, get({local, className})) end)('StringMaker':new()))))),
-        Message = (fun(Target_N66053) -> (get({Target_N66053, '$class'})):getS(Target_N66053, get({local, className}), FunctionName, SpecialMessage) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N66123) -> (get({Target_N66123, '$class'})):debug(Target_N66123, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message])) end)((fun(Target_N66130) -> (get({Target_N66130, '$class'})):log(Target_N66130) end)('PlayN':getInstance())).
 
-putOE(SpecialMessage, AnyType, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        put({local, className}, 'PreLogUtil':getClassName(AnyType)),
-        case (get({local, className}) =:= undefined) of
-            true ->
-            put({local, className}, get({'CommonStrings':getInstance(), 'EMPTY'}));
-            false -> ok
-        end,
-        put({local, className}, (fun(Target_N66479) -> (get({Target_N66479, '$class'})):toString(Target_N66479) end)((fun(Target_N66486) -> (get({Target_N66486, '$class'})):append(Target_N66486, (fun(Target_N66561) -> (get({Target_N66561, '$class'})):toString(Target_N66561, AnyType) end)('StringUtil':getInstance())) end)((fun(Target_N66493) -> (get({Target_N66493, '$class'})):append(Target_N66493, get({'CommonSeps':getInstance(), 'FORWARD_SLASH'})) end)((fun(Target_N66500) -> (get({Target_N66500, '$class'})):append(Target_N66500, get({local, className})) end)('StringMaker':new()))))),
-        Message = (fun(Target_N66619) -> (get({Target_N66619, '$class'})):get(Target_N66619, get({local, className}), FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N66697) -> (get({Target_N66697, '$class'})):error(Target_N66697, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message]), Exception) end)((fun(Target_N66704) -> (get({Target_N66704, '$class'})):log(Target_N66704) end)('PlayN':getInstance())).
+  def jm_put(p_specialMessage, p_anyType, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :className, PreLogUtil.jm_getClassName(p_anyType))
+        if (JR.lget(f, :className) == nil) do
+            JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
+        end
+        JR.lset(f, :className, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :className)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :FORWARD_SLASH)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_anyType])]), :jm_toString, []))
+        l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_getS, [JR.lget(f, :className), p_functionName, p_specialMessage])
+        JR.call(JR.call(PlayN.jm_getInstance(), :jm_log, []), :jm_debug, [JR.str(PreLogUtil.jstatic_LOG_SUCCESS()) <> JR.str(l_message)])
+    end)
+  end
 
-putS(SpecialMessage, ClassName, FunctionName) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        Message = (fun(Target_N66932) -> (get({Target_N66932, '$class'})):getS(Target_N66932, ClassName, FunctionName, SpecialMessage) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N67002) -> (get({Target_N67002, '$class'})):debug(Target_N67002, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message])) end)((fun(Target_N67009) -> (get({Target_N67009, '$class'})):log(Target_N67009) end)('PlayN':getInstance())).
 
-putSE(SpecialMessage, ClassName, FunctionName, Exception) when (is_list(SpecialMessage) orelse SpecialMessage =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        Message = (fun(Target_N67193) -> (get({Target_N67193, '$class'})):get(Target_N67193, ClassName, FunctionName, SpecialMessage, Exception) end)('LogFormatUtil':getInstance()),
-        (fun(Target_N67271) -> (get({Target_N67271, '$class'})):error(Target_N67271, lists:concat([get({'PreLogUtil', 'LOG_SUCCESS'}), Message]), Exception) end)((fun(Target_N67278) -> (get({Target_N67278, '$class'})):log(Target_N67278) end)('PlayN':getInstance())).
+  def jm_putOE(p_specialMessage, p_anyType, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :className, PreLogUtil.jm_getClassName(p_anyType))
+        if (JR.lget(f, :className) == nil) do
+            JR.lset(f, :className, JR.get(CommonStrings.jm_getInstance(), :EMPTY))
+        end
+        JR.lset(f, :className, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.lget(f, :className)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :FORWARD_SLASH)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_anyType])]), :jm_toString, []))
+        l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [JR.lget(f, :className), p_functionName, p_specialMessage, p_exception])
+        JR.call(JR.call(PlayN.jm_getInstance(), :jm_log, []), :jm_error, [JR.str(PreLogUtil.jstatic_LOG_SUCCESS()) <> JR.str(l_message), p_exception])
+    end)
+  end
 
-getClassName(AnyType) ->
-    erlang:error({abstract_method, getClassName}).
+
+  def jm_putS(p_specialMessage, p_className, p_functionName) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      _ = nil
+        l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_getS, [p_className, p_functionName, p_specialMessage])
+        JR.call(JR.call(PlayN.jm_getInstance(), :jm_log, []), :jm_debug, [JR.str(PreLogUtil.jstatic_LOG_SUCCESS()) <> JR.str(l_message)])
+    end)
+  end
+
+
+  def jm_putSE(p_specialMessage, p_className, p_functionName, p_exception) when (is_binary(p_specialMessage) or is_nil(p_specialMessage)) and (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      _ = nil
+        l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [p_className, p_functionName, p_specialMessage, p_exception])
+        JR.call(JR.call(PlayN.jm_getInstance(), :jm_log, []), :jm_error, [JR.str(PreLogUtil.jstatic_LOG_SUCCESS()) <> JR.str(l_message), p_exception])
+    end)
+  end
+
+
+  def jm_getClassName(p_anyType) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      throw({:jreturn, throw({:jexception, JR.exception("UnsupportedOperationException", "native method PreLogUtil.getClassName")})})
+    end)
+  end
+end
+
 

@@ -1,89 +1,127 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt.image.BufferedImage
-% import javax.microedition.lcdui.Image
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.microemu.device.j2se.J2SEImmutableImage
-% import org.microemu.device.j2se.J2SEMutableImage
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageRotationUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageRotationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageRotationUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, imageJ2SERotationUtil}, 'ImageJ2SERotationUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageRotationUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageJ2SERotationUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :imageJ2SERotationUtil, ImageJ2SERotationUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageRotationUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImageRotationUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-rotateImage(This, OriginalImage, Image, TotalAngle) when is_integer(TotalAngle) ->
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            J2seImage = Image,
-            NewBufferedImage = (get({J2seImage, '$class'})):getImage(J2seImage),
-            put({local, originalAwtImage}, undefined),
-            case (get({OriginalImage, '$class'})):isMutable(OriginalImage) of
-                true ->
-                put({local, originalJ2SEImage}, OriginalImage),
-                put({local, originalAwtImage}, (get({get({local, originalJ2SEImage}), '$class'})):getImage(get({local, originalJ2SEImage})));
-                false ->
-                put({local, originalJ2SEImage}, OriginalImage),
-                put({local, originalAwtImage}, (get({get({local, originalJ2SEImage}), '$class'})):getImage(get({local, originalJ2SEImage})))
-            end,
-            (get({get({This, imageJ2SERotationUtil}), '$class'})):rotateImage(get({This, imageJ2SERotationUtil}), get({local, originalAwtImage}), NewBufferedImage, TotalAngle);
-            false ->
-            'PreLogUtil':putOE("Not Mutable", This, "getRotatedImage", {'Exception'})
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-createRotatedImage(This, OriginalImage, RotationInDegrees) when is_integer(RotationInDegrees) ->
-        try
-        Image = (fun(Target_N66591) -> (get({Target_N66591, '$class'})):createImageWH(Target_N66591, (get({OriginalImage, '$class'})):getWidth(OriginalImage), (get({OriginalImage, '$class'})):getHeight(OriginalImage)) end)('ImageCreationUtil':getInstance()),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            put({local, originalAwtImage}, undefined),
-            case (get({OriginalImage, '$class'})):isMutable(OriginalImage) of
-                true ->
-                put({local, originalJ2SEImage}, OriginalImage),
-                put({local, originalAwtImage}, (get({get({local, originalJ2SEImage}), '$class'})):getImage(get({local, originalJ2SEImage})));
-                false ->
-                put({local, originalJ2SEImage}, OriginalImage),
-                put({local, originalAwtImage}, (get({get({local, originalJ2SEImage}), '$class'})):getImage(get({local, originalJ2SEImage})))
-            end,
-            J2seImage = Image,
-            NewBufferedImage = (get({J2seImage, '$class'})):getImage(J2seImage),
-            BufferedImage = (get({get({This, imageJ2SERotationUtil}), '$class'})):createRotatedImage(get({This, imageJ2SERotationUtil}), get({local, originalAwtImage}), NewBufferedImage, RotationInDegrees),
-            throw({'$return', Image});
-            false ->
-            erlang:error({'Exception', "Not Mutable"})
+
+  def jm_rotateImage(this, p_originalImage, p_image, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if JR.call(p_image, :jm_isMutable, []) do
+            l_j2seImage = p_image
+            l_newBufferedImage = JR.call(l_j2seImage, :jm_getImage, [])
+            JR.lset(f, :originalAwtImage, nil)
+            if JR.call(p_originalImage, :jm_isMutable, []) do
+                JR.lset(f, :originalJ2SEImage, p_originalImage)
+                JR.lset(f, :originalAwtImage, JR.call(JR.lget(f, :originalJ2SEImage), :jm_getImage, []))
+            else
+                JR.lset(f, :originalJ2SEImage, p_originalImage)
+                JR.lset(f, :originalAwtImage, JR.call(JR.lget(f, :originalJ2SEImage), :jm_getImage, []))
+            end
+            JR.call(JR.get(this, :imageJ2SERotationUtil), :jm_rotateImage, [JR.lget(f, :originalAwtImage), l_newBufferedImage, p_totalAngle])
+        else
+            PreLogUtil.jm_putOE("Not Mutable", this, "getRotatedImage", JR.exception("Exception", ""))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_createRotatedImage(this, p_originalImage, p_rotationInDegrees) when is_integer(p_rotationInDegrees) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_image = JR.call(ImageCreationUtil.jm_getInstance(), :jm_createImageWH, [JR.call(p_originalImage, :jm_getWidth, []), JR.call(p_originalImage, :jm_getHeight, [])])
+        if JR.call(l_image, :jm_isMutable, []) do
+            JR.lset(f, :originalAwtImage, nil)
+            if JR.call(p_originalImage, :jm_isMutable, []) do
+                JR.lset(f, :originalJ2SEImage, p_originalImage)
+                JR.lset(f, :originalAwtImage, JR.call(JR.lget(f, :originalJ2SEImage), :jm_getImage, []))
+            else
+                JR.lset(f, :originalJ2SEImage, p_originalImage)
+                JR.lset(f, :originalAwtImage, JR.call(JR.lget(f, :originalJ2SEImage), :jm_getImage, []))
+            end
+            l_j2seImage = l_image
+            l_newBufferedImage = JR.call(l_j2seImage, :jm_getImage, [])
+            l_bufferedImage = JR.call(JR.get(this, :imageJ2SERotationUtil), :jm_createRotatedImage, [JR.lget(f, :originalAwtImage), l_newBufferedImage, p_rotationInDegrees])
+            throw({:jreturn, l_image})
+        else
+            throw({:jexception, JR.exception("Exception", "Not Mutable")})
+        end
+    end)
+  end
+end
+
 

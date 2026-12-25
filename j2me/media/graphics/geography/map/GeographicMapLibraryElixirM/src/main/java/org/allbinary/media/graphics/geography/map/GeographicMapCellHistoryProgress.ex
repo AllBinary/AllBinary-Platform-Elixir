@@ -16,6 +16,7 @@
 defmodule GeographicMapCellHistoryProgress do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GeographicMapCellHistoryProgressBase
   def jstatic_method?(_, _), do: false
 
@@ -33,8 +34,8 @@ defmodule GeographicMapCellHistoryProgress do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :totalVisitedArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
-        JR.put(this, :geographicMapCellHistoryArray, GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY())
+        JR.rput(this, :totalVisitedArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
+        JR.rput(this, :geographicMapCellHistoryArray, GeographicMapCellHistory.jstatic_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY())
     nil
   end
 
@@ -49,10 +50,9 @@ defmodule GeographicMapCellHistoryProgress do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellHistoryArray, p_geographicMapCellHistoryArray)
       GeographicMapCellHistoryProgressBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :geographicMapCellHistoryArray, JR.lget(f, :geographicMapCellHistoryArray))
+        JR.rput(this, :geographicMapCellHistoryArray, p_geographicMapCellHistoryArray)
         JR.call(this, :jm_init, [])
     end)
   end
@@ -61,9 +61,8 @@ defmodule GeographicMapCellHistoryProgress do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.put(this, :totalVisitedArray, JR.anew(JR.alength(JR.get(this, :geographicMapCellHistoryArray)), 0, "I"))
+      _ = nil
+        JR.rput(this, :totalVisitedArray, JR.anew(JR.alength(JR.get(this, :geographicMapCellHistoryArray)), 0, "I"))
     end)
   end
 
@@ -74,18 +73,21 @@ defmodule GeographicMapCellHistoryProgress do
       f = JR.frame()
       _ = f
         JR.lset(f, :isProgressing, false)
-        JR.lset(f, :size, JR.alength(JR.get(this, :geographicMapCellHistoryArray)))
+        l_size = JR.alength(JR.get(this, :geographicMapCellHistoryArray))
         JR.lset(f, :currentTotalVisited, 0)
         JR.lset(f, :totalVisited, 0)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :totalVisited, JR.call(JR.aget(JR.get(this, :geographicMapCellHistoryArray), JR.lget(f, :index)), :jm_getTotalVisited, []))
-            JR.lset(f, :currentTotalVisited, JR.aget(JR.get(this, :totalVisitedArray), JR.lget(f, :index)))
+        (jloop_n67585 = fn jloop_n67585, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :totalVisited, JR.call(JR.aget(JR.get(this, :geographicMapCellHistoryArray), l_index), :jm_getTotalVisited, []))
+            JR.lset(f, :currentTotalVisited, JR.aget(JR.get(this, :totalVisitedArray), l_index))
             if (JR.lget(f, :currentTotalVisited) < JR.lget(f, :totalVisited)) do
                 JR.lset(f, :isProgressing, true)
-                JR.aset(JR.get(this, :totalVisitedArray), JR.lget(f, :index), JR.lget(f, :totalVisited))
+                JR.aset(JR.get(this, :totalVisitedArray), l_index, JR.lget(f, :totalVisited))
             end
-        end)
+            jloop_n67585.(jloop_n67585, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67585.(jloop_n67585, 0))
         throw({:jreturn, JR.lget(f, :isProgressing)})
     end)
   end

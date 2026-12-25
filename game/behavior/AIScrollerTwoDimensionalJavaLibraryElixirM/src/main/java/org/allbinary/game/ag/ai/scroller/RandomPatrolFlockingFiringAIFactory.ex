@@ -14,8 +14,20 @@
 # package org.allbinary.game.ag.ai.scroller
 
 defmodule RandomPatrolFlockingFiringAIFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,15 +51,11 @@ defmodule RandomPatrolFlockingFiringAIFactory do
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :artificialIntelligenceInterface, JR.anew(2, nil))
-        JR.aset(JR.lget(f, :artificialIntelligenceInterface), 0, RandomPatrolAI.jnew(JR.lget(f, :hashtable), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput)))
-        JR.aset(JR.lget(f, :artificialIntelligenceInterface), 1, TimedFireAI.jnew(1800, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput)))
-        throw({:jreturn, ArrayAI.jnew(JR.lget(f, :artificialIntelligenceInterface), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
+      _ = nil
+        l_artificialIntelligenceInterface = JR.anew(2, nil)
+        JR.aset(l_artificialIntelligenceInterface, 0, RandomPatrolAI.jnew(p_hashtable, p_ownerLayerInterface, p_gameInput))
+        JR.aset(l_artificialIntelligenceInterface, 1, TimedFireAI.jnew(1800, p_ownerLayerInterface, p_gameInput))
+        throw({:jreturn, ArrayAI.jnew(l_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)})
     end)
   end
 end

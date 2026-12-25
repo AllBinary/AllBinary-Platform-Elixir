@@ -1,96 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.business.context.modules.storefront.customizer.template.objectConfig
-% import java.util.HashMap
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.regex.replace.Replace
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData
-% import org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.template.objectConfig
 
--module('NoTemplateTransformInfoObjectConfig').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule NoTemplateTransformInfoObjectConfig do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformInfoObjectConfig', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformInfoObjectConfig
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_generate), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'TransformInfoObjectConfig':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-new(TransformInfoInterface, Document) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Document),
-    This.
 
-'$init'(This, TransformInfoInterface, Document) ->
-        'TransformInfoObjectConfig':'$init'(This, TransformInfoInterface, Document),
-        init_fields(This),
-        (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-new(TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Name, Type),
-    This.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoObjectConfig.jinit(this, p_transformInfoInterface)
+        NoTemplateTransformInfoObjectConfig.jinitfields(this)
+    end)
+  end
 
-'$init'(This, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
-        'TransformInfoObjectConfig':'$init'(This, TransformInfoInterface, Name, Type),
-        init_fields(This),
-        (get({This, '$class'})):setDocument(This, (get({This, '$class'})):generate(This, (get({This, '$class'})):toXmlDoc(This))).
 
-% throws Exception
-generate(This, ObjectConfigDocument) ->
-        DocString = 'XmlDocumentHelper':toString(ObjectConfigDocument),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Initial ObjectConfig: ", DocString]), This, "generate()");
-            false -> ok
-        end,
-        StoreName = (fun(Target_N66809) -> (get({Target_N66809, '$class'})):getStoreName(Target_N66809) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-        ViewName = (fun(Target_N66855) -> (get({Target_N66855, '$class'})):getName(Target_N66855) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-        HashMap = (fun(Target_N66901) -> (get({Target_N66901, '$class'})):createHashMap(Target_N66901) end)('StdUtil':getInstance()),
-        VARKEY = get({'TransformInfoObjectConfigData':getInstance(), 'VARKEY'}),
-        (get({HashMap, '$class'})):put(HashMap, lists:concat([VARKEY, get({'StoreFrontData':getInstance(), 'NAME'})]), StoreName),
-        (get({HashMap, '$class'})):put(HashMap, lists:concat([VARKEY, get({'TransformInfoData':getInstance(), 'OWNER'})]), ViewName),
-        PageName = (fun(Target_N67146) -> (get({Target_N67146, '$class'})):getPageNameHack(Target_N67146, (fun(Target_N67171) -> (get({Target_N67171, '$class'})):getName(Target_N67171) end)((get({This, '$class'})):getTransformInfoInterface(This)), (fun(Target_N67190) -> (get({Target_N67190, '$class'})):getStoreName(Target_N67190) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)('TransformTemplateCustomizerUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, lists:concat([VARKEY, get({'TransformInfoData':getInstance(), 'PARTIAL'})]), PageName),
-        Replace = 'Replace':new(HashMap),
-        NewObjectConfigDocument = 'DomDocumentHelper':create((get({Replace, '$class'})):all(Replace, DocString)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Final ObjectConfig: ", 'XmlDocumentHelper':toString(NewObjectConfigDocument)]), This, "generate()");
-            false -> ok
-        end,
-        NewObjectConfigDocument.
+  def jnew(p_transformInfoInterface, p_document) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_document)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoObjectConfig.jinit(this, p_transformInfoInterface, p_document)
+        NoTemplateTransformInfoObjectConfig.jinitfields(this)
+        JR.call(this, :jm_setDocument, [JR.call(this, :jm_generate, [JR.call(this, :jm_toXmlDoc, [])])])
+    end)
+  end
+
+
+  def jnew(p_transformInfoInterface, p_name, p_type) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_type) or is_nil(p_type)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_name, p_type)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_name, p_type) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_type) or is_nil(p_type)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoObjectConfig.jinit(this, p_transformInfoInterface, p_name, p_type)
+        NoTemplateTransformInfoObjectConfig.jinitfields(this)
+        JR.call(this, :jm_setDocument, [JR.call(this, :jm_generate, [JR.call(this, :jm_toXmlDoc, [])])])
+    end)
+  end
+
+
+  def jm_generate(this, p_objectConfigDocument) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_docString = XmlDocumentHelper.jm_toString(p_objectConfigDocument)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Initial ObjectConfig: " <> JR.str(l_docString), this, "generate()"])
+        end
+        l_storeName = JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, [])
+        l_viewName = JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getName, [])
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_VARKEY = JR.get(TransformInfoObjectConfigData.jm_getInstance(), :VARKEY)
+        JR.call(l_hashMap, :jm_put, [JR.str(l_VARKEY) <> JR.str(JR.get(StoreFrontData.jm_getInstance(), :NAME)), l_storeName])
+        JR.call(l_hashMap, :jm_put, [JR.str(l_VARKEY) <> JR.str(JR.get(TransformInfoData.jm_getInstance(), :OWNER)), l_viewName])
+        l_pageName = JR.call(TransformTemplateCustomizerUtil.jm_getInstance(), :jm_getPageNameHack, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getName, []), JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, [])])
+        JR.call(l_hashMap, :jm_put, [JR.str(l_VARKEY) <> JR.str(JR.get(TransformInfoData.jm_getInstance(), :PARTIAL)), l_pageName])
+        l_replace = Replace.jnew(l_hashMap)
+        l_newObjectConfigDocument = DomDocumentHelper.jm_create(JR.call(l_replace, :jm_all, [l_docString]))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Final ObjectConfig: " <> JR.str(XmlDocumentHelper.jm_toString(l_newObjectConfigDocument)), this, "generate()"])
+        end
+        throw({:jreturn, l_newObjectConfigDocument})
+    end)
+  end
+end
+
 

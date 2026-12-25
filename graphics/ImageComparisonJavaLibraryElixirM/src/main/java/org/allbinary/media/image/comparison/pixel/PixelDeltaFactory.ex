@@ -1,72 +1,105 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.pixel
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.util.cache.AutomaticCacheInterface
-% import org.allbinary.logic.util.cache.CacheInterfaceFactory
-% import org.allbinary.logic.util.cache.CachePolicyFactory
-% import org.allbinary.logic.util.cache.CacheTypeFactory
-% import org.allbinary.media.image.comparison.color.ColorDelta
-% import org.allbinary.media.image.comparison.color.ColorDeltaFactory
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.pixel
 
--module('PixelDeltaFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PixelDeltaFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, cacheInterface}, undefined),
-        LogUtil = 'LogUtil':getInstance(),
-        CommonStrings = 'CommonStrings':getInstance(),
-        STATIC_BLOCK = "Static Block",
-        Instance = "PixelDeltaFactory",
-        try
-            (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), Instance, STATIC_BLOCK),
-            put({'PixelDeltaFactory', cacheInterface}, 'CacheInterfaceFactory':getInstance(get({'CacheTypeFactory':getInstance(), 'CACHE'}), get({'CachePolicyFactory':getInstance(), 'THIRTY_MINUTES_TEN_THOUSAND_MAX'}))),
-            (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'END'}), Instance, STATIC_BLOCK)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), Instance, STATIC_BLOCK, E)
-        end,
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 4), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_cacheInterface(), do: JR.static_get(__MODULE__, :cacheInterface, fn -> nil end)
+  def jstatic_set_cacheInterface(value), do: JR.static_put(__MODULE__, :cacheInterface, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
+        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        JR.lset(f, :STATIC_BLOCK, "Static Block")
+        JR.lset(f, :instance, "PixelDeltaFactory")
+        try do
+            JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), JR.lget(f, :instance), JR.lget(f, :STATIC_BLOCK)])
+            PixelDeltaFactory.jstatic_set_cacheInterface(CacheInterfaceFactory.jm_getInstance(JR.get(CacheTypeFactory.jm_getInstance(), :CACHE), JR.get(CachePolicyFactory.jm_getInstance(), :THIRTY_MINUTES_TEN_THOUSAND_MAX)))
+            JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :END), JR.lget(f, :instance), JR.lget(f, :STATIC_BLOCK)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.lget(f, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), JR.lget(f, :instance), JR.lget(f, :STATIC_BLOCK), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-getInstance(X, Y, Rgb1, Rgb2) when is_integer(X), is_integer(Y), is_integer(Rgb1), is_integer(Rgb2) ->
-        Point = (fun(Target_N66554) -> (get({Target_N66554, '$class'})):createXY(Target_N66554, X, Y) end)('PointFactory':getInstance()),
-        ColorDelta = 'ColorDeltaFactory':getInstance(Rgb1, Rgb2),
-        put({local, pixelDelta}, (get({get({'PixelDeltaFactory', cacheInterface}), '$class'})):get(get({'PixelDeltaFactory', cacheInterface}), 'PixelDelta':getKey(Point, ColorDelta))),
-        case (get({local, pixelDelta}) =:= undefined) of
-            true ->
-            put({local, pixelDelta}, 'PixelDelta':new(Point, ColorDelta));
-            false -> ok
-        end,
-        get({local, pixelDelta}).
+
+  def jm_getInstance(p_x, p_y, p_rgb1, p_rgb2) when is_integer(p_x) and is_integer(p_y) and is_integer(p_rgb1) and is_integer(p_rgb2) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        l_point = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [p_x, p_y])
+        l_colorDelta = ColorDeltaFactory.jm_getInstance(p_rgb1, p_rgb2)
+        JR.lset(f, :pixelDelta, JR.call(PixelDeltaFactory.jstatic_cacheInterface(), :jm_get, [PixelDelta.jm_getKey(l_point, l_colorDelta)]))
+        if (JR.lget(f, :pixelDelta) == nil) do
+            JR.lset(f, :pixelDelta, PixelDelta.jnew(l_point, l_colorDelta))
+        end
+        throw({:jreturn, JR.lget(f, :pixelDelta)})
+    end)
+  end
+end
+
 

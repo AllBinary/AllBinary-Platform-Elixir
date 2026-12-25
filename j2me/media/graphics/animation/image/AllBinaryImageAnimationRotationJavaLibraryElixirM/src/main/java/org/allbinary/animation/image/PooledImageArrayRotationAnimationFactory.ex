@@ -15,16 +15,31 @@
 
 #TWB - Adjustments should be done in the resource creation and not at the animation level
 defmodule PooledImageArrayRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(:jm_createFactory, 2), do: true
+  def jstatic_method?(:jm_createDXY, 4), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :allBinaryImageRotationAnimationInfo, nil)
+    JR.put(this, :animationBehaviorFactory, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :allBinaryImageRotationAnimationInfo, nil)
-    JR.put(this, :animationBehaviorFactory, nil)
-        JR.put(this, :allBinaryImageRotationAnimationInfo, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+        JR.rput(this, :allBinaryImageRotationAnimationInfo, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
         
     nil
   end
@@ -32,28 +47,20 @@ defmodule PooledImageArrayRotationAnimationFactory do
 
   def jm_createFactory(p_image, p_animationBehaviorFactory) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.lset(f, :totalAngle, JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)))
-        JR.lset(f, :angleIncrement, ((JR.lget(f, :totalAngle) / JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, []))))
-        throw({:jreturn, PooledImageArrayRotationAnimationFactory.jnew(JR.lget(f, :image), JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.call(JR.lget(f, :image), :jm_getHeight, []), -(Bitwise.bsr(JR.call(JR.lget(f, :image), :jm_getWidth, []), 2)), -(Bitwise.bsr(JR.call(JR.lget(f, :image), :jm_getHeight, []), 2)), JR.lget(f, :angleIncrement), JR.lget(f, :animationBehaviorFactory))})
+      _ = nil
+        l_totalAngle = JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE))
+        l_angleIncrement = (JR.idiv(l_totalAngle, JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))
+        throw({:jreturn, PooledImageArrayRotationAnimationFactory.jnew(p_image, JR.call(p_image, :jm_getWidth, []), JR.call(p_image, :jm_getHeight, []), JR.int32(-(Bitwise.bsr(JR.call(p_image, :jm_getWidth, []), 2))), JR.int32(-(Bitwise.bsr(JR.call(p_image, :jm_getHeight, []), 2))), l_angleIncrement, p_animationBehaviorFactory)})
     end)
   end
 
 
   def jm_createDXY(p_image, p_dx, p_dy, p_animationBehaviorFactory) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.lset(f, :totalAngle, JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)))
-        JR.lset(f, :angleIncrement, ((JR.lget(f, :totalAngle) / JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, []))))
-        throw({:jreturn, PooledImageArrayRotationAnimationFactory.jnew(JR.lget(f, :image), JR.call(JR.lget(f, :image), :jm_getWidth, []), JR.call(JR.lget(f, :image), :jm_getHeight, []), JR.lget(f, :dx), JR.lget(f, :dy), JR.lget(f, :angleIncrement), JR.lget(f, :animationBehaviorFactory))})
+      _ = nil
+        l_totalAngle = JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE))
+        l_angleIncrement = (JR.idiv(l_totalAngle, JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))
+        throw({:jreturn, PooledImageArrayRotationAnimationFactory.jnew(p_image, JR.call(p_image, :jm_getWidth, []), JR.call(p_image, :jm_getHeight, []), p_dx, p_dy, l_angleIncrement, p_animationBehaviorFactory)})
     end)
   end
 
@@ -68,40 +75,26 @@ defmodule PooledImageArrayRotationAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :width, p_width)
-      JR.lset(f, :height, p_height)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :angleIncrement, p_angleIncrement)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationBehaviorFactory, JR.lget(f, :animationBehaviorFactory))
-        JR.lset(f, :totalAngle, JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)))
-        JR.lset(f, :imageArray, JR.call(ImageToRotationImageArrayUtil.jm_getInstance(), :jm_generate, [JR.lget(f, :image), JR.lget(f, :angleIncrement), JR.lget(f, :totalAngle)]))
-        JR.put(this, :allBinaryImageRotationAnimationInfo, ImageArrayRotationAnimationInfo.jnew(JR.lget(f, :imageArray), JR.lget(f, :angleIncrement), JR.lget(f, :totalAngle), JR.lget(f, :dx), JR.lget(f, :dy)))
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        l_totalAngle = JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE))
+        l_imageArray = JR.call(ImageToRotationImageArrayUtil.jm_getInstance(), :jm_generate, [p_image, p_angleIncrement, l_totalAngle])
+        JR.rput(this, :allBinaryImageRotationAnimationInfo, ImageArrayRotationAnimationInfo.jnew(l_imageArray, p_angleIncrement, l_totalAngle, p_dx, p_dy))
     end)
   end
 
 
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
-        throw({:jreturn, AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo(JR.get(this, :allBinaryImageRotationAnimationInfo), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
-    end)
+    _ = this
+    AdjustedImageArrayRotationAnimation.jm_createAdjustedImageArrayRotationAnimationInfo(JR.get(this, :allBinaryImageRotationAnimationInfo), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

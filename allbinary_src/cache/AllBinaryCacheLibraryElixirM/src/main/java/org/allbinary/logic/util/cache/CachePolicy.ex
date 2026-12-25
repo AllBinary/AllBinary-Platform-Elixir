@@ -14,18 +14,30 @@
 # package org.allbinary.logic.util.cache
 
 defmodule CachePolicy do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :maxTime, 0)
+    JR.put(this, :maxSize, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :name, nil)
-    JR.put(this, :maxTime, 0)
-    JR.put(this, :maxSize, 0)
         
-        JR.put(this, :maxTime, 0)
-        JR.put(this, :maxSize, 0)
+        
+        
     nil
   end
 
@@ -40,67 +52,48 @@ defmodule CachePolicy do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :maxTime, p_maxTime)
-      JR.lset(f, :maxSize, p_maxSize)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.call(this, :jm_setMaxTime, [JR.lget(f, :maxTime)])
-        JR.call(this, :jm_setMaxSize, [JR.lget(f, :maxSize)])
+        JR.rput(this, :name, p_name)
+        JR.call(this, :jm_setMaxTime, [p_maxTime])
+        JR.call(this, :jm_setMaxSize, [p_maxSize])
     end)
   end
 
 
   def jm_getMaxTime(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxTime)})
-    end)
+    _ = this
+    JR.get(this, :maxTime)
   end
 
 
   def jm_setMaxTime(this, p_maxTime) when is_integer(p_maxTime) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxTime, p_maxTime)
-        JR.put(this, :maxTime, JR.lget(f, :maxTime))
+      _ = nil
+        JR.put(this, :maxTime, p_maxTime)
     end)
   end
 
 
   def jm_getMaxSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxSize)})
-    end)
+    _ = this
+    JR.get(this, :maxSize)
   end
 
 
   def jm_setMaxSize(this, p_maxSize) when is_integer(p_maxSize) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxSize, p_maxSize)
-        JR.put(this, :maxSize, JR.lget(f, :maxSize))
+      _ = nil
+        JR.put(this, :maxSize, p_maxSize)
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 end
 

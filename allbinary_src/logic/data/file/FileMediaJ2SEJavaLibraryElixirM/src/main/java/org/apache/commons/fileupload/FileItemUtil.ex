@@ -1,74 +1,123 @@
-% Generated Code Do Not Modify
-% package org.apache.commons.fileupload
-% import java.io.ByteArrayOutputStream
-% import java.io.InputStream
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.AbFileNativeUtil
-% import org.allbinary.logic.string.StringMaker
+# Generated Code Do Not Modify
+# package org.apache.commons.fileupload
 
--module('FileItemUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule FileItemUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'FileItemUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'DEFAULT_CHARSET'}, "ISO-8859-1"),
-    ok.
+  def jparam_type(:jm_getBytes), do: FileItemStream
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(FileItemUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :DEFAULT_CHARSET, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :DEFAULT_CHARSET, "ISO-8859-1")
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'FileItemUtil', instance}).
-
-% throws Exception
-getString(This, ByteArray) when (is_tuple(ByteArray) orelse ByteArray =:= undefined) ->
-        allbinary_java:to_string(ByteArray, get({This, 'DEFAULT_CHARSET'}));
-% throws Exception
-getString(This, FileItem) ->
-        allbinary_java:to_string((get({This, '$class'})):getBytes(This, FileItem), get({This, 'DEFAULT_CHARSET'})).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    FileItemUtil.jstatic_instance()
+  end
 
 
-% throws Exception
-getBytes(This, FileItem) ->
-        StreamUtil = 'StreamUtil':getInstance(),
-        put({local, inputStream}, undefined),
-        put({local, outputStream}, undefined),
-        try
-            put({local, inputStream}, (get({FileItem, '$class'})):openStream(FileItem)),
-            put({local, outputStream}, 'ByteArrayOutputStream':new()),
-            case (get({FileItem, '$class'})):isFormField(FileItem) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["FileItemStream FieldName: ", (get({FileItem, '$class'})):getFieldName(FileItem)]), This, "write()");
-                false ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Uploaded File FieldName: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({FileItem, '$class'})):getFieldName(FileItem)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " name = "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({FileItem, '$class'})):getName(FileItem)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "write()")
-            end,
-            put({local, outputStream}, (get({StreamUtil, '$class'})):get(StreamUtil, get({local, inputStream}), get({local, outputStream}), array:new(16384, {default, 0}))),
-            (get({get({local, outputStream}), '$class'})):toByteArray(get({local, outputStream}))
+  def jm_getString(this, p_byteArray) do
+    cond do
+      JR.is_array(p_byteArray) -> jm_getString___3B(this, p_byteArray)
+      true -> jm_getString__LFileItemStream_2(this, p_byteArray)
+    end
+  end
+
+  # Java overload getString(FileItemStream fileItem) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_getString___3B(this, p_byteArray) do
+    _ = this
+    JR.from_chars(p_byteArray, JR.get(this, :DEFAULT_CHARSET))
+  end
+
+  def jm_getString__LFileItemStream_2(this, p_fileItem) do
+    _ = this
+    JR.from_chars(JR.call(this, :jm_getBytes, [p_fileItem]), JR.get(this, :DEFAULT_CHARSET))
+  end
+
+
+
+  def jm_getBytes(this, p_fileItem) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_streamUtil = StreamUtil.jm_getInstance()
+        JR.lset(f, :inputStream, nil)
+        JR.lset(f, :outputStream, nil)
+        try do
+            JR.lset(f, :inputStream, JR.call(p_fileItem, :jm_openStream, []))
+            JR.lset(f, :outputStream, J.ByteArrayOutputStream.jnew())
+            if JR.call(p_fileItem, :jm_isFormField, []) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["FileItemStream FieldName: " <> JR.str(JR.call(p_fileItem, :jm_getFieldName, [])), this, "write()"])
+            else
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, ["Uploaded File FieldName: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getFieldName, [])])
+                JR.call(l_stringBuffer, :jm_append, [" name = "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getName, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "write()"])
+            end
+            JR.lset(f, :outputStream, JR.call(l_streamUtil, :jm_get, [JR.lget(f, :inputStream), JR.lget(f, :outputStream), JR.anew(16384, 0, "B")]))
+            throw({:jreturn, JR.call(JR.lget(f, :outputStream), :jm_toByteArray, [])})
         after
-            (get({StreamUtil, '$class'})):close(StreamUtil, get({local, outputStream})),
-            (get({StreamUtil, '$class'})):close(StreamUtil, get({local, inputStream}))
-        end.
+            JR.call(l_streamUtil, :jm_close, [JR.lget(f, :outputStream)])
+            JR.call(l_streamUtil, :jm_close, [JR.lget(f, :inputStream)])
+        end
+    end)
+  end
 
-% throws Exception
-write(This, FileItem, File) ->
-        (get({FileItem, '$class'})):write(FileItem, 'AbFileNativeUtil':get(File)).
+
+  def jm_write(this, p_fileItem, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_fileItem, :jm_write, [AbFileNativeUtil.jm_get(p_file)])
+    end)
+  end
+end
+
 

@@ -1,70 +1,87 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.modules.storefront.statistics
-% import org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsInterface
-% import org.allbinary.business.context.modules.storefront.statistics.advertisements.StoreFrontAdvertisementsStatisticsView
-% import org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsInterface
-% import org.allbinary.business.context.modules.storefront.statistics.inventory.StoreFrontInventoryStatisticsView
-% import org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsInterface
-% import org.allbinary.business.context.modules.storefront.statistics.orders.history.StoreFrontOrdersHistoryStatisticsView
-% import org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsInterface
-% import org.allbinary.business.context.modules.storefront.statistics.users.StoreFrontUsersStatisticsView
-% import org.allbinary.business.user.role.UserRole
-% import org.allbinary.business.user.role.UserRoleFactory
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics
 
--module('RealTimeStoreFrontStatisticsView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule RealTimeStoreFrontStatisticsView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, storeFrontStatisticsInterface}, undefined),
-    put({This, userRole}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(StoreFrontStatisticsInterface, UserRole) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreFrontStatisticsInterface, UserRole),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :storeFrontStatisticsInterface, nil)
+    JR.put(this, :userRole, nil)
+    nil
+  end
 
-'$init'(This, StoreFrontStatisticsInterface, UserRole) ->
-    init_fields(This),
-        put({This, storeFrontStatisticsInterface}, StoreFrontStatisticsInterface),
-        put({This, userRole}, UserRole).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'StoreFrontStatisticsData':getInstance(), 'NAME'})),
-        StoreFrontAdvertisementsStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getAdvertisements(get({This, storeFrontStatisticsInterface})),
-        StoreFrontAdvertisementsStatisticsDomNodeInterface = 'StoreFrontAdvertisementsStatisticsView':new(StoreFrontAdvertisementsStatisticsInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({StoreFrontAdvertisementsStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontAdvertisementsStatisticsDomNodeInterface, Document)),
-        StoreFrontInventoryStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getInventory(get({This, storeFrontStatisticsInterface})),
-        StoreFrontInventoryStatisticsDomNodeInterface = 'StoreFrontInventoryStatisticsView':new(StoreFrontInventoryStatisticsInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({StoreFrontInventoryStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontInventoryStatisticsDomNodeInterface, Document)),
-        StoreFrontOrdersHistoryStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getOrders(get({This, storeFrontStatisticsInterface})),
-        StoreFrontOrdersHistoryStatisticsDomNodeInterface = 'StoreFrontOrdersHistoryStatisticsView':new(StoreFrontOrdersHistoryStatisticsInterface),
-        (get({Node, '$class'})):appendChild(Node, (get({StoreFrontOrdersHistoryStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontOrdersHistoryStatisticsDomNodeInterface, Document)),
-        case (get({This, userRole}) =:= get({'UserRoleFactory':getInstance(), 'ADMINISTRATOR'})) of
-            true ->
-            StoreFrontUsersStatisticsInterface = (get({get({This, storeFrontStatisticsInterface}), '$class'})):getUsers(get({This, storeFrontStatisticsInterface})),
-            StoreFrontUsersStatisticsDomNodeInterface = 'StoreFrontUsersStatisticsView':new(StoreFrontUsersStatisticsInterface),
-            (get({Node, '$class'})):appendChild(Node, (get({StoreFrontUsersStatisticsDomNodeInterface, '$class'})):toXmlNode(StoreFrontUsersStatisticsDomNodeInterface, Document));
-            false -> ok
-        end,
-        Node.
+
+  def jnew(p_storeFrontStatisticsInterface, p_userRole) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeFrontStatisticsInterface, p_userRole)
+    this
+  end
+
+  def jinit(this, p_storeFrontStatisticsInterface, p_userRole) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :storeFrontStatisticsInterface, p_storeFrontStatisticsInterface)
+        JR.rput(this, :userRole, p_userRole)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [JR.get(StoreFrontStatisticsData.jm_getInstance(), :NAME)])
+        l_storeFrontAdvertisementsStatisticsInterface = JR.call(JR.get(this, :storeFrontStatisticsInterface), :jm_getAdvertisements, [])
+        l_storeFrontAdvertisementsStatisticsDomNodeInterface = StoreFrontAdvertisementsStatisticsView.jnew(l_storeFrontAdvertisementsStatisticsInterface)
+        JR.call(l_node, :jm_appendChild, [JR.call(l_storeFrontAdvertisementsStatisticsDomNodeInterface, :jm_toXmlNode, [p_document])])
+        l_storeFrontInventoryStatisticsInterface = JR.call(JR.get(this, :storeFrontStatisticsInterface), :jm_getInventory, [])
+        l_storeFrontInventoryStatisticsDomNodeInterface = StoreFrontInventoryStatisticsView.jnew(l_storeFrontInventoryStatisticsInterface)
+        JR.call(l_node, :jm_appendChild, [JR.call(l_storeFrontInventoryStatisticsDomNodeInterface, :jm_toXmlNode, [p_document])])
+        l_storeFrontOrdersHistoryStatisticsInterface = JR.call(JR.get(this, :storeFrontStatisticsInterface), :jm_getOrders, [])
+        l_storeFrontOrdersHistoryStatisticsDomNodeInterface = StoreFrontOrdersHistoryStatisticsView.jnew(l_storeFrontOrdersHistoryStatisticsInterface)
+        JR.call(l_node, :jm_appendChild, [JR.call(l_storeFrontOrdersHistoryStatisticsDomNodeInterface, :jm_toXmlNode, [p_document])])
+        if (JR.get(this, :userRole) == JR.get(UserRoleFactory.jm_getInstance(), :ADMINISTRATOR)) do
+            l_storeFrontUsersStatisticsInterface = JR.call(JR.get(this, :storeFrontStatisticsInterface), :jm_getUsers, [])
+            l_storeFrontUsersStatisticsDomNodeInterface = StoreFrontUsersStatisticsView.jnew(l_storeFrontUsersStatisticsInterface)
+            JR.call(l_node, :jm_appendChild, [JR.call(l_storeFrontUsersStatisticsDomNodeInterface, :jm_toXmlNode, [p_document])])
+        end
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

@@ -1,53 +1,92 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.modules.admin.store.payment
-% import java.util.HashMap
-% import org.allbinary.business.user.modules.User
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.store.payment
 
--module('PaymentStoreAdminUser').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PaymentStoreAdminUser do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('User', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: User
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_validateSession), do: WeblisketSessionInterface
+  def jparam_type(:jm_updateSession), do: WeblisketSessionInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-        'User':'$init'(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new(UserHashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UserHashMap),
-    This.
 
-'$init'(This, UserHashMap) ->
-        'User':'$init'(This, UserHashMap).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-validateSession(This, WeblisketSession) ->
-        'User':validateSession(This, WeblisketSession),
-        (get({This, '$class'})):updateSession(This, WeblisketSession).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        User.jinit(this)
+        PaymentStoreAdminUser.jinitfields(this)
+    end)
+  end
 
-updateSession(This, WeblisketSession) ->
-        (get({WeblisketSession, '$class'})):setStoreName(WeblisketSession, (get({This, '$class'})):getPermissions(This)).
+
+  def jnew(p_userHashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_userHashMap)
+    this
+  end
+
+  def jinit(this, p_userHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        User.jinit(this, p_userHashMap)
+        PaymentStoreAdminUser.jinitfields(this)
+    end)
+  end
+
+
+  def jm_validateSession(this, p_weblisketSession) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(User, :jm_validateSession, [this, p_weblisketSession])
+        JR.call(this, :jm_updateSession, [p_weblisketSession])
+    end)
+  end
+
+
+  def jm_updateSession(this, p_weblisketSession) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_weblisketSession, :jm_setStoreName, [JR.call(this, :jm_getPermissions, [])])
+    end)
+  end
+end
+
 

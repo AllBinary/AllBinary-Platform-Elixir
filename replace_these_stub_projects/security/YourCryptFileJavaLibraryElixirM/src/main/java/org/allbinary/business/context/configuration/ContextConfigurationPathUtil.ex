@@ -1,36 +1,62 @@
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.configuration
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.path.AbPath
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
--module('ContextConfigurationPathUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ContextConfigurationPathUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getAbFile, 1), do: true
+  def jstatic_method?(:jm_getAbPath, 1), do: true
+  def jstatic_method?(:jm_getPath, 0), do: true
+  def jstatic_method?(:jm_getFileName, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-getAbFile(ContextName) when (is_list(ContextName) orelse ContextName =:= undefined) ->
-        undefined.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getAbPath(ContextName) when (is_list(ContextName) orelse ContextName =:= undefined) ->
-        undefined.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-getPath() ->
-        undefined.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-getFileName(ContextName) when (is_list(ContextName) orelse ContextName =:= undefined) ->
-        undefined.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getAbFile(p_contextName) when (is_binary(p_contextName) or is_nil(p_contextName)) do
+    nil
+  end
+
+
+  def jm_getAbPath(p_contextName) when (is_binary(p_contextName) or is_nil(p_contextName)) do
+    nil
+  end
+
+
+  def jm_getPath() do
+    nil
+  end
+
+
+  def jm_getFileName(p_contextName) when (is_binary(p_contextName) or is_nil(p_contextName)) do
+    nil
+  end
+end
+
 

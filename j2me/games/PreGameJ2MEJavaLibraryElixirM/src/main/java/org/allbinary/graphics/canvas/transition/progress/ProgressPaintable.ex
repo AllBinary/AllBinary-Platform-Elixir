@@ -16,6 +16,7 @@
 defmodule ProgressPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -50,7 +51,7 @@ defmodule ProgressPaintable do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :progressCanvas, p_progressCanvas)
+        JR.rput(this, :progressCanvas, p_progressCanvas)
     end)
   end
 

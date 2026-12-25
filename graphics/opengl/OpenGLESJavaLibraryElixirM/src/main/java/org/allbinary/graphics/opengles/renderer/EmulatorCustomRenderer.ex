@@ -16,6 +16,7 @@
 defmodule EmulatorCustomRenderer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -34,9 +35,9 @@ defmodule EmulatorCustomRenderer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :renderStrings, RendererStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :renderStrings, RendererStrings.jm_getInstance())
     nil
   end
 
@@ -67,9 +68,14 @@ defmodule EmulatorCustomRenderer do
                     J.Thread.jm_sleep(180)
                 end)
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :renderStrings), :ON_SURFACE_CREATED), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
     end)

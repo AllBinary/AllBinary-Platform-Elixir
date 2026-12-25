@@ -17,6 +17,7 @@
 defmodule LogFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstanceD, 0), do: true
   def jstatic_method?(:jm_getInstanceNoF, 3), do: true

@@ -16,6 +16,7 @@
 defmodule AnimationFactoryInitializationVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -74,8 +75,8 @@ defmodule AnimationFactoryInitializationVisitor do
         l_commonSeps = CommonSeps.jm_getInstance()
         l_commonLabels = CommonLabels.jm_getInstance()
         l_stringBuffer = StringMaker.jnew()
-        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)]), :jm_appendfloat, [(JR.get(this, :dx) * 1.0)])
-        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DY_LABEL)]), :jm_appendfloat, [(JR.get(this, :dy) * 1.0)])
+        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DX_LABEL)]), :jm_appendfloat, [JR.i2f(JR.get(this, :dx))])
+        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(PositionStrings.jm_getInstance(), :DY_LABEL)]), :jm_appendfloat, [JR.i2f(JR.get(this, :dy))])
         JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonLabels, :WIDTH_LABEL)])
         JR.call(l_stringBuffer, :jm_appendint, [JR.get(this, :width)])
         JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])

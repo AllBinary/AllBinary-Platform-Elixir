@@ -16,6 +16,7 @@
 defmodule VectorExplosionAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -37,8 +38,8 @@ defmodule VectorExplosionAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :vectorExplosionGenerator, VectorExplosionGenerator.jm_getInstance())
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        JR.rput(this, :vectorExplosionGenerator, VectorExplosionGenerator.jm_getInstance())
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         
     nil
   end
@@ -56,7 +57,7 @@ defmodule VectorExplosionAnimationFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
         __MODULE__.jm_setBasicColorP(this, p_basicColor)
     end)
   end
@@ -79,7 +80,7 @@ defmodule VectorExplosionAnimationFactory do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 

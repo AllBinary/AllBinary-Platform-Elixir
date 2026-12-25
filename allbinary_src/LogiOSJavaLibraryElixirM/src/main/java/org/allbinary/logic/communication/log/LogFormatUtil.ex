@@ -1,117 +1,178 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.log
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.java.exception.ExceptionUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.time.TimeStampUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
--module('LogFormatUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#ActualPlatform
+defmodule LogFormatUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'LogFormatUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, timeStampUtil}, 'TimeStampUtil':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, 'NONE'}, "None"),
-    put({This, 'LOG_ERROR'}, "\nLog-Error: "),
-    put({This, 'EMPTY'}, "Empty"),
-    put({This, 'STACK_TRACE'}, "\nStack Trace: "),
-    put({This, 'TIME'}, "Time: "),
-    put({This, 'CLASS_NAME'}, get({get({This, commonSeps}), 'SPACE'})),
-    put({This, 'FUNCTION_CALL'}, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-    put({This, 'SPECIAL_MESSAGE'}, "> "),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, exceptionUtil}, 'ExceptionUtil':getInstance()),
-    put({This, nullUtil}, 'NullUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_getO), do: JObject
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LogFormatUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :timeStampUtil, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :NONE, nil)
+    JR.put(this, :LOG_ERROR, nil)
+    JR.put(this, :EMPTY, nil)
+    JR.put(this, :STACK_TRACE, nil)
+    JR.put(this, :TIME, nil)
+    JR.put(this, :CLASS_NAME, nil)
+    JR.put(this, :FUNCTION_CALL, nil)
+    JR.put(this, :SPECIAL_MESSAGE, nil)
+    JR.put(this, :stringUtil, nil)
+    JR.put(this, :exceptionUtil, nil)
+    JR.put(this, :nullUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :timeStampUtil, TimeStampUtil.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :NONE, "None")
+        JR.rput(this, :LOG_ERROR, "\nLog-Error: ")
+        JR.rput(this, :EMPTY, "Empty")
+        JR.rput(this, :STACK_TRACE, "\nStack Trace: ")
+        JR.rput(this, :TIME, "Time: ")
+        JR.rput(this, :CLASS_NAME, JR.get(JR.get(this, :commonSeps), :SPACE))
+        JR.rput(this, :FUNCTION_CALL, JR.get(CommonLabels.jm_getInstance(), :COLON_SEP))
+        JR.rput(this, :SPECIAL_MESSAGE, "> ")
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :exceptionUtil, ExceptionUtil.jm_getInstance())
+        JR.rput(this, :nullUtil, NullUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'LogFormatUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    LogFormatUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-get(This, ClassName, FunctionName, SpecialMessage, Exception) when (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined), (is_list(SpecialMessage) orelse SpecialMessage =:= undefined) ->
-        StringBuffer = (get({This, '$class'})):getF(This, ClassName, FunctionName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getO(This, Exception)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SPECIAL_MESSAGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, SpecialMessage),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getS(This, ClassName, FunctionName, SpecialMessage) when (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined), (is_list(SpecialMessage) orelse SpecialMessage =:= undefined) ->
-        StringBuffer = (get({This, '$class'})):getF(This, ClassName, FunctionName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SPECIAL_MESSAGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, SpecialMessage),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-getF(This, ClassName, FunctionName) when (is_list(ClassName) orelse ClassName =:= undefined), (is_list(FunctionName) orelse FunctionName =:= undefined) ->
-        put({local, functionName}, FunctionName),
-        case (get({local, functionName}) =:= undefined) of
-            true ->
-            put({local, functionName}, get({This, 'NONE'}));
-            false -> ok
-        end,
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TIME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, timeStampUtil}), '$class'})):getAsString(get({This, timeStampUtil}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CLASS_NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ClassName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'FUNCTION_CALL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({local, functionName})),
-        StringBuffer.
+  def jm_get(this, p_className, p_functionName, p_specialMessage, p_exception) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) and (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = __MODULE__.jm_getF(this, p_className, p_functionName)
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getO, [p_exception])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
+        JR.call(l_stringBuffer, :jm_append, [p_specialMessage])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
 
-getO(This, Exception) ->
-        try
-        case (Exception =/= get({get({This, nullUtil}), 'NULL_OBJECT'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'LOG_ERROR'})),
-            ExceptionAsString = (get({Exception, '$class'})):toString(Exception),
-            case (ExceptionAsString =/= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ExceptionAsString);
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EMPTY'}))
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'STACK_TRACE'})),
-            case (Exception =/= get({get({This, nullUtil}), 'NULL_OBJECT'})) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, exceptionUtil}), '$class'})):getStackTrace(get({This, exceptionUtil}), Exception));
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, stringUtil}), 'NULL_STRING'}))
-            end,
-            throw({'$return', (get({StringBuffer, '$class'})):toString(StringBuffer)});
-            false ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+
+  def jm_getS(this, p_className, p_functionName, p_specialMessage) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) and (is_binary(p_specialMessage) or is_nil(p_specialMessage)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = __MODULE__.jm_getF(this, p_className, p_functionName)
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPECIAL_MESSAGE)])
+        JR.call(l_stringBuffer, :jm_append, [p_specialMessage])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getF(this, p_className, p_functionName) when (is_binary(p_className) or is_nil(p_className)) and (is_binary(p_functionName) or is_nil(p_functionName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :functionName, p_functionName)
+        if (JR.lget(f, :functionName) == nil) do
+            JR.lset(f, :functionName, JR.get(this, :NONE))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :TIME)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :timeStampUtil), :jm_getAsString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :CLASS_NAME)])
+        JR.call(l_stringBuffer, :jm_append, [p_className])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :FUNCTION_CALL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :functionName)])
+        throw({:jreturn, l_stringBuffer})
+    end)
+  end
+
+
+  def jm_getO(this, p_exception) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (p_exception != JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :LOG_ERROR)])
+            l_exceptionAsString = JR.call(p_exception, :jm_toString, [])
+            if (l_exceptionAsString != nil) do
+                JR.call(l_stringBuffer, :jm_append, [l_exceptionAsString])
+            else
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :EMPTY)])
+            end
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :STACK_TRACE)])
+            if (p_exception != JR.get(JR.get(this, :nullUtil), :NULL_OBJECT)) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :exceptionUtil), :jm_getStackTrace, [p_exception])])
+            else
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :stringUtil), :NULL_STRING)])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        else
+            throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
+        end
+    end)
+  end
+end
+
 

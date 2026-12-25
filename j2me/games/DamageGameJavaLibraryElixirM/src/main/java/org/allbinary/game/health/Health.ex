@@ -16,6 +16,7 @@
 defmodule Health do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [HealthInterface]
   def jstatic_method?(_, _), do: false
@@ -23,14 +24,24 @@ defmodule Health do
   def jparam_type(:jm_addListener), do: HealthListenerInterface
   def jparam_type(_), do: nil
 
-def jstatic_NULL_HEALTH(), do: JR.static_get(__MODULE__, :NULL_HEALTH, fn -> Health.jnew(0) end)
+def jstatic_NULL_HEALTH(), do: JR.static_get(__MODULE__, :NULL_HEALTH, fn -> nil end)
   def jstatic_set_NULL_HEALTH(value), do: JR.static_put(__MODULE__, :NULL_HEALTH, value)
-def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "Health Resource" end)
+def jstatic_NAME(), do: "Health Resource"
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
-def jstatic_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :HEALTH_LABEL, fn -> "Health: " end)
+def jstatic_HEALTH_LABEL(), do: "Health: "
   def jstatic_set_HEALTH_LABEL(value), do: JR.static_put(__MODULE__, :HEALTH_LABEL, value)
-def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL, fn -> " Max: " end)
+def jstatic_MAX_HEALTH_LABEL(), do: " Max: "
   def jstatic_set_MAX_HEALTH_LABEL(value), do: JR.static_put(__MODULE__, :MAX_HEALTH_LABEL, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_HEALTH, fn -> jstatic_set_NULL_HEALTH(Health.jnew(0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -46,7 +57,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
     _ = this
         
         
-        JR.put(this, :healthListenerInterface, NullHealthListener.jstatic_NULL_HEALTH_LISTENER())
+        JR.rput(this, :healthListenerInterface, NullHealthListener.jstatic_NULL_HEALTH_LISTENER())
     nil
   end
 
@@ -182,7 +193,7 @@ def jstatic_MAX_HEALTH_LABEL(), do: JR.static_get(__MODULE__, :MAX_HEALTH_LABEL,
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :healthListenerInterface, p_healthGraphic)
+        JR.rput(this, :healthListenerInterface, p_healthGraphic)
     end)
   end
 

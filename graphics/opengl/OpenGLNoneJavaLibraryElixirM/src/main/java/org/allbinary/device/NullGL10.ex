@@ -16,6 +16,7 @@
 defmodule NullGL10 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL10]
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule NullGL10 do
   def jparam_type(:jm_glMultMatrixf), do: FloatBuffer
   def jparam_type(_), do: nil
 
-def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL10.jnew() end)
+def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> nil end)
   def jstatic_set_NULL_GL10(value), do: JR.static_put(__MODULE__, :NULL_GL10, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GL10, fn -> jstatic_set_NULL_GL10(NullGL10.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -58,6 +69,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glAlphaFunc(this, p_func, p_ref) when is_integer(p_func) and is_number(p_ref) do
+    p_ref = JR.f32(p_ref)
     _ = this
     nil
   end
@@ -82,12 +94,17 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glClearColor(this, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
+    p_red = JR.f32(p_red)
+    p_green = JR.f32(p_green)
+    p_blue = JR.f32(p_blue)
+    p_alpha = JR.f32(p_alpha)
     _ = this
     nil
   end
 
 
   def jm_glClearDepthf(this, p_depth) when is_number(p_depth) do
+    p_depth = JR.f32(p_depth)
     _ = this
     nil
   end
@@ -106,6 +123,10 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glColor4f(this, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
+    p_red = JR.f32(p_red)
+    p_green = JR.f32(p_green)
+    p_blue = JR.f32(p_blue)
+    p_alpha = JR.f32(p_alpha)
     _ = this
     nil
   end
@@ -178,6 +199,8 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glDepthRangef(this, p_zNear, p_zFar) when is_number(p_zNear) and is_number(p_zFar) do
+    p_zNear = JR.f32(p_zNear)
+    p_zFar = JR.f32(p_zFar)
     _ = this
     nil
   end
@@ -232,6 +255,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glFogf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
     _ = this
     nil
   end
@@ -256,6 +280,12 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glFrustumf(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) when is_number(p_left) and is_number(p_right) and is_number(p_bottom) and is_number(p_top) and is_number(p_zNear) and is_number(p_zFar) do
+    p_left = JR.f32(p_left)
+    p_right = JR.f32(p_right)
+    p_bottom = JR.f32(p_bottom)
+    p_top = JR.f32(p_top)
+    p_zNear = JR.f32(p_zNear)
+    p_zFar = JR.f32(p_zFar)
     _ = this
     nil
   end
@@ -304,6 +334,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glLightModelf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
     _ = this
     nil
   end
@@ -322,6 +353,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glLightf(this, p_light, p_pname, p_param) when is_integer(p_light) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
     _ = this
     nil
   end
@@ -340,6 +372,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glLineWidth(this, p_width) when is_number(p_width) do
+    p_width = JR.f32(p_width)
     _ = this
     nil
   end
@@ -370,6 +403,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glMaterialf(this, p_face, p_pname, p_param) when is_integer(p_face) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
     _ = this
     nil
   end
@@ -406,12 +440,19 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glMultiTexCoord4f(this, p_target, p_s, p_t, p_r, p_q) when is_integer(p_target) and is_number(p_s) and is_number(p_t) and is_number(p_r) and is_number(p_q) do
+    p_s = JR.f32(p_s)
+    p_t = JR.f32(p_t)
+    p_r = JR.f32(p_r)
+    p_q = JR.f32(p_q)
     _ = this
     nil
   end
 
 
   def jm_glNormal3f(this, p_nx, p_ny, p_nz) when is_number(p_nx) and is_number(p_ny) and is_number(p_nz) do
+    p_nx = JR.f32(p_nx)
+    p_ny = JR.f32(p_ny)
+    p_nz = JR.f32(p_nz)
     _ = this
     nil
   end
@@ -424,6 +465,12 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glOrthof(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) when is_number(p_left) and is_number(p_right) and is_number(p_bottom) and is_number(p_top) and is_number(p_zNear) and is_number(p_zFar) do
+    p_left = JR.f32(p_left)
+    p_right = JR.f32(p_right)
+    p_bottom = JR.f32(p_bottom)
+    p_top = JR.f32(p_top)
+    p_zNear = JR.f32(p_zNear)
+    p_zFar = JR.f32(p_zFar)
     _ = this
     nil
   end
@@ -436,12 +483,15 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glPointSize(this, p_size) when is_number(p_size) do
+    p_size = JR.f32(p_size)
     _ = this
     nil
   end
 
 
   def jm_glPolygonOffset(this, p_factor, p_units) when is_number(p_factor) and is_number(p_units) do
+    p_factor = JR.f32(p_factor)
+    p_units = JR.f32(p_units)
     _ = this
     nil
   end
@@ -466,6 +516,10 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glRotatef(this, p_angle, p_x, p_y, p_z) when is_number(p_angle) and is_number(p_x) and is_number(p_y) and is_number(p_z) do
+    p_angle = JR.f32(p_angle)
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
     _ = this
     nil
   end
@@ -478,12 +532,16 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glSampleCoverage(this, p_value, p_invert) when is_number(p_value) and is_boolean(p_invert) do
+    p_value = JR.f32(p_value)
     _ = this
     nil
   end
 
 
   def jm_glScalef(this, p_x, p_y, p_z) when is_number(p_x) and is_number(p_y) and is_number(p_z) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
     _ = this
     nil
   end
@@ -532,6 +590,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glTexEnvf(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
     _ = this
     nil
   end
@@ -556,6 +615,7 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glTexParameterf(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
     _ = this
     nil
   end
@@ -574,6 +634,9 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glTranslatef(this, p_x, p_y, p_z) when is_number(p_x) and is_number(p_y) and is_number(p_z) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
     _ = this
     nil
   end
@@ -604,6 +667,9 @@ def jstatic_NULL_GL10(), do: JR.static_get(__MODULE__, :NULL_GL10, fn -> NullGL1
 
 
   def jm_glVertex3f(this, p_f, p_f2, p_f3) when is_number(p_f) and is_number(p_f2) and is_number(p_f3) do
+    p_f = JR.f32(p_f)
+    p_f2 = JR.f32(p_f2)
+    p_f3 = JR.f32(p_f3)
     _ = this
     nil
   end

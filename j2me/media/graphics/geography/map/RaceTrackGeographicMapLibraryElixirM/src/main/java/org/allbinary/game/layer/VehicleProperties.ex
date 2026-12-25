@@ -16,6 +16,7 @@
 defmodule VehicleProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -50,44 +51,32 @@ defmodule VehicleProperties do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :vehicleFrictionProperties, p_vehicleFrictionProperties)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :velocityProperties, JR.lget(f, :velocityProperties))
-        JR.put(this, :vehicleFrictionProperties, JR.lget(f, :vehicleFrictionProperties))
+        JR.rput(this, :velocityProperties, p_velocityProperties)
+        JR.rput(this, :vehicleFrictionProperties, p_vehicleFrictionProperties)
     end)
   end
 
 
   def jm_getVehicleFrictionProperties(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :vehicleFrictionProperties)})
-    end)
+    _ = this
+    JR.get(this, :vehicleFrictionProperties)
   end
 
 
   def jm_setVehicleFrictionProperties(this, p_vehicleFrictionProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :vehicleFrictionProperties, p_vehicleFrictionProperties)
-        JR.put(this, :vehicleFrictionProperties, JR.lget(f, :vehicleFrictionProperties))
+      _ = nil
+        JR.rput(this, :vehicleFrictionProperties, p_vehicleFrictionProperties)
     end)
   end
 
 
   def jm_getVelocityProperties(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :velocityProperties)})
-    end)
+    _ = this
+    JR.get(this, :velocityProperties)
   end
 end
 

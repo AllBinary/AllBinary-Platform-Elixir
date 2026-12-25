@@ -16,6 +16,7 @@
 defmodule CollidableVehicleBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CollidableDestroyableDamageableBehavior
   def jstatic_method?(_, _), do: false
 
@@ -52,8 +53,7 @@ defmodule CollidableVehicleBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidable, p_collidable)
-        CollidableDestroyableDamageableBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableDestroyableDamageableBehavior.jinit(this, p_collidable)
         CollidableVehicleBehavior.jinitfields(this)
     end)
   end
@@ -62,20 +62,17 @@ defmodule CollidableVehicleBehavior do
   def jm_collide(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :collisionTypeFactory, CollisionTypeFactory.jm_getInstance())
-        JR.lset(f, :collisionType, JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [JR.lget(f, :ownerLayer)]))
-        if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :PICKUP)) do
-            JR.lset(f, :collidableDestroyableDamageableLayer, (JR.lget(f, :ownerLayer)))
-            JR.call(JR.call(JR.lget(f, :collidableDestroyableDamageableLayer), :jm_getPickupBehavior, []), :jm_doPickupLayer, [JR.lget(f, :collidableInterfaceCompositeInterface)])
+      _ = nil
+        l_collisionTypeFactory = CollisionTypeFactory.jm_getInstance()
+        l_collisionType = JR.call(JR.call(p_collidableInterfaceCompositeInterface, :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [p_ownerLayer])
+        if (l_collisionType == JR.get(l_collisionTypeFactory, :PICKUP)) do
+            l_collidableDestroyableDamageableLayer = (p_ownerLayer)
+            JR.call(JR.call(l_collidableDestroyableDamageableLayer, :jm_getPickupBehavior, []), :jm_doPickupLayer, [p_collidableInterfaceCompositeInterface])
         else
-            if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
-            JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
+            if (l_collisionType == JR.get(l_collisionTypeFactory, :COLLISION)) do
+            JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, p_ownerLayer, p_collidableInterfaceCompositeInterface])
         else
-            JR.call(this, :jm_collideVehicle, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
+            JR.call(this, :jm_collideVehicle, [p_ownerLayer, p_collidableInterfaceCompositeInterface])
         end
         end
     end)
@@ -85,10 +82,7 @@ defmodule CollidableVehicleBehavior do
   def jm_collideInterface(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
+      _ = nil
         ForcedLogUtil.jm_log("Don't Use Interface Version It Is Slower", this)
     end)
   end
@@ -97,32 +91,29 @@ defmodule CollidableVehicleBehavior do
   def jm_collideVehicle(this, p_ownerLayer, p_vehiclePropertiesCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :vehiclePropertiesCompositeInterface, p_vehiclePropertiesCompositeInterface)
-        JR.lset(f, :ownerVehicleLayerInterface, (JR.lget(f, :ownerLayer)))
-        JR.lset(f, :ownerVehicleProperties, JR.call(JR.lget(f, :ownerVehicleLayerInterface), :jm_getVehicleProperties, []))
-        JR.lset(f, :vehicleProperties, JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []))
-        JR.lset(f, :impactVelocityX, (JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) - JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, [])))
-        JR.lset(f, :impactVelocityY, (JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) - JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, [])))
-        if (JR.lget(f, :impactVelocityX) != 0) do
-            JR.put(this, :halfImpactVelocityX, (Bitwise.bsr(JR.lget(f, :impactVelocityX), 1)))
-            JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityX)])
-            JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityX)])
+      _ = nil
+        l_ownerVehicleLayerInterface = (p_ownerLayer)
+        l_ownerVehicleProperties = JR.call(l_ownerVehicleLayerInterface, :jm_getVehicleProperties, [])
+        l_vehicleProperties = JR.call(p_vehiclePropertiesCompositeInterface, :jm_getVehicleProperties, [])
+        l_impactVelocityX = (JR.call(JR.call(JR.call(l_ownerVehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) - JR.call(JR.call(JR.call(l_vehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []))
+        l_impactVelocityY = (JR.call(JR.call(JR.call(l_ownerVehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) - JR.call(JR.call(JR.call(l_vehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []))
+        if (l_impactVelocityX != 0) do
+            JR.put(this, :halfImpactVelocityX, (Bitwise.bsr(l_impactVelocityX, 1)))
+            JR.call(JR.call(JR.call(l_ownerVehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityX)])
+            JR.call(JR.call(JR.call(l_vehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityX)])
         else
             nil
         end
-        if (JR.lget(f, :impactVelocityY) != 0) do
-            JR.put(this, :halfImpactVelocityY, (Bitwise.bsr(JR.lget(f, :impactVelocityY), 1)))
-            JR.call(JR.call(JR.call(JR.lget(f, :ownerVehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityY)])
-            JR.call(JR.call(JR.call(JR.lget(f, :vehicleProperties), :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityY)])
+        if (l_impactVelocityY != 0) do
+            JR.put(this, :halfImpactVelocityY, (Bitwise.bsr(l_impactVelocityY, 1)))
+            JR.call(JR.call(JR.call(l_ownerVehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityYBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityY)])
+            JR.call(JR.call(JR.call(l_vehicleProperties, :jm_getVelocityProperties, []), :jm_getVelocityXBasicDecimalP, []), :jm_addlong, [JR.get(this, :halfImpactVelocityY)])
         else
             nil
         end
-        JR.call(this, :jm_collideFriction, [JR.lget(f, :ownerVehicleLayerInterface)])
-        JR.call(this, :jm_collideFriction, [JR.lget(f, :vehiclePropertiesCompositeInterface)])
-        JR.put(this, :totalImpactVelocity, JR.int64(JR.lget(f, :impactVelocityX) + JR.lget(f, :impactVelocityY)))
+        __MODULE__.jm_collideFriction(this, l_ownerVehicleLayerInterface)
+        __MODULE__.jm_collideFriction(this, p_vehiclePropertiesCompositeInterface)
+        JR.put(this, :totalImpactVelocity, JR.int64(l_impactVelocityX + l_impactVelocityY))
     end)
   end
 
@@ -130,11 +121,9 @@ defmodule CollidableVehicleBehavior do
   def jm_collideFriction(this, p_vehiclePropertiesCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :vehiclePropertiesCompositeInterface, p_vehiclePropertiesCompositeInterface)
-        JR.lset(f, :vehicleFrictionProperties, JR.call(JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []))
-        JR.call(JR.call(JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []), :jm_friction, [JR.call(JR.call(JR.lget(f, :vehiclePropertiesCompositeInterface), :jm_getVehicleProperties, []), :jm_getVelocityProperties, []), JR.call(JR.lget(f, :vehicleFrictionProperties), :jm_getCrashFrictionNominator, [])])
+      _ = nil
+        l_vehicleFrictionProperties = JR.call(JR.call(p_vehiclePropertiesCompositeInterface, :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, [])
+        JR.call(JR.call(JR.call(p_vehiclePropertiesCompositeInterface, :jm_getVehicleProperties, []), :jm_getVehicleFrictionProperties, []), :jm_friction, [JR.call(JR.call(p_vehiclePropertiesCompositeInterface, :jm_getVehicleProperties, []), :jm_getVelocityProperties, []), JR.call(l_vehicleFrictionProperties, :jm_getCrashFrictionNominator, [])])
     end)
   end
 end

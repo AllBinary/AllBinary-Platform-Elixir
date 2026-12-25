@@ -1,97 +1,161 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.shipping.modules
-% import org.allbinary.business.user.commerce.shipping.ShippingMethodData
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping.modules
 
--module('BasicWeightShippingModuleView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule BasicWeightShippingModuleView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicWeightShippingModule', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicWeightShippingModule
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'BasicWeightShippingModule':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-isValid(This) ->
-        undefined.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasicWeightShippingModule.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-validationInfo(This) ->
-        undefined.
 
-toXmlNode(This, Document) ->
-        try
-            ShippingMethodNode = (get({Document, '$class'})):createElement(Document, get({'ShippingMethodData', 'NAME'})),
-            (get({ShippingMethodNode, '$class'})):appendChild(ShippingMethodNode, 'ModDomHelper':createNameValueNodes(Document, get({'ShippingMethodData', 'NAME'}), (get({This, '$class'})):getName(This))),
-            (get({ShippingMethodNode, '$class'})):appendChild(ShippingMethodNode, 'ModDomHelper':createNameValueNodes(Document, get({'ShippingMethodData', 'DESCRIPTION'}), (get({This, '$class'})):getDescription(This))),
-            ShippingMethodNode
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jm_isValid(this) do
+    _ = this
+    nil
+  end
 
-toXmlDoc(This) ->
-        try
-            Document = 'DomDocumentHelper':create(),
-            Document
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlDoc", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-view(This) ->
-        try
-            get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_shippingMethodNode = JR.call(p_document, :jm_createElement, [ShippingMethodData.jstatic_NAME()])
+            JR.call(l_shippingMethodNode, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, ShippingMethodData.jstatic_NAME(), JR.call(this, :jm_getName, []))])
+            JR.call(l_shippingMethodNode, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, ShippingMethodData.jstatic_DESCRIPTION(), JR.call(this, :jm_getDescription, []))])
+            throw({:jreturn, l_shippingMethodNode})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "toXmlNode", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_document = DomDocumentHelper.jm_create()
+            throw({:jreturn, l_document})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "toXmlDoc", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

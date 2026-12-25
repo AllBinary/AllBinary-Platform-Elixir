@@ -16,14 +16,25 @@
 defmodule ShaderManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderManager.jnew(-1, -1) end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ShaderManager.jnew(-1, -1)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,8 +49,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :LOAD_SHADER, "loadShader")
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :LOAD_SHADER, "loadShader")
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
     nil
@@ -47,6 +58,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShaderMan
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     ShaderManager.jstatic_instance()
   end
 

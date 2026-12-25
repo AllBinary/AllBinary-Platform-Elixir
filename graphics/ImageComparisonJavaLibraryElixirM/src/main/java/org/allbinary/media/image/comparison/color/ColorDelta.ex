@@ -1,63 +1,116 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.color
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.util.cache.CacheableInterface
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.color
 
--module('ColorDelta').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CacheableInterface
+defmodule ColorDelta do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, rgb1}, 0),
-    put({This, rgb2}, 0),
-    put({This, key}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(:jm_getKey, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Rgb1, Rgb2) when is_integer(Rgb1), is_integer(Rgb2) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Rgb1, Rgb2),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rgb1, 0)
+    JR.put(this, :rgb2, 0)
+    JR.put(this, :key, nil)
+    nil
+  end
 
-'$init'(This, Rgb1, Rgb2) when is_integer(Rgb1), is_integer(Rgb2) ->
-    init_fields(This),
-        (get({This, '$class'})):setRgb1(This, Rgb1),
-        (get({This, '$class'})):setRgb2(This, Rgb2),
-        put({This, key}, 'ColorDelta':getKey(Rgb1, Rgb2)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-getKey(This) ->
-        get({This, key}).
 
-getKey(Rgb1, Rgb2) when is_integer(Rgb1), is_integer(Rgb2) ->
-        (fun(Target_N66020) -> (get({Target_N66020, '$class'})):toString(Target_N66020) end)((fun(Target_N66027) -> (get({Target_N66027, '$class'})):append(Target_N66027, allbinary_java:to_string(Rgb2)) end)((fun(Target_N66034) -> (get({Target_N66034, '$class'})):append(Target_N66034, get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)((fun(Target_N66041) -> (get({Target_N66041, '$class'})):append(Target_N66041, allbinary_java:to_string(Rgb1)) end)('StringMaker':new())))).
+  def jnew(p_rgb1, p_rgb2) when is_integer(p_rgb1) and is_integer(p_rgb2) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rgb1, p_rgb2)
+    this
+  end
 
-getRgb1(This) ->
-        get({This, rgb1}).
+  def jinit(this, p_rgb1, p_rgb2) when is_integer(p_rgb1) and is_integer(p_rgb2) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setRgb1, [p_rgb1])
+        JR.call(this, :jm_setRgb2, [p_rgb2])
+        JR.rput(this, :key, ColorDelta.jm_getKey(p_rgb1, p_rgb2))
+    end)
+  end
 
-setRgb1(This, Rgb1) when is_integer(Rgb1) ->
-        put({This, rgb1}, Rgb1).
 
-getRgb2(This) ->
-        get({This, rgb2}).
+  def jm_getKey(this) do
+    _ = this
+    JR.get(this, :key)
+  end
 
-setRgb2(This, Rgb2) when is_integer(Rgb2) ->
-        put({This, rgb2}, Rgb2).
 
-toString(This) ->
-        (fun(Target_N66438) -> (get({Target_N66438, '$class'})):toString(Target_N66438) end)((fun(Target_N66445) -> (get({Target_N66445, '$class'})):appendint(Target_N66445, (get({This, '$class'})):getRgb2(This)) end)((fun(Target_N66452) -> (get({Target_N66452, '$class'})):append(Target_N66452, " RGB2: ") end)((fun(Target_N66459) -> (get({Target_N66459, '$class'})):appendint(Target_N66459, (get({This, '$class'})):getRgb1(This)) end)((fun(Target_N66466) -> (get({Target_N66466, '$class'})):append(Target_N66466, " RGB1: ") end)((fun(Target_N66473) -> (get({Target_N66473, '$class'})):append(Target_N66473, (fun(Target_N66509) -> (get({Target_N66509, '$class'})):toString(Target_N66509, (get({This, '$class'})):getKey(This)) end)('StringUtil':getInstance())) end)((fun(Target_N66480) -> (get({Target_N66480, '$class'})):append(Target_N66480, "ColorDelta: ") end)('StringMaker':new()))))))).
+  def jm_getKey(p_rgb1, p_rgb2) when is_integer(p_rgb1) and is_integer(p_rgb2) do
+    JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.str(p_rgb1)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [JR.str(p_rgb2)]), :jm_toString, [])
+  end
+
+
+  def jm_getRgb1(this) do
+    _ = this
+    JR.get(this, :rgb1)
+  end
+
+
+  def jm_setRgb1(this, p_rgb1) when is_integer(p_rgb1) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :rgb1, p_rgb1)
+    end)
+  end
+
+
+  def jm_getRgb2(this) do
+    _ = this
+    JR.get(this, :rgb2)
+  end
+
+
+  def jm_setRgb2(this, p_rgb2) when is_integer(p_rgb2) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :rgb2, p_rgb2)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["ColorDelta: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(this, :jm_getKey, [])])]), :jm_append, [" RGB1: "]), :jm_appendint, [JR.call(this, :jm_getRgb1, [])]), :jm_append, [" RGB2: "]), :jm_appendint, [JR.call(this, :jm_getRgb2, [])]), :jm_toString, [])})
+    end)
+  end
+end
+
 

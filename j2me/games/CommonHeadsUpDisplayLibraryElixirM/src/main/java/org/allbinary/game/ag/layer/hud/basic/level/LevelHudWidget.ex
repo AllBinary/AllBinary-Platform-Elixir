@@ -16,6 +16,7 @@
 defmodule LevelHudWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
   def jstatic_method?(:jm_createHud, 3), do: true
@@ -46,7 +47,7 @@ defmodule LevelHudWidget do
         
         
         
-        JR.put(this, :levelNumberCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
+        JR.rput(this, :levelNumberCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
         
         
         
@@ -73,13 +74,13 @@ defmodule LevelHudWidget do
       _ = f
         BasicHud.jinit(this, p_location, p_direction, 2, JR.get(BasicColorFactory.jm_getInstance(), :GREY))
         LevelHudWidget.jinitfields(this)
-        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
+        JR.rput(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
         l_LEVEL = "Lv "
-        JR.put(this, :levelString, JR.call(l_LEVEL, :jm_toCharArray, []))
+        JR.rput(this, :levelString, JR.call(l_LEVEL, :jm_toCharArray, []))
         JR.put(this, :maxlevel, p_maxlevel)
         JR.put(this, :level, p_maxlevel)
         __MODULE__.jm_update(this)
-        JR.put(this, :updateMaxHeight, 14)
+        JR.rput(this, :updateMaxHeight, 14)
     end)
   end
 
@@ -89,8 +90,8 @@ defmodule LevelHudWidget do
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.put(this, :updateMaxWidth, (JR.call(l_font, :jm_getSize, []) * 4))
-        JR.put(this, :offset, JR.add(JR.call(l_font, :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]), JR.call(l_font, :jm_getSize, [])))
+        JR.rput(this, :updateMaxWidth, JR.int32(JR.call(l_font, :jm_getSize, []) * 4))
+        JR.put(this, :offset, JR.int32(JR.call(l_font, :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]) + JR.call(l_font, :jm_getSize, [])))
         JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
@@ -100,7 +101,7 @@ defmodule LevelHudWidget do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :levelNumberCharArray, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.get(this, :level)]))
+        JR.rput(this, :levelNumberCharArray, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.get(this, :level)]))
         JR.put(this, :levelNumberTotalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
     end)
   end
@@ -122,7 +123,7 @@ defmodule LevelHudWidget do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :level, 1)
+        JR.postinc(this, :level, 1, :int32)
         __MODULE__.jm_update(this)
     end)
   end
@@ -132,7 +133,7 @@ defmodule LevelHudWidget do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :level, -1)
+        JR.postinc(this, :level, -1, :int32)
         if (JR.get(this, :level) < 0) do
             JR.put(this, :level, 0)
         end

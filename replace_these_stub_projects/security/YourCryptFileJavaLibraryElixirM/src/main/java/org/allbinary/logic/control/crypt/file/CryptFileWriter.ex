@@ -1,26 +1,53 @@
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.crypt.file
-% import org.allbinary.logic.io.path.AbPath
-% import org.w3c.dom.Document
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.file
 
--module('CryptFileWriter').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CryptFileWriter do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(DecryptedExtension, EncryptedExtension) when (is_list(DecryptedExtension) orelse DecryptedExtension =:= undefined), (is_list(EncryptedExtension) orelse EncryptedExtension =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DecryptedExtension, EncryptedExtension),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, DecryptedExtension, EncryptedExtension) when (is_list(DecryptedExtension) orelse DecryptedExtension =:= undefined), (is_list(EncryptedExtension) orelse EncryptedExtension =:= undefined) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-write(This, FileAbPath, Document) ->
-        ok.
+
+  def jnew(p_decryptedExtension, p_encryptedExtension) when (is_binary(p_decryptedExtension) or is_nil(p_decryptedExtension)) and (is_binary(p_encryptedExtension) or is_nil(p_encryptedExtension)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_decryptedExtension, p_encryptedExtension)
+    this
+  end
+
+  def jinit(this, p_decryptedExtension, p_encryptedExtension) when (is_binary(p_decryptedExtension) or is_nil(p_decryptedExtension)) and (is_binary(p_encryptedExtension) or is_nil(p_encryptedExtension)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_write(this, p_fileAbPath, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

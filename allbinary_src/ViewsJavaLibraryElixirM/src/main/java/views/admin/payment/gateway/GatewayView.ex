@@ -1,65 +1,95 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.payment.gateway
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayInterface
-% import org.allbinary.business.user.commerce.money.payment.types.BasicPaymentTypeUtil
-% import org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.payment.gateway
 
--module('GatewayView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GatewayView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PaymentGatewayViewAbstract', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: PaymentGatewayViewAbstract
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_getFormData), do: HttpServletRequest
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'PaymentGatewayViewAbstract':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-getFormData(This, Request) ->
-        'PaymentGatewayViewAbstract':getFormData(This, Request),
-        case (fun(Target_N66033) -> (get({Target_N66033, '$class'})):isEmpty(Target_N66033, (fun(Target_N66058) -> (get({Target_N66058, '$class'})):getName(Target_N66058) end)((get({This, '$class'})):getPaymentGatewayPrimaryKey(This))) end)('StringValidationUtil':getInstance()) of
-            true ->
-            (fun(Target_N66087) -> (get({Target_N66087, '$class'})):setName(Target_N66087, (fun(Target_N66107) -> (get({Target_N66107, '$class'})):getPaymentMethod(Target_N66107) end)((get({This, '$class'})):getWeblisketSession(This))) end)((get({This, '$class'})):getPaymentGatewayPrimaryKey(This));
-            false -> ok
-        end.
 
-% throws Exception
-view(This) ->
-        try
-            PaymentGatewayInterface = (fun(Target_N66196) -> (get({Target_N66196, '$class'})):getPaymentGatewayInterface(Target_N66196, (fun(Target_N66221) -> (get({Target_N66221, '$class'})):getStoreName(Target_N66221) end)((get({This, '$class'})):getPaymentGatewayPrimaryKey(This)), (fun(Target_N66240) -> (get({Target_N66240, '$class'})):get(Target_N66240, (fun(Target_N66265) -> (get({Target_N66265, '$class'})):getName(Target_N66265) end)((get({This, '$class'})):getPaymentGatewayPrimaryKey(This))) end)('BasicPaymentTypeUtil':getInstance())) end)('PaymentGatewayEntityFactory':getInstance()),
-            (fun(Target_N66307) -> (get({Target_N66307, '$class'})):view(Target_N66307) end)('PaymentGatewayComponent':new((get({This, '$class'})):getTransformInfoInterface(This), PaymentGatewayInterface))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "edit()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        PaymentGatewayViewAbstract.jinit(this, p_transformInfoInterface)
+        GatewayView.jinitfields(this)
+    end)
+  end
+
+
+  def jm_getFormData(this, p_request) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(PaymentGatewayViewAbstract, :jm_getFormData, [this, p_request])
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.call(JR.call(this, :jm_getPaymentGatewayPrimaryKey, []), :jm_getName, [])]) do
+            JR.call(JR.call(this, :jm_getPaymentGatewayPrimaryKey, []), :jm_setName, [JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getPaymentMethod, [])])
+        end
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_paymentGatewayInterface = JR.call(PaymentGatewayEntityFactory.jm_getInstance(), :jm_getPaymentGatewayInterface, [JR.call(JR.call(this, :jm_getPaymentGatewayPrimaryKey, []), :jm_getStoreName, []), JR.call(BasicPaymentTypeUtil.jm_getInstance(), :jm_get, [JR.call(JR.call(this, :jm_getPaymentGatewayPrimaryKey, []), :jm_getName, [])])])
+            throw({:jreturn, JR.call(PaymentGatewayComponent.jnew(JR.call(this, :jm_getTransformInfoInterface, []), l_paymentGatewayInterface), :jm_view, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "edit()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

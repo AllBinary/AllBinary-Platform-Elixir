@@ -1,337 +1,994 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.opengles
-% import com.jogamp.opengl.glu.GLU
-
--module('JOGL10').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements GL10
-
-init_fields(This) ->
-    put({This, 'RED'}, "red: "),
-    put({This, 'GREEN'}, " green: "),
-    put({This, 'BLUE'}, " blue: "),
-    put({This, 'ALPHA'}, " alpha: "),
-    put({This, 'PNAME'}, "pname: "),
-    put({This, '_PNAME'}, " pname: "),
-    put({This, 'PARAM'}, " param: "),
-    put({This, 'PARAMS'}, " params: "),
-    put({This, 'LIGHT'}, "light: "),
-    put({This, 'FACE'}, "face: "),
-    put({This, 'TARGET'}, "target: "),
-    put({This, gl10}, undefined),
-    put({This, glu}, undefined),
-    put({This, 'GL_LINE'}, 0),
-    put({This, 'GL_QUAD_STRIP'}, 0),
-    ok.
-
-
-new(Gl, Gl2) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Gl, Gl2),
-    This.
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.opengles
+
+#JOGLEToKhronosGL10
+defmodule JOGL10 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [GL10]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_glLoadMatrixf), do: FloatBuffer
+  def jparam_type(:jm_glMultMatrixf), do: FloatBuffer
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :RED, nil)
+    JR.put(this, :GREEN, nil)
+    JR.put(this, :BLUE, nil)
+    JR.put(this, :ALPHA, nil)
+    JR.put(this, :PNAME, nil)
+    JR.put(this, :_PNAME, nil)
+    JR.put(this, :PARAM, nil)
+    JR.put(this, :PARAMS, nil)
+    JR.put(this, :LIGHT, nil)
+    JR.put(this, :FACE, nil)
+    JR.put(this, :TARGET, nil)
+    JR.put(this, :gl10, nil)
+    JR.put(this, :glu, nil)
+    JR.put(this, :GL_LINE, 0)
+    JR.put(this, :GL_QUAD_STRIP, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :RED, "red: ")
+        JR.rput(this, :GREEN, " green: ")
+        JR.rput(this, :BLUE, " blue: ")
+        JR.rput(this, :ALPHA, " alpha: ")
+        JR.rput(this, :PNAME, "pname: ")
+        JR.rput(this, :_PNAME, " pname: ")
+        JR.rput(this, :PARAM, " param: ")
+        JR.rput(this, :PARAMS, " params: ")
+        JR.rput(this, :LIGHT, "light: ")
+        JR.rput(this, :FACE, "face: ")
+        JR.rput(this, :TARGET, "target: ")
+        
+        
+        
+        
+    nil
+  end
+
+
+  def jnew(p_gl, p_gl2) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gl, p_gl2)
+    this
+  end
+
+  def jinit(this, p_gl, p_gl2) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :gl10, p_gl2)
+        JR.rput(this, :glu, GLU.jm_createGLU(JR.get(this, :gl10)))
+        JR.put(this, :GL_LINE, GL2.jstatic_GL_LINE())
+        JR.put(this, :GL_QUAD_STRIP, GL2.jstatic_GL_QUAD_STRIP())
+    end)
+  end
+
+
+  def jm_getJOGLGL(this) do
+    _ = this
+    JR.get(this, :gl10)
+  end
+
+
+  def jm_glActiveTexture(this, p_texture) when is_integer(p_texture) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glActiveTexture, [p_texture])
+    end)
+  end
+
+
+  def jm_glAlphaFunc(this, p_func, p_ref) when is_integer(p_func) and is_number(p_ref) do
+    p_ref = JR.f32(p_ref)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glAlphaFunc, [p_func, p_ref])
+    end)
+  end
+
+
+  def jm_glBindTexture(this, p_target, p_texture) when is_integer(p_target) and is_integer(p_texture) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glBindTexture, [p_target, p_texture])
+    end)
+  end
+
+
+  def jm_glBlendFunc(this, p_sfactor, p_dfactor) when is_integer(p_sfactor) and is_integer(p_dfactor) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glBlendFunc, [p_sfactor, p_dfactor])
+    end)
+  end
+
+
+  def jm_glClear(this, p_mask) when is_integer(p_mask) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glClear, [p_mask])
+    end)
+  end
+
+
+  def jm_glClearColor(this, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
+    p_red = JR.f32(p_red)
+    p_green = JR.f32(p_green)
+    p_blue = JR.f32(p_blue)
+    p_alpha = JR.f32(p_alpha)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glClearColor, [p_red, p_green, p_blue, p_alpha])
+    end)
+  end
+
+
+  def jm_glClearDepthf(this, p_depth) when is_number(p_depth) do
+    p_depth = JR.f32(p_depth)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glClearDepthf, [p_depth])
+    end)
+  end
+
+
+  def jm_glClearStencil(this, p_s) when is_integer(p_s) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glClearStencil, [p_s])
+    end)
+  end
+
+
+  def jm_glClientActiveTexture(this, p_texture) when is_integer(p_texture) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glClientActiveTexture, [p_texture])
+    end)
+  end
+
+
+  def jm_glColor4f(this, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
+    p_red = JR.f32(p_red)
+    p_green = JR.f32(p_green)
+    p_blue = JR.f32(p_blue)
+    p_alpha = JR.f32(p_alpha)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glColor4f, [p_red, p_green, p_blue, p_alpha])
+    end)
+  end
+
+
+  def jm_glColorMask(this, p_red, p_green, p_blue, p_alpha) when is_boolean(p_red) and is_boolean(p_green) and is_boolean(p_blue) and is_boolean(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glColorMask, [p_red, p_green, p_blue, p_alpha])
+    end)
+  end
+
+
+  def jm_glColorPointer(this, p_size, p_type, p_stride, p_pointer) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glColorPointer, [p_size, p_type, p_stride, p_pointer])
+    end)
+  end
+
+
+  def jm_glCompressedTexImage2D(this, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_imageSize, p_data) when is_integer(p_target) and is_integer(p_level) and is_integer(p_internalformat) and is_integer(p_width) and is_integer(p_height) and is_integer(p_border) and is_integer(p_imageSize) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glCompressedTexImage2D, [p_target, p_level, p_internalformat, p_width, p_height, p_border, p_imageSize, p_data])
+    end)
+  end
+
+
+  def jm_glCompressedTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_imageSize, p_data) when is_integer(p_target) and is_integer(p_level) and is_integer(p_xoffset) and is_integer(p_yoffset) and is_integer(p_width) and is_integer(p_height) and is_integer(p_format) and is_integer(p_imageSize) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glCompressedTexSubImage2D, [p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_imageSize, p_data])
+    end)
+  end
+
+
+  def jm_glCopyTexImage2D(this, p_target, p_level, p_internalformat, p_x, p_y, p_width, p_height, p_border) when is_integer(p_target) and is_integer(p_level) and is_integer(p_internalformat) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) and is_integer(p_border) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glCopyTexImage2D, [p_target, p_level, p_internalformat, p_x, p_y, p_width, p_height, p_border])
+    end)
+  end
+
+
+  def jm_glCopyTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_x, p_y, p_width, p_height) when is_integer(p_target) and is_integer(p_level) and is_integer(p_xoffset) and is_integer(p_yoffset) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glCopyTexSubImage2D, [p_target, p_level, p_xoffset, p_yoffset, p_x, p_y, p_width, p_height])
+    end)
+  end
+
+
+  def jm_glCullFace(this, p_mode) when is_integer(p_mode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glCullFace, [p_mode])
+    end)
+  end
+
+
+  def jm_glDeleteTextures(this, p_n, p_textures, p_offset) when is_integer(p_n) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDeleteTextures, [p_n, p_textures, p_offset])
+    end)
+  end
+
+
+  def jm_glDeleteTextures(this, p_n, p_textures) when is_integer(p_n) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDeleteTextures, [p_n, p_textures])
+    end)
+  end
+
+
+  def jm_glDepthFunc(this, p_func) when is_integer(p_func) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDepthFunc, [p_func])
+    end)
+  end
+
+
+  def jm_glDepthMask(this, p_flag) when is_boolean(p_flag) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDepthMask, [p_flag])
+    end)
+  end
+
+
+  def jm_glDepthRangef(this, p_zNear, p_zFar) when is_number(p_zNear) and is_number(p_zFar) do
+    p_zNear = JR.f32(p_zNear)
+    p_zFar = JR.f32(p_zFar)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDepthRangef, [p_zNear, p_zFar])
+    end)
+  end
+
+
+  def jm_glDisable(this, p_cap) when is_integer(p_cap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDisable, [p_cap])
+    end)
+  end
+
+
+  def jm_glDisableClientState(this, p_array) when is_integer(p_array) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDisableClientState, [p_array])
+    end)
+  end
+
+
+  def jm_glDrawArrays(this, p_mode, p_first, p_count) when is_integer(p_mode) and is_integer(p_first) and is_integer(p_count) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDrawArrays, [p_mode, p_first, p_count])
+    end)
+  end
+
+
+  def jm_glDrawElements(this, p_mode, p_count, p_type, p_indices) when is_integer(p_mode) and is_integer(p_count) and is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glDrawElements, [p_mode, p_count, p_type, p_indices])
+    end)
+  end
+
+
+  def jm_glEnable(this, p_cap) when is_integer(p_cap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glEnable, [p_cap])
+    end)
+  end
+
+
+  def jm_glEnableClientState(this, p_array) when is_integer(p_array) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glEnableClientState, [p_array])
+    end)
+  end
+
+
+  def jm_glFinish(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFinish, [])
+    end)
+  end
+
+
+  def jm_glFlush(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFlush, [])
+    end)
+  end
+
+
+  def jm_glFogf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFogf, [p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glFogfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFogfv, [p_pname, p_params, p_offset])
+    end)
+  end
+
+
+  def jm_glFogfv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFogfv, [p_pname, p_params])
+    end)
+  end
+
+
+  def jm_glFrontFace(this, p_mode) when is_integer(p_mode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFrontFace, [p_mode])
+    end)
+  end
+
+
+  def jm_glFrustumf(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) when is_number(p_left) and is_number(p_right) and is_number(p_bottom) and is_number(p_top) and is_number(p_zNear) and is_number(p_zFar) do
+    p_left = JR.f32(p_left)
+    p_right = JR.f32(p_right)
+    p_bottom = JR.f32(p_bottom)
+    p_top = JR.f32(p_top)
+    p_zNear = JR.f32(p_zNear)
+    p_zFar = JR.f32(p_zFar)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glFrustumf, [p_left, p_right, p_bottom, p_top, p_zNear, p_zFar])
+    end)
+  end
+
+
+  def jm_glGenTextures(this, p_n, p_textures, p_offset) when is_integer(p_n) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glGenTextures, [p_n, p_textures, p_offset])
+    end)
+  end
+
+
+  def jm_glGenTextures(this, p_n, p_textures) when is_integer(p_n) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glGenTextures, [p_n, p_textures])
+    end)
+  end
+
+
+  def jm_glGetError(this) do
+    _ = this
+    JR.call(JR.get(this, :gl10), :jm_glGetError, [])
+  end
+
+
+  def jm_glGetIntegerv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glGetIntegerv, [p_pname, p_params, p_offset])
+    end)
+  end
+
+
+  def jm_glGetIntegerv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glGetIntegerv, [p_pname, p_params])
+    end)
+  end
+
+
+  def jm_glGetString(this, p_name) when is_integer(p_name) do
+    _ = this
+    JR.call(JR.get(this, :gl10), :jm_glGetString, [p_name])
+  end
+
+
+  def jm_glHint(this, p_target, p_mode) when is_integer(p_target) and is_integer(p_mode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glHint, [p_target, p_mode])
+    end)
+  end
+
+
+  def jm_glLightModelf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLightModelf, [p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glLightModelfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLightModelfv, [p_pname, p_params, p_offset])
+    end)
+  end
+
+
+  def jm_glLightModelfv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLightModelfv, [p_pname, p_params])
+    end)
+  end
+
+
+  def jm_glLightf(this, p_light, p_pname, p_param) when is_integer(p_light) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLightf, [p_light, p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glLightfv(this, p_light, p_pname, p_params, p_offset) when is_integer(p_light) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLightfv, [p_light, p_pname, p_params, p_offset])
+    end)
+  end
+
+
+  def jm_glLightfv(this, p_light, p_pname, p_params) when is_integer(p_light) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLightfv, [p_light, p_pname, p_params])
+    end)
+  end
+
+
+  def jm_glLineWidth(this, p_width) when is_number(p_width) do
+    p_width = JR.f32(p_width)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLineWidth, [p_width])
+    end)
+  end
+
+
+  def jm_glLoadIdentity(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLoadIdentity, [])
+    end)
+  end
+
+
+  def jm_glLoadMatrixf(this, p_m, p_offset) when is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLoadMatrixf, [p_m, p_offset])
+    end)
+  end
+
+
+  def jm_glLoadMatrixf(this, p_m) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLoadMatrixf, [p_m])
+    end)
+  end
+
+
+  def jm_glLogicOp(this, p_opcode) when is_integer(p_opcode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glLogicOp, [p_opcode])
+    end)
+  end
+
+
+  def jm_glMaterialf(this, p_face, p_pname, p_param) when is_integer(p_face) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMaterialf, [p_face, p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glMaterialfv(this, p_face, p_pname, p_params, p_offset) when is_integer(p_face) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMaterialfv, [p_face, p_pname, p_params, p_offset])
+    end)
+  end
+
+
+  def jm_glMaterialfv(this, p_face, p_pname, p_params) when is_integer(p_face) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMaterialfv, [p_face, p_pname, p_params])
+    end)
+  end
+
+
+  def jm_glMatrixMode(this, p_mode) when is_integer(p_mode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMatrixMode, [p_mode])
+    end)
+  end
+
+
+  def jm_glMultMatrixf(this, p_m, p_offset) when is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMultMatrixf, [p_m, p_offset])
+    end)
+  end
+
+
+  def jm_glMultMatrixf(this, p_m) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMultMatrixf, [p_m])
+    end)
+  end
+
+
+  def jm_glMultiTexCoord4f(this, p_target, p_s, p_t, p_r, p_q) when is_integer(p_target) and is_number(p_s) and is_number(p_t) and is_number(p_r) and is_number(p_q) do
+    p_s = JR.f32(p_s)
+    p_t = JR.f32(p_t)
+    p_r = JR.f32(p_r)
+    p_q = JR.f32(p_q)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glMultiTexCoord4f, [p_target, p_s, p_t, p_r, p_q])
+    end)
+  end
+
+
+  def jm_glNormal3f(this, p_nx, p_ny, p_nz) when is_number(p_nx) and is_number(p_ny) and is_number(p_nz) do
+    p_nx = JR.f32(p_nx)
+    p_ny = JR.f32(p_ny)
+    p_nz = JR.f32(p_nz)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glNormal3f, [p_nx, p_ny, p_nz])
+    end)
+  end
+
+
+  def jm_glNormalPointer(this, p_type, p_stride, p_pointer) when is_integer(p_type) and is_integer(p_stride) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glNormalPointer, [p_type, p_stride, p_pointer])
+    end)
+  end
+
+
+  def jm_glOrthof(this, p_left, p_right, p_bottom, p_top, p_zNear, p_zFar) when is_number(p_left) and is_number(p_right) and is_number(p_bottom) and is_number(p_top) and is_number(p_zNear) and is_number(p_zFar) do
+    p_left = JR.f32(p_left)
+    p_right = JR.f32(p_right)
+    p_bottom = JR.f32(p_bottom)
+    p_top = JR.f32(p_top)
+    p_zNear = JR.f32(p_zNear)
+    p_zFar = JR.f32(p_zFar)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glOrthof, [p_left, p_right, p_bottom, p_top, p_zNear, p_zFar])
+    end)
+  end
+
+
+  def jm_glPixelStorei(this, p_pname, p_param) when is_integer(p_pname) and is_integer(p_param) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glPixelStorei, [p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glPointSize(this, p_size) when is_number(p_size) do
+    p_size = JR.f32(p_size)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glPointSize, [p_size])
+    end)
+  end
+
+
+  def jm_glPolygonOffset(this, p_factor, p_units) when is_number(p_factor) and is_number(p_units) do
+    p_factor = JR.f32(p_factor)
+    p_units = JR.f32(p_units)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glPolygonOffset, [p_factor, p_units])
+    end)
+  end
+
+
+  def jm_glPopMatrix(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glPopMatrix, [])
+    end)
+  end
+
+
+  def jm_glPushMatrix(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glPushMatrix, [])
+    end)
+  end
+
+
+  def jm_glReadPixels(this, p_x, p_y, p_width, p_height, p_format, p_type, p_pixels) when is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) and is_integer(p_format) and is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glReadPixels, [p_x, p_y, p_width, p_height, p_format, p_type, p_pixels])
+    end)
+  end
+
+
+  def jm_glRotatef(this, p_angle, p_x, p_y, p_z) when is_number(p_angle) and is_number(p_x) and is_number(p_y) and is_number(p_z) do
+    p_angle = JR.f32(p_angle)
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glRotatef, [p_angle, p_x, p_y, p_z])
+    end)
+  end
+
+
+  def jm_glRotatex(this, p_angle, p_x, p_y, p_z) when is_integer(p_angle) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glRotatef, [p_angle, p_x, p_y, p_z])
+    end)
+  end
+
+
+  def jm_glSampleCoverage(this, p_value, p_invert) when is_number(p_value) and is_boolean(p_invert) do
+    p_value = JR.f32(p_value)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glSampleCoverage, [p_value, p_invert])
+    end)
+  end
+
+
+  def jm_glScalef(this, p_x, p_y, p_z) when is_number(p_x) and is_number(p_y) and is_number(p_z) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glScalef, [p_x, p_y, p_z])
+    end)
+  end
+
+
+  def jm_glScalex(this, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glScalef, [p_x, p_y, p_z])
+    end)
+  end
+
+
+  def jm_glScissor(this, p_x, p_y, p_width, p_height) when is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glScissor, [p_x, p_y, p_width, p_height])
+    end)
+  end
+
+
+  def jm_glShadeModel(this, p_mode) when is_integer(p_mode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glShadeModel, [p_mode])
+    end)
+  end
+
+
+  def jm_glStencilFunc(this, p_func, p_ref, p_mask) when is_integer(p_func) and is_integer(p_ref) and is_integer(p_mask) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glStencilFunc, [p_func, p_ref, p_mask])
+    end)
+  end
+
+
+  def jm_glStencilMask(this, p_mask) when is_integer(p_mask) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glStencilMask, [p_mask])
+    end)
+  end
+
+
+  def jm_glStencilOp(this, p_fail, p_zfail, p_zpass) when is_integer(p_fail) and is_integer(p_zfail) and is_integer(p_zpass) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glStencilOp, [p_fail, p_zfail, p_zpass])
+    end)
+  end
+
+
+  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_pointer) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexCoordPointer, [p_size, p_type, p_stride, p_pointer])
+    end)
+  end
+
+
+  def jm_glTexEnvf(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexEnvf, [p_target, p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glTexEnvfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexEnvfv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+
+  def jm_glTexEnvfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexEnvfv, [p_target, p_pname, p_params])
+    end)
+  end
+
+
+  def jm_glTexImage2D(this, p_target, p_level, p_internalformat, p_width, p_height, p_border, p_format, p_type, p_pixels) when is_integer(p_target) and is_integer(p_level) and is_integer(p_internalformat) and is_integer(p_width) and is_integer(p_height) and is_integer(p_border) and is_integer(p_format) and is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexImage2D, [p_target, p_level, p_internalformat, p_width, p_height, p_border, p_format, p_type, p_pixels])
+    end)
+  end
+
+
+  def jm_glTexParameterf(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexParameterf, [p_target, p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glTexParameteri(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexParameteri, [p_target, p_pname, p_param])
+    end)
+  end
+
+
+  def jm_glTexSubImage2D(this, p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_type, p_pixels) when is_integer(p_target) and is_integer(p_level) and is_integer(p_xoffset) and is_integer(p_yoffset) and is_integer(p_width) and is_integer(p_height) and is_integer(p_format) and is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTexSubImage2D, [p_target, p_level, p_xoffset, p_yoffset, p_width, p_height, p_format, p_type, p_pixels])
+    end)
+  end
+
+
+  def jm_glTranslatef(this, p_x, p_y, p_z) when is_number(p_x) and is_number(p_y) and is_number(p_z) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glTranslatef, [p_x, p_y, p_z])
+    end)
+  end
+
+
+  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_pointer) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glVertexPointer, [p_size, p_type, p_stride, p_pointer])
+    end)
+  end
+
+
+  def jm_glViewport(this, p_x, p_y, p_width, p_height) when is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glViewport, [p_x, p_y, p_width, p_height])
+    end)
+  end
+
+
+  def jm_glBegin(this, p_i) when is_integer(p_i) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glBegin, [p_i])
+    end)
+  end
+
+
+  def jm_glEnd(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glEnd, [])
+    end)
+  end
+
+
+  def jm_glVertex3f(this, p_f, p_f2, p_f3) when is_number(p_f) and is_number(p_f2) and is_number(p_f3) do
+    p_f = JR.f32(p_f)
+    p_f2 = JR.f32(p_f2)
+    p_f3 = JR.f32(p_f3)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glVertex3f, [p_f, p_f2, p_f3])
+    end)
+  end
+
+
+  def jm_glPolygonMode(this, p_i, p_i1) when is_integer(p_i) and is_integer(p_i1) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl10), :jm_glPolygonMode, [p_i, p_i1])
+    end)
+  end
+end
 
-'$init'(This, Gl, Gl2) ->
-    init_fields(This),
-        put({This, gl10}, Gl2),
-        put({This, glu}, 'GLU':createGLU(get({This, gl10}))),
-        put({This, 'GL_LINE'}, get({get({get({get({'com', jogamp}), opengl}), 'GL2'}), 'GL_LINE'})),
-        put({This, 'GL_QUAD_STRIP'}, get({get({get({get({'com', jogamp}), opengl}), 'GL2'}), 'GL_QUAD_STRIP'})).
-
-getJOGLGL(This) ->
-        get({This, gl10}).
-
-glActiveTexture(This, Texture) when is_integer(Texture) ->
-        (get({get({This, gl10}), '$class'})):glActiveTexture(get({This, gl10}), Texture).
-
-glAlphaFunc(This, Func, Ref) when is_integer(Func), is_number(Ref) ->
-        (get({get({This, gl10}), '$class'})):glAlphaFunc(get({This, gl10}), Func, Ref).
-
-glBindTexture(This, Target, Texture) when is_integer(Target), is_integer(Texture) ->
-        (get({get({This, gl10}), '$class'})):glBindTexture(get({This, gl10}), Target, Texture).
-
-glBlendFunc(This, Sfactor, Dfactor) when is_integer(Sfactor), is_integer(Dfactor) ->
-        (get({get({This, gl10}), '$class'})):glBlendFunc(get({This, gl10}), Sfactor, Dfactor).
-
-glClear(This, Mask) when is_integer(Mask) ->
-        (get({get({This, gl10}), '$class'})):glClear(get({This, gl10}), Mask).
-
-glClearColor(This, Red, Green, Blue, Alpha) when is_number(Red), is_number(Green), is_number(Blue), is_number(Alpha) ->
-        (get({get({This, gl10}), '$class'})):glClearColor(get({This, gl10}), Red, Green, Blue, Alpha).
-
-glClearDepthf(This, Depth) when is_number(Depth) ->
-        (get({get({This, gl10}), '$class'})):glClearDepthf(get({This, gl10}), Depth).
-
-glClearStencil(This, S) when is_integer(S) ->
-        (get({get({This, gl10}), '$class'})):glClearStencil(get({This, gl10}), S).
-
-glClientActiveTexture(This, Texture) when is_integer(Texture) ->
-        (get({get({This, gl10}), '$class'})):glClientActiveTexture(get({This, gl10}), Texture).
-
-glColor4f(This, Red, Green, Blue, Alpha) when is_number(Red), is_number(Green), is_number(Blue), is_number(Alpha) ->
-        (get({get({This, gl10}), '$class'})):glColor4f(get({This, gl10}), Red, Green, Blue, Alpha).
-
-glColorMask(This, Red, Green, Blue, Alpha) when is_boolean(Red), is_boolean(Green), is_boolean(Blue), is_boolean(Alpha) ->
-        (get({get({This, gl10}), '$class'})):glColorMask(get({This, gl10}), Red, Green, Blue, Alpha).
-
-glColorPointer(This, Size, Type, Stride, Pointer) when is_integer(Size), is_integer(Type), is_integer(Stride) ->
-        (get({get({This, gl10}), '$class'})):glColorPointer(get({This, gl10}), Size, Type, Stride, Pointer).
-
-glCompressedTexImage2D(This, Target, Level, Internalformat, Width, Height, Border, ImageSize, Data) when is_integer(Target), is_integer(Level), is_integer(Internalformat), is_integer(Width), is_integer(Height), is_integer(Border), is_integer(ImageSize) ->
-        (get({get({This, gl10}), '$class'})):glCompressedTexImage2D(get({This, gl10}), Target, Level, Internalformat, Width, Height, Border, ImageSize, Data).
-
-glCompressedTexSubImage2D(This, Target, Level, Xoffset, Yoffset, Width, Height, Format, ImageSize, Data) when is_integer(Target), is_integer(Level), is_integer(Xoffset), is_integer(Yoffset), is_integer(Width), is_integer(Height), is_integer(Format), is_integer(ImageSize) ->
-        (get({get({This, gl10}), '$class'})):glCompressedTexSubImage2D(get({This, gl10}), Target, Level, Xoffset, Yoffset, Width, Height, Format, ImageSize, Data).
-
-glCopyTexImage2D(This, Target, Level, Internalformat, X, Y, Width, Height, Border) when is_integer(Target), is_integer(Level), is_integer(Internalformat), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height), is_integer(Border) ->
-        (get({get({This, gl10}), '$class'})):glCopyTexImage2D(get({This, gl10}), Target, Level, Internalformat, X, Y, Width, Height, Border).
-
-glCopyTexSubImage2D(This, Target, Level, Xoffset, Yoffset, X, Y, Width, Height) when is_integer(Target), is_integer(Level), is_integer(Xoffset), is_integer(Yoffset), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, gl10}), '$class'})):glCopyTexSubImage2D(get({This, gl10}), Target, Level, Xoffset, Yoffset, X, Y, Width, Height).
-
-glCullFace(This, Mode) when is_integer(Mode) ->
-        (get({get({This, gl10}), '$class'})):glCullFace(get({This, gl10}), Mode).
-
-glDeleteTextures(This, N, Textures, Offset) when is_integer(N), (is_tuple(Textures) orelse Textures =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glDeleteTextures(get({This, gl10}), N, Textures, Offset).
-
-glDeleteTextures(This, N, Textures) when is_integer(N) ->
-        (get({get({This, gl10}), '$class'})):glDeleteTextures(get({This, gl10}), N, Textures).
-
-glDepthFunc(This, Func) when is_integer(Func) ->
-        (get({get({This, gl10}), '$class'})):glDepthFunc(get({This, gl10}), Func).
-
-glDepthMask(This, Flag) when is_boolean(Flag) ->
-        (get({get({This, gl10}), '$class'})):glDepthMask(get({This, gl10}), Flag).
-
-glDepthRangef(This, ZNear, ZFar) when is_number(ZNear), is_number(ZFar) ->
-        (get({get({This, gl10}), '$class'})):glDepthRangef(get({This, gl10}), ZNear, ZFar).
-
-glDisable(This, Cap) when is_integer(Cap) ->
-        (get({get({This, gl10}), '$class'})):glDisable(get({This, gl10}), Cap).
-
-glDisableClientState(This, Array) when is_integer(Array) ->
-        (get({get({This, gl10}), '$class'})):glDisableClientState(get({This, gl10}), Array).
-
-glDrawArrays(This, Mode, First, Count) when is_integer(Mode), is_integer(First), is_integer(Count) ->
-        (get({get({This, gl10}), '$class'})):glDrawArrays(get({This, gl10}), Mode, First, Count).
-
-glDrawElements(This, Mode, Count, Type, Indices) when is_integer(Mode), is_integer(Count), is_integer(Type) ->
-        (get({get({This, gl10}), '$class'})):glDrawElements(get({This, gl10}), Mode, Count, Type, Indices).
-
-glEnable(This, Cap) when is_integer(Cap) ->
-        (get({get({This, gl10}), '$class'})):glEnable(get({This, gl10}), Cap).
-
-glEnableClientState(This, Array) when is_integer(Array) ->
-        (get({get({This, gl10}), '$class'})):glEnableClientState(get({This, gl10}), Array).
-
-glFinish(This) ->
-        (get({get({This, gl10}), '$class'})):glFinish(get({This, gl10})).
-
-glFlush(This) ->
-        (get({get({This, gl10}), '$class'})):glFlush(get({This, gl10})).
-
-glFogf(This, Pname, Param) when is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl10}), '$class'})):glFogf(get({This, gl10}), Pname, Param).
-
-glFogfv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glFogfv(get({This, gl10}), Pname, Params, Offset).
-
-glFogfv(This, Pname, Params) when is_integer(Pname) ->
-        (get({get({This, gl10}), '$class'})):glFogfv(get({This, gl10}), Pname, Params).
-
-glFrontFace(This, Mode) when is_integer(Mode) ->
-        (get({get({This, gl10}), '$class'})):glFrontFace(get({This, gl10}), Mode).
-
-glFrustumf(This, Left, Right, Bottom, Top, ZNear, ZFar) when is_number(Left), is_number(Right), is_number(Bottom), is_number(Top), is_number(ZNear), is_number(ZFar) ->
-        (get({get({This, gl10}), '$class'})):glFrustumf(get({This, gl10}), Left, Right, Bottom, Top, ZNear, ZFar).
-
-glGenTextures(This, N, Textures, Offset) when is_integer(N), (is_tuple(Textures) orelse Textures =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glGenTextures(get({This, gl10}), N, Textures, Offset).
-
-glGenTextures(This, N, Textures) when is_integer(N) ->
-        (get({get({This, gl10}), '$class'})):glGenTextures(get({This, gl10}), N, Textures).
-
-glGetError(This) ->
-        (get({get({This, gl10}), '$class'})):glGetError(get({This, gl10})).
-
-glGetIntegerv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glGetIntegerv(get({This, gl10}), Pname, Params, Offset).
-
-glGetIntegerv(This, Pname, Params) when is_integer(Pname) ->
-        (get({get({This, gl10}), '$class'})):glGetIntegerv(get({This, gl10}), Pname, Params).
-
-glGetString(This, Name) when is_integer(Name) ->
-        (get({get({This, gl10}), '$class'})):glGetString(get({This, gl10}), Name).
-
-glHint(This, Target, Mode) when is_integer(Target), is_integer(Mode) ->
-        (get({get({This, gl10}), '$class'})):glHint(get({This, gl10}), Target, Mode).
-
-glLightModelf(This, Pname, Param) when is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl10}), '$class'})):glLightModelf(get({This, gl10}), Pname, Param).
-
-glLightModelfv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glLightModelfv(get({This, gl10}), Pname, Params, Offset).
-
-glLightModelfv(This, Pname, Params) when is_integer(Pname) ->
-        (get({get({This, gl10}), '$class'})):glLightModelfv(get({This, gl10}), Pname, Params).
-
-glLightf(This, Light, Pname, Param) when is_integer(Light), is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl10}), '$class'})):glLightf(get({This, gl10}), Light, Pname, Param).
-
-glLightfv(This, Light, Pname, Params, Offset) when is_integer(Light), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glLightfv(get({This, gl10}), Light, Pname, Params, Offset).
-
-glLightfv(This, Light, Pname, Params) when is_integer(Light), is_integer(Pname) ->
-        (get({get({This, gl10}), '$class'})):glLightfv(get({This, gl10}), Light, Pname, Params).
-
-glLineWidth(This, Width) when is_number(Width) ->
-        (get({get({This, gl10}), '$class'})):glLineWidth(get({This, gl10}), Width).
-
-glLoadIdentity(This) ->
-        (get({get({This, gl10}), '$class'})):glLoadIdentity(get({This, gl10})).
-
-glLoadMatrixf(This, M, Offset) when (is_tuple(M) orelse M =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glLoadMatrixf(get({This, gl10}), M, Offset).
-
-glLoadMatrixf(This, M) ->
-        (get({get({This, gl10}), '$class'})):glLoadMatrixf(get({This, gl10}), M).
-
-glLogicOp(This, Opcode) when is_integer(Opcode) ->
-        (get({get({This, gl10}), '$class'})):glLogicOp(get({This, gl10}), Opcode).
-
-glMaterialf(This, Face, Pname, Param) when is_integer(Face), is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl10}), '$class'})):glMaterialf(get({This, gl10}), Face, Pname, Param).
-
-glMaterialfv(This, Face, Pname, Params, Offset) when is_integer(Face), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glMaterialfv(get({This, gl10}), Face, Pname, Params, Offset).
-
-glMaterialfv(This, Face, Pname, Params) when is_integer(Face), is_integer(Pname) ->
-        (get({get({This, gl10}), '$class'})):glMaterialfv(get({This, gl10}), Face, Pname, Params).
-
-glMatrixMode(This, Mode) when is_integer(Mode) ->
-        (get({get({This, gl10}), '$class'})):glMatrixMode(get({This, gl10}), Mode).
-
-glMultMatrixf(This, M, Offset) when (is_tuple(M) orelse M =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glMultMatrixf(get({This, gl10}), M, Offset).
-
-glMultMatrixf(This, M) ->
-        (get({get({This, gl10}), '$class'})):glMultMatrixf(get({This, gl10}), M).
-
-glMultiTexCoord4f(This, Target, S, T, R, Q) when is_integer(Target), is_number(S), is_number(T), is_number(R), is_number(Q) ->
-        (get({get({This, gl10}), '$class'})):glMultiTexCoord4f(get({This, gl10}), Target, S, T, R, Q).
-
-glNormal3f(This, Nx, Ny, Nz) when is_number(Nx), is_number(Ny), is_number(Nz) ->
-        (get({get({This, gl10}), '$class'})):glNormal3f(get({This, gl10}), Nx, Ny, Nz).
-
-glNormalPointer(This, Type, Stride, Pointer) when is_integer(Type), is_integer(Stride) ->
-        (get({get({This, gl10}), '$class'})):glNormalPointer(get({This, gl10}), Type, Stride, Pointer).
-
-glOrthof(This, Left, Right, Bottom, Top, ZNear, ZFar) when is_number(Left), is_number(Right), is_number(Bottom), is_number(Top), is_number(ZNear), is_number(ZFar) ->
-        (get({get({This, gl10}), '$class'})):glOrthof(get({This, gl10}), Left, Right, Bottom, Top, ZNear, ZFar).
-
-glPixelStorei(This, Pname, Param) when is_integer(Pname), is_integer(Param) ->
-        (get({get({This, gl10}), '$class'})):glPixelStorei(get({This, gl10}), Pname, Param).
-
-glPointSize(This, Size) when is_number(Size) ->
-        (get({get({This, gl10}), '$class'})):glPointSize(get({This, gl10}), Size).
-
-glPolygonOffset(This, Factor, Units) when is_number(Factor), is_number(Units) ->
-        (get({get({This, gl10}), '$class'})):glPolygonOffset(get({This, gl10}), Factor, Units).
-
-glPopMatrix(This) ->
-        (get({get({This, gl10}), '$class'})):glPopMatrix(get({This, gl10})).
-
-glPushMatrix(This) ->
-        (get({get({This, gl10}), '$class'})):glPushMatrix(get({This, gl10})).
-
-glReadPixels(This, X, Y, Width, Height, Format, Type, Pixels) when is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height), is_integer(Format), is_integer(Type) ->
-        (get({get({This, gl10}), '$class'})):glReadPixels(get({This, gl10}), X, Y, Width, Height, Format, Type, Pixels).
-
-glRotatef(This, Angle, X, Y, Z) when is_number(Angle), is_number(X), is_number(Y), is_number(Z) ->
-        (get({get({This, gl10}), '$class'})):glRotatef(get({This, gl10}), Angle, X, Y, Z).
-
-glRotatex(This, Angle, X, Y, Z) when is_integer(Angle), is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, gl10}), '$class'})):glRotatef(get({This, gl10}), Angle, X, Y, Z).
-
-glSampleCoverage(This, Value, Invert) when is_number(Value), is_boolean(Invert) ->
-        (get({get({This, gl10}), '$class'})):glSampleCoverage(get({This, gl10}), Value, Invert).
-
-glScalef(This, X, Y, Z) when is_number(X), is_number(Y), is_number(Z) ->
-        (get({get({This, gl10}), '$class'})):glScalef(get({This, gl10}), X, Y, Z).
-
-glScalex(This, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        (get({get({This, gl10}), '$class'})):glScalef(get({This, gl10}), X, Y, Z).
-
-glScissor(This, X, Y, Width, Height) when is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, gl10}), '$class'})):glScissor(get({This, gl10}), X, Y, Width, Height).
-
-glShadeModel(This, Mode) when is_integer(Mode) ->
-        (get({get({This, gl10}), '$class'})):glShadeModel(get({This, gl10}), Mode).
-
-glStencilFunc(This, Func, Ref, Mask) when is_integer(Func), is_integer(Ref), is_integer(Mask) ->
-        (get({get({This, gl10}), '$class'})):glStencilFunc(get({This, gl10}), Func, Ref, Mask).
-
-glStencilMask(This, Mask) when is_integer(Mask) ->
-        (get({get({This, gl10}), '$class'})):glStencilMask(get({This, gl10}), Mask).
-
-glStencilOp(This, Fail, Zfail, Zpass) when is_integer(Fail), is_integer(Zfail), is_integer(Zpass) ->
-        (get({get({This, gl10}), '$class'})):glStencilOp(get({This, gl10}), Fail, Zfail, Zpass).
-
-glTexCoordPointer(This, Size, Type, Stride, Pointer) when is_integer(Size), is_integer(Type), is_integer(Stride) ->
-        (get({get({This, gl10}), '$class'})):glTexCoordPointer(get({This, gl10}), Size, Type, Stride, Pointer).
-
-glTexEnvf(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl10}), '$class'})):glTexEnvf(get({This, gl10}), Target, Pname, Param).
-
-glTexEnvfv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl10}), '$class'})):glTexEnvfv(get({This, gl10}), Target, Pname, Params, Offset).
-
-glTexEnvfv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl10}), '$class'})):glTexEnvfv(get({This, gl10}), Target, Pname, Params).
-
-glTexImage2D(This, Target, Level, Internalformat, Width, Height, Border, Format, Type, Pixels) when is_integer(Target), is_integer(Level), is_integer(Internalformat), is_integer(Width), is_integer(Height), is_integer(Border), is_integer(Format), is_integer(Type) ->
-        (get({get({This, gl10}), '$class'})):glTexImage2D(get({This, gl10}), Target, Level, Internalformat, Width, Height, Border, Format, Type, Pixels).
-
-glTexParameterf(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl10}), '$class'})):glTexParameterf(get({This, gl10}), Target, Pname, Param).
-
-glTexParameteri(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_integer(Param) ->
-        (get({get({This, gl10}), '$class'})):glTexParameteri(get({This, gl10}), Target, Pname, Param).
-
-glTexSubImage2D(This, Target, Level, Xoffset, Yoffset, Width, Height, Format, Type, Pixels) when is_integer(Target), is_integer(Level), is_integer(Xoffset), is_integer(Yoffset), is_integer(Width), is_integer(Height), is_integer(Format), is_integer(Type) ->
-        (get({get({This, gl10}), '$class'})):glTexSubImage2D(get({This, gl10}), Target, Level, Xoffset, Yoffset, Width, Height, Format, Type, Pixels).
-
-glTranslatef(This, X, Y, Z) when is_number(X), is_number(Y), is_number(Z) ->
-        (get({get({This, gl10}), '$class'})):glTranslatef(get({This, gl10}), X, Y, Z).
-
-glVertexPointer(This, Size, Type, Stride, Pointer) when is_integer(Size), is_integer(Type), is_integer(Stride) ->
-        (get({get({This, gl10}), '$class'})):glVertexPointer(get({This, gl10}), Size, Type, Stride, Pointer).
-
-glViewport(This, X, Y, Width, Height) when is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, gl10}), '$class'})):glViewport(get({This, gl10}), X, Y, Width, Height).
-
-glBegin(This, I) when is_integer(I) ->
-        (get({get({This, gl10}), '$class'})):glBegin(get({This, gl10}), I).
-
-glEnd(This) ->
-        (get({get({This, gl10}), '$class'})):glEnd(get({This, gl10})).
-
-glVertex3f(This, F, F2, F3) when is_number(F), is_number(F2), is_number(F3) ->
-        (get({get({This, gl10}), '$class'})):glVertex3f(get({This, gl10}), F, F2, F3).
-
-glPolygonMode(This, I, I1) when is_integer(I), is_integer(I1) ->
-        (get({get({This, gl10}), '$class'})):glPolygonMode(get({This, gl10}), I, I1).
 

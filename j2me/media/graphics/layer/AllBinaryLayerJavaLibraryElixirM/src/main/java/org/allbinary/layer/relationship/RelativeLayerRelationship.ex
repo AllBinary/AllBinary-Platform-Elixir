@@ -16,6 +16,7 @@
 defmodule RelativeLayerRelationship do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RelativeRelationship
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule RelativeLayerRelationship do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :layer, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :layer, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
     nil
   end
 
@@ -49,7 +50,7 @@ defmodule RelativeLayerRelationship do
       _ = f
         RelativeRelationship.jinit(this, p_point, p_typesAllowedList)
         RelativeLayerRelationship.jinitfields(this)
-        JR.put(this, :layer, p_layer)
+        JR.rput(this, :layer, p_layer)
     end)
   end
 

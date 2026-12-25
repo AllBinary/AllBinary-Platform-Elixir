@@ -1,86 +1,130 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.media.image.capture
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.util.event.handler.BasicEventHandler
-% import org.allbinary.media.image.cache.BufferedImageFrameCacheable
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.time.TimeDelayHelper
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
--module('ScreenCaptureImagesWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements CaptureWorkerInterface
+defmodule ScreenCaptureImagesWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicEventHandler', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicEventHandler
+  def jinterfaces(), do: [CaptureWorkerInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, index}, 0),
-    ok.
+  def jparam_type(:jm_setThread), do: J.Thread
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, running}, false),
-    put({This, screenScavangerRobot}, undefined),
-    ok.
+def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
+  def jstatic_set_index(value), do: JR.static_put(__MODULE__, :index, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :running, false)
+    JR.put(this, :screenScavangerRobot, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'BasicEventHandler':'$init'(This),
-    init_fields(This),
-        put({This, screenScavangerRobot}, 'ScreenScavangerRobot':new()),
-        put({'ScreenCaptureImagesWorker', index}, 'ProcessingFrameIndexFactory':next()).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BasicEventHandler.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :screenScavangerRobot, ScreenScavangerRobot.jnew())
+        ScreenCaptureImagesWorker.jstatic_set_index(ProcessingFrameIndexFactory.jm_next())
+    end)
+  end
 
-isRunning(This) ->
-        get({This, running}).
 
-setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+  def jm_isRunning(this) do
+    _ = this
+    JR.get(this, :running)
+  end
 
-% throws Exception
-setThread(This, Thread) ->
-        ok.
 
-run(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
-            TimeHelper = 'TimeDelayHelper':new(1000),
-            (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
-                (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-                BufferedImage = array:get(0, (get({get({This, screenScavangerRobot}), '$class'})):getScreenAsBufferedImages(get({This, screenScavangerRobot}))),
-                Frame = get({'ScreenCaptureImagesWorker', index}),
-                put({'ScreenCaptureImagesWorker', index}, get({'ScreenCaptureImagesWorker', index}) + 1),
-                (fun(Target_N66595) -> (get({Target_N66595, '$class'})):add(Target_N66595, 'BufferedImageFrameCacheable':new(BufferedImage, Frame)) end)('CapturedBufferedImagesCacheSingleton':getInstance()),
-                CapturedImageEvent = 'CapturedImageWorkerResultsEvent':new(This, Frame, BufferedImage),
-                (get({This, '$class'})):fireEvent(This, CapturedImageEvent),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-                (get({This, '$class'})):setRunning(This, false),
-                Loop();
-            false -> ok end end)(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
-        end.
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :running, p_running)
+    end)
+  end
+
+  def jm_setRunning(this, a1), do: JR.scall(BasicEventHandler, :jm_setRunning, [this, a1])
+
+
+  def jm_setThread(this, p_thread) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(this, :jm_setRunning, [true])
+            l_timeHelper = TimeDelayHelper.jnew(1000)
+            JR.jwhile(fn -> JR.implicit(this, __MODULE__, :jm_isRunning, []) end, fn ->
+                JR.call(l_timeHelper, :jm_setStartTimeTNT, [])
+                l_bufferedImage = JR.aget(JR.call(JR.get(this, :screenScavangerRobot), :jm_getScreenAsBufferedImages, []), 0)
+                l_frame = ScreenCaptureImagesWorker.jstatic_index()
+                JR.postinc(ScreenCaptureImagesWorker, :index, 1, :int64)
+                JR.call(CapturedBufferedImagesCacheSingleton.jm_getInstance(), :jm_add, [BufferedImageFrameCacheable.jnew(l_bufferedImage, l_frame)])
+                l_capturedImageEvent = CapturedImageWorkerResultsEvent.jnew(this, l_frame, l_bufferedImage)
+                JR.implicit(this, __MODULE__, :jm_fireEvent, [l_capturedImageEvent])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :ELAPSED)) <> JR.str(JR.call(l_timeHelper, :jm_getElapsedTNT, [])), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+                JR.call(this, :jm_setRunning, [false])
+            end)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

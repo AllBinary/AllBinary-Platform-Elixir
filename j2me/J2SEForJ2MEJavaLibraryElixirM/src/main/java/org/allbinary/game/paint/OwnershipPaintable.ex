@@ -17,6 +17,7 @@
 defmodule OwnershipPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -46,11 +47,11 @@ defmodule OwnershipPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :COPYRIGHT, "AllBinary Copyright (c) 2011")
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :COPYRIGHT, "AllBinary Copyright (c) 2011")
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         JR.put(this, :color, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         
@@ -86,9 +87,9 @@ defmodule OwnershipPaintable do
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.put(this, :COPYRIGHT_Y, (2 * JR.call(l_font, :jm_getHeight, [])))
+        JR.put(this, :COPYRIGHT_Y, JR.int32(2 * JR.call(l_font, :jm_getHeight, [])))
         JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.get(this, :COPYRIGHT)]), 1)))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -97,7 +98,7 @@ defmodule OwnershipPaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
         JR.put(this, :color, JR.call(p_basicColor, :jm_intValue, []))
     end)
   end

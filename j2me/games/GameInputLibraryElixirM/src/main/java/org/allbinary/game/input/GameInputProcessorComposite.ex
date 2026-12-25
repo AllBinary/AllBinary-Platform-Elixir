@@ -16,6 +16,7 @@
 defmodule GameInputProcessorComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PlayerGameInput
   def jstatic_method?(_, _), do: false
 
@@ -36,7 +37,7 @@ defmodule GameInputProcessorComposite do
     _ = this
         
         
-        JR.put(this, :NAME_LABEL, " GameInputProcessorInterface: ")
+        JR.rput(this, :NAME_LABEL, " GameInputProcessorInterface: ")
     nil
   end
 
@@ -53,8 +54,8 @@ defmodule GameInputProcessorComposite do
       _ = f
         PlayerGameInput.jinit(this, BasicArrayListD.jnew(), BasicArrayListD.jnew(), -1)
         GameInputProcessorComposite.jinitfields(this)
-        JR.put(this, :name, p_name)
-        JR.put(this, :gameInputProcessorInterface, p_gameInputProcessorInterface)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :gameInputProcessorInterface, p_gameInputProcessorInterface)
     end)
   end
 
@@ -68,9 +69,14 @@ defmodule GameInputProcessorComposite do
             l_list = JR.call(this, :jm_getGameKeyEventList, [])
             JR.call(JR.get(this, :gameInputProcessorInterface), :jm_onInput, [l_list])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :UPDATE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

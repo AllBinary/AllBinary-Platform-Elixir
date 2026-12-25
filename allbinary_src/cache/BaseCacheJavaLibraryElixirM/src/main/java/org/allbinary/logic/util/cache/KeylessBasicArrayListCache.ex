@@ -16,6 +16,7 @@
 defmodule KeylessBasicArrayListCache do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedBasicArrayListCache
   def jstatic_method?(_, _), do: false
 
@@ -33,8 +34,8 @@ defmodule KeylessBasicArrayListCache do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil
   end
 
@@ -65,13 +66,18 @@ defmodule KeylessBasicArrayListCache do
             if (JR.get(this, :index) >= JR.call(JR.get(this, :list), :jm_size, [])) do
                 JR.call(this, :jm_addDefault, [])
             end
-            l_list = JR.call(this, :jm_getAt, [JR.postinc(this, :index, 1)])
+            l_list = JR.call(this, :jm_getAt, [JR.postinc(this, :index, 1, :auto)])
             throw({:jreturn, l_list})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
             throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -84,14 +90,14 @@ defmodule KeylessBasicArrayListCache do
       _ = f
         JR.scall(IndexedBasicArrayListCache, :jm_clear, [this])
         JR.lset(f, :basicArrayList, nil)
-        (jloop_n66239 = fn jloop_n66239, l_index ->
+        (jloop_n68473 = fn jloop_n68473, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :basicArrayList, (JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index)))
             JR.call(JR.lget(f, :basicArrayList), :jm_clear, [])
-            jloop_n66239.(jloop_n66239, JR.int32(l_index - 1))
+            jloop_n68473.(jloop_n68473, JR.int32(l_index - 1))
           end
         end
-        jloop_n66239.(jloop_n66239, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1)))
+        jloop_n68473.(jloop_n68473, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1)))
     end)
   end
 
@@ -106,15 +112,15 @@ defmodule KeylessBasicArrayListCache do
         JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])])
         l_S_LABEL = " s: "
         JR.lset(f, :basicArrayList, nil)
-        (jloop_n66633 = fn jloop_n66633, l_index ->
+        (jloop_n68867 = fn jloop_n68867, l_index ->
           if (l_index >= 0) do
             JR.call(l_stringBuffer, :jm_append, [l_S_LABEL])
             JR.lset(f, :basicArrayList, (JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index)))
             JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.lget(f, :basicArrayList), :jm_size, [])])
-            jloop_n66633.(jloop_n66633, JR.int32(l_index - 1))
+            jloop_n68867.(jloop_n68867, JR.int32(l_index - 1))
           end
         end
-        jloop_n66633.(jloop_n66633, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1)))
+        jloop_n68867.(jloop_n68867, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1)))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

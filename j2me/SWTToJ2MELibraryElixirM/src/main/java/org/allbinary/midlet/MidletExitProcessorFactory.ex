@@ -16,6 +16,7 @@
 defmodule MidletExitProcessorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule MidletExitProcessorFactory do
   def jparam_type(:jm_getExitInstance), do: MIDlet
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MidletExitProcessorFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(MidletExitProcessorFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -51,24 +62,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> MidletExi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, MidletExitProcessorFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    MidletExitProcessorFactory.jstatic_instance()
   end
 
 
   def jm_getExitInstance(this, p_midlet) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :midlet, p_midlet)
-        if (AppletUtil.jm_isAppletLoader(JR.lget(f, :midlet)) || J2MEUtil.jm_isJ2ME()) do
+      _ = nil
+        if (AppletUtil.jm_isAppletLoader(p_midlet) || J2MEUtil.jm_isJ2ME()) do
             throw({:jreturn, Processor.jm_getInstance()})
         else
-            throw({:jreturn, MidletExitProcessor.jnew(JR.lget(f, :midlet))})
+            throw({:jreturn, MidletExitProcessor.jnew(p_midlet)})
         end
     end)
   end

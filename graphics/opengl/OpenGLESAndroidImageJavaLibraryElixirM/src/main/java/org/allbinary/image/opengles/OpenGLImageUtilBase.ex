@@ -1,49 +1,88 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import java.io.IOException
-% import java.io.InputStream
-% import org.allbinary.graphics.OpenGLBitmap
-% import org.allbinary.graphics.color.BasicColor
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLImageUtilBase').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OpenGLImageUtilBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(:jm_createImage), do: String
+  def jparam_type(:jm_createImageFromInputStream), do: J.InputStream
+  def jparam_type(_), do: nil
 
 
-paint(This, AlphaBitmap, OriginalBitmap, Index) when is_integer(Index) ->
-        erlang:error({'RuntimeException'}).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-paint(This, ColorBitmap, OriginalBitmap, Alpha, BasicColor) when is_integer(Alpha) ->
-        erlang:error({'RuntimeException'}).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws IOException
-createImage(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        erlang:error({'RuntimeException'}).
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-% throws IOException
-createImageFromInputStream(This, InputStream) ->
-        erlang:error({'RuntimeException'}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_paint(this, p_alphaBitmap, p_originalBitmap, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_paint(this, p_colorBitmap, p_originalBitmap, p_alpha, p_basicColor) when is_integer(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_createImage(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_createImageFromInputStream(this, p_inputStream) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

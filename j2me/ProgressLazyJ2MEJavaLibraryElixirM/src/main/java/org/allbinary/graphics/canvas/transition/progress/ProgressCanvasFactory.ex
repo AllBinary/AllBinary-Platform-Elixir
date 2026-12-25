@@ -1,51 +1,82 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.canvas.transition.progress
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.paint.PaintableInterface
-% import org.allbinary.logic.NullUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
 
--module('ProgressCanvasFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ProgressCanvasFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'PROGRESS_FORM_SCREEN'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_getLazyInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_PROGRESS_FORM_SCREEN(), do: JR.static_get(__MODULE__, :PROGRESS_FORM_SCREEN, fn -> nil end)
+  def jstatic_set_PROGRESS_FORM_SCREEN(value), do: JR.static_put(__MODULE__, :PROGRESS_FORM_SCREEN, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :PROGRESS_FORM_SCREEN, fn -> jstatic_set_PROGRESS_FORM_SCREEN(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        case (get({'ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
-            true ->
-            put({'ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN'}, 'LazyProgressCanvas':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'BasicColorFactory':getInstance(), 'BLACK'}), get({'BasicColorFactory':getInstance(), 'WHITE'})));
-            false -> ok
-        end,
-        get({'ProgressCanvasFactory', 'PROGRESS_FORM_SCREEN'}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        if (ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
+            ProgressCanvasFactory.jstatic_set_PROGRESS_FORM_SCREEN(LazyProgressCanvas.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
+        end
+        throw({:jreturn, ProgressCanvasFactory.jstatic_PROGRESS_FORM_SCREEN()})
+    end)
+  end
 
-getLazyInstance() ->
-        'ProgressCanvasFactory':getInstance().
+
+  def jm_getLazyInstance() do
+    JR.class_init(__MODULE__)
+    ProgressCanvasFactory.jm_getInstance()
+  end
+end
+
 

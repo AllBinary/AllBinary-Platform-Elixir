@@ -16,6 +16,7 @@
 defmodule VectorInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -57,7 +58,7 @@ defmodule VectorInfo do
       jinitfields(this)
         JR.put(this, :width, p_width)
         JR.put(this, :height, p_height)
-        JR.put(this, :points, p_points)
+        JR.rput(this, :points, p_points)
         JR.put(this, :totalFrames, p_totalFrames)
     end)
   end
@@ -103,7 +104,7 @@ defmodule VectorInfo do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :points, p_points)
+        JR.rput(this, :points, p_points)
     end)
   end
 

@@ -16,14 +16,25 @@
 defmodule CommonStrings do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonStrings.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(CommonStrings.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -86,58 +97,58 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonStr
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :EMPTY, "Empty")
-        JR.put(this, :CREATE_IMAGE, "createImage")
-        JR.put(this, :PLEASE_WAIT, "Please Wait")
-        JR.put(this, :PLEASE_WAIT_FOR_SERVER, "Please Wait Getting Data From Server...")
-        JR.put(this, :PERIODS, "...")
-        JR.put(this, :LOADING, "Loading...")
-        JR.put(this, :CONSTRUCTOR, "Constructor")
-        JR.put(this, :START, "Start")
-        JR.put(this, :END, "End")
-        JR.put(this, :EXCEPTION, "Exception")
-        JR.put(this, :EXCEPTION_LABEL, "Exception: ")
-        JR.put(this, :CLEANUP, "cleanup")
-        JR.put(this, :INIT, "init")
-        JR.put(this, :CLOSE, "close")
-        JR.put(this, :UP, "up")
-        JR.put(this, :DOWN, "down")
-        JR.put(this, :LEFT, "left")
-        JR.put(this, :RIGHT, "right")
-        JR.put(this, :DIRECTION_NAME, JR.afrom([JR.get(this, :DOWN), JR.get(this, :LEFT), JR.get(this, :RIGHT), JR.get(this, :UP)]))
-        JR.put(this, :CREATE, "Create")
-        JR.put(this, :REMOVE, "Remove")
-        JR.put(this, :UPDATE, "Update")
-        JR.put(this, :DELETE, "Delete")
-        JR.put(this, :delete, "delete")
-        JR.put(this, :LOAD, "load")
-        JR.put(this, :SAVE, "save")
-        JR.put(this, :ADD, "Add")
-        JR.put(this, :DROP, "Drop")
-        JR.put(this, :INSERT, "Insert")
-        JR.put(this, :VISIT, "visit")
-        JR.put(this, :START_METHOD_NAME, JR.get(this, :START))
-        JR.put(this, :END_METHOD_NAME, "end")
-        JR.put(this, :GET, "get")
-        JR.put(this, :PROCESS, "process")
-        JR.put(this, :GET_INSTANCE, "getInstance")
-        JR.put(this, :GET_LIST, "getList")
-        JR.put(this, :RUN, "run")
-        JR.put(this, :START_RUNNABLE, "Start Runnable")
-        JR.put(this, :RUNNING, "Running")
-        JR.put(this, :END_RUNNABLE, "End Runnable")
-        JR.put(this, :DISABLE, "disable")
-        JR.put(this, :ENABLE, "enable")
-        JR.put(this, :SUCCESS, "Command Success")
-        JR.put(this, :FAILURE, "Command Failed")
-        JR.put(this, :NOT_IMPLEMENTED, "Not Implemented")
-        JR.put(this, :UNKNOWN, "Unknown")
-        JR.put(this, :ON_EVENT, "onEvent")
-        JR.put(this, :IS_VALID, "isValid")
-        JR.put(this, :TOSTRING, "toString")
-        JR.put(this, :ADD_LISTENER, "addListener")
-        JR.put(this, :REMOVE_LISTENER, "removeListener")
-        JR.put(this, :SIZE, "size")
+        JR.rput(this, :EMPTY, "Empty")
+        JR.rput(this, :CREATE_IMAGE, "createImage")
+        JR.rput(this, :PLEASE_WAIT, "Please Wait")
+        JR.rput(this, :PLEASE_WAIT_FOR_SERVER, "Please Wait Getting Data From Server...")
+        JR.rput(this, :PERIODS, "...")
+        JR.rput(this, :LOADING, "Loading...")
+        JR.rput(this, :CONSTRUCTOR, "Constructor")
+        JR.rput(this, :START, "Start")
+        JR.rput(this, :END, "End")
+        JR.rput(this, :EXCEPTION, "Exception")
+        JR.rput(this, :EXCEPTION_LABEL, "Exception: ")
+        JR.rput(this, :CLEANUP, "cleanup")
+        JR.rput(this, :INIT, "init")
+        JR.rput(this, :CLOSE, "close")
+        JR.rput(this, :UP, "up")
+        JR.rput(this, :DOWN, "down")
+        JR.rput(this, :LEFT, "left")
+        JR.rput(this, :RIGHT, "right")
+        JR.rput(this, :DIRECTION_NAME, JR.afrom([JR.get(this, :DOWN), JR.get(this, :LEFT), JR.get(this, :RIGHT), JR.get(this, :UP)]))
+        JR.rput(this, :CREATE, "Create")
+        JR.rput(this, :REMOVE, "Remove")
+        JR.rput(this, :UPDATE, "Update")
+        JR.rput(this, :DELETE, "Delete")
+        JR.rput(this, :delete, "delete")
+        JR.rput(this, :LOAD, "load")
+        JR.rput(this, :SAVE, "save")
+        JR.rput(this, :ADD, "Add")
+        JR.rput(this, :DROP, "Drop")
+        JR.rput(this, :INSERT, "Insert")
+        JR.rput(this, :VISIT, "visit")
+        JR.rput(this, :START_METHOD_NAME, JR.get(this, :START))
+        JR.rput(this, :END_METHOD_NAME, "end")
+        JR.rput(this, :GET, "get")
+        JR.rput(this, :PROCESS, "process")
+        JR.rput(this, :GET_INSTANCE, "getInstance")
+        JR.rput(this, :GET_LIST, "getList")
+        JR.rput(this, :RUN, "run")
+        JR.rput(this, :START_RUNNABLE, "Start Runnable")
+        JR.rput(this, :RUNNING, "Running")
+        JR.rput(this, :END_RUNNABLE, "End Runnable")
+        JR.rput(this, :DISABLE, "disable")
+        JR.rput(this, :ENABLE, "enable")
+        JR.rput(this, :SUCCESS, "Command Success")
+        JR.rput(this, :FAILURE, "Command Failed")
+        JR.rput(this, :NOT_IMPLEMENTED, "Not Implemented")
+        JR.rput(this, :UNKNOWN, "Unknown")
+        JR.rput(this, :ON_EVENT, "onEvent")
+        JR.rput(this, :IS_VALID, "isValid")
+        JR.rput(this, :TOSTRING, "toString")
+        JR.rput(this, :ADD_LISTENER, "addListener")
+        JR.rput(this, :REMOVE_LISTENER, "removeListener")
+        JR.rput(this, :SIZE, "size")
     nil
   end
 
@@ -154,6 +165,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonStr
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     CommonStrings.jstatic_instance()
   end
 end

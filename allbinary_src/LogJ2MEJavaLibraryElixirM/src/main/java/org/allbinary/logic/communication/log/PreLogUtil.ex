@@ -17,6 +17,7 @@
 defmodule PreLogUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_put, 3), do: true
   def jstatic_method?(:jm_putOE, 4), do: true
@@ -27,7 +28,7 @@ defmodule PreLogUtil do
 
   def jparam_type(_), do: nil
 
-def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "org.allbinary: " end)
+def jstatic_LOG_SUCCESS(), do: "org.allbinary: "
   def jstatic_set_LOG_SUCCESS(value), do: JR.static_put(__MODULE__, :LOG_SUCCESS, value)
 
   def jdefaults(this) do
@@ -77,7 +78,7 @@ def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "or
             JR.lset(f, :className, JR.new_string(JR.class_name(p_anyType)))
         end
         l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [JR.lget(f, :className), p_functionName, p_specialMessage, p_exception])
-        IO.puts(JR.str(PreLogUtil.jstatic_LOG_SUCCESS()))
+        IO.write(JR.str(PreLogUtil.jstatic_LOG_SUCCESS()))
         IO.puts(JR.str(l_message))
     end)
   end
@@ -95,7 +96,7 @@ def jstatic_LOG_SUCCESS(), do: JR.static_get(__MODULE__, :LOG_SUCCESS, fn -> "or
     JR.method(fn ->
       _ = nil
         l_message = JR.call(LogFormatUtil.jm_getInstance(), :jm_get, [p_className, p_functionName, p_specialMessage, p_exception])
-        IO.puts(JR.str(PreLogUtil.jstatic_LOG_SUCCESS()))
+        IO.write(JR.str(PreLogUtil.jstatic_LOG_SUCCESS()))
         IO.puts(JR.str(l_message))
     end)
   end

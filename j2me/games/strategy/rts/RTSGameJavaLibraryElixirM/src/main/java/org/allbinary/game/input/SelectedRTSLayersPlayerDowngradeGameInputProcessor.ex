@@ -16,6 +16,7 @@
 defmodule SelectedRTSLayersPlayerDowngradeGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SelectedRTSLayersPlayerGameInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -45,8 +46,7 @@ defmodule SelectedRTSLayersPlayerDowngradeGameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :selectedRTSLayersPlayerGameInput, p_selectedRTSLayersPlayerGameInput)
-        SelectedRTSLayersPlayerGameInputProcessor.jinit(this, JR.lget(f, :selectedRTSLayersPlayerGameInput))
+        SelectedRTSLayersPlayerGameInputProcessor.jinit(this, p_selectedRTSLayersPlayerGameInput)
         SelectedRTSLayersPlayerDowngradeGameInputProcessor.jinitfields(this)
     end)
   end
@@ -55,10 +55,7 @@ defmodule SelectedRTSLayersPlayerDowngradeGameInputProcessor do
   def jm_processEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         JR.call(JR.get(this, :selectedRTSLayersPlayerGameInput), :jm_downgrade, [])
     end)
   end

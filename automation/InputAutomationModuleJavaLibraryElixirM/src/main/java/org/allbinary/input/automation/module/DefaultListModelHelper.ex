@@ -1,56 +1,105 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.swing
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
--module('DefaultListModelHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DefaultListModelHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, defaultListModel}, undefined),
-    put({This, vector}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: String
+  def jparam_type(:jm_remove), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :defaultListModel, nil)
+    JR.put(this, :vector, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, vector}, 'BasicArrayListD':new()),
-        put({This, defaultListModel}, 'DefaultListModel':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-initDefaultModelList(This) ->
-        put({This, defaultListModel}, 'DefaultListModel':new()),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
-        lists:foreach(fun(Index) ->
-            ModuleName = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            (get({get({This, defaultListModel}), '$class'})):addElement(get({This, defaultListModel}), ModuleName)
-        end, lists:seq(0, Size - 1)).
 
-getListModel(This) ->
-        get({This, defaultListModel}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-add(This, String) when (is_list(String) orelse String =:= undefined) ->
-        (get({get({This, vector}), '$class'})):add(get({This, vector}), String).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :vector, BasicArrayListD.jnew())
+        JR.rput(this, :defaultListModel, DefaultListModel.jnew())
+    end)
+  end
 
-remove(This, String) when (is_list(String) orelse String =:= undefined) ->
-        (get({get({This, vector}), '$class'})):remove(get({This, vector}), String).
+
+  def jm_initDefaultModelList(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :defaultListModel, DefaultListModel.jnew())
+        l_size = JR.call(JR.get(this, :vector), :jm_size, [])
+        (jloop_n67651 = fn jloop_n67651, l_index ->
+          if (l_index < l_size) do
+            l_moduleName = JR.call(JR.get(this, :vector), :jm_get, [l_index])
+            JR.call(JR.get(this, :defaultListModel), :jm_addElement, [l_moduleName])
+            jloop_n67651.(jloop_n67651, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67651.(jloop_n67651, 0))
+    end)
+  end
+
+
+  def jm_getListModel(this) do
+    _ = this
+    JR.get(this, :defaultListModel)
+  end
+
+
+  def jm_add(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :vector), :jm_add, [p_string])
+    end)
+  end
+
+
+  def jm_remove(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :vector), :jm_remove, [p_string])
+    end)
+  end
+end
+
 

@@ -1,78 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.os
-% import org.allbinary.logic.system.os.android.AndroidOperatingSystemFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os
 
--module('OperatingSystemFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OperatingSystemFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'OperatingSystemFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, genericOperatingSystem}, get({'NoOperatingSystem', 'NO_OPERATING_SYSTEM'})),
-    put({This, hasDetected}, false),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(OperatingSystemFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :genericOperatingSystem, nil)
+    JR.put(this, :hasDetected, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :genericOperatingSystem, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM())
+        JR.put(this, :hasDetected, false)
+    nil
+  end
 
 
-getInstance() ->
-        get({'OperatingSystemFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    OperatingSystemFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getOperatingSystemInstance(This) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        try
-            SystemProperties = 'SystemProperties':getInstance(),
-            OsName = (get({SystemProperties, '$class'})):getName(SystemProperties),
-            case (not get({This, hasDetected})) of
-                true ->
-                put({This, hasDetected}, true),
-                case (allbinary_java:index_of(OsName, get({'OperatingSystems':getInstance(), 'ANDROID'})) >= 0) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Found a Android OS", This, get({CommonStrings, 'GET_INSTANCE'})),
-                    put({This, genericOperatingSystem}, (fun(Target_N66650) -> (get({Target_N66650, '$class'})):getOperatingSystemInstance(Target_N66650) end)('AndroidOperatingSystemFactory':getInstance())),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66699) -> (get({Target_N66699, '$class'})):toString(Target_N66699) end)((fun(Target_N66706) -> (get({Target_N66706, '$class'})):append(Target_N66706, (get({get({This, genericOperatingSystem}), '$class'})):toString(get({This, genericOperatingSystem}))) end)((fun(Target_N66713) -> (get({Target_N66713, '$class'})):append(Target_N66713, "Operating System Info: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'}));
-                    false ->
-                    case (allbinary_java:index_of(OsName, get({'OperatingSystems':getInstance(), 'HARMONY'})) >= 0) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Found a Harmony OS", This, get({CommonStrings, 'GET_INSTANCE'})),
-                    put({This, genericOperatingSystem}, (fun(Target_N66435) -> (get({Target_N66435, '$class'})):getOperatingSystemInstance(Target_N66435) end)('AndroidOperatingSystemFactory':getInstance())),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N66484) -> (get({Target_N66484, '$class'})):toString(Target_N66484) end)((fun(Target_N66491) -> (get({Target_N66491, '$class'})):append(Target_N66491, (get({get({This, genericOperatingSystem}), '$class'})):toString(get({This, genericOperatingSystem}))) end)((fun(Target_N66498) -> (get({Target_N66498, '$class'})):append(Target_N66498, "Operating System Info: ") end)('StringMaker':new()))), This, get({CommonStrings, 'GET_INSTANCE'}));
-                    false ->
-                    erlang:error({'Exception', (fun(Target_N66304) -> (get({Target_N66304, '$class'})):toString(Target_N66304) end)((fun(Target_N66311) -> (get({Target_N66311, '$class'})):append(Target_N66311, OsName) end)((fun(Target_N66318) -> (get({Target_N66318, '$class'})):append(Target_N66318, "OS Not Supported: ") end)('StringMaker':new())))})
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getOperatingSystemInstance(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_commonStrings = CommonStrings.jm_getInstance()
+        try do
+            l_systemProperties = SystemProperties.jm_getInstance()
+            l_osName = JR.call(l_systemProperties, :jm_getName, [])
+            if !JR.get(this, :hasDetected) do
+                JR.put(this, :hasDetected, true)
+                if (JR.index_of(l_osName, JR.get(OperatingSystems.jm_getInstance(), :ANDROID)) >= 0) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Found a Android OS", this, JR.get(l_commonStrings, :GET_INSTANCE)])
+                    JR.rput(this, :genericOperatingSystem, JR.call(AndroidOperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []))
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Operating System Info: "]), :jm_append, [JR.call(JR.get(this, :genericOperatingSystem), :jm_toString, [])]), :jm_toString, []), this, JR.get(l_commonStrings, :GET_INSTANCE)])
+                else
+                    if (JR.index_of(l_osName, JR.get(OperatingSystems.jm_getInstance(), :HARMONY)) >= 0) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Found a Harmony OS", this, JR.get(l_commonStrings, :GET_INSTANCE)])
+                    JR.rput(this, :genericOperatingSystem, JR.call(AndroidOperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []))
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Operating System Info: "]), :jm_append, [JR.call(JR.get(this, :genericOperatingSystem), :jm_toString, [])]), :jm_toString, []), this, JR.get(l_commonStrings, :GET_INSTANCE)])
+                else
+                    throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["OS Not Supported: "]), :jm_append, [l_osName]), :jm_toString, []))})
                 end
-                end;
-                false -> ok
+                end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({This, genericOperatingSystem}, get({'NoOperatingSystem', 'NO_OPERATING_SYSTEM'})),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E)
-        end,
-        get({This, genericOperatingSystem}).
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.rput(this, :genericOperatingSystem, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM())
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+        throw({:jreturn, JR.get(this, :genericOperatingSystem)})
+    end)
+  end
+end
+
 

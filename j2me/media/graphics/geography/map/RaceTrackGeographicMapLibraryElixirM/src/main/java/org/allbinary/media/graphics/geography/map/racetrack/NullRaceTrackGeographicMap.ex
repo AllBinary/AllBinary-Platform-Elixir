@@ -16,6 +16,7 @@
 defmodule NullRaceTrackGeographicMap do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [RaceTrackGeographicMapInterface]
   def jstatic_method?(_, _), do: false
@@ -25,8 +26,18 @@ defmodule NullRaceTrackGeographicMap do
   def jparam_type(:jm_setRaceTrackData), do: RaceTrackData
   def jparam_type(_), do: nil
 
-def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, fn -> NullRaceTrackGeographicMap.jnew() end)
+def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, fn -> nil end)
   def jstatic_set_NULL_RACE_TRACK_GEOGRAPHIC_MAP(value), do: JR.static_put(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_RACE_TRACK_GEOGRAPHIC_MAP, fn -> jstatic_set_NULL_RACE_TRACK_GEOGRAPHIC_MAP(NullRaceTrackGeographicMap.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -55,8 +66,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getId(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -65,8 +75,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getName(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -75,8 +84,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -85,8 +93,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getAllBinaryTiledLayer(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -95,11 +102,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getCellPositionsAt(this, p_layer, p_currentCellPositionArray, p_cellPositionArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :currentCellPositionArray, p_currentCellPositionArray)
-      JR.lset(f, :cellPositionArray, p_cellPositionArray)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -108,10 +111,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getCellPositionAtXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -120,10 +120,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getCellPositionAtXYNoThrow(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -132,9 +129,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getCellTypeFromMapCellTypeInt(this, p_cellTypeId) when is_integer(p_cellTypeId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cellTypeId, p_cellTypeId)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -143,10 +138,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getCellTypeAtXY(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -155,9 +147,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getCellTypeAt(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -166,8 +156,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getGeographicMapCellPositionFactory(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -176,8 +165,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getGeographicMapCellPositionFactoryInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -186,8 +174,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getForegroundBasicColor(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -196,8 +183,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getBackgroundBasicColor(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -206,8 +192,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getRaceTrackInfo(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -216,9 +201,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_setRaceTrackInfo(this, p_aRaceTrackInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aRaceTrackInfo, p_aRaceTrackInfo)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -227,8 +210,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_getRaceTrackData(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -237,9 +219,7 @@ def jstatic_NULL_RACE_TRACK_GEOGRAPHIC_MAP(), do: JR.static_get(__MODULE__, :NUL
   def jm_setRaceTrackData(this, p_raceTrackData) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :raceTrackData, p_raceTrackData)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

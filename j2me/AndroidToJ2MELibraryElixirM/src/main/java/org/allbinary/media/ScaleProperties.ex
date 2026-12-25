@@ -1,46 +1,81 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonLabels
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media
 
--module('ScaleProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ScaleProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ScaleProperties':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, scaleX}, 0.0),
-    put({This, scaleY}, 0.0),
-    put({This, scaleWidth}, 0),
-    put({This, scaleHeight}, 0),
-    put({This, shouldScale}, false),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ScaleProperties.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :scaleX, 0.0)
+    JR.put(this, :scaleY, 0.0)
+    JR.put(this, :scaleWidth, 0)
+    JR.put(this, :scaleHeight, 0)
+    JR.put(this, :shouldScale, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-toString(This) ->
-        (fun(Target_N65832) -> (get({Target_N65832, '$class'})):toString(Target_N65832) end)((fun(Target_N65839) -> (get({Target_N65839, '$class'})):appendint(Target_N65839, get({This, scaleHeight})) end)((fun(Target_N65846) -> (get({Target_N65846, '$class'})):append(Target_N65846, "scaleHeight: ") end)((fun(Target_N65853) -> (get({Target_N65853, '$class'})):appendint(Target_N65853, get({This, scaleWidth})) end)((fun(Target_N65860) -> (get({Target_N65860, '$class'})):append(Target_N65860, "scaleWidth: ") end)((fun(Target_N65867) -> (get({Target_N65867, '$class'})):appendfloat(Target_N65867, get({This, scaleY})) end)((fun(Target_N65874) -> (get({Target_N65874, '$class'})):append(Target_N65874, "scaleY: ") end)((fun(Target_N65881) -> (get({Target_N65881, '$class'})):appendfloat(Target_N65881, get({This, scaleX})) end)((fun(Target_N65888) -> (get({Target_N65888, '$class'})):append(Target_N65888, "scaleX: ") end)((fun(Target_N65895) -> (get({Target_N65895, '$class'})):appendboolean(Target_N65895, get({This, shouldScale})) end)((fun(Target_N65902) -> (get({Target_N65902, '$class'})):append(Target_N65902, get({'CommonLabels':getInstance(), 'COLON_SEP'})) end)('StringMaker':new()))))))))))).
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)]), :jm_appendboolean, [JR.get(this, :shouldScale)]), :jm_append, ["scaleX: "]), :jm_appendfloat, [JR.get(this, :scaleX)]), :jm_append, ["scaleY: "]), :jm_appendfloat, [JR.get(this, :scaleY)]), :jm_append, ["scaleWidth: "]), :jm_appendint, [JR.get(this, :scaleWidth)]), :jm_append, ["scaleHeight: "]), :jm_appendint, [JR.get(this, :scaleHeight)]), :jm_toString, [])})
+    end)
+  end
+end
+
 

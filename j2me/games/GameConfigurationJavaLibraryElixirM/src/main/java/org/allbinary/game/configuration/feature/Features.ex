@@ -16,6 +16,7 @@
 defmodule Features do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -29,8 +30,18 @@ defmodule Features do
   def jparam_type(:jm_toggle), do: Feature
   def jparam_type(_), do: nil
 
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -45,8 +56,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
     nil
@@ -55,6 +66,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
 
   def jm_getInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (Features.jstatic_SINGLETON() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             Features.jstatic_set_SINGLETON(Features.jnew())
@@ -76,8 +88,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :list, BasicArrayListD.jnew())
-        JR.put(this, :defaultList, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :defaultList, BasicArrayListD.jnew())
         __MODULE__.jm_init(this)
     end)
   end
@@ -162,9 +174,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> JR.get(
             JR.call(this, :jm_addDefault, [JR.get(MainFeatureFactory.jm_getInstance(), :FULL_SCREEN)])
             JR.call(this, :jm_addDefault, [JR.get(MainFeatureFactory.jm_getInstance(), :LOAD_ONDEMAND)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

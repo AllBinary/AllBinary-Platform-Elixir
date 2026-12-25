@@ -1,27 +1,28 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors
-% import javax.swing.tree.MutableTreeNode
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.input.automation.actions.script.ProfileActionScriptItemInterface
-% import org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors
 
--module('ProfileActionScriptProcessorInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule ProfileActionScriptProcessorInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CustomTreeNodeInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CustomTreeNodeInterface, DomNodeInterface, MutableTreeNode, ProfileActionScriptItemInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+end
 
 

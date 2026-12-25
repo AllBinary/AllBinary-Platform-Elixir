@@ -1,53 +1,85 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.security.licensing.registration
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.canvas.SpecialMessageUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing.registration
 
--module('LicenseRegistrationUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule LicenseRegistrationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_process, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-process(AbeClientInformation, RegistrationId) when (is_list(RegistrationId) orelse RegistrationId =:= undefined) ->
-        try
-            CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':put(lists:concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), "License Registration"]), "LicenseRegistrationUtil", get({CommonStrings, 'PROCESS'})),
-            RegistrationConfiguration = 'RegistrationConfiguration':getInstance(),
-            (get({RegistrationConfiguration, '$class'})):setRegistrationCode(RegistrationConfiguration, RegistrationId),
-            (get({RegistrationConfiguration, '$class'})):write(RegistrationConfiguration),
-            Hashtable = (get({AbeClientInformation, '$class'})):toHashtable(AbeClientInformation),
-            (get({Hashtable, '$class'})):put(Hashtable, get({'RegistrationConfiguration':getInstance(), 'NAME'}), RegistrationId),
-            (get({Hashtable, '$class'})):put(Hashtable, "message", (fun(Target_N66186) -> (get({Target_N66186, '$class'})):get(Target_N66186) end)('SpecialMessageUtil':getInstance())),
-            (fun(Target_N66216) -> (get({Target_N66216, '$class'})):get(Target_N66216, Hashtable) end)('XmlRpcRemoteLicenseRegistrationClient':new(AbeClientInformation))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", E)
-        end.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_process(p_abeClientInformation, p_registrationId) when (is_binary(p_registrationId) or is_nil(p_registrationId)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        try do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_put(JR.str(JR.get(CommonLabels.jm_getInstance(), :START_LABEL)) <> "License Registration", "LicenseRegistrationUtil", JR.get(l_commonStrings, :PROCESS))
+            l_registrationConfiguration = RegistrationConfiguration.jm_getInstance()
+            JR.call(l_registrationConfiguration, :jm_setRegistrationCode, [p_registrationId])
+            JR.call(l_registrationConfiguration, :jm_write, [])
+            l_hashtable = JR.call(p_abeClientInformation, :jm_toHashtable, [])
+            JR.call(l_hashtable, :jm_put, [JR.get(RegistrationConfiguration.jm_getInstance(), :NAME), p_registrationId])
+            JR.call(l_hashtable, :jm_put, ["message", JR.call(SpecialMessageUtil.jm_getInstance(), :jm_get, [])])
+            JR.call(XmlRpcRemoteLicenseRegistrationClient.jnew(p_abeClientInformation), :jm_get, [l_hashtable])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            PreLogUtil.jm_putOE("License Registration Exception", "LicenseRegistrationUtil", "License Registration", JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

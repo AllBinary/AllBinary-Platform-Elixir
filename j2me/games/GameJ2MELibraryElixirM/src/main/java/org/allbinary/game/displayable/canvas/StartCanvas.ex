@@ -16,6 +16,7 @@
 defmodule StartCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RunnableCanvas
   def jinterfaces(), do: [GameCanvasRunnableInterface, GameMenuListener, DisplayChangeEventListener]
   def jstatic_method?(_, _), do: false
@@ -36,9 +37,9 @@ defmodule StartCanvas do
   def jparam_type(:jm_setBasicGameDemoPaintable), do: StatePaintable
   def jparam_type(_), do: nil
 
-def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
+def jstatic_id(), do: 0
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
-def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn -> "Bot Game Statistics: " end)
+def jstatic_BOT_GAME_STATS(), do: "Bot Game Statistics: "
   def jstatic_set_BOT_GAME_STATS(value), do: JR.static_put(__MODULE__, :BOT_GAME_STATS, value)
 
   def jdefaults(this) do
@@ -84,40 +85,40 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.put(this, :features, Features.jm_getInstance())
-        JR.put(this, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
-        JR.put(this, :myCommandsFactory, MyCommandsFactory.jm_getInstance())
-        JR.put(this, :gameAdStateFactory, GameAdStateFactory.jm_getInstance())
-        JR.put(this, :gameStateFactory, GameStateFactory.jm_getInstance())
-        JR.put(this, :gameInputStrings, GameInputStrings.jm_getInstance())
-        JR.put(this, :formUtil, FormUtil.jm_getInstance())
-        JR.put(this, :basicGameDemoPaintable, StatePaintableFactory.jm_getInstance())
-        JR.put(this, :specialAnimationInterface, SpecialAnimation.jm_getInstance())
-        JR.put(this, :paintedSpecialAnimationInterface, SpecialAnimation.jm_getInstance())
-        JR.put(this, :fullScreenUtil, FullScreenUtil.jm_getInstance())
-        JR.put(this, :highScoresHelper, HighScoresHelper.jnew())
-        JR.put(this, :realHighScoresPaintable, HighScoresPaintable.jnew())
-        JR.put(this, :highScoresPaintable, NullPaintable.jm_getInstance())
+        JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.rput(this, :features, Features.jm_getInstance())
+        JR.rput(this, :openGLFeatureFactory, OpenGLFeatureFactory.jm_getInstance())
+        JR.rput(this, :myCommandsFactory, MyCommandsFactory.jm_getInstance())
+        JR.rput(this, :gameAdStateFactory, GameAdStateFactory.jm_getInstance())
+        JR.rput(this, :gameStateFactory, GameStateFactory.jm_getInstance())
+        JR.rput(this, :gameInputStrings, GameInputStrings.jm_getInstance())
+        JR.rput(this, :formUtil, FormUtil.jm_getInstance())
+        JR.rput(this, :basicGameDemoPaintable, StatePaintableFactory.jm_getInstance())
+        JR.rput(this, :specialAnimationInterface, SpecialAnimation.jm_getInstance())
+        JR.rput(this, :paintedSpecialAnimationInterface, SpecialAnimation.jm_getInstance())
+        JR.rput(this, :fullScreenUtil, FullScreenUtil.jm_getInstance())
+        JR.rput(this, :highScoresHelper, HighScoresHelper.jnew())
+        JR.rput(this, :realHighScoresPaintable, HighScoresPaintable.jnew())
+        JR.rput(this, :highScoresPaintable, NullPaintable.jm_getInstance())
         JR.put(this, :state, 0)
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(6000))
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(6000))
         
-        JR.put(this, :menuInputProcessor, NoMenuInputProcessor.jm_getInstance())
-        JR.put(this, :menuForm, ScrollSelectionForm.jm_getNullScrollSelectionForm())
+        JR.rput(this, :menuInputProcessor, NoMenuInputProcessor.jm_getInstance())
+        JR.rput(this, :menuForm, ScrollSelectionForm.jm_getNullScrollSelectionForm())
         
         
-        JR.put(this, :defaultPaintableInterface, NullPaintable.jm_getInstance())
-        JR.put(this, :paintableInterface, NullPaintable.jm_getInstance())
+        JR.rput(this, :defaultPaintableInterface, NullPaintable.jm_getInstance())
+        JR.rput(this, :paintableInterface, NullPaintable.jm_getInstance())
         
         JR.put(this, :tempWait, JR.get(NullWaitGameRunnable.jm_getInstance(), :WAIT))
-        JR.put(this, :inputToGameKeyMapping, JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, []))
-        JR.put(this, :gameRunnable, NullWaitGameRunnable.jm_getInstance())
-        JR.put(this, :progressPaintable, ProgressCanvasFactory.jm_getLazyInstance())
+        JR.rput(this, :inputToGameKeyMapping, JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, []))
+        JR.rput(this, :gameRunnable, NullWaitGameRunnable.jm_getInstance())
+        JR.rput(this, :progressPaintable, ProgressCanvasFactory.jm_getLazyInstance())
         JR.put(this, :isSingleKeyRepeatableProcessing, JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_REPEAT_PRESS)]))
-        JR.put(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
-        JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
-        JR.put(this, :SET_STATE, "setState")
-        JR.put(this, :baseGameStatistics, GameStatisticsFactory.jm_getInstance())
+        JR.rput(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
+        JR.rput(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        JR.rput(this, :SET_STATE, "setState")
+        JR.rput(this, :baseGameStatistics, GameStatisticsFactory.jm_getInstance())
     nil
   end
 
@@ -135,11 +136,11 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         RunnableCanvas.jinit(this, p_commandListener, JR.get(CurrentDisplayableFactory.jm_getInstance(), :DEFAULT_CHILD_NAME_LIST), true)
         StartCanvas.jinitfields(this)
         JR.call(this, :jm_setWait, [JR.get(NullWaitGameRunnable.jm_getInstance(), :WAIT)])
-        JR.put(this, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
+        JR.rput(this, :gameInitializationInterfaceFactoryInterface, p_gameInitializationInterfaceFactoryInterface)
         JR.call(GameInitializationUtil.jm_getInstance(), :jm_initDemo, [p_abeClientInformation, this, p_gameInitializationInterfaceFactoryInterface])
         JR.call(ResizableListenerHandler.jm_getInstance(), :jm_fireEvent, [false])
-        JR.put(this, :overlayPaintable, p_overlayPaintable)
-        JR.put(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
+        JR.rput(this, :overlayPaintable, p_overlayPaintable)
+        JR.rput(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
         JR.call(this, :jm_setDefaultPaintableInterface, [p_paintable])
         JR.call(this, :jm_setPaintableInterface, [JR.call(this, :jm_getDefaultPaintableInterface, [])])
         if p_isContinue do
@@ -176,9 +177,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
             end
             JR.call(JR.get(this, :overlayPaintable), :jm_init, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :canvasStrings), :ON_DISPLAY_CHANGE_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -216,9 +222,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
                 end
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 nil
+                        true -> throw({:jexception, jexception})
+                    end
             end
             JR.call(l_commandList, :jm_add, [JR.get(l_gameCommandsFactory, :DISPLAY_ABOUT)])
             JR.lset(f, :commandArray, JR.call(l_commandList, :jm_toArray, []))
@@ -235,13 +246,13 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         JR.call(this, :jm_removeAllCommands, [])
         l_commandArray = JR.call(this, :jm_getCustomCommands, [])
         l_size = JR.alength(l_commandArray)
-        (jloop_n72058 = fn jloop_n72058, l_index ->
+        (jloop_n100787 = fn jloop_n100787, l_index ->
           if (l_index < l_size) do
             JR.call(this, :jm_addCommand, [JR.aget(l_commandArray, l_index)])
-            jloop_n72058.(jloop_n72058, JR.int32(l_index + 1))
+            jloop_n100787.(jloop_n100787, JR.int32(l_index + 1))
           end
         end
-        jloop_n72058.(jloop_n72058, 0))
+        jloop_n100787.(jloop_n100787, 0))
         CustomGameMenuUtil.jm_add(this)
         JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
@@ -393,9 +404,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["Key Event Error", this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -417,9 +433,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["Key Event Error", this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -578,15 +599,15 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
         PreLogUtil.jm_put(JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_createInstance, [JR.get(this, :state)]), :jm_toString, []), this, JR.get(this, :SET_STATE))
         JR.call(JR.call(this, :jm_getBasicGameDemoPaintable, []), :jm_setState, [JR.get(this, :state)])
         if (JR.get(this, :state) == 0) do
-            JR.put(this, :highScoresPaintable, NullPaintable.jm_getInstance())
-            JR.put(this, :paintedSpecialAnimationInterface, JR.call(this, :jm_getSpecialAnimationInterface, []))
+            JR.rput(this, :highScoresPaintable, NullPaintable.jm_getInstance())
+            JR.rput(this, :paintedSpecialAnimationInterface, JR.call(this, :jm_getSpecialAnimationInterface, []))
             JR.call(JR.call(this, :jm_getSpecialAnimationInterface, []), :jm_reset, [])
         else
             if (JR.get(this, :state) == 1) do
-            JR.put(this, :paintedSpecialAnimationInterface, SpecialAnimation.jm_getInstance())
+            JR.rput(this, :paintedSpecialAnimationInterface, SpecialAnimation.jm_getInstance())
         else
             if (JR.get(this, :state) == 2) do
-            JR.put(this, :highScoresPaintable, JR.call(this, :jm_getRealHighScoresPaintable, []))
+            JR.rput(this, :highScoresPaintable, JR.call(this, :jm_getRealHighScoresPaintable, []))
         end
         end
         end
@@ -631,7 +652,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :highScoresPaintable, NullPaintable.jm_getInstance())
+        JR.rput(this, :highScoresPaintable, NullPaintable.jm_getInstance())
         l_randomLevel = JR.call(this, :jm_getNextRandom, [])
     end)
   end
@@ -726,9 +747,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
                 JR.call(this, :jm_end, [])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
     end)
@@ -748,9 +774,14 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
                 JR.call(this, :jm_end, [])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :SET_RUNNING), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -828,7 +859,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
       _ = this
       _ = nil
         JR.call(p_specialAnimationInterface, :jm_setFrame, [0])
-        JR.put(this, :specialAnimationInterface, p_specialAnimationInterface)
+        JR.rput(this, :specialAnimationInterface, p_specialAnimationInterface)
     end)
   end
 
@@ -843,7 +874,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :paintableInterface, p_paintableInterface)
+        JR.rput(this, :paintableInterface, p_paintableInterface)
     end)
   end
 
@@ -858,7 +889,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :defaultPaintableInterface, p_defaultPaintableInterface)
+        JR.rput(this, :defaultPaintableInterface, p_defaultPaintableInterface)
     end)
   end
 
@@ -879,7 +910,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :menuInputProcessor, p_menuInputProcessor)
+        JR.rput(this, :menuInputProcessor, p_menuInputProcessor)
     end)
   end
 
@@ -900,7 +931,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :menuForm, p_menuForm)
+        JR.rput(this, :menuForm, p_menuForm)
     end)
   end
 
@@ -921,7 +952,7 @@ def jstatic_BOT_GAME_STATS(), do: JR.static_get(__MODULE__, :BOT_GAME_STATS, fn 
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicGameDemoPaintable, p_basicGameDemoPaintable)
+        JR.rput(this, :basicGameDemoPaintable, p_basicGameDemoPaintable)
     end)
   end
 

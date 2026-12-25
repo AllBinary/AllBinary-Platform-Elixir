@@ -16,6 +16,7 @@
 defmodule AllBinarySpriteRotationAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseImageAnimationFactory
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(:jm_createWHDY, 4), do: true
@@ -40,7 +41,7 @@ defmodule AllBinarySpriteRotationAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
+        JR.rput(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
     nil
   end
 
@@ -132,8 +133,8 @@ defmodule AllBinarySpriteRotationAnimationFactory do
       _ = this
       _ = nil
         JR.call(this, :jm_init, [p_dx, p_dy])
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), JR.divide(-JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 5)))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy), JR.divide(-JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), 5)))
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.int32(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) + div(JR.int32(-JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width)), 5)))
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, JR.int32(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy) + div(JR.int32(-JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height)), 5)))
     end)
   end
 

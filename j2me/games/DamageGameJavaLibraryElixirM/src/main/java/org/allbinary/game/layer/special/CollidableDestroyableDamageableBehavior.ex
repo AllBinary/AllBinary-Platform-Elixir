@@ -16,6 +16,7 @@
 defmodule CollidableDestroyableDamageableBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CollidableBaseBehavior
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule CollidableDestroyableDamageableBehavior do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :damageUtil, DamageUtil.jm_getInstance())
+        JR.rput(this, :damageUtil, DamageUtil.jm_getInstance())
     nil
   end
 

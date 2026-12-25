@@ -1,49 +1,81 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category
 
--module('CategoriesView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule CategoriesView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, categoryInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(CategoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :categoryInterface, nil)
+    nil
+  end
 
-'$init'(This, CategoryInterface) ->
-    init_fields(This),
-        put({This, categoryInterface}, CategoryInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (fun(Target_N65798) -> (get({Target_N65798, '$class'})):toXmlNode(Target_N65798, Document) end)('CategoryView':new(get({This, categoryInterface}))),
-        ChildArray = (fun(Target_N65870) -> (get({Target_N65870, '$class'})):toArray(Target_N65870) end)((get({get({This, categoryInterface}), '$class'})):getChildNodes(get({This, categoryInterface}))),
-        Size = array:size(ChildArray),
-        lists:foreach(fun(I) ->
-            ChildCategoryInterface = array:get(I, ChildArray),
-            ChildCategoryNode = (fun(Target_N66035) -> (get({Target_N66035, '$class'})):toXmlNode(Target_N66035, Document) end)('CategoriesView':new(ChildCategoryInterface)),
-            (get({Node, '$class'})):appendChild(Node, ChildCategoryNode)
-        end, lists:seq(0, Size - 1)),
-        Node.
+
+  def jnew(p_categoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryInterface)
+    this
+  end
+
+  def jinit(this, p_categoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :categoryInterface, p_categoryInterface)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(CategoryView.jnew(JR.get(this, :categoryInterface)), :jm_toXmlNode, [p_document])
+        l_childArray = JR.call(JR.call(JR.get(this, :categoryInterface), :jm_getChildNodes, []), :jm_toArray, [])
+        l_size = JR.alength(l_childArray)
+        (jloop_n69019 = fn jloop_n69019, l_i ->
+          if (l_i < l_size) do
+            l_childCategoryInterface = JR.aget(l_childArray, l_i)
+            l_childCategoryNode = JR.call(CategoriesView.jnew(l_childCategoryInterface), :jm_toXmlNode, [p_document])
+            JR.call(l_node, :jm_appendChild, [l_childCategoryNode])
+            jloop_n69019.(jloop_n69019, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n69019.(jloop_n69019, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

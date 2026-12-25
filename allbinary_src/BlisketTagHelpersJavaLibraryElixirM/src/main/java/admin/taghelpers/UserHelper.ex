@@ -1,222 +1,296 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.installer.Portion
-% import org.allbinary.business.user.NewUserFactory
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.business.user.username.UserName
-% import org.allbinary.data.tables.user.UserEntityFactory
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlTableUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('UserHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule UserHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Table', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Table
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashMap}, undefined),
-    put({This, pageContext}, undefined),
-    put({This, request}, undefined),
-    put({This, path}, undefined),
-    put({This, portion}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :hashMap, nil)
+    JR.put(this, :pageContext, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :path, nil)
+    JR.put(this, :portion, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'Table':'$init'(This),
-    init_fields(This),
-        put({This, hashMap}, HashMap),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        put({This, path}, ((get({get({'UserHelper', 'URLGLOBALS'}), '$class'})):getMainPath(get({'UserHelper', 'URLGLOBALS'})) + get({(get({get({'UserHelper', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'UserHelper', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'}))),
-        put({This, portion}, 'Portion':new(HashMap)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+    nil
+  end
 
-delete(This) ->
-        try
-            RequestHashMap = (fun(Target_N66673) -> (get({Target_N66673, '$class'})):toHashMap(Target_N66673) end)('RequestParams':new(get({This, request}))),
-            UserName = 'UserName':new(RequestHashMap),
-            (fun(Target_N66776) -> (get({Target_N66776, '$class'})):deleteWhere(Target_N66776, get({'UserData', 'USERNAME'}), (get({UserName, '$class'})):get(UserName)) end)('UserEntityFactory':getInstance()),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Successfully Removed the user with "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'UserData', 'USERNAME'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "="),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({UserName, '$class'})):get(UserName)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " from to the user table"),
-            Success = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat([lists:concat(["Failed to remove user with ", get({'UserData', 'USERNAME'})]), " from User table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-% throws Exception
-insert(This) ->
-        try
-            UserInterface = 'NewUserFactory':getInstance(get({This, request}), get({This, hashMap})),
-            Enable = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), get({'EntryData':getInstance(), 'ENABLE'})),
-            case (not (fun(Target_N67844) -> (get({Target_N67844, '$class'})):isEmpty(Target_N67844, Enable) end)('StringValidationUtil':getInstance())) of
-                true ->
-                (get({UserInterface, '$class'})):setEnable(UserInterface, Enable);
-                false -> ok
-            end,
-            Values = (get({UserInterface, '$class'})):toVector(UserInterface),
-            (fun(Target_N67965) -> (get({Target_N67965, '$class'})):insert(Target_N67965, Values) end)('UserEntityFactory':getInstance()),
-            Success = "New User Successfully added to the Users Table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "add()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to add User",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "add()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-update(This) ->
-        try
-            User = 'NewUserFactory':getInstance(get({This, request}), get({This, hashMap})),
-            Values = (get({User, '$class'})):toHashMap(User),
-            (fun(Target_N68730) -> (get({Target_N68730, '$class'})):update(Target_N68730, (get({User, '$class'})):getUserName(User), Values) end)('UserEntityFactory':getInstance()),
-            Success = "New User Successfully added to the Users Table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to add User",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Table.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :hashMap, p_hashMap)
+        JR.rput(this, :pageContext, p_pageContext)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        JR.rput(this, :path, JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)))
+        JR.rput(this, :portion, Portion.jnew(p_hashMap))
+    end)
+  end
 
-drop(This) ->
-        try
-            Success = (fun(Target_N69400) -> (get({Target_N69400, '$class'})):dropTable(Target_N69400) end)('UserEntityFactory':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, get({get({This, commonStrings}), 'DROP'}));
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to drop user table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'DROP'}), E);
-                false -> ok
-            end,
-            Error
-        end.
 
-create(This) ->
-        try
-            Success = (fun(Target_N70057) -> (get({Target_N70057, '$class'})):createTable(Target_N70057) end)('UserEntityFactory':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "create()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to create user table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_requestHashMap = JR.call(RequestParams.jnew(JR.get(this, :request)), :jm_toHashMap, [])
+            l_userName = UserName.jnew(l_requestHashMap)
+            JR.call(UserEntityFactory.jm_getInstance(), :jm_deleteWhere, [UserData.jstatic_USERNAME(), JR.call(l_userName, :jm_get, [])])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Successfully Removed the user with "])
+            JR.call(l_stringBuffer, :jm_append, [UserData.jstatic_USERNAME()])
+            JR.call(l_stringBuffer, :jm_append, ["="])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_userName, :jm_get, [])])
+            JR.call(l_stringBuffer, :jm_append, [" from to the user table"])
+            l_success = JR.call(l_stringBuffer, :jm_toString, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "delete()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to remove user with " <> JR.str(UserData.jstatic_USERNAME()) <> " from User table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-restore(This) ->
-        try
-            Success = "Restore Successful",
-            Result = (fun(Target_N70729) -> (get({Target_N70729, '$class'})):restoreTable(Target_N70729, 'UserEntityFactory':getInstance(), get({This, portion})) end)('AbSqlTableUtil':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "restore()");
-                false -> ok
-            end,
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to restore backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "restore()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-backup(This) ->
-        try
-            Success = "Restore Successful",
-            Result = (fun(Target_N71431) -> (get({Target_N71431, '$class'})):backupTable(Target_N71431, 'UserEntityFactory':getInstance()) end)('AbSqlTableUtil':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "backup()");
-                false -> ok
-            end,
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to make backup",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "backup()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_insert(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_userInterface = NewUserFactory.jm_getInstance(JR.get(this, :request), JR.get(this, :hashMap))
+            l_enable = JR.call(JR.get(this, :hashMap), :jm_get, [JR.get(EntryData.jm_getInstance(), :ENABLE)])
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_enable]) do
+                JR.call(l_userInterface, :jm_setEnable, [l_enable])
+            end
+            l_values = JR.call(l_userInterface, :jm_toVector, [])
+            JR.call(UserEntityFactory.jm_getInstance(), :jm_insert, [l_values])
+            l_success = "New User Successfully added to the Users Table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "add()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to add User"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "add()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_user = NewUserFactory.jm_getInstance(JR.get(this, :request), JR.get(this, :hashMap))
+            l_values = JR.call(l_user, :jm_toHashMap, [])
+            JR.call(UserEntityFactory.jm_getInstance(), :jm_update, [JR.call(l_user, :jm_getUserName, []), l_values])
+            l_success = "New User Successfully added to the Users Table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "update()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to add User"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "update()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_drop(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = JR.call(UserEntityFactory.jm_getInstance(), :jm_dropTable, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, JR.get(JR.get(this, :commonStrings), :DROP)])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to drop user table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :DROP), JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_create(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = JR.call(UserEntityFactory.jm_getInstance(), :jm_createTable, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "create()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to create user table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "create()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_restore(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Restore Successful"
+            l_result = JR.call(AbSqlTableUtil.jm_getInstance(), :jm_restoreTable, [UserEntityFactory.jm_getInstance(), JR.get(this, :portion)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "restore()"])
+            end
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to restore backup"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "restore()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_backup(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Restore Successful"
+            l_result = JR.call(AbSqlTableUtil.jm_getInstance(), :jm_backupTable, [UserEntityFactory.jm_getInstance()])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "backup()"])
+            end
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to make backup"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "backup()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

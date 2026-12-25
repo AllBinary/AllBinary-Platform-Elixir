@@ -45,7 +45,9 @@ find "$all_dir" -type f ! -name '*.ex' -delete
 # dependency class.
 declare -A module_files
 while IFS= read -r file; do
-    key="$(basename "$file" | tr '[:upper:]' '[:lower:]')"
+    # bash builtins only (no basename/tr process per file): the file name, lower case
+    key="${file##*/}"
+    key="${key,,}"
     if [ -n "${module_files[$key]:-}" ]; then
         rm -f "$file"
     else

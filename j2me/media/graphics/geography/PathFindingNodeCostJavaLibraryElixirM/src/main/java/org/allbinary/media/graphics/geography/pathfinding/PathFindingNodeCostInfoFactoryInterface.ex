@@ -16,6 +16,7 @@
 defmodule PathFindingNodeCostInfoFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathFindingNodeCostInfoFactoryBaseInterface]
   def jstatic_method?(_, _), do: false
@@ -29,10 +30,6 @@ defmodule PathFindingNodeCostInfoFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-      JR.lset(f, :costFromStart, p_costFromStart)
-      JR.lset(f, :costToEnd, p_costToEnd)
       throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
     end)
   end
@@ -43,8 +40,6 @@ defmodule PathFindingNodeCostInfoFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "getInstance")})
     end)
   end
@@ -55,8 +50,6 @@ defmodule PathFindingNodeCostInfoFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "getTotalCost")})
     end)
   end

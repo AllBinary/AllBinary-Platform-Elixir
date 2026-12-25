@@ -16,6 +16,7 @@
 defmodule BasicGravityConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicConstantVelocityMovement
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule BasicGravityConstantVelocityMovement do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gravityUtil, GravityUtil.jm_getInstance())
+        JR.rput(this, :gravityUtil, GravityUtil.jm_getInstance())
     nil
   end
 

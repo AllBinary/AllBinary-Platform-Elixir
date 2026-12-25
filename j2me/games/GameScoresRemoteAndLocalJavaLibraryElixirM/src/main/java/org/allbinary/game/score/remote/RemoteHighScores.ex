@@ -1,127 +1,194 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.game.score.remote
-% import java.util.Enumeration
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.game.GameInfo
-% import org.allbinary.game.score.HighScore
-% import org.allbinary.game.score.HighScores
-% import org.allbinary.game.score.RemoteErrorHighScoresSingletonFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.SoftwareInformation
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.EnumerationUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.game.score.remote
 
--module('RemoteHighScores').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RemoteHighScores do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HighScores', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HighScores
+  def jstatic_method?(:jm_getInstance, 6), do: true
+  def jstatic_method?(:jm_getInstancePreload, 7), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, hashTable}, (fun(Target_N66142) -> (get({Target_N66142, '$class'})):createHashtable(Target_N66142) end)('StdUtil':getInstance())),
-    ok.
+  def jparam_type(:jm_addHighScore), do: HighScore
+  def jparam_type(:jm_update), do: ABHashtable
+  def jparam_type(:jm_setAscending), do: J.Boolean
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, enumerationUtil}, 'EnumerationUtil':getInstance()),
-    put({This, abeClientInformation}, undefined),
-    put({This, softwareInformation}, undefined),
-    put({This, ascending}, undefined),
-    put({This, 'ASCENDING'}, "ASCENDING"),
-    ok.
+def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> nil end)
+  def jstatic_set_hashTable(value), do: JR.static_put(__MODULE__, :hashTable, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :hashTable, fn -> jstatic_set_hashTable(JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :enumerationUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :softwareInformation, nil)
+    JR.put(this, :ascending, nil)
+    JR.put(this, :ASCENDING, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
+        
+        
+        
+        JR.rput(this, :ASCENDING, "ASCENDING")
+    nil
+  end
 
 
-new(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, Ascending, Preload) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined), is_boolean(Preload) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, Ascending, Preload),
-    This.
+  def jnew(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload) when (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) and is_boolean(p_preload) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload)
+    this
+  end
 
-'$init'(This, AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, Ascending, Preload) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined), is_boolean(Preload) ->
-        'HighScores':'$init'(This, (get({GameInfo, '$class'})):toString(GameInfo), Heading, ColumnTwoHeading),
-        init_fields(This),
-        put({This, abeClientInformation}, AbeClientInformation),
-        put({This, softwareInformation}, SoftwareInformation),
-        (get({This, '$class'})):setAscending(This, Ascending),
-        case Preload of
-            true ->
-            (fun(Target_N66485) -> (get({Target_N66485, '$class'})):process(Target_N66485, This, get({This, abeClientInformation}), GameInfo) end)('RemoteHighScoresProcessorFactory':getInstance());
-            false -> ok
-        end.
+  def jinit(this, p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_ascending, p_preload) when (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) and is_boolean(p_preload) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HighScores.jinit(this, JR.call(p_gameInfo, :jm_toString, []), p_heading, p_columnTwoHeading)
+        RemoteHighScores.jinitfields(this)
+        JR.rput(this, :abeClientInformation, p_abeClientInformation)
+        JR.rput(this, :softwareInformation, p_softwareInformation)
+        __MODULE__.jm_setAscending(this, p_ascending)
+        if p_preload do
+            JR.call(RemoteHighScoresProcessorFactory.jm_getInstance(), :jm_process, [this, JR.get(this, :abeClientInformation), p_gameInfo])
+        end
+    end)
+  end
 
-getInstance(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined) ->
-        'RemoteHighScores':getInstancePreload(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, true).
 
-getInstancePreload(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, Preload) when (is_list(Heading) orelse Heading =:= undefined), (is_list(ColumnTwoHeading) orelse ColumnTwoHeading =:= undefined), is_boolean(Preload) ->
-        LogUtil = 'LogUtil':getInstance(),
-        try
-            put({local, highScores}, (get({get({'RemoteHighScores', hashTable}), '$class'})):get(get({'RemoteHighScores', hashTable}), GameInfo)),
-            case (get({local, highScores}) =:= undefined) of
-                true ->
-                put({local, highScores}, 'RemoteHighScores':new(AbeClientInformation, SoftwareInformation, GameInfo, Heading, ColumnTwoHeading, IsAscending, Preload)),
-                (get({get({'RemoteHighScores', hashTable}), '$class'})):put(get({'RemoteHighScores', hashTable}), GameInfo, get({local, highScores}));
-                false -> ok
-            end,
-            get({local, highScores})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), 'RemoteErrorHighScoresSingletonFactory':getInstance(), get({CommonStrings, 'GET_INSTANCE'}), E),
-            'RemoteErrorHighScoresSingletonFactory':getInstance()
-        end.
+  def jm_getInstance(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_isAscending) when (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
+    JR.class_init(__MODULE__)
+    RemoteHighScores.jm_getInstancePreload(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_isAscending, true)
+  end
 
-addHighScore(This, NewHighScore) ->
-        (fun(Target_N67695) -> (get({Target_N67695, '$class'})):process(Target_N67695, This, get({This, abeClientInformation}), NewHighScore) end)('RemoteHighScoresSubmissionProcessorFactory':getInstance()).
+  def jm_getInstance(a1, a2, a3, a4, a5, a6), do: JR.scall(HighScores, :jm_getInstance, [a1, a2, a3, a4, a5, a6])
 
-update(This, Hashtable) ->
-        (fun(Target_N67804) -> (get({Target_N67804, '$class'})):clear(Target_N67804) end)((get({This, '$class'})):getList(This)),
-        Vector = (get({Hashtable, '$class'})):get(Hashtable, get({'RemoteHighScoresData':getInstance(), 'HIGH_SCORES'})),
-        case (Vector =/= undefined) of
-            true ->
-            Size = (get({Vector, '$class'})):size(Vector),
-            lists:foreach(fun(Index) ->
-                HighScoreVector = (get({Vector, '$class'})):get(Vector, Index),
-                DisplayName = (get({HighScoreVector, '$class'})):get(HighScoreVector, 0),
-                Score = (get({HighScoreVector, '$class'})):get(HighScoreVector, 1),
-                LongScore = list_to_integer(Score),
-                HighScore = 'HighScore':new((-1), DisplayName, undefined, LongScore),
-                (fun(Target_N68747) -> (get({Target_N68747, '$class'})):add(Target_N68747, HighScore) end)((get({This, '$class'})):getList(This))
-            end, lists:seq(0, Size - 1));
-            false ->
-            NEXT_ELEMENT = (fun(Target_N67967) -> (get({Target_N67967, '$class'})):toString(Target_N67967) end)((fun(Target_N67974) -> (get({Target_N67974, '$class'})):append(Target_N67974, "Element: ") end)((fun(Target_N67981) -> (get({Target_N67981, '$class'})):append(Target_N67981, get({'CommonLabels':getInstance(), 'NEXT'})) end)('StringMaker':new()))),
-            CommonStrings = 'CommonStrings':getInstance(),
-            Enumeration = (get({Hashtable, '$class'})):elements(Hashtable),
-            put({local, nextElement}, undefined),
-            (fun Loop() -> case (get({get({This, enumerationUtil}), '$class'})):hasMoreElements(get({This, enumerationUtil}), Enumeration) of true ->
-                put({local, nextElement}, (get({get({This, enumerationUtil}), '$class'})):nextElement(get({This, enumerationUtil}), Enumeration)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([NEXT_ELEMENT, get({local, nextElement})]), This, get({CommonStrings, 'PROCESS'})),
-                Loop();
-            false -> ok end end)()
-        end.
 
-setAscending(This, Ascending) ->
-        put({This, ascending}, Ascending).
+  def jm_getInstancePreload(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_isAscending, p_preload) when (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) and is_boolean(p_preload) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        l_logUtil = LogUtil.jm_getInstance()
+        try do
+            JR.lset(f, :highScores, JR.call(RemoteHighScores.jstatic_hashTable(), :jm_get, [p_gameInfo]))
+            if (JR.lget(f, :highScores) == nil) do
+                JR.lset(f, :highScores, RemoteHighScores.jnew(p_abeClientInformation, p_softwareInformation, p_gameInfo, p_heading, p_columnTwoHeading, p_isAscending, p_preload))
+                JR.call(RemoteHighScores.jstatic_hashTable(), :jm_put, [p_gameInfo, JR.lget(f, :highScores)])
+            end
+            throw({:jreturn, JR.lget(f, :highScores)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), RemoteErrorHighScoresSingletonFactory.jm_getInstance(), JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
+            throw({:jreturn, RemoteErrorHighScoresSingletonFactory.jm_getInstance()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getAscending(This) ->
-        get({This, ascending}).
+  def jm_getInstancePreload(a1, a2, a3, a4, a5, a6, a7), do: JR.scall(HighScores, :jm_getInstancePreload, [a1, a2, a3, a4, a5, a6, a7])
 
-getSoftwareInformation(This) ->
-        get({This, softwareInformation}).
+
+  def jm_addHighScore(this, p_newHighScore) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(RemoteHighScoresSubmissionProcessorFactory.jm_getInstance(), :jm_process, [this, JR.get(this, :abeClientInformation), p_newHighScore])
+    end)
+  end
+
+
+  def jm_update(this, p_hashtable) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.call(this, :jm_getList, []), :jm_clear, [])
+        l_vector = JR.call(p_hashtable, :jm_get, [JR.get(RemoteHighScoresData.jm_getInstance(), :HIGH_SCORES)])
+        if (l_vector != nil) do
+            l_size = JR.call(l_vector, :jm_size, [])
+            (jloop_n73025 = fn jloop_n73025, l_index ->
+              if (l_index < l_size) do
+                l_highScoreVector = JR.call(l_vector, :jm_get, [l_index])
+                l_displayName = JR.call(l_highScoreVector, :jm_get, [0])
+                l_score = JR.call(l_highScoreVector, :jm_get, [1])
+                l_longScore = JR.parse_integer(l_score, 10, 64)
+                l_highScore = HighScore.jnew(-1, l_displayName, nil, l_longScore)
+                JR.call(JR.call(this, :jm_getList, []), :jm_add, [l_highScore])
+                jloop_n73025.(jloop_n73025, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n73025.(jloop_n73025, 0))
+        else
+            l_NEXT_ELEMENT = JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :NEXT)]), :jm_append, ["Element: "]), :jm_toString, [])
+            l_commonStrings = CommonStrings.jm_getInstance()
+            l_enumeration = JR.call(p_hashtable, :jm_elements, [])
+            JR.lset(f, :nextElement, nil)
+            JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [l_enumeration]) end, fn ->
+                JR.lset(f, :nextElement, JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [l_enumeration]))
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(l_NEXT_ELEMENT) <> JR.str(JR.lget(f, :nextElement)), this, JR.get(l_commonStrings, :PROCESS)])
+            end)
+        end
+    end)
+  end
+
+
+  def jm_setAscending(this, p_ascending) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :ascending, p_ascending)
+    end)
+  end
+
+
+  def jm_getAscending(this) do
+    _ = this
+    JR.get(this, :ascending)
+  end
+
+
+  def jm_getSoftwareInformation(this) do
+    _ = this
+    JR.get(this, :softwareInformation)
+  end
+end
+
 

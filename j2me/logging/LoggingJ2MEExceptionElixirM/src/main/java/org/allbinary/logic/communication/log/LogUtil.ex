@@ -17,6 +17,7 @@
 defmodule LogUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule LogUtil do
   def jparam_type(:jm_putL), do: Log
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LogUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,13 +49,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logFormatUtil, LogFormatUtil.jm_getInstance())
-        JR.put(this, :LOG_SUCCESS, "org.allbinary: ")
+        JR.rput(this, :logFormatUtil, LogFormatUtil.jm_getInstance())
+        JR.rput(this, :LOG_SUCCESS, "org.allbinary: ")
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     LogUtil.jstatic_instance()
   end
 
@@ -113,7 +125,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogUtil.j
             JR.lset(f, :className, JR.new_string(JR.class_name(p_anyType)))
         end
         l_message = JR.call(JR.get(this, :logFormatUtil), :jm_get, [JR.lget(f, :className), p_functionName, p_specialMessage, p_exception])
-        IO.puts(JR.str(JR.get(this, :LOG_SUCCESS)))
+        IO.write(JR.str(JR.get(this, :LOG_SUCCESS)))
         IO.puts(JR.str(l_message))
     end)
   end

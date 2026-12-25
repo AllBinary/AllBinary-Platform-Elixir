@@ -16,6 +16,7 @@
 defmodule TileLayerItem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ABCustomItem
   def jinterfaces(), do: [ABCustomItemInterface]
   def jstatic_method?(_, _), do: false
@@ -49,15 +50,9 @@ defmodule TileLayerItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ABCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ABCustomItem.jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
         TileLayerItem.jinitfields(this)
-        JR.put(this, :tiledLayer, JR.lget(f, :tiledLayer))
+        JR.rput(this, :tiledLayer, p_tiledLayer)
     end)
   end
 
@@ -65,75 +60,47 @@ defmodule TileLayerItem do
   def jm_setOwner(this, p_owner) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :owner, p_owner)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getMinimumWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :tiledLayer), :jm_getWidth, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tiledLayer), :jm_getWidth, [])
   end
 
 
   def jm_getMinimumHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :tiledLayer), :jm_getHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tiledLayer), :jm_getHeight, [])
   end
 
 
   def jm_getMinContentHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :tiledLayer), :jm_getHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tiledLayer), :jm_getHeight, [])
   end
 
 
   def jm_getMinContentWidth(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :tiledLayer), :jm_getWidth, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tiledLayer), :jm_getWidth, [])
   end
 
 
   def jm_getPrefContentHeight(this, p_width) when is_integer(p_width) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :width, p_width)
-        throw({:jreturn, JR.call(JR.get(this, :tiledLayer), :jm_getHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tiledLayer), :jm_getHeight, [])
   end
 
   def jm_getPrefContentHeight(this, a1), do: JR.scall(ABCustomItem, :jm_getPrefContentHeight, [this, a1])
 
 
   def jm_getPrefContentWidth(this, p_height) when is_integer(p_height) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :height, p_height)
-        throw({:jreturn, JR.call(JR.get(this, :tiledLayer), :jm_getWidth, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :tiledLayer), :jm_getWidth, [])
   end
 
   def jm_getPrefContentWidth(this, a1), do: JR.scall(ABCustomItem, :jm_getPrefContentWidth, [this, a1])
@@ -142,13 +109,9 @@ defmodule TileLayerItem do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.call(JR.get(this, :tiledLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.get(this, :tiledLayer), :jm_getZP, [])])
-        JR.call(JR.get(this, :tiledLayer), :jm_paint, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :tiledLayer), :jm_setPosition, [p_x, p_y, JR.call(JR.get(this, :tiledLayer), :jm_getZP, [])])
+        JR.call(JR.get(this, :tiledLayer), :jm_paint, [p_graphics])
     end)
   end
 
@@ -158,11 +121,7 @@ defmodule TileLayerItem do
   def jm_paintUnselected(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
+      _ = nil
         nil
     end)
   end
@@ -171,12 +130,8 @@ defmodule TileLayerItem do
 
 
   def jm_getLabel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.scall(ABCustomItem, :jm_getLabel, [this])})
-    end)
+    _ = this
+    JR.scall(ABCustomItem, :jm_getLabel, [this])
   end
 end
 

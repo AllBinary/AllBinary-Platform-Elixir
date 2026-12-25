@@ -1,208 +1,219 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.inventory
-% import java.io.ByteArrayInputStream
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.file.upload.media.UploadMediaSingleton
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FileUtil
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.media.MediaData
-% import org.allbinary.logic.visual.media.MediaTypeData
-% import org.allbinary.logic.visual.media.MediaUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.inventory
 
--module('InventoryUploadMediaUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InventoryUploadMediaUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, mediaUtil}, 'MediaUtil':getInstance()),
-    put({This, 'LARGEWIDTH'}, 1024),
-    put({This, 'LARGEHEIGHT'}, 1024),
-    put({This, 'MEDIUMWIDTH'}, 256),
-    put({This, 'MEDIUMHEIGHT'}, 256),
-    put({This, 'SMALLWIDTH'}, 128),
-    put({This, 'SMALLHEIGHT'}, 128),
-    put({This, 'SMALL'}, "Small"),
-    put({This, 'MEDIUM'}, "Medium"),
-    put({This, 'LARGE'}, "Large"),
-    put({This, storeFrontInterface}, undefined),
-    put({This, itemInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setFileNames), do: String
+  def jparam_type(_), do: nil
 
 
-new(StoreFrontInterface, ItemInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreFrontInterface, ItemInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :mediaUtil, nil)
+    JR.put(this, :LARGEWIDTH, 0)
+    JR.put(this, :LARGEHEIGHT, 0)
+    JR.put(this, :MEDIUMWIDTH, 0)
+    JR.put(this, :MEDIUMHEIGHT, 0)
+    JR.put(this, :SMALLWIDTH, 0)
+    JR.put(this, :SMALLHEIGHT, 0)
+    JR.put(this, :SMALL, nil)
+    JR.put(this, :MEDIUM, nil)
+    JR.put(this, :LARGE, nil)
+    JR.put(this, :storeFrontInterface, nil)
+    JR.put(this, :itemInterface, nil)
+    nil
+  end
 
-'$init'(This, StoreFrontInterface, ItemInterface) ->
-    init_fields(This),
-        put({This, storeFrontInterface}, StoreFrontInterface),
-        put({This, itemInterface}, ItemInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :mediaUtil, MediaUtil.jm_getInstance())
+        JR.put(this, :LARGEWIDTH, 1024)
+        JR.put(this, :LARGEHEIGHT, 1024)
+        JR.put(this, :MEDIUMWIDTH, 256)
+        JR.put(this, :MEDIUMHEIGHT, 256)
+        JR.put(this, :SMALLWIDTH, 128)
+        JR.put(this, :SMALLHEIGHT, 128)
+        JR.rput(this, :SMALL, "Small")
+        JR.rput(this, :MEDIUM, "Medium")
+        JR.rput(this, :LARGE, "Large")
+        
+        
+    nil
+  end
 
-% throws Exception
-saveFiles(This, ByteArray, FileName, MediaData) when (is_tuple(ByteArray) orelse ByteArray =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Start FileName: ", FileName]), This, "saveFiles()");
-            false -> ok
-        end,
-        case (fun(Target_N66924) -> (get({Target_N66924, '$class'})):isEmpty(Target_N66924, FileName) end)('StringValidationUtil':getInstance()) of
-            true ->
-            erlang:error({'Exception', "Image File Name Was Null"});
-            false -> ok
-        end,
-        FileUtil = 'FileUtil':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'InventoryUploadMediaUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'InventoryUploadMediaUtil', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, storeFrontInterface}), '$class'})):getCurrentHostNamePath(get({This, storeFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-        FullPath = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        ImageDirectoryFile = 'AbFile':createAbFile(FullPath),
-        case (not (get({ImageDirectoryFile, '$class'})):isDirectory(ImageDirectoryFile)) of
-            true ->
-            erlang:error({'Exception', "Unable to save file to non existant directory"});
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FullPath),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
-        OriginalImageFile = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Original Image: ", OriginalImageFile]), This, "saveFiles()");
-            false -> ok
-        end,
-        (get({OriginalImageFile, '$class'})):createNewFile(OriginalImageFile),
-        (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), OriginalImageFile),
-        UploadMedia = 'UploadMediaSingleton':getInstance(),
-        IsMediaSupported = ((get({UploadMedia, '$class'})):isWriterSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData)) orelse (get({UploadMedia, '$class'})):isReaderSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Is Image Type: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " supported: "),
-            (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsMediaSupported),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()");
-            false -> ok
-        end,
-        DefaultMediaData = 'MediaData':getDefault(),
-        (get({This, '$class'})):setFileNames(This, FileName),
-        case IsMediaSupported of
-            true ->
-            IsMediaResizable = (get({UploadMedia, '$class'})):isWriterMedia(UploadMedia, (get({MediaData, '$class'})):getName(MediaData), get({'MediaTypeData':getInstance(), 'RESIZABLE_MEDIA'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-                true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Is "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):toString(MediaData)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Image Resize Supported:"),
-                (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({UploadMedia, '$class'})):isSupported(UploadMedia, (get({MediaData, '$class'})):getName(MediaData))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " WriterMedia: "),
-                (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsMediaResizable),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()");
-                false -> ok
-            end,
-            case IsMediaResizable of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
-                    false -> ok
-                end,
-                (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'SMALLWIDTH'}), get({This, 'SMALLHEIGHT'})),
-                (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getMediumImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'MEDIUMWIDTH'}), get({This, 'MEDIUMHEIGHT'})),
-                (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getLargeImage(get({This, itemInterface})), FullPath, MediaData, get({This, 'LARGEWIDTH'}), get({This, 'LARGEHEIGHT'}));
-                false ->
-                IsConvertable = (get({MediaData, '$class'})):isConvertableTo(MediaData, DefaultMediaData),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-                    true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Converting: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({DefaultMediaData, '$class'})):getName(DefaultMediaData)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " into "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({MediaData, '$class'})):getName(MediaData)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " if Convertable is it: "),
-                    (get({StringBuffer, '$class'})):appendboolean(StringBuffer, IsConvertable),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFiles()");
-                    false -> ok
-                end,
-                case IsConvertable of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Small Image: ", (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))]), This, "saveFiles()");
-                        false -> ok
-                    end,
-                    (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'SMALLWIDTH'}), get({This, 'SMALLHEIGHT'})),
-                    (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getMediumImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'MEDIUMWIDTH'}), get({This, 'MEDIUMHEIGHT'})),
-                    (get({get({This, mediaUtil}), '$class'})):saveImageFile(get({This, mediaUtil}), OriginalImageFile, (get({get({This, itemInterface}), '$class'})):getLargeImage(get({This, itemInterface})), FullPath, DefaultMediaData, get({This, 'LARGEWIDTH'}), get({This, 'LARGEHEIGHT'}));
-                    false ->
-                    SmallImageFile = 'AbFile':createAbFile((get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))),
-                    (get({SmallImageFile, '$class'})):createNewFile(SmallImageFile),
-                    (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), SmallImageFile),
-                    MediumImageFile = 'AbFile':createAbFile((get({get({This, itemInterface}), '$class'})):getMediumImage(get({This, itemInterface}))),
-                    (get({SmallImageFile, '$class'})):createNewFile(SmallImageFile),
-                    (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), MediumImageFile),
-                    LargeImageFile = 'AbFile':createAbFile((get({get({This, itemInterface}), '$class'})):getSmallImage(get({This, itemInterface}))),
-                    (get({LargeImageFile, '$class'})):createNewFile(LargeImageFile),
-                    (get({FileUtil, '$class'})):write(FileUtil, 'ByteArrayInputStream':new(ByteArray), LargeImageFile)
+
+  def jnew(p_storeFrontInterface, p_itemInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeFrontInterface, p_itemInterface)
+    this
+  end
+
+  def jinit(this, p_storeFrontInterface, p_itemInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :storeFrontInterface, p_storeFrontInterface)
+        JR.rput(this, :itemInterface, p_itemInterface)
+    end)
+  end
+
+
+  def jm_saveFiles(this, p_byteArray, p_fileName, p_mediaData) when (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Start FileName: " <> JR.str(p_fileName), this, "saveFiles()"])
+        end
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [p_fileName]) do
+            throw({:jexception, JR.exception("Exception", "Image File Name Was Null")})
+        end
+        l_fileUtil = FileUtil.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :storeFrontInterface), :jm_getCurrentHostNamePath, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :itemInterface), :jm_getCategory, [])])
+        l_fullPath = JR.call(l_stringBuffer, :jm_toString, [])
+        l_imageDirectoryFile = AbFile.jm_createAbFile(l_fullPath)
+        if !JR.call(l_imageDirectoryFile, :jm_isDirectory, []) do
+            throw({:jexception, JR.exception("Exception", "Unable to save file to non existant directory")})
+        end
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [l_fullPath])
+        JR.call(l_stringBuffer, :jm_append, [p_fileName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_mediaData, :jm_getName, [])])
+        l_originalImageFile = AbFile.jm_createAbFile(JR.call(l_stringBuffer, :jm_toString, []))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Saving Original Image: " <> JR.str(l_originalImageFile), this, "saveFiles()"])
+        end
+        JR.call(l_originalImageFile, :jm_createNewFile, [])
+        JR.call(l_fileUtil, :jm_write, [ByteArrayInputStream.jnew(p_byteArray), l_originalImageFile])
+        l_uploadMedia = UploadMediaSingleton.jm_getInstance()
+        l_isMediaSupported = (JR.call(l_uploadMedia, :jm_isWriterSupported, [JR.call(p_mediaData, :jm_getName, [])]) || JR.call(l_uploadMedia, :jm_isReaderSupported, [JR.call(p_mediaData, :jm_getName, [])]))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, ["Is Image Type: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(p_mediaData, :jm_getName, [])])
+            JR.call(l_stringBuffer, :jm_append, [" supported: "])
+            JR.call(l_stringBuffer, :jm_appendboolean, [l_isMediaSupported])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "saveFiles()"])
+        end
+        l_defaultMediaData = MediaData.jm_getDefault()
+        __MODULE__.jm_setFileNames(this, p_fileName)
+        if l_isMediaSupported do
+            l_isMediaResizable = JR.call(l_uploadMedia, :jm_isWriterMedia, [JR.call(p_mediaData, :jm_getName, []), JR.get(MediaTypeData.jm_getInstance(), :RESIZABLE_MEDIA)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, ["Is "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_mediaData, :jm_toString, [])])
+                JR.call(l_stringBuffer, :jm_append, [" Image Resize Supported:"])
+                JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_uploadMedia, :jm_isSupported, [JR.call(p_mediaData, :jm_getName, [])])])
+                JR.call(l_stringBuffer, :jm_append, [" WriterMedia: "])
+                JR.call(l_stringBuffer, :jm_appendboolean, [l_isMediaResizable])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "saveFiles()"])
+            end
+            if l_isMediaResizable do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Saving Small Image: " <> JR.str(JR.call(JR.get(this, :itemInterface), :jm_getSmallImage, [])), this, "saveFiles()"])
                 end
-            end;
-            false -> ok
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'END'}), This, "saveFiles()");
-            false -> ok
-        end,
-        get({This, itemInterface}).
+                JR.call(JR.get(this, :mediaUtil), :jm_saveImageFile, [l_originalImageFile, JR.call(JR.get(this, :itemInterface), :jm_getSmallImage, []), l_fullPath, p_mediaData, JR.get(this, :SMALLWIDTH), JR.get(this, :SMALLHEIGHT)])
+                JR.call(JR.get(this, :mediaUtil), :jm_saveImageFile, [l_originalImageFile, JR.call(JR.get(this, :itemInterface), :jm_getMediumImage, []), l_fullPath, p_mediaData, JR.get(this, :MEDIUMWIDTH), JR.get(this, :MEDIUMHEIGHT)])
+                JR.call(JR.get(this, :mediaUtil), :jm_saveImageFile, [l_originalImageFile, JR.call(JR.get(this, :itemInterface), :jm_getLargeImage, []), l_fullPath, p_mediaData, JR.get(this, :LARGEWIDTH), JR.get(this, :LARGEHEIGHT)])
+            else
+                l_isConvertable = JR.call(p_mediaData, :jm_isConvertableTo, [l_defaultMediaData])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                    JR.call(l_stringBuffer, :jm_append, ["Converting: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(l_defaultMediaData, :jm_getName, [])])
+                    JR.call(l_stringBuffer, :jm_append, [" into "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(p_mediaData, :jm_getName, [])])
+                    JR.call(l_stringBuffer, :jm_append, [" if Convertable is it: "])
+                    JR.call(l_stringBuffer, :jm_appendboolean, [l_isConvertable])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "saveFiles()"])
+                end
+                if l_isConvertable do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Saving Small Image: " <> JR.str(JR.call(JR.get(this, :itemInterface), :jm_getSmallImage, [])), this, "saveFiles()"])
+                    end
+                    JR.call(JR.get(this, :mediaUtil), :jm_saveImageFile, [l_originalImageFile, JR.call(JR.get(this, :itemInterface), :jm_getSmallImage, []), l_fullPath, l_defaultMediaData, JR.get(this, :SMALLWIDTH), JR.get(this, :SMALLHEIGHT)])
+                    JR.call(JR.get(this, :mediaUtil), :jm_saveImageFile, [l_originalImageFile, JR.call(JR.get(this, :itemInterface), :jm_getMediumImage, []), l_fullPath, l_defaultMediaData, JR.get(this, :MEDIUMWIDTH), JR.get(this, :MEDIUMHEIGHT)])
+                    JR.call(JR.get(this, :mediaUtil), :jm_saveImageFile, [l_originalImageFile, JR.call(JR.get(this, :itemInterface), :jm_getLargeImage, []), l_fullPath, l_defaultMediaData, JR.get(this, :LARGEWIDTH), JR.get(this, :LARGEHEIGHT)])
+                else
+                    l_smallImageFile = AbFile.jm_createAbFile(JR.call(JR.get(this, :itemInterface), :jm_getSmallImage, []))
+                    JR.call(l_smallImageFile, :jm_createNewFile, [])
+                    JR.call(l_fileUtil, :jm_write, [ByteArrayInputStream.jnew(p_byteArray), l_smallImageFile])
+                    l_mediumImageFile = AbFile.jm_createAbFile(JR.call(JR.get(this, :itemInterface), :jm_getMediumImage, []))
+                    JR.call(l_smallImageFile, :jm_createNewFile, [])
+                    JR.call(l_fileUtil, :jm_write, [ByteArrayInputStream.jnew(p_byteArray), l_mediumImageFile])
+                    l_largeImageFile = AbFile.jm_createAbFile(JR.call(JR.get(this, :itemInterface), :jm_getSmallImage, []))
+                    JR.call(l_largeImageFile, :jm_createNewFile, [])
+                    JR.call(l_fileUtil, :jm_write, [ByteArrayInputStream.jnew(p_byteArray), l_largeImageFile])
+                end
+            end
+        end
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :END), this, "saveFiles()"])
+        end
+        throw({:jreturn, JR.get(this, :itemInterface)})
+    end)
+  end
 
-setFileNames(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71625) -> (get({Target_N71625, '$class'})):getName(Target_N71625) end)('MediaData':getDefault())),
-        END = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'SMALL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, END),
-        put({local, newImageFileName}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({get({This, itemInterface}), '$class'})):setSmallImage(get({This, itemInterface}), get({local, newImageFileName})),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'MEDIUM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, END),
-        put({local, newImageFileName}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({get({This, itemInterface}), '$class'})):setMediumImage(get({This, itemInterface}), get({local, newImageFileName})),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, FileName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'LARGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, END),
-        put({local, newImageFileName}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({get({This, itemInterface}), '$class'})):setLargeImage(get({This, itemInterface}), get({local, newImageFileName})).
+
+  def jm_setFileNames(this, p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :itemInterface), :jm_getId, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(MediaData.jm_getDefault(), :jm_getName, [])])
+        l_END = JR.call(l_stringBuffer, :jm_toString, [])
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [p_fileName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SMALL)])
+        JR.call(l_stringBuffer, :jm_append, [l_END])
+        JR.lset(f, :newImageFileName, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(JR.get(this, :itemInterface), :jm_setSmallImage, [JR.lget(f, :newImageFileName)])
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [p_fileName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :MEDIUM)])
+        JR.call(l_stringBuffer, :jm_append, [l_END])
+        JR.lset(f, :newImageFileName, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(JR.get(this, :itemInterface), :jm_setMediumImage, [JR.lget(f, :newImageFileName)])
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [p_fileName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :LARGE)])
+        JR.call(l_stringBuffer, :jm_append, [l_END])
+        JR.lset(f, :newImageFileName, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(JR.get(this, :itemInterface), :jm_setLargeImage, [JR.lget(f, :newImageFileName)])
+    end)
+  end
+end
+
 

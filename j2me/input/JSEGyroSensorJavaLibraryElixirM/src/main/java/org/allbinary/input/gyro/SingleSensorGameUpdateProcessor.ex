@@ -14,16 +14,30 @@
 # package org.allbinary.input.gyro
 
 defmodule SingleSensorGameUpdateProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: SensorGameUpdateProcessor
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_process), do: JObject
+  def jparam_type(:jm_sendNotifications), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :accelerometerSensorUpdateProcessor, nil)
+    JR.put(this, :gyroSensorUpdateProcessor, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :accelerometerSensorUpdateProcessor, nil)
-    JR.put(this, :gyroSensorUpdateProcessor, nil)
-        JR.put(this, :accelerometerSensorUpdateProcessor, AccelerometerSensorUpdateProcessor.jnew())
-        JR.put(this, :gyroSensorUpdateProcessor, GyroSensorUpdateProcessor.jnew())
+        JR.rput(this, :accelerometerSensorUpdateProcessor, AccelerometerSensorUpdateProcessor.jnew())
+        JR.rput(this, :gyroSensorUpdateProcessor, GyroSensorUpdateProcessor.jnew())
     nil
   end
 
@@ -42,9 +56,7 @@ defmodule SingleSensorGameUpdateProcessor do
   def jm_process(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         JR.call(this, :jm_setNoSensors, [])
     end)
   end
@@ -53,9 +65,7 @@ defmodule SingleSensorGameUpdateProcessor do
   def jm_sendNotifications(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         nil
     end)
   end

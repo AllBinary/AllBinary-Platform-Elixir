@@ -1,262 +1,465 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.address
-% import java.util.HashMap
-% import java.util.Set
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.address
 
--module('StreetAddress').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule StreetAddress do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, id}, undefined),
-    put({This, name}, undefined),
-    put({This, street}, undefined),
-    put({This, city}, undefined),
-    put({This, state}, undefined),
-    put({This, code}, undefined),
-    put({This, country}, undefined),
-    put({This, isDefault}, false),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setId), do: String
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setStreet), do: String
+  def jparam_type(:jm_setCity), do: String
+  def jparam_type(:jm_setState), do: String
+  def jparam_type(:jm_setCode), do: String
+  def jparam_type(:jm_setCountry), do: String
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :street, nil)
+    JR.put(this, :city, nil)
+    JR.put(this, :state, nil)
+    JR.put(this, :code, nil)
+    JR.put(this, :country, nil)
+    JR.put(this, :isDefault, false)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
-
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
-
-'$init'(This, Node) ->
-    init_fields(This),
-        NameNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, name}, 'DomNodeHelper':getTextNodeValue(NameNode)),
-        StreetNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'STREET'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, street}, 'DomNodeHelper':getTextNodeValue(StreetNode)),
-        CityNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'CITY'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, city}, 'DomNodeHelper':getTextNodeValue(CityNode)),
-        StateNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'STATE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, state}, 'DomNodeHelper':getTextNodeValue(StateNode)),
-        CodeNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'CODE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, code}, 'DomNodeHelper':getTextNodeValue(CodeNode)),
-        CountryNode = 'DomSearchHelper':getNode(get({'StreetAddressData', 'COUNTRY'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, country}, 'DomNodeHelper':getTextNodeValue(CountryNode)),
-        (get({This, '$class'})):log(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
-
-% unreachable Java constructor overload with the same guards as an earlier clause
-
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        JR.put(this, :isDefault, false)
+    nil
+  end
 
 
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new(Name, Street, City, State, Code, Country) when (is_list(Name) orelse Name =:= undefined), (is_list(Street) orelse Street =:= undefined), (is_list(City) orelse City =:= undefined), (is_list(State) orelse State =:= undefined), (is_list(Code) orelse Code =:= undefined), (is_list(Country) orelse Country =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, Street, City, State, Code, Country),
-    This.
-
-'$init'(This, Name, Street, City, State, Code, Country) when (is_list(Name) orelse Name =:= undefined), (is_list(Street) orelse Street =:= undefined), (is_list(City) orelse City =:= undefined), (is_list(State) orelse State =:= undefined), (is_list(Code) orelse Code =:= undefined), (is_list(Country) orelse Country =:= undefined) ->
-    init_fields(This),
-        put({This, name}, Name),
-        put({This, street}, Street),
-        put({This, city}, City),
-        put({This, state}, State),
-        put({This, code}, Code),
-        put({This, country}, Country),
-        (get({This, '$class'})):log(This).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
 
-log(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created Address: \n", (get({This, '$class'})):toHashMap(This)]), This, "log");
-            false -> ok
-        end.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-setId(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-        put({This, id}, Id).
+  def jinit(this, p_node) do
+    cond do
+      JR.instance_of(p_node, Node) -> jctor_N72371(this, p_node)
+      JR.instance_of(p_node, StreetAddress) -> jctor_N73231(this, p_node)
+      JR.instance_of(p_node, HttpServletRequest) -> jctor_N73583(this, p_node)
+      true -> jctor_N74370(this, p_node)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N72371, [Node]}, {:jctor_N73231, [StreetAddress]}, {:jctor_N73583, [HttpServletRequest]}, {:jctor_N74370, [J.HashMap]}]
 
-setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
 
-setStreet(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, street}, Value).
+  def jctor_N72371(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_nameNode = DomSearchHelper.jm_getNode(StreetAddressData.jstatic_NAME(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :name, DomNodeHelper.jm_getTextNodeValue(l_nameNode))
+        l_streetNode = DomSearchHelper.jm_getNode(StreetAddressData.jstatic_STREET(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :street, DomNodeHelper.jm_getTextNodeValue(l_streetNode))
+        l_cityNode = DomSearchHelper.jm_getNode(StreetAddressData.jstatic_CITY(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :city, DomNodeHelper.jm_getTextNodeValue(l_cityNode))
+        l_stateNode = DomSearchHelper.jm_getNode(StreetAddressData.jstatic_STATE(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :state, DomNodeHelper.jm_getTextNodeValue(l_stateNode))
+        l_codeNode = DomSearchHelper.jm_getNode(StreetAddressData.jstatic_CODE(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :code, DomNodeHelper.jm_getTextNodeValue(l_codeNode))
+        l_countryNode = DomSearchHelper.jm_getNode(StreetAddressData.jstatic_COUNTRY(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :country, DomNodeHelper.jm_getTextNodeValue(l_countryNode))
+        __MODULE__.jm_log(this)
+    end)
+  end
 
-setCity(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, city}, Value).
+  def jctor_N73231(this, p_streetAddress) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :id, JR.call(p_streetAddress, :jm_getId, []))
+        JR.rput(this, :name, JR.call(p_streetAddress, :jm_getName, []))
+        JR.rput(this, :street, JR.call(p_streetAddress, :jm_getStreet, []))
+        JR.rput(this, :city, JR.call(p_streetAddress, :jm_getCity, []))
+        JR.rput(this, :state, JR.call(p_streetAddress, :jm_getState, []))
+        JR.rput(this, :code, JR.call(p_streetAddress, :jm_getCode, []))
+        JR.rput(this, :country, JR.call(p_streetAddress, :jm_getCountry, []))
+        JR.put(this, :isDefault, JR.call(p_streetAddress, :jm_isDefault, []))
+        __MODULE__.jm_log(this)
+    end)
+  end
 
-setState(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, state}, Value).
+  def jctor_N73583(this, p_request) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setId, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_ID()])])
+        JR.call(this, :jm_setName, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_NAME()])])
+        JR.call(this, :jm_setStreet, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_STREET()])])
+        JR.call(this, :jm_setCity, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_CITY()])])
+        JR.call(this, :jm_setState, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_STATE()])])
+        JR.call(this, :jm_setCode, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_CODE()])])
+        JR.call(this, :jm_setCountry, [JR.call(p_request, :jm_getParameter, [StreetAddressData.jstatic_COUNTRY()])])
+        __MODULE__.jm_log(this)
+    end)
+  end
 
-setCode(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, code}, Value).
+  def jctor_N74370(this, p_address) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :id, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_ID()]))
+        JR.rput(this, :name, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_NAME()]))
+        JR.rput(this, :street, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_STREET()]))
+        JR.rput(this, :city, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_CITY()]))
+        JR.rput(this, :state, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_STATE()]))
+        JR.rput(this, :code, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_CODE()]))
+        JR.rput(this, :country, JR.call(p_address, :jm_get, [StreetAddressData.jstatic_COUNTRY()]))
+        l_def = JR.call(p_address, :jm_get, [StreetAddressData.jstatic_DEFAULT()])
+        if ((l_def != nil) && (JR.call(l_def, :jm_compareTo, [StreetAddressData.jstatic_DEFAULT()]) == 0)) do
+            JR.put(this, :isDefault, true)
+        else
+            JR.put(this, :isDefault, false)
+        end
+        __MODULE__.jm_log(this)
+    end)
+  end
 
-setCountry(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, country}, Value).
 
-getName(This) ->
-        get({This, name}).
 
-getStreet(This) ->
-        get({This, street}).
 
-getCity(This) ->
-        get({This, city}).
+  def jnew(p_name, p_street, p_city, p_state, p_code, p_country) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_street) or is_nil(p_street)) and (is_binary(p_city) or is_nil(p_city)) and (is_binary(p_state) or is_nil(p_state)) and (is_binary(p_code) or is_nil(p_code)) and (is_binary(p_country) or is_nil(p_country)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_street, p_city, p_state, p_code, p_country)
+    this
+  end
 
-getState(This) ->
-        get({This, state}).
+  def jinit(this, p_name, p_street, p_city, p_state, p_code, p_country) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_street) or is_nil(p_street)) and (is_binary(p_city) or is_nil(p_city)) and (is_binary(p_state) or is_nil(p_state)) and (is_binary(p_code) or is_nil(p_code)) and (is_binary(p_country) or is_nil(p_country)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :street, p_street)
+        JR.rput(this, :city, p_city)
+        JR.rput(this, :state, p_state)
+        JR.rput(this, :code, p_code)
+        JR.rput(this, :country, p_country)
+        __MODULE__.jm_log(this)
+    end)
+  end
 
-getCode(This) ->
-        get({This, code}).
 
-getCountry(This) ->
-        get({This, country}).
 
-getId(This) ->
-        get({This, id}).
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Created Address: \n" <> JR.str(JR.call(this, :jm_toHashMap, [])), this, "log"])
+        end
+    end)
+  end
 
-isDefault(This) ->
-        get({This, isDefault}).
 
-isEmpty(This) ->
-        try
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        case (((((((((((((get({This, '$class'})):getName(This) =:= undefined) andalso ((fun(Target_N70294) -> (get({Target_N70294, '$class'})):compareTo(Target_N70294, EMPTY_STRING) end)((get({This, '$class'})):getName(This)) =:= 0)) andalso ((get({This, '$class'})):getStreet(This) =:= undefined)) andalso ((fun(Target_N70354) -> (get({Target_N70354, '$class'})):compareTo(Target_N70354, EMPTY_STRING) end)((get({This, '$class'})):getStreet(This)) =:= 0)) andalso ((get({This, '$class'})):getCity(This) =:= undefined)) andalso ((fun(Target_N70414) -> (get({Target_N70414, '$class'})):compareTo(Target_N70414, EMPTY_STRING) end)((get({This, '$class'})):getCity(This)) =:= 0)) andalso ((get({This, '$class'})):getState(This) =:= undefined)) andalso ((fun(Target_N70474) -> (get({Target_N70474, '$class'})):compareTo(Target_N70474, EMPTY_STRING) end)((get({This, '$class'})):getState(This)) =:= 0)) andalso ((get({This, '$class'})):getCode(This) =:= undefined)) andalso ((fun(Target_N70534) -> (get({Target_N70534, '$class'})):compareTo(Target_N70534, EMPTY_STRING) end)((get({This, '$class'})):getCode(This)) =:= 0)) andalso ((get({This, '$class'})):getCountry(This) =:= undefined)) andalso ((fun(Target_N70594) -> (get({Target_N70594, '$class'})):compareTo(Target_N70594, EMPTY_STRING) end)((get({This, '$class'})):getCountry(This)) =:= 0)) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_setId(this, p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :id, p_id)
+    end)
+  end
 
-isValid(This) ->
-        try
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        case (((((((((((((get({This, '$class'})):getName(This) =:= undefined) orelse ((fun(Target_N70836) -> (get({Target_N70836, '$class'})):compareTo(Target_N70836, EMPTY_STRING) end)((get({This, '$class'})):getName(This)) =:= 0)) orelse ((get({This, '$class'})):getStreet(This) =:= undefined)) orelse ((fun(Target_N70896) -> (get({Target_N70896, '$class'})):compareTo(Target_N70896, EMPTY_STRING) end)((get({This, '$class'})):getStreet(This)) =:= 0)) orelse ((get({This, '$class'})):getCity(This) =:= undefined)) orelse ((fun(Target_N70956) -> (get({Target_N70956, '$class'})):compareTo(Target_N70956, EMPTY_STRING) end)((get({This, '$class'})):getCity(This)) =:= 0)) orelse ((get({This, '$class'})):getState(This) =:= undefined)) orelse ((fun(Target_N71016) -> (get({Target_N71016, '$class'})):compareTo(Target_N71016, EMPTY_STRING) end)((get({This, '$class'})):getState(This)) =:= 0)) orelse ((get({This, '$class'})):getCode(This) =:= undefined)) orelse ((fun(Target_N71076) -> (get({Target_N71076, '$class'})):compareTo(Target_N71076, EMPTY_STRING) end)((get({This, '$class'})):getCode(This)) =:= 0)) orelse ((get({This, '$class'})):getCountry(This) =:= undefined)) orelse ((fun(Target_N71136) -> (get({Target_N71136, '$class'})):compareTo(Target_N71136, EMPTY_STRING) end)((get({This, '$class'})):getCountry(This)) =:= 0)) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-validationInfo(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Address Failed To Validate - All fields must contain data.<br></br>"),
-        StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getName(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid name"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getStreet(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid street"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCity(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid city"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getState(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid state"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCode(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid zipcode"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, (get({This, '$class'})):getCountry(This), get({'StreetAddressData', 'MIN'}), get({'StreetAddressData', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid country"),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "<br></br>");
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :name, p_name)
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        try
-            Node = (get({Document, '$class'})):createElement(Document, get({'StreetAddressData', 'FORM'})),
-            (get({Node, '$class'})):appendChild(Node, (get({This, '$class'})):toXmlNode(This, Document)),
-            Node
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "toValidationInfoNode", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jm_setStreet(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :street, p_value)
+    end)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N72759) -> (get({Target_N72759, '$class'})):createHashMap(Target_N72759) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'ID'}), get({This, id})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'NAME'}), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'STREET'}), get({This, street})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'CITY'}), get({This, city})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'STATE'}), get({This, state})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'CODE'}), get({This, code})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StreetAddressData', 'COUNTRY'}), get({This, country})),
-        HashMap.
 
-% throws Exception
-toXmlNode(This, Document) ->
-        StringUtil = 'StringUtil':getInstance(),
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        KeyArray = (get({KeySet, '$class'})):toArray(KeySet),
-        Size = array:size(KeyArray),
-        Node = (get({Document, '$class'})):createElement(Document, get({'StreetAddressData', 'ADDRESS'})),
-        lists:foreach(fun(I) ->
-            Name = array:get(I, KeyArray),
-            Value = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, Name)),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, Value))
-        end, lists:seq(0, Size - 1)),
-        Node.
+  def jm_setCity(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :city, p_value)
+    end)
+  end
+
+
+  def jm_setState(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :state, p_value)
+    end)
+  end
+
+
+  def jm_setCode(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :code, p_value)
+    end)
+  end
+
+
+  def jm_setCountry(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :country, p_value)
+    end)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_getStreet(this) do
+    _ = this
+    JR.get(this, :street)
+  end
+
+
+  def jm_getCity(this) do
+    _ = this
+    JR.get(this, :city)
+  end
+
+
+  def jm_getState(this) do
+    _ = this
+    JR.get(this, :state)
+  end
+
+
+  def jm_getCode(this) do
+    _ = this
+    JR.get(this, :code)
+  end
+
+
+  def jm_getCountry(this) do
+    _ = this
+    JR.get(this, :country)
+  end
+
+
+  def jm_getId(this) do
+    _ = this
+    JR.get(this, :id)
+  end
+
+
+  def jm_isDefault(this) do
+    _ = this
+    JR.get(this, :isDefault)
+  end
+
+
+  def jm_isEmpty(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+        if ((((((((((((JR.call(this, :jm_getName, []) == nil) && (JR.call(JR.call(this, :jm_getName, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) && (JR.call(this, :jm_getStreet, []) == nil)) && (JR.call(JR.call(this, :jm_getStreet, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) && (JR.call(this, :jm_getCity, []) == nil)) && (JR.call(JR.call(this, :jm_getCity, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) && (JR.call(this, :jm_getState, []) == nil)) && (JR.call(JR.call(this, :jm_getState, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) && (JR.call(this, :jm_getCode, []) == nil)) && (JR.call(JR.call(this, :jm_getCode, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) && (JR.call(this, :jm_getCountry, []) == nil)) && (JR.call(JR.call(this, :jm_getCountry, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+        if ((((((((((((JR.call(this, :jm_getName, []) == nil) || (JR.call(JR.call(this, :jm_getName, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) || (JR.call(this, :jm_getStreet, []) == nil)) || (JR.call(JR.call(this, :jm_getStreet, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) || (JR.call(this, :jm_getCity, []) == nil)) || (JR.call(JR.call(this, :jm_getCity, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) || (JR.call(this, :jm_getState, []) == nil)) || (JR.call(JR.call(this, :jm_getState, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) || (JR.call(this, :jm_getCode, []) == nil)) || (JR.call(JR.call(this, :jm_getCode, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) || (JR.call(this, :jm_getCountry, []) == nil)) || (JR.call(JR.call(this, :jm_getCountry, []), :jm_compareTo, [l_EMPTY_STRING]) == 0)) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Address Failed To Validate - All fields must contain data.<br></br>"])
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.call(this, :jm_getName, []), StreetAddressData.jstatic_MIN(), StreetAddressData.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Please enter a valid name"])
+            JR.call(l_stringBuffer, :jm_append, ["<br></br>"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.call(this, :jm_getStreet, []), StreetAddressData.jstatic_MIN(), StreetAddressData.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Please enter a valid street"])
+            JR.call(l_stringBuffer, :jm_append, ["<br></br>"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.call(this, :jm_getCity, []), StreetAddressData.jstatic_MIN(), StreetAddressData.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Please enter a valid city"])
+            JR.call(l_stringBuffer, :jm_append, ["<br></br>"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.call(this, :jm_getState, []), StreetAddressData.jstatic_MIN(), StreetAddressData.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Please enter a valid state"])
+            JR.call(l_stringBuffer, :jm_append, ["<br></br>"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.call(this, :jm_getCode, []), StreetAddressData.jstatic_MIN(), StreetAddressData.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Please enter a valid zipcode"])
+            JR.call(l_stringBuffer, :jm_append, ["<br></br>"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.call(this, :jm_getCountry, []), StreetAddressData.jstatic_MIN(), StreetAddressData.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Please enter a valid country"])
+            JR.call(l_stringBuffer, :jm_append, ["<br></br>"])
+        end
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_node = JR.call(p_document, :jm_createElement, [StreetAddressData.jstatic_FORM()])
+            JR.call(l_node, :jm_appendChild, [JR.call(this, :jm_toXmlNode, [p_document])])
+            throw({:jreturn, l_node})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "toValidationInfoNode", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_ID(), JR.get(this, :id)])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_NAME(), JR.get(this, :name)])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_STREET(), JR.get(this, :street)])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_CITY(), JR.get(this, :city)])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_STATE(), JR.get(this, :state)])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_CODE(), JR.get(this, :code)])
+        JR.call(l_hashMap, :jm_put, [StreetAddressData.jstatic_COUNTRY(), JR.get(this, :country)])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        l_keySet = JR.call(l_hashMap, :jm_keySet, [])
+        l_keyArray = JR.call(l_keySet, :jm_toArray, [])
+        l_size = JR.alength(l_keyArray)
+        l_node = JR.call(p_document, :jm_createElement, [StreetAddressData.jstatic_ADDRESS()])
+        (jloop_n79324 = fn jloop_n79324, l_i ->
+          if (l_i < l_size) do
+            l_name = JR.aget(l_keyArray, l_i)
+            l_value = JR.call(l_stringUtil, :jm_getNonNull, [JR.call(l_hashMap, :jm_get, [l_name])])
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, l_name, l_value)])
+            jloop_n79324.(jloop_n79324, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n79324.(jloop_n79324, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

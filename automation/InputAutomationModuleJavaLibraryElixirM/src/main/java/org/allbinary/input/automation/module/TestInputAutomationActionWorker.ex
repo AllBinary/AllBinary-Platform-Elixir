@@ -1,67 +1,94 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module
-% import java.util.Set
-% import org.allbinary.input.automation.robot.InputRobotFactory
-% import org.allbinary.input.automation.robot.InputRobotInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface
-% import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
--module('TestInputAutomationActionWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TestInputAutomationActionWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbstractInputAutomationWorker', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbstractInputAutomationWorker
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, sleep}, 0),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) when is_integer(Sleep) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :sleep, 0)
+    nil
+  end
 
-'$init'(This, Sleep, InputAutomationActionInterface, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) when is_integer(Sleep) ->
-        'AbstractInputAutomationWorker':'$init'(This, InputAutomationActionInterface),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "BasicTestAttackWorder", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, sleep}, Sleep).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-processBetweenWorkers(This) ->
-        timer:sleep(2000).
 
-% throws Exception
-process(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'})),
-        Hashtable = (fun(Target_N66252) -> (get({Target_N66252, '$class'})):get(Target_N66252) end)('InputRobotFactory':getInstance()),
-        Set = (get({Hashtable, '$class'})):keySet(Hashtable),
-        InputTypeNameArray = (get({Set, '$class'})):toArray(Set),
-        Size = array:size(InputTypeNameArray),
-        lists:foreach(fun(Index) ->
-            InputTypeNameString = array:get(Index, InputTypeNameArray),
-            Robot = (get({Hashtable, '$class'})):get(Hashtable, InputTypeNameString),
-            case (get({This, sleep}) > 0) of
-                true ->
-                timer:sleep(get({This, sleep}));
-                false -> ok
+  def jnew(p_sleep, p_inputAutomationActionInterface, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface) when is_integer(p_sleep) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_sleep, p_inputAutomationActionInterface, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface)
+    this
+  end
+
+  def jinit(this, p_sleep, p_inputAutomationActionInterface, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface) when is_integer(p_sleep) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbstractInputAutomationWorker.jinit(this, p_inputAutomationActionInterface)
+        TestInputAutomationActionWorker.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["BasicTestAttackWorder", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.put(this, :sleep, p_sleep)
+    end)
+  end
+
+
+  def jm_processBetweenWorkers(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        J.Thread.jm_sleep(2000)
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        l_hashtable = JR.call(InputRobotFactory.jm_getInstance(), :jm_get, [])
+        l_set = JR.call(l_hashtable, :jm_keySet, [])
+        l_inputTypeNameArray = JR.call(l_set, :jm_toArray, [])
+        l_size = JR.alength(l_inputTypeNameArray)
+        (jloop_n71675 = fn jloop_n71675, l_index ->
+          if (l_index < l_size) do
+            l_inputTypeNameString = JR.aget(l_inputTypeNameArray, l_index)
+            l_robot = JR.call(l_hashtable, :jm_get, [l_inputTypeNameString])
+            if (JR.get(this, :sleep) > 0) do
+                J.Thread.jm_sleep(JR.get(this, :sleep))
             end
-        end, lists:seq(0, Size - 1)).
+            jloop_n71675.(jloop_n71675, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71675.(jloop_n71675, 0))
+    end)
+  end
+end
+
 

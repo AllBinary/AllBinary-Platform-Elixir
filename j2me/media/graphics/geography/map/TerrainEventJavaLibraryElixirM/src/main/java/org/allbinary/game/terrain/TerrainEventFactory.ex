@@ -14,8 +14,20 @@
 # package org.allbinary.game.terrain
 
 defmodule TerrainEventFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -43,12 +55,8 @@ defmodule TerrainEventFactory do
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TerrainEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))})
-    end)
+    _ = this
+    TerrainEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
   end
 end
 

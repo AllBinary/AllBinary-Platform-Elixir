@@ -4,6 +4,7 @@
 defmodule KotlinUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_isKotlin, 0), do: true
   def jstatic_method?(:jm_getShortName, 0), do: true

@@ -1,460 +1,506 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.installer
-% import java.util.HashMap
-% import java.util.Map
-% import java.util.Set
-% import org.allbinary.business.init.db.HistoryDbInitInfo
-% import org.allbinary.business.init.db.InventoryDbInitInfo
-% import org.allbinary.business.init.db.LogDbInitInfo
-% import org.allbinary.business.init.db.StaticPagesDbInitInfo
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
--module('Initializer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule Initializer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'MAXDB'}, 30),
-    put({?MODULE, 'MAX'}, 16),
-    put({?MODULE, 'MIN'}, 4),
-    put({?MODULE, 'MINPASSWORD'}, 0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userJdbcDriver}, undefined),
-    put({This, userName}, undefined),
-    put({This, userUserName}, undefined),
-    put({This, userPassword}, undefined),
-    put({This, userSchema}, undefined),
-    put({This, userServer}, undefined),
-    put({This, userPort}, undefined),
-    put({This, historyJdbcDriver}, undefined),
-    put({This, historyName}, undefined),
-    put({This, historyUserName}, undefined),
-    put({This, historyPassword}, undefined),
-    put({This, historySchema}, undefined),
-    put({This, historyServer}, undefined),
-    put({This, historyPort}, undefined),
-    put({This, logJdbcDriver}, undefined),
-    put({This, logName}, undefined),
-    put({This, logUserName}, undefined),
-    put({This, logPassword}, undefined),
-    put({This, logSchema}, undefined),
-    put({This, logServer}, undefined),
-    put({This, logPort}, undefined),
-    put({This, inventoryJdbcDriver}, undefined),
-    put({This, inventoryName}, undefined),
-    put({This, inventoryUserName}, undefined),
-    put({This, inventoryPassword}, undefined),
-    put({This, inventorySchema}, undefined),
-    put({This, inventoryServer}, undefined),
-    put({This, inventoryPort}, undefined),
-    put({This, staticPagesJdbcDriver}, undefined),
-    put({This, staticPagesName}, undefined),
-    put({This, staticPagesUserName}, undefined),
-    put({This, staticPagesPassword}, undefined),
-    put({This, staticPagesSchema}, undefined),
-    put({This, staticPagesServer}, undefined),
-    put({This, staticPagesPort}, undefined),
-    ok.
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_isJdbcDriverValid), do: String
+  def jparam_type(:jm_getJdbcDriverValidationInfo), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_MAXDB(), do: 30
+  def jstatic_set_MAXDB(value), do: JR.static_put(__MODULE__, :MAXDB, value)
+def jstatic_MAX(), do: 16
+  def jstatic_set_MAX(value), do: JR.static_put(__MODULE__, :MAX, value)
+def jstatic_MIN(), do: 4
+  def jstatic_set_MIN(value), do: JR.static_put(__MODULE__, :MIN, value)
+def jstatic_MINPASSWORD(), do: 0
+  def jstatic_set_MINPASSWORD(value), do: JR.static_put(__MODULE__, :MINPASSWORD, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :userJdbcDriver, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :userUserName, nil)
+    JR.put(this, :userPassword, nil)
+    JR.put(this, :userSchema, nil)
+    JR.put(this, :userServer, nil)
+    JR.put(this, :userPort, nil)
+    JR.put(this, :historyJdbcDriver, nil)
+    JR.put(this, :historyName, nil)
+    JR.put(this, :historyUserName, nil)
+    JR.put(this, :historyPassword, nil)
+    JR.put(this, :historySchema, nil)
+    JR.put(this, :historyServer, nil)
+    JR.put(this, :historyPort, nil)
+    JR.put(this, :logJdbcDriver, nil)
+    JR.put(this, :logName, nil)
+    JR.put(this, :logUserName, nil)
+    JR.put(this, :logPassword, nil)
+    JR.put(this, :logSchema, nil)
+    JR.put(this, :logServer, nil)
+    JR.put(this, :logPort, nil)
+    JR.put(this, :inventoryJdbcDriver, nil)
+    JR.put(this, :inventoryName, nil)
+    JR.put(this, :inventoryUserName, nil)
+    JR.put(this, :inventoryPassword, nil)
+    JR.put(this, :inventorySchema, nil)
+    JR.put(this, :inventoryServer, nil)
+    JR.put(this, :inventoryPort, nil)
+    JR.put(this, :staticPagesJdbcDriver, nil)
+    JR.put(this, :staticPagesName, nil)
+    JR.put(this, :staticPagesUserName, nil)
+    JR.put(this, :staticPagesPassword, nil)
+    JR.put(this, :staticPagesSchema, nil)
+    JR.put(this, :staticPagesServer, nil)
+    JR.put(this, :staticPagesPort, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-new(Map) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Map),
-    This.
+  def jnew(p_map) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_map)
+    this
+  end
 
-'$init'(This, Map) ->
-    init_fields(This),
-        StringBuffer = 'StringMaker':new(),
-        HashMap = (fun(Target_N67284) -> (get({Target_N67284, '$class'})):createHashMap(Target_N67284) end)('StdUtil':getInstance()),
-        Keys = (get({Map, '$class'})):keySet(Map),
-        KeyArray = (get({Keys, '$class'})):toArray(Keys),
-        Size = array:size(KeyArray),
-        lists:foreach(fun(Index) ->
-            Key = array:get(Index, KeyArray),
-            Values = (get({Map, '$class'})):get(Map, Key),
-            (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))),
-            (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "key: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " Value: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()")
-        end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):getFormData(This, HashMap)
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinit(this, p_map) do
+    cond do
+      JR.instance_of(p_map, Map) -> jctor_N72732(this, p_map)
+      true -> jctor_N73547(this, p_map)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N72732, [Map]}, {:jctor_N73547, [J.HashMap]}]
 
 
-getFormData(This, HashMap) ->
-        try
-            InitializerData = 'InitializerData':getInstance(),
-            put({This, userJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERJDBCDRIVER'}))),
-            put({This, userName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERNAME'}))),
-            put({This, userUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERUSERNAME'}))),
-            put({This, userPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERPASSWORD'}))),
-            put({This, userSchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERSCHEMA'}))),
-            put({This, userServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERSERVER'}))),
-            put({This, userPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'CUSTOMERPORT'}))),
-            put({This, historyJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYJDBCDRIVER'}))),
-            put({This, historyName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYNAME'}))),
-            put({This, historyUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYUSERNAME'}))),
-            put({This, historyPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYPASSWORD'}))),
-            put({This, historySchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYSCHEMA'}))),
-            put({This, historyServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYSERVER'}))),
-            put({This, historyPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'HISTORYPORT'}))),
-            put({This, logJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGJDBCDRIVER'}))),
-            put({This, logName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGNAME'}))),
-            put({This, logUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGUSERNAME'}))),
-            put({This, logPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGPASSWORD'}))),
-            put({This, logSchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGSCHEMA'}))),
-            put({This, logServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGSERVER'}))),
-            put({This, logPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'LOGPORT'}))),
-            put({This, inventoryJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYJDBCDRIVER'}))),
-            put({This, inventoryName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYNAME'}))),
-            put({This, inventoryUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYUSERNAME'}))),
-            put({This, inventoryPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYPASSWORD'}))),
-            put({This, inventorySchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYSCHEMA'}))),
-            put({This, inventoryServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYSERVER'}))),
-            put({This, inventoryPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'INVENTORYPORT'}))),
-            put({This, staticPagesJdbcDriver}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESJDBCDRIVER'}))),
-            put({This, staticPagesName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESNAME'}))),
-            put({This, staticPagesUserName}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESUSERNAME'}))),
-            put({This, staticPagesPassword}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESPASSWORD'}))),
-            put({This, staticPagesSchema}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESSCHEMA'}))),
-            put({This, staticPagesServer}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESSERVER'}))),
-            put({This, staticPagesPort}, (get({HashMap, '$class'})):get(HashMap, get({InitializerData, 'STATICPAGESPORT'})))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to get form data", This, "getFormData()", E)
-        end.
+  def jctor_N72732(this, p_map) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_stringBuffer = StringMaker.jnew()
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_keys = JR.call(p_map, :jm_keySet, [])
+        l_keyArray = JR.call(l_keys, :jm_toArray, [])
+        l_size = JR.alength(l_keyArray)
+        (jloop_n72985 = fn jloop_n72985, l_index ->
+          if (l_index < l_size) do
+            l_key = JR.aget(l_keyArray, l_index)
+            l_values = JR.call(p_map, :jm_get, [l_key])
+            JR.call(l_hashMap, :jm_put, [JR.new_string(l_key), JR.new_string(JR.aget(l_values, 0))])
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(l_stringBuffer, :jm_append, ["key: "])
+            JR.call(l_stringBuffer, :jm_append, [l_key])
+            JR.call(l_stringBuffer, :jm_append, [" Value: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.aget(l_values, 0)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "getFormData()"])
+            jloop_n72985.(jloop_n72985, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72985.(jloop_n72985, 0))
+        JR.call(this, :jm_getFormData, [l_hashMap])
+    end)
+  end
 
-isJdbcDriverValid(This, JdbcDriverClassPathString) when (is_list(JdbcDriverClassPathString) orelse JdbcDriverClassPathString =:= undefined) ->
-        try
-            (fun(Target_N70641) -> (get({Target_N70641, '$class'})):newInstance(Target_N70641) end)('Class':forName(JdbcDriverClassPathString)),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRELOADERERROR'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+  def jctor_N73547(this, p_initHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_getFormData, [p_initHashMap])
+    end)
+  end
 
-isValid(This) ->
-        put({local, isValid}, true),
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, userJdbcDriver}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, historyJdbcDriver}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, logJdbcDriver}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, inventoryJdbcDriver}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, staticPagesJdbcDriver}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            put({local, isValid}, false);
-            false -> ok
-        end,
-        get({local, isValid}).
 
-getJdbcDriverValidationInfo(This, JdbcDriver) when (is_list(JdbcDriver) orelse JdbcDriver =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "The JDBC driver ("),
-        (get({StringBuffer, '$class'})):append(StringBuffer, JdbcDriver),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ") you have provided is not valid.<br/>"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-getJdbcDriverSolutionInfo(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "1. A JDBC driver you specified is not in your classpath.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "2. The JDBC driver you specified does not exit.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution: Get a JDBC driver. <br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "3. The JDBC driver you specified is not valid.<br/>"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Solution: Use a valid JDBC driver.<p/>"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getFormData(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_initializerData = InitializerData.jm_getInstance()
+            JR.rput(this, :userJdbcDriver, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERJDBCDRIVER)]))
+            JR.rput(this, :userName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERNAME)]))
+            JR.rput(this, :userUserName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERUSERNAME)]))
+            JR.rput(this, :userPassword, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERPASSWORD)]))
+            JR.rput(this, :userSchema, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERSCHEMA)]))
+            JR.rput(this, :userServer, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERSERVER)]))
+            JR.rput(this, :userPort, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :CUSTOMERPORT)]))
+            JR.rput(this, :historyJdbcDriver, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYJDBCDRIVER)]))
+            JR.rput(this, :historyName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYNAME)]))
+            JR.rput(this, :historyUserName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYUSERNAME)]))
+            JR.rput(this, :historyPassword, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYPASSWORD)]))
+            JR.rput(this, :historySchema, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYSCHEMA)]))
+            JR.rput(this, :historyServer, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYSERVER)]))
+            JR.rput(this, :historyPort, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :HISTORYPORT)]))
+            JR.rput(this, :logJdbcDriver, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGJDBCDRIVER)]))
+            JR.rput(this, :logName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGNAME)]))
+            JR.rput(this, :logUserName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGUSERNAME)]))
+            JR.rput(this, :logPassword, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGPASSWORD)]))
+            JR.rput(this, :logSchema, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGSCHEMA)]))
+            JR.rput(this, :logServer, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGSERVER)]))
+            JR.rput(this, :logPort, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :LOGPORT)]))
+            JR.rput(this, :inventoryJdbcDriver, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYJDBCDRIVER)]))
+            JR.rput(this, :inventoryName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYNAME)]))
+            JR.rput(this, :inventoryUserName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYUSERNAME)]))
+            JR.rput(this, :inventoryPassword, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYPASSWORD)]))
+            JR.rput(this, :inventorySchema, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYSCHEMA)]))
+            JR.rput(this, :inventoryServer, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYSERVER)]))
+            JR.rput(this, :inventoryPort, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :INVENTORYPORT)]))
+            JR.rput(this, :staticPagesJdbcDriver, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESJDBCDRIVER)]))
+            JR.rput(this, :staticPagesName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESNAME)]))
+            JR.rput(this, :staticPagesUserName, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESUSERNAME)]))
+            JR.rput(this, :staticPagesPassword, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESPASSWORD)]))
+            JR.rput(this, :staticPagesSchema, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESSCHEMA)]))
+            JR.rput(this, :staticPagesServer, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESSERVER)]))
+            JR.rput(this, :staticPagesPort, JR.call(p_hashMap, :jm_get, [JR.get(l_initializerData, :STATICPAGESPORT)]))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, ["Unable to get form data", this, "getFormData()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getInvalidInfo(This) ->
-        put({local, isJdbcDriversValid}, true),
-        StringBuffer = 'StringMaker':new(),
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, userJdbcDriver}))) of
-            true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, userJdbcDriver})));
-            false -> ok
-        end,
-        StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["User db name should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, userUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["User db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, userPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["User DB password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, historyJdbcDriver}))) of
-            true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, historyJdbcDriver})));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["History db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, historyUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["History db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, historyPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["History db password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, logJdbcDriver}))) of
-            true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, logJdbcDriver})));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Log db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, logUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Log db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, logPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Log db password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, inventoryJdbcDriver}))) of
-            true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, inventoryJdbcDriver})));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Inventory db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, inventoryUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Inventory db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, inventoryPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Inventory DB password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({This, '$class'})):isJdbcDriverValid(This, get({This, staticPagesJdbcDriver}))) of
-            true ->
-            put({local, isJdbcDriversValid}, false),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverValidationInfo(This, get({This, staticPagesJdbcDriver})));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAXDB'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Static Pages db should be < ", get({'Initializer', 'MAXDB'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, staticPagesUserName}), get({'Initializer', 'MIN'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Static Pages db username should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MIN'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isValidNotRequired(StringValidationUtil, get({This, staticPagesPassword}), get({'Initializer', 'MINPASSWORD'}), get({'Initializer', 'MAX'}))) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat([lists:concat([lists:concat(["Static Pages DB password should be < ", get({'Initializer', 'MAX'})]), " and > "]), get({'Initializer', 'MINPASSWORD'})]), " characters in length.<br />"]));
-            false -> ok
-        end,
-        case (not get({local, isJdbcDriversValid})) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getJdbcDriverSolutionInfo(This));
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-% throws Exception
-set(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Creating DB connection files", This, "set()"),
-        UserDbInitInfo = 'UserDbInitInfo':new(false),
-        (get({UserDbInitInfo, '$class'})):setJdbcDriver(UserDbInitInfo, get({This, userJdbcDriver})),
-        (get({UserDbInitInfo, '$class'})):setName(UserDbInitInfo, get({This, userName})),
-        (get({UserDbInitInfo, '$class'})):setUserName(UserDbInitInfo, get({This, userUserName})),
-        (get({UserDbInitInfo, '$class'})):setPassword(UserDbInitInfo, get({This, userPassword})),
-        (get({UserDbInitInfo, '$class'})):setSchema(UserDbInitInfo, get({This, userSchema})),
-        (get({UserDbInitInfo, '$class'})):setServer(UserDbInitInfo, get({This, userServer})),
-        (get({UserDbInitInfo, '$class'})):setPort(UserDbInitInfo, get({This, userPort})),
-        (get({UserDbInitInfo, '$class'})):setHasRead(UserDbInitInfo, true),
-        (get({UserDbInitInfo, '$class'})):write(UserDbInitInfo),
-        HistoryDbInitInfo = 'HistoryDbInitInfo':new(false),
-        (get({HistoryDbInitInfo, '$class'})):setJdbcDriver(HistoryDbInitInfo, get({This, historyJdbcDriver})),
-        (get({HistoryDbInitInfo, '$class'})):setName(HistoryDbInitInfo, get({This, historyName})),
-        (get({HistoryDbInitInfo, '$class'})):setUserName(HistoryDbInitInfo, get({This, historyUserName})),
-        (get({HistoryDbInitInfo, '$class'})):setPassword(HistoryDbInitInfo, get({This, historyPassword})),
-        (get({HistoryDbInitInfo, '$class'})):setSchema(HistoryDbInitInfo, get({This, historySchema})),
-        (get({HistoryDbInitInfo, '$class'})):setServer(HistoryDbInitInfo, get({This, historyServer})),
-        (get({HistoryDbInitInfo, '$class'})):setPort(HistoryDbInitInfo, get({This, historyPort})),
-        (get({HistoryDbInitInfo, '$class'})):setHasRead(HistoryDbInitInfo, true),
-        (get({HistoryDbInitInfo, '$class'})):write(HistoryDbInitInfo),
-        LogDbInitInfo = 'LogDbInitInfo':new(false),
-        (get({LogDbInitInfo, '$class'})):setJdbcDriver(LogDbInitInfo, get({This, logJdbcDriver})),
-        (get({LogDbInitInfo, '$class'})):setName(LogDbInitInfo, get({This, logName})),
-        (get({LogDbInitInfo, '$class'})):setUserName(LogDbInitInfo, get({This, logUserName})),
-        (get({LogDbInitInfo, '$class'})):setPassword(LogDbInitInfo, get({This, logPassword})),
-        (get({LogDbInitInfo, '$class'})):setSchema(LogDbInitInfo, get({This, logSchema})),
-        (get({LogDbInitInfo, '$class'})):setServer(LogDbInitInfo, get({This, logServer})),
-        (get({LogDbInitInfo, '$class'})):setPort(LogDbInitInfo, get({This, logPort})),
-        (get({LogDbInitInfo, '$class'})):setHasRead(LogDbInitInfo, true),
-        (get({LogDbInitInfo, '$class'})):write(LogDbInitInfo),
-        StaticPagesDbInitInfo = 'StaticPagesDbInitInfo':new(false),
-        (get({StaticPagesDbInitInfo, '$class'})):setJdbcDriver(StaticPagesDbInitInfo, get({This, staticPagesJdbcDriver})),
-        (get({StaticPagesDbInitInfo, '$class'})):setName(StaticPagesDbInitInfo, get({This, staticPagesName})),
-        (get({StaticPagesDbInitInfo, '$class'})):setUserName(StaticPagesDbInitInfo, get({This, staticPagesUserName})),
-        (get({StaticPagesDbInitInfo, '$class'})):setPassword(StaticPagesDbInitInfo, get({This, staticPagesPassword})),
-        (get({StaticPagesDbInitInfo, '$class'})):setSchema(StaticPagesDbInitInfo, get({This, staticPagesSchema})),
-        (get({StaticPagesDbInitInfo, '$class'})):setServer(StaticPagesDbInitInfo, get({This, staticPagesServer})),
-        (get({StaticPagesDbInitInfo, '$class'})):setPort(StaticPagesDbInitInfo, get({This, staticPagesPort})),
-        (get({StaticPagesDbInitInfo, '$class'})):setHasRead(StaticPagesDbInitInfo, true),
-        (get({StaticPagesDbInitInfo, '$class'})):write(StaticPagesDbInitInfo),
-        InventoryDbInitInfo = 'InventoryDbInitInfo':new(false),
-        (get({InventoryDbInitInfo, '$class'})):setJdbcDriver(InventoryDbInitInfo, get({This, inventoryJdbcDriver})),
-        (get({InventoryDbInitInfo, '$class'})):setName(InventoryDbInitInfo, get({This, inventoryName})),
-        (get({InventoryDbInitInfo, '$class'})):setUserName(InventoryDbInitInfo, get({This, inventoryUserName})),
-        (get({InventoryDbInitInfo, '$class'})):setPassword(InventoryDbInitInfo, get({This, inventoryPassword})),
-        (get({InventoryDbInitInfo, '$class'})):setSchema(InventoryDbInitInfo, get({This, inventorySchema})),
-        (get({InventoryDbInitInfo, '$class'})):setServer(InventoryDbInitInfo, get({This, inventoryServer})),
-        (get({InventoryDbInitInfo, '$class'})):setPort(InventoryDbInitInfo, get({This, inventoryPort})),
-        (get({InventoryDbInitInfo, '$class'})):setHasRead(InventoryDbInitInfo, true),
-        (get({InventoryDbInitInfo, '$class'})):write(InventoryDbInitInfo),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Created DB connection files", This, "set()").
+  def jm_isJdbcDriverValid(this, p_jdbcDriverClassPathString) when (is_binary(p_jdbcDriverClassPathString) or is_nil(p_jdbcDriverClassPathString)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(Class.jm_forName(p_jdbcDriverClassPathString), :jm_newInstance, [])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :isValid, true)
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :userJdbcDriver)) do
+            JR.lset(f, :isValid, false)
+        end
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :userName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :userUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :userPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :historyJdbcDriver)) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :historyName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :historyUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :historyPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :logJdbcDriver)) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :logName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :logUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :logPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :inventoryJdbcDriver)) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :inventoryName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :inventoryUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :inventoryPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :staticPagesJdbcDriver)) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :staticPagesName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :staticPagesUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :staticPagesPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.lset(f, :isValid, false)
+        end
+        throw({:jreturn, JR.lget(f, :isValid)})
+    end)
+  end
+
+
+  def jm_getJdbcDriverValidationInfo(this, p_jdbcDriver) when (is_binary(p_jdbcDriver) or is_nil(p_jdbcDriver)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["The JDBC driver ("])
+        JR.call(l_stringBuffer, :jm_append, [p_jdbcDriver])
+        JR.call(l_stringBuffer, :jm_append, [") you have provided is not valid.<br/>"])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getJdbcDriverSolutionInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["The following describes the possible problems and solutions regarding the Jdbc Driver error(s):<p/>"])
+        JR.call(l_stringBuffer, :jm_append, ["1. A JDBC driver you specified is not in your classpath.<br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["Solution 1: Move the JDBC driver into any directory specified in the existing classpath. <br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["Solution 2: Add the directory that contains the JDBC driver to the classpath.<br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["Solution 3: Add the JDBC driver to the WEB-INF/lib directory where you installed this webapp.<br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["2. The JDBC driver you specified does not exit.<br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["Solution: Get a JDBC driver. <br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["3. The JDBC driver you specified is not valid.<br/>"])
+        JR.call(l_stringBuffer, :jm_append, ["Solution: Use a valid JDBC driver.<p/>"])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getInvalidInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :isJdbcDriversValid, true)
+        l_stringBuffer = StringMaker.jnew()
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :userJdbcDriver)) do
+            JR.lset(f, :isJdbcDriversValid, false)
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getJdbcDriverValidationInfo(this, JR.get(this, :userJdbcDriver))])
+        end
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :userName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.call(l_stringBuffer, :jm_append, ["User db name should be < " <> JR.str(Initializer.jstatic_MAXDB()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :userUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["User db username should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :userPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["User DB password should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MINPASSWORD()) <> " characters in length.<br />"])
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :historyJdbcDriver)) do
+            JR.lset(f, :isJdbcDriversValid, false)
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getJdbcDriverValidationInfo(this, JR.get(this, :historyJdbcDriver))])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :historyName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.call(l_stringBuffer, :jm_append, ["History db should be < " <> JR.str(Initializer.jstatic_MAXDB()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :historyUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["History db username should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :historyPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["History db password should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MINPASSWORD()) <> " characters in length.<br />"])
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :logJdbcDriver)) do
+            JR.lset(f, :isJdbcDriversValid, false)
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getJdbcDriverValidationInfo(this, JR.get(this, :logJdbcDriver))])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :logName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Log db should be < " <> JR.str(Initializer.jstatic_MAXDB()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :logUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Log db username should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :logPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Log db password should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MINPASSWORD()) <> " characters in length.<br />"])
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :inventoryJdbcDriver)) do
+            JR.lset(f, :isJdbcDriversValid, false)
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getJdbcDriverValidationInfo(this, JR.get(this, :inventoryJdbcDriver))])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :inventoryName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Inventory db should be < " <> JR.str(Initializer.jstatic_MAXDB()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :inventoryUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Inventory db username should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :inventoryPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Inventory DB password should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MINPASSWORD()) <> " characters in length.<br />"])
+        end
+        if !__MODULE__.jm_isJdbcDriverValid(this, JR.get(this, :staticPagesJdbcDriver)) do
+            JR.lset(f, :isJdbcDriversValid, false)
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getJdbcDriverValidationInfo(this, JR.get(this, :staticPagesJdbcDriver))])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :staticPagesName), Initializer.jstatic_MIN(), Initializer.jstatic_MAXDB()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Static Pages db should be < " <> JR.str(Initializer.jstatic_MAXDB()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :staticPagesUserName), Initializer.jstatic_MIN(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Static Pages db username should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MIN()) <> " characters in length.<br />"])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isValidNotRequired, [JR.get(this, :staticPagesPassword), Initializer.jstatic_MINPASSWORD(), Initializer.jstatic_MAX()]) do
+            JR.call(l_stringBuffer, :jm_append, ["Static Pages DB password should be < " <> JR.str(Initializer.jstatic_MAX()) <> " and > " <> JR.str(Initializer.jstatic_MINPASSWORD()) <> " characters in length.<br />"])
+        end
+        if !JR.lget(f, :isJdbcDriversValid) do
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getJdbcDriverSolutionInfo(this)])
+        end
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Creating DB connection files", this, "set()"])
+        l_userDbInitInfo = UserDbInitInfo.jnew(false)
+        JR.call(l_userDbInitInfo, :jm_setJdbcDriver, [JR.get(this, :userJdbcDriver)])
+        JR.call(l_userDbInitInfo, :jm_setName, [JR.get(this, :userName)])
+        JR.call(l_userDbInitInfo, :jm_setUserName, [JR.get(this, :userUserName)])
+        JR.call(l_userDbInitInfo, :jm_setPassword, [JR.get(this, :userPassword)])
+        JR.call(l_userDbInitInfo, :jm_setSchema, [JR.get(this, :userSchema)])
+        JR.call(l_userDbInitInfo, :jm_setServer, [JR.get(this, :userServer)])
+        JR.call(l_userDbInitInfo, :jm_setPort, [JR.get(this, :userPort)])
+        JR.call(l_userDbInitInfo, :jm_setHasRead, [true])
+        JR.call(l_userDbInitInfo, :jm_write, [])
+        l_historyDbInitInfo = HistoryDbInitInfo.jnew(false)
+        JR.call(l_historyDbInitInfo, :jm_setJdbcDriver, [JR.get(this, :historyJdbcDriver)])
+        JR.call(l_historyDbInitInfo, :jm_setName, [JR.get(this, :historyName)])
+        JR.call(l_historyDbInitInfo, :jm_setUserName, [JR.get(this, :historyUserName)])
+        JR.call(l_historyDbInitInfo, :jm_setPassword, [JR.get(this, :historyPassword)])
+        JR.call(l_historyDbInitInfo, :jm_setSchema, [JR.get(this, :historySchema)])
+        JR.call(l_historyDbInitInfo, :jm_setServer, [JR.get(this, :historyServer)])
+        JR.call(l_historyDbInitInfo, :jm_setPort, [JR.get(this, :historyPort)])
+        JR.call(l_historyDbInitInfo, :jm_setHasRead, [true])
+        JR.call(l_historyDbInitInfo, :jm_write, [])
+        l_logDbInitInfo = LogDbInitInfo.jnew(false)
+        JR.call(l_logDbInitInfo, :jm_setJdbcDriver, [JR.get(this, :logJdbcDriver)])
+        JR.call(l_logDbInitInfo, :jm_setName, [JR.get(this, :logName)])
+        JR.call(l_logDbInitInfo, :jm_setUserName, [JR.get(this, :logUserName)])
+        JR.call(l_logDbInitInfo, :jm_setPassword, [JR.get(this, :logPassword)])
+        JR.call(l_logDbInitInfo, :jm_setSchema, [JR.get(this, :logSchema)])
+        JR.call(l_logDbInitInfo, :jm_setServer, [JR.get(this, :logServer)])
+        JR.call(l_logDbInitInfo, :jm_setPort, [JR.get(this, :logPort)])
+        JR.call(l_logDbInitInfo, :jm_setHasRead, [true])
+        JR.call(l_logDbInitInfo, :jm_write, [])
+        l_staticPagesDbInitInfo = StaticPagesDbInitInfo.jnew(false)
+        JR.call(l_staticPagesDbInitInfo, :jm_setJdbcDriver, [JR.get(this, :staticPagesJdbcDriver)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setName, [JR.get(this, :staticPagesName)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setUserName, [JR.get(this, :staticPagesUserName)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setPassword, [JR.get(this, :staticPagesPassword)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setSchema, [JR.get(this, :staticPagesSchema)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setServer, [JR.get(this, :staticPagesServer)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setPort, [JR.get(this, :staticPagesPort)])
+        JR.call(l_staticPagesDbInitInfo, :jm_setHasRead, [true])
+        JR.call(l_staticPagesDbInitInfo, :jm_write, [])
+        l_inventoryDbInitInfo = InventoryDbInitInfo.jnew(false)
+        JR.call(l_inventoryDbInitInfo, :jm_setJdbcDriver, [JR.get(this, :inventoryJdbcDriver)])
+        JR.call(l_inventoryDbInitInfo, :jm_setName, [JR.get(this, :inventoryName)])
+        JR.call(l_inventoryDbInitInfo, :jm_setUserName, [JR.get(this, :inventoryUserName)])
+        JR.call(l_inventoryDbInitInfo, :jm_setPassword, [JR.get(this, :inventoryPassword)])
+        JR.call(l_inventoryDbInitInfo, :jm_setSchema, [JR.get(this, :inventorySchema)])
+        JR.call(l_inventoryDbInitInfo, :jm_setServer, [JR.get(this, :inventoryServer)])
+        JR.call(l_inventoryDbInitInfo, :jm_setPort, [JR.get(this, :inventoryPort)])
+        JR.call(l_inventoryDbInitInfo, :jm_setHasRead, [true])
+        JR.call(l_inventoryDbInitInfo, :jm_write, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Created DB connection files", this, "set()"])
+    end)
+  end
+end
+
 

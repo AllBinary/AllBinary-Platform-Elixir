@@ -16,6 +16,7 @@
 defmodule TitleAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SpecialAnimation
   def jstatic_method?(:jm_createAnimation, 6), do: true
   def jstatic_method?(_, _), do: false
@@ -46,7 +47,7 @@ defmodule TitleAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
+        JR.rput(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
         
         
         
@@ -58,8 +59,8 @@ defmodule TitleAnimation do
         
         
         
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :CLEAR_COLOR, JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR))
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :CLEAR_COLOR, JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR))
     nil
   end
 
@@ -84,11 +85,11 @@ defmodule TitleAnimation do
         SpecialAnimation.jinit(this, p_animationBehavior)
         TitleAnimation.jinitfields(this)
         JR.put(this, :lastFrameStartTime, JR.call(JR.get(this, :systemWrapper), :jm_currentTimeMillis, []))
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
         JR.put(this, :sizeP, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.put(this, :basicColorArray, p_basicColorArray)
-        JR.put(this, :dxArray, p_dxArray)
-        JR.put(this, :dyArray, p_dyArray)
+        JR.rput(this, :basicColorArray, p_basicColorArray)
+        JR.rput(this, :dxArray, p_dxArray)
+        JR.rput(this, :dyArray, p_dyArray)
         JR.put(this, :y, p_y)
         JR.put(this, :widthP, p_width)
         JR.call(this, :jm_reset, [])
@@ -108,7 +109,7 @@ defmodule TitleAnimation do
             JR.put(this, :lastFrameStartTime, l_currentTime)
         end
         if (JR.call(JR.aget(JR.get(this, :animationInterfaceArray), 0), :jm_getFrame, []) == 0) do
-            JR.postinc(l_indexedAnimationBehavior, :loopIndex, 1)
+            JR.postinc(l_indexedAnimationBehavior, :loopIndex, 1, :int32)
         end
     end)
   end
@@ -159,13 +160,13 @@ defmodule TitleAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n67909 = fn jloop_n67909, l_index ->
+        (jloop_n71421 = fn jloop_n71421, l_index ->
           if (l_index < JR.get(this, :sizeP)) do
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_setFrame, [p_frame])
-            jloop_n67909.(jloop_n67909, JR.int32(l_index + 1))
+            jloop_n71421.(jloop_n71421, JR.int32(l_index + 1))
           end
         end
-        jloop_n67909.(jloop_n67909, 0))
+        jloop_n71421.(jloop_n71421, 0))
     end)
   end
 
@@ -196,13 +197,13 @@ defmodule TitleAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n68301 = fn jloop_n68301, l_index ->
+        (jloop_n71813 = fn jloop_n71813, l_index ->
           if (l_index < JR.get(this, :sizeP)) do
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_previousFrame, [])
-            jloop_n68301.(jloop_n68301, JR.int32(l_index + 1))
+            jloop_n71813.(jloop_n71813, JR.int32(l_index + 1))
           end
         end
-        jloop_n68301.(jloop_n68301, 0))
+        jloop_n71813.(jloop_n71813, 0))
     end)
   end
 
@@ -226,11 +227,11 @@ defmodule TitleAnimation do
       _ = f
         JR.lset(f, :x, 0)
         if (JR.get(this, :widthP) != J.Integer.jstatic_MIN_VALUE()) do
-            JR.lset(f, :x, (JR.divide(((JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) - JR.get(this, :widthP))), 2)))
+            JR.lset(f, :x, (div((JR.int32(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) - JR.get(this, :widthP))), 2)))
         end
         JR.lset(f, :deltaX, 0)
         JR.lset(f, :deltaY, 0)
-        (jloop_n68884 = fn jloop_n68884, l_index ->
+        (jloop_n72396 = fn jloop_n72396, l_index ->
           if (l_index < JR.get(this, :sizeP)) do
             JR.lset(f, :deltaX, JR.int32(JR.aget(JR.get(this, :dxArray), l_index) + JR.lget(f, :x)))
             JR.lset(f, :deltaY, JR.int32(JR.aget(JR.get(this, :dyArray), l_index) + JR.get(this, :y)))
@@ -238,10 +239,10 @@ defmodule TitleAnimation do
                 JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP, [p_graphics, JR.aget(JR.get(this, :basicColorArray), l_index)])
             end
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_paintXY, [p_graphics, JR.lget(f, :deltaX), JR.lget(f, :deltaY)])
-            jloop_n68884.(jloop_n68884, JR.int32(l_index + 1))
+            jloop_n72396.(jloop_n72396, JR.int32(l_index + 1))
           end
         end
-        jloop_n68884.(jloop_n68884, 0))
+        jloop_n72396.(jloop_n72396, 0))
     end)
   end
 

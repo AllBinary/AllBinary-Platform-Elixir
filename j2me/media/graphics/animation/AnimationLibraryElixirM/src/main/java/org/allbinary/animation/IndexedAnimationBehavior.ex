@@ -16,6 +16,7 @@
 defmodule IndexedAnimationBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AnimationBehavior
   def jstatic_method?(_, _), do: false
 

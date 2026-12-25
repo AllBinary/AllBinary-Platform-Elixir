@@ -16,6 +16,7 @@
 defmodule BasicCrypt do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [CryptInterface]
   def jstatic_method?(_, _), do: false
@@ -34,7 +35,7 @@ defmodule BasicCrypt do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :byteUtil, ByteUtil.jm_getInstance())
+        JR.rput(this, :byteUtil, ByteUtil.jm_getInstance())
         
     nil
   end
@@ -56,12 +57,17 @@ defmodule BasicCrypt do
         try do
             JR.lset(f, :key, JR.call(TsUtil.jm_getInstance(), :jm_getByteArray, [p_keyAsString]))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, "AbCrypt(alg,key)", JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
-        JR.put(this, :key, JR.lget(f, :key))
+        JR.rput(this, :key, JR.lget(f, :key))
     end)
   end
 
@@ -74,10 +80,15 @@ defmodule BasicCrypt do
         try do
             throw({:jreturn, JR.call(this, :jm_mutilate, [p_array])})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE("Encrypt Failed", this, "encrypt", JR.lget(f, :e))
             throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -91,10 +102,15 @@ defmodule BasicCrypt do
         try do
             throw({:jreturn, JR.call(this, :jm_mutilate, [p_array])})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE("decrypt Failed", this, "decrypt", JR.lget(f, :e))
             throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -107,14 +123,14 @@ defmodule BasicCrypt do
       _ = f
       JR.lset(f, :array, p_array)
         JR.lset(f, :value, 0)
-        (jloop_n66660 = fn jloop_n66660, l_index ->
+        (jloop_n67774 = fn jloop_n67774, l_index ->
           if (l_index < JR.alength(JR.get(this, :key))) do
             JR.lset(f, :value, JR.aget(JR.get(this, :key), l_index))
             JR.lset(f, :array, JR.call(JR.get(this, :byteUtil), :jm_xor, [JR.lget(f, :array), JR.lget(f, :value)]))
-            jloop_n66660.(jloop_n66660, JR.int32(l_index + 1))
+            jloop_n67774.(jloop_n67774, JR.int32(l_index + 1))
           end
         end
-        jloop_n66660.(jloop_n66660, 0))
+        jloop_n67774.(jloop_n67774, 0))
         throw({:jreturn, JR.lget(f, :array)})
     end)
   end

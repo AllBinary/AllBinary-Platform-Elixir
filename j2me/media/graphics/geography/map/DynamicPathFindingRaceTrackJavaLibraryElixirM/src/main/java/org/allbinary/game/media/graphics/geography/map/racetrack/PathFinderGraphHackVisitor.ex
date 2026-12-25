@@ -16,6 +16,7 @@
 defmodule PathFinderGraphHackVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasePathFinderGraphVisitor
   def jstatic_method?(_, _), do: false
 
@@ -35,7 +36,7 @@ defmodule PathFinderGraphHackVisitor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -50,11 +51,7 @@ defmodule PathFinderGraphHackVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :edgeMinimum, p_edgeMinimum)
-      JR.lset(f, :minPathWeight, p_minPathWeight)
-      JR.lset(f, :maxPathWeight, p_maxPathWeight)
-        BasePathFinderGraphVisitor.jinit(this, JR.lget(f, :geographicMapInterface), JR.lget(f, :edgeMinimum), JR.lget(f, :minPathWeight), JR.lget(f, :maxPathWeight))
+        BasePathFinderGraphVisitor.jinit(this, p_geographicMapInterface, p_edgeMinimum, p_minPathWeight, p_maxPathWeight)
         PathFinderGraphHackVisitor.jinitfields(this)
     end)
   end
@@ -63,14 +60,10 @@ defmodule PathFinderGraphHackVisitor do
   def jm_visit(this, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
-        JR.call(this, :jm_fixStart, [JR.lget(f, :graph), JR.lget(f, :startPathFindingNodeList)])
-        JR.call(this, :jm_fixEnd, [JR.lget(f, :graph), JR.lget(f, :endPathFindingNodeList)])
-        JR.call(this, :jm_fixOverPassEdges, [JR.lget(f, :graph)])
+      _ = nil
+        __MODULE__.jm_fixStart(this, p_graph, p_startPathFindingNodeList)
+        __MODULE__.jm_fixEnd(this, p_graph, p_endPathFindingNodeList)
+        __MODULE__.jm_fixOverPassEdges(this, p_graph)
     end)
   end
 
@@ -78,24 +71,24 @@ defmodule PathFinderGraphHackVisitor do
   def jm_fixStart(this, p_graph, p_startPathFindingNodeList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-        JR.lset(f, :tiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :startPathFindingNodeList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :geographicMapCellPosition, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition))
-            JR.lset(f, :column, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []))
-            JR.lset(f, :row, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []))
-            JR.lset(f, :nextRow, JR.int32(JR.lget(f, :row) + 1))
-            if JR.call(JR.lget(f, :tiledLayer), :jm_isOnTileLayer, [JR.lget(f, :column), JR.lget(f, :nextRow)]) do
-                JR.lset(f, :geographicMapCellPositionNeighbor, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :nextRow)]))
-                JR.call(JR.lget(f, :graph), :jm_removeEdge, [JR.lget(f, :geographicMapCellPosition), JR.lget(f, :geographicMapCellPositionNeighbor)])
+      _ = nil
+        l_geographicMapCellPositionFactory = JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, [])
+        l_tiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        (jloop_n73045 = fn jloop_n73045, l_index ->
+          if (l_index >= 0) do
+            l_startPathFindingNode = JR.call(p_startPathFindingNodeList, :jm_get, [l_index])
+            l_geographicMapCellPosition = JR.get(l_startPathFindingNode, :geographicMapCellPosition)
+            l_column = JR.call(l_geographicMapCellPosition, :jm_getColumn, [])
+            l_row = JR.call(l_geographicMapCellPosition, :jm_getRow, [])
+            l_nextRow = JR.int32(l_row + 1)
+            if JR.call(l_tiledLayer, :jm_isOnTileLayer, [l_column, l_nextRow]) do
+                l_geographicMapCellPositionNeighbor = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [l_column, l_nextRow])
+                JR.call(p_graph, :jm_removeEdge, [l_geographicMapCellPosition, l_geographicMapCellPositionNeighbor])
             end
-        end)
+            jloop_n73045.(jloop_n73045, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n73045.(jloop_n73045, JR.int32(JR.call(p_startPathFindingNodeList, :jm_size, []) - 1)))
     end)
   end
 
@@ -103,25 +96,25 @@ defmodule PathFinderGraphHackVisitor do
   def jm_fixEnd(this, p_graph, p_endPathFindingNodeList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
-        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-        JR.lset(f, :tiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :endPathFindingNodeList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :endPathFindingNode, JR.call(JR.lget(f, :endPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :geographicMapCellPosition, JR.get(JR.lget(f, :endPathFindingNode), :geographicMapCellPosition))
-            JR.call(JR.lget(f, :graph), :jm_addVertex, [JR.lget(f, :geographicMapCellPosition)])
-            JR.lset(f, :column, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getColumn, []))
-            JR.lset(f, :row, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getRow, []))
-            JR.lset(f, :nextRow, JR.int32(JR.lget(f, :row) + 1))
-            if JR.call(JR.lget(f, :tiledLayer), :jm_isOnTileLayer, [JR.lget(f, :column), JR.lget(f, :nextRow)]) do
-                JR.lset(f, :geographicMapCellPositionNeighbor, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :nextRow)]))
-                JR.call(JR.lget(f, :graph), :jm_addEdge, [JR.lget(f, :geographicMapCellPosition), JR.lget(f, :geographicMapCellPositionNeighbor)])
+      _ = nil
+        l_geographicMapCellPositionFactory = JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, [])
+        l_tiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        (jloop_n73702 = fn jloop_n73702, l_index ->
+          if (l_index >= 0) do
+            l_endPathFindingNode = JR.call(p_endPathFindingNodeList, :jm_get, [l_index])
+            l_geographicMapCellPosition = JR.get(l_endPathFindingNode, :geographicMapCellPosition)
+            JR.call(p_graph, :jm_addVertex, [l_geographicMapCellPosition])
+            l_column = JR.call(l_geographicMapCellPosition, :jm_getColumn, [])
+            l_row = JR.call(l_geographicMapCellPosition, :jm_getRow, [])
+            l_nextRow = JR.int32(l_row + 1)
+            if JR.call(l_tiledLayer, :jm_isOnTileLayer, [l_column, l_nextRow]) do
+                l_geographicMapCellPositionNeighbor = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [l_column, l_nextRow])
+                JR.call(p_graph, :jm_addEdge, [l_geographicMapCellPosition, l_geographicMapCellPositionNeighbor])
             end
-        end)
+            jloop_n73702.(jloop_n73702, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n73702.(jloop_n73702, JR.int32(JR.call(p_endPathFindingNodeList, :jm_size, []) - 1)))
     end)
   end
 
@@ -129,25 +122,26 @@ defmodule PathFinderGraphHackVisitor do
   def jm_fixOverPassEdges(this, p_graph) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-        JR.lset(f, :raceTrackGeographicMap, JR.get(this, :geographicMapInterface))
-        JR.lset(f, :CellPositionArray, JR.call(JR.call(JR.lget(f, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getOverPassGeographicMapCellPositionArray, []))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.lget(f, :CellPositionArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :overPassGeographicMapCellPosition, JR.aget(JR.lget(f, :CellPositionArray), JR.lget(f, :index)))
-            JR.call(JR.get(this, :logUtil), :jm_putF, ["Fixing Over Pass: " <> JR.str(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, [])) <> ", " <> JR.str(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])), this, "fixOverPassEdges"])
-            JR.lset(f, :underPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
-            JR.lset(f, :rightUnderPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.add(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []), 1), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
-            JR.lset(f, :leftUnderPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [(JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []) - 1), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
-            JR.call(JR.lget(f, :graph), :jm_removeEdge, [JR.lget(f, :underPassGeographicMapCellPosition), JR.lget(f, :rightUnderPassGeographicMapCellPosition)])
-            JR.call(JR.lget(f, :graph), :jm_removeEdge, [JR.lget(f, :underPassGeographicMapCellPosition), JR.lget(f, :leftUnderPassGeographicMapCellPosition)])
-            JR.call(JR.lget(f, :graph), :jm_addVertex, [JR.lget(f, :overPassGeographicMapCellPosition)])
-            JR.call(JR.lget(f, :graph), :jm_addEdge, [JR.lget(f, :overPassGeographicMapCellPosition), JR.lget(f, :rightUnderPassGeographicMapCellPosition)])
-            JR.call(JR.lget(f, :graph), :jm_addEdge, [JR.lget(f, :overPassGeographicMapCellPosition), JR.lget(f, :leftUnderPassGeographicMapCellPosition)])
-        end)
+      _ = nil
+        l_geographicMapCellPositionFactory = JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, [])
+        l_raceTrackGeographicMap = JR.get(this, :geographicMapInterface)
+        l_CellPositionArray = JR.call(JR.call(l_raceTrackGeographicMap, :jm_getRaceTrackData, []), :jm_getOverPassGeographicMapCellPositionArray, [])
+        (jloop_n74450 = fn jloop_n74450, l_index ->
+          if (l_index >= 0) do
+            l_overPassGeographicMapCellPosition = JR.aget(l_CellPositionArray, l_index)
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Fixing Over Pass: " <> JR.str(JR.call(l_overPassGeographicMapCellPosition, :jm_getColumn, [])) <> ", " <> JR.str(JR.call(l_overPassGeographicMapCellPosition, :jm_getRow, [])), this, "fixOverPassEdges"])
+            l_underPassGeographicMapCellPosition = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [JR.call(l_overPassGeographicMapCellPosition, :jm_getColumn, []), JR.call(l_overPassGeographicMapCellPosition, :jm_getRow, [])])
+            l_rightUnderPassGeographicMapCellPosition = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [JR.int32(JR.call(l_overPassGeographicMapCellPosition, :jm_getColumn, []) + 1), JR.call(l_overPassGeographicMapCellPosition, :jm_getRow, [])])
+            l_leftUnderPassGeographicMapCellPosition = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [JR.int32(JR.call(l_overPassGeographicMapCellPosition, :jm_getColumn, []) - 1), JR.call(l_overPassGeographicMapCellPosition, :jm_getRow, [])])
+            JR.call(p_graph, :jm_removeEdge, [l_underPassGeographicMapCellPosition, l_rightUnderPassGeographicMapCellPosition])
+            JR.call(p_graph, :jm_removeEdge, [l_underPassGeographicMapCellPosition, l_leftUnderPassGeographicMapCellPosition])
+            JR.call(p_graph, :jm_addVertex, [l_overPassGeographicMapCellPosition])
+            JR.call(p_graph, :jm_addEdge, [l_overPassGeographicMapCellPosition, l_rightUnderPassGeographicMapCellPosition])
+            JR.call(p_graph, :jm_addEdge, [l_overPassGeographicMapCellPosition, l_leftUnderPassGeographicMapCellPosition])
+            jloop_n74450.(jloop_n74450, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n74450.(jloop_n74450, JR.int32(JR.alength(l_CellPositionArray) - 1)))
     end)
   end
 
@@ -155,23 +149,22 @@ defmodule PathFinderGraphHackVisitor do
   def jm_fixPath(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
-      JR.lset(f, :pathList, p_pathList)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :startPathFindingNodeList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :endPathFindingNode, JR.call(JR.lget(f, :endPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
-            if JR.call(BasicGeographicMapUtil.jm_getInstance(), :jm_isSameCellPosition, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition), JR.get(JR.lget(f, :endPathFindingNode), :geographicMapCellPosition)]) do
-                if JR.call(JR.lget(f, :pathList), :jm_remove, [JR.get(JR.lget(f, :endPathFindingNode), :geographicMapCellPosition)]) do
-                    JR.call(JR.lget(f, :pathList), :jm_remove, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
-                    JR.call(JR.lget(f, :pathList), :jm_addAt, [0, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
+      _ = nil
+        (jloop_n75194 = fn jloop_n75194, l_index ->
+          if (l_index >= 0) do
+            l_endPathFindingNode = JR.call(p_endPathFindingNodeList, :jm_get, [l_index])
+            l_startPathFindingNode = JR.call(p_startPathFindingNodeList, :jm_get, [l_index])
+            if JR.call(BasicGeographicMapUtil.jm_getInstance(), :jm_isSameCellPosition, [JR.get(l_startPathFindingNode, :geographicMapCellPosition), JR.get(l_endPathFindingNode, :geographicMapCellPosition)]) do
+                if JR.call(p_pathList, :jm_remove, [JR.get(l_endPathFindingNode, :geographicMapCellPosition)]) do
+                    JR.call(p_pathList, :jm_remove, [JR.get(l_startPathFindingNode, :geographicMapCellPosition)])
+                    JR.call(p_pathList, :jm_addAt, [0, JR.get(l_startPathFindingNode, :geographicMapCellPosition)])
                 end
             end
-        end)
-        JR.call(this, :jm_removeOverPassEdges, [JR.lget(f, :pathList)])
+            jloop_n75194.(jloop_n75194, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n75194.(jloop_n75194, JR.int32(JR.call(p_startPathFindingNodeList, :jm_size, []) - 1)))
+        __MODULE__.jm_removeOverPassEdges(this, p_pathList)
     end)
   end
 
@@ -179,21 +172,22 @@ defmodule PathFinderGraphHackVisitor do
   def jm_removeOverPassEdges(this, p_pathList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathList, p_pathList)
-        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-        JR.lset(f, :raceTrackGeographicMap, JR.get(this, :geographicMapInterface))
-        JR.lset(f, :CellPositionArray, JR.call(JR.call(JR.lget(f, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getOverPassGeographicMapCellPositionArray, []))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.lget(f, :CellPositionArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :overPassGeographicMapCellPosition, JR.aget(JR.lget(f, :CellPositionArray), JR.lget(f, :index)))
-            JR.lset(f, :underPassGeographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :overPassGeographicMapCellPosition), :jm_getRow, [])]))
-            JR.lset(f, :indexOf, JR.call(JR.lget(f, :pathList), :jm_indexOf, [JR.lget(f, :overPassGeographicMapCellPosition)]))
-            if (JR.lget(f, :indexOf) != -1) do
-                JR.call(JR.lget(f, :pathList), :jm_set, [JR.lget(f, :indexOf), JR.lget(f, :underPassGeographicMapCellPosition)])
+      _ = nil
+        l_geographicMapCellPositionFactory = JR.call(JR.get(this, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, [])
+        l_raceTrackGeographicMap = JR.get(this, :geographicMapInterface)
+        l_CellPositionArray = JR.call(JR.call(l_raceTrackGeographicMap, :jm_getRaceTrackData, []), :jm_getOverPassGeographicMapCellPositionArray, [])
+        (jloop_n75895 = fn jloop_n75895, l_index ->
+          if (l_index >= 0) do
+            l_overPassGeographicMapCellPosition = JR.aget(l_CellPositionArray, l_index)
+            l_underPassGeographicMapCellPosition = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [JR.call(l_overPassGeographicMapCellPosition, :jm_getColumn, []), JR.call(l_overPassGeographicMapCellPosition, :jm_getRow, [])])
+            l_indexOf = JR.call(p_pathList, :jm_indexOf, [l_overPassGeographicMapCellPosition])
+            if (l_indexOf != -1) do
+                JR.call(p_pathList, :jm_set, [l_indexOf, l_underPassGeographicMapCellPosition])
             end
-        end)
+            jloop_n75895.(jloop_n75895, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n75895.(jloop_n75895, JR.int32(JR.alength(l_CellPositionArray) - 1)))
     end)
   end
 
@@ -201,10 +195,8 @@ defmodule PathFinderGraphHackVisitor do
   def jm_isValid(this, p_graphPath) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
-        if (((JR.call(JR.call(JR.lget(f, :graphPath), :jm_getEdgeList, []), :jm_size, []) > JR.get(this, :edgeMinimum)) && (JR.call(JR.lget(f, :graphPath), :jm_getWeight, []) < JR.get(this, :maxPathWeight))) && (JR.call(JR.lget(f, :graphPath), :jm_getWeight, []) > JR.get(this, :minPathWeight))) do
+      _ = nil
+        if (((JR.call(JR.call(p_graphPath, :jm_getEdgeList, []), :jm_size, []) > JR.get(this, :edgeMinimum)) && (JR.call(p_graphPath, :jm_getWeight, []) < JR.get(this, :maxPathWeight))) && (JR.call(p_graphPath, :jm_getWeight, []) > JR.get(this, :minPathWeight))) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})

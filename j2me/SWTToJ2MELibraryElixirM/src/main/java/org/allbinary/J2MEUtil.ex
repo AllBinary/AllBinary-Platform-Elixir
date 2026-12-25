@@ -16,6 +16,7 @@
 defmodule J2MEUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_isJ2ME, 0), do: true
   def jstatic_method?(:jm_isJ2SE, 0), do: true
@@ -56,29 +57,17 @@ defmodule J2MEUtil do
 
 
   def jm_isJ2ME() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    false
   end
 
 
   def jm_isJ2SE() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    false
   end
 
 
   def jm_isHTML() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    false
   end
 end
 

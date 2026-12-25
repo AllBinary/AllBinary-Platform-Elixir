@@ -16,15 +16,31 @@
 defmodule GeographicMapCellType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, fn -> JR.anew(0, nil) end)
+def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, fn -> nil end)
   def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, value)
-def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, fn -> GeographicMapCellType.jnew(J.Integer.jstatic_MIN_VALUE(), 0) end)
+def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, fn -> nil end)
   def jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE(value), do: JR.static_put(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY, fn -> jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY(JR.anew(0, nil)) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GEOGRAPHIC_MAP_CELL_TYPE, fn -> jstatic_set_NULL_GEOGRAPHIC_MAP_CELL_TYPE(GeographicMapCellType.jnew(J.Integer.jstatic_MIN_VALUE(), 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,7 +53,7 @@ def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -53,18 +69,16 @@ def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :reset, p_reset)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :type, JR.lget(f, :type))
-        if (JR.lget(f, :type) != J.Integer.jstatic_MIN_VALUE()) do
-            JR.lset(f, :geographicMapCellTypeFactory, GeographicMapCellTypeFactory.jm_getInstance())
-            JR.lset(f, :geographicMapCellTypeArray, JR.call(JR.lget(f, :geographicMapCellTypeFactory), :jm_getGeographicMapCellTypeArray, []))
-            if ((JR.aget(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type)) == nil) || (JR.lget(f, :reset) == 1)) do
-                JR.aset(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :type), this)
+        JR.put(this, :type, p_type)
+        if (p_type != J.Integer.jstatic_MIN_VALUE()) do
+            l_geographicMapCellTypeFactory = GeographicMapCellTypeFactory.jm_getInstance()
+            l_geographicMapCellTypeArray = JR.call(l_geographicMapCellTypeFactory, :jm_getGeographicMapCellTypeArray, [])
+            if ((JR.aget(l_geographicMapCellTypeArray, p_type) == nil) || (p_reset == 1)) do
+                JR.aset(l_geographicMapCellTypeArray, p_type, this)
             else
-                if (JR.lget(f, :reset) != -1) do
+                if (p_reset != -1) do
                     throw({:jexception, JR.exception("RuntimeException", "")})
                 end
             end
@@ -74,22 +88,14 @@ def jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE(), do: JR.static_get(__MODULE__, :NULL
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :type)})
-    end)
+    _ = this
+    JR.get(this, :type)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.get(this, :type)]), :jm_toString, [])})
-    end)
+    _ = this
+    JR.call(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.get(this, :type)]), :jm_toString, [])
   end
 end
 

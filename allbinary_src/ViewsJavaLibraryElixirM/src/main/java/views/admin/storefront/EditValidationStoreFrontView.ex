@@ -1,101 +1,140 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.storefront
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.storefront
 
--module('EditValidationStoreFrontView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule EditValidationStoreFrontView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('StoreFrontComponent', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: StoreFrontComponent
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'StoreFrontComponent':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-isValid(This) ->
-        try
-            put({local, valid}, true),
-            case ((get({get({This, newStoreFrontInterface}), '$class'})):isNameValid(get({This, newStoreFrontInterface})) =:= false) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case ('StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))) =:= undefined) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            put({This, newStoreFrontInterface}, 'StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface})))),
-            get({local, valid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case ((get({get({This, newStoreFrontInterface}), '$class'})):isNameValid(get({This, newStoreFrontInterface})) =:= false) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, newStoreFrontInterface}), '$class'})):nameValidationInfo(get({This, newStoreFrontInterface})));
-                false -> ok
-            end,
-            case ('StoreFrontFactory':getInstance((get({get({This, newStoreFrontInterface}), '$class'})):getName(get({This, newStoreFrontInterface}))) =:= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([get({This, newStoreFrontInterface}), " does not exist.<br>"]));
-                false -> ok
-            end,
-            "Unkown Error"
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        StoreFrontComponent.jinit(this, p_transformInfoInterface)
+        EditValidationStoreFrontView.jinitfields(this)
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'StoreFrontComponent':getTransformInfoInterface(This).
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :valid, true)
+            if (JR.call(JR.get(this, :newStoreFrontInterface), :jm_isNameValid, []) == false) do
+                JR.lset(f, :valid, false)
+            end
+            if (StoreFrontFactory.jm_getInstance(JR.call(JR.get(this, :newStoreFrontInterface), :jm_getName, [])) == nil) do
+                JR.lset(f, :valid, false)
+            end
+            JR.rput(this, :newStoreFrontInterface, StoreFrontFactory.jm_getInstance(JR.call(JR.get(this, :newStoreFrontInterface), :jm_getName, [])))
+            throw({:jreturn, JR.lget(f, :valid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if (JR.call(JR.get(this, :newStoreFrontInterface), :jm_isNameValid, []) == false) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :newStoreFrontInterface), :jm_nameValidationInfo, [])])
+            end
+            if (StoreFrontFactory.jm_getInstance(JR.call(JR.get(this, :newStoreFrontInterface), :jm_getName, [])) == nil) do
+                JR.call(l_stringBuffer, :jm_append, [JR.str(JR.get(this, :newStoreFrontInterface)) <> " does not exist.<br>"])
+            end
+            throw({:jreturn, "Unkown Error"})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(StoreFrontComponent, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

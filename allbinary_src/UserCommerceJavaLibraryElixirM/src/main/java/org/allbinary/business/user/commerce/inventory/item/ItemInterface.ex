@@ -1,202 +1,647 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.item
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.data.tables.TableMappingInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
--module('ItemInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule ItemInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableMappingInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setId), do: String
+  def jparam_type(:jm_setNumber), do: String
+  def jparam_type(:jm_setInBaskets), do: String
+  def jparam_type(:jm_setWeight), do: String
+  def jparam_type(:jm_setEnabled), do: String
+  def jparam_type(:jm_setNewOrUsed), do: String
+  def jparam_type(:jm_setSummary), do: String
+  def jparam_type(:jm_setDistributor), do: String
+  def jparam_type(:jm_setIdUsedByDistributor), do: String
+  def jparam_type(:jm_setProducedBy), do: String
+  def jparam_type(:jm_setProductionDate), do: String
+  def jparam_type(:jm_setStartProductionDate), do: String
+  def jparam_type(:jm_setDescription), do: String
+  def jparam_type(:jm_setKeywords), do: String
+  def jparam_type(:jm_setCategory), do: String
+  def jparam_type(:jm_setType), do: String
+  def jparam_type(:jm_setSmallImage), do: String
+  def jparam_type(:jm_setMediumImage), do: String
+  def jparam_type(:jm_setLargeImage), do: String
+  def jparam_type(:jm_setTimeEntered), do: String
+  def jparam_type(:jm_setLastModified), do: String
+  def jparam_type(:jm_setPrice), do: Money
+  def jparam_type(:jm_setComment), do: String
+  def jparam_type(:jm_setCustoms), do: String
+  def jparam_type(:jm_setDownloads), do: String
+  def jparam_type(:jm_setGroups), do: String
+  def jparam_type(:jm_setOptions), do: String
+  def jparam_type(:jm_setPermissions), do: String
+  def jparam_type(:jm_setSpecials), do: String
+  def jparam_type(_), do: nil
 
 
-setId(This, ItemId) when (is_list(ItemId) orelse ItemId =:= undefined) ->
-    erlang:error({abstract_method, setId}).
 
-setNumber(This, Number) when (is_list(Number) orelse Number =:= undefined) ->
-    erlang:error({abstract_method, setNumber}).
+  def jm_setId(this, p_itemId) when (is_binary(p_itemId) or is_nil(p_itemId)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setId")})
+    end)
+  end
 
-setInBaskets(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setInBaskets}).
 
-setWeight(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setWeight}).
+  def jm_setNumber(this, p_number) when (is_binary(p_number) or is_nil(p_number)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setNumber")})
+    end)
+  end
 
-setEnabled(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setEnabled}).
 
-setNewOrUsed(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setNewOrUsed}).
+  def jm_setInBaskets(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setInBaskets")})
+    end)
+  end
 
-setSummary(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSummary}).
 
-setDistributor(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setDistributor}).
+  def jm_setWeight(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setWeight")})
+    end)
+  end
 
-setIdUsedByDistributor(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setIdUsedByDistributor}).
 
-setProducedBy(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setProducedBy}).
+  def jm_setEnabled(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setEnabled")})
+    end)
+  end
 
-setProductionDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setProductionDate}).
 
-setStartProductionDate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setStartProductionDate}).
+  def jm_setNewOrUsed(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setNewOrUsed")})
+    end)
+  end
 
-setDescription(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setDescription}).
 
-setKeywords(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setKeywords}).
+  def jm_setSummary(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSummary")})
+    end)
+  end
 
-setCategory(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setCategory}).
 
-setType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setType}).
+  def jm_setDistributor(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setDistributor")})
+    end)
+  end
 
-setSmallImage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSmallImage}).
 
-setMediumImage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setMediumImage}).
+  def jm_setIdUsedByDistributor(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setIdUsedByDistributor")})
+    end)
+  end
 
-setLargeImage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setLargeImage}).
 
-setTimeEntered(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setTimeEntered}).
+  def jm_setProducedBy(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setProducedBy")})
+    end)
+  end
 
-setLastModified(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setLastModified}).
 
-setPrice(This, Value) ->
-    erlang:error({abstract_method, setPrice}).
+  def jm_setProductionDate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setProductionDate")})
+    end)
+  end
 
-setComment(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setComment}).
 
-setCustoms(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setCustoms}).
+  def jm_setStartProductionDate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setStartProductionDate")})
+    end)
+  end
 
-setDownloads(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setDownloads}).
 
-setGroups(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setGroups}).
+  def jm_setDescription(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setDescription")})
+    end)
+  end
 
-setOptions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setOptions}).
 
-setPermissions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setPermissions}).
+  def jm_setKeywords(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setKeywords")})
+    end)
+  end
 
-setSpecials(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSpecials}).
 
-getId(This) ->
-    erlang:error({abstract_method, getId}).
+  def jm_setCategory(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setCategory")})
+    end)
+  end
 
-getNumber(This) ->
-    erlang:error({abstract_method, getNumber}).
 
-getInBaskets(This) ->
-    erlang:error({abstract_method, getInBaskets}).
+  def jm_setType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setType")})
+    end)
+  end
 
-getWeight(This) ->
-    erlang:error({abstract_method, getWeight}).
 
-getEnabled(This) ->
-    erlang:error({abstract_method, getEnabled}).
+  def jm_setSmallImage(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSmallImage")})
+    end)
+  end
 
-getNewOrUsed(This) ->
-    erlang:error({abstract_method, getNewOrUsed}).
 
-getSummary(This) ->
-    erlang:error({abstract_method, getSummary}).
+  def jm_setMediumImage(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setMediumImage")})
+    end)
+  end
 
-getDistributor(This) ->
-    erlang:error({abstract_method, getDistributor}).
 
-getIdUsedByDistributor(This) ->
-    erlang:error({abstract_method, getIdUsedByDistributor}).
+  def jm_setLargeImage(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setLargeImage")})
+    end)
+  end
 
-getProducedBy(This) ->
-    erlang:error({abstract_method, getProducedBy}).
 
-getProductionDate(This) ->
-    erlang:error({abstract_method, getProductionDate}).
+  def jm_setTimeEntered(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setTimeEntered")})
+    end)
+  end
 
-getStartProductionDate(This) ->
-    erlang:error({abstract_method, getStartProductionDate}).
 
-getDescription(This) ->
-    erlang:error({abstract_method, getDescription}).
+  def jm_setLastModified(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setLastModified")})
+    end)
+  end
 
-getKeywords(This) ->
-    erlang:error({abstract_method, getKeywords}).
 
-getCategory(This) ->
-    erlang:error({abstract_method, getCategory}).
+  def jm_setPrice(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPrice")})
+    end)
+  end
 
-getType(This) ->
-    erlang:error({abstract_method, getType}).
 
-getSmallImage(This) ->
-    erlang:error({abstract_method, getSmallImage}).
+  def jm_setComment(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setComment")})
+    end)
+  end
 
-getMediumImage(This) ->
-    erlang:error({abstract_method, getMediumImage}).
 
-getLargeImage(This) ->
-    erlang:error({abstract_method, getLargeImage}).
+  def jm_setCustoms(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setCustoms")})
+    end)
+  end
 
-getTimeEntered(This) ->
-    erlang:error({abstract_method, getTimeEntered}).
 
-getLastModified(This) ->
-    erlang:error({abstract_method, getLastModified}).
+  def jm_setDownloads(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setDownloads")})
+    end)
+  end
 
-getPrice(This) ->
-    erlang:error({abstract_method, getPrice}).
 
-getComment(This) ->
-    erlang:error({abstract_method, getComment}).
+  def jm_setGroups(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setGroups")})
+    end)
+  end
 
-getCustoms(This) ->
-    erlang:error({abstract_method, getCustoms}).
 
-getDownloads(This) ->
-    erlang:error({abstract_method, getDownloads}).
+  def jm_setOptions(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setOptions")})
+    end)
+  end
 
-getGroups(This) ->
-    erlang:error({abstract_method, getGroups}).
 
-getOptions(This) ->
-    erlang:error({abstract_method, getOptions}).
+  def jm_setPermissions(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPermissions")})
+    end)
+  end
 
-getPermissions(This) ->
-    erlang:error({abstract_method, getPermissions}).
 
-getSpecials(This) ->
-    erlang:error({abstract_method, getSpecials}).
+  def jm_setSpecials(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSpecials")})
+    end)
+  end
 
-getTotal(This) ->
-    erlang:error({abstract_method, getTotal}).
+
+  def jm_getId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getId")})
+    end)
+  end
+
+
+  def jm_getNumber(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNumber")})
+    end)
+  end
+
+
+  def jm_getInBaskets(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getInBaskets")})
+    end)
+  end
+
+
+  def jm_getWeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWeight")})
+    end)
+  end
+
+
+  def jm_getEnabled(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getEnabled")})
+    end)
+  end
+
+
+  def jm_getNewOrUsed(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNewOrUsed")})
+    end)
+  end
+
+
+  def jm_getSummary(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSummary")})
+    end)
+  end
+
+
+  def jm_getDistributor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDistributor")})
+    end)
+  end
+
+
+  def jm_getIdUsedByDistributor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getIdUsedByDistributor")})
+    end)
+  end
+
+
+  def jm_getProducedBy(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getProducedBy")})
+    end)
+  end
+
+
+  def jm_getProductionDate(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getProductionDate")})
+    end)
+  end
+
+
+  def jm_getStartProductionDate(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStartProductionDate")})
+    end)
+  end
+
+
+  def jm_getDescription(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDescription")})
+    end)
+  end
+
+
+  def jm_getKeywords(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getKeywords")})
+    end)
+  end
+
+
+  def jm_getCategory(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCategory")})
+    end)
+  end
+
+
+  def jm_getType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getType")})
+    end)
+  end
+
+
+  def jm_getSmallImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSmallImage")})
+    end)
+  end
+
+
+  def jm_getMediumImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getMediumImage")})
+    end)
+  end
+
+
+  def jm_getLargeImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getLargeImage")})
+    end)
+  end
+
+
+  def jm_getTimeEntered(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTimeEntered")})
+    end)
+  end
+
+
+  def jm_getLastModified(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getLastModified")})
+    end)
+  end
+
+
+  def jm_getPrice(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPrice")})
+    end)
+  end
+
+
+  def jm_getComment(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getComment")})
+    end)
+  end
+
+
+  def jm_getCustoms(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCustoms")})
+    end)
+  end
+
+
+  def jm_getDownloads(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDownloads")})
+    end)
+  end
+
+
+  def jm_getGroups(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGroups")})
+    end)
+  end
+
+
+  def jm_getOptions(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getOptions")})
+    end)
+  end
+
+
+  def jm_getPermissions(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPermissions")})
+    end)
+  end
+
+
+  def jm_getSpecials(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSpecials")})
+    end)
+  end
+
+
+  def jm_getTotal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTotal")})
+    end)
+  end
+end
+
 

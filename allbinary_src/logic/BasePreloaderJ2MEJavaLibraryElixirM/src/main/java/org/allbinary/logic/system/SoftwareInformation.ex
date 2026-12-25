@@ -16,6 +16,7 @@
 defmodule SoftwareInformation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -53,9 +54,9 @@ defmodule SoftwareInformation do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, p_name)
-        JR.put(this, :version, p_version)
-        JR.put(this, :shortName, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_shortName]), :jm_append, [KotlinUtil.jm_getShortName()]), :jm_toString, []))
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :version, p_version)
+        JR.rput(this, :shortName, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_shortName]), :jm_append, [KotlinUtil.jm_getShortName()]), :jm_toString, []))
     end)
   end
 

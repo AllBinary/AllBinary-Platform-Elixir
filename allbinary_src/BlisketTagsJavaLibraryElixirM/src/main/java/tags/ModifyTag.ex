@@ -1,162 +1,206 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package tags
-% import java.lang.reflect.Method
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.JspTagException
-% import admin.taghelpers.TagHelperFactoryInterface
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags
 
--module('ModifyTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ModifyTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HelperTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HelperTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(TagHelperFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TagHelperFactoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, TagHelperFactoryInterface) ->
-        'HelperTag':'$init'(This, TagHelperFactoryInterface),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws LicensingException
-insert(This) ->
-        try
-            HelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "insert", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to insert",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-% throws LicensingException
-delete(This) ->
-        try
-            HelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, get({get({This, commonStrings}), delete}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to delete",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jnew(p_tagHelperFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_tagHelperFactoryInterface)
+    this
+  end
 
-% throws LicensingException
-update(This) ->
-        try
-            HelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "update", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to update",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jinit(this, p_tagHelperFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HelperTag.jinit(this, p_tagHelperFactoryInterface)
+        ModifyTag.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                true ->
-                Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Command: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getCommand(This)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Request URI: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({Request, '$class'})):getRequestURI(Request)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                false -> ok
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                true ->
-                ok;
-                false -> ok
-            end,
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                true ->
-                (get({This, '$class'})):setHelper(This),
-                CommonStrings = 'CommonStrings':getInstance(),
-                case ((fun(Target_N68578) -> (get({Target_N68578, '$class'})):compareTo(Target_N68578, get({CommonStrings, 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    put({local, output}, (get({This, '$class'})):insert(This)),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                        true ->
-                        (fun(Target_N69480) -> (get({Target_N69480, '$class'})):print(Target_N69480, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                        false -> ok
-                    end;
-                    false ->
-                    case ((fun(Target_N68628) -> (get({Target_N68628, '$class'})):compareTo(Target_N68628, get({CommonStrings, 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    put({local, output}, (get({This, '$class'})):delete(This)),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                        true ->
-                        (fun(Target_N69209) -> (get({Target_N69209, '$class'})):print(Target_N69209, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                        false -> ok
-                    end;
-                    false ->
-                    case ((fun(Target_N68678) -> (get({Target_N68678, '$class'})):compareTo(Target_N68678, get({CommonStrings, 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    put({local, output}, (get({This, '$class'})):update(This)),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                        true ->
-                        (fun(Target_N68938) -> (get({Target_N68938, '$class'})):print(Target_N68938, lists:concat([get({local, output}), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                        false -> ok
-                    end;
-                    false -> ok
+
+  def jm_insert(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_helperClass = JR.class_name(JR.call(this, :jm_getHelper, []))
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["insert", nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.call(this, :jm_getHelper, []), nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to insert"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "insert()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_helperClass = JR.class_name(JR.call(this, :jm_getHelper, []))
+            l_method = JR.call(l_helperClass, :jm_getMethod, [JR.get(JR.get(this, :commonStrings), :delete), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.call(this, :jm_getHelper, []), nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to delete"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_helperClass = JR.class_name(JR.call(this, :jm_getHelper, []))
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["update", nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.call(this, :jm_getHelper, []), nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to update"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "update()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                l_request = JR.call(JR.get(this, :pageContext), :jm_getRequest, [])
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, ["Command: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getCommand, [])])
+                JR.call(l_stringBuffer, :jm_append, [" Request URI: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_request, :jm_getRequestURI, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                nil
+            end
+            if (JR.call(this, :jm_getCommand, []) != nil) do
+                JR.call(this, :jm_setHelper, [])
+                l_commonStrings = CommonStrings.jm_getInstance()
+                if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(l_commonStrings, :INSERT)]) == 0) do
+                    JR.lset(f, :output, JR.call(this, :jm_insert, []))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.str(JR.lget(f, :output)) <> "<br />"])
+                    end
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(l_commonStrings, :DELETE)]) == 0) do
+                    JR.lset(f, :output, JR.call(this, :jm_delete, []))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.str(JR.lget(f, :output)) <> "<br />"])
+                    end
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(l_commonStrings, :UPDATE)]) == 0) do
+                    JR.lset(f, :output, JR.call(this, :jm_update, []))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.str(JR.lget(f, :output)) <> "<br />"])
+                    end
                 end
                 end
-                end;
-                false -> ok
-            end,
-            get({This, 'EVAL_BODY_INCLUDE'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'ModifyTag', 'SKIP_BODY'})
-        end.
+                end
+            end
+            throw({:jreturn, JR.get(this, :EVAL_BODY_INCLUDE)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, HelperTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, HelperTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

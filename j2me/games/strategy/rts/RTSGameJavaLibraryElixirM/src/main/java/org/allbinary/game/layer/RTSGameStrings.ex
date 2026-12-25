@@ -16,14 +16,25 @@
 defmodule RTSGameStrings do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameStrings.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(RTSGameStrings.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,22 +61,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameSt
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :DRAG_TO_SPOT, "Please Drag")
-        JR.put(this, :NOT_YOURS, "Not Yours")
-        JR.put(this, :NEW_UNIT, "New Unit")
-        JR.put(this, :NEW_WAYPOINT, "New Waypoint")
-        JR.put(this, :BUILDING, "Building")
-        JR.put(this, :UPGRADE, "Upgrading")
-        JR.put(this, :DOWNGRADE, "Downgrading")
-        JR.put(this, :NO_MONEY, "Not Enough Money")
-        JR.put(this, :SPOT_TAKEN, "Spot Taken")
-        JR.put(this, :BUILDING_COLLISION, "Building Collision")
-        JR.put(this, :STRUCTURE_TO_CLOSE, "Building To Close")
-        JR.put(this, :MAP_EDGE, "Map Edge")
-        JR.put(this, :ROAD_COLLISION, "Road Collision")
-        JR.put(this, :SELECT_BUILD_SPOT, "Select Build Spot")
-        JR.put(this, :BUILD_ON_PATH, "Not On Path")
-        JR.put(this, :DRAGGABLE, "Draggable")
+        JR.rput(this, :DRAG_TO_SPOT, "Please Drag")
+        JR.rput(this, :NOT_YOURS, "Not Yours")
+        JR.rput(this, :NEW_UNIT, "New Unit")
+        JR.rput(this, :NEW_WAYPOINT, "New Waypoint")
+        JR.rput(this, :BUILDING, "Building")
+        JR.rput(this, :UPGRADE, "Upgrading")
+        JR.rput(this, :DOWNGRADE, "Downgrading")
+        JR.rput(this, :NO_MONEY, "Not Enough Money")
+        JR.rput(this, :SPOT_TAKEN, "Spot Taken")
+        JR.rput(this, :BUILDING_COLLISION, "Building Collision")
+        JR.rput(this, :STRUCTURE_TO_CLOSE, "Building To Close")
+        JR.rput(this, :MAP_EDGE, "Map Edge")
+        JR.rput(this, :ROAD_COLLISION, "Road Collision")
+        JR.rput(this, :SELECT_BUILD_SPOT, "Select Build Spot")
+        JR.rput(this, :BUILD_ON_PATH, "Not On Path")
+        JR.rput(this, :DRAGGABLE, "Draggable")
     nil
   end
 
@@ -82,11 +93,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameSt
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RTSGameStrings.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    RTSGameStrings.jstatic_instance()
   end
 end
 

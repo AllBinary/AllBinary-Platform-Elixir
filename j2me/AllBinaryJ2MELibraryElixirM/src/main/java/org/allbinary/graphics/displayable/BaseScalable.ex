@@ -16,6 +16,7 @@
 defmodule BaseScalable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ScalableListener]
   def jstatic_method?(_, _), do: false
@@ -48,6 +49,7 @@ defmodule BaseScalable do
 
 
   def jm_getRatio(this, p_ratio) when is_number(p_ratio) do
+    p_ratio = JR.f32(p_ratio)
     _ = this
     1.0
   end
@@ -66,6 +68,7 @@ defmodule BaseScalable do
 
 
   def jm_scale(this, p_ratio) when is_number(p_ratio) do
+    p_ratio = JR.f32(p_ratio)
     JR.method(fn ->
       _ = this
       _ = nil

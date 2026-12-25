@@ -1,122 +1,172 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
-% import java.util.HashMap
-% import java.util.Iterator
-% import java.util.Set
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor
-% import org.allbinary.input.automation.robot.InputRobotFactory
-% import org.allbinary.input.automation.robot.InputRobotInterface
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.util.ABHashtable
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('BasicProfileActionScriptInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ProfileActionScriptInputInterface
+defmodule BasicProfileActionScriptInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicProfileActionScriptProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicProfileActionScriptProcessor
+  def jinterfaces(), do: [ProfileActionScriptInputInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, inputRobotInterface}, undefined),
-    put({This, time}, 0),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_setInputRobotInterface), do: InputRobotInterface
+  def jparam_type(_), do: nil
 
 
-new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :inputRobotInterface, nil)
+    JR.put(this, :time, 0)
+    nil
+  end
 
-'$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-        'BasicProfileActionScriptProcessor':'$init'(This, Label, Node),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        ActionNode = 'DomSearchHelper':getNode(get({'GenericProfileActionScriptInputData', 'TYPE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        InputTypeString = 'DomNodeHelper':getTextNodeValue(ActionNode),
-        TimeNode = 'DomSearchHelper':getNodeNoThrow(get({'GenericProfileActionScriptInputData', 'DELAY'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (TimeNode =/= undefined) of
-            true ->
-            DelayString = 'DomNodeHelper':getTextNodeValue(TimeNode),
-            (get({This, '$class'})):setTime(This, (fun(Target_N66688) -> (get({Target_N66688, '$class'})):intValue(Target_N66688) end)(allbinary_java:to_string(DelayString)));
-            false ->
-            (get({This, '$class'})):setTime(This, 0)
-        end,
-        (get({This, '$class'})):setInputRobotInterface(This, (fun(Target_N66744) -> (get({Target_N66744, '$class'})):get(Target_N66744, InputTypeString) end)('InputRobotFactory':getInstance())).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
-new(Label) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label),
-    This.
 
-'$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
-        'BasicProfileActionScriptProcessor':'$init'(This, Label),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'START'}), Label]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        InputRobotFactory = 'InputRobotFactory':getInstance(),
-        Hashtable = (get({InputRobotFactory, '$class'})):get(InputRobotFactory),
-        Set = (get({Hashtable, '$class'})):keySet(Hashtable),
-        Iterator = (get({Set, '$class'})):iterator(Set),
-        (get({This, '$class'})):setInputRobotInterface(This, (get({InputRobotFactory, '$class'})):get(InputRobotFactory, (get({Iterator, '$class'})):next(Iterator))),
-        (get({This, '$class'})):setTime(This, 0).
+  def jnew(p_label, p_node) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_node)
+    this
+  end
 
-getTime(This) ->
-        get({This, time}).
+  def jinit(this, p_label, p_node) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptProcessor.jinit(this, p_label, p_node)
+        BasicProfileActionScriptInput.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(JR.get(this, :commonStrings), :START)) <> JR.str(p_label), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        l_actionNode = DomSearchHelper.jm_getNode(GenericProfileActionScriptInputData.jstatic_TYPE(), JR.call(p_node, :jm_getChildNodes, []))
+        l_inputTypeString = DomNodeHelper.jm_getTextNodeValue(l_actionNode)
+        l_timeNode = DomSearchHelper.jm_getNodeNoThrow(GenericProfileActionScriptInputData.jstatic_DELAY(), JR.call(p_node, :jm_getChildNodes, []))
+        if (l_timeNode != nil) do
+            l_delayString = DomNodeHelper.jm_getTextNodeValue(l_timeNode)
+            JR.call(this, :jm_setTime, [JR.call(l_delayString, :jm_intValue, [])])
+        else
+            JR.call(this, :jm_setTime, [0])
+        end
+        JR.call(this, :jm_setInputRobotInterface, [JR.call(InputRobotFactory.jm_getInstance(), :jm_get, [l_inputTypeString])])
+    end)
+  end
 
-setTime(This, Time) when is_integer(Time) ->
-        put({This, time}, Time).
 
-'BasicProfileActionScriptInput_toHashMap'(This) ->
-        HashMap = (fun(Target_N67480) -> (get({Target_N67480, '$class'})):createHashMap(Target_N67480) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'GenericProfileActionScriptInputData', 'TYPE'}), (fun(Target_N67556) -> (get({Target_N67556, '$class'})):getName(Target_N67556) end)((get({This, '$class'})):getInputRobotInterface(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'GenericProfileActionScriptInputData', 'DELAY'}), allbinary_java:to_string((get({This, '$class'})):getTime(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
-        HashMap.
+  def jnew(p_label) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get({'GenericProfileActionScriptInputData', 'NAME'}), (get({This, '$class'})):'BasicProfileActionScriptInput_toHashMap'(This)),
-        Node.
+  def jinit(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptProcessor.jinit(this, p_label)
+        BasicProfileActionScriptInput.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(JR.get(this, :commonStrings), :START)) <> JR.str(p_label), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        l_inputRobotFactory = InputRobotFactory.jm_getInstance()
+        l_hashtable = JR.call(l_inputRobotFactory, :jm_get, [])
+        l_set = JR.call(l_hashtable, :jm_keySet, [])
+        l_iterator = JR.call(l_set, :jm_iterator, [])
+        JR.call(this, :jm_setInputRobotInterface, [JR.call(l_inputRobotFactory, :jm_get, [JR.call(l_iterator, :jm_next, [])])])
+        JR.call(this, :jm_setTime, [0])
+    end)
+  end
 
-setInputRobotInterface(This, InputRobotInterface) ->
-        put({This, inputRobotInterface}, InputRobotInterface).
 
-getInputRobotInterface(This) ->
-        get({This, inputRobotInterface}).
+  def jm_getTime(this) do
+    _ = this
+    JR.get(this, :time)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicProfileActionScriptProcessor':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Input Type: "),
-        case ((get({This, '$class'})):getInputRobotInterface(This) =/= undefined) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N68224) -> (get({Target_N68224, '$class'})):getName(Target_N68224) end)((get({This, '$class'})):getInputRobotInterface(This)));
-            false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'StringUtil':getInstance(), 'NULL_STRING'}))
-        end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Time: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (get({This, '$class'})):getTime(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_setTime(this, p_time) when is_integer(p_time) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :time, p_time)
+    end)
+  end
+
+  def jm_setTime(this, a1), do: JR.scall(BasicProfileActionScriptProcessor, :jm_setTime, [this, a1])
+
+
+  def jm_BasicProfileActionScriptInput_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [GenericProfileActionScriptInputData.jstatic_TYPE(), JR.call(JR.call(this, :jm_getInputRobotInterface, []), :jm_getName, [])])
+        JR.call(l_hashMap, :jm_put, [GenericProfileActionScriptInputData.jstatic_DELAY(), JR.str(JR.call(this, :jm_getTime, []))])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toHashMap()"])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = ModDomHelper.jm_createNodeWithValueNodes(p_document, GenericProfileActionScriptInputData.jstatic_NAME(), JR.call(this, :jm_BasicProfileActionScriptInput_toHashMap, []))
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_setInputRobotInterface(this, p_inputRobotInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :inputRobotInterface, p_inputRobotInterface)
+    end)
+  end
+
+
+  def jm_getInputRobotInterface(this) do
+    _ = this
+    JR.get(this, :inputRobotInterface)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.scall(BasicProfileActionScriptProcessor, :jm_toString, [this])])
+        JR.call(l_stringBuffer, :jm_append, [" Input Type: "])
+        if (JR.call(this, :jm_getInputRobotInterface, []) != nil) do
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getInputRobotInterface, []), :jm_getName, [])])
+        else
+            JR.call(l_stringBuffer, :jm_append, [JR.get(StringUtil.jm_getInstance(), :NULL_STRING)])
+        end
+        JR.call(l_stringBuffer, :jm_append, [" Time: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(this, :jm_getTime, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

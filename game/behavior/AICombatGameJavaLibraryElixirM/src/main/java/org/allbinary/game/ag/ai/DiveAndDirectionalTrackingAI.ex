@@ -16,6 +16,7 @@
 defmodule DiveAndDirectionalTrackingAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jinterfaces(), do: [TrackingEventListenerInterface, DestroyedEventListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -54,22 +55,22 @@ defmodule DiveAndDirectionalTrackingAI do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :mathUtil, MathUtil.jm_getInstance())
-        JR.put(this, :directionFactory, DirectionFactory.jm_getInstance())
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(500))
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :mathUtil, MathUtil.jm_getInstance())
+        JR.rput(this, :directionFactory, DirectionFactory.jm_getInstance())
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(500))
+        JR.rput(this, :list, BasicArrayListD.jnew())
         
         
-        JR.put(this, :directionToKeyMap, JR.afrom([MidpCanvas.jstatic_LEFT(), MidpCanvas.jstatic_DOWN(), MidpCanvas.jstatic_UP(), MidpCanvas.jstatic_RIGHT()]))
+        JR.rput(this, :directionToKeyMap, JR.afrom([MidpCanvas.jstatic_LEFT(), MidpCanvas.jstatic_DOWN(), MidpCanvas.jstatic_UP(), MidpCanvas.jstatic_RIGHT()]))
         
         
-        JR.put(this, :directionOfTarget, Direction.jm_getInstance(0))
+        JR.rput(this, :directionOfTarget, Direction.jm_getInstance(0))
         JR.put(this, :MIN_DISTANCE, 40)
-        JR.put(this, :lastTrackingLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :lastTrackingLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
         
         
-        JR.put(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :NO_DIRECTION))
+        JR.rput(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :NO_DIRECTION))
     nil
   end
 
@@ -86,12 +87,12 @@ defmodule DiveAndDirectionalTrackingAI do
       _ = f
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         DiveAndDirectionalTrackingAI.jinitfields(this)
-        JR.put(this, :aiVistor, p_visitor)
-        JR.put(this, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
+        JR.rput(this, :aiVistor, p_visitor)
+        JR.rput(this, :artificialIntelligenceInterface, p_artificialIntelligenceInterface)
         l_directionalCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        JR.put(this, :directionalInterface, JR.call(l_directionalCompositeInterface, :jm_getDirectionalInterface, []))
+        JR.rput(this, :directionalInterface, JR.call(l_directionalCompositeInterface, :jm_getDirectionalInterface, []))
         l_velocityInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        JR.put(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
+        JR.rput(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
         JR.call(DestroyedEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
         __MODULE__.jm_init(this)
     end)
@@ -122,7 +123,7 @@ defmodule DiveAndDirectionalTrackingAI do
       _ = this
       _ = nil
         JR.put(this, :diveP, false)
-        JR.put(this, :directionOfTarget, JR.get(DirectionFactory.jm_getInstance(), :NOT_BORDERED_WITH))
+        JR.rput(this, :directionOfTarget, JR.get(DirectionFactory.jm_getInstance(), :NOT_BORDERED_WITH))
         JR.call(TrackingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
   end
@@ -136,7 +137,7 @@ defmodule DiveAndDirectionalTrackingAI do
             throw({:jreturn, nil})
         end
         l_lastTrackingEvent = JR.call(JR.get(this, :list), :jm_removeAt, [0])
-        JR.put(this, :lastTrackingLayerInterface, JR.call(l_lastTrackingEvent, :jm_getLayerInterface, []))
+        JR.rput(this, :lastTrackingLayerInterface, JR.call(l_lastTrackingEvent, :jm_getLayerInterface, []))
         l_layerInterface = JR.get(this, :lastTrackingLayerInterface)
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         l_groupArray = JR.call(l_layerInterface, :jm_getGroupInterface, [])
@@ -146,23 +147,23 @@ defmodule DiveAndDirectionalTrackingAI do
         end
         l_x = JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getXP, [])
         l_y = JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getYP, [])
-        l_yDistance = ((JR.call(l_ownerLayerInterface, :jm_getYP, []) - l_y) - JR.call(l_ownerLayerInterface, :jm_getHeight, []))
-        l_xDistance = ((JR.call(l_ownerLayerInterface, :jm_getXP, []) - l_x) - JR.call(l_ownerLayerInterface, :jm_getWidth, []))
+        l_yDistance = JR.int32(JR.int32(JR.call(l_ownerLayerInterface, :jm_getYP, []) - l_y) - JR.call(l_ownerLayerInterface, :jm_getHeight, []))
+        l_xDistance = JR.int32(JR.int32(JR.call(l_ownerLayerInterface, :jm_getXP, []) - l_x) - JR.call(l_ownerLayerInterface, :jm_getWidth, []))
         l_directionFactory = DirectionFactory.jm_getInstance()
         if (JR.call(JR.get(this, :mathUtil), :jm_abs, [l_yDistance]) > JR.call(JR.get(this, :mathUtil), :jm_abs, [l_xDistance])) do
             if (l_yDistance > JR.get(this, :MIN_DISTANCE)) do
-                JR.put(this, :directionOfTarget, JR.get(l_directionFactory, :UP))
+                JR.rput(this, :directionOfTarget, JR.get(l_directionFactory, :UP))
             else
-                if (l_yDistance < -JR.get(this, :MIN_DISTANCE)) do
-                JR.put(this, :directionOfTarget, JR.get(l_directionFactory, :DOWN))
+                if (l_yDistance < JR.int32(-JR.get(this, :MIN_DISTANCE))) do
+                JR.rput(this, :directionOfTarget, JR.get(l_directionFactory, :DOWN))
             end
             end
         else
             if (l_xDistance > JR.get(this, :MIN_DISTANCE)) do
-                JR.put(this, :directionOfTarget, JR.get(l_directionFactory, :LEFT))
+                JR.rput(this, :directionOfTarget, JR.get(l_directionFactory, :LEFT))
             else
-                if (l_xDistance < -JR.get(this, :MIN_DISTANCE)) do
-                JR.put(this, :directionOfTarget, JR.get(l_directionFactory, :RIGHT))
+                if (l_xDistance < JR.int32(-JR.get(this, :MIN_DISTANCE))) do
+                JR.rput(this, :directionOfTarget, JR.get(l_directionFactory, :RIGHT))
             end
             end
         end
@@ -315,28 +316,28 @@ defmodule DiveAndDirectionalTrackingAI do
       _ = this
       _ = nil
         if (JR.get(this, :directionOfTarget) == JR.get(JR.get(this, :directionFactory), :DOWN)) do
-            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getYP, []) > JR.add(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getYP, []), JR.get(this, :MIN_DISTANCE))) do
+            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getYP, []) > JR.int32(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getYP, []) + JR.get(this, :MIN_DISTANCE))) do
                 throw({:jreturn, true})
             else
                 throw({:jreturn, false})
             end
         else
             if (JR.get(this, :directionOfTarget) == JR.get(JR.get(this, :directionFactory), :UP)) do
-            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getYP, []) < JR.add(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getYP, []), JR.get(this, :MIN_DISTANCE))) do
+            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getYP, []) < JR.int32(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getYP, []) + JR.get(this, :MIN_DISTANCE))) do
                 throw({:jreturn, true})
             else
                 throw({:jreturn, false})
             end
         else
             if (JR.get(this, :directionOfTarget) == JR.get(JR.get(this, :directionFactory), :RIGHT)) do
-            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getXP, []) > JR.add(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getXP, []), JR.get(this, :MIN_DISTANCE))) do
+            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getXP, []) > JR.int32(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getXP, []) + JR.get(this, :MIN_DISTANCE))) do
                 throw({:jreturn, true})
             else
                 throw({:jreturn, false})
             end
         else
             if (JR.get(this, :directionOfTarget) == JR.get(JR.get(this, :directionFactory), :LEFT)) do
-            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getXP, []) < JR.add(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getXP, []), JR.get(this, :MIN_DISTANCE))) do
+            if (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getXP, []) < JR.int32(JR.call(JR.get(this, :lastTrackingLayerInterface), :jm_getXP, []) + JR.get(this, :MIN_DISTANCE))) do
                 throw({:jreturn, true})
             else
                 throw({:jreturn, false})
@@ -376,6 +377,7 @@ defmodule DiveAndDirectionalTrackingAI do
         if (JR.call(this, :jm_getOwnerLayerInterface, []) == JR.call(p_destroyedEvent, :jm_getLayerInterface, [])) do
             JR.call(TrackingEventHandler.jm_getInstance(), :jm_removeListener, [this])
             JR.call(DestroyedEventHandler.jm_getInstance(), :jm_removeListener, [this])
+            JR.call(JR.get(this, :list), :jm_clear, [])
         end
     end)
   end
@@ -385,7 +387,7 @@ defmodule DiveAndDirectionalTrackingAI do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :lastDirection, p_lastDirection)
+        JR.rput(this, :lastDirection, p_lastDirection)
         l_value = JR.call(JR.call(this, :jm_getLastDirection, []), :jm_getValue, [])
         if (l_value < 4) do
             JR.scall(BasicAI, :jm_setLastKey, [this, JR.aget(JR.get(this, :directionToKeyMap), l_value)])
@@ -400,16 +402,16 @@ defmodule DiveAndDirectionalTrackingAI do
       _ = nil
         JR.scall(BasicAI, :jm_setLastKey, [this, p_lastKey])
         if (JR.call(this, :jm_getLastKey, []) == MidpCanvas.jstatic_LEFT()) do
-            JR.put(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :LEFT))
+            JR.rput(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :LEFT))
         else
             if (JR.call(this, :jm_getLastKey, []) == MidpCanvas.jstatic_DOWN()) do
-            JR.put(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :DOWN))
+            JR.rput(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :DOWN))
         else
             if (JR.call(this, :jm_getLastKey, []) == MidpCanvas.jstatic_UP()) do
-            JR.put(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :UP))
+            JR.rput(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :UP))
         else
             if (JR.call(this, :jm_getLastKey, []) == MidpCanvas.jstatic_RIGHT()) do
-            JR.put(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :RIGHT))
+            JR.rput(this, :lastDirection, JR.get(DirectionFactory.jm_getInstance(), :RIGHT))
         end
         end
         end

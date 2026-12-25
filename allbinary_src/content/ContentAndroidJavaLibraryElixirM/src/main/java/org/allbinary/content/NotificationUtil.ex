@@ -1,77 +1,106 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.content
-% import javax.microedition.lcdui.Command
-% import android.app.Notification
-% import android.app.NotificationManager
-% import android.app.PendingIntent
-% import android.content.Context
-% import android.content.Intent
-% import org.allbinary.android.AndroidInfoFactory
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.content
 
--module('NotificationUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule NotificationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'NotificationUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, notificationManager}, (fun(Target_N65936) -> (get({Target_N65936, '$class'})):getSystemService(Target_N65936, get({'Context', 'NOTIFICATION_SERVICE'})) end)((fun(Target_N65943) -> (get({Target_N65943, '$class'})):getContext(Target_N65943) end)('ResourceUtil':getInstance()))),
-    put({This, notificationBuilder}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(NotificationUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :notificationManager, nil)
+    JR.put(this, :notificationBuilder, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :notificationManager, JR.call(JR.call(ResourceUtil.jm_getInstance(), :jm_getContext, []), :jm_getSystemService, [Context.jstatic_NOTIFICATION_SERVICE()]))
+        
+    nil
+  end
 
 
-getInstance() ->
-        get({'NotificationUtil', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    NotificationUtil.jstatic_SINGLETON()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        SDK_VERSION = (fun(Target_N66125) -> (get({Target_N66125, '$class'})):getVersion(Target_N66125) end)('AndroidInfoFactory':getInstance()),
-        case (SDK_VERSION > 22) of
-            true ->
-            put({This, notificationBuilder}, 'NotificationBuilderAPI23':new());
-            false ->
-            put({This, notificationBuilder}, get({'NotificationBuilder', 'NULL_NOTIFICATION_BUILDER'}))
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-notify(This, Command, Resource, Message) when (is_list(Resource) orelse Resource =:= undefined), (is_list(Message) orelse Message =:= undefined) ->
-        try
-        Context = (fun(Target_N66304) -> (get({Target_N66304, '$class'})):getContext(Target_N66304) end)('ResourceUtil':getInstance()),
-        Intent = (fun(Target_N66362) -> (get({Target_N66362, '$class'})):getIntent(Target_N66362, Command) end)('CommandUriAction':getInstance()),
-        Integer = (fun(Target_N66431) -> (get({Target_N66431, '$class'})):getResourceId(Target_N66431, Resource) end)('ResourceUtil':getInstance()),
-        FLAG_IMMUTABLE = (1 bsl 26),
-        SDK_VERSION = (fun(Target_N66547) -> (get({Target_N66547, '$class'})):getVersion(Target_N66547) end)('AndroidInfoFactory':getInstance()),
-        PendingIntent = 'PendingIntent':getActivity(Context, 0, Intent, case (SDK_VERSION > 22) of true -> FLAG_IMMUTABLE; false -> 0 end),
-        case (get({This, notificationBuilder}) =:= undefined) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'NOT_IMPLEMENTED'})),
-            throw({'$return', ok});
-            false -> ok
-        end,
-        (get({get({This, notificationBuilder}), '$class'})):build(get({This, notificationBuilder}), Context, Command, Message, Integer, PendingIntent)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_SDK_VERSION = JR.call(AndroidInfoFactory.jm_getInstance(), :jm_getVersion, [])
+        if (l_SDK_VERSION > 22) do
+            JR.rput(this, :notificationBuilder, NotificationBuilderAPI23.jnew())
+        else
+            JR.rput(this, :notificationBuilder, NotificationBuilder.jstatic_NULL_NOTIFICATION_BUILDER())
+        end
+    end)
+  end
+
+
+  def jm_notify(this, p_command, p_resource, p_message) when (is_binary(p_resource) or is_nil(p_resource)) and (is_binary(p_message) or is_nil(p_message)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_context = JR.call(ResourceUtil.jm_getInstance(), :jm_getContext, [])
+        l_intent = JR.call(CommandUriAction.jm_getInstance(), :jm_getIntent, [p_command])
+        l_integer = JR.call(ResourceUtil.jm_getInstance(), :jm_getResourceId, [p_resource])
+        l_FLAG_IMMUTABLE = JR.int32(Bitwise.bsl(1, 26))
+        l_SDK_VERSION = JR.call(AndroidInfoFactory.jm_getInstance(), :jm_getVersion, [])
+        l_pendingIntent = PendingIntent.jm_getActivity(l_context, 0, l_intent, (if (l_SDK_VERSION > 22), do: l_FLAG_IMMUTABLE, else: 0))
+        if (JR.get(this, :notificationBuilder) == nil) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :NOT_IMPLEMENTED)])
+            throw({:jreturn, nil})
+        end
+        JR.call(JR.get(this, :notificationBuilder), :jm_build, [l_context, p_command, p_message, l_integer, l_pendingIntent])
+    end)
+  end
+end
+
 

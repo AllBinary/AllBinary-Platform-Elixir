@@ -1,99 +1,155 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.actions.script.condition.processors.output
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.input.media.image.InputImageType
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
--module('ImageTypes').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageTypes do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, vector}, 'BasicArrayListD':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_valueOf, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :vector, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :vector, BasicArrayListD.jnew())
+    nil
+  end
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
 
-'$init'(This, Node) ->
-    init_fields(This),
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
-        lists:foreach(fun(Index) ->
-            ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N66078) -> (get({Target_N66078, '$class'})):compareTo(Target_N66078, get({'ImageActionScriptOutputData', 'TYPE'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                true ->
-                NextImageTypeString = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                (fun(Target_N66218) -> (get({Target_N66218, '$class'})):add(Target_N66218, 'InputImageType':getInstance(NextImageTypeString)) end)((get({This, '$class'})):getVector(This));
-                false ->
-                erlang:error({'Exception', "ImageTypes Unknown Node"})
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
+
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_nodeList = JR.call(p_node, :jm_getChildNodes, [])
+        (jloop_n69913 = fn jloop_n69913, l_index ->
+          if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+            l_childNode = JR.call(l_nodeList, :jm_item, [l_index])
+            if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [ImageActionScriptOutputData.jstatic_TYPE()]) == 0) do
+                l_nextImageTypeString = DomNodeHelper.jm_getTextNodeValue(l_childNode)
+                JR.call(JR.call(this, :jm_getVector, []), :jm_add, [InputImageType.jm_getInstance(l_nextImageTypeString)])
+            else
+                throw({:jexception, JR.exception("Exception", "ImageTypes Unknown Node")})
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+            jloop_n69913.(jloop_n69913, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69913.(jloop_n69913, 0))
+    end)
+  end
 
-valueOf(AnyType) when (is_tuple(AnyType) orelse AnyType =:= undefined) ->
-        ImageTypes = 'ImageTypes':new(),
-        lists:foreach(fun(Index) ->
-            ImageType = 'InputImageType':getInstance(array:get(Index, AnyType)),
-            (fun(Target_N66526) -> (get({Target_N66526, '$class'})):add(Target_N66526, ImageType) end)((get({ImageTypes, '$class'})):getVector(ImageTypes))
-        end, lists:seq(0, array:size(AnyType) - 1)),
-        ImageTypes.
 
-getVector(This) ->
-        get({This, vector}).
+  def jm_valueOf(p_anyType) do
+    JR.method(fn ->
+      _ = nil
+        l_imageTypes = ImageTypes.jnew()
+        (jloop_n70341 = fn jloop_n70341, l_index ->
+          if (l_index < JR.alength(p_anyType)) do
+            l_imageType = InputImageType.jm_getInstance(JR.aget(p_anyType, l_index))
+            JR.call(JR.call(l_imageTypes, :jm_getVector, []), :jm_add, [l_imageType])
+            jloop_n70341.(jloop_n70341, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70341.(jloop_n70341, 0))
+        throw({:jreturn, l_imageTypes})
+    end)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        NewNode = (get({Document, '$class'})):createElement(Document, get({'ImageActionScriptOutputData', 'TYPES'})),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
-        lists:foreach(fun(Index) ->
-            ImageType = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            (get({NewNode, '$class'})):appendChild(NewNode, 'ModDomHelper':createTextNode(Document, get({'ImageActionScriptOutputData', 'TYPE'}), (get({ImageType, '$class'})):getName(ImageType)))
-        end, lists:seq(0, Size - 1)),
-        NewNode.
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "ImageTypes: "),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
-        lists:foreach(fun(Index) ->
-            ImageType = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({ImageType, '$class'})):getName(ImageType)),
-            case (Index < (Size - 1)) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, ", ");
-                false -> ok
+  def jm_getVector(this) do
+    _ = this
+    JR.get(this, :vector)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_newNode = JR.call(p_document, :jm_createElement, [ImageActionScriptOutputData.jstatic_TYPES()])
+        l_size = JR.call(JR.get(this, :vector), :jm_size, [])
+        (jloop_n70778 = fn jloop_n70778, l_index ->
+          if (l_index < l_size) do
+            l_imageType = JR.call(JR.get(this, :vector), :jm_get, [l_index])
+            JR.call(l_newNode, :jm_appendChild, [ModDomHelper.jm_createTextNode(p_document, ImageActionScriptOutputData.jstatic_TYPE(), JR.call(l_imageType, :jm_getName, []))])
+            jloop_n70778.(jloop_n70778, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70778.(jloop_n70778, 0))
+        throw({:jreturn, l_newNode})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["ImageTypes: "])
+        l_size = JR.call(JR.get(this, :vector), :jm_size, [])
+        (jloop_n71198 = fn jloop_n71198, l_index ->
+          if (l_index < l_size) do
+            l_imageType = JR.call(JR.get(this, :vector), :jm_get, [l_index])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_imageType, :jm_getName, [])])
+            if (l_index < JR.int32(l_size - 1)) do
+                JR.call(l_stringBuffer, :jm_append, [", "])
             end
-        end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+            jloop_n71198.(jloop_n71198, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71198.(jloop_n71198, 0))
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

@@ -1,54 +1,82 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
--module('CaptureWorkerUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CaptureWorkerUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_processProfileActionConditions, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws Exception
-processProfileActionConditions(Vector, Frame) ->
-        LogUtil = 'LogUtil':getInstance(),
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonStrings, 'START'}), "CaptureWorkerUtil", "processProfileActionConditions"),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            ProfileActionConditionInterface = (get({Vector, '$class'})):get(Vector, Index),
-            case (get({ProfileActionConditionInterface, '$class'})):shouldProcess(ProfileActionConditionInterface, Frame) of
-                true ->
-                (get({ProfileActionConditionInterface, '$class'})):process(ProfileActionConditionInterface, Frame);
-                false ->
-                ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_processProfileActionConditions(p_vector, p_frame) do
+    JR.method(fn ->
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.get(l_commonStrings, :START), "CaptureWorkerUtil", "processProfileActionConditions"])
+        l_size = JR.call(p_vector, :jm_size, [])
+        (jloop_n68415 = fn jloop_n68415, l_index ->
+          if (l_index < l_size) do
+            l_profileActionConditionInterface = JR.call(p_vector, :jm_get, [l_index])
+            if JR.call(l_profileActionConditionInterface, :jm_shouldProcess, [p_frame]) do
+                JR.call(l_profileActionConditionInterface, :jm_process, [p_frame])
+            else
+                nil
             end
-        end, lists:seq(0, Size - 1)).
+            jloop_n68415.(jloop_n68415, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68415.(jloop_n68415, 0))
+    end)
+  end
+end
+
 

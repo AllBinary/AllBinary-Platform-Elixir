@@ -16,6 +16,7 @@
 defmodule VehicleLayerInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerInterface, VehiclePropertiesCompositeInterface]
   def jstatic_method?(_, _), do: false
@@ -70,7 +71,6 @@ defmodule VehicleLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
       throw({:jexception, JR.exception("AbstractMethodError", "setRotationAnimationInterface")})
     end)
   end
@@ -141,7 +141,6 @@ defmodule VehicleLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
       throw({:jexception, JR.exception("AbstractMethodError", "setGeographicMapCellHistoryArray")})
     end)
   end

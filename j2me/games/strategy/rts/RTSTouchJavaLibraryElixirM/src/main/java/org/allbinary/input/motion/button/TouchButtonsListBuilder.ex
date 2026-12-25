@@ -16,6 +16,7 @@
 defmodule TouchButtonsListBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseTouchInput
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule TouchButtonsListBuilder do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :baseTouchInputList, BasicArrayListD.jnew())
+        JR.rput(this, :baseTouchInputList, BasicArrayListD.jnew())
     nil
   end
 
@@ -55,14 +56,16 @@ defmodule TouchButtonsListBuilder do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :size, JR.call(JR.get(this, :baseTouchInputList), :jm_size, []))
+        l_size = JR.call(JR.get(this, :baseTouchInputList), :jm_size, [])
         JR.lset(f, :baseTouchInput, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :baseTouchInput, JR.call(JR.get(this, :baseTouchInputList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :list), :jm_addAllList, [JR.call(JR.lget(f, :baseTouchInput), :jm_getList, [])])
-        end)
+        (jloop_n66821 = fn jloop_n66821, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :baseTouchInput, JR.call(JR.get(this, :baseTouchInputList), :jm_get, [l_index]))
+            JR.call(p_list, :jm_addAllList, [JR.call(JR.lget(f, :baseTouchInput), :jm_getList, [])])
+            jloop_n66821.(jloop_n66821, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n66821.(jloop_n66821, 0))
     end)
   end
 
@@ -70,10 +73,8 @@ defmodule TouchButtonsListBuilder do
   def jm_add(this, p_baseTouchInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :baseTouchInput, p_baseTouchInput)
-        JR.call(JR.get(this, :baseTouchInputList), :jm_add, [JR.lget(f, :baseTouchInput)])
+      _ = nil
+        JR.call(JR.get(this, :baseTouchInputList), :jm_add, [p_baseTouchInput])
     end)
   end
 end

@@ -1,116 +1,183 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.lang.reflect.Method
-% import javax.servlet.jsp.JspTagException
-% import admin.taghelpers.CategoryHelperFactory
-% import admin.taghelpers.CategoryRequestHelperFactory
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('CategoryTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CategoryTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TableTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, xsl}, undefined),
-    ok.
+  def jparam_type(:jm_setXsl), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :xsl, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'TableTag':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'CategoryHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'CategoryRequestHelperFactory':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-setXsl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xsl}, Value).
 
-% throws LicensingException
-viewCategory(This) ->
-        try
-            AnyType = (fun(Target_N66121) -> (get({Target_N66121, '$class'})):getInstance(Target_N66121, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('CategoryRequestHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "viewCategory", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws LicensingException
-viewCategories(This) ->
-        try
-            AnyType = (fun(Target_N66770) -> (get({Target_N66770, '$class'})):getInstance(Target_N66770, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('CategoryRequestHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "viewCategories", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TableTag.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setTagHelperFactory, [CategoryHelperFactory.jnew()])
+        JR.call(this, :jm_setTagRequestHelperFactory, [CategoryRequestHelperFactory.jnew()])
+    end)
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case (get({This, '$class'})):isEnabled(This) of
-                true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                    true ->
-                    (fun(Target_N67457) -> (get({Target_N67457, '$class'})):put(Target_N67457, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}), get({This, xsl})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                    case ((fun(Target_N67522) -> (get({Target_N67522, '$class'})):compareTo(Target_N67522, get({'CategoryData':getInstance(), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                        true ->
-                        put({local, output}, (get({This, '$class'})):viewCategory(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                            true ->
-                            (fun(Target_N68129) -> (get({Target_N68129, '$class'})):print(Target_N68129, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                            false -> ok
-                        end;
-                        false ->
-                        case ((fun(Target_N67580) -> (get({Target_N67580, '$class'})):compareTo(Target_N67580, get({'CategoryData':getInstance(), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                        true ->
-                        put({local, output}, (get({This, '$class'})):viewCategories(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                            true ->
-                            (fun(Target_N67870) -> (get({Target_N67870, '$class'})):print(Target_N67870, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                            false -> ok
-                        end;
-                        false ->
-                        throw({'$return', 'TableTag':doStartTag(This)})
-                    end
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            get({'CategoryTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'CategoryTag', 'SKIP_BODY'})
+
+  def jm_setXsl(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :xsl, p_value)
+    end)
+  end
+
+  def jm_setXsl(this, a1), do: JR.scall(TableTag, :jm_setXsl, [this, a1])
+
+
+  def jm_viewCategory(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(CategoryRequestHelperFactory.jnew(), :jm_getInstance, [JR.call(this, :jm_getPropertiesHashMap, []), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["viewCategory", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view a Category"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "viewCategory()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_viewCategories(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(CategoryRequestHelperFactory.jnew(), :jm_getInstance, [JR.call(this, :jm_getPropertiesHashMap, []), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["viewCategories", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view a Categories"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "viewCategories()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(this, :jm_isEnabled, []) do
+                if (JR.call(this, :jm_getCommand, []) != nil) do
+                    JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_put, [JR.get(TransformInfoData.jm_getInstance(), :TEMPLATEFILENAME), JR.get(this, :xsl)])
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(CategoryData.jm_getInstance(), :VIEW)]) == 0) do
+                        JR.lset(f, :output, __MODULE__.jm_viewCategory(this))
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.lget(f, :output)])
+                        end
+                    else
+                        if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(CategoryData.jm_getInstance(), :VIEW)]) == 0) do
+                        JR.lset(f, :output, __MODULE__.jm_viewCategories(this))
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.lget(f, :output)])
+                        end
+                    else
+                        throw({:jreturn, JR.scall(TableTag, :jm_doStartTag, [this])})
+                    end
+                    end
+                end
+            end
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

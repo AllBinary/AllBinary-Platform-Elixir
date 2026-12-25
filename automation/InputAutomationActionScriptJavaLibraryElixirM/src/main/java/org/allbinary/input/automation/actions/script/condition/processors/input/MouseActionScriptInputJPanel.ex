@@ -1,232 +1,299 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
-% import java.awt.event.InputEvent
-% import javax.swing
-% import org.allbinary.input.automation.robot.InputRobot
-% import org.allbinary.input.automation.robot.InputRobotFactory
-% import org.allbinary.input.automation.robot.TempInputRobotNames
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonPhoneStrings
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('MouseActionScriptInputJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MouseActionScriptInputJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, mouseActionScriptInputInterface}, undefined),
-    put({This, button1JCheckBox}, undefined),
-    put({This, button2JCheckBox}, undefined),
-    put({This, inputAutomationTypeJComboBox}, undefined),
-    put({This, inputTypeJLabel}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jLabel2}, undefined),
-    put({This, jLabel3}, undefined),
-    put({This, jLabel4}, undefined),
-    put({This, jLabel5}, undefined),
-    put({This, jLabel6}, undefined),
-    put({This, mouseActionJButton}, undefined),
-    put({This, mouseActionJDialog}, undefined),
-    put({This, mouseDelayJTextField}, undefined),
-    put({This, mouseXJTextField}, undefined),
-    put({This, mouseYJTextField}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, titleJLabel}, undefined),
-    ok.
+  def jparam_type(:jm_setMouseActionJDialog), do: JDialog
+  def jparam_type(:jm_button2JCheckBoxActionPerformed), do: ActionEvent
+  def jparam_type(:jm_okJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_mouseActionJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(MouseActionScriptInputInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MouseActionScriptInputInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :mouseActionScriptInputInterface, nil)
+    JR.put(this, :button1JCheckBox, nil)
+    JR.put(this, :button2JCheckBox, nil)
+    JR.put(this, :inputAutomationTypeJComboBox, nil)
+    JR.put(this, :inputTypeJLabel, nil)
+    JR.put(this, :jLabel1, nil)
+    JR.put(this, :jLabel2, nil)
+    JR.put(this, :jLabel3, nil)
+    JR.put(this, :jLabel4, nil)
+    JR.put(this, :jLabel5, nil)
+    JR.put(this, :jLabel6, nil)
+    JR.put(this, :mouseActionJButton, nil)
+    JR.put(this, :mouseActionJDialog, nil)
+    JR.put(this, :mouseDelayJTextField, nil)
+    JR.put(this, :mouseXJTextField, nil)
+    JR.put(this, :mouseYJTextField, nil)
+    JR.put(this, :okJButton, nil)
+    JR.put(this, :titleJLabel, nil)
+    nil
+  end
 
-'$init'(This, MouseActionScriptInputInterface) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'START'}) + MouseActionScriptInputInterface), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This),
-        put({This, mouseActionScriptInputInterface}, MouseActionScriptInputInterface),
-        DefaultComboBoxModel = 'DefaultComboBoxModel':new(),
-        (get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, get({'TempInputRobotNames', 'LOW_NAME'})),
-        (get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, get({'TempInputRobotNames', 'SYS_NAME'})),
-        (get({DefaultComboBoxModel, '$class'})):addElement(DefaultComboBoxModel, get({'InputRobot', 'NAME'})),
-        (get({get({This, inputAutomationTypeJComboBox}), '$class'})):setModel(get({This, inputAutomationTypeJComboBox}), DefaultComboBoxModel),
-        (get({This, '$class'})):set(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-set(This) ->
-        InputTypeComboBoxModel = (get({get({This, inputAutomationTypeJComboBox}), '$class'})):getModel(get({This, inputAutomationTypeJComboBox})),
-        (get({InputTypeComboBoxModel, '$class'})):setSelectedItem(InputTypeComboBoxModel, (fun(Target_N66543) -> (get({Target_N66543, '$class'})):getName(Target_N66543) end)((get({get({This, mouseActionScriptInputInterface}), '$class'})):getInputRobotInterface(get({This, mouseActionScriptInputInterface})))),
-        case ((((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) band get({'InputEvent', 'BUTTON1_MASK'}))) =/= 0) of
-            true ->
-            (get({get({This, button1JCheckBox}), '$class'})):setSelected(get({This, button1JCheckBox}), true);
-            false ->
-            (get({get({This, button1JCheckBox}), '$class'})):setSelected(get({This, button1JCheckBox}), false)
-        end,
-        case ((((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) band get({'InputEvent', 'BUTTON2_MASK'}))) =/= 0) of
-            true ->
-            (get({get({This, button2JCheckBox}), '$class'})):setSelected(get({This, button2JCheckBox}), true);
-            false ->
-            (get({get({This, button2JCheckBox}), '$class'})):setSelected(get({This, button2JCheckBox}), false)
-        end,
-        (get({get({This, mouseDelayJTextField}), '$class'})):setText(get({This, mouseDelayJTextField}), allbinary_java:to_string((get({get({This, mouseActionScriptInputInterface}), '$class'})):getTime(get({This, mouseActionScriptInputInterface})))),
-        (get({get({This, mouseXJTextField}), '$class'})):setText(get({This, mouseXJTextField}), allbinary_java:to_string(get({(get({get({This, mouseActionScriptInputInterface}), '$class'})):getPoint(get({This, mouseActionScriptInputInterface})), x}))),
-        (get({get({This, mouseYJTextField}), '$class'})):setText(get({This, mouseYJTextField}), allbinary_java:to_string(get({(get({get({This, mouseActionScriptInputInterface}), '$class'})):getPoint(get({This, mouseActionScriptInputInterface})), y}))),
-        (get({get({This, mouseActionScriptInputInterface}), '$class'})):log(get({This, mouseActionScriptInputInterface})).
 
-% throws Exception
-updateInputType(This) ->
-        ComboBoxModel = (get({get({This, inputAutomationTypeJComboBox}), '$class'})):getModel(get({This, inputAutomationTypeJComboBox})),
-        SelectedItem = (get({ComboBoxModel, '$class'})):getSelectedItem(ComboBoxModel),
-        case (not (fun(Target_N67213) -> (get({Target_N67213, '$class'})):isEmpty(Target_N67213, SelectedItem) end)('StringValidationUtil':getInstance())) of
-            true ->
-            (get({get({This, mouseActionScriptInputInterface}), '$class'})):setInputRobotInterface(get({This, mouseActionScriptInputInterface}), (fun(Target_N67277) -> (get({Target_N67277, '$class'})):get(Target_N67277, SelectedItem) end)('InputRobotFactory':getInstance()));
-            false -> ok
-        end.
+  def jnew(p_mouseActionScriptInputInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_mouseActionScriptInputInterface)
+    this
+  end
 
-% throws Exception
-update(This) ->
-        (get({This, '$class'})):updateInputType(This),
-        (get({get({This, mouseActionScriptInputInterface}), '$class'})):setTime(get({This, mouseActionScriptInputInterface}), allbinary_java:to_string((get({get({This, mouseDelayJTextField}), '$class'})):getText(get({This, mouseDelayJTextField})))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Button State: ", (get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface}))]), This, "update"),
-        case (get({get({This, button1JCheckBox}), '$class'})):isSelected(get({This, button1JCheckBox})) of
-            true ->
-            case ((((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) band get({'InputEvent', 'BUTTON1_MASK'}))) =:= 0) of
-                true ->
-                (get({get({This, mouseActionScriptInputInterface}), '$class'})):setButtonClicks(get({This, mouseActionScriptInputInterface}), ((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) bor get({'InputEvent', 'BUTTON1_MASK'}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Button 1 Selected: ", (get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface}))]), This, "update");
-                false -> ok
-            end;
-            false ->
-            case ((((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) band get({'InputEvent', 'BUTTON1_MASK'}))) =/= 0) of
-                true ->
-                (get({get({This, mouseActionScriptInputInterface}), '$class'})):setButtonClicks(get({This, mouseActionScriptInputInterface}), ((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) bxor get({'InputEvent', 'BUTTON1_MASK'}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Button 1 Deselected: ", (get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface}))]), This, "update");
-                false -> ok
+  def jinit(this, p_mouseActionScriptInputInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :START)) <> JR.str(p_mouseActionScriptInputInterface), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :mouseActionScriptInputInterface, p_mouseActionScriptInputInterface)
+        l_defaultComboBoxModel = DefaultComboBoxModel.jnew()
+        JR.call(l_defaultComboBoxModel, :jm_addElement, [TempInputRobotNames.jstatic_LOW_NAME()])
+        JR.call(l_defaultComboBoxModel, :jm_addElement, [TempInputRobotNames.jstatic_SYS_NAME()])
+        JR.call(l_defaultComboBoxModel, :jm_addElement, [InputRobot.jstatic_NAME()])
+        JR.call(JR.get(this, :inputAutomationTypeJComboBox), :jm_setModel, [l_defaultComboBoxModel])
+        __MODULE__.jm_set(this)
+    end)
+  end
+
+
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_inputTypeComboBoxModel = JR.call(JR.get(this, :inputAutomationTypeJComboBox), :jm_getModel, [])
+        JR.call(l_inputTypeComboBoxModel, :jm_setSelectedItem, [JR.call(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getInputRobotInterface, []), :jm_getName, [])])
+        if ((JR.bit_and(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON1_MASK())) != 0) do
+            JR.call(JR.get(this, :button1JCheckBox), :jm_setSelected, [true])
+        else
+            JR.call(JR.get(this, :button1JCheckBox), :jm_setSelected, [false])
+        end
+        if ((JR.bit_and(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON2_MASK())) != 0) do
+            JR.call(JR.get(this, :button2JCheckBox), :jm_setSelected, [true])
+        else
+            JR.call(JR.get(this, :button2JCheckBox), :jm_setSelected, [false])
+        end
+        JR.call(JR.get(this, :mouseDelayJTextField), :jm_setText, [JR.str(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getTime, []))])
+        JR.call(JR.get(this, :mouseXJTextField), :jm_setText, [JR.str(JR.get(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getPoint, []), :x))])
+        JR.call(JR.get(this, :mouseYJTextField), :jm_setText, [JR.str(JR.get(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getPoint, []), :y))])
+        JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_log, [])
+    end)
+  end
+
+
+  def jm_updateInputType(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_comboBoxModel = JR.call(JR.get(this, :inputAutomationTypeJComboBox), :jm_getModel, [])
+        l_selectedItem = JR.call(l_comboBoxModel, :jm_getSelectedItem, [])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_selectedItem]) do
+            JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_setInputRobotInterface, [JR.call(InputRobotFactory.jm_getInstance(), :jm_get, [l_selectedItem])])
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateInputType(this)
+        JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_setTime, [JR.box_integer(JR.call(JR.get(this, :mouseDelayJTextField), :jm_getText, []), 32)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Button State: " <> JR.str(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, [])), this, "update"])
+        if JR.call(JR.get(this, :button1JCheckBox), :jm_isSelected, []) do
+            if ((JR.bit_and(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON1_MASK())) == 0) do
+                JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_setButtonClicks, [JR.bit_or(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON1_MASK())])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Button 1 Selected: " <> JR.str(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, [])), this, "update"])
             end
-        end,
-        case (get({get({This, button2JCheckBox}), '$class'})):isSelected(get({This, button2JCheckBox})) of
-            true ->
-            case ((((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) band get({'InputEvent', 'BUTTON2_MASK'}))) =:= 0) of
-                true ->
-                (get({get({This, mouseActionScriptInputInterface}), '$class'})):setButtonClicks(get({This, mouseActionScriptInputInterface}), ((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) bor get({'InputEvent', 'BUTTON2_MASK'}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Button 2 Selected: ", (get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface}))]), This, "update");
-                false -> ok
-            end;
-            false ->
-            case ((((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) band get({'InputEvent', 'BUTTON2_MASK'}))) =/= 0) of
-                true ->
-                (get({get({This, mouseActionScriptInputInterface}), '$class'})):setButtonClicks(get({This, mouseActionScriptInputInterface}), ((get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface})) bxor get({'InputEvent', 'BUTTON2_MASK'}))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Button 2 Deselected: ", (get({get({This, mouseActionScriptInputInterface}), '$class'})):getButtonClicks(get({This, mouseActionScriptInputInterface}))]), This, "update");
-                false -> ok
+        else
+            if ((JR.bit_and(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON1_MASK())) != 0) do
+                JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_setButtonClicks, [JR.xor(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON1_MASK())])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Button 1 Deselected: " <> JR.str(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, [])), this, "update"])
             end
-        end,
-        MouseXString = (get({get({This, mouseXJTextField}), '$class'})):getText(get({This, mouseXJTextField})),
-        case ((not (fun(Target_N68389) -> (get({Target_N68389, '$class'})):isEmpty(Target_N68389, MouseXString) end)('StringValidationUtil':getInstance())) andalso (fun(Target_N68425) -> (get({Target_N68425, '$class'})):isNumber(Target_N68425, MouseXString) end)('StringValidationUtil':getInstance())) of
-            true ->
-            put({(get({get({This, mouseActionScriptInputInterface}), '$class'})):getPoint(get({This, mouseActionScriptInputInterface})), x}, list_to_integer(MouseXString));
-            false -> ok
-        end,
-        MouseYString = (get({get({This, mouseYJTextField}), '$class'})):getText(get({This, mouseYJTextField})),
-        case ((not (fun(Target_N68589) -> (get({Target_N68589, '$class'})):isEmpty(Target_N68589, MouseYString) end)('StringValidationUtil':getInstance())) andalso (fun(Target_N68625) -> (get({Target_N68625, '$class'})):isNumber(Target_N68625, MouseYString) end)('StringValidationUtil':getInstance())) of
-            true ->
-            put({(get({get({This, mouseActionScriptInputInterface}), '$class'})):getPoint(get({This, mouseActionScriptInputInterface})), y}, list_to_integer(MouseYString));
-            false -> ok
-        end,
-        (get({get({This, mouseActionScriptInputInterface}), '$class'})):log(get({This, mouseActionScriptInputInterface})).
+        end
+        if JR.call(JR.get(this, :button2JCheckBox), :jm_isSelected, []) do
+            if ((JR.bit_and(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON2_MASK())) == 0) do
+                JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_setButtonClicks, [JR.bit_or(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON2_MASK())])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Button 2 Selected: " <> JR.str(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, [])), this, "update"])
+            end
+        else
+            if ((JR.bit_and(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON2_MASK())) != 0) do
+                JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_setButtonClicks, [JR.xor(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON2_MASK())])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Button 2 Deselected: " <> JR.str(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getButtonClicks, [])), this, "update"])
+            end
+        end
+        l_mouseXString = JR.call(JR.get(this, :mouseXJTextField), :jm_getText, [])
+        if (!JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_mouseXString]) && JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [l_mouseXString])) do
+            JR.put(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getPoint, []), :x, JR.parse_integer(l_mouseXString, 10, 32))
+        end
+        l_mouseYString = JR.call(JR.get(this, :mouseYJTextField), :jm_getText, [])
+        if (!JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_mouseYString]) && JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [l_mouseYString])) do
+            JR.put(JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_getPoint, []), :y, JR.parse_integer(l_mouseYString, 10, 32))
+        end
+        JR.call(JR.get(this, :mouseActionScriptInputInterface), :jm_log, [])
+    end)
+  end
 
-getMouseActionJDialog(This) ->
-        get({This, mouseActionJDialog}).
 
-setMouseActionJDialog(This, MouseActionJDialog) ->
-        put({This, mouseActionJDialog}, MouseActionJDialog).
+  def jm_getMouseActionJDialog(this) do
+    _ = this
+    JR.get(this, :mouseActionJDialog)
+  end
 
-initComponents(This) ->
-        put({This, mouseActionJDialog}, 'JDialog':new()),
-        put({This, titleJLabel}, 'JLabel':new()),
-        put({This, okJButton}, 'JButton':new()),
-        put({This, jLabel2}, 'JLabel':new()),
-        put({This, jLabel3}, 'JLabel':new()),
-        put({This, button1JCheckBox}, 'JCheckBox':new()),
-        put({This, button2JCheckBox}, 'JCheckBox':new()),
-        put({This, jLabel4}, 'JLabel':new()),
-        put({This, mouseXJTextField}, 'JTextField':new()),
-        put({This, jLabel5}, 'JLabel':new()),
-        put({This, mouseYJTextField}, 'JTextField':new()),
-        put({This, inputTypeJLabel}, 'JLabel':new()),
-        put({This, inputAutomationTypeJComboBox}, 'JComboBox':new()),
-        put({This, jLabel6}, 'JLabel':new()),
-        put({This, mouseDelayJTextField}, 'JTextField':new()),
-        put({This, mouseActionJButton}, 'JButton':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, mouseActionJDialog}), '$class'})):setMinimumSize(get({This, mouseActionJDialog}), 'Dimension':new(275, 185)),
-        (get({get({This, titleJLabel}), '$class'})):setText(get({This, titleJLabel}), "Mouse Input Options"),
-        (get({get({This, okJButton}), '$class'})):setText(get({This, okJButton}), "OK"),
-        (get({get({This, okJButton}), '$class'})):addActionListener(get({This, okJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel2}), '$class'})):setText(get({This, jLabel2}), "Buttons:"),
-        (get({get({This, jLabel3}), '$class'})):setText(get({This, jLabel3}), "Move To:"),
-        (get({get({This, button1JCheckBox}), '$class'})):setText(get({This, button1JCheckBox}), get({'CommonPhoneStrings':getInstance(), 'ONE'})),
-        (get({get({This, button1JCheckBox}), '$class'})):setBorder(get({This, button1JCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, button1JCheckBox}), '$class'})):setMargin(get({This, button1JCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, button2JCheckBox}), '$class'})):setText(get({This, button2JCheckBox}), get({'CommonPhoneStrings':getInstance(), 'TWO'})),
-        (get({get({This, button2JCheckBox}), '$class'})):setBorder(get({This, button2JCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, button2JCheckBox}), '$class'})):setMargin(get({This, button2JCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, button2JCheckBox}), '$class'})):addActionListener(get({This, button2JCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel4}), '$class'})):setText(get({This, jLabel4}), "x:"),
-        (get({get({This, mouseXJTextField}), '$class'})):setText(get({This, mouseXJTextField}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({get({This, jLabel5}), '$class'})):setText(get({This, jLabel5}), "y:"),
-        (get({get({This, mouseYJTextField}), '$class'})):setText(get({This, mouseYJTextField}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({get({This, inputTypeJLabel}), '$class'})):setText(get({This, inputTypeJLabel}), "Input Type:"),
-        (get({get({This, jLabel6}), '$class'})):setText(get({This, jLabel6}), "Delay:"),
-        (get({get({This, mouseDelayJTextField}), '$class'})):setText(get({This, mouseDelayJTextField}), "100"),
-        MouseActionJDialogLayout = 'GroupLayout':new((get({get({This, mouseActionJDialog}), '$class'})):getContentPane(get({This, mouseActionJDialog}))),
-        (fun(Target_N71002) -> (get({Target_N71002, '$class'})):setLayout(Target_N71002, MouseActionJDialogLayout) end)((get({get({This, mouseActionJDialog}), '$class'})):getContentPane(get({This, mouseActionJDialog}))),
-        (get({MouseActionJDialogLayout, '$class'})):setHorizontalGroup(MouseActionJDialogLayout, (fun(Target_N71061) -> (get({Target_N71061, '$class'})):addGroup(Target_N71061, (fun(Target_N71129) -> (get({Target_N71129, '$class'})):addContainerGap(Target_N71129) end)((fun(Target_N71136) -> (get({Target_N71136, '$class'})):addGroup(Target_N71136, (fun(Target_N71169) -> (get({Target_N71169, '$class'})):addGroup(Target_N71169, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N71296) -> (get({Target_N71296, '$class'})):addGroup(Target_N71296, (fun(Target_N71686) -> (get({Target_N71686, '$class'})):addGroup(Target_N71686, (fun(Target_N72211) -> (get({Target_N72211, '$class'})):addComponent(Target_N72211, get({This, mouseYJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 62, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N72218) -> (get({Target_N72218, '$class'})):addPreferredGap(Target_N72218, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72225) -> (get({Target_N72225, '$class'})):addComponent(Target_N72225, get({This, jLabel5})) end)((fun(Target_N72232) -> (get({Target_N72232, '$class'})):addPreferredGap(Target_N72232, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72239) -> (get({Target_N72239, '$class'})):addGroup(Target_N72239, (fun(Target_N72264) -> (get({Target_N72264, '$class'})):addGroup(Target_N72264, (fun(Target_N72429) -> (get({Target_N72429, '$class'})):addComponent(Target_N72429, get({This, mouseXJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 59, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N72436) -> (get({Target_N72436, '$class'})):addPreferredGap(Target_N72436, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), 5, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N72443) -> (get({Target_N72443, '$class'})):addComponent(Target_N72443, get({This, jLabel4})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout))))) end)((fun(Target_N72271) -> (get({Target_N72271, '$class'})):addGroup(Target_N72271, (fun(Target_N72339) -> (get({Target_N72339, '$class'})):addComponent(Target_N72339, get({This, okJButton})) end)((fun(Target_N72346) -> (get({Target_N72346, '$class'})):addPreferredGap(Target_N72346, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}))))) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout))))))) end)((fun(Target_N71693) -> (get({Target_N71693, '$class'})):addGroup(Target_N71693, (fun(Target_N72102) -> (get({Target_N72102, '$class'})):addComponent(Target_N72102, get({This, button2JCheckBox})) end)((fun(Target_N72109) -> (get({Target_N72109, '$class'})):addPreferredGap(Target_N72109, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72116) -> (get({Target_N72116, '$class'})):addComponent(Target_N72116, get({This, button1JCheckBox})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout))))) end)((fun(Target_N71700) -> (get({Target_N71700, '$class'})):addGroup(Target_N71700, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N71988) -> (get({Target_N71988, '$class'})):addComponent(Target_N71988, get({This, inputAutomationTypeJComboBox}), 0, 154, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N71995) -> (get({Target_N71995, '$class'})):addPreferredGap(Target_N71995, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))) end)((fun(Target_N71707) -> (get({Target_N71707, '$class'})):addGroup(Target_N71707, (fun(Target_N71886) -> (get({Target_N71886, '$class'})):addGap(Target_N71886, 45, 45, 45) end)((fun(Target_N71893) -> (get({Target_N71893, '$class'})):addComponent(Target_N71893, get({This, titleJLabel})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))) end)((fun(Target_N71714) -> (get({Target_N71714, '$class'})):addComponent(Target_N71714, get({This, mouseDelayJTextField}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 154, get({'Short', 'MAX_VALUE'})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))))))) end)((fun(Target_N71303) -> (get({Target_N71303, '$class'})):addGroup(Target_N71303, (fun(Target_N71328) -> (get({Target_N71328, '$class'})):addGroup(Target_N71328, (fun(Target_N71505) -> (get({Target_N71505, '$class'})):addPreferredGap(Target_N71505, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N71512) -> (get({Target_N71512, '$class'})):addGroup(Target_N71512, (fun(Target_N71537) -> (get({Target_N71537, '$class'})):addComponent(Target_N71537, get({This, jLabel6})) end)((fun(Target_N71544) -> (get({Target_N71544, '$class'})):addComponent(Target_N71544, get({This, jLabel3})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))) end)((fun(Target_N71335) -> (get({Target_N71335, '$class'})):addGroup(Target_N71335, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N71443) -> (get({Target_N71443, '$class'})):addGap(Target_N71443, 25, 25, 25) end)((fun(Target_N71450) -> (get({Target_N71450, '$class'})):addComponent(Target_N71450, get({This, jLabel2})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))) end)((fun(Target_N71176) -> (get({Target_N71176, '$class'})):addComponent(Target_N71176, get({This, inputTypeJLabel})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N71143) -> (get({Target_N71143, '$class'})):addContainerGap(Target_N71143) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout))))) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({MouseActionJDialogLayout, '$class'})):setVerticalGroup(MouseActionJDialogLayout, (fun(Target_N72824) -> (get({Target_N72824, '$class'})):addGroup(Target_N72824, (fun(Target_N72892) -> (get({Target_N72892, '$class'})):addContainerGap(Target_N72892) end)((fun(Target_N72899) -> (get({Target_N72899, '$class'})):addComponent(Target_N72899, get({This, okJButton})) end)((fun(Target_N72906) -> (get({Target_N72906, '$class'})):addPreferredGap(Target_N72906, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N72913) -> (get({Target_N72913, '$class'})):addGroup(Target_N72913, (fun(Target_N73834) -> (get({Target_N73834, '$class'})):addComponent(Target_N73834, get({This, mouseXJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N73841) -> (get({Target_N73841, '$class'})):addComponent(Target_N73841, get({This, mouseYJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N73848) -> (get({Target_N73848, '$class'})):addComponent(Target_N73848, get({This, jLabel5})) end)((fun(Target_N73855) -> (get({Target_N73855, '$class'})):addComponent(Target_N73855, get({This, jLabel4})) end)((fun(Target_N73862) -> (get({Target_N73862, '$class'})):addComponent(Target_N73862, get({This, jLabel3})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'})))))))) end)((fun(Target_N72920) -> (get({Target_N72920, '$class'})):addPreferredGap(Target_N72920, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72927) -> (get({Target_N72927, '$class'})):addGroup(Target_N72927, (fun(Target_N73593) -> (get({Target_N73593, '$class'})):addComponent(Target_N73593, get({This, mouseDelayJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N73600) -> (get({Target_N73600, '$class'})):addComponent(Target_N73600, get({This, jLabel6})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N72934) -> (get({Target_N72934, '$class'})):addPreferredGap(Target_N72934, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72941) -> (get({Target_N72941, '$class'})):addGroup(Target_N72941, (fun(Target_N73291) -> (get({Target_N73291, '$class'})):addGroup(Target_N73291, (fun(Target_N73446) -> (get({Target_N73446, '$class'})):addComponent(Target_N73446, get({This, button2JCheckBox})) end)((fun(Target_N73453) -> (get({Target_N73453, '$class'})):addComponent(Target_N73453, get({This, button1JCheckBox})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N73298) -> (get({Target_N73298, '$class'})):addComponent(Target_N73298, get({This, jLabel2}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 15, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N72948) -> (get({Target_N72948, '$class'})):addPreferredGap(Target_N72948, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72955) -> (get({Target_N72955, '$class'})):addGroup(Target_N72955, (fun(Target_N73050) -> (get({Target_N73050, '$class'})):addComponent(Target_N73050, get({This, inputAutomationTypeJComboBox}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N73057) -> (get({Target_N73057, '$class'})):addComponent(Target_N73057, get({This, inputTypeJLabel})) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N72962) -> (get({Target_N72962, '$class'})):addPreferredGap(Target_N72962, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72969) -> (get({Target_N72969, '$class'})):addComponent(Target_N72969, get({This, titleJLabel})) end)((get({MouseActionJDialogLayout, '$class'})):createSequentialGroup(MouseActionJDialogLayout)))))))))))))) end)((get({MouseActionJDialogLayout, '$class'})):createParallelGroup(MouseActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
-        (get({get({This, mouseActionJButton}), '$class'})):setText(get({This, mouseActionJButton}), "Edit"),
-        (get({get({This, mouseActionJButton}), '$class'})):addActionListener(get({This, mouseActionJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Mouse:"),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N74686) -> (get({Target_N74686, '$class'})):addGroup(Target_N74686, (fun(Target_N74754) -> (get({Target_N74754, '$class'})):addComponent(Target_N74754, get({This, mouseActionJButton})) end)((fun(Target_N74761) -> (get({Target_N74761, '$class'})):addPreferredGap(Target_N74761, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), 36, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74768) -> (get({Target_N74768, '$class'})):addComponent(Target_N74768, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N74904) -> (get({Target_N74904, '$class'})):addGroup(Target_N74904, (fun(Target_N74972) -> (get({Target_N74972, '$class'})):addComponent(Target_N74972, get({This, mouseActionJButton})) end)((fun(Target_N74979) -> (get({Target_N74979, '$class'})):addComponent(Target_N74979, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
 
-button2JCheckBoxActionPerformed(This, Evt) ->
-        ok.
+  def jm_setMouseActionJDialog(this, p_mouseActionJDialog) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mouseActionJDialog, p_mouseActionJDialog)
+    end)
+  end
 
-okJButtonActionPerformed(This, Evt) ->
-        try
-            (get({This, '$class'})):update(This),
-            (fun(Target_N75212) -> (get({Target_N75212, '$class'})):setVisible(Target_N75212, false) end)((get({This, '$class'})):getMouseActionJDialog(This))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "okButtonActionPerformed", E)
-        end.
 
-mouseActionJButtonActionPerformed(This, Evt) ->
-        (fun(Target_N75427) -> (get({Target_N75427, '$class'})):setVisible(Target_N75427, true) end)((get({This, '$class'})):getMouseActionJDialog(This)).
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mouseActionJDialog, JDialog.jnew())
+        JR.rput(this, :titleJLabel, JLabel.jnew())
+        JR.rput(this, :okJButton, JButton.jnew())
+        JR.rput(this, :jLabel2, JLabel.jnew())
+        JR.rput(this, :jLabel3, JLabel.jnew())
+        JR.rput(this, :button1JCheckBox, JCheckBox.jnew())
+        JR.rput(this, :button2JCheckBox, JCheckBox.jnew())
+        JR.rput(this, :jLabel4, JLabel.jnew())
+        JR.rput(this, :mouseXJTextField, JTextField.jnew())
+        JR.rput(this, :jLabel5, JLabel.jnew())
+        JR.rput(this, :mouseYJTextField, JTextField.jnew())
+        JR.rput(this, :inputTypeJLabel, JLabel.jnew())
+        JR.rput(this, :inputAutomationTypeJComboBox, JComboBox.jnew())
+        JR.rput(this, :jLabel6, JLabel.jnew())
+        JR.rput(this, :mouseDelayJTextField, JTextField.jnew())
+        JR.rput(this, :mouseActionJButton, JButton.jnew())
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.call(JR.get(this, :mouseActionJDialog), :jm_setMinimumSize, [Dimension.jnew(275, 185)])
+        JR.call(JR.get(this, :titleJLabel), :jm_setText, ["Mouse Input Options"])
+        JR.call(JR.get(this, :okJButton), :jm_setText, ["OK"])
+        JR.call(JR.get(this, :okJButton), :jm_addActionListener, [MouseActionScriptInputJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :jLabel2), :jm_setText, ["Buttons:"])
+        JR.call(JR.get(this, :jLabel3), :jm_setText, ["Move To:"])
+        JR.call(JR.get(this, :button1JCheckBox), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ONE)])
+        JR.call(JR.get(this, :button1JCheckBox), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :button1JCheckBox), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :button2JCheckBox), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :TWO)])
+        JR.call(JR.get(this, :button2JCheckBox), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :button2JCheckBox), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :button2JCheckBox), :jm_addActionListener, [MouseActionScriptInputJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :jLabel4), :jm_setText, ["x:"])
+        JR.call(JR.get(this, :mouseXJTextField), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        JR.call(JR.get(this, :jLabel5), :jm_setText, ["y:"])
+        JR.call(JR.get(this, :mouseYJTextField), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        JR.call(JR.get(this, :inputTypeJLabel), :jm_setText, ["Input Type:"])
+        JR.call(JR.get(this, :jLabel6), :jm_setText, ["Delay:"])
+        JR.call(JR.get(this, :mouseDelayJTextField), :jm_setText, ["100"])
+        l_mouseActionJDialogLayout = GroupLayout.jnew(JR.call(JR.get(this, :mouseActionJDialog), :jm_getContentPane, []))
+        JR.call(JR.call(JR.get(this, :mouseActionJDialog), :jm_getContentPane, []), :jm_setLayout, [l_mouseActionJDialogLayout])
+        JR.call(l_mouseActionJDialogLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :inputTypeJLabel)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addGap, [25, 25, 25])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :jLabel3)]), :jm_addComponent, [JR.get(this, :jLabel6)])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)])])]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :mouseDelayJTextField), JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), GroupLayout.jstatic_DEFAULT_SIZE(), 154, J.Short.jstatic_MAX_VALUE()]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :titleJLabel)]), :jm_addGap, [45, 45, 45])]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :inputAutomationTypeJComboBox), 0, 154, J.Short.jstatic_MAX_VALUE()])]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :button1JCheckBox)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :button2JCheckBox)])]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :okJButton)])]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel4)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), 5, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :mouseXJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), 59, GroupLayout.jstatic_PREFERRED_SIZE()])])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel5)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :mouseYJTextField), GroupLayout.jstatic_DEFAULT_SIZE(), 62, J.Short.jstatic_MAX_VALUE()])])])])]), :jm_addContainerGap, [])])])
+        JR.call(l_mouseActionJDialogLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :titleJLabel)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :inputTypeJLabel)]), :jm_addComponent, [JR.get(this, :inputAutomationTypeJComboBox), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :jLabel2), GroupLayout.jstatic_PREFERRED_SIZE(), 15, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :button1JCheckBox)]), :jm_addComponent, [JR.get(this, :button2JCheckBox)])])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel6)]), :jm_addComponent, [JR.get(this, :mouseDelayJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_mouseActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel3)]), :jm_addComponent, [JR.get(this, :jLabel4)]), :jm_addComponent, [JR.get(this, :jLabel5)]), :jm_addComponent, [JR.get(this, :mouseYJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addComponent, [JR.get(this, :mouseXJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :okJButton)]), :jm_addContainerGap, [])])])
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(100, 0)])
+        JR.call(JR.get(this, :mouseActionJButton), :jm_setText, ["Edit"])
+        JR.call(JR.get(this, :mouseActionJButton), :jm_addActionListener, [MouseActionScriptInputJPanel_Anon_initComponents_3.jnew(this)])
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["Mouse:"])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), 36, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :mouseActionJButton)])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addComponent, [JR.get(this, :mouseActionJButton)])])])
+    end)
+  end
+
+
+  def jm_button2JCheckBoxActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_okJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            __MODULE__.jm_update(this)
+            JR.call(JR.call(this, :jm_getMouseActionJDialog, []), :jm_setVisible, [false])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "okButtonActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_mouseActionJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getMouseActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
+end
+
 

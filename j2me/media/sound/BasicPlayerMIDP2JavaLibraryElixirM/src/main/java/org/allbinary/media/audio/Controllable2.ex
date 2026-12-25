@@ -14,7 +14,14 @@
 # package org.allbinary.media.audio
 
 defmodule Controllable2 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 
 
   def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
@@ -22,8 +29,6 @@ defmodule Controllable2 do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :leftVolume, p_leftVolume)
-      JR.lset(f, :rightVolume, p_rightVolume)
       throw({:jexception, JR.exception("AbstractMethodError", "setVolume")})
     end)
   end

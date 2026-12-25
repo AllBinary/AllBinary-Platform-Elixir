@@ -1,48 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.system
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.system
 
--module('Memory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#ActualPlatform
+defmodule Memory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInfo, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-getInfo() ->
-        StringBuffer = 'StringMaker':new(),
-        MaxUtilizedMemoryAvailable = (fun(Target_N65674) -> (get({Target_N65674, '$class'})):maxMemory(Target_N65674) end)('Runtime':getRuntime()),
-        MemoryUsed = (fun(Target_N65729) -> (get({Target_N65729, '$class'})):totalMemory(Target_N65729) end)('Runtime':getRuntime()),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "APK Memory: Available: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, MaxUtilizedMemoryAvailable),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/"),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc((fun(Target_N65874) -> (get({Target_N65874, '$class'})):maxMemory(Target_N65874) end)('Runtime':getRuntime()))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Used: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, MemoryUsed),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Free: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (MaxUtilizedMemoryAvailable - MemoryUsed)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/"),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc(((fun(Target_N66081) -> (get({Target_N66081, '$class'})):maxMemory(Target_N66081) end)('Runtime':getRuntime()) - MemoryUsed))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getInfo() do
+    JR.method(fn ->
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_maxUtilizedMemoryAvailable = JR.call(J.Runtime.jm_getRuntime(), :jm_maxMemory, [])
+        l_memoryUsed = JR.call(J.Runtime.jm_getRuntime(), :jm_totalMemory, [])
+        JR.call(l_stringBuffer, :jm_append, ["APK Memory: Available: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [l_maxUtilizedMemoryAvailable])
+        JR.call(l_stringBuffer, :jm_append, ["/"])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(J.Runtime.jm_getRuntime(), :jm_maxMemory, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Used: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [l_memoryUsed])
+        JR.call(l_stringBuffer, :jm_append, [" Free: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.int64(l_maxUtilizedMemoryAvailable - l_memoryUsed)])
+        JR.call(l_stringBuffer, :jm_append, ["/"])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.int64(JR.call(J.Runtime.jm_getRuntime(), :jm_maxMemory, []) - l_memoryUsed)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

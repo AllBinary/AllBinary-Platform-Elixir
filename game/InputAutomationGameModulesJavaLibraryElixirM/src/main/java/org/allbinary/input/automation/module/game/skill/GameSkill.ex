@@ -1,94 +1,175 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.game.skill
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game.skill
 
--module('GameSkill').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GameSkill do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, hashMap}, (fun(Target_N65767) -> (get({Target_N65767, '$class'})):createHashMap(Target_N65767) end)('StdUtil':getInstance())),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, gameSkillType}, undefined),
-    put({This, extra}, undefined),
-    put({This, time}, 0),
-    put({This, vector}, undefined),
-    put({This, 'GAME_SKILL_LABEL'}, "GameSkill: "),
-    put({This, 'EXTRA_LABEL'}, "Extra: "),
-    put({This, 'TIME_LABEL'}, "Time: "),
-    ok.
+  def jparam_type(:jm_setGameSkillType), do: GameSkillType
+  def jparam_type(:jm_setExtra), do: String
+  def jparam_type(:jm_addProperty), do: GameSkillPropertyInterface
+  def jparam_type(_), do: nil
+
+def jstatic_hashMap(), do: JR.static_get(__MODULE__, :hashMap, fn -> nil end)
+  def jstatic_set_hashMap(value), do: JR.static_put(__MODULE__, :hashMap, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :hashMap, fn -> jstatic_set_hashMap(JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gameSkillType, nil)
+    JR.put(this, :extra, nil)
+    JR.put(this, :time, 0)
+    JR.put(this, :vector, nil)
+    JR.put(this, :GAME_SKILL_LABEL, nil)
+    JR.put(this, :EXTRA_LABEL, nil)
+    JR.put(this, :TIME_LABEL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        JR.rput(this, :GAME_SKILL_LABEL, "GameSkill: ")
+        JR.rput(this, :EXTRA_LABEL, "Extra: ")
+        JR.rput(this, :TIME_LABEL, "Time: ")
+    nil
+  end
 
 
-new(GameSkillType, Extra, Time) when (is_list(Extra) orelse Extra =:= undefined), is_integer(Time) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GameSkillType, Extra, Time),
-    This.
+  def jnew(p_gameSkillType, p_extra, p_time) when (is_binary(p_extra) or is_nil(p_extra)) and is_integer(p_time) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gameSkillType, p_extra, p_time)
+    this
+  end
 
-'$init'(This, GameSkillType, Extra, Time) when (is_list(Extra) orelse Extra =:= undefined), is_integer(Time) ->
-    init_fields(This),
-        (get({This, '$class'})):setGameSkillType(This, GameSkillType),
-        (get({This, '$class'})):setExtra(This, Extra),
-        (get({This, '$class'})):setTime(This, Time),
-        put({This, vector}, 'BasicArrayListD':new()),
-        (get({get({'GameSkill', hashMap}), '$class'})):put(get({'GameSkill', hashMap}), (fun(Target_N66182) -> (get({Target_N66182, '$class'})):toString(Target_N66182) end)((fun(Target_N66189) -> (get({Target_N66189, '$class'})):append(Target_N66189, Extra) end)((fun(Target_N66196) -> (get({Target_N66196, '$class'})):append(Target_N66196, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66203) -> (get({Target_N66203, '$class'})):append(Target_N66203, (fun(Target_N66224) -> (get({Target_N66224, '$class'})):getName(Target_N66224) end)((get({This, '$class'})):getGameSkillType(This))) end)('StringMaker':new())))), This).
+  def jinit(this, p_gameSkillType, p_extra, p_time) when (is_binary(p_extra) or is_nil(p_extra)) and is_integer(p_time) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setGameSkillType, [p_gameSkillType])
+        JR.call(this, :jm_setExtra, [p_extra])
+        JR.call(this, :jm_setTime, [p_time])
+        JR.rput(this, :vector, BasicArrayListD.jnew())
+        JR.call(GameSkill.jstatic_hashMap(), :jm_put, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.call(this, :jm_getGameSkillType, []), :jm_getName, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [p_extra]), :jm_toString, []), this])
+    end)
+  end
 
-getGameSkillType(This) ->
-        get({This, gameSkillType}).
 
-setGameSkillType(This, GameSkillType) ->
-        put({This, gameSkillType}, GameSkillType).
+  def jm_getGameSkillType(this) do
+    _ = this
+    JR.get(this, :gameSkillType)
+  end
 
-getExtra(This) ->
-        get({This, extra}).
 
-setExtra(This, Extra) when (is_list(Extra) orelse Extra =:= undefined) ->
-        put({This, extra}, Extra).
+  def jm_setGameSkillType(this, p_gameSkillType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :gameSkillType, p_gameSkillType)
+    end)
+  end
 
-getTime(This) ->
-        get({This, time}).
 
-setTime(This, Time) when is_integer(Time) ->
-        put({This, time}, Time).
+  def jm_getExtra(this) do
+    _ = this
+    JR.get(this, :extra)
+  end
 
-addProperty(This, GameSkillPropertyInterface) ->
-        (get({get({This, vector}), '$class'})):add(get({This, vector}), GameSkillPropertyInterface).
 
-getProperties(This) ->
-        get({This, vector}).
+  def jm_setExtra(this, p_extra) when (is_binary(p_extra) or is_nil(p_extra)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :extra, p_extra)
+    end)
+  end
 
-getInstance(GameSkillType, Extra) when (is_list(Extra) orelse Extra =:= undefined) ->
-        (get({get({'GameSkill', hashMap}), '$class'})):get(get({'GameSkill', hashMap}), (fun(Target_N66865) -> (get({Target_N66865, '$class'})):toString(Target_N66865) end)((fun(Target_N66872) -> (get({Target_N66872, '$class'})):append(Target_N66872, Extra) end)((fun(Target_N66879) -> (get({Target_N66879, '$class'})):append(Target_N66879, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66886) -> (get({Target_N66886, '$class'})):append(Target_N66886, (get({GameSkillType, '$class'})):getName(GameSkillType)) end)('StringMaker':new()))))).
 
-toString(This) ->
-        CommonSeps = 'CommonSeps':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'GAME_SKILL_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67199) -> (get({Target_N67199, '$class'})):toString(Target_N67199) end)((get({This, '$class'})):getGameSkillType(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EXTRA_LABEL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getExtra(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'SPACE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TIME_LABEL'})),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (get({This, '$class'})):getTime(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getTime(this) do
+    _ = this
+    JR.get(this, :time)
+  end
+
+
+  def jm_setTime(this, p_time) when is_integer(p_time) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :time, p_time)
+    end)
+  end
+
+
+  def jm_addProperty(this, p_gameSkillPropertyInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :vector), :jm_add, [p_gameSkillPropertyInterface])
+    end)
+  end
+
+
+  def jm_getProperties(this) do
+    _ = this
+    JR.get(this, :vector)
+  end
+
+
+  def jm_getInstance(p_gameSkillType, p_extra) when (is_binary(p_extra) or is_nil(p_extra)) do
+    JR.class_init(__MODULE__)
+    JR.call(GameSkill.jstatic_hashMap(), :jm_get, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_gameSkillType, :jm_getName, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [p_extra]), :jm_toString, [])])
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :GAME_SKILL_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getGameSkillType, []), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :EXTRA_LABEL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getExtra, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :TIME_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(this, :jm_getTime, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

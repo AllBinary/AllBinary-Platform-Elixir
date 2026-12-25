@@ -1,87 +1,124 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.item
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
--module('BasicItemView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule BasicItemView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, itemInterface}, undefined),
-    put({This, vector}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(ItemInterface, Vector) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ItemInterface, Vector),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :itemInterface, nil)
+    JR.put(this, :vector, nil)
+    nil
+  end
 
-'$init'(This, ItemInterface, Vector) ->
-    init_fields(This),
-        put({This, itemInterface}, ItemInterface),
-        put({This, vector}, Vector).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "toXmlNode");
-            false -> ok
-        end,
-        HashMap = (get({get({This, itemInterface}), '$class'})):toHashMap(get({This, itemInterface})),
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, basicItemData}), 'IMAGE'}), EMPTY_STRING),
-        StringUtil = 'StringUtil':getInstance(),
-        KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-        Node = (get({Document, '$class'})):createElement(Document, get({get({This, basicItemData}), 'ITEM'})),
-        NameArray = (get({KeySet, '$class'})):toArray(KeySet),
-        Size2 = array:size(NameArray),
-        lists:foreach(fun(Index) ->
-            Name = array:get(Index, NameArray),
-            put({local, value}, (get({HashMap, '$class'})):get(HashMap, Name)),
-            put({local, value}, (get({StringUtil, '$class'})):getNonNull(StringUtil, get({local, value}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, get({local, value})))
-        end, lists:seq(0, Size2 - 1)),
-        TotalNode = 'ModDomHelper':createNameValueNodes(Document, get({get({This, basicItemData}), 'TOTAL'}), (fun(Target_N67250) -> (get({Target_N67250, '$class'})):toString(Target_N67250) end)((get({get({This, itemInterface}), '$class'})):getTotal(get({This, itemInterface})))),
-        (get({Node, '$class'})):appendChild(Node, TotalNode),
-        Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
-        lists:foreach(fun(Index) ->
-            DomNodeInterface = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-            CustomNode = (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document),
-            (get({Node, '$class'})):appendChild(Node, CustomNode)
-        end, lists:seq(0, Size - 1)),
-        Node.
 
-toXmlDoc(This) ->
-        undefined.
+  def jnew(p_itemInterface, p_vector) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_itemInterface, p_vector)
+    this
+  end
 
-view(This) ->
-        undefined.
+  def jinit(this, p_itemInterface, p_vector) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :itemInterface, p_itemInterface)
+        JR.rput(this, :vector, p_vector)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRODUCTSEARCHLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "toXmlNode"])
+        end
+        l_hashMap = JR.call(JR.get(this, :itemInterface), :jm_toHashMap, [])
+        l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :IMAGE), l_EMPTY_STRING])
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_keySet = JR.call(l_hashMap, :jm_keySet, [])
+        l_node = JR.call(p_document, :jm_createElement, [JR.get(JR.get(this, :basicItemData), :ITEM)])
+        l_nameArray = JR.call(l_keySet, :jm_toArray, [])
+        l_size2 = JR.alength(l_nameArray)
+        (jloop_n72097 = fn jloop_n72097, l_index ->
+          if (l_index < l_size2) do
+            l_name = JR.aget(l_nameArray, l_index)
+            JR.lset(f, :value, JR.call(l_hashMap, :jm_get, [l_name]))
+            JR.lset(f, :value, JR.call(l_stringUtil, :jm_getNonNull, [JR.lget(f, :value)]))
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, l_name, JR.lget(f, :value))])
+            jloop_n72097.(jloop_n72097, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72097.(jloop_n72097, 0))
+        l_totalNode = ModDomHelper.jm_createNameValueNodes(p_document, JR.get(JR.get(this, :basicItemData), :TOTAL), JR.call(JR.call(JR.get(this, :itemInterface), :jm_getTotal, []), :jm_toString, []))
+        JR.call(l_node, :jm_appendChild, [l_totalNode])
+        l_size = JR.call(JR.get(this, :vector), :jm_size, [])
+        (jloop_n72586 = fn jloop_n72586, l_index ->
+          if (l_index < l_size) do
+            l_domNodeInterface = JR.call(JR.get(this, :vector), :jm_get, [l_index])
+            l_customNode = JR.call(l_domNodeInterface, :jm_toXmlNode, [p_document])
+            JR.call(l_node, :jm_appendChild, [l_customNode])
+            jloop_n72586.(jloop_n72586, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72586.(jloop_n72586, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_view(this) do
+    _ = this
+    nil
+  end
+end
+
 

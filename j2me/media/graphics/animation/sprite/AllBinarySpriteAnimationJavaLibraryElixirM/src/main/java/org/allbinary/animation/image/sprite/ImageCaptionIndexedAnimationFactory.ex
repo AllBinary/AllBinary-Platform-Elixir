@@ -16,6 +16,7 @@
 defmodule ImageCaptionIndexedAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -47,8 +48,8 @@ defmodule ImageCaptionIndexedAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationFactoryImageScaleUtil, AnimationFactoryImageScaleUtil.jm_getInstance())
-        JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
+        JR.rput(this, :animationFactoryImageScaleUtil, AnimationFactoryImageScaleUtil.jm_getInstance())
+        JR.rput(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
         
         
         
@@ -59,7 +60,7 @@ defmodule ImageCaptionIndexedAnimationFactory do
         
         
         
-        JR.put(this, :scaleProperties, ScaleProperties.jstatic_instance())
+        JR.rput(this, :scaleProperties, ScaleProperties.jstatic_instance())
         
     nil
   end
@@ -80,8 +81,8 @@ defmodule ImageCaptionIndexedAnimationFactory do
         if (p_animationBehaviorFactory == AnimationBehaviorFactory.jm_getInstance()) do
             ForcedLogUtil.jm_log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
         end
-        JR.put(this, :captionImage, p_captionImage)
-        JR.put(this, :spriteMovieImage, p_spriteMovieImage)
+        JR.rput(this, :captionImage, p_captionImage)
+        JR.rput(this, :spriteMovieImage, p_spriteMovieImage)
         JR.put(this, :frameWidth, p_frameWidth)
         JR.put(this, :frameHeight, p_frameHeight)
         JR.put(this, :captionDx, p_captionDx)
@@ -89,8 +90,8 @@ defmodule ImageCaptionIndexedAnimationFactory do
         JR.put(this, :dx, p_dx)
         JR.put(this, :dy, p_dy)
         JR.put(this, :time, p_time)
-        JR.put(this, :soundInterface, p_soundInterface)
-        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.rput(this, :soundInterface, p_soundInterface)
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
     end)
   end
 
@@ -116,7 +117,7 @@ defmodule ImageCaptionIndexedAnimationFactory do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :scaleProperties, p_scaleProperties)
+        JR.rput(this, :scaleProperties, p_scaleProperties)
     end)
   end
 end

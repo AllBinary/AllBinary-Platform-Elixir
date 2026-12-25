@@ -1,137 +1,203 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user.quoterequest
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.business.quoterequest.QuoteRequestData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.quoterequest.QuoteRequest
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.quoterequest
 
--module('QuoteRequestEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements QuoteRequestEntityInterface
+defmodule QuoteRequestEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [QuoteRequestEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "quoterequest"),
-    ok.
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(:jm_getIds), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :tableName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tableName, "quoterequest")
+    nil
+  end
 
-insert(This, Values) ->
-        try
-            'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'QuoteRequestEntity', 'INSERT'}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        QuoteRequestEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(this, :INSERT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'QuoteRequestEntity', 'INSERT'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
-        end.
-
-% throws Exception
-get(This, UserName, Id) when (is_list(UserName) orelse UserName =:= undefined), is_integer(Id) ->
-        try
-        Row = (fun(Target_N66729) -> (get({Target_N66729, '$class'})):createHashMap(Target_N66729) end)('StdUtil':getInstance()),
-        (get({Row, '$class'})):put(Row, get({'UserData', 'USERNAME'}), UserName),
-        (get({Row, '$class'})):put(Row, get({'QuoteRequestData':getInstance(), 'ID'}), allbinary_java:to_string(Id)),
-        QuoteRequestHashMap = 'AbSqlBean':getRow(This, Row),
-        case (QuoteRequestHashMap =/= undefined) of
-            true ->
-            throw({'$return', 'QuoteRequest':new(QuoteRequestHashMap)});
-            false ->
-            throw({'$return', undefined})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getIds(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        'AbSqlBean':getColumnWhere(This, get({'QuoteRequestData':getInstance(), 'ID'}), get({'UserData', 'USERNAME'}), UserName).
 
-deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        try
-            'AbSqlBean':deleteWhere(This, Key, Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "deleteWhere");
-                false -> ok
+  def jm_get(this, p_userName, p_id) when (is_binary(p_userName) or is_nil(p_userName)) and is_integer(p_id) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_row = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_row, :jm_put, [UserData.jstatic_USERNAME(), p_userName])
+        JR.call(l_row, :jm_put, [JR.get(QuoteRequestData.jm_getInstance(), :ID), JR.str(p_id)])
+        l_quoteRequestHashMap = JR.scall(AbSqlBean, :jm_getRow, [this, l_row])
+        if (l_quoteRequestHashMap != nil) do
+            throw({:jreturn, QuoteRequest.jnew(l_quoteRequestHashMap)})
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
+
+  def jm_get(this, a1, a2), do: JR.scall(AbSqlBean, :jm_get, [this, a1, a2])
+
+
+  def jm_getIds(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_getColumnWhere, [this, JR.get(QuoteRequestData.jm_getInstance(), :ID), UserData.jstatic_USERNAME(), p_userName])
+  end
+
+  def jm_getIds(this, a1), do: JR.scall(AbSqlBean, :jm_getIds, [this, a1])
+
+
+  def jm_deleteWhere(this, p_key, p_value) when (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, p_key, p_value])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "deleteWhere"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "deleteWhere", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "deleteWhere", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-createTableStatement(This) ->
-        QuoteRequestData = 'QuoteRequestData':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N67927) -> (get({Target_N67927, '$class'})):append(Target_N67927, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N67934) -> (get({Target_N67934, '$class'})):append(Target_N67934, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})))),
-        (fun(Target_N68018) -> (get({Target_N68018, '$class'})):append(Target_N68018, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'ID'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UserData', 'USERNAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'PROJECT_INFO'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'CUSTOMER_COMMENTS'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'BUDGET'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'TIMEFRAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'COMMENTS'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'EntryData':getInstance(), 'TIMECREATED'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'EntryData':getInstance(), 'LASTMODIFIED'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'PRIMARY_KEY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({QuoteRequestData, 'ID'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'END'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_deleteWhere(this, a1, a2), do: JR.scall(AbSqlBean, :jm_deleteWhere, [this, a1, a2])
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
-dropTable(This) ->
-        Result = allbinary_java:to_string('AbSqlBean':dropTable(This)),
-        Result.
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_quoteRequestData = QuoteRequestData.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.get(this, :tableName)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)])
+        JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :ID)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [UserData.jstatic_USERNAME()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :PROJECT_INFO)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :CUSTOMER_COMMENTS)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :BUDGET)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :TIMEFRAME)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :COMMENTS)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_quoteRequestData, :ID)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
 
-update(This, UserName, UpdatedValues) when (is_list(UserName) orelse UserName =:= undefined) ->
-        'AbSqlBean':updateWhere(This, get({'UserData', 'USERNAME'}), UserName, UpdatedValues).
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_dropTable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_result = JR.new_string(JR.scall(AbSqlBean, :jm_dropTable, [this]))
+        throw({:jreturn, l_result})
+    end)
+  end
+
+
+  def jm_update(this, p_userName, p_updatedValues) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_updateWhere, [this, UserData.jstatic_USERNAME(), p_userName, p_updatedValues])
+    end)
+  end
+
+  def jm_update(this, a1, a2), do: JR.scall(AbSqlBean, :jm_update, [this, a1, a2])
+end
+
 

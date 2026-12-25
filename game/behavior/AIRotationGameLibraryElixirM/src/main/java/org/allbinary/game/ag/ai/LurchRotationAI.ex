@@ -16,6 +16,7 @@
 defmodule LurchRotationAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: LurchAI
   def jstatic_method?(_, _), do: false
 
@@ -50,7 +51,7 @@ defmodule LurchRotationAI do
         LurchAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         LurchRotationAI.jinitfields(this)
         l_rotationAnimationInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        JR.put(this, :rotationAnimationInterface, JR.call(l_rotationAnimationInterfaceCompositeInterface, :jm_getRotationAnimationInterface, []))
+        JR.rput(this, :rotationAnimationInterface, JR.call(l_rotationAnimationInterfaceCompositeInterface, :jm_getRotationAnimationInterface, []))
         __MODULE__.jm_update(this)
     end)
   end

@@ -16,6 +16,7 @@
 defmodule RepaintRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ARunnable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule RepaintRunnable do
       _ = f
       ARunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :canvas, p_canvas)
+        JR.rput(this, :canvas, p_canvas)
     end)
   end
 
@@ -63,11 +64,16 @@ defmodule RepaintRunnable do
             JR.call(JR.get(this, :canvas), :jm_repaint, [])
             JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_process, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             l_logUtil = LogUtil.jm_getInstance()
             JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

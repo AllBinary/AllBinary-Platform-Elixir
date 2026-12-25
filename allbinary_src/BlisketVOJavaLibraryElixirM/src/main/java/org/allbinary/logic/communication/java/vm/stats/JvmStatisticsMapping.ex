@@ -1,73 +1,102 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.java.vm.stats
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.java.vm.stats
 
--module('JvmStatisticsMapping').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TableMappingInterface
+defmodule JvmStatisticsMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JvmStatistics', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JvmStatistics
+  def jinterfaces(), do: [TableMappingInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-        'JvmStatistics':'$init'(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N65790) -> (get({Target_N65790, '$class'})):createHashMap(Target_N65790) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'FREE_MEMORY_BYTES'}), (get({This, '$class'})):getFreeMemoryBytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'FREE_MEMORY_KILOBYTES'}), (get({This, '$class'})):getFreeMemoryKilobytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'FREE_MEMORY_MEGABYTES'}), (get({This, '$class'})):getFreeMemoryMegabytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'MAX_MEMORY_BYTES'}), (get({This, '$class'})):getMaxMemoryBytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'MAX_MEMORY_KILOBYTES'}), (get({This, '$class'})):getMaxMemoryKilobytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'MAX_MEMORY_MEGABYTES'}), (get({This, '$class'})):getMaxMemoryMegabytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'NUMBER_OF_THREADS'}), (get({This, '$class'})):getNumberOfThreadsString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'TOTAL_MEMORY_BYTES'}), (get({This, '$class'})):getTotalMemoryBytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'TOTAL_MEMORY_KILOBYTES'}), (get({This, '$class'})):getTotalMemoryKilobytesString(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'JvmStatisticsData', 'TOTAL_MEMORY_MEGABYTES'}), (get({This, '$class'})):getTotalMemoryMegabytesString(This)),
-        HashMap.
 
-% throws Exception
-getKey(This) ->
-        get({'JvmStatisticsData', 'NAME'}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-toVector(This) ->
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getFreeMemoryBytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getFreeMemoryKilobytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getFreeMemoryMegabytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getMaxMemoryBytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getMaxMemoryKilobytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getMaxMemoryMegabytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getNumberOfThreadsString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getTotalMemoryBytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getTotalMemoryKilobytesString(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getTotalMemoryMegabytesString(This)),
-        Vector.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JvmStatistics.jinit(this)
+        JvmStatisticsMapping.jinitfields(this)
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_FREE_MEMORY_BYTES(), JR.call(this, :jm_getFreeMemoryBytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_FREE_MEMORY_KILOBYTES(), JR.call(this, :jm_getFreeMemoryKilobytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_FREE_MEMORY_MEGABYTES(), JR.call(this, :jm_getFreeMemoryMegabytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_MAX_MEMORY_BYTES(), JR.call(this, :jm_getMaxMemoryBytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_MAX_MEMORY_KILOBYTES(), JR.call(this, :jm_getMaxMemoryKilobytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_MAX_MEMORY_MEGABYTES(), JR.call(this, :jm_getMaxMemoryMegabytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_NUMBER_OF_THREADS(), JR.call(this, :jm_getNumberOfThreadsString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_TOTAL_MEMORY_BYTES(), JR.call(this, :jm_getTotalMemoryBytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_TOTAL_MEMORY_KILOBYTES(), JR.call(this, :jm_getTotalMemoryKilobytesString, [])])
+        JR.call(l_hashMap, :jm_put, [JvmStatisticsData.jstatic_TOTAL_MEMORY_MEGABYTES(), JR.call(this, :jm_getTotalMemoryMegabytesString, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JvmStatisticsData.jstatic_NAME()
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getFreeMemoryBytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getFreeMemoryKilobytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getFreeMemoryMegabytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getMaxMemoryBytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getMaxMemoryKilobytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getMaxMemoryMegabytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getNumberOfThreadsString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getTotalMemoryBytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getTotalMemoryKilobytesString, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getTotalMemoryMegabytesString, [])])
+        throw({:jreturn, l_vector})
+    end)
+  end
+end
+
 

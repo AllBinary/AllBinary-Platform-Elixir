@@ -14,9 +14,23 @@
 # package org.allbinary.input.gyro
 
 defmodule GyroSensorFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_init, 0), do: true
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_allBinaryGyroSensor(), do: JR.static_get(__MODULE__, :allBinaryGyroSensor, fn -> nil end)
   def jstatic_set_allBinaryGyroSensor(value), do: JR.static_put(__MODULE__, :allBinaryGyroSensor, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,19 +53,14 @@ def jstatic_allBinaryGyroSensor(), do: JR.static_get(__MODULE__, :allBinaryGyroS
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      _ = nil
         GyroSensorFactory.jstatic_set_allBinaryGyroSensor(NoGyroSensor.jnew())
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GyroSensorFactory.jstatic_allBinaryGyroSensor()})
-    end)
+    GyroSensorFactory.jstatic_allBinaryGyroSensor()
   end
 end
 

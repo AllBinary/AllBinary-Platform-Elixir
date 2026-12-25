@@ -16,6 +16,7 @@
 defmodule CountedPickedUpLayerInterfaceFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PickedUpLayerInterfaceFactoryInterface, LayerInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false

@@ -16,6 +16,7 @@
 defmodule NumberStringHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
   def jstatic_method?(_, _), do: false
@@ -67,10 +68,10 @@ defmodule NumberStringHud do
       _ = f
         BasicHud.jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
         NumberStringHud.jinitfields(this)
-        JR.put(this, :prependString, p_prependString)
-        JR.put(this, :PREPEND_STRING, JR.call(p_prependString, :jm_toCharArray, []))
-        JR.put(this, :valueString, JR.aget(JR.get(PrimitiveLongSingleton.jm_getInstance(), :NUMBER_CHAR_ARRAYS), 0))
-        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.int32(p_max + 1)))
+        JR.rput(this, :prependString, p_prependString)
+        JR.rput(this, :PREPEND_STRING, JR.call(p_prependString, :jm_toCharArray, []))
+        JR.rput(this, :valueString, JR.aget(JR.get(PrimitiveLongSingleton.jm_getInstance(), :NUMBER_CHAR_ARRAYS), 0))
+        JR.rput(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(JR.int32(p_max + 1)))
         JR.put(this, :max, p_max)
         JR.put(this, :value, 0)
         if (p_direction == 0) do
@@ -85,7 +86,7 @@ defmodule NumberStringHud do
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.put(this, :offset, JR.add(JR.call(l_font, :jm_stringWidth, [JR.get(this, :prependString)]), MyFontProcessor.jm_defaultCharWidth(l_font)))
+        JR.put(this, :offset, JR.int32(JR.call(l_font, :jm_stringWidth, [JR.get(this, :prependString)]) + MyFontProcessor.jm_defaultCharWidth(l_font)))
         JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
@@ -116,7 +117,7 @@ defmodule NumberStringHud do
         if (JR.get(this, :value) > JR.get(this, :max)) do
             JR.put(this, :value, 0)
         end
-        JR.put(this, :valueString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.get(this, :value)]))
+        JR.rput(this, :valueString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.get(this, :value)]))
         JR.put(this, :valueTotalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
     end)
   end

@@ -16,6 +16,7 @@
 defmodule GameKeyEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(:jm_createEvent, 3), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule GameKeyEvent do
   def jparam_type(:jm_init), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), -1, -1, -1, -1, false) end)
+def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> nil end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NONE, fn -> jstatic_set_NONE(GameKeyEvent.jnew(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT), -1, -1, -1, -1, false)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,6 +61,7 @@ def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameKeyEvent.jnew
 
 
   def jm_createEvent(p_anyType, p_sourceId, p_key) when is_integer(p_sourceId) and is_integer(p_key) do
+    JR.class_init(__MODULE__)
     GameKeyEvent.jnew(p_anyType, p_sourceId, 0, 0, p_key, false)
   end
 

@@ -16,6 +16,7 @@
 defmodule CommandRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
   def jstatic_method?(_, _), do: false
@@ -36,8 +37,8 @@ defmodule CommandRunnable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
     nil
@@ -56,8 +57,8 @@ defmodule CommandRunnable do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :commandFormInputProcessor, p_commandFormInputProcessor)
-        JR.put(this, :command, p_command)
+        JR.rput(this, :commandFormInputProcessor, p_commandFormInputProcessor)
+        JR.rput(this, :command, p_command)
     end)
   end
 
@@ -74,9 +75,14 @@ defmodule CommandRunnable do
             JR.call(l_commandListener, :jm_commandAction, [JR.get(this, :command), l_canvas])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

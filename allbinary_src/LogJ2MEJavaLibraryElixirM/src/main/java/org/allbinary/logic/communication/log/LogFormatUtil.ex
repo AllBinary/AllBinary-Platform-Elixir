@@ -17,6 +17,7 @@
 defmodule LogFormatUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule LogFormatUtil do
   def jparam_type(:jm_getO), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormatUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LogFormatUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -49,24 +60,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LogFormat
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :timeStampUtil, TimeStampUtil.jm_getInstance())
-        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :NONE, "None")
-        JR.put(this, :LOG_ERROR, "\nLog-Error: ")
-        JR.put(this, :EMPTY, "Empty")
-        JR.put(this, :STACK_TRACE, "\nStack Trace: ")
-        JR.put(this, :TIME, "Time: ")
-        JR.put(this, :CLASS_NAME, JR.get(JR.get(this, :commonSeps), :SPACE))
-        JR.put(this, :FUNCTION_CALL, JR.get(CommonLabels.jm_getInstance(), :COLON_SEP))
-        JR.put(this, :SPECIAL_MESSAGE, "> ")
-        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
-        JR.put(this, :exceptionUtil, ExceptionUtil.jm_getInstance())
-        JR.put(this, :nullUtil, NullUtil.jm_getInstance())
+        JR.rput(this, :timeStampUtil, TimeStampUtil.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :NONE, "None")
+        JR.rput(this, :LOG_ERROR, "\nLog-Error: ")
+        JR.rput(this, :EMPTY, "Empty")
+        JR.rput(this, :STACK_TRACE, "\nStack Trace: ")
+        JR.rput(this, :TIME, "Time: ")
+        JR.rput(this, :CLASS_NAME, JR.get(JR.get(this, :commonSeps), :SPACE))
+        JR.rput(this, :FUNCTION_CALL, JR.get(CommonLabels.jm_getInstance(), :COLON_SEP))
+        JR.rput(this, :SPECIAL_MESSAGE, "> ")
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :exceptionUtil, ExceptionUtil.jm_getInstance())
+        JR.rput(this, :nullUtil, NullUtil.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     LogFormatUtil.jstatic_instance()
   end
 

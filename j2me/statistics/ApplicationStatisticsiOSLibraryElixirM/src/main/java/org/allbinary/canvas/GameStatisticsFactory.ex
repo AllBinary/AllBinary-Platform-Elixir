@@ -1,57 +1,94 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.canvas
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
 
--module('GameStatisticsFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#ActualPlatform
+defmodule GameStatisticsFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseGameStatistics', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BaseGameStatistics
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, instance}, 'GameStatisticsFactory':new()),
-    ok.
+  def jparam_type(:jm_add), do: String
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, stringBuffer}, 'StringMaker':new()),
-    ok.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GameStatisticsFactory.jnew()) end)
+    end)
+    nil
+  end
 
-'$init'(This) ->
-    'BaseGameStatistics':'$init'(This),
-    init_fields(This).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :stringBuffer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :stringBuffer, StringMaker.jnew())
+    nil
+  end
+
+  def jinit(this) do
+    BaseGameStatistics.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'GameStatisticsFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    GameStatisticsFactory.jstatic_instance()
+  end
 
-add(This, String) when (is_list(String) orelse String =:= undefined) ->
-        case ((get({get({This, stringBuffer}), '$class'})):length(get({This, stringBuffer})) > 12000) of
-            true ->
-            (get({get({This, stringBuffer}), '$class'})):delete(get({This, stringBuffer}), 0, (get({get({This, stringBuffer}), '$class'})):length(get({This, stringBuffer}))),
-            (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "Old Stats Cleared");
-            false -> ok
-        end,
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), String).
 
-toString(This) ->
-        (fun(Target_N65997) -> (get({Target_N65997, '$class'})):toString(Target_N65997) end)((fun(Target_N66004) -> (get({Target_N66004, '$class'})):append(Target_N66004, (get({get({This, stringBuffer}), '$class'})):toString(get({This, stringBuffer}))) end)((fun(Target_N66011) -> (get({Target_N66011, '$class'})):append(Target_N66011, 'BaseGameStatistics':toString(This)) end)('StringMaker':new()))).
+  def jm_add(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(JR.get(this, :stringBuffer), :jm_length, []) > 12000) do
+            JR.call(JR.get(this, :stringBuffer), :jm_delete, [0, JR.call(JR.get(this, :stringBuffer), :jm_length, [])])
+            JR.call(JR.get(this, :stringBuffer), :jm_append, ["Old Stats Cleared"])
+        end
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [p_string])
+    end)
+  end
+
+  def jm_add(this, a1), do: JR.scall(BaseGameStatistics, :jm_add, [this, a1])
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BaseGameStatistics, :jm_toString, [this])]), :jm_append, [JR.call(JR.get(this, :stringBuffer), :jm_toString, [])]), :jm_toString, [])
+  end
+end
+
 

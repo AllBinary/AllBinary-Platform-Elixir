@@ -16,6 +16,7 @@
 defmodule CustomMapGeneratorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CustomMapGeneratorBaseFactory
   def jstatic_method?(_, _), do: false
 
@@ -48,13 +49,8 @@ defmodule CustomMapGeneratorFactory do
 
 
   def jm_create(this, p_raceTrackGeographicMap) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :raceTrackGeographicMap, p_raceTrackGeographicMap)
-        throw({:jreturn, CustomMapGenerator.jnew(JR.lget(f, :raceTrackGeographicMap))})
-    end)
+    _ = this
+    CustomMapGenerator.jnew(p_raceTrackGeographicMap)
   end
 end
 

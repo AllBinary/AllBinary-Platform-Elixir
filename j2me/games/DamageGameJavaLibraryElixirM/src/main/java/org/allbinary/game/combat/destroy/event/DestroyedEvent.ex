@@ -16,6 +16,7 @@
 defmodule DestroyedEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -35,8 +36,8 @@ defmodule DestroyedEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :allBinaryGameCanvas, NullGameCanvas.jm_getInstance())
-        JR.put(this, :allBinaryLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :allBinaryGameCanvas, NullGameCanvas.jm_getInstance())
+        JR.rput(this, :allBinaryLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
     nil
   end
 
@@ -74,7 +75,7 @@ defmodule DestroyedEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+        JR.rput(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
     end)
   end
 
@@ -83,7 +84,7 @@ defmodule DestroyedEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :allBinaryLayerInterface, p_allBinaryLayerInterface)
+        JR.rput(this, :allBinaryLayerInterface, p_allBinaryLayerInterface)
     end)
   end
 

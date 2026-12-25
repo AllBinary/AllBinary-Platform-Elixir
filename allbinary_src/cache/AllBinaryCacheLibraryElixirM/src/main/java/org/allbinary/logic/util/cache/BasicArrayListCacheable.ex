@@ -14,8 +14,20 @@
 # package org.allbinary.logic.util.cache
 
 defmodule BasicArrayListCacheable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasicArrayListD
   def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -37,12 +49,8 @@ defmodule BasicArrayListCacheable do
 
 
   def jm_getKey(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 end
 

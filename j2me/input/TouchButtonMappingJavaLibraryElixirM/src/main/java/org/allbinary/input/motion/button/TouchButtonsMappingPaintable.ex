@@ -16,6 +16,7 @@
 defmodule TouchButtonsMappingPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -36,10 +37,10 @@ defmodule TouchButtonsMappingPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
-        JR.put(this, :paintableTable, JR.anew_of(0, fn -> JR.anew(0, nil) end))
-        JR.put(this, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
+        JR.rput(this, :paintableTable, JR.anew_of(0, fn -> JR.anew(0, nil) end))
+        JR.rput(this, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
     nil
   end
 
@@ -68,12 +69,17 @@ defmodule TouchButtonsMappingPaintable do
       f = JR.frame()
       _ = f
         try do
-            JR.put(this, :paintableTable, __MODULE__.jm_createPaintableTable(this))
+            JR.rput(this, :paintableTable, __MODULE__.jm_createPaintableTable(this))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "updateRectangle", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -88,19 +94,19 @@ defmodule TouchButtonsMappingPaintable do
         l_paintableTable = JR.anew_of(l_totalColumns, fn -> JR.anew(l_totalRows, nil) end)
         l_cellPositionFactory = CellPositionFactory.jm_getInstance()
         l_commonButtons = CommonButtons.jm_getInstance()
-        (jloop_n66510 = fn jloop_n66510, l_index ->
+        (jloop_n70445 = fn jloop_n70445, l_index ->
           if (l_index >= 0) do
-            (jloop_n66518 = fn jloop_n66518, l_rowIndex ->
+            (jloop_n70453 = fn jloop_n70453, l_rowIndex ->
               if (l_rowIndex >= 0) do
                 JR.aset(JR.aget(JR.get(this, :paintableTable), l_index), l_rowIndex, TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :NONE), TouchButtonBlankResource.jm_getInstance(), JR.get(l_commonButtons, :NORMAL_BUTTON), JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [l_index, l_rowIndex]), JR.call(JR.get(this, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, []), JR.call(JR.get(this, :touchButtonLocationHelper), :jm_getRowsRemainderHalf, [])))
-                jloop_n66518.(jloop_n66518, JR.int32(l_rowIndex - 1))
+                jloop_n70453.(jloop_n70453, JR.int32(l_rowIndex - 1))
               end
             end
-            jloop_n66518.(jloop_n66518, JR.int32(l_totalRows - 1)))
-            jloop_n66510.(jloop_n66510, JR.int32(l_index - 1))
+            jloop_n70453.(jloop_n70453, JR.int32(l_totalRows - 1)))
+            jloop_n70445.(jloop_n70445, JR.int32(l_index - 1))
           end
         end
-        jloop_n66510.(jloop_n66510, JR.int32(l_totalColumns - 1)))
+        jloop_n70445.(jloop_n70445, JR.int32(l_totalColumns - 1)))
         throw({:jreturn, l_paintableTable})
     end)
   end
@@ -112,19 +118,19 @@ defmodule TouchButtonsMappingPaintable do
       _ = nil
         l_totalColumns = JR.call(JR.get(this, :touchButtonLocationHelper), :jm_getTotalColumns, [])
         l_totalRows = JR.call(JR.get(this, :touchButtonLocationHelper), :jm_getTotalRows, [])
-        (jloop_n67015 = fn jloop_n67015, l_index ->
+        (jloop_n70950 = fn jloop_n70950, l_index ->
           if (l_index >= 0) do
-            (jloop_n67023 = fn jloop_n67023, l_rowIndex ->
+            (jloop_n70958 = fn jloop_n70958, l_rowIndex ->
               if (l_rowIndex >= 0) do
                 JR.call(JR.aget(JR.aget(JR.get(this, :paintableTable), l_index), l_rowIndex), :jm_paint, [p_graphics])
-                jloop_n67023.(jloop_n67023, JR.int32(l_rowIndex - 1))
+                jloop_n70958.(jloop_n70958, JR.int32(l_rowIndex - 1))
               end
             end
-            jloop_n67023.(jloop_n67023, JR.int32(l_totalRows - 1)))
-            jloop_n67015.(jloop_n67015, JR.int32(l_index - 1))
+            jloop_n70958.(jloop_n70958, JR.int32(l_totalRows - 1)))
+            jloop_n70950.(jloop_n70950, JR.int32(l_index - 1))
           end
         end
-        jloop_n67015.(jloop_n67015, JR.int32(l_totalColumns - 1)))
+        jloop_n70950.(jloop_n70950, JR.int32(l_totalColumns - 1)))
     end)
   end
 end

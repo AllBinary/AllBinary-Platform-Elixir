@@ -1,79 +1,132 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io
-% import java.io.FileNotFoundException
-% import java.io.FileOutputStream
-% import java.io.IOException
-% import java.io.OutputStream
-% import java.nio.channels.FileChannel
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.AbFileNativeUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
--module('AbFileOutputStream').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbFileOutputStream do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('OutputStream', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: OutputStream
+  def jstatic_method?(:jm_createFromAbFile, 1), do: true
+  def jstatic_method?(:jm_createFromAbFileAppend, 2), do: true
+  def jstatic_method?(:jm_createFromFilePath, 1), do: true
+  def jstatic_method?(:jm_createFromFilePathAppend, 2), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, fileOutputStream}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-% throws FileNotFoundException
-createFromAbFile(File) ->
-        'AbFileOutputStream':new('FileOutputStream':new('AbFileNativeUtil':get(File))).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :fileOutputStream, nil)
+    nil
+  end
 
-% throws FileNotFoundException
-createFromAbFileAppend(File, Append) when is_boolean(Append) ->
-        'AbFileOutputStream':new('FileOutputStream':new((get({File, '$class'})):getPath(File))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws FileNotFoundException
-createFromFilePath(Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'AbFileOutputStream':new('FileOutputStream':new(Name)).
 
-% throws FileNotFoundException
-createFromFilePathAppend(Name, Append) when (is_list(Name) orelse Name =:= undefined), is_boolean(Append) ->
-        'AbFileOutputStream':new('FileOutputStream':new(Name)).
+  def jm_createFromAbFile(p_file) do
+    AbFileOutputStream.jnew(FileOutputStream.jnew(AbFileNativeUtil.jm_get(p_file)))
+  end
 
-new(FileOutputStream) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FileOutputStream),
-    This.
 
-'$init'(This, FileOutputStream) ->
-    'OutputStream':'$init'(This),
-    init_fields(This),
-        put({This, fileOutputStream}, FileOutputStream).
+  def jm_createFromAbFileAppend(p_file, p_append) when is_boolean(p_append) do
+    AbFileOutputStream.jnew(FileOutputStream.jnew(JR.call(p_file, :jm_getPath, [])))
+  end
 
-% throws IOException
-close(This) ->
-        (get({get({This, fileOutputStream}), '$class'})):close(get({This, fileOutputStream})).
+  def jm_createFromAbFileAppend(a1, a2), do: JR.scall(OutputStream, :jm_createFromAbFileAppend, [a1, a2])
 
-getChannel(This) ->
-        (get({get({This, fileOutputStream}), '$class'})):getChannel(get({This, fileOutputStream})).
 
-% throws IOException
-write(This, Buffer) when (is_tuple(Buffer) orelse Buffer =:= undefined) ->
-        (get({get({This, fileOutputStream}), '$class'})):write(get({This, fileOutputStream}), Buffer);
-% throws IOException
-write(This, B) when is_integer(B) ->
-        (get({get({This, fileOutputStream}), '$class'})):write(get({This, fileOutputStream}), B).
+  def jm_createFromFilePath(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    AbFileOutputStream.jnew(FileOutputStream.jnew(p_name))
+  end
 
-% throws IOException
-write(This, Buffer, Offset, Count) when (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Offset), is_integer(Count) ->
-        (get({get({This, fileOutputStream}), '$class'})):write(get({This, fileOutputStream}), Buffer, Offset, Count).
+  def jm_createFromFilePath(a1), do: JR.scall(OutputStream, :jm_createFromFilePath, [a1])
+
+
+  def jm_createFromFilePathAppend(p_name, p_append) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_append) do
+    AbFileOutputStream.jnew(FileOutputStream.jnew(p_name))
+  end
+
+  def jm_createFromFilePathAppend(a1, a2), do: JR.scall(OutputStream, :jm_createFromFilePathAppend, [a1, a2])
+
+
+  def jnew(p_fileOutputStream) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_fileOutputStream)
+    this
+  end
+
+  def jinit(this, p_fileOutputStream) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      OutputStream.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :fileOutputStream, p_fileOutputStream)
+    end)
+  end
+
+
+  def jm_close(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileOutputStream), :jm_close, [])
+    end)
+  end
+
+
+  def jm_getChannel(this) do
+    _ = this
+    JR.call(JR.get(this, :fileOutputStream), :jm_getChannel, [])
+  end
+
+
+  def jm_write(this, p_b) when is_integer(p_b) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileOutputStream), :jm_write, [p_b])
+    end)
+  end
+
+  def jm_write(this, p_buffer) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileOutputStream), :jm_write, [p_buffer])
+    end)
+  end
+
+
+  def jm_write(this, p_buffer, p_offset, p_count) when is_integer(p_offset) and is_integer(p_count) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileOutputStream), :jm_write, [p_buffer, p_offset, p_count])
+    end)
+  end
+
+  def jm_write(this, a1, a2, a3), do: JR.scall(OutputStream, :jm_write, [this, a1, a2, a3])
+
+end
 
 

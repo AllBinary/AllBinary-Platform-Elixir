@@ -16,14 +16,25 @@
 defmodule KeySpecFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(KeySpecFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,14 +48,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :DES, "DES")
-        JR.put(this, :DESEDE, "DESede")
-        JR.put(this, :BLOWFISH, "Blowfish")
+        JR.rput(this, :DES, "DES")
+        JR.rput(this, :DESEDE, "DESede")
+        JR.rput(this, :BLOWFISH, "Blowfish")
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     KeySpecFactory.jstatic_instance()
   end
 
@@ -83,11 +95,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> KeySpecFa
             end
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e))
             throw({:jexception, JR.exception("RuntimeException", "")})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

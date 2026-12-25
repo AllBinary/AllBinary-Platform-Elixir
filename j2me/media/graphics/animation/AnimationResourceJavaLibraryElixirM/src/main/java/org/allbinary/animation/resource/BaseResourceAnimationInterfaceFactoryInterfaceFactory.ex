@@ -16,6 +16,7 @@
 defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [FeatureResourceAnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -42,8 +43,8 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
@@ -65,10 +66,10 @@ defmodule BaseResourceAnimationInterfaceFactoryInterfaceFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :hashtable, p_hashtable)
-        JR.put(this, :rectangleHashtable, p_rectangleHashtable)
-        JR.put(this, :rectangleArrayOfArraysHashtable, p_rectangleArrayHashtable)
-        JR.put(this, :name, p_name)
+        JR.rput(this, :hashtable, p_hashtable)
+        JR.rput(this, :rectangleHashtable, p_rectangleHashtable)
+        JR.rput(this, :rectangleArrayOfArraysHashtable, p_rectangleArrayHashtable)
+        JR.rput(this, :name, p_name)
     end)
   end
 

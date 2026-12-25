@@ -1,131 +1,160 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.motion
-% import java.awt
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.media.image.comparison.ImageComparisonResult
-% import org.allbinary.media.image.comparison.pixel.PixelDelta
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
--module('AllMotionRectangles').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AllMotionRectangles do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MotionRectangles', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MotionRectangles
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "allMotionRectangles_"),
-    ok.
+  def jparam_type(:jm_createMotionRectangles), do: ImageComparisonResult
+  def jparam_type(:jm_addPixelDeltaToExistingMotionRectangle), do: PixelDelta
+  def jparam_type(:jm_addPixelDeltaToAMotionRectangle), do: PixelDelta
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    ok.
+def jstatic_NAME(), do: "allMotionRectangles_"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new(ImageComparisonResult) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageComparisonResult),
-    This.
+  def jnew(p_imageComparisonResult) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageComparisonResult)
+    this
+  end
 
-'$init'(This, ImageComparisonResult) ->
-        'MotionRectangles':'$init'(This, get({'AllMotionRectangles', 'NAME'}), ImageComparisonResult),
-        (get({This, '$class'})):createMotionRectangles(This, ImageComparisonResult).
+  def jinit(this, p_imageComparisonResult) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        MotionRectangles.jinit(this, AllMotionRectangles.jstatic_NAME(), p_imageComparisonResult)
+        AllMotionRectangles.jinitfields(this)
+        __MODULE__.jm_createMotionRectangles(this, p_imageComparisonResult)
+    end)
+  end
 
-% throws Exception
-createMotionRectangles(This, ImageComparisonInfo) ->
-        Vector = (get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            PixelDelta = (get({Vector, '$class'})):get(Vector, Index),
-            (get({This, '$class'})):addPixelDeltaToAMotionRectangle(This, PixelDelta)
-        end, lists:seq(0, Size - 1)).
 
-% throws Exception
-addPixelDeltaToExistingMotionRectangle(This, PixelDelta) ->
-        try
-        Vector = (get({This, '$class'})):getVector(This),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            MotionRectangle = (get({Vector, '$class'})):get(Vector, Index),
-            case (get({This, '$class'})):shouldPixelDeltaPartOfMotionRectangle(This, MotionRectangle, PixelDelta) of
-                true ->
-                put({local, newWidth}, ((fun(Target_N66438) -> (get({Target_N66438, '$class'})):getX(Target_N66438) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}))),
-                put({local, newHeight}, ((fun(Target_N66518) -> (get({Target_N66518, '$class'})):getY(Target_N66518) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}))),
-                case (get({local, newWidth}) < get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width})) of
-                    true ->
-                    put({local, newWidth}, get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width}));
-                    false -> ok
-                end,
-                case (get({local, newHeight}) < get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height})) of
-                    true ->
-                    put({local, newHeight}, get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height}));
-                    false -> ok
-                end,
-                (fun(Target_N66760) -> (get({Target_N66760, '$class'})):setSize(Target_N66760, get({local, newWidth}), get({local, newHeight})) end)((get({MotionRectangle, '$class'})):getRectangle(MotionRectangle)),
-                throw({'$return', true});
-                false -> ok
+  def jm_createMotionRectangles(this, p_imageComparisonInfo) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = JR.call(p_imageComparisonInfo, :jm_getNonMatchingPixelVector, [])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n68049 = fn jloop_n68049, l_index ->
+          if (l_index < l_size) do
+            l_pixelDelta = JR.call(l_vector, :jm_get, [l_index])
+            __MODULE__.jm_addPixelDeltaToAMotionRectangle(this, l_pixelDelta)
+            jloop_n68049.(jloop_n68049, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68049.(jloop_n68049, 0))
+    end)
+  end
+
+
+  def jm_addPixelDeltaToExistingMotionRectangle(this, p_pixelDelta) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_vector = JR.call(this, :jm_getVector, [])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n68366 = fn jloop_n68366, l_index ->
+          if (l_index < l_size) do
+            l_motionRectangle = JR.call(l_vector, :jm_get, [l_index])
+            if __MODULE__.jm_shouldPixelDeltaPartOfMotionRectangle(this, l_motionRectangle, p_pixelDelta) do
+                JR.lset(f, :newWidth, JR.int32(JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getX, []) - JR.get(JR.call(l_motionRectangle, :jm_getRectangle, []), :x)))
+                JR.lset(f, :newHeight, JR.int32(JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getY, []) - JR.get(JR.call(l_motionRectangle, :jm_getRectangle, []), :y)))
+                if (JR.lget(f, :newWidth) < JR.get(JR.call(l_motionRectangle, :jm_getRectangle, []), :width)) do
+                    JR.lset(f, :newWidth, JR.get(JR.call(l_motionRectangle, :jm_getRectangle, []), :width))
+                end
+                if (JR.lget(f, :newHeight) < JR.get(JR.call(l_motionRectangle, :jm_getRectangle, []), :height)) do
+                    JR.lset(f, :newHeight, JR.get(JR.call(l_motionRectangle, :jm_getRectangle, []), :height))
+                end
+                JR.call(JR.call(l_motionRectangle, :jm_getRectangle, []), :jm_setSize, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)])
+                throw({:jreturn, true})
             end
-        end, lists:seq(0, Size - 1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n68366.(jloop_n68366, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68366.(jloop_n68366, 0))
+        throw({:jreturn, false})
+    end)
+  end
 
-% throws Exception
-addPixelDeltaToAMotionRectangle(This, PixelDelta) ->
-        case (not (get({This, '$class'})):addPixelDeltaToExistingMotionRectangle(This, PixelDelta)) of
-            true ->
-            NewRectangle = 'Rectangle':new((fun(Target_N67010) -> (get({Target_N67010, '$class'})):getX(Target_N67010) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67034) -> (get({Target_N67034, '$class'})):getY(Target_N67034) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), 1, 1),
-            MotionRectangle = 'MotionRectangle':new(NewRectangle),
-            (fun(Target_N67137) -> (get({Target_N67137, '$class'})):add(Target_N67137, PixelDelta) end)((get({MotionRectangle, '$class'})):getPixelDeltaVector(MotionRectangle)),
-            (fun(Target_N67176) -> (get({Target_N67176, '$class'})):add(Target_N67176, MotionRectangle) end)((get({This, '$class'})):getVector(This));
-            false -> ok
-        end.
 
-% throws Exception
-shouldPixelDeltaPartOfMotionRectangle(This, MotionRectangle, PixelDelta) ->
-        try
-        put({local, isPixelLeftOfTheRectangle}, false),
-        case (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}) > (fun(Target_N67332) -> (get({Target_N67332, '$class'})):getY(Target_N67332) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta))) of
-            true ->
-            erlang:error({'Exception', "PixelAboveTheRectangle"});
-            false -> ok
-        end,
-        case (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}) > (fun(Target_N67419) -> (get({Target_N67419, '$class'})):getX(Target_N67419) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta))) of
-            true ->
-            put({local, isPixelLeftOfTheRectangle}, true);
-            false -> ok
-        end,
-        case (not get({local, isPixelLeftOfTheRectangle})) of
-            true ->
-            throw({'$return', (get({This, '$class'})):isPixelDeltaLikelyPartOfMotionRectangle(This, MotionRectangle, PixelDelta)});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_addPixelDeltaToAMotionRectangle(this, p_pixelDelta) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !__MODULE__.jm_addPixelDeltaToExistingMotionRectangle(this, p_pixelDelta) do
+            l_newRectangle = J.Rectangle.jnew(JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getX, []), JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getY, []), 1, 1)
+            l_motionRectangle = MotionRectangle.jnew(l_newRectangle)
+            JR.call(JR.call(l_motionRectangle, :jm_getPixelDeltaVector, []), :jm_add, [p_pixelDelta])
+            JR.call(JR.call(this, :jm_getVector, []), :jm_add, [l_motionRectangle])
+        end
+    end)
+  end
 
-% throws Exception
-isPixelDeltaLikelyPartOfMotionRectangle(This, MotionRectangle, PixelDelta) ->
-        try
-        MaxX = (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), x}) + get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), width})),
-        MaxY = (get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), y}) + get({(get({MotionRectangle, '$class'})):getRectangle(MotionRectangle), height})),
-        HorizontalDistance = ((fun(Target_N67792) -> (get({Target_N67792, '$class'})):getX(Target_N67792) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - MaxX),
-        VerticalDistance = ((fun(Target_N67852) -> (get({Target_N67852, '$class'})):getY(Target_N67852) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)) - MaxY),
-        case ((HorizontalDistance < get({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'})) andalso (VerticalDistance < get({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}))) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+  def jm_shouldPixelDeltaPartOfMotionRectangle(this, p_motionRectangle, p_pixelDelta) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :isPixelLeftOfTheRectangle, false)
+        if (JR.get(JR.call(p_motionRectangle, :jm_getRectangle, []), :y) > JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getY, [])) do
+            throw({:jexception, JR.exception("Exception", "PixelAboveTheRectangle")})
+        end
+        if (JR.get(JR.call(p_motionRectangle, :jm_getRectangle, []), :x) > JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getX, [])) do
+            JR.lset(f, :isPixelLeftOfTheRectangle, true)
+        end
+        if !JR.lget(f, :isPixelLeftOfTheRectangle) do
+            throw({:jreturn, __MODULE__.jm_isPixelDeltaLikelyPartOfMotionRectangle(this, p_motionRectangle, p_pixelDelta)})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_isPixelDeltaLikelyPartOfMotionRectangle(this, p_motionRectangle, p_pixelDelta) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_maxX = JR.int32(JR.get(JR.call(p_motionRectangle, :jm_getRectangle, []), :x) + JR.get(JR.call(p_motionRectangle, :jm_getRectangle, []), :width))
+        l_maxY = JR.int32(JR.get(JR.call(p_motionRectangle, :jm_getRectangle, []), :y) + JR.get(JR.call(p_motionRectangle, :jm_getRectangle, []), :height))
+        l_horizontalDistance = JR.int32(JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getX, []) - l_maxX)
+        l_verticalDistance = JR.int32(JR.call(JR.call(p_pixelDelta, :jm_getPoint, []), :jm_getY, []) - l_maxY)
+        if ((l_horizontalDistance < JR.get(this, :MAX_PIXEL_DISTANCE_THRESHOLD)) && (l_verticalDistance < JR.get(this, :MAX_PIXEL_DISTANCE_THRESHOLD))) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

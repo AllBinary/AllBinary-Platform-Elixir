@@ -1,45 +1,65 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.constraints
-% import java.awt
-% import java.awt.image.BufferedImage
-% import org.allbinary.input.automation.module.MotionRectangleConstraints
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.constraints
 
--module('NoMotionRectangleConstraints').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule NoMotionRectangleConstraints do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MotionRectangleConstraints', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MotionRectangleConstraints
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'MotionRectangleConstraints':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setMinDimension(This, 'Dimension':new(0, 0)),
-        (get({This, '$class'})):setMinArea(This, 0),
-        (get({This, '$class'})):setMaxDimension(This, 'Dimension':new(get({'Integer', 'MAX_VALUE'}), get({'Integer', 'MAX_VALUE'}))),
-        (get({This, '$class'})):setMaxMotionRectangles(This, get({'Integer', 'MAX_VALUE'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isValid(This, Frame, BufferedImage, Rectangle) ->
-        true.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      MotionRectangleConstraints.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setMinDimension, [Dimension.jnew(0, 0)])
+        JR.call(this, :jm_setMinArea, [0])
+        JR.call(this, :jm_setMaxDimension, [Dimension.jnew(J.Integer.jstatic_MAX_VALUE(), J.Integer.jstatic_MAX_VALUE())])
+        JR.call(this, :jm_setMaxMotionRectangles, [J.Integer.jstatic_MAX_VALUE()])
+    end)
+  end
+
+
+  def jm_isValid(this, p_frame, p_bufferedImage, p_rectangle) do
+    _ = this
+    true
+  end
+end
+
 

@@ -1,343 +1,461 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info.objectConfig
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.InputOutputTypeData
-% import org.allbinary.logic.io.OutputTypeData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import org.allbinary.logic.visual.transform.info.TransformInfoDomNode
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfosData
-% import org.allbinary.logic.visual.transform.template.XslData
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Attr
-% import org.w3c.dom.Document
-% import org.w3c.dom.NamedNodeMap
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig
 
--module('TransformInfoObjectConfig').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransformInfoObjectConfigInterface
+defmodule TransformInfoObjectConfig do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, ownerTransformInfoInterface}, undefined),
-    put({This, document}, undefined),
-    put({This, outputTypeName}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TransformInfoObjectConfigInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setDocument), do: Document
+  def jparam_type(:jm_containsView), do: TransformInfoInterface
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_getNodeVector), do: String
+  def jparam_type(:jm_getTransformDomNodes), do: String
+  def jparam_type(:jm_getTransforms), do: String
+  def jparam_type(:jm_getTransformsGroup), do: String
+  def jparam_type(:jm_setOutputTypeName), do: String
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :ownerTransformInfoInterface, nil)
+    JR.put(this, :document, nil)
+    JR.put(this, :outputTypeName, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-    init_fields(This),
-        put({This, ownerTransformInfoInterface}, TransformInfoInterface),
-        (get({This, '$class'})):createDocument(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "TransformInfo: "),
-            case (get({This, ownerTransformInfoInterface}) =/= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, ownerTransformInfoInterface}), '$class'})):getName(get({This, ownerTransformInfoInterface})));
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "No Owner!?#@")
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nConstructed with document: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):toString(This)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "Constructor(TransformInfoInterface)");
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-new(TransformInfoInterface, Document) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Document),
-    This.
 
-'$init'(This, TransformInfoInterface, Document) ->
-    init_fields(This),
-        put({This, ownerTransformInfoInterface}, TransformInfoInterface),
-        put({This, document}, Document),
-        Node = 'DomSearchHelper':getNodeNoThrow(get({'OutputTypeData':getInstance(), 'NAME'}), (fun(Target_N67154) -> (get({Target_N67154, '$class'})):getChildNodes(Target_N67154) end)((get({This, '$class'})):getRootNode(This))),
-        case (Node =/= undefined) of
-            true ->
-            (get({This, '$class'})):setOutputTypeName(This, 'DomNodeHelper':getTextNodeValue(Node));
-            false -> ok
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "TransformInfo: "),
-            case (get({This, ownerTransformInfoInterface}) =/= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, ownerTransformInfoInterface}), '$class'})):getName(get({This, ownerTransformInfoInterface})));
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "No Owner!?#@")
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nConstructed with document: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):toString(This)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "Constructor(TransformInfoInterface, Document)");
-            false -> ok
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-new(TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Name, Type),
-    This.
-
-'$init'(This, TransformInfoInterface, Name, Type) when (is_list(Name) orelse Name =:= undefined), (is_list(Type) orelse Type =:= undefined) ->
-    init_fields(This),
-        put({This, ownerTransformInfoInterface}, TransformInfoInterface),
-        (get({This, '$class'})):createDocument(This),
-        ConfigNameAttr = (get({get({This, document}), '$class'})):createAttribute(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})),
-        (get({ConfigNameAttr, '$class'})):setValue(ConfigNameAttr, Name),
-        ObjectConfigNode = (fun(Target_N67947) -> (get({Target_N67947, '$class'})):item(Target_N67947, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
-        (get({ObjectConfigNode, '$class'})):appendChild(ObjectConfigNode, ConfigNameAttr),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "TransformInfo: "),
-            case (get({This, ownerTransformInfoInterface}) =/= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, ownerTransformInfoInterface}), '$class'})):getName(get({This, ownerTransformInfoInterface})));
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "No Owner!?#@")
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nConstructed with document: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):toString(This)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "Constructor(TransformInfoInterface, name, type)");
-            false -> ok
-        end.
-
-createDocument(This) ->
-        put({This, document}, 'DomDocumentHelper':create()),
-        ObjectConfigNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})),
-        (get({get({This, document}), '$class'})):appendChild(get({This, document}), ObjectConfigNode).
-
-getTransformInfoInterface(This) ->
-        get({This, ownerTransformInfoInterface}).
-
-% throws Exception
-toXmlDoc(This) ->
-        get({This, document}).
-
-setDocument(This, Document) ->
-        put({This, document}, Document).
-
-containsView(This, TransformInfoInterface) ->
-        try
-        ObjectConfigNode = (fun(Target_N68951) -> (get({Target_N68951, '$class'})):item(Target_N68951, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
-        ViewNodeList = (get({ObjectConfigNode, '$class'})):getChildNodes(ObjectConfigNode),
-        NumberOfViews = (get({ViewNodeList, '$class'})):getLength(ViewNodeList),
-        lists:foreach(fun(Index) ->
-            ViewNode = (get({ViewNodeList, '$class'})):item(ViewNodeList, Index),
-            ViewAttributes = (get({ViewNode, '$class'})):getAttributes(ViewNode),
-            AttrNode = (get({ViewAttributes, '$class'})):getNamedItem(ViewAttributes, get({'TransformInfoData':getInstance(), 'NAME'})),
-            case ((fun(Target_N69304) -> (get({Target_N69304, '$class'})):compareTo(Target_N69304, (get({AttrNode, '$class'})):getValue(AttrNode)) end)((get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)) =:= 0) of
-                true ->
-                throw({'$return', true});
-                false -> ok
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :ownerTransformInfoInterface, p_transformInfoInterface)
+        __MODULE__.jm_createDocument(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["TransformInfo: "])
+            if (JR.get(this, :ownerTransformInfoInterface) != nil) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :ownerTransformInfoInterface), :jm_getName, [])])
+            else
+                JR.call(l_stringBuffer, :jm_append, ["No Owner!?\#@"])
             end
-        end, lists:seq(0, NumberOfViews - 1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-getTemplateAttributes(This) ->
-        ComponentNode = (fun(Target_N69503) -> (get({Target_N69503, '$class'})):item(Target_N69503, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))),
-        (get({ComponentNode, '$class'})):getAttributes(ComponentNode).
-
-% throws Exception
-getName(This) ->
-        AttrNode = (fun(Target_N69655) -> (get({Target_N69655, '$class'})):getNamedItem(Target_N69655, get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getTemplateAttributes(This)),
-        (get({AttrNode, '$class'})):getValue(AttrNode).
-
-% throws Exception
-setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        AttrNode = (fun(Target_N69801) -> (get({Target_N69801, '$class'})):getNamedItem(Target_N69801, get({'TransformInfoObjectConfigData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getTemplateAttributes(This)),
-        (get({AttrNode, '$class'})):setValue(AttrNode, Name).
-
-% throws Exception
-getNodeVector(This, NodeName) when (is_list(NodeName) orelse NodeName =:= undefined) ->
-        try
-        ComponentsNodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), NodeName),
-        case ((ComponentsNodeList =/= undefined) andalso ((get({ComponentsNodeList, '$class'})):getLength(ComponentsNodeList) > 0)) of
-            true ->
-            ViewNodeVector = 'DomSearchHelper':getAllNodes(get({'TransformInfoData':getInstance(), 'NAME'}), (fun(Target_N70122) -> (get({Target_N70122, '$class'})):getChildNodes(Target_N70122) end)((get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, 0))),
-            NumberOfViews = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Number Of "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, NodeName),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Nodes: "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, NumberOfViews),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "getNodeVector(nodename)");
-                false -> ok
-            end,
-            throw({'$return', ViewNodeVector});
-            false -> ok
-        end,
-        'BasicArrayListD':new()
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-getTransformDomNodes(This, NodeName) when (is_list(NodeName) orelse NodeName =:= undefined) ->
-        ViewVector = 'BasicArrayListD':new(),
-        ViewNodeVector = (get({This, '$class'})):getNodeVector(This, NodeName),
-        Size = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-        lists:foreach(fun(Index) ->
-            ViewNode = (get({ViewNodeVector, '$class'})):get(ViewNodeVector, Index),
-            (get({ViewVector, '$class'})):add(ViewVector, 'TransformInfoDomNode':new(ViewNode))
-        end, lists:seq(0, Size - 1)),
-        ViewVector.
-
-% throws Exception
-getTransforms(This, NodeName) when (is_list(NodeName) orelse NodeName =:= undefined) ->
-        ViewVector = 'BasicArrayListD':new(),
-        ViewNodeVector = (get({This, '$class'})):getNodeVector(This, NodeName),
-        Size = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-        lists:foreach(fun(Index) ->
-            ViewNode = (get({ViewNodeVector, '$class'})):get(ViewNodeVector, Index),
-            (get({ViewVector, '$class'})):add(ViewVector, (fun(Target_N71305) -> (get({Target_N71305, '$class'})):getTransformInfoInterface(Target_N71305) end)('TransformInfoDomNode':new(ViewNode)))
-        end, lists:seq(0, Size - 1)),
-        ViewVector.
-
-% throws Exception
-getTransformsGroup(This, Group) when (is_list(Group) orelse Group =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Started: ", Group]), This, "getTransformsGroup()");
-            false -> ok
-        end,
-        ViewVector = 'BasicArrayListD':new(),
-        GROUP = get({'TransformInfosData':getInstance(), 'GROUP'}),
-        ComponentsNodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), GROUP),
-        case ((ComponentsNodeList =/= undefined) andalso ((get({ComponentsNodeList, '$class'})):getLength(ComponentsNodeList) > 0)) of
-            true ->
-            put({local, componentsNode}, (get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, 0)),
-            Length = (get({ComponentsNodeList, '$class'})):getLength(ComponentsNodeList),
-            lists:foreach(fun(Index) ->
-                Node = (get({ComponentsNodeList, '$class'})):item(ComponentsNodeList, Index),
-                Attributes = (get({Node, '$class'})):getAttributes(Node),
-                AttrNode = (get({Attributes, '$class'})):getNamedItem(Attributes, GROUP),
-                Value = (get({AttrNode, '$class'})):getValue(AttrNode),
-                case ((get({Value, '$class'})):compareTo(Value, Group) =:= 0) of
-                    true ->
-                    put({local, componentsNode}, Node),
-                    throw('$break');
-                    false -> ok
-                end
-            end, lists:seq(0, Length - 1)),
-            ViewNodeVector = 'DomSearchHelper':getAllNodes(get({'TransformInfoData':getInstance(), 'NAME'}), (get({get({local, componentsNode}), '$class'})):getChildNodes(get({local, componentsNode}))),
-            NumberOfViews = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Nodes: ", NumberOfViews]), This, "getTransformsGroup()");
-                false -> ok
-            end,
-            Size = (get({ViewNodeVector, '$class'})):size(ViewNodeVector),
-            lists:foreach(fun(Index) ->
-                ViewNode = (get({ViewNodeVector, '$class'})):get(ViewNodeVector, Index),
-                (get({ViewVector, '$class'})):add(ViewVector, 'TransformInfoDomNode':new(ViewNode))
-            end, lists:seq(0, Size - 1));
-            false ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                case (ComponentsNodeList =:= undefined) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Number Of Nodes: NULL", This, "getTransformsGroup()");
-                    false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Number Of Nodes: 0", This, "getTransformsGroup()")
-                end;
-                false -> ok
-            end
-        end,
-        ViewVector.
-
-% throws Exception
-getTransformDomNodes(This) ->
-        (get({This, '$class'})):getTransformDomNodes(This, get({'TransformInfosData':getInstance(), 'GROUP'})).
-
-% throws Exception
-getTransforms(This) ->
-        (get({This, '$class'})):getTransforms(This, get({'TransformInfosData':getInstance(), 'NAME'})).
-
-% throws Exception
-getGroupTransforms(This) ->
-        (get({This, '$class'})):getTransforms(This, get({'TransformInfosData':getInstance(), 'GROUP'})).
-
-% throws Exception
-getParentTransforms(This) ->
-        (get({This, '$class'})):getTransforms(This, get({'TransformInfoData':getInstance(), 'PARENT'})).
-
-getRootNode(This) ->
-        (fun(Target_N73635) -> (get({Target_N73635, '$class'})):item(Target_N73635, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfoObjectConfigData':getInstance(), 'NAME'}))).
-
-setOutputTypeName(This, OutputTypeName) when (is_list(OutputTypeName) orelse OutputTypeName =:= undefined) ->
-        put({This, outputTypeName}, OutputTypeName).
-
-% throws Exception
-getOutputTypeName(This) ->
-        get({This, outputTypeName}).
-
-% throws Exception
-getInputOutputTypeName(This) ->
-        Node = 'DomSearchHelper':getNode(get({'InputOutputTypeData':getInstance(), 'NAME'}), (fun(Target_N73908) -> (get({Target_N73908, '$class'})):getChildNodes(Target_N73908) end)((get({This, '$class'})):getRootNode(This))),
-        'DomNodeHelper':getTextNodeValue(Node).
-
-% throws Exception
-getInputOutputTypeFile(This) ->
-        Node = 'DomSearchHelper':getNode(get({'InputOutputTypeData':getInstance(), 'FILE'}), (fun(Target_N74069) -> (get({Target_N74069, '$class'})):getChildNodes(Target_N74069) end)((get({This, '$class'})):getRootNode(This))),
-        'DomNodeHelper':getTextNodeValue(Node).
-
-% throws Exception
-getImportUriPath(This) ->
-        Node = 'DomSearchHelper':getNode(get({'XslData':getInstance(), 'ROOT_IMPORT_URI'}), (fun(Target_N74230) -> (get({Target_N74230, '$class'})):getChildNodes(Target_N74230) end)((get({This, '$class'})):getRootNode(This))),
-        'DomNodeHelper':getTextNodeValue(Node).
-
-toString(This) ->
-        try
-        try
-            case (get({This, document}) =/= undefined) of
-                true ->
-                throw({'$return', 'XmlDocumentHelper':toString(get({This, document}))});
-                false ->
-                throw({'$return', undefined})
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "DOM Document error", This, get({get({This, commonStrings}), 'TOSTRING'}));
-                false -> ok
-            end,
-            undefined
+            JR.call(l_stringBuffer, :jm_append, ["\nConstructed with document: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_toString, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "Constructor(TransformInfoInterface)"])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jnew(p_transformInfoInterface, p_document) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_document)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :ownerTransformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :document, p_document)
+        l_node = DomSearchHelper.jm_getNodeNoThrow(JR.get(OutputTypeData.jm_getInstance(), :NAME), JR.call(__MODULE__.jm_getRootNode(this), :jm_getChildNodes, []))
+        if (l_node != nil) do
+            JR.call(this, :jm_setOutputTypeName, [DomNodeHelper.jm_getTextNodeValue(l_node)])
+        end
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["TransformInfo: "])
+            if (JR.get(this, :ownerTransformInfoInterface) != nil) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :ownerTransformInfoInterface), :jm_getName, [])])
+            else
+                JR.call(l_stringBuffer, :jm_append, ["No Owner!?\#@"])
+            end
+            JR.call(l_stringBuffer, :jm_append, ["\nConstructed with document: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_toString, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "Constructor(TransformInfoInterface, Document)"])
+        end
+    end)
+  end
+
+
+  def jnew(p_transformInfoInterface, p_name, p_type) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_type) or is_nil(p_type)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_name, p_type)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_name, p_type) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_type) or is_nil(p_type)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :ownerTransformInfoInterface, p_transformInfoInterface)
+        __MODULE__.jm_createDocument(this)
+        l_configNameAttr = JR.call(JR.get(this, :document), :jm_createAttribute, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)])
+        JR.call(l_configNameAttr, :jm_setValue, [p_name])
+        l_objectConfigNode = JR.call(JR.call(JR.get(this, :document), :jm_getElementsByTagName, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)]), :jm_item, [0])
+        JR.call(l_objectConfigNode, :jm_appendChild, [l_configNameAttr])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["TransformInfo: "])
+            if (JR.get(this, :ownerTransformInfoInterface) != nil) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :ownerTransformInfoInterface), :jm_getName, [])])
+            else
+                JR.call(l_stringBuffer, :jm_append, ["No Owner!?\#@"])
+            end
+            JR.call(l_stringBuffer, :jm_append, ["\nConstructed with document: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_toString, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "Constructor(TransformInfoInterface, name, type)"])
+        end
+    end)
+  end
+
+
+  def jm_createDocument(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :document, DomDocumentHelper.jm_create())
+        l_objectConfigNode = JR.call(JR.get(this, :document), :jm_createElement, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)])
+        JR.call(JR.get(this, :document), :jm_appendChild, [l_objectConfigNode])
+    end)
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.get(this, :ownerTransformInfoInterface)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    JR.get(this, :document)
+  end
+
+
+  def jm_setDocument(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :document, p_document)
+    end)
+  end
+
+
+  def jm_containsView(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_objectConfigNode = JR.call(JR.call(JR.get(this, :document), :jm_getElementsByTagName, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)]), :jm_item, [0])
+        l_viewNodeList = JR.call(l_objectConfigNode, :jm_getChildNodes, [])
+        l_numberOfViews = JR.call(l_viewNodeList, :jm_getLength, [])
+        (jloop_n74340 = fn jloop_n74340, l_index ->
+          if (l_index < l_numberOfViews) do
+            l_viewNode = JR.call(l_viewNodeList, :jm_item, [l_index])
+            l_viewAttributes = JR.call(l_viewNode, :jm_getAttributes, [])
+            l_attrNode = JR.call(l_viewAttributes, :jm_getNamedItem, [JR.get(TransformInfoData.jm_getInstance(), :NAME)])
+            if (JR.call(JR.call(p_transformInfoInterface, :jm_getName, []), :jm_compareTo, [JR.call(l_attrNode, :jm_getValue, [])]) == 0) do
+                throw({:jreturn, true})
+            end
+            jloop_n74340.(jloop_n74340, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74340.(jloop_n74340, 0))
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getTemplateAttributes(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_componentNode = JR.call(JR.call(JR.get(this, :document), :jm_getElementsByTagName, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)]), :jm_item, [0])
+        throw({:jreturn, JR.call(l_componentNode, :jm_getAttributes, [])})
+    end)
+  end
+
+
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_attrNode = JR.call(__MODULE__.jm_getTemplateAttributes(this), :jm_getNamedItem, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)])
+        throw({:jreturn, JR.call(l_attrNode, :jm_getValue, [])})
+    end)
+  end
+
+
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_attrNode = JR.call(__MODULE__.jm_getTemplateAttributes(this), :jm_getNamedItem, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)])
+        JR.call(l_attrNode, :jm_setValue, [p_name])
+    end)
+  end
+
+
+  def jm_getNodeVector(this, p_nodeName) when (is_binary(p_nodeName) or is_nil(p_nodeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_componentsNodeList = JR.call(JR.get(this, :document), :jm_getElementsByTagName, [p_nodeName])
+        if ((l_componentsNodeList != nil) && (JR.call(l_componentsNodeList, :jm_getLength, []) > 0)) do
+            l_viewNodeVector = DomSearchHelper.jm_getAllNodes(JR.get(TransformInfoData.jm_getInstance(), :NAME), JR.call(JR.call(l_componentsNodeList, :jm_item, [0]), :jm_getChildNodes, []))
+            l_numberOfViews = JR.call(l_viewNodeVector, :jm_size, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, ["Number Of "])
+                JR.call(l_stringBuffer, :jm_append, [p_nodeName])
+                JR.call(l_stringBuffer, :jm_append, [" Nodes: "])
+                JR.call(l_stringBuffer, :jm_appendint, [l_numberOfViews])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "getNodeVector(nodename)"])
+            end
+            throw({:jreturn, l_viewNodeVector})
+        end
+        throw({:jreturn, BasicArrayListD.jnew()})
+    end)
+  end
+
+
+  def jm_getTransformDomNodes(this, p_nodeName) when (is_binary(p_nodeName) or is_nil(p_nodeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_viewVector = BasicArrayListD.jnew()
+        l_viewNodeVector = __MODULE__.jm_getNodeVector(this, p_nodeName)
+        l_size = JR.call(l_viewNodeVector, :jm_size, [])
+        (jloop_n75932 = fn jloop_n75932, l_index ->
+          if (l_index < l_size) do
+            l_viewNode = JR.call(l_viewNodeVector, :jm_get, [l_index])
+            JR.call(l_viewVector, :jm_add, [TransformInfoDomNode.jnew(l_viewNode)])
+            jloop_n75932.(jloop_n75932, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n75932.(jloop_n75932, 0))
+        throw({:jreturn, l_viewVector})
+    end)
+  end
+
+
+  def jm_getTransforms(this, p_nodeName) when (is_binary(p_nodeName) or is_nil(p_nodeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_viewVector = BasicArrayListD.jnew()
+        l_viewNodeVector = __MODULE__.jm_getNodeVector(this, p_nodeName)
+        l_size = JR.call(l_viewNodeVector, :jm_size, [])
+        (jloop_n76329 = fn jloop_n76329, l_index ->
+          if (l_index < l_size) do
+            l_viewNode = JR.call(l_viewNodeVector, :jm_get, [l_index])
+            JR.call(l_viewVector, :jm_add, [JR.call(TransformInfoDomNode.jnew(l_viewNode), :jm_getTransformInfoInterface, [])])
+            jloop_n76329.(jloop_n76329, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n76329.(jloop_n76329, 0))
+        throw({:jreturn, l_viewVector})
+    end)
+  end
+
+
+  def jm_getTransformsGroup(this, p_group) when (is_binary(p_group) or is_nil(p_group)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Started: " <> JR.str(p_group), this, "getTransformsGroup()"])
+        end
+        l_viewVector = BasicArrayListD.jnew()
+        l_GROUP = JR.get(TransformInfosData.jm_getInstance(), :GROUP)
+        l_componentsNodeList = JR.call(JR.get(this, :document), :jm_getElementsByTagName, [l_GROUP])
+        if ((l_componentsNodeList != nil) && (JR.call(l_componentsNodeList, :jm_getLength, []) > 0)) do
+            JR.lset(f, :componentsNode, JR.call(l_componentsNodeList, :jm_item, [0]))
+            l_length = JR.call(l_componentsNodeList, :jm_getLength, [])
+            JR.lset(f, :index, 0)
+            JR.jfor(fn -> (JR.lget(f, :index) < l_length) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
+                l_node = JR.call(l_componentsNodeList, :jm_item, [JR.lget(f, :index)])
+                l_attributes = JR.call(l_node, :jm_getAttributes, [])
+                l_attrNode = JR.call(l_attributes, :jm_getNamedItem, [l_GROUP])
+                l_value = JR.call(l_attrNode, :jm_getValue, [])
+                if (JR.call(l_value, :jm_compareTo, [p_group]) == 0) do
+                    JR.lset(f, :componentsNode, l_node)
+                    throw(:jbreak)
+                end
+            end)
+            l_viewNodeVector = DomSearchHelper.jm_getAllNodes(JR.get(TransformInfoData.jm_getInstance(), :NAME), JR.call(JR.lget(f, :componentsNode), :jm_getChildNodes, []))
+            l_numberOfViews = JR.call(l_viewNodeVector, :jm_size, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Nodes: " <> JR.str(l_numberOfViews), this, "getTransformsGroup()"])
+            end
+            l_size = JR.call(l_viewNodeVector, :jm_size, [])
+            (jloop_n77820 = fn jloop_n77820, l_index ->
+              if (l_index < l_size) do
+                l_viewNode = JR.call(l_viewNodeVector, :jm_get, [l_index])
+                JR.call(l_viewVector, :jm_add, [TransformInfoDomNode.jnew(l_viewNode)])
+                jloop_n77820.(jloop_n77820, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n77820.(jloop_n77820, 0))
+        else
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                if (l_componentsNodeList == nil) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Nodes: NULL", this, "getTransformsGroup()"])
+                else
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Nodes: 0", this, "getTransformsGroup()"])
+                end
+            end
+        end
+        throw({:jreturn, l_viewVector})
+    end)
+  end
+
+
+  def jm_getTransformDomNodes(this) do
+    _ = this
+    __MODULE__.jm_getTransformDomNodes(this, JR.get(TransformInfosData.jm_getInstance(), :GROUP))
+  end
+
+
+  def jm_getTransforms(this) do
+    _ = this
+    JR.call(this, :jm_getTransforms, [JR.get(TransformInfosData.jm_getInstance(), :NAME)])
+  end
+
+
+  def jm_getGroupTransforms(this) do
+    _ = this
+    JR.call(this, :jm_getTransforms, [JR.get(TransformInfosData.jm_getInstance(), :GROUP)])
+  end
+
+
+  def jm_getParentTransforms(this) do
+    _ = this
+    JR.call(this, :jm_getTransforms, [JR.get(TransformInfoData.jm_getInstance(), :PARENT)])
+  end
+
+
+  def jm_getRootNode(this) do
+    _ = this
+    JR.call(JR.call(JR.get(this, :document), :jm_getElementsByTagName, [JR.get(TransformInfoObjectConfigData.jm_getInstance(), :NAME)]), :jm_item, [0])
+  end
+
+
+  def jm_setOutputTypeName(this, p_outputTypeName) when (is_binary(p_outputTypeName) or is_nil(p_outputTypeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :outputTypeName, p_outputTypeName)
+    end)
+  end
+
+
+  def jm_getOutputTypeName(this) do
+    _ = this
+    JR.get(this, :outputTypeName)
+  end
+
+
+  def jm_getInputOutputTypeName(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = DomSearchHelper.jm_getNode(JR.get(InputOutputTypeData.jm_getInstance(), :NAME), JR.call(__MODULE__.jm_getRootNode(this), :jm_getChildNodes, []))
+        throw({:jreturn, DomNodeHelper.jm_getTextNodeValue(l_node)})
+    end)
+  end
+
+
+  def jm_getInputOutputTypeFile(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = DomSearchHelper.jm_getNode(JR.get(InputOutputTypeData.jm_getInstance(), :FILE), JR.call(__MODULE__.jm_getRootNode(this), :jm_getChildNodes, []))
+        throw({:jreturn, DomNodeHelper.jm_getTextNodeValue(l_node)})
+    end)
+  end
+
+
+  def jm_getImportUriPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = DomSearchHelper.jm_getNode(JR.get(XslData.jm_getInstance(), :ROOT_IMPORT_URI), JR.call(__MODULE__.jm_getRootNode(this), :jm_getChildNodes, []))
+        throw({:jreturn, DomNodeHelper.jm_getTextNodeValue(l_node)})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.get(this, :document) != nil) do
+                throw({:jreturn, XmlDocumentHelper.jm_toString(JR.get(this, :document))})
+            else
+                throw({:jreturn, nil})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["DOM Document error", this, JR.get(JR.get(this, :commonStrings), :TOSTRING)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

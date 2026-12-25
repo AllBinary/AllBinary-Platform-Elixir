@@ -15,6 +15,7 @@
 defmodule WaypointEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicEventHandler
   def jstatic_method?(_, _), do: false
 
@@ -54,12 +55,9 @@ defmodule WaypointEventHandler do
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :waypointEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
-        JR.call(JR.lget(f, :waypointEventListenerInterface), :jm_onWaypointEvent, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_waypointEventListenerInterface = (p_eventListenerInterface)
+        JR.call(l_waypointEventListenerInterface, :jm_onWaypointEvent, [p_eventObject])
     end)
   end
 end

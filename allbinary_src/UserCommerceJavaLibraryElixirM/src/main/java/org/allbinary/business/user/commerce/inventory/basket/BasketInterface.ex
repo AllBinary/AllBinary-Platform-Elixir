@@ -1,52 +1,119 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.basket
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.business.user.commerce.money.MoneyException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.basket
 
--module('BasketInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule BasketInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_removeItem), do: String
+  def jparam_type(:jm_getNumberOf), do: String
+  def jparam_type(_), do: nil
 
 
-addItem(This, Id, Num) when (is_list(Id) orelse Id =:= undefined), (is_list(Num) orelse Num =:= undefined) ->
-    erlang:error({abstract_method, addItem}).
 
-removeItem(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-    erlang:error({abstract_method, removeItem}).
+  def jm_addItem(this, p_id, p_num) when (is_binary(p_id) or is_nil(p_id)) and (is_binary(p_num) or is_nil(p_num)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addItem")})
+    end)
+  end
 
-adjustItem(This, Id, Num) when (is_list(Id) orelse Id =:= undefined), (is_list(Num) orelse Num =:= undefined) ->
-    erlang:error({abstract_method, adjustItem}).
 
-getTotalWeight(This) ->
-    erlang:error({abstract_method, getTotalWeight}).
+  def jm_removeItem(this, p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "removeItem")})
+    end)
+  end
 
-getNumberOfItems(This) ->
-    erlang:error({abstract_method, getNumberOfItems}).
 
-getIds(This) ->
-    erlang:error({abstract_method, getIds}).
+  def jm_adjustItem(this, p_id, p_num) when (is_binary(p_id) or is_nil(p_id)) and (is_binary(p_num) or is_nil(p_num)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "adjustItem")})
+    end)
+  end
 
-getItems(This) ->
-    erlang:error({abstract_method, getItems}).
 
-getNumberOf(This, Product) when (is_list(Product) orelse Product =:= undefined) ->
-    erlang:error({abstract_method, getNumberOf}).
+  def jm_getTotalWeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTotalWeight")})
+    end)
+  end
 
-% throws MoneyException
-getSubTotal(This) ->
-    erlang:error({abstract_method, getSubTotal}).
+
+  def jm_getNumberOfItems(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNumberOfItems")})
+    end)
+  end
+
+
+  def jm_getIds(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getIds")})
+    end)
+  end
+
+
+  def jm_getItems(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getItems")})
+    end)
+  end
+
+
+  def jm_getNumberOf(this, p_product) when (is_binary(p_product) or is_nil(p_product)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNumberOf")})
+    end)
+  end
+
+
+  def jm_getSubTotal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSubTotal")})
+    end)
+  end
+end
+
 

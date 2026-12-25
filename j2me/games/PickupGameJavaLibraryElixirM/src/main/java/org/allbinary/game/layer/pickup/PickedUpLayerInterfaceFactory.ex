@@ -16,6 +16,7 @@
 defmodule PickedUpLayerInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PickedUpLayerInterfaceFactoryBase
   def jstatic_method?(_, _), do: false
 
@@ -53,9 +54,9 @@ defmodule PickedUpLayerInterfaceFactory do
       _ = f
       PickedUpLayerInterfaceFactoryBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :pickedUpLayerType, p_pickeUpLayerType)
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :iconLayer, p_iconLayer)
+        JR.rput(this, :pickedUpLayerType, p_pickeUpLayerType)
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :iconLayer, p_iconLayer)
     end)
   end
 

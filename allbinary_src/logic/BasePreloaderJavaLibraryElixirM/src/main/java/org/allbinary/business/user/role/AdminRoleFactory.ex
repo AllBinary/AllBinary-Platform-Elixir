@@ -16,14 +16,25 @@
 defmodule AdminRoleFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRoleFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AdminRoleFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -45,22 +56,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AdminRole
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :adminRoles, BasicArrayListD.jnew())
-        JR.put(this, :storeAdminRoles, BasicArrayListD.jnew())
-        JR.put(this, :storeManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :productManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :reviewManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :customerManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :workflowManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :orderManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :adjusterManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :shippingManagementRoles, BasicArrayListD.jnew())
-        JR.put(this, :webManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :adminRoles, BasicArrayListD.jnew())
+        JR.rput(this, :storeAdminRoles, BasicArrayListD.jnew())
+        JR.rput(this, :storeManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :productManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :reviewManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :customerManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :workflowManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :orderManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :adjusterManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :shippingManagementRoles, BasicArrayListD.jnew())
+        JR.rput(this, :webManagementRoles, BasicArrayListD.jnew())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     AdminRoleFactory.jstatic_instance()
   end
 

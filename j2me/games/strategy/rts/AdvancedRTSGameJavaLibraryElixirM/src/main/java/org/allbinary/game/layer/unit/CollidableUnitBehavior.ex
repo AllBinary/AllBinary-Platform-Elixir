@@ -16,6 +16,7 @@
 defmodule CollidableUnitBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CollidableRTSBehavior
   def jstatic_method?(_, _), do: false
 
@@ -33,8 +34,8 @@ defmodule CollidableUnitBehavior do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :layerPartialCellPositionsUtil, LayerPartialCellPositionsUtil.jm_getInstance())
-        JR.put(this, :simpleSteeringVisitor, SimpleSteeringVisitor.jnew())
+        JR.rput(this, :layerPartialCellPositionsUtil, LayerPartialCellPositionsUtil.jm_getInstance())
+        JR.rput(this, :simpleSteeringVisitor, SimpleSteeringVisitor.jnew(this))
     nil
   end
 
@@ -49,8 +50,7 @@ defmodule CollidableUnitBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidable, p_collidable)
-        CollidableRTSBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableRTSBehavior.jinit(this, p_collidable)
         CollidableUnitBehavior.jinitfields(this)
     end)
   end
@@ -59,14 +59,11 @@ defmodule CollidableUnitBehavior do
   def jm_collideNone(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.call(this, :jm_chase, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
-        JR.lset(f, :rtsLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
-        if (JR.call(JR.lget(f, :rtsLayer), :jm_getType, []) == UnitLayer.jm_getStaticType()) do
-            JR.call(this, :jm_collideUnit, [JR.lget(f, :ownerLayer), JR.lget(f, :rtsLayer)])
+      _ = nil
+        __MODULE__.jm_chase(this, p_ownerLayer, p_collidableInterfaceCompositeInterface)
+        l_rtsLayer = p_collidableInterfaceCompositeInterface
+        if (JR.call(l_rtsLayer, :jm_getType, []) == UnitLayer.jm_getStaticType()) do
+            JR.call(this, :jm_collideUnit, [p_ownerLayer, l_rtsLayer])
         end
     end)
   end
@@ -75,20 +72,17 @@ defmodule CollidableUnitBehavior do
   def jm_steer(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :ownerUnitLayer, JR.lget(f, :ownerLayer))
-        JR.lset(f, :unitLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
-        JR.lset(f, :angleInfo2, JR.call(JR.call(JR.lget(f, :unitLayer), :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, []))
-        JR.lset(f, :angleInfo, JR.call(JR.call(JR.lget(f, :ownerUnitLayer), :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, []))
-        JR.lset(f, :angle, (JR.call(JR.lget(f, :angleInfo), :jm_getAngle, []) - JR.call(JR.lget(f, :angleInfo2), :jm_getAngle, [])))
-        if ((JR.lget(f, :angle) < 90) || (JR.lget(f, :angle) > 270)) do
+      _ = nil
+        l_ownerUnitLayer = p_ownerLayer
+        l_unitLayer = p_collidableInterfaceCompositeInterface
+        l_angleInfo2 = JR.call(JR.call(l_unitLayer, :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, [])
+        l_angleInfo = JR.call(JR.call(l_ownerUnitLayer, :jm_getRotationAnimationInterface, []), :jm_getAngleInfoP, [])
+        l_angle = JR.int32(JR.call(l_angleInfo, :jm_getAngle, []) - JR.call(l_angleInfo2, :jm_getAngle, []))
+        if ((l_angle < 90) || (l_angle > 270)) do
             throw({:jreturn, true})
         else
-            if ((JR.lget(f, :angle) >= 90) || (JR.lget(f, :angle) <= 270)) do
-            JR.call(JR.call(JR.lget(f, :ownerUnitLayer), :jm_getGameKeyEventList, []), :jm_add, [JR.call(GameKeyEventFactory.jm_getInstance(), :jm_getInstanceForKey, [JR.lget(f, :ownerUnitLayer), Canvas.jstatic_RIGHT()])])
+            if ((l_angle >= 90) || (l_angle <= 270)) do
+            JR.call(JR.call(l_ownerUnitLayer, :jm_getGameKeyEventList, []), :jm_add, [JR.call(GameKeyEventFactory.jm_getInstance(), :jm_getInstanceForKey, [l_ownerUnitLayer, MidpCanvas.jstatic_RIGHT()])])
             throw({:jreturn, false})
         end
         end
@@ -100,19 +94,16 @@ defmodule CollidableUnitBehavior do
   def jm_chase(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :rtsLayer, JR.lget(f, :collidableInterfaceCompositeInterface))
-        if (JR.call(JR.lget(f, :rtsLayer), :jm_getType, []) == UnitLayer.jm_getStaticType()) do
-            if !JR.call(JR.call(JR.get(this, :simpleSteeringVisitor), :jm_getList, []), :jm_contains, [JR.lget(f, :collidableInterfaceCompositeInterface)]) do
-                JR.call(JR.call(JR.get(this, :simpleSteeringVisitor), :jm_getList, []), :jm_add, [JR.lget(f, :collidableInterfaceCompositeInterface)])
+      _ = nil
+        l_rtsLayer = p_collidableInterfaceCompositeInterface
+        if (JR.call(l_rtsLayer, :jm_getType, []) == UnitLayer.jm_getStaticType()) do
+            if !JR.call(JR.call(JR.get(this, :simpleSteeringVisitor), :jm_getList, []), :jm_contains, [p_collidableInterfaceCompositeInterface]) do
+                JR.call(JR.call(JR.get(this, :simpleSteeringVisitor), :jm_getList, []), :jm_add, [p_collidableInterfaceCompositeInterface])
             end
-            JR.lset(f, :ownerUnitLayer, JR.lget(f, :ownerLayer))
-            JR.lset(f, :list, JR.call(JR.call(JR.lget(f, :ownerUnitLayer), :jm_getUnitWaypointBehavior, []), :jm_getSteeringVisitorList, []))
-            if !JR.call(JR.lget(f, :list), :jm_contains, [JR.get(this, :simpleSteeringVisitor)]) do
-                JR.call(JR.lget(f, :list), :jm_add, [JR.get(this, :simpleSteeringVisitor)])
+            l_ownerUnitLayer = p_ownerLayer
+            l_list = JR.call(JR.call(l_ownerUnitLayer, :jm_getUnitWaypointBehavior, []), :jm_getSteeringVisitorList, [])
+            if !JR.call(l_list, :jm_contains, [JR.get(this, :simpleSteeringVisitor)]) do
+                JR.call(l_list, :jm_add, [JR.get(this, :simpleSteeringVisitor)])
             end
         end
     end)
@@ -124,52 +115,50 @@ defmodule CollidableUnitBehavior do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :unitLayer, p_unitLayer)
-        JR.lset(f, :ownerUnitLayer, JR.lget(f, :ownerLayer))
-        JR.lset(f, :partialPositionList, UnitLayer.jm_getPartialpositionlist())
-        JR.lset(f, :geographicMapCompositeInterface, JR.get(JR.lget(f, :ownerUnitLayer), :allBinaryGameLayerManagerP))
-        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-        JR.lset(f, :basicGeographicMap, JR.lget(f, :geographicMapInterface))
-        JR.lset(f, :dropCellPositionHistory, DropCellPositionHistory.jm_getInstance())
-        JR.lset(f, :tiledLayerUtil, TiledLayerUtil.jm_getInstance())
-        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :basicGeographicMap), :jm_getAllBinaryTiledLayer, []))
-        if ((JR.call(JR.lget(f, :ownerLayer), :jm_getXP, []) < JR.call(JR.lget(f, :unitLayer), :jm_getXP, [])) && (JR.call(JR.lget(f, :ownerLayer), :jm_getX2, []) > JR.call(JR.lget(f, :unitLayer), :jm_getXP, []))) do
-            JR.lset(f, :diff, JR.add(JR.call(JR.lget(f, :ownerLayer), :jm_getWidth, []), 1))
-            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :ownerLayer), -JR.lget(f, :diff), 0, JR.lget(f, :partialPositionList)])
-            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
-                JR.lset(f, :x, (JR.call(JR.lget(f, :unitLayer), :jm_getXP, []) - JR.lget(f, :diff)))
-                JR.lset(f, :y, JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []))
-                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :ownerLayer), :jm_getWidth, [])]))
-                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getHeight, [])]))
-                JR.call(JR.lget(f, :ownerLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getZP, [])])
+        l_ownerUnitLayer = p_ownerLayer
+        l_partialPositionList = UnitLayer.jm_getPartialpositionlist()
+        l_geographicMapCompositeInterface = JR.get(l_ownerUnitLayer, :allBinaryGameLayerManagerP)
+        l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
+        l_basicGeographicMap = l_geographicMapInterface
+        l_dropCellPositionHistory = DropCellPositionHistory.jm_getInstance()
+        l_tiledLayerUtil = TiledLayerUtil.jm_getInstance()
+        l_tiledLayer = JR.call(l_basicGeographicMap, :jm_getAllBinaryTiledLayer, [])
+        if ((JR.call(p_ownerLayer, :jm_getXP, []) < JR.call(p_unitLayer, :jm_getXP, [])) && (JR.call(p_ownerLayer, :jm_getX2, []) > JR.call(p_unitLayer, :jm_getXP, []))) do
+            JR.lset(f, :diff, JR.int32(JR.call(p_ownerLayer, :jm_getWidth, []) + 1))
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [l_basicGeographicMap, p_ownerLayer, JR.int32(-JR.lget(f, :diff)), 0, l_partialPositionList])
+            if !JR.call(l_dropCellPositionHistory, :jm_anyCellPositionWithDrop, [l_partialPositionList]) do
+                JR.lset(f, :x, JR.int32(JR.call(p_unitLayer, :jm_getXP, []) - JR.lget(f, :diff)))
+                JR.lset(f, :y, JR.call(p_ownerLayer, :jm_getYP, []))
+                JR.lset(f, :x, JR.call(l_tiledLayerUtil, :jm_keepOnMapX, [l_tiledLayer, JR.lget(f, :x), JR.call(p_ownerLayer, :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(l_tiledLayerUtil, :jm_keepOnMapY, [l_tiledLayer, JR.lget(f, :y), JR.call(p_ownerLayer, :jm_getHeight, [])]))
+                JR.call(p_ownerLayer, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(p_ownerLayer, :jm_getZP, [])])
             end
-            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :unitLayer), JR.lget(f, :diff), 0, JR.lget(f, :partialPositionList)])
-            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
-                JR.lset(f, :x, JR.add(JR.call(JR.lget(f, :unitLayer), :jm_getXP, []), JR.lget(f, :diff)))
-                JR.lset(f, :y, JR.call(JR.lget(f, :unitLayer), :jm_getYP, []))
-                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :unitLayer), :jm_getWidth, [])]))
-                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getHeight, [])]))
-                JR.call(JR.lget(f, :unitLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getZP, [])])
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [l_basicGeographicMap, p_unitLayer, JR.lget(f, :diff), 0, l_partialPositionList])
+            if !JR.call(l_dropCellPositionHistory, :jm_anyCellPositionWithDrop, [l_partialPositionList]) do
+                JR.lset(f, :x, JR.int32(JR.call(p_unitLayer, :jm_getXP, []) + JR.lget(f, :diff)))
+                JR.lset(f, :y, JR.call(p_unitLayer, :jm_getYP, []))
+                JR.lset(f, :x, JR.call(l_tiledLayerUtil, :jm_keepOnMapX, [l_tiledLayer, JR.lget(f, :x), JR.call(p_unitLayer, :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(l_tiledLayerUtil, :jm_keepOnMapY, [l_tiledLayer, JR.lget(f, :y), JR.call(p_unitLayer, :jm_getHeight, [])]))
+                JR.call(p_unitLayer, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(p_unitLayer, :jm_getZP, [])])
             end
         end
-        if ((JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []) < JR.call(JR.lget(f, :unitLayer), :jm_getYP, [])) && (JR.call(JR.lget(f, :ownerLayer), :jm_getY2, []) > JR.call(JR.lget(f, :unitLayer), :jm_getYP, []))) do
-            JR.lset(f, :diff, JR.add(JR.call(JR.lget(f, :ownerLayer), :jm_getHeight, []), 1))
-            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :ownerLayer), 0, -JR.lget(f, :diff), JR.lget(f, :partialPositionList)])
-            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
-                JR.lset(f, :x, JR.call(JR.lget(f, :ownerLayer), :jm_getXP, []))
-                JR.lset(f, :y, (JR.call(JR.lget(f, :unitLayer), :jm_getYP, []) - JR.lget(f, :diff)))
-                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :ownerLayer), :jm_getWidth, [])]))
-                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getHeight, [])]))
-                JR.call(JR.lget(f, :ownerLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :ownerLayer), :jm_getZP, [])])
+        if ((JR.call(p_ownerLayer, :jm_getYP, []) < JR.call(p_unitLayer, :jm_getYP, [])) && (JR.call(p_ownerLayer, :jm_getY2, []) > JR.call(p_unitLayer, :jm_getYP, []))) do
+            JR.lset(f, :diff, JR.int32(JR.call(p_ownerLayer, :jm_getHeight, []) + 1))
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [l_basicGeographicMap, p_ownerLayer, 0, JR.int32(-JR.lget(f, :diff)), l_partialPositionList])
+            if !JR.call(l_dropCellPositionHistory, :jm_anyCellPositionWithDrop, [l_partialPositionList]) do
+                JR.lset(f, :x, JR.call(p_ownerLayer, :jm_getXP, []))
+                JR.lset(f, :y, JR.int32(JR.call(p_unitLayer, :jm_getYP, []) - JR.lget(f, :diff)))
+                JR.lset(f, :x, JR.call(l_tiledLayerUtil, :jm_keepOnMapX, [l_tiledLayer, JR.lget(f, :x), JR.call(p_ownerLayer, :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(l_tiledLayerUtil, :jm_keepOnMapY, [l_tiledLayer, JR.lget(f, :y), JR.call(p_ownerLayer, :jm_getHeight, [])]))
+                JR.call(p_ownerLayer, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(p_ownerLayer, :jm_getZP, [])])
             end
-            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [JR.lget(f, :basicGeographicMap), JR.lget(f, :unitLayer), 0, JR.lget(f, :diff), JR.lget(f, :partialPositionList)])
-            if !JR.call(JR.lget(f, :dropCellPositionHistory), :jm_anyCellPositionWithDrop, [JR.lget(f, :partialPositionList)]) do
-                JR.lset(f, :x, JR.call(JR.lget(f, :unitLayer), :jm_getXP, []))
-                JR.lset(f, :y, JR.add(JR.call(JR.lget(f, :unitLayer), :jm_getYP, []), JR.lget(f, :diff)))
-                JR.lset(f, :x, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapX, [JR.lget(f, :tiledLayer), JR.lget(f, :x), JR.call(JR.lget(f, :unitLayer), :jm_getWidth, [])]))
-                JR.lset(f, :y, JR.call(JR.lget(f, :tiledLayerUtil), :jm_keepOnMapY, [JR.lget(f, :tiledLayer), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getHeight, [])]))
-                JR.call(JR.lget(f, :unitLayer), :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(JR.lget(f, :unitLayer), :jm_getZP, [])])
+            JR.call(JR.get(this, :layerPartialCellPositionsUtil), :jm_getAllDXY, [l_basicGeographicMap, p_unitLayer, 0, JR.lget(f, :diff), l_partialPositionList])
+            if !JR.call(l_dropCellPositionHistory, :jm_anyCellPositionWithDrop, [l_partialPositionList]) do
+                JR.lset(f, :x, JR.call(p_unitLayer, :jm_getXP, []))
+                JR.lset(f, :y, JR.int32(JR.call(p_unitLayer, :jm_getYP, []) + JR.lget(f, :diff)))
+                JR.lset(f, :x, JR.call(l_tiledLayerUtil, :jm_keepOnMapX, [l_tiledLayer, JR.lget(f, :x), JR.call(p_unitLayer, :jm_getWidth, [])]))
+                JR.lset(f, :y, JR.call(l_tiledLayerUtil, :jm_keepOnMapY, [l_tiledLayer, JR.lget(f, :y), JR.call(p_unitLayer, :jm_getHeight, [])]))
+                JR.call(p_unitLayer, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.call(p_unitLayer, :jm_getZP, [])])
             end
         end
     end)

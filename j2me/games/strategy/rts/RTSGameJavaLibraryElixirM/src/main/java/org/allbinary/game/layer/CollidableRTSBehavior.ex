@@ -16,6 +16,7 @@
 defmodule CollidableRTSBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CollidableDestroyableDamageableBehavior
   def jstatic_method?(_, _), do: false
 
@@ -45,8 +46,7 @@ defmodule CollidableRTSBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidable, p_collidable)
-        CollidableDestroyableDamageableBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableDestroyableDamageableBehavior.jinit(this, p_collidable)
         CollidableRTSBehavior.jinitfields(this)
     end)
   end
@@ -55,19 +55,16 @@ defmodule CollidableRTSBehavior do
   def jm_isCollision(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :collisionTypeFactory, CollisionTypeFactory.jm_getInstance())
-        JR.lset(f, :collisionType, JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [JR.lget(f, :ownerLayer)]))
-        if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :PICKUP)) do
+      _ = nil
+        l_collisionTypeFactory = CollisionTypeFactory.jm_getInstance()
+        l_collisionType = JR.call(JR.call(p_collidableInterfaceCompositeInterface, :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [p_ownerLayer])
+        if (l_collisionType == JR.get(l_collisionTypeFactory, :PICKUP)) do
             nil
         else
-            if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
-            throw({:jreturn, JR.scall(CollidableDestroyableDamageableBehavior, :jm_isCollision, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])})
+            if (l_collisionType == JR.get(l_collisionTypeFactory, :COLLISION)) do
+            throw({:jreturn, JR.scall(CollidableDestroyableDamageableBehavior, :jm_isCollision, [this, p_ownerLayer, p_collidableInterfaceCompositeInterface])})
         else
-            if ((((JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getX2, []) <= JR.call(JR.lget(f, :ownerLayer), :jm_getXP, [])) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getY2, []) <= JR.call(JR.lget(f, :ownerLayer), :jm_getYP, []))) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getYP, []) >= JR.call(JR.lget(f, :ownerLayer), :jm_getY2, []))) || (JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getXP, []) >= JR.call(JR.lget(f, :ownerLayer), :jm_getX2, []))) do
+            if ((((JR.call(p_collidableInterfaceCompositeInterface, :jm_getX2, []) <= JR.call(p_ownerLayer, :jm_getXP, [])) || (JR.call(p_collidableInterfaceCompositeInterface, :jm_getY2, []) <= JR.call(p_ownerLayer, :jm_getYP, []))) || (JR.call(p_collidableInterfaceCompositeInterface, :jm_getYP, []) >= JR.call(p_ownerLayer, :jm_getY2, []))) || (JR.call(p_collidableInterfaceCompositeInterface, :jm_getXP, []) >= JR.call(p_ownerLayer, :jm_getX2, []))) do
                 throw({:jreturn, false})
             else
                 throw({:jreturn, true})
@@ -82,19 +79,16 @@ defmodule CollidableRTSBehavior do
   def jm_collide(this, p_ownerLayer, p_collidableInterfaceCompositeInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterfaceCompositeInterface, p_collidableInterfaceCompositeInterface)
-        JR.lset(f, :collisionTypeFactory, CollisionTypeFactory.jm_getInstance())
-        JR.lset(f, :collisionType, JR.call(JR.call(JR.lget(f, :collidableInterfaceCompositeInterface), :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [JR.lget(f, :ownerLayer)]))
-        if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :PICKUP)) do
+      _ = nil
+        l_collisionTypeFactory = CollisionTypeFactory.jm_getInstance()
+        l_collisionType = JR.call(JR.call(p_collidableInterfaceCompositeInterface, :jm_getCollidableInferface, []), :jm_getCollisionTypeWith, [p_ownerLayer])
+        if (l_collisionType == JR.get(l_collisionTypeFactory, :PICKUP)) do
             nil
         else
-            if (JR.lget(f, :collisionType) == JR.get(JR.lget(f, :collisionTypeFactory), :COLLISION)) do
-            JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
+            if (l_collisionType == JR.get(l_collisionTypeFactory, :COLLISION)) do
+            JR.scall(CollidableDestroyableDamageableBehavior, :jm_collide, [this, p_ownerLayer, p_collidableInterfaceCompositeInterface])
         else
-            JR.call(this, :jm_collideNone, [JR.lget(f, :ownerLayer), JR.lget(f, :collidableInterfaceCompositeInterface)])
+            JR.call(this, :jm_collideNone, [p_ownerLayer, p_collidableInterfaceCompositeInterface])
         end
         end
     end)
@@ -104,10 +98,7 @@ defmodule CollidableRTSBehavior do
   def jm_collideNone(this, p_ownerLayer, p_collidableInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterface, p_collidableInterface)
+      _ = nil
         nil
     end)
   end

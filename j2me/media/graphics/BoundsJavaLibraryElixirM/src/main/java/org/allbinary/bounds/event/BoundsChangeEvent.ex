@@ -14,7 +14,19 @@
 # package org.allbinary.bounds.event
 
 defmodule BoundsChangeEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,20 +46,15 @@ defmodule BoundsChangeEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rectangle, p_rectangle)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :rectangle))
+        AllBinaryEventObject.jinit(this, p_rectangle)
         BoundsChangeEvent.jinitfields(this)
     end)
   end
 
 
   def jm_getRectangle(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(this, :jm_getSource, [])})
-    end)
+    _ = this
+    JR.call(this, :jm_getSource, [])
   end
 end
 

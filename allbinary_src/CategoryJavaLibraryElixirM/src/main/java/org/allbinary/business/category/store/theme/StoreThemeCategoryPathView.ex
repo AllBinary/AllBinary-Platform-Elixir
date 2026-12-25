@@ -1,55 +1,79 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.store.theme
-% import org.allbinary.business.category.CategoryView
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.logic.visual.theme.ThemeInterface
-% import org.allbinary.logic.visual.theme.ThemePropertiesView
-% import org.allbinary.logic.visual.theme.ThemeValidation
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
 
--module('StoreThemeCategoryPathView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule StoreThemeCategoryPathView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CategoryView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CategoryView
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(CategoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, CategoryInterface) ->
-        'CategoryView':'$init'(This, CategoryInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = 'CategoryView':toXmlNode(This, Document),
-        StoreThemeCategoryInterface = (get({This, '$class'})):getCategoryInterface(This),
-        ThemeArray = (fun(Target_N66023) -> (get({Target_N66023, '$class'})):toArray(Target_N66023) end)((get({StoreThemeCategoryInterface, '$class'})):getThemes(StoreThemeCategoryInterface)),
-        Size = array:size(ThemeArray),
-        lists:foreach(fun(I) ->
-            ThemeValidation = array:get(I, ThemeArray),
-            DomNodeInterface = 'ThemePropertiesView':new(ThemeValidation),
-            (get({Node, '$class'})):appendChild(Node, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document))
-        end, lists:seq(0, Size - 1)),
-        Node.
+
+  def jnew(p_categoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryInterface)
+    this
+  end
+
+  def jinit(this, p_categoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CategoryView.jinit(this, p_categoryInterface)
+        StoreThemeCategoryPathView.jinitfields(this)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.scall(CategoryView, :jm_toXmlNode, [this, p_document])
+        l_storeThemeCategoryInterface = JR.call(this, :jm_getCategoryInterface, [])
+        l_themeArray = JR.call(JR.call(l_storeThemeCategoryInterface, :jm_getThemes, []), :jm_toArray, [])
+        l_size = JR.alength(l_themeArray)
+        (jloop_n69979 = fn jloop_n69979, l_i ->
+          if (l_i < l_size) do
+            l_themeValidation = JR.aget(l_themeArray, l_i)
+            l_domNodeInterface = ThemePropertiesView.jnew(l_themeValidation)
+            JR.call(l_node, :jm_appendChild, [JR.call(l_domNodeInterface, :jm_toXmlNode, [p_document])])
+            jloop_n69979.(jloop_n69979, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n69979.(jloop_n69979, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

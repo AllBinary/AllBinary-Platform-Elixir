@@ -1,129 +1,182 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.gui
-% import java.awt
-% import java.awt.image.BufferedImage
-% import java.awt.image.RenderedImage
-% import java.io.File
-% import javax.imageio.ImageIO
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.media.image.ImageProcessorInput
-% import org.allbinary.media.image.ImageProcessorInputCompositeInterface
-% import org.allbinary.media.image.ImageStrings
-% import org.allbinary.media.image.MirrorImageUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
 
--module('MirrorImageJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ImageProcessorInputCompositeInterface
+defmodule MirrorImageJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jinterfaces(), do: [ImageProcessorInputCompositeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageStrings}, 'ImageStrings':getInstance()),
-    put({This, imageProcessorInput}, undefined),
-    put({This, result}, undefined),
-    put({This, buttonGroup}, undefined),
-    put({This, generateJButton}, undefined),
-    put({This, horizontalJCheckBox}, undefined),
-    put({This, jLabel2}, undefined),
-    put({This, jLayeredPane1}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, jPanel2}, undefined),
-    put({This, jPanel3}, undefined),
-    put({This, renameJRadioButton}, undefined),
-    put({This, verticleJCheckBox}, undefined),
-    put({This, writeOverOriginalJRadioButton}, undefined),
-    ok.
+  def jparam_type(:jm_generateJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_renameJRadioButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_setImageProcessorInput), do: ImageProcessorInput
+  def jparam_type(_), do: nil
 
 
-new(ImageProcessorInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageProcessorInput),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :imageStrings, nil)
+    JR.put(this, :imageProcessorInput, nil)
+    JR.put(this, :result, nil)
+    JR.put(this, :buttonGroup, nil)
+    JR.put(this, :generateJButton, nil)
+    JR.put(this, :horizontalJCheckBox, nil)
+    JR.put(this, :jLabel2, nil)
+    JR.put(this, :jLayeredPane1, nil)
+    JR.put(this, :jPanel1, nil)
+    JR.put(this, :jPanel2, nil)
+    JR.put(this, :jPanel3, nil)
+    JR.put(this, :renameJRadioButton, nil)
+    JR.put(this, :verticleJCheckBox, nil)
+    JR.put(this, :writeOverOriginalJRadioButton, nil)
+    nil
+  end
 
-'$init'(This, ImageProcessorInput) ->
-        'JPanel':'$init'(This),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This),
-        put({This, imageProcessorInput}, ImageProcessorInput).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :imageStrings, ImageStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-process(This) ->
-        (fun(Target_N66279) -> (get({Target_N66279, '$class'})):start(Target_N66279) end)('Thread':new() % Java anonymous class body: implement it as a module
-%             ok % run
-).
 
-initComponents(This) ->
-        put({This, jLayeredPane1}, 'JLayeredPane':new()),
-        put({This, buttonGroup}, 'ButtonGroup':new()),
-        put({This, jPanel1}, 'JPanel':new() % Java anonymous class body: implement it as a module
-%             ok % paint
-),
-        put({This, jPanel2}, 'JPanel':new()),
-        put({This, horizontalJCheckBox}, 'JCheckBox':new()),
-        put({This, verticleJCheckBox}, 'JCheckBox':new()),
-        put({This, generateJButton}, 'JButton':new()),
-        put({This, renameJRadioButton}, 'JRadioButton':new()),
-        put({This, writeOverOriginalJRadioButton}, 'JRadioButton':new()),
-        put({This, jPanel3}, 'JPanel':new()),
-        put({This, jLabel2}, 'JLabel':new()),
-        JPanel1Layout = 'GroupLayout':new(get({This, jPanel1})),
-        (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), JPanel1Layout),
-        (get({JPanel1Layout, '$class'})):setHorizontalGroup(JPanel1Layout, (fun(Target_N68301) -> (get({Target_N68301, '$class'})):add(Target_N68301, 0, 522, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({JPanel1Layout, '$class'})):setVerticalGroup(JPanel1Layout, (fun(Target_N68418) -> (get({Target_N68418, '$class'})):add(Target_N68418, 0, 230, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({get({This, horizontalJCheckBox}), '$class'})):setSelected(get({This, horizontalJCheckBox}), true),
-        (get({get({This, horizontalJCheckBox}), '$class'})):setText(get({This, horizontalJCheckBox}), "Horizontal"),
-        (get({get({This, horizontalJCheckBox}), '$class'})):setEnabled(get({This, horizontalJCheckBox}), false),
-        (get({get({This, verticleJCheckBox}), '$class'})):setText(get({This, verticleJCheckBox}), "Verticle"),
-        (get({get({This, verticleJCheckBox}), '$class'})):setEnabled(get({This, verticleJCheckBox}), false),
-        (get({get({This, generateJButton}), '$class'})):setText(get({This, generateJButton}), "Generate"),
-        (get({get({This, generateJButton}), '$class'})):addActionListener(get({This, generateJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, renameJRadioButton}), '$class'})):setText(get({This, renameJRadioButton}), "Save As filename_mirror"),
-        (get({get({This, renameJRadioButton}), '$class'})):addActionListener(get({This, renameJRadioButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, writeOverOriginalJRadioButton}), '$class'})):setText(get({This, writeOverOriginalJRadioButton}), "Write Over Original"),
-        JPanel2Layout = 'GroupLayout':new(get({This, jPanel2})),
-        (get({get({This, jPanel2}), '$class'})):setLayout(get({This, jPanel2}), JPanel2Layout),
-        (get({JPanel2Layout, '$class'})):setHorizontalGroup(JPanel2Layout, (fun(Target_N69224) -> (get({Target_N69224, '$class'})):add(Target_N69224, (fun(Target_N69292) -> (get({Target_N69292, '$class'})):add(Target_N69292, 37, 37, 37) end)((fun(Target_N69299) -> (get({Target_N69299, '$class'})):add(Target_N69299, get({This, generateJButton})) end)((fun(Target_N69306) -> (get({Target_N69306, '$class'})):addPreferredGap(Target_N69306, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N69313) -> (get({Target_N69313, '$class'})):add(Target_N69313, get({This, renameJRadioButton})) end)((fun(Target_N69320) -> (get({Target_N69320, '$class'})):addPreferredGap(Target_N69320, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'UNRELATED'})) end)((fun(Target_N69327) -> (get({Target_N69327, '$class'})):add(Target_N69327, get({This, writeOverOriginalJRadioButton})) end)((fun(Target_N69334) -> (get({Target_N69334, '$class'})):addPreferredGap(Target_N69334, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N69341) -> (get({Target_N69341, '$class'})):add(Target_N69341, get({This, horizontalJCheckBox})) end)((fun(Target_N69348) -> (get({Target_N69348, '$class'})):addPreferredGap(Target_N69348, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'UNRELATED'})) end)((fun(Target_N69355) -> (get({Target_N69355, '$class'})):add(Target_N69355, get({This, verticleJCheckBox})) end)((fun(Target_N69362) -> (get({Target_N69362, '$class'})):addContainerGap(Target_N69362, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((get({JPanel2Layout, '$class'})):createSequentialGroup(JPanel2Layout))))))))))))) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({JPanel2Layout, '$class'})):setVerticalGroup(JPanel2Layout, (fun(Target_N69722) -> (get({Target_N69722, '$class'})):add(Target_N69722, (fun(Target_N69790) -> (get({Target_N69790, '$class'})):addContainerGap(Target_N69790) end)((fun(Target_N69797) -> (get({Target_N69797, '$class'})):add(Target_N69797, (fun(Target_N69822) -> (get({Target_N69822, '$class'})):add(Target_N69822, get({This, generateJButton})) end)((fun(Target_N69829) -> (get({Target_N69829, '$class'})):add(Target_N69829, get({This, renameJRadioButton})) end)((fun(Target_N69836) -> (get({Target_N69836, '$class'})):add(Target_N69836, get({This, writeOverOriginalJRadioButton})) end)((fun(Target_N69843) -> (get({Target_N69843, '$class'})):add(Target_N69843, get({This, verticleJCheckBox})) end)((fun(Target_N69850) -> (get({Target_N69850, '$class'})):add(Target_N69850, get({This, horizontalJCheckBox})) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'})))))))) end)((get({JPanel2Layout, '$class'})):createSequentialGroup(JPanel2Layout)))) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({get({This, jLabel2}), '$class'})):setText(get({This, jLabel2}), "Results:"),
-        JPanel3Layout = 'GroupLayout':new(get({This, jPanel3})),
-        (get({get({This, jPanel3}), '$class'})):setLayout(get({This, jPanel3}), JPanel3Layout),
-        (get({JPanel3Layout, '$class'})):setHorizontalGroup(JPanel3Layout, (fun(Target_N70169) -> (get({Target_N70169, '$class'})):add(Target_N70169, (fun(Target_N70237) -> (get({Target_N70237, '$class'})):addContainerGap(Target_N70237, 433, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70244) -> (get({Target_N70244, '$class'})):add(Target_N70244, get({This, jLabel2})) end)((get({JPanel3Layout, '$class'})):createSequentialGroup(JPanel3Layout)))) end)((get({JPanel3Layout, '$class'})):createParallelGroup(JPanel3Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({JPanel3Layout, '$class'})):setVerticalGroup(JPanel3Layout, (fun(Target_N70328) -> (get({Target_N70328, '$class'})):add(Target_N70328, get({This, jLabel2})) end)((get({JPanel3Layout, '$class'})):createParallelGroup(JPanel3Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N70548) -> (get({Target_N70548, '$class'})):add(Target_N70548, (fun(Target_N70929) -> (get({Target_N70929, '$class'})):addContainerGap(Target_N70929, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70936) -> (get({Target_N70936, '$class'})):add(Target_N70936, get({This, jPanel2}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((fun(Target_N70555) -> (get({Target_N70555, '$class'})):add(Target_N70555, get({This, jPanel1}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70562) -> (get({Target_N70562, '$class'})):add(Target_N70562, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), (fun(Target_N70670) -> (get({Target_N70670, '$class'})):addContainerGap(Target_N70670) end)((fun(Target_N70677) -> (get({Target_N70677, '$class'})):add(Target_N70677, get({This, jPanel3}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70684) -> (get({Target_N70684, '$class'})):addContainerGap(Target_N70684) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N71152) -> (get({Target_N71152, '$class'})):add(Target_N71152, (fun(Target_N71220) -> (get({Target_N71220, '$class'})):add(Target_N71220, get({This, jPanel1}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N71227) -> (get({Target_N71227, '$class'})):addPreferredGap(Target_N71227, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N71234) -> (get({Target_N71234, '$class'})):add(Target_N71234, get({This, jPanel3}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71241) -> (get({Target_N71241, '$class'})):addPreferredGap(Target_N71241, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N71248) -> (get({Target_N71248, '$class'})):add(Target_N71248, get({This, jPanel2}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 25, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))).
+  def jnew(p_imageProcessorInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageProcessorInput)
+    this
+  end
 
-generateJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):process(This).
+  def jinit(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JPanel.jinit(this)
+        MirrorImageJPanel.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+    end)
+  end
 
-renameJRadioButtonActionPerformed(This, Evt) ->
-        ok.
 
-getImageProcessorInput(This) ->
-        get({This, imageProcessorInput}).
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(MirrorImageJPanel_Anon_process_1.jnew(this), :jm_start, [])
+    end)
+  end
 
-setImageProcessorInput(This, ImageProcessorInput) ->
-        put({This, imageProcessorInput}, ImageProcessorInput).
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :jLayeredPane1, JLayeredPane.jnew())
+        JR.rput(this, :buttonGroup, ButtonGroup.jnew())
+        JR.rput(this, :jPanel1, MirrorImageJPanel_Anon_initComponents_1.jnew(this))
+        JR.rput(this, :jPanel2, JPanel.jnew())
+        JR.rput(this, :horizontalJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :verticleJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :generateJButton, JButton.jnew())
+        JR.rput(this, :renameJRadioButton, JRadioButton.jnew())
+        JR.rput(this, :writeOverOriginalJRadioButton, JRadioButton.jnew())
+        JR.rput(this, :jPanel3, JPanel.jnew())
+        JR.rput(this, :jLabel2, JLabel.jnew())
+        l_jPanel1Layout = GroupLayout.jnew(JR.get(this, :jPanel1))
+        JR.call(JR.get(this, :jPanel1), :jm_setLayout, [l_jPanel1Layout])
+        JR.call(l_jPanel1Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [0, 522, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(l_jPanel1Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [0, 230, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(JR.get(this, :horizontalJCheckBox), :jm_setSelected, [true])
+        JR.call(JR.get(this, :horizontalJCheckBox), :jm_setText, ["Horizontal"])
+        JR.call(JR.get(this, :horizontalJCheckBox), :jm_setEnabled, [false])
+        JR.call(JR.get(this, :verticleJCheckBox), :jm_setText, ["Verticle"])
+        JR.call(JR.get(this, :verticleJCheckBox), :jm_setEnabled, [false])
+        JR.call(JR.get(this, :generateJButton), :jm_setText, ["Generate"])
+        JR.call(JR.get(this, :generateJButton), :jm_addActionListener, [MirrorImageJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :renameJRadioButton), :jm_setText, ["Save As filename_mirror"])
+        JR.call(JR.get(this, :renameJRadioButton), :jm_addActionListener, [MirrorImageJPanel_Anon_initComponents_3.jnew(this)])
+        JR.call(JR.get(this, :writeOverOriginalJRadioButton), :jm_setText, ["Write Over Original"])
+        l_jPanel2Layout = GroupLayout.jnew(JR.get(this, :jPanel2))
+        JR.call(JR.get(this, :jPanel2), :jm_setLayout, [l_jPanel2Layout])
+        JR.call(l_jPanel2Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createSequentialGroup, []), :jm_addContainerGap, [GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_add, [JR.get(this, :verticleJCheckBox)]), :jm_addPreferredGap, [LayoutStyle.jstatic_UNRELATED()]), :jm_add, [JR.get(this, :horizontalJCheckBox)]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.get(this, :writeOverOriginalJRadioButton)]), :jm_addPreferredGap, [LayoutStyle.jstatic_UNRELATED()]), :jm_add, [JR.get(this, :renameJRadioButton)]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.get(this, :generateJButton)]), :jm_add, [37, 37, 37])])])
+        JR.call(l_jPanel2Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createSequentialGroup, []), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [GroupLayout.jstatic_BASELINE()]), :jm_add, [JR.get(this, :horizontalJCheckBox)]), :jm_add, [JR.get(this, :verticleJCheckBox)]), :jm_add, [JR.get(this, :writeOverOriginalJRadioButton)]), :jm_add, [JR.get(this, :renameJRadioButton)]), :jm_add, [JR.get(this, :generateJButton)])]), :jm_addContainerGap, [])])])
+        JR.call(JR.get(this, :jLabel2), :jm_setText, ["Results:"])
+        l_jPanel3Layout = GroupLayout.jnew(JR.get(this, :jPanel3))
+        JR.call(JR.get(this, :jPanel3), :jm_setLayout, [l_jPanel3Layout])
+        JR.call(l_jPanel3Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel3Layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(l_jPanel3Layout, :jm_createSequentialGroup, []), :jm_add, [JR.get(this, :jLabel2)]), :jm_addContainerGap, [433, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_jPanel3Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel3Layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.get(this, :jLabel2)])])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [GroupLayout.jstatic_TRAILING(), JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_add, [JR.get(this, :jPanel3), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addContainerGap, [])]), :jm_add, [JR.get(this, :jPanel1), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_add, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_add, [JR.get(this, :jPanel2), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addContainerGap, [GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_add, [JR.get(this, :jPanel2), GroupLayout.jstatic_PREFERRED_SIZE(), 25, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.get(this, :jPanel3), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.get(this, :jPanel1), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()])])])
+    end)
+  end
+
+
+  def jm_generateJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_process, [])
+    end)
+  end
+
+
+  def jm_renameJRadioButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_getImageProcessorInput(this) do
+    _ = this
+    JR.get(this, :imageProcessorInput)
+  end
+
+
+  def jm_setImageProcessorInput(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+    end)
+  end
+end
+
 

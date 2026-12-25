@@ -1,34 +1,67 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.canvas
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
 
--module('FullScreenInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule FullScreenInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-isFullScreenMode(This) ->
-    erlang:error({abstract_method, isFullScreenMode}).
 
-setFullScreenMode(This, Mode) when is_boolean(Mode) ->
-    erlang:error({abstract_method, setFullScreenMode}).
+  def jm_isFullScreenMode(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isFullScreenMode")})
+    end)
+  end
 
-% throws Exception
-stopWaiting(This) ->
-    erlang:error({abstract_method, stopWaiting}).
 
-% throws Exception
-waitOnNotify(This, Wait) when is_integer(Wait) ->
-    erlang:error({abstract_method, waitOnNotify}).
+  def jm_setFullScreenMode(this, p_mode) when is_boolean(p_mode) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setFullScreenMode")})
+    end)
+  end
+
+
+  def jm_stopWaiting(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "stopWaiting")})
+    end)
+  end
+
+
+  def jm_waitOnNotify(this, p_wait) when is_integer(p_wait) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "waitOnNotify")})
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule GameKeyCompleteMotionGestureInputEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CompleteMotionGestureInputEvent
   def jinterfaces(), do: [GameKeyEventSourceInterface]
   def jstatic_method?(_, _), do: false
@@ -36,8 +37,8 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gameKey, GameKey.jstatic_NULL_GAME_KEY())
-        JR.put(this, :gameKeyEvent, GameKeyEvent.jstatic_NONE())
+        JR.rput(this, :gameKey, GameKey.jstatic_NULL_GAME_KEY())
+        JR.rput(this, :gameKeyEvent, GameKeyEvent.jstatic_NONE())
     nil
   end
 
@@ -77,7 +78,7 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :gameKeyEvent, p_gameKeyEvent)
+        JR.rput(this, :gameKeyEvent, p_gameKeyEvent)
     end)
   end
 
@@ -92,7 +93,7 @@ defmodule GameKeyCompleteMotionGestureInputEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :gameKey, p_gameKey)
+        JR.rput(this, :gameKey, p_gameKey)
     end)
   end
 

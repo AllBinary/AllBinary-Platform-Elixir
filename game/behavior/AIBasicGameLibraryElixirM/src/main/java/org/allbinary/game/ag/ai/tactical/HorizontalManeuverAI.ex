@@ -16,6 +16,7 @@
 defmodule HorizontalManeuverAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -64,11 +65,11 @@ defmodule HorizontalManeuverAI do
       _ = f
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         JR.lset(f, :x, JR.call(l_ownerLayerInterface, :jm_getXP, []))
-        if ((JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.get(this, :currentSpeed)) <= 0) do
+        if (JR.int32(JR.call(l_ownerLayerInterface, :jm_getXP, []) - JR.get(this, :currentSpeed)) <= 0) do
             JR.call(this, :jm_reverse, [])
             __MODULE__.jm_drop(this)
         end
-        if (JR.add(JR.call(l_ownerLayerInterface, :jm_getX2, []), JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
+        if (JR.int32(JR.call(l_ownerLayerInterface, :jm_getX2, []) + JR.get(this, :currentSpeed)) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) do
             JR.call(this, :jm_reverse, [])
             __MODULE__.jm_accelerate(this)
             __MODULE__.jm_drop(this)
@@ -112,7 +113,7 @@ defmodule HorizontalManeuverAI do
       _ = this
       _ = nil
         if (JR.get(this, :currentSpeed) < 20) do
-            JR.postinc(this, :currentSpeed, 1)
+            JR.postinc(this, :currentSpeed, 1, :int32)
         end
     end)
   end
@@ -125,10 +126,10 @@ defmodule HorizontalManeuverAI do
       _ = f
         l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
         JR.lset(f, :y, JR.call(l_ownerLayerInterface, :jm_getYP, []))
-        if (JR.add(JR.call(l_ownerLayerInterface, :jm_getY2, []), JR.call(l_ownerLayerInterface, :jm_getHeight, [])) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, [])) do
+        if (JR.int32(JR.call(l_ownerLayerInterface, :jm_getY2, []) + JR.call(l_ownerLayerInterface, :jm_getHeight, [])) > JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, [])) do
             JR.lset(f, :y, 0)
         else
-            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.add(JR.call(l_ownerLayerInterface, :jm_getHeight, []), 1)))
+            JR.lset(f, :y, JR.int32(JR.lget(f, :y) + JR.int32(JR.call(l_ownerLayerInterface, :jm_getHeight, []) + 1)))
         end
         JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.call(l_ownerLayerInterface, :jm_getXP, []), JR.lget(f, :y), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
     end)

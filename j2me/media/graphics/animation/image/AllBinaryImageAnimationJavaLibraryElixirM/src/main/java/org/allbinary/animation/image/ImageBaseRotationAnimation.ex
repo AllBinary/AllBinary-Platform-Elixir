@@ -16,6 +16,7 @@
 defmodule ImageBaseRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jstatic_method?(_, _), do: false
 
@@ -49,9 +50,9 @@ defmodule ImageBaseRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(p_totalAngle, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
+        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.idiv(p_totalAngle, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
         ImageBaseRotationAnimation.jinitfields(this)
-        JR.put(this, :image, p_image)
+        JR.rput(this, :image, p_image)
     end)
   end
 

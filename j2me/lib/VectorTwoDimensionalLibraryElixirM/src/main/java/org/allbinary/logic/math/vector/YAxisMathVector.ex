@@ -1,43 +1,72 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.math.vector
-% import org.allbinary.logic.math.BasicDecimal
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.math.vector
 
--module('YAxisMathVector').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule YAxisMathVector do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MathVector', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MathVector
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MagnitudeBasicDecimal, Direction),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, MagnitudeBasicDecimal, Direction) when is_integer(Direction) ->
-        'MathVector':'$init'(This, MagnitudeBasicDecimal, Direction),
-        (get({This, '$class'})):calculate(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-getResult(This) ->
-        get({This, resultBasicDecimal}).
 
-calculate(This) ->
-        Result = 'YAxisMathVectorUtil':calculate((fun(Target_N65801) -> (get({Target_N65801, '$class'})):getUnscaled(Target_N65801) end)((get({This, '$class'})):getMagnitude(This)), (get({This, '$class'})):getDirection(This)),
-        put({This, resultBasicDecimal}, 'BasicDecimal':new(Result)).
+  def jnew(p_magnitudeBasicDecimal, p_direction) when is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_magnitudeBasicDecimal, p_direction)
+    this
+  end
+
+  def jinit(this, p_magnitudeBasicDecimal, p_direction) when is_integer(p_direction) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        MathVector.jinit(this, p_magnitudeBasicDecimal, p_direction)
+        YAxisMathVector.jinitfields(this)
+        __MODULE__.jm_calculate(this)
+    end)
+  end
+
+
+  def jm_getResult(this) do
+    _ = this
+    JR.get(this, :resultBasicDecimal)
+  end
+
+
+  def jm_calculate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_result = YAxisMathVectorUtil.jm_calculate(JR.call(JR.call(this, :jm_getMagnitude, []), :jm_getUnscaled, []), JR.call(this, :jm_getDirection, []))
+        JR.rput(this, :resultBasicDecimal, BasicDecimal.jnew(l_result))
+    end)
+  end
+end
+
 

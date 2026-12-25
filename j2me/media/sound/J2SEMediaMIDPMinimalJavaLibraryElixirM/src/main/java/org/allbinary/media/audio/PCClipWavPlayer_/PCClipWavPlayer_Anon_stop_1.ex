@@ -16,6 +16,7 @@
 defmodule PCClipWavPlayer_Anon_stop_1 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ARunnable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule PCClipWavPlayer_Anon_stop_1 do
       _ = f
         ARunnable.jinit(this)
         PCClipWavPlayer_Anon_stop_1.jinitfields(this)
-        JR.put(this, :jouter, p_jouter)
+        JR.rput(this, :jouter, p_jouter)
     end)
   end
 
@@ -62,9 +63,14 @@ defmodule PCClipWavPlayer_Anon_stop_1 do
         try do
             JR.call(JR.get(this, :jouter), :jm_stop2, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

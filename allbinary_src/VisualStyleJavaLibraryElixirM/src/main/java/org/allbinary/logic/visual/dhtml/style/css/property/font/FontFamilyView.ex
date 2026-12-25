@@ -1,45 +1,71 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.dhtml.style.css.property.font
-% import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertyView
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property.font
 
--module('FontFamilyView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule FontFamilyView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CssPropertyView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CssPropertyView
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-        'CssPropertyView':'$init'(This, get({'FontFamilyData':getInstance(), 'VALUE'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
 
-'$init'(This, Node) ->
-        'CssPropertyView':'$init'(This, Node).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CssPropertyView.jinit(this, CssProperty.jnew(JR.get(FontFamilyData.jm_getInstance(), :VALUE)))
+        FontFamilyView.jinitfields(this)
+    end)
+  end
+
+
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
+
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CssPropertyView.jinit(this, CssProperty.jnew(p_node))
+        FontFamilyView.jinitfields(this)
+    end)
+  end
+end
+
 

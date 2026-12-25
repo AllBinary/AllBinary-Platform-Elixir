@@ -15,14 +15,27 @@
 
 #GameInputNoPersistanceLibrary
 defmodule InputPersistance do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasicPersitance
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_loadAll), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :hashtableUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :hashtableUtil, nil)
-        JR.put(this, :hashtableUtil, HashtableUtil.jm_getInstance())
+        JR.rput(this, :hashtableUtil, HashtableUtil.jm_getInstance())
     nil
   end
 
@@ -37,8 +50,7 @@ defmodule InputPersistance do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-        BasicPersitance.jinit(this, JR.lget(f, :name))
+        BasicPersitance.jinit(this, p_name)
         InputPersistance.jinitfields(this)
     end)
   end
@@ -49,22 +61,21 @@ defmodule InputPersistance do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-        JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]), true))
-        JR.lset(f, :recordEnum, JR.call(JR.lget(f, :recordStore), :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true]))
+        l_recordStore = RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true)
+        l_recordEnum = JR.call(l_recordStore, :jm_enumerateRecords, [NullRecordFilter.jstatic_NULL_RECORD_FILTER(), NullRecordComparator.jstatic_NULL_RECORD_COMPARATOR(), true])
         JR.lset(f, :hashtable, nil)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
+        l_stringBuffer = StringMaker.jnew()
+        l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
         JR.lset(f, :id, 0)
-        JR.jwhile(fn -> JR.call(JR.lget(f, :recordEnum), :jm_hasNextElement, []) end, fn ->
-            JR.lset(f, :id, JR.call(JR.lget(f, :recordEnum), :jm_nextRecordId, []))
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :persistanceStrings), :LOADING_ID)]), :jm_appendint, [JR.lget(f, :id)]), :jm_toString, []), this, JR.get(JR.get(this, :persistanceStrings), :LOAD_ALL)])
+        JR.jwhile(fn -> JR.call(l_recordEnum, :jm_hasNextElement, []) end, fn ->
+            JR.lset(f, :id, JR.call(l_recordEnum, :jm_nextRecordId, []))
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :persistanceStrings), :LOADING_ID)]), :jm_appendint, [JR.lget(f, :id)]), :jm_toString, []), this, JR.get(JR.get(this, :persistanceStrings), :LOAD_ALL)])
             JR.lset(f, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
             JR.call(JR.get(this, :valueList), :jm_add, [JR.lget(f, :hashtable)])
-            JR.call(JR.get(this, :idList), :jm_add, [JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.lget(f, :id)])])
+            JR.call(JR.get(this, :idList), :jm_add, [JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.lget(f, :id)])])
         end)
-        JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
+        JR.call(l_recordStore, :jm_closeRecordStore, [])
     end)
   end
 
@@ -74,25 +85,29 @@ defmodule InputPersistance do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :abeClientInformation, p_abeClientInformation)
-      JR.lset(f, :hashtable, p_hashtable)
-        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :persistanceStrings), :NOT_SAVING)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :hashtable)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :SAVE))
-        JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [JR.lget(f, :abeClientInformation)]), true))
+        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :persistanceStrings), :NOT_SAVING)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_hashtable])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :SAVE))
+        l_recordStore = RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true)
         JR.lset(f, :gameActionInput, nil)
         JR.lset(f, :list, nil)
         JR.lset(f, :input, nil)
-        JR.lset(f, :inputObjectArray, JR.call(JR.get(this, :hashtableUtil), :jm_getKeysAsArray, [JR.lget(f, :hashtable)]))
-        JR.lset(f, :size, JR.alength(JR.lget(f, :inputObjectArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :gameActionInput, JR.aget(JR.lget(f, :inputObjectArray), JR.lget(f, :index)))
-            JR.lset(f, :list, JR.call(JR.lget(f, :hashtable), :jm_get, [JR.aget(JR.lget(f, :inputObjectArray), JR.lget(f, :index))]))
-            JR.lset(f, :index2, 0)
-            JR.jfor(fn -> (JR.lget(f, :index2) < JR.call(JR.lget(f, :list), :jm_size, [])) end, fn -> JR.lpostinc(f, :index2, 1) end, fn ->
-                JR.lset(f, :input, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index2)]))
-            end)
-        end)
-        JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
+        l_inputObjectArray = JR.call(JR.get(this, :hashtableUtil), :jm_getKeysAsArray, [p_hashtable])
+        l_size = JR.alength(l_inputObjectArray)
+        (jloop_n71356 = fn jloop_n71356, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :gameActionInput, JR.aget(l_inputObjectArray, l_index))
+            JR.lset(f, :list, JR.call(p_hashtable, :jm_get, [JR.aget(l_inputObjectArray, l_index)]))
+            (jloop_n71481 = fn jloop_n71481, l_index2 ->
+              if (l_index2 < JR.call(JR.lget(f, :list), :jm_size, [])) do
+                JR.lset(f, :input, JR.call(JR.lget(f, :list), :jm_get, [l_index2]))
+                jloop_n71481.(jloop_n71481, JR.int32(l_index2 + 1))
+              end
+            end
+            jloop_n71481.(jloop_n71481, 0))
+            jloop_n71356.(jloop_n71356, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71356.(jloop_n71356, 0))
+        JR.call(l_recordStore, :jm_closeRecordStore, [])
     end)
   end
 end

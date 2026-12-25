@@ -16,6 +16,7 @@
 defmodule BasePathFinderGraphVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PathFinderGraphVisitorBase
   def jstatic_method?(_, _), do: false
 
@@ -55,16 +56,12 @@ defmodule BasePathFinderGraphVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :edgeMinimum, p_edgeMinimum)
-      JR.lset(f, :minPathWeight, p_minPathWeight)
-      JR.lset(f, :maxPathWeight, p_maxPathWeight)
       PathFinderGraphVisitorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
-        JR.put(this, :edgeMinimum, JR.lget(f, :edgeMinimum))
-        JR.put(this, :minPathWeight, JR.lget(f, :minPathWeight))
-        JR.put(this, :maxPathWeight, JR.lget(f, :maxPathWeight))
+        JR.rput(this, :geographicMapInterface, p_geographicMapInterface)
+        JR.put(this, :edgeMinimum, p_edgeMinimum)
+        JR.put(this, :minPathWeight, p_minPathWeight)
+        JR.put(this, :maxPathWeight, p_maxPathWeight)
     end)
   end
 
@@ -72,11 +69,7 @@ defmodule BasePathFinderGraphVisitor do
   def jm_visit(this, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      _ = nil
         nil
     end)
   end
@@ -85,17 +78,16 @@ defmodule BasePathFinderGraphVisitor do
   def jm_fixPath(this, p_startPathFindingNodeList, p_endPathFindingNodeList, p_pathList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
-      JR.lset(f, :pathList, p_pathList)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :startPathFindingNodeList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :pathList), :jm_remove, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
-            JR.call(JR.lget(f, :pathList), :jm_addAt, [0, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
-        end)
+      _ = nil
+        (jloop_n70343 = fn jloop_n70343, l_index ->
+          if (l_index >= 0) do
+            l_startPathFindingNode = JR.call(p_startPathFindingNodeList, :jm_get, [l_index])
+            JR.call(p_pathList, :jm_remove, [JR.get(l_startPathFindingNode, :geographicMapCellPosition)])
+            JR.call(p_pathList, :jm_addAt, [0, JR.get(l_startPathFindingNode, :geographicMapCellPosition)])
+            jloop_n70343.(jloop_n70343, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n70343.(jloop_n70343, JR.int32(JR.call(p_startPathFindingNodeList, :jm_size, []) - 1)))
     end)
   end
 
@@ -103,10 +95,8 @@ defmodule BasePathFinderGraphVisitor do
   def jm_isValid(this, p_graphPath) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
-        if (((JR.call(JR.call(JR.lget(f, :graphPath), :jm_getEdgeList, []), :jm_size, []) > JR.get(this, :edgeMinimum)) && (JR.call(JR.lget(f, :graphPath), :jm_getWeight, []) < JR.get(this, :maxPathWeight))) && (JR.call(JR.lget(f, :graphPath), :jm_getWeight, []) > JR.get(this, :minPathWeight))) do
+      _ = nil
+        if (((JR.call(JR.call(p_graphPath, :jm_getEdgeList, []), :jm_size, []) > JR.get(this, :edgeMinimum)) && (JR.call(p_graphPath, :jm_getWeight, []) < JR.get(this, :maxPathWeight))) && (JR.call(p_graphPath, :jm_getWeight, []) > JR.get(this, :minPathWeight))) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -118,20 +108,18 @@ defmodule BasePathFinderGraphVisitor do
   def jm_getInvalidReason(this, p_graphPath) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        if (JR.call(JR.call(JR.lget(f, :graphPath), :jm_getEdgeList, []), :jm_size, []) < JR.get(this, :edgeMinimum)) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Ignoring Small: " <> JR.str(JR.call(JR.call(JR.lget(f, :graphPath), :jm_getEdgeList, []), :jm_size, []))])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        if (JR.call(JR.call(p_graphPath, :jm_getEdgeList, []), :jm_size, []) < JR.get(this, :edgeMinimum)) do
+            JR.call(l_stringBuffer, :jm_append, ["Ignoring Small: " <> JR.str(JR.call(JR.call(p_graphPath, :jm_getEdgeList, []), :jm_size, []))])
         end
-        if (JR.call(JR.lget(f, :graphPath), :jm_getWeight, []) <= JR.get(this, :minPathWeight)) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Low Weighted Path: " <> JR.str(JR.call(JR.lget(f, :graphPath), :jm_getWeight, []))])
+        if (JR.call(p_graphPath, :jm_getWeight, []) <= JR.get(this, :minPathWeight)) do
+            JR.call(l_stringBuffer, :jm_append, [" Low Weighted Path: " <> JR.str(JR.call(p_graphPath, :jm_getWeight, []))])
         end
-        if (JR.call(JR.lget(f, :graphPath), :jm_getWeight, []) >= JR.get(this, :maxPathWeight)) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" To High Weighted Path: " <> JR.str(JR.call(JR.lget(f, :graphPath), :jm_getWeight, []))])
+        if (JR.call(p_graphPath, :jm_getWeight, []) >= JR.get(this, :maxPathWeight)) do
+            JR.call(l_stringBuffer, :jm_append, [" To High Weighted Path: " <> JR.str(JR.call(p_graphPath, :jm_getWeight, []))])
         end
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

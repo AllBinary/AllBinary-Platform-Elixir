@@ -1,74 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonLabels
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageUnifierUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageUnifierUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageUnifierUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageUnifierUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :imageUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :imageUtil, ImageUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageUnifierUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImageUnifierUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getDefaultConfiguration(This) ->
-        Ge = 'GraphicsEnvironment':getLocalGraphicsEnvironment(),
-        Gd = (get({Ge, '$class'})):getDefaultScreenDevice(Ge),
-        (get({Gd, '$class'})):getDefaultConfiguration(Gd).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getImage(This, BufferedImageArray, ImageUnifierProperties) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), (get({ImageUnifierProperties, '$class'})):getWidth(ImageUnifierProperties), (get({ImageUnifierProperties, '$class'})):getHeight(ImageUnifierProperties)),
-        CommonLabels = 'CommonLabels':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat(["Setting Image - ", get({CommonLabels, 'WIDTH_LABEL'})]), (get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage)]), get({CommonLabels, 'HEIGHT_LABEL'})]), (get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage)]), This, "getImage"),
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        put({local, columnIndex}, 0),
-        put({local, rowIndex}, 0),
-        lists:foreach(fun(Index) ->
-            X = ((fun(Target_N66425) -> (get({Target_N66425, '$class'})):intValue(Target_N66425) end)((fun(Target_N66432) -> (get({Target_N66432, '$class'})):getWidth(Target_N66432) end)((get({ImageUnifierProperties, '$class'})):getImageUnifierCell(ImageUnifierProperties))) * allbinary_java:first(get({local, columnIndex}), put({local, columnIndex}, get({local, columnIndex}) + 1))),
-            Y = ((fun(Target_N66498) -> (get({Target_N66498, '$class'})):intValue(Target_N66498) end)((fun(Target_N66505) -> (get({Target_N66505, '$class'})):getHeight(Target_N66505) end)((get({ImageUnifierProperties, '$class'})):getImageUnifierCell(ImageUnifierProperties))) * get({local, rowIndex})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["Adding Image: ", Index]), " x: "]), X]), " y: "]), Y]), This, "getImage"),
-            (get({G, '$class'})):drawImage(G, array:get(Index, BufferedImageArray), X, Y, (fun(Target_N66705) -> (get({Target_N66705, '$class'})):intValue(Target_N66705) end)((fun(Target_N66712) -> (get({Target_N66712, '$class'})):getWidth(Target_N66712) end)((get({ImageUnifierProperties, '$class'})):getImageUnifierCell(ImageUnifierProperties))), (fun(Target_N66737) -> (get({Target_N66737, '$class'})):intValue(Target_N66737) end)((fun(Target_N66744) -> (get({Target_N66744, '$class'})):getHeight(Target_N66744) end)((get({ImageUnifierProperties, '$class'})):getImageUnifierCell(ImageUnifierProperties))), undefined),
-            TotalColumnsMinusOne = (((fun(Target_N66793) -> (get({Target_N66793, '$class'})):intValue(Target_N66793) end)((get({ImageUnifierProperties, '$class'})):getColumns(ImageUnifierProperties)) - 1)),
-            case (get({local, columnIndex}) > TotalColumnsMinusOne) of
-                true ->
-                put({local, rowIndex}, get({local, rowIndex}) + 1),
-                put({local, columnIndex}, 0);
-                false -> ok
+
+  def jm_getDefaultConfiguration(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_ge = GraphicsEnvironment.jm_getLocalGraphicsEnvironment()
+        l_gd = JR.call(l_ge, :jm_getDefaultScreenDevice, [])
+        throw({:jreturn, JR.call(l_gd, :jm_getDefaultConfiguration, [])})
+    end)
+  end
+
+
+  def jm_getImage(this, p_bufferedImageArray, p_imageUnifierProperties) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_newBufferedImage = JR.call(JR.get(this, :imageUtil), :jm_create, [JR.call(p_imageUnifierProperties, :jm_getWidth, []), JR.call(p_imageUnifierProperties, :jm_getHeight, [])])
+        l_commonLabels = CommonLabels.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Setting Image - " <> JR.str(JR.get(l_commonLabels, :WIDTH_LABEL)) <> JR.str(JR.call(l_newBufferedImage, :jm_getWidth, [])) <> JR.str(JR.get(l_commonLabels, :HEIGHT_LABEL)) <> JR.str(JR.call(l_newBufferedImage, :jm_getHeight, [])), this, "getImage"])
+        l_g = JR.call(l_newBufferedImage, :jm_createGraphics, [])
+        JR.lset(f, :columnIndex, 0)
+        JR.lset(f, :rowIndex, 0)
+        (jloop_n70059 = fn jloop_n70059, l_index ->
+          if (l_index < JR.alength(p_bufferedImageArray)) do
+            l_x = JR.int32(JR.call(JR.call(JR.call(p_imageUnifierProperties, :jm_getImageUnifierCell, []), :jm_getWidth, []), :jm_intValue, []) * JR.lpostinc(f, :columnIndex, 1, :int32))
+            l_y = JR.int32(JR.call(JR.call(JR.call(p_imageUnifierProperties, :jm_getImageUnifierCell, []), :jm_getHeight, []), :jm_intValue, []) * JR.lget(f, :rowIndex))
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Adding Image: " <> JR.str(l_index) <> " x: " <> JR.str(l_x) <> " y: " <> JR.str(l_y), this, "getImage"])
+            JR.call(l_g, :jm_drawImage, [JR.aget(p_bufferedImageArray, l_index), l_x, l_y, JR.call(JR.call(JR.call(p_imageUnifierProperties, :jm_getImageUnifierCell, []), :jm_getWidth, []), :jm_intValue, []), JR.call(JR.call(JR.call(p_imageUnifierProperties, :jm_getImageUnifierCell, []), :jm_getHeight, []), :jm_intValue, []), nil])
+            l_totalColumnsMinusOne = (JR.int32(JR.call(JR.call(p_imageUnifierProperties, :jm_getColumns, []), :jm_intValue, []) - 1))
+            if (JR.lget(f, :columnIndex) > l_totalColumnsMinusOne) do
+                JR.lpostinc(f, :rowIndex, 1, :int32)
+                JR.lset(f, :columnIndex, 0)
             end
-        end, lists:seq(0, array:size(BufferedImageArray) - 1)),
-        (get({G, '$class'})):dispose(G),
-        NewBufferedImage.
+            jloop_n70059.(jloop_n70059, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70059.(jloop_n70059, 0))
+        JR.call(l_g, :jm_dispose, [])
+        throw({:jreturn, l_newBufferedImage})
+    end)
+  end
+end
+
 

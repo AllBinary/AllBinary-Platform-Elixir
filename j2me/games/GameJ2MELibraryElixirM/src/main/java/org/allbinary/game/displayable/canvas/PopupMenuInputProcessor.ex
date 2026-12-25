@@ -16,6 +16,7 @@
 defmodule PopupMenuInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicMenuInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -37,9 +38,9 @@ defmodule PopupMenuInputProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
+        JR.rput(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
         JR.put(this, :CLICK_DELAY, 120)
-        JR.put(this, :clickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :CLICK_DELAY)))
+        JR.rput(this, :clickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :CLICK_DELAY)))
         
     nil
   end
@@ -57,7 +58,7 @@ defmodule PopupMenuInputProcessor do
       _ = f
         BasicMenuInputProcessor.jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas)
         PopupMenuInputProcessor.jinitfields(this)
-        JR.put(this, :rectangle, p_rectangle)
+        JR.rput(this, :rectangle, p_rectangle)
     end)
   end
 
@@ -66,7 +67,7 @@ defmodule PopupMenuInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :rectangle, p_rectangle)
+        JR.rput(this, :rectangle, p_rectangle)
     end)
   end
 
@@ -99,7 +100,7 @@ defmodule PopupMenuInputProcessor do
             JR.lset(f, :key, 0)
             JR.lset(f, :gameKeyEvent, nil)
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
                 JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
                 if (JR.lget(f, :gameKeyEvent) != nil) do
                     JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
@@ -115,10 +116,15 @@ defmodule PopupMenuInputProcessor do
                 throw({:jreturn, -1})
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(GameInputStrings.jm_getInstance(), :PROCESS_INPUT), JR.lget(f, :e)])
             throw({:jreturn, -1})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -152,7 +158,7 @@ defmodule PopupMenuInputProcessor do
         if (l_motionGestureInput == JR.get(l_touchMotionGestureFactory, :RELEASED)) do
             l_point = JR.call(p_motionGestureEvent, :jm_getCurrentPoint, [])
             l_rectPoint = JR.call(JR.get(this, :rectangle), :jm_getPoint, [])
-            if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.call(l_rectPoint, :jm_getX, []), JR.call(l_rectPoint, :jm_getY, []), JR.add(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []), 20), JR.call(JR.get(this, :rectangle), :jm_getMaxY, []), JR.call(l_point, :jm_getX, []), JR.call(l_point, :jm_getY, [])]) do
+            if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.call(l_rectPoint, :jm_getX, []), JR.call(l_rectPoint, :jm_getY, []), JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) + 20), JR.call(JR.get(this, :rectangle), :jm_getMaxY, []), JR.call(l_point, :jm_getX, []), JR.call(l_point, :jm_getY, [])]) do
                 if JR.call(JR.get(this, :clickTimeHelper), :jm_isTimeTNT, []) do
                     l_gameCanvas = JR.call(this, :jm_getCanvas, [])
                     JR.call(l_gameCanvas, :jm_toggleMenu, [])

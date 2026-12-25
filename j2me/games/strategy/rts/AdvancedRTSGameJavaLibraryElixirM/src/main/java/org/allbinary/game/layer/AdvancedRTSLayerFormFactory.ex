@@ -16,6 +16,7 @@
 defmodule AdvancedRTSLayerFormFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RTSLayerFormFactory
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule AdvancedRTSLayerFormFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -50,33 +51,31 @@ defmodule AdvancedRTSLayerFormFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :itemArrayFactoryInterface, p_itemArrayFactoryInterface)
       RTSLayerFormFactory.jinit(this)
       jinitfields(this)
         JR.lset(f, :scrollSelectionForm, ScrollSelectionForm.jm_getNullScrollSelectionForm())
         try do
-            JR.lset(f, :items, JR.call(JR.lget(f, :itemArrayFactoryInterface), :jm_getItems, []))
-            JR.lset(f, :scrollSelectionForm, RTSScrollSelectionFormFactory.jm_getInstance(JR.lget(f, :label), JR.lget(f, :items)))
+            l_items = JR.call(p_itemArrayFactoryInterface, :jm_getItems, [])
+            JR.lset(f, :scrollSelectionForm, RTSScrollSelectionFormFactory.jm_getInstance(p_label, l_items))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
-        JR.put(this, :scrollSelectionForm, JR.lget(f, :scrollSelectionForm))
+        JR.rput(this, :scrollSelectionForm, JR.lget(f, :scrollSelectionForm))
     end)
   end
 
 
   def jm_getInstance(this, p_rtsLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsLayer, p_rtsLayer)
-        throw({:jreturn, JR.get(this, :scrollSelectionForm)})
-    end)
+    _ = this
+    JR.get(this, :scrollSelectionForm)
   end
 end
 

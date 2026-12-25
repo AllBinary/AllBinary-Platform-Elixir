@@ -2,9 +2,31 @@
 # package org.allbinary.graphics.form.item
 
 defmodule ABCustomGaugeItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: ABCustomItem
-def jstatic_NULL_GAUGE_ITEM(), do: JR.static_get(__MODULE__, :NULL_GAUGE_ITEM, fn -> ABCustomGaugeItem.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), 1, 0, JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)) end)
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_NULL_GAUGE_ITEM(), do: JR.static_get(__MODULE__, :NULL_GAUGE_ITEM, fn -> nil end)
   def jstatic_set_NULL_GAUGE_ITEM(value), do: JR.static_put(__MODULE__, :NULL_GAUGE_ITEM, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GAUGE_ITEM, fn -> jstatic_set_NULL_GAUGE_ITEM(ABCustomGaugeItem.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), 1, 0, JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE))) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -24,12 +46,7 @@ def jstatic_NULL_GAUGE_ITEM(), do: JR.static_get(__MODULE__, :NULL_GAUGE_ITEM, f
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :maxValue, p_maxValue)
-      JR.lset(f, :initialValue, p_initialValue)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ABCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ABCustomItem.jinit(this, p_label, p_backgroundBasicColor, p_foregroundBasicColor)
         ABCustomGaugeItem.jinitfields(this)
     end)
   end

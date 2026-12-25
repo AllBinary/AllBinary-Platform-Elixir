@@ -16,6 +16,7 @@
 defmodule VectorRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: VectorBaseRotationAnimation
   def jstatic_method?(_, _), do: false
 
@@ -48,7 +49,7 @@ defmodule VectorRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        VectorBaseRotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.alength(p_currentPoints))))), p_currentPoints, p_basicColor, p_animationBehavior)
+        VectorBaseRotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.int16((JR.idiv(JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)), JR.alength(p_currentPoints))))), p_currentPoints, p_basicColor, p_animationBehavior)
         VectorRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(this, :jm_getFrame, [])])
     end)

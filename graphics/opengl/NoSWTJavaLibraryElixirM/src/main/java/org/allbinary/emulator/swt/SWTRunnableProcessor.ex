@@ -16,6 +16,7 @@
 defmodule SWTRunnableProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SWTProcessor
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule SWTRunnableProcessor do
   def jparam_type(:jm_process), do: Display
   def jparam_type(_), do: nil
 
-def jstatic_instanceR(), do: JR.static_get(__MODULE__, :instanceR, fn -> SWTRunnableProcessor.jnew() end)
+def jstatic_instanceR(), do: JR.static_get(__MODULE__, :instanceR, fn -> nil end)
   def jstatic_set_instanceR(value), do: JR.static_put(__MODULE__, :instanceR, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instanceR, fn -> jstatic_set_instanceR(SWTRunnableProcessor.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -51,6 +62,7 @@ def jstatic_instanceR(), do: JR.static_get(__MODULE__, :instanceR, fn -> SWTRunn
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     SWTRunnableProcessor.jstatic_instanceR()
   end
 

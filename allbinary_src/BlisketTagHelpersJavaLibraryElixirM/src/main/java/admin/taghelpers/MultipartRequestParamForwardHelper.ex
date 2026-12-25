@@ -1,110 +1,148 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.logic.communication.http.request.RequestMapInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import tags.HelperTag
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('MultipartRequestParamForwardHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MultipartRequestParamForwardHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, pageContext}, undefined),
-    put({This, requestMapInterface}, undefined),
-    put({This, page}, undefined),
-    put({This, command}, undefined),
-    put({This, paramVector}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(ParentHelperTag, Page, Command, ParamVector, PageContext) when (is_list(Page) orelse Page =:= undefined), (is_list(Command) orelse Command =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ParentHelperTag, Page, Command, ParamVector, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :pageContext, nil)
+    JR.put(this, :requestMapInterface, nil)
+    JR.put(this, :page, nil)
+    JR.put(this, :command, nil)
+    JR.put(this, :paramVector, nil)
+    nil
+  end
 
-'$init'(This, ParentHelperTag, Page, Command, ParamVector, PageContext) when (is_list(Page) orelse Page =:= undefined), (is_list(Command) orelse Command =:= undefined) ->
-    init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, page}, Page),
-        put({This, command}, Command),
-        put({This, paramVector}, ParamVector),
-        put({This, requestMapInterface}, (fun(Target_N66251) -> (get({Target_N66251, '$class'})):getRequestMapInterface(Target_N66251, ParentHelperTag) end)('InventoryItemViewParentTagHelper':getInstance())).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-forward(This) ->
-        try
-            case (get({This, '$class'})):shouldForward(This) of
-                true ->
-                Params = (get({This, '$class'})):getParams(This),
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, page})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Params),
-                (get({get({This, pageContext}), '$class'})):forward(get({This, pageContext}), (get({StringBuffer, '$class'})):toString(StringBuffer));
-                false -> ok
+
+  def jnew(p_parentHelperTag, p_page, p_command, p_paramVector, p_pageContext) when (is_binary(p_page) or is_nil(p_page)) and (is_binary(p_command) or is_nil(p_command)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parentHelperTag, p_page, p_command, p_paramVector, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_parentHelperTag, p_page, p_command, p_paramVector, p_pageContext) when (is_binary(p_page) or is_nil(p_page)) and (is_binary(p_command) or is_nil(p_command)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :pageContext, p_pageContext)
+        JR.rput(this, :page, p_page)
+        JR.rput(this, :command, p_command)
+        JR.rput(this, :paramVector, p_paramVector)
+        JR.rput(this, :requestMapInterface, JR.call(InventoryItemViewParentTagHelper.jm_getInstance(), :jm_getRequestMapInterface, [p_parentHelperTag]))
+    end)
+  end
+
+
+  def jm_forward(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if __MODULE__.jm_shouldForward(this) do
+                l_params = __MODULE__.jm_getParams(this)
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :page)])
+                JR.call(l_stringBuffer, :jm_append, [l_params])
+                JR.call(JR.get(this, :pageContext), :jm_forward, [JR.call(l_stringBuffer, :jm_toString, [])])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "forward()", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "forward()", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getParams(This) ->
-        CommonSeps = 'CommonSeps':getInstance(),
-        AMP = get({CommonSeps, 'AMPERSAND'}),
-        QUESTION = get({CommonSeps, 'QUESTION'}),
-        EQUALS = get({CommonSeps, 'EQUALS'}),
-        HashMap = (get({get({This, requestMapInterface}), '$class'})):getRequestHashMap(get({This, requestMapInterface})),
-        StringBuffer = 'StringMaker':new(),
-        Size = (get({get({This, paramVector}), '$class'})):size(get({This, paramVector})),
-        lists:foreach(fun(Index) ->
-            Key = (get({get({This, paramVector}), '$class'})):get(get({This, paramVector}), Index),
-            Value = (get({HashMap, '$class'})):get(HashMap, Key),
-            case (Index =/= 0) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, AMP);
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, QUESTION)
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-            (get({StringBuffer, '$class'})):append(StringBuffer, EQUALS),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Value)
-        end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-shouldForward(This) ->
-        try
-        HashMap = (get({get({This, requestMapInterface}), '$class'})):getRequestHashMap(get({This, requestMapInterface})),
-        RequestCommand = (get({HashMap, '$class'})):get(HashMap, get({get({'MultipartRequestParamForwardHelper', 'GLOBALS2'}), 'ADMINCOMMAND'})),
-        case ((fun(Target_N67895) -> (get({Target_N67895, '$class'})):isEmpty(Target_N67895, get({This, command})) end)('StringValidationUtil':getInstance()) orelse (((not (fun(Target_N67944) -> (get({Target_N67944, '$class'})):isEmpty(Target_N67944, RequestCommand) end)('StringValidationUtil':getInstance())) andalso ((get({get({This, command}), '$class'})):compareTo(get({This, command}), RequestCommand) =:= 0)))) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getParams(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_AMP = JR.get(l_commonSeps, :AMPERSAND)
+        l_QUESTION = JR.get(l_commonSeps, :QUESTION)
+        l_EQUALS = JR.get(l_commonSeps, :EQUALS)
+        l_hashMap = JR.call(JR.get(this, :requestMapInterface), :jm_getRequestHashMap, [])
+        l_stringBuffer = StringMaker.jnew()
+        l_size = JR.call(JR.get(this, :paramVector), :jm_size, [])
+        (jloop_n71200 = fn jloop_n71200, l_index ->
+          if (l_index < l_size) do
+            l_key = JR.call(JR.get(this, :paramVector), :jm_get, [l_index])
+            l_value = JR.call(l_hashMap, :jm_get, [l_key])
+            if (l_index != 0) do
+                JR.call(l_stringBuffer, :jm_append, [l_AMP])
+            else
+                JR.call(l_stringBuffer, :jm_append, [l_QUESTION])
+            end
+            JR.call(l_stringBuffer, :jm_append, [l_key])
+            JR.call(l_stringBuffer, :jm_append, [l_EQUALS])
+            JR.call(l_stringBuffer, :jm_append, [l_value])
+            jloop_n71200.(jloop_n71200, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71200.(jloop_n71200, 0))
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_shouldForward(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(JR.get(this, :requestMapInterface), :jm_getRequestHashMap, [])
+        l_requestCommand = JR.call(l_hashMap, :jm_get, [GLOBALS2.jstatic_ADMINCOMMAND()])
+        if (JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :command)]) || ((!JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_requestCommand]) && (JR.call(JR.get(this, :command), :jm_compareTo, [l_requestCommand]) == 0)))) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

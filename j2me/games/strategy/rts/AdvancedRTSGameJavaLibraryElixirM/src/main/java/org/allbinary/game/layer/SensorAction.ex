@@ -16,6 +16,7 @@
 defmodule SensorAction do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -47,10 +48,9 @@ defmodule SensorAction do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
+        JR.rput(this, :name, p_name)
     end)
   end
 end

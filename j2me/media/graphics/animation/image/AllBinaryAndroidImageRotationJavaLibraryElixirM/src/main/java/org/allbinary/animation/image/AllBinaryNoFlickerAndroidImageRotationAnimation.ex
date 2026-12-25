@@ -1,130 +1,206 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import android.graphics.Matrix
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.animation.AnimationBehavior
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.media.image.AndroidImageUtil
-% import org.allbinary.media.image.ImageCopyUtil
-% import org.allbinary.media.image.ImageModifierUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('AllBinaryNoFlickerAndroidImageRotationAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AllBinaryNoFlickerAndroidImageRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ImageBaseRotationAnimation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ImageBaseRotationAnimation
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
-    put({This, androidImageUtil}, 'AndroidImageUtil':getInstance()),
-    put({This, matrix}, 'Matrix':new()),
-    put({This, halfWidth}, 0),
-    put({This, halfHeight}, 0),
-    put({This, increment}, 0),
-    put({This, originalImage}, undefined),
-    put({This, twoImages}, array:new(2, {default, undefined})),
-    put({This, imageToShow}, undefined),
-    put({This, bufferedImageIndex}, 0),
-    ok.
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(:jm_changeBasicColor), do: BasicColor
+  def jparam_type(_), do: nil
 
 
-new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageModifierUtil, nil)
+    JR.put(this, :androidImageUtil, nil)
+    JR.put(this, :matrix, nil)
+    JR.put(this, :halfWidth, 0)
+    JR.put(this, :halfHeight, 0)
+    JR.put(this, :increment, 0)
+    JR.put(this, :originalImage, nil)
+    JR.put(this, :twoImages, nil)
+    JR.put(this, :imageToShow, nil)
+    JR.put(this, :bufferedImageIndex, 0)
+    nil
+  end
 
-'$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
-        'ImageBaseRotationAnimation':'$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior),
-        init_fields(This),
-        put({This, originalImage}, OriginalImage),
-        put({This, halfWidth}, (((get({Image, '$class'})):getWidth(Image) bsr 1))),
-        put({This, halfHeight}, (((get({Image, '$class'})):getHeight(Image) bsr 1))),
-        put({This, increment}, trunc(((fun(Target_N66432) -> (get({Target_N66432, '$class'})):getAngleIncrement(Target_N66432) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})))))),
-        put({This, imageToShow}, Image),
-        put({This, twoImages}, array:set(0, Image, get({This, twoImages}))),
-        put({This, twoImages}, array:set(1, (fun(Target_N66561) -> (get({Target_N66561, '$class'})):createImage(Target_N66561, Image) end)('ImageCopyUtil':getInstance()), get({This, twoImages}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :imageModifierUtil, ImageModifierUtil.jm_getInstanceOrCreate())
+        JR.rput(this, :androidImageUtil, AndroidImageUtil.jm_getInstance())
+        JR.rput(this, :matrix, Matrix.jnew())
+        
+        
+        
+        
+        JR.rput(this, :twoImages, JR.anew(2, nil))
+        
+        
+    nil
+  end
 
-setBasicColorP(This, BasicColor) ->
-        put({local, changed}, false),
-        case (((get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N66807) -> (get({Target_N66807, '$class'})):intValue(Target_N66807) end)((get({This, '$class'})):getBasicColorP(This)) =/= (get({BasicColor, '$class'})):intValue(BasicColor))) of
-            true ->
-            (get({get({This, imageModifierUtil}), '$class'})):setColor(get({This, imageModifierUtil}), get({This, originalImage}), get({This, imageToShow}), 0, BasicColor),
-            put({local, changed}, true);
-            false -> ok
-        end,
-        'ImageBaseRotationAnimation':setBasicColorP(This, BasicColor),
-        case get({local, changed}) of
-            true ->
-            (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), 0.0, float(get({This, halfWidth})), float(get({This, halfHeight}))),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
 
-changeBasicColor(This, BasicColor) ->
-        (get({This, '$class'})):setBasicColorP(This, BasicColor).
+  def jnew(p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior)
+    this
+  end
 
-setAlpha(This, Alpha) when is_integer(Alpha) ->
-        put({local, changed}, false),
-        case (get({This, alphaP}) =/= Alpha) of
-            true ->
-            put({local, changed}, true);
-            false -> ok
-        end,
-        'ImageBaseRotationAnimation':setAlpha(This, Alpha),
-        (get({get({This, imageModifierUtil}), '$class'})):setAlpha(get({This, imageModifierUtil}), get({This, originalImage}), get({This, imageToShow}), 0, get({This, alphaP})),
-        case get({local, changed}) of
-            true ->
-            (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), 0.0, float(get({This, halfWidth})), float(get({This, halfHeight}))),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
+  def jinit(this, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ImageBaseRotationAnimation.jinit(this, p_image, p_angleInfo, p_totalAngle, p_animationBehavior)
+        AllBinaryNoFlickerAndroidImageRotationAnimation.jinitfields(this)
+        JR.rput(this, :originalImage, p_originalImage)
+        JR.put(this, :halfWidth, (Bitwise.bsr(JR.call(p_image, :jm_getWidth, []), 1)))
+        JR.put(this, :halfHeight, (Bitwise.bsr(JR.call(p_image, :jm_getHeight, []), 1)))
+        JR.put(this, :increment, (JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, [])))
+        JR.rput(this, :imageToShow, p_image)
+        JR.aset(JR.get(this, :twoImages), 0, p_image)
+        JR.aset(JR.get(this, :twoImages), 1, JR.call(ImageCopyUtil.jm_getInstance(), :jm_createImage, [p_image]))
+    end)
+  end
 
-nextRotation(This) ->
-        'ImageBaseRotationAnimation':nextRotation(This),
-        (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), float(get({This, increment})), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This).
 
-previousRotation(This) ->
-        'ImageBaseRotationAnimation':previousRotation(This),
-        (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), float((-get({This, increment}))), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This).
+  def jm_setBasicColorP(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :changed, false)
+        if ((JR.call(this, :jm_getBasicColorP, []) == nil) || (JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, []) != JR.call(p_basicColor, :jm_intValue, []))) do
+            JR.call(JR.get(this, :imageModifierUtil), :jm_setColor, [JR.get(this, :originalImage), JR.get(this, :imageToShow), 0, p_basicColor])
+            JR.lset(f, :changed, true)
+        end
+        JR.scall(ImageBaseRotationAnimation, :jm_setBasicColorP, [this, p_basicColor])
+        if JR.lget(f, :changed) do
+            JR.call(JR.get(this, :matrix), :jm_setRotate, [0.0, JR.i2f(JR.get(this, :halfWidth)), JR.i2f(JR.get(this, :halfHeight))])
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
 
-updateImage(This) ->
-        (get({get({This, androidImageUtil}), '$class'})):rotate(get({This, androidImageUtil}), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), get({This, originalImage}), get({This, matrix}), get({get({This, imageModifierUtil}), paint})),
-        (get({This, '$class'})):swap(This).
 
-setFrame(This, Index) when is_integer(Index) ->
-        CurrentFrame = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
-        (get({get({This, circularIndexUtil}), '$class'})):setIndex(get({This, circularIndexUtil}), Index),
-        NewFrame = (get({get({This, circularIndexUtil}), '$class'})):getIndex(get({This, circularIndexUtil})),
-        (get({get({This, angleInfo}), '$class'})):adjustAngle(get({This, angleInfo}), NewFrame),
-        (get({get({This, matrix}), '$class'})):setRotate(get({This, matrix}), (float(((NewFrame - CurrentFrame))) * float(get({This, increment}))), float(get({This, halfWidth})), float(get({This, halfHeight}))),
-        (get({This, '$class'})):updateImage(This).
+  def jm_changeBasicColor(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setBasicColorP, [p_basicColor])
+    end)
+  end
 
-swap(This) ->
-        put({This, imageToShow}, array:get(get({This, bufferedImageIndex}), get({This, twoImages}))),
-        case (get({This, bufferedImageIndex}) =:= 0) of
-            true ->
-            put({This, bufferedImageIndex}, 1);
-            false ->
-            put({This, bufferedImageIndex}, 0)
-        end.
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, imageToShow}), X, Y, get({This, anchor})).
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :changed, false)
+        if (JR.get(this, :alphaP) != p_alpha) do
+            JR.lset(f, :changed, true)
+        end
+        JR.scall(ImageBaseRotationAnimation, :jm_setAlpha, [this, p_alpha])
+        JR.call(JR.get(this, :imageModifierUtil), :jm_setAlpha, [JR.get(this, :originalImage), JR.get(this, :imageToShow), 0, JR.get(this, :alphaP)])
+        if JR.lget(f, :changed) do
+            JR.call(JR.get(this, :matrix), :jm_setRotate, [0.0, JR.i2f(JR.get(this, :halfWidth)), JR.i2f(JR.get(this, :halfHeight))])
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
+
+  def jm_setAlpha(this, a1), do: JR.scall(ImageBaseRotationAnimation, :jm_setAlpha, [this, a1])
+
+
+  def jm_nextRotation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(ImageBaseRotationAnimation, :jm_nextRotation, [this])
+        JR.call(JR.get(this, :matrix), :jm_setRotate, [(JR.get(this, :increment) * 1.0), JR.i2f(JR.get(this, :halfWidth)), JR.i2f(JR.get(this, :halfHeight))])
+        __MODULE__.jm_updateImage(this)
+    end)
+  end
+
+
+  def jm_previousRotation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(ImageBaseRotationAnimation, :jm_previousRotation, [this])
+        JR.call(JR.get(this, :matrix), :jm_setRotate, [JR.i2f(JR.int32(-JR.get(this, :increment))), JR.i2f(JR.get(this, :halfWidth)), JR.i2f(JR.get(this, :halfHeight))])
+        __MODULE__.jm_updateImage(this)
+    end)
+  end
+
+
+  def jm_updateImage(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :androidImageUtil), :jm_rotate, [JR.aget(JR.get(this, :twoImages), JR.get(this, :bufferedImageIndex)), JR.get(this, :originalImage), JR.get(this, :matrix), JR.get(JR.get(this, :imageModifierUtil), :paint)])
+        JR.call(this, :jm_swap, [])
+    end)
+  end
+
+
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_currentFrame = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
+        JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [p_index])
+        l_newFrame = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
+        JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [l_newFrame])
+        JR.call(JR.get(this, :matrix), :jm_setRotate, [(JR.i2f((JR.int32(l_newFrame - l_currentFrame))) * (JR.get(this, :increment) * 1.0)), JR.i2f(JR.get(this, :halfWidth)), JR.i2f(JR.get(this, :halfHeight))])
+        __MODULE__.jm_updateImage(this)
+    end)
+  end
+
+  def jm_setFrame(this, a1), do: JR.scall(ImageBaseRotationAnimation, :jm_setFrame, [this, a1])
+
+
+  def jm_swap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageToShow, JR.aget(JR.get(this, :twoImages), JR.get(this, :bufferedImageIndex)))
+        if (JR.get(this, :bufferedImageIndex) == 0) do
+            JR.put(this, :bufferedImageIndex, 1)
+        else
+            JR.put(this, :bufferedImageIndex, 0)
+        end
+    end)
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_graphics, :jm_drawImage, [JR.get(this, :imageToShow), p_x, p_y, JR.get(this, :anchor)])
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageBaseRotationAnimation, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

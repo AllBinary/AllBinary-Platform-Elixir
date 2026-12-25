@@ -1,88 +1,247 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.robot
-% import java.awt
-% import java.awt.image.BufferedImage
-% import javax.help.HelpSet
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
 
--module('InputRobotInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule InputRobotInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_createScreenCapture), do: J.Rectangle
+  def jparam_type(:jm_delay), do: J.Integer
+  def jparam_type(:jm_keyPress), do: J.Integer
+  def jparam_type(:jm_keyRelease), do: J.Integer
+  def jparam_type(:jm_mousePress), do: J.Integer
+  def jparam_type(:jm_mouseRelease), do: J.Integer
+  def jparam_type(:jm_mouseWheel), do: J.Integer
+  def jparam_type(:jm_setAutoDelay), do: J.Integer
+  def jparam_type(:jm_mouseMove), do: J.Point
+  def jparam_type(:jm_mouseMoveToTarget), do: J.Rectangle
+  def jparam_type(_), do: nil
 
 
-getName(This) ->
-    erlang:error({abstract_method, getName}).
 
-getHelpSet(This) ->
-    erlang:error({abstract_method, getHelpSet}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getName")})
+    end)
+  end
 
-createScreenCapture(This, ScreenRect) ->
-    erlang:error({abstract_method, createScreenCapture}).
 
-delay(This, Ms) ->
-    erlang:error({abstract_method, delay}).
+  def jm_getHelpSet(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getHelpSet")})
+    end)
+  end
 
-getAutoDelay(This) ->
-    erlang:error({abstract_method, getAutoDelay}).
 
-getPixelColor(This, X, Y) ->
-    erlang:error({abstract_method, getPixelColor}).
+  def jm_createScreenCapture(this, p_screenRect) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "createScreenCapture")})
+    end)
+  end
 
-isAutoWaitForIdle(This) ->
-    erlang:error({abstract_method, isAutoWaitForIdle}).
 
-keyPress(This, Keycode) ->
-    erlang:error({abstract_method, keyPress}).
+  def jm_delay(this, p_ms) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "delay")})
+    end)
+  end
 
-keyRelease(This, Keycode) ->
-    erlang:error({abstract_method, keyRelease}).
 
-getMousePoint(This) ->
-    erlang:error({abstract_method, getMousePoint}).
+  def jm_getAutoDelay(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAutoDelay")})
+    end)
+  end
 
-mouseMove(This, X, Y) ->
-    erlang:error({abstract_method, mouseMove}).
 
-mousePress(This, Buttons) ->
-    erlang:error({abstract_method, mousePress}).
+  def jm_getPixelColor(this, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPixelColor")})
+    end)
+  end
 
-mouseRelease(This, Buttons) ->
-    erlang:error({abstract_method, mouseRelease}).
 
-mouseWheel(This, WheelAmt) ->
-    erlang:error({abstract_method, mouseWheel}).
+  def jm_isAutoWaitForIdle(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isAutoWaitForIdle")})
+    end)
+  end
 
-setAutoDelay(This, Ms) ->
-    erlang:error({abstract_method, setAutoDelay}).
 
-setAutoWaitForIdle(This, IsOn) when is_boolean(IsOn) ->
-    erlang:error({abstract_method, setAutoWaitForIdle}).
+  def jm_keyPress(this, p_keycode) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "keyPress")})
+    end)
+  end
 
-toString(This) ->
-    erlang:error({abstract_method, toString}).
 
-waitForIdle(This) ->
-    erlang:error({abstract_method, waitForIdle}).
+  def jm_keyRelease(this, p_keycode) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "keyRelease")})
+    end)
+  end
 
-mouseMove(This, Point) ->
-    erlang:error({abstract_method, mouseMove}).
 
-% throws Exception
-mouseMoveToTarget(This, Rectangle) ->
-    erlang:error({abstract_method, mouseMoveToTarget}).
+  def jm_getMousePoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getMousePoint")})
+    end)
+  end
 
-% throws Exception
-mouseMoveToTarget(This, Rectangle, X, Y) ->
-    erlang:error({abstract_method, mouseMoveToTarget}).
+
+  def jm_mouseMove(this, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseMove")})
+    end)
+  end
+
+
+  def jm_mousePress(this, p_buttons) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mousePress")})
+    end)
+  end
+
+
+  def jm_mouseRelease(this, p_buttons) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseRelease")})
+    end)
+  end
+
+
+  def jm_mouseWheel(this, p_wheelAmt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseWheel")})
+    end)
+  end
+
+
+  def jm_setAutoDelay(this, p_ms) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setAutoDelay")})
+    end)
+  end
+
+
+  def jm_setAutoWaitForIdle(this, p_isOn) when is_boolean(p_isOn) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setAutoWaitForIdle")})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toString")})
+    end)
+  end
+
+
+  def jm_waitForIdle(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "waitForIdle")})
+    end)
+  end
+
+
+  def jm_mouseMove(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseMove")})
+    end)
+  end
+
+
+  def jm_mouseMoveToTarget(this, p_rectangle) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseMoveToTarget")})
+    end)
+  end
+
+
+  def jm_mouseMoveToTarget(this, p_rectangle, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseMoveToTarget")})
+    end)
+  end
+end
+
 

@@ -14,17 +14,40 @@
 # package org.allbinary.game.ag.ai.scroller
 
 defmodule TimedFireAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
-def jstatic_TIME(), do: JR.static_get(__MODULE__, :TIME, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1]) end)
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+def jstatic_TIME(), do: JR.static_get(__MODULE__, :TIME, fn -> nil end)
   def jstatic_set_TIME(value), do: JR.static_put(__MODULE__, :TIME, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :TIME, fn -> jstatic_set_TIME(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :maxFireDelayTimeHelper, nil)
+    JR.put(this, :delay, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :maxFireDelayTimeHelper, nil)
-    JR.put(this, :delay, 0)
-        JR.put(this, :maxFireDelayTimeHelper, TimeDelayHelper.jnew(0))
+        JR.rput(this, :maxFireDelayTimeHelper, TimeDelayHelper.jnew(0))
         
     nil
   end
@@ -40,12 +63,9 @@ def jstatic_TIME(), do: JR.static_get(__MODULE__, :TIME, fn -> JR.call(SmallInte
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :delay, p_delay)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         TimedFireAI.jinitfields(this)
-        JR.put(this, :delay, JR.lget(f, :delay))
+        JR.put(this, :delay, p_delay)
     end)
   end
 
@@ -53,13 +73,11 @@ def jstatic_TIME(), do: JR.static_get(__MODULE__, :TIME, fn -> JR.call(SmallInte
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.lset(f, :timeFiredInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        if (JR.call(JR.get(this, :maxFireDelayTimeHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) && ((JR.call(JR.lget(f, :timeFiredInterface), :jm_getLastFireTime, []) + JR.get(JR.get(this, :maxFireDelayTimeHelper), :delay)) < JR.call(JR.get(this, :maxFireDelayTimeHelper), :jm_getStartTime, []))) do
-            BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM1())
-            JR.put(JR.get(this, :maxFireDelayTimeHelper), :delay, JR.get(this, :delay))
+      _ = nil
+        l_timeFiredInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        if (JR.call(JR.get(this, :maxFireDelayTimeHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) && (JR.add(JR.call(l_timeFiredInterface, :jm_getLastFireTime, []), JR.get(JR.get(this, :maxFireDelayTimeHelper), :delay)) < JR.call(JR.get(this, :maxFireDelayTimeHelper), :jm_getStartTime, []))) do
+            JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM1()])
+            JR.rput(JR.get(this, :maxFireDelayTimeHelper), :delay, JR.get(this, :delay))
         end
     end)
   end

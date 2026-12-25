@@ -1,59 +1,82 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.workflow
-% import java.util.HashMap
-% import javax.servlet.ServletConfig
-% import javax.servlet.ServletContext
-% import javax.servlet.ServletRequest
-% import javax.servlet.ServletResponse
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.data.tables.workflow.WorkFlowEntityFactory
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.system.security.licensing.LicensingException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
--module('RequestWorkFlowFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RequestWorkFlowFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 4), do: true
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception, LicensingException
-getInstance(Request, Response, ServletConfig, ServletContext) ->
-        HttpRequest = Request,
-        RequestCommand = (get({HttpRequest, '$class'})):getPathInfo(HttpRequest),
-        Index = allbinary_java:index_of(RequestCommand, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        StoreName = string:slice(RequestCommand, 0, (Index) - (0)),
-        RequestName = string:slice(RequestCommand, Index, (string:length(RequestCommand)) - (Index)),
-        (fun(Target_N66206) -> (get({Target_N66206, '$class'})):get(Target_N66206, RequestName, StoreName) end)((fun(Target_N66213) -> (get({Target_N66213, '$class'})):create2(Target_N66213) end)('WorkFlowEntityFactory':getInstance())).
 
-% throws Exception, LicensingException
-getInstance(HashMap, PageContext) ->
-        WorkFlowName = (fun(Target_N66404) -> (get({Target_N66404, '$class'})):getParameter(Target_N66404, get({'WorkFlowData':getInstance(), 'NAME'})) end)((get({PageContext, '$class'})):getRequest(PageContext)),
-        WeblisketSession = 'WeblisketSession':new(HashMap, PageContext),
-        StoreName = (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession),
-        (fun(Target_N66584) -> (get({Target_N66584, '$class'})):get(Target_N66584, WorkFlowName, StoreName) end)((fun(Target_N66591) -> (get({Target_N66591, '$class'})):create2(Target_N66591) end)('WorkFlowEntityFactory':getInstance())).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(p_request, p_response, p_servletConfig, p_servletContext) do
+    JR.method(fn ->
+      _ = nil
+        l_httpRequest = p_request
+        l_requestCommand = JR.call(l_httpRequest, :jm_getPathInfo, [])
+        l_index = JR.index_of(l_requestCommand, JR.get(AbPathData.jm_getInstance(), :SEPARATOR))
+        l_storeName = JR.substring(l_requestCommand, 0, l_index)
+        l_requestName = JR.substring(l_requestCommand, l_index, JR.string_length(l_requestCommand))
+        throw({:jreturn, JR.call(JR.call(WorkFlowEntityFactory.jm_getInstance(), :jm_create2, []), :jm_get, [l_requestName, l_storeName])})
+    end)
+  end
+
+
+  def jm_getInstance(p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      _ = nil
+        l_workFlowName = JR.call(JR.call(p_pageContext, :jm_getRequest, []), :jm_getParameter, [JR.get(WorkFlowData.jm_getInstance(), :NAME)])
+        l_weblisketSession = WeblisketSession.jnew(p_hashMap, p_pageContext)
+        l_storeName = JR.call(l_weblisketSession, :jm_getStoreName, [])
+        throw({:jreturn, JR.call(JR.call(WorkFlowEntityFactory.jm_getInstance(), :jm_create2, []), :jm_get, [l_workFlowName, l_storeName])})
+    end)
+  end
+end
+
 

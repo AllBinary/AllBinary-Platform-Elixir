@@ -14,9 +14,23 @@
 # package org.allbinary.input.accelerometer
 
 defmodule AccelerometerSensorFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_init, 0), do: true
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 def jstatic_allBinaryAccelerometerSensor(), do: JR.static_get(__MODULE__, :allBinaryAccelerometerSensor, fn -> nil end)
   def jstatic_set_allBinaryAccelerometerSensor(value), do: JR.static_put(__MODULE__, :allBinaryAccelerometerSensor, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,17 +53,16 @@ def jstatic_allBinaryAccelerometerSensor(), do: JR.static_get(__MODULE__, :allBi
 
   def jm_init() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :features, Features.jm_getInstance())
-        JR.lset(f, :sensorFeatureFactory, SensorFeatureFactory.jm_getInstance())
-        if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :sensorFeatureFactory), :ORIENTATION_SENSORS)]) do
+      _ = nil
+        l_features = Features.jm_getInstance()
+        l_sensorFeatureFactory = SensorFeatureFactory.jm_getInstance()
+        if JR.call(l_features, :jm_isFeature, [JR.get(l_sensorFeatureFactory, :ORIENTATION_SENSORS)]) do
             throw({:jexception, JR.exception("Exception", "No Orientation Sensors")})
         else
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :sensorFeatureFactory), :SIMULATED_ORIENTATION_SENSORS)]) do
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_sensorFeatureFactory, :SIMULATED_ORIENTATION_SENSORS)]) do
             throw({:jexception, JR.exception("Exception", "No Simulation Sensors")})
         else
-            if JR.call(JR.lget(f, :features), :jm_isFeature, [JR.get(JR.lget(f, :sensorFeatureFactory), :NO_ORIENTATION)]) do
+            if JR.call(l_features, :jm_isFeature, [JR.get(l_sensorFeatureFactory, :NO_ORIENTATION)]) do
             AccelerometerSensorFactory.jstatic_set_allBinaryAccelerometerSensor(NoAccelerometerSensor.jnew())
         else
             throw({:jexception, JR.exception("Exception", "Not Such SensorFeature")})
@@ -61,11 +74,7 @@ def jstatic_allBinaryAccelerometerSensor(), do: JR.static_get(__MODULE__, :allBi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, AccelerometerSensorFactory.jstatic_allBinaryAccelerometerSensor()})
-    end)
+    AccelerometerSensorFactory.jstatic_allBinaryAccelerometerSensor()
   end
 end
 

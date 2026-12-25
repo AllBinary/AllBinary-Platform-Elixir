@@ -16,6 +16,7 @@
 defmodule PickupLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [PickedUpLayerInterface, PickupableInterface]
   def jstatic_method?(_, _), do: false
@@ -38,9 +39,9 @@ defmodule PickupLayer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :pickedUpLayerInterfaceFactoryInterface, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())
+        JR.rput(this, :pickedUpLayerInterfaceFactoryInterface, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())
         
-        JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.rput(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
     nil
   end
 
@@ -69,8 +70,8 @@ defmodule PickupLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
-        JR.put(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :pickedUpLayerInterfaceFactoryInterface, p_pickedUpLayerInterfaceFactoryInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
         JR.call(this, :jm_setDestroyed, [false])
     end)
   end

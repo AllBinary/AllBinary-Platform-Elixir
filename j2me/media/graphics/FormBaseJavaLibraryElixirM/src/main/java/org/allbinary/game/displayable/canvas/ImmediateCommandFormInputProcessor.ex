@@ -16,6 +16,7 @@
 defmodule ImmediateCommandFormInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CommandFormInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -37,7 +38,7 @@ defmodule ImmediateCommandFormInputProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :timeHelper, TimeDelayHelper.jnew(25))
+        JR.rput(this, :timeHelper, TimeDelayHelper.jnew(25))
         
     nil
   end
@@ -55,7 +56,7 @@ defmodule ImmediateCommandFormInputProcessor do
       _ = f
         CommandFormInputProcessor.jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCommandCanvas, p_form)
         ImmediateCommandFormInputProcessor.jinitfields(this)
-        JR.put(this, :gameCommandCanvas, p_gameCommandCanvas)
+        JR.rput(this, :gameCommandCanvas, p_gameCommandCanvas)
     end)
   end
 
@@ -72,9 +73,14 @@ defmodule ImmediateCommandFormInputProcessor do
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :ON_PRESS_GAME_KEY), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -92,9 +98,14 @@ defmodule ImmediateCommandFormInputProcessor do
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :ON_DOWN_GAME_KEY), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -112,9 +123,14 @@ defmodule ImmediateCommandFormInputProcessor do
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :ON_UP_GAME_KEY), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -132,9 +148,14 @@ defmodule ImmediateCommandFormInputProcessor do
                 JR.call(JR.get(JR.get(this, :gameCommandCanvas), :repaintBehavior), :jm_onChangeRepaint, [JR.call(this, :jm_getCanvas, [])])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "onMotionGestureEvent", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

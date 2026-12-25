@@ -1,93 +1,154 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.staticpages
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.init.db.StaticPagesDbInitInfo
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.control.search.SearchData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.staticpages
 
--module('StaticPagesEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements StaticPagesEntityInterface
+defmodule StaticPagesEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [StaticPagesEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, 'TABLENAME'}, "staticpages"),
-    ok.
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(:jm_delete), do: String
+  def jparam_type(:jm_update), do: J.HashMap
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :TABLENAME, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'StaticPagesDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, 'TABLENAME'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        JR.rput(this, :TABLENAME, "staticpages")
+    nil
+  end
 
-insert(This, Values) ->
-        try
-            'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'StaticPagesEntity', 'INSERT'}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, StaticPagesDbInitInfo.jnew())
+        StaticPagesEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :TABLENAME)])
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(this, :INSERT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'StaticPagesEntity', 'INSERT'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getFile(This, Store, Keywords) when (is_list(Store) orelse Store =:= undefined), (is_list(Keywords) orelse Keywords =:= undefined) ->
-        WhereHashMap = (fun(Target_N66794) -> (get({Target_N66794, '$class'})):createHashMap(Target_N66794) end)('StdUtil':getInstance()),
-        (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'StoreFrontData':getInstance(), 'NAME'}), Store),
-        (get({WhereHashMap, '$class'})):put(WhereHashMap, get({get({This, basicItemData}), 'KEYWORDS'}), Keywords),
-        File = 'AbSqlBean':getField(This, WhereHashMap, get({'SearchData', 'PAGE'})),
-        File.
 
-delete(This, Keywords) when (is_list(Keywords) orelse Keywords =:= undefined) ->
-        'AbSqlBean':deleteWhere(This, get({get({This, basicItemData}), 'KEYWORDS'}), Keywords).
+  def jm_getFile(this, p_store, p_keywords) when (is_binary(p_store) or is_nil(p_store)) and (is_binary(p_keywords) or is_nil(p_keywords)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_whereHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_whereHashMap, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_store])
+        JR.call(l_whereHashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :KEYWORDS), p_keywords])
+        l_file = JR.scall(AbSqlBean, :jm_getField, [this, l_whereHashMap, SearchData.jstatic_PAGE()])
+        throw({:jreturn, l_file})
+    end)
+  end
 
-dropTable(This) ->
-        ReturnStr = 'AbSqlBean':dropTable(This),
-        ReturnStr.
+  def jm_getFile(this, a1, a2), do: JR.scall(AbSqlBean, :jm_getFile, [this, a1, a2])
 
-update(This, UpdatedValues) ->
-        'AbSqlBean':updateWhere(This, get({get({This, basicItemData}), 'KEYWORDS'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({get({This, basicItemData}), 'KEYWORDS'})), UpdatedValues).
 
-createTableStatement(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N67431) -> (get({Target_N67431, '$class'})):append(Target_N67431, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N67438) -> (get({Target_N67438, '$class'})):append(Target_N67438, get({get({This, basicItemData}), 'KEYWORDS'})) end)((fun(Target_N67445) -> (get({Target_N67445, '$class'})):append(Target_N67445, get({'CommonSeps':getInstance(), 'COMMA_SEP'})) end)((fun(Target_N67452) -> (get({Target_N67452, '$class'})):append(Target_N67452, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N67459) -> (get({Target_N67459, '$class'})):append(Target_N67459, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N67466) -> (get({Target_N67466, '$class'})):append(Target_N67466, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67473) -> (get({Target_N67473, '$class'})):append(Target_N67473, get({'SearchData', 'PAGE'})) end)((fun(Target_N67480) -> (get({Target_N67480, '$class'})):append(Target_N67480, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67487) -> (get({Target_N67487, '$class'})):append(Target_N67487, get({get({This, basicItemData}), 'KEYWORDS'})) end)((fun(Target_N67494) -> (get({Target_N67494, '$class'})):append(Target_N67494, get({get({This, sqlTypeStrings}), 'SIXTY_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N67501) -> (get({Target_N67501, '$class'})):append(Target_N67501, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N67508) -> (get({Target_N67508, '$class'})):append(Target_N67508, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N67515) -> (get({Target_N67515, '$class'})):append(Target_N67515, get({This, 'TABLENAME'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_delete(this, p_keywords) when (is_binary(p_keywords) or is_nil(p_keywords)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_deleteWhere, [this, JR.get(JR.get(this, :basicItemData), :KEYWORDS), p_keywords])
+    end)
+  end
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
+  def jm_delete(this, a1), do: JR.scall(AbSqlBean, :jm_delete, [this, a1])
+
+
+  def jm_dropTable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_returnStr = JR.scall(AbSqlBean, :jm_dropTable, [this])
+        throw({:jreturn, l_returnStr})
+    end)
+  end
+
+
+  def jm_update(this, p_updatedValues) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_updateWhere, [this, JR.get(JR.get(this, :basicItemData), :KEYWORDS), JR.call(p_updatedValues, :jm_get, [JR.get(JR.get(this, :basicItemData), :KEYWORDS)]), p_updatedValues])
+    end)
+  end
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.get(this, :TABLENAME)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)]), :jm_append, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :SIXTY_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :basicItemData), :KEYWORDS)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [SearchData.jstatic_PAGE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)]), :jm_append, [JR.get(JR.get(this, :basicItemData), :KEYWORDS)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+end
+
 

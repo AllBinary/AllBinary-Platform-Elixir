@@ -1,33 +1,67 @@
-% Generated Code Do Not Modify
-% package org.allbinary
-% import org.allbinary.game.testgamedemo.R
+# Generated Code Do Not Modify
+# package org.allbinary
 
--module('AndroidResources').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AndroidResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'AndroidResources':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, drawable}, 'drawable':new()),
-    put({This, id}, 'id':new()),
-    put({This, layout}, 'layout':new()),
-    put({This, raw}, 'raw':new()),
-    put({This, string}, 'string':new()),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AndroidResources.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :drawable, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :layout, nil)
+    JR.put(this, :raw, nil)
+    JR.put(this, :string, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :drawable, drawable.jnew())
+        JR.rput(this, :id, id.jnew())
+        JR.rput(this, :layout, layout.jnew())
+        JR.rput(this, :raw, raw.jnew())
+        JR.rput(this, :string, string.jnew())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'AndroidResources', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    AndroidResources.jstatic_instance()
+  end
+end
+
 

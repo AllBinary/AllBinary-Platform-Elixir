@@ -17,6 +17,7 @@
 defmodule AbFileSystem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(:jm_main, 1), do: true
@@ -29,8 +30,18 @@ defmodule AbFileSystem do
   def jparam_type(:jm_close), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSystem.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AbFileSystem.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -43,8 +54,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
     nil
   end
 
@@ -61,6 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     AbFileSystem.jstatic_instance()
   end
 
@@ -119,9 +131,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
                 throw({:jreturn, JR.from_chars(p_bytes, 0, l_size)})
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "readAsString", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         after
             JR.call(this, :jm_close, [JR.lget(f, :closeable)])
         end
@@ -142,10 +159,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
             end
             throw({:jreturn, true})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CLOSE), JR.lget(f, :e)])
             throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -153,6 +175,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AbFileSys
 
   def jm_main(p_args) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_isDirectory = JR.call(AbFileSystem.jm_getInstance(), :jm_isDirectory, ["c:"])
         IO.puts(JR.str("isDirectory: " <> JR.str(l_isDirectory)))

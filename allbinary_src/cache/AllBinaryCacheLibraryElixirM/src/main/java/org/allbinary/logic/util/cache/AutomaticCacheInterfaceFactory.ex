@@ -14,7 +14,20 @@
 # package org.allbinary.logic.util.cache
 
 defmodule AutomaticCacheInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 3), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -43,12 +56,8 @@ defmodule AutomaticCacheInterfaceFactory do
 
   def jm_getInstance(p_cacheableInterfaceFactoryInterface, p_cacheType, p_cachePolicy) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cacheableInterfaceFactoryInterface, p_cacheableInterfaceFactoryInterface)
-      JR.lset(f, :cacheType, p_cacheType)
-      JR.lset(f, :cachePolicy, p_cachePolicy)
-        throw({:jexception, JR.exception("Exception", "No such " <> JR.call(JR.lget(f, :cacheType), :jm_toString, []))})
+      _ = nil
+        throw({:jexception, JR.exception("Exception", "No such " <> JR.str(JR.call(p_cacheType, :jm_toString, [])))})
     end)
   end
 end

@@ -1,134 +1,203 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.animation.AnimationBehavior
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.media.image.ImageCopyUtil
-% import org.allbinary.media.image.ImageModifierUtil
-% import org.allbinary.media.image.ImageRotationUtil
-% import org.microemu.device.playn.PlaynMutableImage
-% import playn.core.Canvas
-% import playn.core.ImageImpl
-% import playn.core.PlayN
-% import playn.html.HtmlGraphics
-% import playn.html.HtmlImage
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('AllBinaryHTMLImageRotationAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AllBinaryHTMLImageRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ImageBaseRotationAnimation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ImageBaseRotationAnimation
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, imageRotationUtil}, 'ImageRotationUtil':getInstance()),
-    put({This, imageModifierUtil}, 'ImageModifierUtil':getInstanceOrCreate()),
-    put({This, originalImage}, undefined),
-    put({This, twoImages}, array:new(2, {default, undefined})),
-    put({This, canvasSurfaceArray}, array:new(2, {default, undefined})),
-    put({This, imageToShow}, undefined),
-    put({This, bufferedImageIndex}, 0),
-    put({This, alphaProcessor}, 'AlphaBaseProcessor':getInstance()),
-    ok.
+  def jparam_type(:jm_getCanvasSurface), do: MidpImage
+  def jparam_type(:jm_setBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
 
 
-new(OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageRotationUtil, nil)
+    JR.put(this, :imageModifierUtil, nil)
+    JR.put(this, :originalImage, nil)
+    JR.put(this, :twoImages, nil)
+    JR.put(this, :canvasSurfaceArray, nil)
+    JR.put(this, :imageToShow, nil)
+    JR.put(this, :bufferedImageIndex, 0)
+    JR.put(this, :alphaProcessor, nil)
+    nil
+  end
 
-'$init'(This, OriginalImage, Image, AngleInfo, TotalAngle, AnimationBehavior) when is_integer(TotalAngle) ->
-        'ImageBaseRotationAnimation':'$init'(This, Image, AngleInfo, TotalAngle, AnimationBehavior),
-        init_fields(This),
-        put({This, originalImage}, OriginalImage),
-        put({This, imageToShow}, Image),
-        put({This, twoImages}, array:set(0, Image, get({This, twoImages}))),
-        put({This, twoImages}, array:set(1, (fun(Target_N66482) -> (get({Target_N66482, '$class'})):createImage(Target_N66482, Image) end)('ImageCopyUtil':getInstance()), get({This, twoImages}))),
-        put({This, canvasSurfaceArray}, array:set(0, (get({This, '$class'})):getCanvasSurface(This, array:get(0, get({This, twoImages}))), get({This, canvasSurfaceArray}))),
-        put({This, canvasSurfaceArray}, array:set(1, (get({This, '$class'})):getCanvasSurface(This, array:get(1, get({This, twoImages}))), get({This, canvasSurfaceArray}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :imageRotationUtil, ImageRotationUtil.jm_getInstance())
+        JR.rput(this, :imageModifierUtil, ImageModifierUtil.jm_getInstanceOrCreate())
+        
+        JR.rput(this, :twoImages, JR.anew(2, nil))
+        JR.rput(this, :canvasSurfaceArray, JR.anew(2, nil))
+        
+        
+        JR.rput(this, :alphaProcessor, AlphaBaseProcessor.jm_getInstance())
+    nil
+  end
 
-getCanvasSurface(This, Image) ->
-        HtmlImage = Image,
-        CanvasImage = (get({HtmlImage, '$class'})):getImage(HtmlImage),
-        PlayN = 'PlayN':getInstance(),
-        HtmlGraphics = (get({PlayN, '$class'})):graphics(PlayN),
-        Canvas = (get({HtmlGraphics, '$class'})):get(HtmlGraphics, CanvasImage),
-        (get({Canvas, '$class'})):translate(Canvas, ((get({get({This, originalImage}), '$class'})):getWidth(get({This, originalImage})) / 2), ((get({get({This, originalImage}), '$class'})):getHeight(get({This, originalImage})) / 2)),
-        Canvas.
 
-setBasicColorP(This, BasicColor) ->
-        put({local, changed}, false),
-        case (((get({This, '$class'})):getBasicColorP(This) =:= undefined) orelse ((fun(Target_N67303) -> (get({Target_N67303, '$class'})):intValue(Target_N67303) end)((get({This, '$class'})):getBasicColorP(This)) =/= (get({BasicColor, '$class'})):intValue(BasicColor))) of
-            true ->
-            put({local, changed}, true);
-            false -> ok
-        end,
-        'ImageBaseRotationAnimation':setBasicColorP(This, BasicColor),
-        case get({local, changed}) of
-            true ->
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
+  def jnew(p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior)
+    this
+  end
 
-setAlpha(This, Alpha) when is_integer(Alpha) ->
-        put({local, changed}, false),
-        case (get({This, alphaP}) =/= Alpha) of
-            true ->
-            put({local, changed}, true);
-            false -> ok
-        end,
-        'ImageBaseRotationAnimation':setAlpha(This, Alpha),
-        case get({local, changed}) of
-            true ->
-            put({This, alphaProcessor}, 'AlphaProcessor':getInstance()),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
+  def jinit(this, p_originalImage, p_image, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ImageBaseRotationAnimation.jinit(this, p_image, p_angleInfo, p_totalAngle, p_animationBehavior)
+        AllBinaryHTMLImageRotationAnimation.jinitfields(this)
+        JR.rput(this, :originalImage, p_originalImage)
+        JR.rput(this, :imageToShow, p_image)
+        JR.aset(JR.get(this, :twoImages), 0, p_image)
+        JR.aset(JR.get(this, :twoImages), 1, JR.call(ImageCopyUtil.jm_getInstance(), :jm_createImage, [p_image]))
+        JR.aset(JR.get(this, :canvasSurfaceArray), 0, JR.call(this, :jm_getCanvasSurface, [JR.aget(JR.get(this, :twoImages), 0)]))
+        JR.aset(JR.get(this, :canvasSurfaceArray), 1, JR.call(this, :jm_getCanvasSurface, [JR.aget(JR.get(this, :twoImages), 1)]))
+    end)
+  end
 
-nextRotation(This) ->
-        'ImageBaseRotationAnimation':nextRotation(This),
-        (get({This, '$class'})):updateImage(This).
 
-previousRotation(This) ->
-        'ImageBaseRotationAnimation':previousRotation(This),
-        (get({This, '$class'})):updateImage(This).
+  def jm_getCanvasSurface(this, p_image) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_htmlImage = p_image
+        l_canvasImage = JR.call(l_htmlImage, :jm_getImage, [])
+        l_playN = PlayN.jm_getInstance()
+        l_htmlGraphics = JR.call(l_playN, :jm_graphics, [])
+        l_canvas = JR.call(l_htmlGraphics, :jm_get, [l_canvasImage])
+        JR.call(l_canvas, :jm_translate, [div(JR.call(JR.get(this, :originalImage), :jm_getWidth, []), 2), div(JR.call(JR.get(this, :originalImage), :jm_getHeight, []), 2)])
+        throw({:jreturn, l_canvas})
+    end)
+  end
 
-updateImage(This) ->
-        CanvasSurface = array:get(get({This, bufferedImageIndex}), get({This, canvasSurfaceArray})),
-        (get({CanvasSurface, '$class'})):save(CanvasSurface),
-        (get({get({This, imageRotationUtil}), '$class'})):rotateImageCanvasSurfaceClear(get({This, imageRotationUtil}), get({This, originalImage}), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), CanvasSurface, ((get({get({This, angleInfo}), '$class'})):getAngle(get({This, angleInfo})) + 90)),
-        (get({get({This, alphaProcessor}), '$class'})):setAlpha(get({This, alphaProcessor}), get({This, imageModifierUtil}), get({This, originalImage}), array:get(get({This, bufferedImageIndex}), get({This, twoImages})), get({This, alphaP})),
-        (get({get({This, imageRotationUtil}), '$class'})):drawImage(get({This, imageRotationUtil}), get({This, originalImage}), get({This, imageToShow}), CanvasSurface),
-        (get({CanvasSurface, '$class'})):restore(CanvasSurface),
-        (get({This, '$class'})):swap(This).
 
-setFrame(This, Index) when is_integer(Index) ->
-        'ImageBaseRotationAnimation':setFrame(This, Index),
-        (get({This, '$class'})):updateImage(This).
+  def jm_setBasicColorP(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :changed, false)
+        if ((JR.call(this, :jm_getBasicColorP, []) == nil) || (JR.call(JR.call(this, :jm_getBasicColorP, []), :jm_intValue, []) != JR.call(p_basicColor, :jm_intValue, []))) do
+            JR.lset(f, :changed, true)
+        end
+        JR.scall(ImageBaseRotationAnimation, :jm_setBasicColorP, [this, p_basicColor])
+        if JR.lget(f, :changed) do
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
 
-swap(This) ->
-        put({This, imageToShow}, array:get(get({This, bufferedImageIndex}), get({This, twoImages}))),
-        case (get({This, bufferedImageIndex}) =:= 0) of
-            true ->
-            put({This, bufferedImageIndex}, 1);
-            false ->
-            put({This, bufferedImageIndex}, 0)
-        end.
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, get({This, imageToShow}), X, Y, get({This, anchor})).
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :changed, false)
+        if (JR.get(this, :alphaP) != p_alpha) do
+            JR.lset(f, :changed, true)
+        end
+        JR.scall(ImageBaseRotationAnimation, :jm_setAlpha, [this, p_alpha])
+        if JR.lget(f, :changed) do
+            JR.rput(this, :alphaProcessor, AlphaProcessor.jm_getInstance())
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
+
+  def jm_setAlpha(this, a1), do: JR.scall(ImageBaseRotationAnimation, :jm_setAlpha, [this, a1])
+
+
+  def jm_nextRotation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(ImageBaseRotationAnimation, :jm_nextRotation, [this])
+        __MODULE__.jm_updateImage(this)
+    end)
+  end
+
+
+  def jm_previousRotation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(ImageBaseRotationAnimation, :jm_previousRotation, [this])
+        __MODULE__.jm_updateImage(this)
+    end)
+  end
+
+
+  def jm_updateImage(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_canvasSurface = JR.aget(JR.get(this, :canvasSurfaceArray), JR.get(this, :bufferedImageIndex))
+        JR.call(l_canvasSurface, :jm_save, [])
+        JR.call(JR.get(this, :imageRotationUtil), :jm_rotateImageCanvasSurfaceClear, [JR.get(this, :originalImage), JR.aget(JR.get(this, :twoImages), JR.get(this, :bufferedImageIndex)), l_canvasSurface, JR.int32(JR.int32(JR.call(JR.get(this, :angleInfo), :jm_getAngle, [])) + 90)])
+        JR.call(JR.get(this, :alphaProcessor), :jm_setAlpha, [JR.get(this, :imageModifierUtil), JR.get(this, :originalImage), JR.aget(JR.get(this, :twoImages), JR.get(this, :bufferedImageIndex)), JR.get(this, :alphaP)])
+        JR.call(JR.get(this, :imageRotationUtil), :jm_drawImage, [JR.get(this, :originalImage), JR.get(this, :imageToShow), l_canvasSurface])
+        JR.call(l_canvasSurface, :jm_restore, [])
+        JR.call(this, :jm_swap, [])
+    end)
+  end
+
+
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(ImageBaseRotationAnimation, :jm_setFrame, [this, p_index])
+        __MODULE__.jm_updateImage(this)
+    end)
+  end
+
+  def jm_setFrame(this, a1), do: JR.scall(ImageBaseRotationAnimation, :jm_setFrame, [this, a1])
+
+
+  def jm_swap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageToShow, JR.aget(JR.get(this, :twoImages), JR.get(this, :bufferedImageIndex)))
+        if (JR.get(this, :bufferedImageIndex) == 0) do
+            JR.put(this, :bufferedImageIndex, 1)
+        else
+            JR.put(this, :bufferedImageIndex, 0)
+        end
+    end)
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_graphics, :jm_drawImage, [JR.get(this, :imageToShow), p_x, p_y, JR.get(this, :anchor)])
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(ImageBaseRotationAnimation, :jm_paintXY, [this, a1, a2, a3])
+end
+
 

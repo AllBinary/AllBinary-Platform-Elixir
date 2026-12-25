@@ -16,14 +16,25 @@
 defmodule FontDebugFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FontDebugFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(FontDebugFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,22 +61,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FontDebug
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FontDebugFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    FontDebugFactory.jstatic_instance()
   end
 
 
   def jm_setFont(this, p_font, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :font, p_font)
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_setFont, [JR.lget(f, :font)])
+      _ = nil
+        JR.call(p_graphics, :jm_setFont, [p_font])
     end)
   end
 end

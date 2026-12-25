@@ -16,6 +16,7 @@
 defmodule BasicTopViewGeographicMapCellType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createType, 3), do: true
   def jstatic_method?(_, _), do: false
@@ -37,7 +38,7 @@ defmodule BasicTopViewGeographicMapCellType do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
         
@@ -47,14 +48,10 @@ defmodule BasicTopViewGeographicMapCellType do
 
   def jm_createType(p_name, p_type, p_cost) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_type) and is_integer(p_cost) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :cost, p_cost)
-        JR.lset(f, :types, BasicArrayListS.jnew(1))
-        JR.call(JR.lget(f, :types), :jm_add, [JR.lget(f, :type)])
-        throw({:jreturn, BasicTopViewGeographicMapCellType.jnew(JR.lget(f, :name), JR.lget(f, :types), JR.lget(f, :cost))})
+      _ = nil
+        l_types = BasicArrayListS.jnew(1)
+        JR.call(l_types, :jm_add, [p_type])
+        throw({:jreturn, BasicTopViewGeographicMapCellType.jnew(p_name, l_types, p_cost)})
     end)
   end
 
@@ -69,84 +66,78 @@ defmodule BasicTopViewGeographicMapCellType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :types, p_types)
-      JR.lset(f, :cost, p_cost)
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :size, JR.call(JR.lget(f, :types), :jm_size, []))
-        JR.lset(f, :typeArray, JR.anew(JR.lget(f, :size), 0, "I"))
+        l_size = JR.call(p_types, :jm_size, [])
+        l_typeArray = JR.anew(l_size, 0, "I")
         JR.lset(f, :typeAsInteger, nil)
         JR.lset(f, :type, 0)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :typeAsInteger, (JR.call(JR.lget(f, :types), :jm_get, [JR.lget(f, :index)])))
+        (jloop_n68341 = fn jloop_n68341, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :typeAsInteger, (JR.call(p_types, :jm_get, [l_index])))
             JR.lset(f, :type, JR.call(JR.lget(f, :typeAsInteger), :jm_intValue, []))
             if (JR.aget(JR.call(GeographicMapCellTypeFactory.jm_getInstance(), :jm_getGeographicMapCellTypeArray, []), JR.lget(f, :type)) == nil) do
-                RaceTrackGeographicMapCellType.jnew(JR.lget(f, :name), JR.lget(f, :type), JR.lget(f, :cost), 0)
+                RaceTrackGeographicMapCellType.jnew(p_name, JR.lget(f, :type), p_cost, 0)
             else
                 nil
             end
-            JR.aset(JR.lget(f, :typeArray), JR.lget(f, :index), JR.lget(f, :type))
-        end)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :cost, JR.lget(f, :cost))
-        JR.put(this, :types, JR.lget(f, :typeArray))
+            JR.aset(l_typeArray, l_index, JR.lget(f, :type))
+            jloop_n68341.(jloop_n68341, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68341.(jloop_n68341, 0))
+        JR.rput(this, :name, p_name)
+        JR.put(this, :cost, p_cost)
+        JR.rput(this, :types, l_typeArray)
     end)
   end
 
 
   def jm_isType(this, p_type) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        throw({:jreturn, JR.call(this, :jm_hasType, [JR.call(JR.lget(f, :type), :jm_getType, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_hasType, [JR.call(p_type, :jm_getType, [])])
   end
 
 
   def jm_hasType(this, p_type) when is_integer(p_type) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        JR.lset(f, :size, JR.alength(JR.get(this, :types)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if (JR.aget(JR.get(this, :types), JR.lget(f, :index)) == JR.lget(f, :type)) do
+      _ = nil
+        l_size = JR.alength(JR.get(this, :types))
+        (jloop_n68967 = fn jloop_n68967, l_index ->
+          if (l_index < l_size) do
+            if (JR.aget(JR.get(this, :types), l_index) == p_type) do
                 throw({:jreturn, true})
             end
-        end)
+            jloop_n68967.(jloop_n68967, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68967.(jloop_n68967, 0))
         throw({:jreturn, false})
     end)
   end
 
 
   def jm_getTypes(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :types)})
-    end)
+    _ = this
+    JR.get(this, :types)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        JR.lset(f, :size, JR.alength(JR.get(this, :types)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.call(JR.lget(f, :stringMaker), :jm_appendint, [JR.aget(JR.get(this, :types), JR.lget(f, :index))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA)])
-        end)
-        throw({:jreturn, JR.call(JR.lget(f, :stringMaker), :jm_toString, [])})
+      _ = nil
+        l_stringMaker = StringMaker.jnew()
+        l_size = JR.alength(JR.get(this, :types))
+        (jloop_n69294 = fn jloop_n69294, l_index ->
+          if (l_index < l_size) do
+            JR.call(JR.call(l_stringMaker, :jm_appendint, [JR.aget(JR.get(this, :types), l_index)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA)])
+            jloop_n69294.(jloop_n69294, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69294.(jloop_n69294, 0))
+        throw({:jreturn, JR.call(l_stringMaker, :jm_toString, [])})
     end)
   end
 end

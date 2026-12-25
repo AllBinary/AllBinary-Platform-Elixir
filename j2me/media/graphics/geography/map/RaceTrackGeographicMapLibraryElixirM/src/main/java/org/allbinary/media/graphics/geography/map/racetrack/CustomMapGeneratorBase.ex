@@ -16,6 +16,7 @@
 defmodule CustomMapGeneratorBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -49,33 +50,21 @@ defmodule CustomMapGeneratorBase do
   def jm_copyMapIntoCustomMap(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getCustomMapArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY)})
-    end)
+    _ = this
+    JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY)
   end
 
 
   def jm_getCustomType(this, p_column, p_row, p_currentType) when is_integer(p_column) and is_integer(p_row) and is_integer(p_currentType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :column, p_column)
-      JR.lset(f, :row, p_row)
-      JR.lset(f, :currentType, p_currentType)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 end
 

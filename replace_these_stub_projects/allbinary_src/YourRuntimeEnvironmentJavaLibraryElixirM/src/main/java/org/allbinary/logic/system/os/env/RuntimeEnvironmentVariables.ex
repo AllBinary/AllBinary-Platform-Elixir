@@ -1,197 +1,330 @@
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.os.env
-% import java.io.BufferedReader
-% import java.io.InputStreamReader
-% import java.util.Properties
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.os.GenericOperatingSystem
-% import org.allbinary.logic.system.os.OperatingSystemFactory
-% import org.allbinary.logic.system.os.OperatingSystems
-% import org.allbinary.string.CommonStrings
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os.env
 
--module('RuntimeEnvironmentVariables').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RuntimeEnvironmentVariables do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getVariable), do: String
+  def jparam_type(:jm_updateLibraryPath), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
-getTest1(This) ->
-        'System':getProperty("java.java.home").
 
-getVariable(This, Var) when (is_list(Var) orelse Var =:= undefined) ->
-        EnvironmentVariables = (get({This, '$class'})):get(This),
-        (get({EnvironmentVariables, '$class'})):getProperty(EnvironmentVariables, Var).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-get(This) ->
-        try
-            put({local, process}, undefined),
-            EnvironmentVariables = 'Properties':new(),
-            OperatingSystemInterface = (fun(Target_N66214) -> (get({Target_N66214, '$class'})):getOperatingSystemInstance(Target_N66214) end)('OperatingSystemFactory':getInstance()),
-            OsName = (get({OperatingSystemInterface, '$class'})):getName(OperatingSystemInterface),
-            LinuxCommand = "env",
-            WindowsCommand = "cmd.exe /c set",
-            SolarisCommand = LinuxCommand,
-            OperatingSystems = 'OperatingSystems':getInstance(),
-            case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'LINUX'})) =:= 0) of
-                true ->
-                put({local, process}, (fun(Target_N66741) -> (get({Target_N66741, '$class'})):exec(Target_N66741, LinuxCommand) end)('Runtime':getRuntime()));
-                false ->
-                case (allbinary_java:index_of(OsName, get({OperatingSystems, 'WINDOWS'})) >= 0) of
-                true ->
-                put({local, process}, (fun(Target_N66681) -> (get({Target_N66681, '$class'})):exec(Target_N66681, WindowsCommand) end)('Runtime':getRuntime()));
-                false ->
-                case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'SOLARIS'})) =:= 0) of
-                true ->
-                put({local, process}, (fun(Target_N66621) -> (get({Target_N66621, '$class'})):exec(Target_N66621, SolarisCommand) end)('Runtime':getRuntime()));
-                false ->
-                erlang:error({'Exception'})
-            end
-            end
-            end,
-            ProcessInputStreamReader = 'InputStreamReader':new((get({get({local, process}), '$class'})):getInputStream(get({local, process}))),
-            BufferedReader = 'BufferedReader':new(ProcessInputStreamReader),
-            put({local, keyValuePair}, undefined),
-            (fun Loop() -> case ((begin put({local, keyValuePair}, (get({BufferedReader, '$class'})):readLine(BufferedReader)), get({local, keyValuePair}) end) =/= undefined) of true ->
-                Index = allbinary_java:index_of(get({local, keyValuePair}), $=),
-                Key = string:slice(get({local, keyValuePair}), 0, (Index) - (0)),
-                Value = string:slice(get({local, keyValuePair}), (Index + 1)),
-                (get({EnvironmentVariables, '$class'})):put(EnvironmentVariables, Key, Value),
-                Loop();
-            false -> ok end end)(),
-            EnvironmentVariables
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "get()", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getTempDir(This) ->
-        try
-            'System':getProperty("java.io.tmpdir")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getTempDir()", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-getLibraryPath(This) ->
-        try
-            'System':getProperty("java.library.path")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getLibraryPath()", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jm_getTest1(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, J.System.jm_getProperty("java.java.home")})
+    end)
+  end
 
-getClassPath(This) ->
-        try
-            'System':getProperty("java.class.path")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getClassPath()", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-updateLibraryPath(This, LibPath) when (is_list(LibPath) orelse LibPath =:= undefined) ->
-        try
-            ExistingPath = (get({This, '$class'})):getLibraryPath(This),
-            'System':setProperty("java.library.path", lists:concat([lists:concat([LibPath, ":"]), ExistingPath]))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateLibraryPath()", E);
-                false -> ok
-            end
-        end.
+  def jm_getVariable(this, p_var) when (is_binary(p_var) or is_nil(p_var)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_environmentVariables = JR.call(this, :jm_get, [])
+        throw({:jreturn, JR.call(l_environmentVariables, :jm_getProperty, [p_var])})
+    end)
+  end
 
-getUserHome(This) ->
-        try
-            'System':getProperty("user.home")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getUserHome()", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-getUserDir(This) ->
-        try
-            'System':getProperty("user.dir")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getUserDir()", E);
-                false -> ok
-            end,
-            undefined
-        end.
-
-set(This) ->
-        try
-            ok
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "get()", E);
-                false -> ok
-            end
-        end.
-
-setVariable(This, Var, Val) when (is_list(Var) orelse Var =:= undefined), (is_list(Val) orelse Val =:= undefined) ->
-        try
-            put({local, process}, undefined),
-            OperatingSystemInterface = (fun(Target_N70028) -> (get({Target_N70028, '$class'})):getOperatingSystemInstance(Target_N70028) end)('OperatingSystemFactory':getInstance()),
-            OperatingSystems = 'OperatingSystems':getInstance(),
-            OsName = (get({OperatingSystemInterface, '$class'})):getName(OperatingSystemInterface),
-            WindowsCommand = lists:concat([lists:concat([lists:concat(["cmd.exe /c set", Var]), "="]), Val]),
-            case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'LINUX'})) =:= 0) of
-                true ->
-                erlang:error({'Exception'});
-                false ->
-                case (allbinary_java:index_of(OsName, get({OperatingSystems, 'WINDOWS'})) >= 0) of
-                true ->
-                put({local, process}, (fun(Target_N70432) -> (get({Target_N70432, '$class'})):exec(Target_N70432, WindowsCommand) end)('Runtime':getRuntime()));
-                false ->
-                case ((get({OsName, '$class'})):compareTo(OsName, get({OperatingSystems, 'SOLARIS'})) =:= 0) of
-                true ->
-                erlang:error({'Exception'});
-                false ->
-                erlang:error({'Exception'})
+  def jm_get(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :process, nil)
+            l_environmentVariables = J.Properties.jnew()
+            l_operatingSystemInterface = JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, [])
+            l_osName = JR.call(l_operatingSystemInterface, :jm_getName, [])
+            l_linuxCommand = "env"
+            l_windowsCommand = "cmd.exe /c set"
+            l_solarisCommand = l_linuxCommand
+            l_operatingSystems = OperatingSystems.jm_getInstance()
+            if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :LINUX)]) == 0) do
+                JR.lset(f, :process, JR.call(J.Runtime.jm_getRuntime(), :jm_exec, [l_linuxCommand]))
+            else
+                if (JR.index_of(l_osName, JR.get(l_operatingSystems, :WINDOWS)) >= 0) do
+                JR.lset(f, :process, JR.call(J.Runtime.jm_getRuntime(), :jm_exec, [l_windowsCommand]))
+            else
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :SOLARIS)]) == 0) do
+                JR.lset(f, :process, JR.call(J.Runtime.jm_getRuntime(), :jm_exec, [l_solarisCommand]))
+            else
+                throw({:jexception, JR.exception("Exception", "")})
             end
             end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'OSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setVariable()", E);
-                false -> ok
+            l_processInputStreamReader = InputStreamReader.jnew(JR.call(JR.lget(f, :process), :jm_getInputStream, []))
+            l_bufferedReader = BufferedReader.jnew(l_processInputStreamReader)
+            JR.lset(f, :keyValuePair, nil)
+            JR.jwhile(fn -> ((JR.lset(f, :keyValuePair, JR.call(l_bufferedReader, :jm_readLine, []))) != nil) end, fn ->
+                l_index = JR.index_of(JR.lget(f, :keyValuePair), ?=)
+                l_key = JR.substring(JR.lget(f, :keyValuePair), 0, l_index)
+                l_value = JR.substring(JR.lget(f, :keyValuePair), JR.int32(l_index + 1))
+                JR.call(l_environmentVariables, :jm_put, [l_key, l_value])
+            end)
+            throw({:jreturn, l_environmentVariables})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "get()", JR.lget(f, :e)])
             end
-        end.
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getTempDir(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, J.System.jm_getProperty("java.io.tmpdir")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getTempDir()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getLibraryPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, J.System.jm_getProperty("java.library.path")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getLibraryPath()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getClassPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, J.System.jm_getProperty("java.class.path")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getClassPath()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_updateLibraryPath(this, p_libPath) when (is_binary(p_libPath) or is_nil(p_libPath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_existingPath = JR.call(this, :jm_getLibraryPath, [])
+            J.System.jm_setProperty("java.library.path", JR.str(p_libPath) <> ":" <> JR.str(l_existingPath))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "updateLibraryPath()", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getUserHome(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, J.System.jm_getProperty("user.home")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getUserHome()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getUserDir(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, J.System.jm_getProperty("user.dir")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getUserDir()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            nil
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "get()", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_setVariable(this, p_var, p_val) when (is_binary(p_var) or is_nil(p_var)) and (is_binary(p_val) or is_nil(p_val)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :process, nil)
+            l_operatingSystemInterface = JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, [])
+            l_operatingSystems = OperatingSystems.jm_getInstance()
+            l_osName = JR.call(l_operatingSystemInterface, :jm_getName, [])
+            l_windowsCommand = "cmd.exe /c set" <> JR.str(p_var) <> "=" <> JR.str(p_val)
+            if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :LINUX)]) == 0) do
+                throw({:jexception, JR.exception("Exception", "")})
+            else
+                if (JR.index_of(l_osName, JR.get(l_operatingSystems, :WINDOWS)) >= 0) do
+                JR.lset(f, :process, JR.call(J.Runtime.jm_getRuntime(), :jm_exec, [l_windowsCommand]))
+            else
+                if (JR.call(l_osName, :jm_compareTo, [JR.get(l_operatingSystems, :SOLARIS)]) == 0) do
+                throw({:jexception, JR.exception("Exception", "")})
+            else
+                throw({:jexception, JR.exception("Exception", "")})
+            end
+            end
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setVariable()", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

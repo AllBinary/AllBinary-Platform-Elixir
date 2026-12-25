@@ -16,6 +16,7 @@
 defmodule DynamicRaceTracksPathPrinter do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RaceTracksPathPrinter
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule DynamicRaceTracksPathPrinter do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -53,22 +54,27 @@ defmodule DynamicRaceTracksPathPrinter do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :raceTrackGeographicMapInterfaceFactoryInterface, p_raceTrackGeographicMapInterfaceFactoryInterface)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :size, p_size)
         try do
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :geographicMapInterface, JR.call(JR.lget(f, :raceTrackGeographicMapInterfaceFactoryInterface), :jm_getTrackInstance, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :index)])]))
-                JR.lset(f, :list, JR.call(PathGenerator.jm_getInstance(), :jm_createList, [JR.lget(f, :geographicMapInterface), RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance(), JR.lget(f, :pathFindingInfo), 10]))
-                IO.puts(JR.str("Track " <> JR.str(JR.lget(f, :index))))
-                JR.call(this, :jm_printPaths, [JR.lget(f, :list)])
-            end)
+            (jloop_n70638 = fn jloop_n70638, l_index ->
+              if (l_index < p_size) do
+                l_geographicMapInterface = JR.call(p_raceTrackGeographicMapInterfaceFactoryInterface, :jm_getTrackInstance, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [l_index])])
+                l_list = JR.call(PathGenerator.jm_getInstance(), :jm_createList, [l_geographicMapInterface, RaceTrackRoadsGeographicMapCellHistoryFactory.jm_getInstance(), p_pathFindingInfo, 10])
+                IO.puts(JR.str("Track " <> JR.str(l_index)))
+                JR.call(this, :jm_printPaths, [l_list])
+                jloop_n70638.(jloop_n70638, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n70638.(jloop_n70638, 0))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :PROCESS), JR.lget(f, :e)])
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :PROCESS), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

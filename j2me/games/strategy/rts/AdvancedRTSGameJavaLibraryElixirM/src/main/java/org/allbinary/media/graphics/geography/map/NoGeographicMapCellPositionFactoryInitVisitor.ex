@@ -16,6 +16,7 @@
 defmodule NoGeographicMapCellPositionFactoryInitVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GeographicMapCellPositionFactoryInitVisitorInterface]
   def jstatic_method?(_, _), do: false
@@ -50,10 +51,7 @@ defmodule NoGeographicMapCellPositionFactoryInitVisitor do
   def jm_visit(this, p_tiledLayer, p_cellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-      JR.lset(f, :cellPosition, p_cellPosition)
+      _ = nil
         nil
     end)
   end

@@ -1,145 +1,201 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.Calendar
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.business.user.commerce.inventory.item.option.XmlOptionItemData
-% import org.allbinary.data.tables.user.commerce.inventory.item.options.XmlOptionItemsEntityFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('XmlOptionItemsRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule XmlOptionItemsRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ModifyTable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ModifyTable
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, request}, undefined),
-    put({This, id}, undefined),
-    put({This, xmlFileStatus}, undefined),
-    put({This, optionXmlFile}, undefined),
-    put({This, timeEntered}, undefined),
-    put({This, lastModified}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :xmlFileStatus, nil)
+    JR.put(this, :optionXmlFile, nil)
+    JR.put(this, :timeEntered, nil)
+    JR.put(this, :lastModified, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'ModifyTable':'$init'(This),
-    init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))),
-        put({This, xmlFileStatus}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'XmlOptionItemData', 'XML_FILE_STATUS'}))),
-        put({This, optionXmlFile}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'XmlOptionItemData', 'OPTION_XML_FILE'}))),
-        put({This, timeEntered}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
 
-getHashMap(This) ->
-        Values = (fun(Target_N66771) -> (get({Target_N66771, '$class'})):createHashMap(Target_N66771) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({get({This, basicItemData}), 'ID'}), get({This, id})),
-        (get({Values, '$class'})):put(Values, get({'XmlOptionItemData', 'XML_FILE_STATUS'}), get({This, xmlFileStatus})),
-        (get({Values, '$class'})):put(Values, get({'XmlOptionItemData', 'OPTION_XML_FILE'}), get({This, optionXmlFile})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N67028) -> (get({Target_N67028, '$class'})):toString(Target_N67028) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        Values.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-insert(This) ->
-        try
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N67257) -> (get({Target_N67257, '$class'})):toString(Target_N67257) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-            Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, get({This, id})),
-            (get({Values, '$class'})):add(Values, get({This, xmlFileStatus})),
-            (get({Values, '$class'})):add(Values, get({This, optionXmlFile})),
-            (get({Values, '$class'})):add(Values, Time),
-            (get({Values, '$class'})):add(Values, Time),
-            (fun(Target_N67520) -> (get({Target_N67520, '$class'})):insert(Target_N67520, Values) end)((fun(Target_N67527) -> (get({Target_N67527, '$class'})):getXmlOptionItemsEntityInstance(Target_N67527) end)('XmlOptionItemsEntityFactory':getInstance())),
-            Success = lists:concat([lists:concat(["Successfully inserted ", get({This, id})]), " into items table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat([lists:concat(["Failed to insert ", get({This, id})]), " into items table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ModifyTable.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        JR.call(this, :jm_getFormData, [])
+    end)
+  end
 
-delete(This) ->
-        try
-            (fun(Target_N68224) -> (get({Target_N68224, '$class'})):delete(Target_N68224, get({This, id})) end)((fun(Target_N68231) -> (get({Target_N68231, '$class'})):getXmlOptionItemsEntityInstance(Target_N68231) end)('XmlOptionItemsEntityFactory':getInstance())),
-            Success = "Successfully deleted",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to delete",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-update(This) ->
-        try
-            Success = "Update Successful",
-            Values = (get({This, '$class'})):getHashMap(This),
-            (fun(Target_N68950) -> (get({Target_N68950, '$class'})):update(Target_N68950, Values) end)((fun(Target_N68957) -> (get({Target_N68957, '$class'})):getXmlOptionItemsEntityInstance(Target_N68957) end)('XmlOptionItemsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69188) -> (get({Target_N69188, '$class'})):toString(Target_N69188) end)((fun(Target_N69195) -> (get({Target_N69195, '$class'})):append(Target_N69195, Success) end)((fun(Target_N69202) -> (get({Target_N69202, '$class'})):append(Target_N69202, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N69209) -> (get({Target_N69209, '$class'})):append(Target_N69209, get({This, id})) end)('StringMaker':new())))), This, "update()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat(["Failed to update: ", get({This, id})]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :id, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(JR.get(this, :basicItemData), :ID)]))
+        JR.rput(this, :xmlFileStatus, JR.call(JR.get(this, :request), :jm_getParameter, [XmlOptionItemData.jstatic_XML_FILE_STATUS()]))
+        JR.rput(this, :optionXmlFile, JR.call(JR.get(this, :request), :jm_getParameter, [XmlOptionItemData.jstatic_OPTION_XML_FILE()]))
+        JR.rput(this, :timeEntered, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]))
+        JR.rput(this, :lastModified, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)]))
+    end)
+  end
+
+
+  def jm_getHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_values, :jm_put, [JR.get(JR.get(this, :basicItemData), :ID), JR.get(this, :id)])
+        JR.call(l_values, :jm_put, [XmlOptionItemData.jstatic_XML_FILE_STATUS(), JR.get(this, :xmlFileStatus)])
+        JR.call(l_values, :jm_put, [XmlOptionItemData.jstatic_OPTION_XML_FILE(), JR.get(this, :optionXmlFile)])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
+
+
+  def jm_insert(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_calendar = J.Calendar.jm_getInstance()
+            l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+            l_values = BasicArrayListD.jnew()
+            JR.call(l_values, :jm_add, [JR.get(this, :id)])
+            JR.call(l_values, :jm_add, [JR.get(this, :xmlFileStatus)])
+            JR.call(l_values, :jm_add, [JR.get(this, :optionXmlFile)])
+            JR.call(l_values, :jm_add, [l_time])
+            JR.call(l_values, :jm_add, [l_time])
+            JR.call(JR.call(XmlOptionItemsEntityFactory.jm_getInstance(), :jm_getXmlOptionItemsEntityInstance, []), :jm_insert, [l_values])
+            l_success = "Successfully inserted " <> JR.str(JR.get(this, :id)) <> " into items table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "insert()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to insert " <> JR.str(JR.get(this, :id)) <> " into items table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "inserts()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.call(XmlOptionItemsEntityFactory.jm_getInstance(), :jm_getXmlOptionItemsEntityInstance, []), :jm_delete, [JR.get(this, :id)])
+            l_success = "Successfully deleted"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "delete()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to delete"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Update Successful"
+            l_values = __MODULE__.jm_getHashMap(this)
+            JR.call(JR.call(XmlOptionItemsEntityFactory.jm_getInstance(), :jm_getXmlOptionItemsEntityInstance, []), :jm_update, [l_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :id)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [l_success]), :jm_toString, []), this, "update()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to update: " <> JR.str(JR.get(this, :id))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "update()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

@@ -1,81 +1,123 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.lang.reflect.Method
-% import javax.servlet.jsp.JspTagException
-% import admin.taghelpers.PaymentProcessHelperFactory
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.StoreValidationTransformTag
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('PaymentProcessTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PaymentProcessTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('StoreValidationTransformTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: StoreValidationTransformTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'StoreValidationTransformTag':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws LicensingException, Exception
-process(This) ->
-        try
-            AnyType = (fun(Target_N65879) -> (get({Target_N65879, '$class'})):getInstance(Target_N65879, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('PaymentProcessHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, get({get({This, commonStrings}), 'PROCESS'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'LICENSINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "LicensingException", This, get({get({This, commonStrings}), 'PROCESS'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-            case ((((fun(Target_N66770) -> (get({Target_N66770, '$class'})):compareTo(Target_N66770, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'AUTHORIZEORDEREVALBODYONERROR'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N66841) -> (get({Target_N66841, '$class'})):compareTo(Target_N66841, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'AUTHORIZEORDERANDEVALBODY'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N66913) -> (get({Target_N66913, '$class'})):compareTo(Target_N66913, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'AUTHORIZEFORMEVALBODYONERROR'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
-                true ->
-                (fun(Target_N67023) -> (get({Target_N67023, '$class'})):print(Target_N67023, lists:concat([(get({This, '$class'})):process(This), "<br />"])) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                case ((fun(Target_N67081) -> (get({Target_N67081, '$class'})):compareTo(Target_N67081, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'AUTHORIZEORDEREVALBODYONERROR'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    throw({'$return', get({This, 'SKIP_BODY'})});
-                    false ->
-                    throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})})
-                end;
-                false ->
-                erlang:error({'Exception', "No Such Payment Processing Command"})
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      StoreValidationTransformTag.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(PaymentProcessHelperFactory.jnew(), :jm_getInstance, [JR.call(this, :jm_getPropertiesHashMap, []), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_helperClass, :jm_getMethod, [JR.get(JR.get(this, :commonStrings), :PROCESS), nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LICENSINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["LicensingException", this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'PaymentProcessTag', 'SKIP_BODY'})
-        end.
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (((JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_AUTHORIZEORDEREVALBODYONERROR()]) == 0) || (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_AUTHORIZEORDERANDEVALBODY()]) == 0)) || (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_AUTHORIZEFORMEVALBODYONERROR()]) == 0)) do
+                JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.str(JR.call(this, :jm_process, [])) <> "<br />"])
+                if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_AUTHORIZEORDEREVALBODYONERROR()]) == 0) do
+                    throw({:jreturn, JR.get(this, :SKIP_BODY)})
+                else
+                    throw({:jreturn, JR.get(this, :EVAL_BODY_INCLUDE)})
+                end
+            else
+                throw({:jexception, JR.exception("Exception", "No Such Payment Processing Command")})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, StoreValidationTransformTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

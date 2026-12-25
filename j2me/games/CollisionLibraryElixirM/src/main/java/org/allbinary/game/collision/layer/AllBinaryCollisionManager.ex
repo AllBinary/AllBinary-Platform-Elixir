@@ -16,14 +16,25 @@
 defmodule AllBinaryCollisionManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinaryCollisionManager, fn -> AllBinaryCollisionManager.jnew() end)
+def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinaryCollisionManager, fn -> nil end)
   def jstatic_set_allBinaryCollisionManager(value), do: JR.static_put(__MODULE__, :allBinaryCollisionManager, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :allBinaryCollisionManager, fn -> jstatic_set_allBinaryCollisionManager(AllBinaryCollisionManager.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -56,6 +67,7 @@ def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinar
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     AllBinaryCollisionManager.jstatic_allBinaryCollisionManager()
   end
 
@@ -65,14 +77,14 @@ def jstatic_allBinaryCollisionManager(), do: JR.static_get(__MODULE__, :allBinar
       _ = this
       _ = nil
         l_size = JR.call(p_layerManager, :jm_getSize, [])
-        (jloop_n65868 = fn jloop_n65868, l_index ->
+        (jloop_n70033 = fn jloop_n70033, l_index ->
           if (l_index < l_size) do
             l_collidableInterfaceCompositeInterface2 = JR.call(p_layerManager, :jm_getLayerAt, [l_index])
             __MODULE__.jm_collide(this, p_layerManager, p_collidableInterfaceCompositeInterface, l_collidableInterfaceCompositeInterface2)
-            jloop_n65868.(jloop_n65868, JR.int32(l_index + 1))
+            jloop_n70033.(jloop_n70033, JR.int32(l_index + 1))
           end
         end
-        jloop_n65868.(jloop_n65868, JR.int32(p_startIndex + 1)))
+        jloop_n70033.(jloop_n70033, JR.int32(p_startIndex + 1)))
     end)
   end
 

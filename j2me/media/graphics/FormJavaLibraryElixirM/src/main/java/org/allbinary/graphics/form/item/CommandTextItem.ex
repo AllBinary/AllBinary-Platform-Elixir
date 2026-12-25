@@ -16,6 +16,7 @@
 defmodule CommandTextItem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ABTextItem
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule CommandTextItem do
       _ = f
         ABTextItem.jinit(this, JR.call(p_command, :jm_getLabel, []), p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
         CommandTextItem.jinitfields(this)
-        JR.put(this, :command, p_command)
+        JR.rput(this, :command, p_command)
     end)
   end
 

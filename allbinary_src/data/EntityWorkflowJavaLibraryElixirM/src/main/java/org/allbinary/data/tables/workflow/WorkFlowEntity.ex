@@ -1,162 +1,254 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.workflow
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.DynamicObjectData
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.control.workflow.DbWorkFlowFactory
-% import org.allbinary.logic.control.workflow.WorkFlowData
-% import org.allbinary.logic.control.workflow.WorkFlowInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.workflow
 
--module('WorkFlowEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements WorkFlowEntityInterface
+defmodule WorkFlowEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [WorkFlowEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, tableName}, "workflows"),
-    put({This, 'METHOD_GET'}, "get()"),
-    put({This, 'METHOD_UPDATE'}, "update"),
-    ok.
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(:jm_get), do: String
+  def jparam_type(:jm_update), do: J.HashMap
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :tableName, nil)
+    JR.put(this, :METHOD_GET, nil)
+    JR.put(this, :METHOD_UPDATE, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        JR.rput(this, :tableName, "workflows")
+        JR.rput(this, :METHOD_GET, "get()")
+        JR.rput(this, :METHOD_UPDATE, "update")
+    nil
+  end
 
-insert(This, Values) ->
-        try
-            'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'WorkFlowEntity', 'INSERT'}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        WorkFlowEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(this, :INSERT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'WorkFlowEntity', 'INSERT'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
-        end.
-
-delete(This, Name, StoreName) when (is_list(Name) orelse Name =:= undefined), (is_list(StoreName) orelse StoreName =:= undefined) ->
-        try
-            KeysAndValues = (fun(Target_N67067) -> (get({Target_N67067, '$class'})):createHashMap(Target_N67067) end)('StdUtil':getInstance()),
-            (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'WorkFlowData':getInstance(), 'NAME'}), Name),
-            (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
-            'AbSqlBean':deleteWhere(This, KeysAndValues),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
-                false -> ok
-            end
-        end.
-
-% throws Exception, LicensingException
-get(This, Name, StoreName) when (is_list(Name) orelse Name =:= undefined), (is_list(StoreName) orelse StoreName =:= undefined) ->
-        try
-            KeysAndValues = (fun(Target_N67869) -> (get({Target_N67869, '$class'})):createHashMap(Target_N67869) end)('StdUtil':getInstance()),
-            (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'WorkFlowData':getInstance(), 'NAME'}), Name),
-            (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
-            HashMap = 'AbSqlBean':getRow(This, KeysAndValues),
-            (fun(Target_N68081) -> (get({Target_N68081, '$class'})):getInstance(Target_N68081, get({This, abeClientInformation}), HashMap) end)('DbWorkFlowFactory':getInstance())
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({This, 'METHOD_GET'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
-
-get(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        try
-            WorkFlowsVector = 'BasicArrayListD':new(),
-            KeysAndValues = (fun(Target_N68857) -> (get({Target_N68857, '$class'})):createHashMap(Target_N68857) end)('StdUtil':getInstance()),
-            (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
-            HashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
-            Size = (get({HashMapVector, '$class'})):size(HashMapVector),
-            lists:foreach(fun(I) ->
-                WorkFlowHashMap = (get({HashMapVector, '$class'})):get(HashMapVector, I),
-                case (WorkFlowHashMap =/= undefined) of
-                    true ->
-                    (get({WorkFlowsVector, '$class'})):add(WorkFlowsVector, (fun(Target_N69158) -> (get({Target_N69158, '$class'})):getInstance(Target_N69158, get({This, abeClientInformation}), WorkFlowHashMap) end)('DbWorkFlowFactory':getInstance()));
-                    false -> ok
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, Size - 1)),
-            WorkFlowsVector
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({This, 'METHOD_GET'}), E);
-                false -> ok
-            end,
-            undefined
-        end.
+        end
+    end)
+  end
 
-update(This, UpdatedValues) ->
-        try
-            WherekeysAndValues = (fun(Target_N69636) -> (get({Target_N69636, '$class'})):createHashMap(Target_N69636) end)('StdUtil':getInstance()),
-            (get({WherekeysAndValues, '$class'})):put(WherekeysAndValues, get({'WorkFlowData':getInstance(), 'NAME'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'WorkFlowData':getInstance(), 'NAME'}))),
-            (get({WherekeysAndValues, '$class'})):put(WherekeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'StoreFrontData':getInstance(), 'NAME'}))),
-            'AbSqlBean':updateWhere(This, WherekeysAndValues, UpdatedValues)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({This, 'METHOD_UPDATE'}), E);
-                false -> ok
+
+  def jm_delete(this, p_name, p_storeName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keysAndValues, :jm_put, [JR.get(WorkFlowData.jm_getInstance(), :NAME), p_name])
+            JR.call(l_keysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_storeName])
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, l_keysAndValues])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(JR.get(this, :commonStrings), :delete)])
             end
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :delete), JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-createTableStatement(This) ->
-        WorkFlowData = 'WorkFlowData':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N70330) -> (get({Target_N70330, '$class'})):append(Target_N70330, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N70337) -> (get({Target_N70337, '$class'})):append(Target_N70337, get({WorkFlowData, 'NAME'})) end)((fun(Target_N70344) -> (get({Target_N70344, '$class'})):append(Target_N70344, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N70351) -> (get({Target_N70351, '$class'})):append(Target_N70351, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N70358) -> (get({Target_N70358, '$class'})):append(Target_N70358, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N70365) -> (get({Target_N70365, '$class'})):append(Target_N70365, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N70372) -> (get({Target_N70372, '$class'})):append(Target_N70372, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N70379) -> (get({Target_N70379, '$class'})):append(Target_N70379, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N70386) -> (get({Target_N70386, '$class'})):append(Target_N70386, get({WorkFlowData, 'DATA'})) end)((fun(Target_N70393) -> (get({Target_N70393, '$class'})):append(Target_N70393, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N70400) -> (get({Target_N70400, '$class'})):append(Target_N70400, get({'DynamicObjectData', 'NAME'})) end)((fun(Target_N70407) -> (get({Target_N70407, '$class'})):append(Target_N70407, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N70414) -> (get({Target_N70414, '$class'})):append(Target_N70414, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N70421) -> (get({Target_N70421, '$class'})):append(Target_N70421, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N70428) -> (get({Target_N70428, '$class'})):append(Target_N70428, get({WorkFlowData, 'NAME'})) end)((fun(Target_N70435) -> (get({Target_N70435, '$class'})):append(Target_N70435, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N70442) -> (get({Target_N70442, '$class'})):append(Target_N70442, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_delete(this, a1, a2), do: JR.scall(AbSqlBean, :jm_delete, [this, a1, a2])
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_get(this, p_name, p_storeName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keysAndValues, :jm_put, [JR.get(WorkFlowData.jm_getInstance(), :NAME), p_name])
+            JR.call(l_keysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_storeName])
+            l_hashMap = JR.scall(AbSqlBean, :jm_getRow, [this, l_keysAndValues])
+            throw({:jreturn, JR.call(DbWorkFlowFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_hashMap])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :METHOD_GET), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :METHOD_GET), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_get(this, a1, a2), do: JR.scall(AbSqlBean, :jm_get, [this, a1, a2])
+
+
+  def jm_get(this, p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_workFlowsVector = BasicArrayListD.jnew()
+            l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_storeName])
+            l_hashMapVector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+            l_size = JR.call(l_hashMapVector, :jm_size, [])
+            (jloop_n76013 = fn jloop_n76013, l_i ->
+              if (l_i < l_size) do
+                l_workFlowHashMap = JR.call(l_hashMapVector, :jm_get, [l_i])
+                if (l_workFlowHashMap != nil) do
+                    JR.call(l_workFlowsVector, :jm_add, [JR.call(DbWorkFlowFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_workFlowHashMap])])
+                end
+                jloop_n76013.(jloop_n76013, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n76013.(jloop_n76013, 0))
+            throw({:jreturn, l_workFlowsVector})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :METHOD_GET), JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_get(this, a1), do: JR.scall(AbSqlBean, :jm_get, [this, a1])
+
+
+  def jm_update(this, p_updatedValues) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_wherekeysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_wherekeysAndValues, :jm_put, [JR.get(WorkFlowData.jm_getInstance(), :NAME), JR.call(p_updatedValues, :jm_get, [JR.get(WorkFlowData.jm_getInstance(), :NAME)])])
+            JR.call(l_wherekeysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), JR.call(p_updatedValues, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])])
+            JR.scall(AbSqlBean, :jm_updateWhere, [this, l_wherekeysAndValues, p_updatedValues])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :METHOD_UPDATE), JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_workFlowData = WorkFlowData.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.get(this, :tableName)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)]), :jm_append, [JR.get(l_workFlowData, :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DynamicObjectData.jstatic_NAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(l_workFlowData, :DATA)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [JR.get(l_workFlowData, :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+end
+
 

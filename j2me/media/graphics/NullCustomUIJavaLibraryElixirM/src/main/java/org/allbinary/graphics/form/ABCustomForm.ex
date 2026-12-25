@@ -2,16 +2,30 @@
 # package org.allbinary.graphics.form
 
 defmodule ABCustomForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: CustomScreen
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_append), do: ABCustomItem
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :commonStrings, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
     nil
   end
 
@@ -26,10 +40,6 @@ defmodule ABCustomForm do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :items, p_items)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
       CustomScreen.jinit(this)
       jinitfields(this)
         nil
@@ -38,31 +48,21 @@ defmodule ABCustomForm do
 
 
   def jm_getAllitems(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.anew(0, nil)})
-    end)
+    _ = this
+    JR.anew(0, nil)
   end
 
 
   def jm_size(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_setSelectedIndex(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
+      _ = nil
         nil
     end)
   end
@@ -71,20 +71,15 @@ defmodule ABCustomForm do
 
 
   def jm_getSelectedIndex(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_deleteAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -93,9 +88,7 @@ defmodule ABCustomForm do
   def jm_delete(this, p_itemNum) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
+      _ = nil
         nil
     end)
   end
@@ -104,23 +97,15 @@ defmodule ABCustomForm do
 
 
   def jm_append(this, p_item) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :item, p_item)
-        throw({:jreturn, -1})
-    end)
+    _ = this
+    -1
   end
 
 
   def jm_insert(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
-      JR.lset(f, :item, p_item)
+      _ = nil
         nil
     end)
   end
@@ -131,10 +116,7 @@ defmodule ABCustomForm do
   def jm_set(this, p_itemNum, p_item) when is_integer(p_itemNum) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
-      JR.lset(f, :item, p_item)
+      _ = nil
         nil
     end)
   end
@@ -143,13 +125,8 @@ defmodule ABCustomForm do
 
 
   def jm_get(this, p_itemNum) when is_integer(p_itemNum) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :itemNum, p_itemNum)
-        throw({:jreturn, ABCustomItem.jm_getNullInstance()})
-    end)
+    _ = this
+    ABCustomItem.jm_getNullInstance()
   end
 
   def jm_get(this, a1), do: JR.scall(CustomScreen, :jm_get, [this, a1])
@@ -158,8 +135,7 @@ defmodule ABCustomForm do
   def jm_getWidth(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -168,21 +144,15 @@ defmodule ABCustomForm do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getTitle(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 end
 

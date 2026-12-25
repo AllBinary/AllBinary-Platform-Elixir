@@ -1,136 +1,193 @@
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio.music
-% import android.app.Service
-% import android.content.Intent
-% import android.media.MediaPlayer
-% import android.os.IBinder
-% import org.allbinary.android.NullAndroidCanvas
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStateStrings
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.thread.ARunnable
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
 
--module('BaseMusicService').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BaseMusicService do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Service', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Service
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonStateStrings}, 'CommonStateStrings':getInstance()),
-    put({This, 'ALREADY_PLAYING'}, "This is one song per music service"),
-    put({This, 'WAITING_FOR_MUSIC_TO_END'}, "Waiting for music to end"),
-    put({This, player}, get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})),
-    put({This, songId}, (-1)),
-    put({This, leftVolume}, (-1)),
-    put({This, rightVolume}, (-1)),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'Service':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_onBind), do: Intent
+  def jparam_type(:jm_onStartCommandIntent), do: Intent
+  def jparam_type(_), do: nil
 
 
-onBind(This, Intent) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'BIND'})),
-        undefined.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :commonStateStrings, nil)
+    JR.put(this, :ALREADY_PLAYING, nil)
+    JR.put(this, :WAITING_FOR_MUSIC_TO_END, nil)
+    JR.put(this, :player, nil)
+    JR.put(this, :songId, 0)
+    JR.put(this, :leftVolume, 0)
+    JR.put(this, :rightVolume, 0)
+    nil
+  end
 
-onCreate(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'CREATE'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonStateStrings, CommonStateStrings.jm_getInstance())
+        JR.rput(this, :ALREADY_PLAYING, "This is one song per music service")
+        JR.rput(this, :WAITING_FOR_MUSIC_TO_END, "Waiting for music to end")
+        JR.rput(this, :player, NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER())
+        JR.put(this, :songId, -1)
+        JR.put(this, :leftVolume, -1)
+        JR.put(this, :rightVolume, -1)
+    nil
+  end
 
-onDestroy(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'DESTROY'})),
-        case (get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'PAUSE'})),
-            (get({get({This, player}), '$class'})):stop(get({This, player})),
-            (get({get({This, player}), '$class'})):reset(get({This, player})),
-            (get({get({This, player}), '$class'})):release(get({This, player}));
-            false -> ok
-        end.
+  def jinit(this) do
+    Service.jinit(this)
+    jinitfields(this)
+  end
 
-pause(This) ->
-        case (get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'PAUSE'})),
-            (get({get({This, player}), '$class'})):pause(get({This, player}));
-            false -> ok
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-resume(This) ->
-        case ((get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) andalso (not (get({get({This, player}), '$class'})):isPlaying(get({This, player})))) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'RESUME'})),
-            (get({get({This, player}), '$class'})):start(get({This, player}));
-            false -> ok
-        end.
 
-start(This) ->
-        put({This, player}, 'MediaPlayer':create(This, get({This, songId}))),
-        (get({get({This, player}), '$class'})):setVolume(get({This, player}), ((float(get({This, leftVolume}))) / 100.0), ((float(get({This, rightVolume}))) / 100.0)),
-        (get({get({This, player}), '$class'})):setLooping(get({This, player}), false),
-        (get({get({This, player}), '$class'})):start(get({This, player})).
+  def jm_onBind(this, p_intent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :BIND)])
+        throw({:jreturn, nil})
+    end)
+  end
 
-onStart(This, Intent, Startid) when is_integer(Startid) ->
-        (get({This, '$class'})):onStartCommandIntent(This, Intent),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'START'})).
 
-onStartCommand(This, Intent, Flags, StartId) when is_integer(Flags), is_integer(StartId) ->
-        (get({This, '$class'})):onStartCommandIntent(This, Intent),
-        get({'Service', 'START_STICKY'}).
+  def jm_onCreate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :CREATE)])
+    end)
+  end
 
-onStartCommandIntent(This, Intent) ->
-        try
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStateStrings}), 'ON_START_COMMAND'})),
-        MusicStrings = 'MusicStrings':getInstance(),
-        case (Intent =/= undefined) of
-            true ->
-            Command = (get({Intent, '$class'})):getIntExtra(Intent, get({get({This, commonStateStrings}), 'ON_START_COMMAND'}), (-1)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'COMMAND_LABEL'}) + Command), This, get({get({This, commonStateStrings}), 'ON_START_COMMAND'})),
-            case (Command =:= 1) of
-                true ->
-                (get({This, '$class'})):pause(This),
-                throw({'$return', ok});
-                false ->
-                case (Command =:= 2) of
-                true ->
-                (get({This, '$class'})):resume(This),
-                throw({'$return', ok});
-                false ->
-                put({This, songId}, (get({Intent, '$class'})):getIntExtra(Intent, get({MusicStrings, 'SONG_EXTRA'}), (-1))),
-                put({This, leftVolume}, (get({Intent, '$class'})):getIntExtra(Intent, get({MusicStrings, 'LEFT_VOLUME'}), (-1))),
-                put({This, rightVolume}, (get({Intent, '$class'})):getIntExtra(Intent, get({MusicStrings, 'RIGHT_VOLUME'}), (-1)))
-            end
-            end;
-            false ->
-            erlang:error({'RuntimeException', "Started service without intent"})
-        end,
-        case (get({This, songId}) =/= (-1)) of
-            true ->
-            erlang:garbage_collect(),
-            case ((get({This, player}) =/= get({'NullAndroidCanvas', 'NULL_MEDIA_PLAYER'})) andalso (get({get({This, player}), '$class'})):isPlaying(get({This, player}))) of
-                true ->
-                Player = get({This, player}),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'ALREADY_PLAYING'}), This, get({get({This, commonStateStrings}), 'ON_START_COMMAND'})),
-                ok % Java nested type MusicRunnable: move it to its own module
-,
-                Runnable = 'MusicRunnable':new(This),
-                Thread = 'Thread':new(Runnable),
-                (get({Thread, '$class'})):start(Thread),
-                throw({'$return', ok});
-                false -> ok
-            end,
-            (get({This, '$class'})):start(This);
-            false -> ok
+
+  def jm_onDestroy(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :DESTROY)])
+        if (JR.get(this, :player) != NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER()) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :PAUSE)])
+            JR.call(JR.get(this, :player), :jm_stop, [])
+            JR.call(JR.get(this, :player), :jm_reset, [])
+            JR.call(JR.get(this, :player), :jm_release, [])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_pause(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :player) != NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER()) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :PAUSE)])
+            JR.call(JR.get(this, :player), :jm_pause, [])
+        end
+    end)
+  end
+
+
+  def jm_resume(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if ((JR.get(this, :player) != NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER()) && !JR.call(JR.get(this, :player), :jm_isPlaying, [])) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :RESUME)])
+            JR.call(JR.get(this, :player), :jm_start, [])
+        end
+    end)
+  end
+
+
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :player, MediaPlayer.jm_create(this, JR.get(this, :songId)))
+        JR.call(JR.get(this, :player), :jm_setVolume, [((JR.i2f(JR.get(this, :leftVolume))) / 100.0), ((JR.i2f(JR.get(this, :rightVolume))) / 100.0)])
+        JR.call(JR.get(this, :player), :jm_setLooping, [false])
+        JR.call(JR.get(this, :player), :jm_start, [])
+    end)
+  end
+
+
+  def jm_onStart(this, p_intent, p_startid) when is_integer(p_startid) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_onStartCommandIntent, [p_intent])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :START)])
+    end)
+  end
+
+  def jm_onStart(this, a1, a2), do: JR.scall(Service, :jm_onStart, [this, a1, a2])
+
+
+  def jm_onStartCommand(this, p_intent, p_flags, p_startId) when is_integer(p_flags) and is_integer(p_startId) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_onStartCommandIntent, [p_intent])
+        throw({:jreturn, Service.jstatic_START_STICKY()})
+    end)
+  end
+
+  def jm_onStartCommand(this, a1, a2, a3), do: JR.scall(Service, :jm_onStartCommand, [this, a1, a2, a3])
+
+
+  def jm_onStartCommandIntent(this, p_intent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStateStrings), :ON_START_COMMAND)])
+        l_musicStrings = MusicStrings.jm_getInstance()
+        if (p_intent != nil) do
+            l_command = JR.call(p_intent, :jm_getIntExtra, [JR.get(JR.get(this, :commonStateStrings), :ON_START_COMMAND), -1])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :COMMAND_LABEL)) <> JR.str(l_command), this, JR.get(JR.get(this, :commonStateStrings), :ON_START_COMMAND)])
+            if (l_command == 1) do
+                JR.call(this, :jm_pause, [])
+                throw({:jreturn, nil})
+            else
+                if (l_command == 2) do
+                JR.call(this, :jm_resume, [])
+                throw({:jreturn, nil})
+            else
+                JR.put(this, :songId, JR.call(p_intent, :jm_getIntExtra, [JR.get(l_musicStrings, :SONG_EXTRA), -1]))
+                JR.put(this, :leftVolume, JR.call(p_intent, :jm_getIntExtra, [JR.get(l_musicStrings, :LEFT_VOLUME), -1]))
+                JR.put(this, :rightVolume, JR.call(p_intent, :jm_getIntExtra, [JR.get(l_musicStrings, :RIGHT_VOLUME), -1]))
+            end
+            end
+        else
+            throw({:jexception, JR.exception("RuntimeException", "Started service without intent")})
+        end
+        if (JR.get(this, :songId) != -1) do
+            J.System.jm_gc()
+            if ((JR.get(this, :player) != NullAndroidCanvas.jstatic_NULL_MEDIA_PLAYER()) && JR.call(JR.get(this, :player), :jm_isPlaying, [])) do
+                l_player = JR.get(this, :player)
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :ALREADY_PLAYING), this, JR.get(JR.get(this, :commonStateStrings), :ON_START_COMMAND)])
+                l_runnable = MusicRunnable.jnew(this, l_player, p_intent)
+                l_thread = J.Thread.jnew(l_runnable)
+                JR.call(l_thread, :jm_start, [])
+                throw({:jreturn, nil})
+            end
+            JR.call(this, :jm_start, [])
+        end
+    end)
+  end
+end
+
 

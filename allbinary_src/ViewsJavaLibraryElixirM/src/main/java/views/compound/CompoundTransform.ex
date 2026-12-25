@@ -1,56 +1,66 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.compound
-% import java.io.InputStream
-% import javax.xml.transform.URIResolver
-% import org.allbinary.data.tree.dom.BasicUriResolver
-% import org.allbinary.data.tree.dom.StoreUriResolver
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
-% import org.allbinary.logic.visual.transform.AbTransformer
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import views.compound.objectConfig.CompoundContextTransformInfoObjectConfig
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.compound
 
--module('CompoundTransform').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CompoundTransform do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbTransformer', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbTransformer
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'AbTransformer':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        (get({This, '$class'})):setURIResolver(This, 'StoreUriResolver':new((get({This, '$class'})):getTransformInfoInterface(This), (get({This, '$class'})):getURIResolver(This))),
-        ObjectConfig = 'CompoundContextTransformInfoObjectConfig':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This), (fun(Target_N66163) -> (get({Target_N66163, '$class'})):toXmlDoc(Target_N66163) end)((fun(Target_N66170) -> (get({Target_N66170, '$class'})):getObjectConfigInterface(Target_N66170) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["\nObjectConfig: \n", (get({ObjectConfig, '$class'})):toString(ObjectConfig)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        TemplateInputStream = (get({ObjectConfig, '$class'})):createInputStream(ObjectConfig),
-        (get({This, '$class'})):setInputStream(This, TemplateInputStream).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+    nil
+  end
+
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbTransformer.jinit(this, p_transformInfoInterface)
+        CompoundTransform.jinitfields(this)
+        JR.call(this, :jm_setURIResolver, [StoreUriResolver.jnew(JR.call(this, :jm_getTransformInfoInterface, []), JR.call(this, :jm_getURIResolver, []))])
+        l_objectConfig = CompoundContextTransformInfoObjectConfig.jnew(JR.get(this, :abeClientInformation), JR.call(this, :jm_getTransformInfoInterface, []), JR.call(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getObjectConfigInterface, []), :jm_toXmlDoc, []))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["\nObjectConfig: \n" <> JR.str(JR.call(l_objectConfig, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        l_templateInputStream = JR.call(l_objectConfig, :jm_createInputStream, [])
+        JR.call(this, :jm_setInputStream, [l_templateInputStream])
+    end)
+  end
+end
+
 

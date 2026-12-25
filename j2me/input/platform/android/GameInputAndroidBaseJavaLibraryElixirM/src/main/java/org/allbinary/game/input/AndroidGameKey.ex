@@ -1,39 +1,70 @@
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import org.allbinary.logic.string.StringUtil
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('AndroidGameKey').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AndroidGameKey do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Input', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JavaInput
+  def jstatic_method?(:jm_getString, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, KeyCode, Name),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, KeyCode, Name) when is_integer(KeyCode), (is_list(Name) orelse Name =:= undefined) ->
-        'Input':'$init'(This, KeyCode, Name),
-        InputFactory = 'InputFactory':getInstance(),
-        put({InputFactory, inputIntegerArray}, array:set((get({This, '$class'})):getId(This), This, get({InputFactory, inputIntegerArray}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-toString(This) ->
-        lists:concat(["AndroidGameKey: ", 'Input':toString(This)]).
 
-getString(KeyCode) when is_integer(KeyCode) ->
-        try
-        Input = (fun(Target_N65858) -> (get({Target_N65858, '$class'})):getInstanceById(Target_N65858, KeyCode) end)('InputFactory':getInstance()),
-        case (Input =/= undefined) of
-            true ->
-            throw({'$return', (get({Input, '$class'})):getName(Input)});
-            false ->
-            throw({'$return', get({'StringUtil':getInstance(), 'EMPTY_STRING'})})
+  def jnew(p_keyCode, p_name) when is_integer(p_keyCode) and (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_keyCode, p_name)
+    this
+  end
+
+  def jinit(this, p_keyCode, p_name) when is_integer(p_keyCode) and (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JavaInput.jinit(this, p_keyCode, p_name)
+        AndroidGameKey.jinitfields(this)
+        l_inputFactory = InputFactory.jm_getInstance()
+        JR.aset(JR.get(l_inputFactory, :inputIntegerArray), JR.call(this, :jm_getId, []), this)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "AndroidGameKey: " <> JR.str(JR.scall(JavaInput, :jm_toString, [this]))})
+    end)
+  end
+
+
+  def jm_getString(p_keyCode) when is_integer(p_keyCode) do
+    JR.method(fn ->
+      _ = nil
+        l_input = JR.call(InputFactory.jm_getInstance(), :jm_getInstanceById, [p_keyCode])
+        if (l_input != nil) do
+            throw({:jreturn, JR.call(l_input, :jm_getName, [])})
+        else
+            throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+  def jm_getString(a1), do: JR.scall(JavaInput, :jm_getString, [a1])
+end
+
 

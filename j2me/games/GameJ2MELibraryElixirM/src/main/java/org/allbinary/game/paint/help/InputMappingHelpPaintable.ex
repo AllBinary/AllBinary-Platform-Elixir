@@ -16,6 +16,7 @@
 defmodule InputMappingHelpPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HelpPaintable
   def jstatic_method?(_, _), do: false
 
@@ -24,11 +25,11 @@ defmodule InputMappingHelpPaintable do
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_AND(), do: JR.static_get(__MODULE__, :AND, fn -> " and " end)
+def jstatic_AND(), do: " and "
   def jstatic_set_AND(value), do: JR.static_put(__MODULE__, :AND, value)
-def jstatic_SEP(), do: JR.static_get(__MODULE__, :SEP, fn -> ", " end)
+def jstatic_SEP(), do: ", "
   def jstatic_set_SEP(value), do: JR.static_put(__MODULE__, :SEP, value)
-def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THAN_TWO_IN_LIST_AND, fn -> ", and " end)
+def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: ", and "
   def jstatic_set_MORE_THAN_TWO_IN_LIST_AND(value), do: JR.static_put(__MODULE__, :MORE_THAN_TWO_IN_LIST_AND, value)
 
   def jdefaults(this) do
@@ -53,19 +54,19 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
-        JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.put(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
-        JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.rput(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
+        JR.rput(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         
-        JR.put(this, :keyMappingArray, JR.anew(0, nil))
-        JR.put(this, :actionBasicColor, JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY))
-        JR.put(this, :inputBasicColorArray, JR.anew_of(0, fn -> JR.anew(0, nil) end))
+        JR.rput(this, :keyMappingArray, JR.anew(0, nil))
+        JR.rput(this, :actionBasicColor, JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY))
+        JR.rput(this, :inputBasicColorArray, JR.anew_of(0, fn -> JR.anew(0, nil) end))
         
-        JR.put(this, :updateMyFontProperties, UpdateMyFontProperties.jnew())
+        JR.rput(this, :updateMyFontProperties, UpdateMyFontProperties.jnew())
     nil
   end
 
@@ -82,12 +83,12 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
       _ = f
         HelpPaintable.jinit(this, "Input Mapping", p_backgroundBasicColor, p_basicColor)
         InputMappingHelpPaintable.jinitfields(this)
-        JR.put(this, :gameInputMappingArray, p_gameInputMappingArray)
+        JR.rput(this, :gameInputMappingArray, p_gameInputMappingArray)
         JR.call(this, :jm_update, [JR.get(this, :NONE), JR.get(this, :NONE)])
         if ((p_backgroundBasicColor == JR.get(JR.get(this, :basicColorFactory), :WHITE)) || (p_basicColor == JR.get(JR.get(this, :basicColorFactory), :WHITE))) do
-            JR.put(this, :selectedBasicColor, JR.get(JR.get(this, :basicColorFactory), :RED))
+            JR.rput(this, :selectedBasicColor, JR.get(JR.get(this, :basicColorFactory), :RED))
         else
-            JR.put(this, :selectedBasicColor, JR.get(JR.get(this, :basicColorFactory), :WHITE))
+            JR.rput(this, :selectedBasicColor, JR.get(JR.get(this, :basicColorFactory), :WHITE))
         end
     end)
   end
@@ -104,18 +105,18 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         l_stringMaker = StringMaker.jnew()
         l_inputInfo = JR.get(this, :inputInfo)
         l_size = JR.alength(l_inputInfo)
-        JR.put(l_updateMyFontProperties, :actionStringArray, JR.anew(l_size, nil))
-        JR.put(l_updateMyFontProperties, :keymappingBeginWidthArray, JR.anew(l_size, 0, "I"))
-        JR.put(l_updateMyFontProperties, :actionStringDeltaXArray, JR.anew(l_size, 0, "I"))
-        JR.put(l_updateMyFontProperties, :inputDeltaXArray, JR.anew_of(l_size, fn -> JR.anew(0, 0) end))
-        JR.put(l_updateMyFontProperties, :sepArray, JR.anew_of(l_size, fn -> JR.anew(0, nil) end))
-        JR.put(l_updateMyFontProperties, :sepWidthArray, JR.anew_of(l_size, fn -> JR.anew(0, 0) end))
+        JR.rput(l_updateMyFontProperties, :actionStringArray, JR.anew(l_size, nil))
+        JR.rput(l_updateMyFontProperties, :keymappingBeginWidthArray, JR.anew(l_size, 0, "I"))
+        JR.rput(l_updateMyFontProperties, :actionStringDeltaXArray, JR.anew(l_size, 0, "I"))
+        JR.rput(l_updateMyFontProperties, :inputDeltaXArray, JR.anew_of(l_size, fn -> JR.anew(0, 0) end))
+        JR.rput(l_updateMyFontProperties, :sepArray, JR.anew_of(l_size, fn -> JR.anew(0, nil) end))
+        JR.rput(l_updateMyFontProperties, :sepWidthArray, JR.anew_of(l_size, fn -> JR.anew(0, 0) end))
         JR.lset(f, :list, nil)
         JR.lset(f, :keyMappings, nil)
         JR.lset(f, :actionString, nil)
         JR.lset(f, :input, nil)
         JR.lset(f, :size2, 0)
-        (jloop_n68103 = fn jloop_n68103, l_index ->
+        (jloop_n73034 = fn jloop_n73034, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :list, JR.aget(JR.get(this, :keyMappingArray), l_index))
             JR.lset(f, :keyMappings, __MODULE__.jm_get(this, JR.lget(f, :list)))
@@ -129,7 +130,7 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
             JR.aset(JR.get(l_updateMyFontProperties, :inputDeltaXArray), l_index, JR.anew(JR.lget(f, :size2), 0, "I"))
             JR.aset(JR.get(l_updateMyFontProperties, :sepArray), l_index, JR.anew(JR.lget(f, :size2), nil))
             JR.aset(JR.get(l_updateMyFontProperties, :sepWidthArray), l_index, JR.anew(JR.lget(f, :size2), 0, "I"))
-            (jloop_n68898 = fn jloop_n68898, l_index2 ->
+            (jloop_n73829 = fn jloop_n73829, l_index2 ->
               if (l_index2 < JR.lget(f, :size2)) do
                 JR.lset(f, :input, JR.aget(JR.get(JR.lget(f, :list), :objectArray), l_index2))
                 JR.aset(JR.aget(JR.get(l_updateMyFontProperties, :inputDeltaXArray), l_index), l_index2, JR.call(l_font, :jm_stringWidth, [JR.call(JR.lget(f, :input), :jm_getName, [])]))
@@ -148,15 +149,15 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
                 if (JR.aget(JR.aget(JR.get(l_updateMyFontProperties, :sepArray), l_index), l_index2) != JR.get(this, :EMPTY_STRING)) do
                     JR.aset(JR.aget(JR.get(l_updateMyFontProperties, :sepWidthArray), l_index), l_index2, JR.call(l_font, :jm_stringWidth, [JR.aget(JR.aget(JR.get(l_updateMyFontProperties, :sepArray), l_index), l_index2)]))
                 end
-                jloop_n68898.(jloop_n68898, JR.int32(l_index2 + 1))
+                jloop_n73829.(jloop_n73829, JR.int32(l_index2 + 1))
               end
             end
-            jloop_n68898.(jloop_n68898, 0))
-            jloop_n68103.(jloop_n68103, JR.int32(l_index + 1))
+            jloop_n73829.(jloop_n73829, 0))
+            jloop_n73034.(jloop_n73034, JR.int32(l_index + 1))
           end
         end
-        jloop_n68103.(jloop_n68103, 0))
-        JR.put(this, :updateMyFontProperties, l_updateMyFontProperties)
+        jloop_n73034.(jloop_n73034, 0))
+        JR.rput(this, :updateMyFontProperties, l_updateMyFontProperties)
         JR.scall(HelpPaintable, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
@@ -178,20 +179,20 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         JR.lset(f, :gameInputMapping, nil)
         JR.lset(f, :gameKey, nil)
         JR.lset(f, :list, nil)
-        (jloop_n70585 = fn jloop_n70585, l_index ->
+        (jloop_n75516 = fn jloop_n75516, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :gameInputMapping, JR.aget(JR.get(this, :gameInputMappingArray), l_index))
             JR.lset(f, :gameKey, JR.call(JR.lget(f, :gameInputMapping), :jm_getGameKey, []))
             JR.lset(f, :list, JR.call(JR.call(l_gameKeyMapping, :jm_getInputMapping, []), :jm_getMappedInput, [JR.lget(f, :gameKey)]))
             l_size2 = JR.call(JR.lget(f, :list), :jm_size, [])
             JR.aset(l_inputBasicColorArray, l_index, JR.anew(l_size2, nil))
-            (jloop_n70813 = fn jloop_n70813, l_index2 ->
+            (jloop_n75744 = fn jloop_n75744, l_index2 ->
               if (l_index2 < l_size2) do
                 JR.aset(JR.aget(l_inputBasicColorArray, l_index), l_index2, JR.get(this, :basicColor))
-                jloop_n70813.(jloop_n70813, JR.int32(l_index2 + 1))
+                jloop_n75744.(jloop_n75744, JR.int32(l_index2 + 1))
               end
             end
-            jloop_n70813.(jloop_n70813, 0))
+            jloop_n75744.(jloop_n75744, 0))
             if (JR.lget(f, :gameKey) == p_selectedGameKey) do
                 JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, ["Found: selected GameKey: "]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_selectedGameKey])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE)])
@@ -207,15 +208,15 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
             end
             JR.aset(l_keyInfo, l_index, JR.call(JR.lget(f, :gameInputMapping), :jm_getName, []))
             JR.aset(l_keyMappingArray, l_index, JR.lget(f, :list))
-            jloop_n70585.(jloop_n70585, JR.int32(l_index + 1))
+            jloop_n75516.(jloop_n75516, JR.int32(l_index + 1))
           end
         end
-        jloop_n70585.(jloop_n70585, 0))
-        JR.put(this, :keyMappingArray, l_keyMappingArray)
-        JR.put(this, :actionBasicColor, l_actionBasicColor)
-        JR.put(this, :inputBasicColorArray, l_inputBasicColorArray)
+        jloop_n75516.(jloop_n75516, 0))
+        JR.rput(this, :keyMappingArray, l_keyMappingArray)
+        JR.rput(this, :actionBasicColor, l_actionBasicColor)
+        JR.rput(this, :inputBasicColorArray, l_inputBasicColorArray)
         JR.scall(HelpPaintable, :jm_setInputInfoP, [this, l_keyInfo])
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -228,7 +229,7 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         l_stringBuffer = StringMaker.jnew()
         JR.lset(f, :key, nil)
         l_size = JR.call(p_keyList, :jm_size, [])
-        (jloop_n72002 = fn jloop_n72002, l_index ->
+        (jloop_n76933 = fn jloop_n76933, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :key, JR.aget(JR.get(p_keyList, :objectArray), l_index))
             JR.call(l_stringBuffer, :jm_append, [JR.call(JR.lget(f, :key), :jm_getName, [])])
@@ -243,10 +244,10 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
                     end
                 end
             end
-            jloop_n72002.(jloop_n72002, JR.int32(l_index + 1))
+            jloop_n76933.(jloop_n76933, JR.int32(l_index + 1))
           end
         end
-        jloop_n72002.(jloop_n72002, 0))
+        jloop_n76933.(jloop_n76933, 0))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
@@ -271,9 +272,9 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
         JR.lset(f, :list, nil)
         JR.lset(f, :sep, nil)
         JR.lset(f, :beginWidth, 0)
-        (jloop_n73036 = fn jloop_n73036, l_index ->
+        (jloop_n77967 = fn jloop_n77967, l_index ->
           if (l_index < l_size) do
-            JR.lset(f, :y, ((JR.int32(l_index + 3)) * JR.get(JR.get(this, :updateMyFontProperties), :charHeight)))
+            JR.lset(f, :y, JR.int32((JR.int32(l_index + 3)) * JR.get(JR.get(this, :updateMyFontProperties), :charHeight)))
             JR.lset(f, :deltaX, 0)
             JR.lset(f, :list, JR.aget(JR.get(this, :keyMappingArray), l_index))
             JR.lset(f, :size2, JR.call(JR.lget(f, :list), :jm_size, []))
@@ -282,7 +283,7 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
             JR.lset(f, :actionString, JR.aget(JR.get(JR.get(this, :updateMyFontProperties), :actionStringArray), l_index))
             JR.call(p_graphics, :jm_drawString, [JR.lget(f, :actionString), JR.int32(JR.int32(l_halfWidth - JR.lget(f, :beginWidth)) + JR.lget(f, :deltaX)), JR.lget(f, :y), JR.get(this, :anchor)])
             JR.lset(f, :deltaX, JR.int32(JR.lget(f, :deltaX) + JR.aget(JR.get(JR.get(this, :updateMyFontProperties), :actionStringDeltaXArray), l_index)))
-            (jloop_n73498 = fn jloop_n73498, l_index2 ->
+            (jloop_n78429 = fn jloop_n78429, l_index2 ->
               if (l_index2 < JR.lget(f, :size2)) do
                 JR.lset(f, :input, JR.aget(JR.get(JR.lget(f, :list), :objectArray), l_index2))
                 JR.call(p_graphics, :jm_setColor, [JR.call(JR.aget(JR.aget(JR.get(this, :inputBasicColorArray), l_index), l_index2), :jm_intValue, [])])
@@ -292,14 +293,14 @@ def jstatic_MORE_THAN_TWO_IN_LIST_AND(), do: JR.static_get(__MODULE__, :MORE_THA
                 JR.call(p_graphics, :jm_setColor, [JR.call(JR.get(this, :basicColor), :jm_intValue, [])])
                 JR.call(p_graphics, :jm_drawString, [JR.lget(f, :sep), JR.int32(JR.int32(l_halfWidth - JR.lget(f, :beginWidth)) + JR.lget(f, :deltaX)), JR.lget(f, :y), JR.get(this, :anchor)])
                 JR.lset(f, :deltaX, JR.int32(JR.lget(f, :deltaX) + JR.aget(JR.aget(JR.get(JR.get(this, :updateMyFontProperties), :sepWidthArray), l_index), l_index2)))
-                jloop_n73498.(jloop_n73498, JR.int32(l_index2 + 1))
+                jloop_n78429.(jloop_n78429, JR.int32(l_index2 + 1))
               end
             end
-            jloop_n73498.(jloop_n73498, 0))
-            jloop_n73036.(jloop_n73036, JR.int32(l_index + 1))
+            jloop_n78429.(jloop_n78429, 0))
+            jloop_n77967.(jloop_n77967, JR.int32(l_index + 1))
           end
         end
-        jloop_n73036.(jloop_n73036, 0))
+        jloop_n77967.(jloop_n77967, 0))
     end)
   end
 end

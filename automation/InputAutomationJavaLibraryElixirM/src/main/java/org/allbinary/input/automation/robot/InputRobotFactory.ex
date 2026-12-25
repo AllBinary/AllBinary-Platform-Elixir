@@ -1,155 +1,233 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.robot
-% import java.awt.GraphicsDevice
-% import java.awt.GraphicsEnvironment
-% import java.util.Collection
-% import java.util.Iterator
-% import java.util.Set
-% import javax.help.HelpSet
-% import javax.help.event.HelpSetEvent
-% import javax.help.event.HelpSetListener
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.help.JavaHelpSetNotifier
-% import org.allbinary.logic.java.anyType.InterfaceUtil
-% import org.allbinary.logic.system.loader.SecuredNativeLibraryInterface
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
 
--module('InputRobotFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InputRobotFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, inputRobotFactory}, 'InputRobotFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_loadLibraries, 1), do: true
+  def jstatic_method?(:jm_loadLibrary, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, hashtable}, (fun(Target_N66207) -> (get({Target_N66207, '$class'})):createHashtable(Target_N66207) end)('StdUtil':getInstance())),
-    put({This, helpSetListenerInterface}, undefined),
-    ok.
+  def jparam_type(:jm_addListener), do: HelpSetListener
+  def jparam_type(:jm_add), do: InputRobotInterface
+  def jparam_type(:jm_get), do: String
+  def jparam_type(_), do: nil
 
+def jstatic_inputRobotFactory(), do: JR.static_get(__MODULE__, :inputRobotFactory, fn -> nil end)
+  def jstatic_set_inputRobotFactory(value), do: JR.static_put(__MODULE__, :inputRobotFactory, value)
 
-% throws Exception
-getInstance() ->
-        get({'InputRobotFactory', inputRobotFactory}).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :inputRobotFactory, fn -> jstatic_set_inputRobotFactory(InputRobotFactory.jnew()) end)
+    end)
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :hashtable, nil)
+    JR.put(this, :helpSetListenerInterface, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        try
-            Graphenv = 'GraphicsEnvironment':getLocalGraphicsEnvironment(),
-            Screens = (get({Graphenv, '$class'})):getScreenDevices(Graphenv),
-            put({local, inputRobotInterface}, undefined),
-            lists:foreach(fun(I) ->
-                put({local, inputRobotInterface}, 'InputRobot':new(array:get(I, Screens))),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding Robot: ", (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface}))]), This, "getRobots"),
-                (fun(Target_N66576) -> (get({Target_N66576, '$class'})):put(Target_N66576, (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface})), get({local, inputRobotInterface})) end)((get({This, '$class'})):get(This))
-            end, lists:seq(0, array:size(Screens) - 1)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Robots: ", (get({get({This, hashtable}), '$class'})):size(get({This, hashtable}))]), This, "getRobots")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
-        end.
-
-addListener(This, HelpSetListenerInterface) ->
-        put({This, helpSetListenerInterface}, HelpSetListenerInterface).
-
-% throws Exception
-add(This, InputRobotInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding InputRobotInterface: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), This, "add"),
-        (fun(Target_N67022) -> (get({Target_N67022, '$class'})):put(Target_N67022, (get({InputRobotInterface, '$class'})):getName(InputRobotInterface), InputRobotInterface) end)((get({This, '$class'})):get(This)),
-        HelpSet = (get({InputRobotInterface, '$class'})):getHelpSet(InputRobotInterface),
-        case (get({This, helpSetListenerInterface}) =/= undefined) of
-            true ->
-            case (HelpSet =/= undefined) of
-                true ->
-                case (not 'JavaHelpSetNotifier':isNotified(HelpSet)) of
-                    true ->
-                    HelpSetEvent = 'HelpSetEvent':new(This, HelpSet, get({'HelpSetEvent', 'HELPSET_ADDED'})),
-                    (get({get({This, helpSetListenerInterface}), '$class'})):helpSetAdded(get({This, helpSetListenerInterface}), HelpSetEvent);
-                    false -> ok
-                end;
-                false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Null HelpSet For: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), This, "add")
-            end;
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "No HelpSet Listener", This, "add")
-        end.
-
-% throws Exception
-loadLibraries(This) ->
-        Set = (fun(Target_N67519) -> (get({Target_N67519, '$class'})):keySet(Target_N67519) end)((get({This, '$class'})):get(This)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loading Libraries", This, "loadLibraries"),
-        NameArray = (get({Set, '$class'})):toArray(Set),
-        Size = array:size(NameArray),
-        lists:foreach(fun(Index) ->
-            InputRobotInterface = (fun(Target_N67711) -> (get({Target_N67711, '$class'})):get(Target_N67711, array:get(Index, NameArray)) end)('InputRobotFactory':getInstance()),
-            'InputRobotFactory':loadLibrary(InputRobotInterface)
-        end, lists:seq(0, Size - 1));
-% throws Exception
-loadLibraries(Collection) ->
-        LogUtil = 'LogUtil':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, "Loading Libraries", "InputRobotFactory", "loadLibraries"),
-        Iterator = (get({Collection, '$class'})):iterator(Collection),
-        (fun Loop() -> case (get({Iterator, '$class'})):hasNext(Iterator) of true ->
-            'InputRobotFactory':loadLibrary((get({Iterator, '$class'})):next(Iterator)),
-            Loop();
-        false -> ok end end)().
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        
+    nil
+  end
 
 
-% throws Exception
-loadLibrary(InputRobotInterface) ->
-        LogUtil = 'LogUtil':getInstance(),
-        case 'InterfaceUtil':isImplemented('SecuredNativeLibraryInterface', InputRobotInterface) of
-            true ->
-            (get({LogUtil, '$class'})):putF(LogUtil, lists:concat(["Loading Library: ", (get({InputRobotInterface, '$class'})):getName(InputRobotInterface)]), "InputRobotFactory", "loadLibraries"),
-            SecuredNativeLibraryInterface = InputRobotInterface,
-            (get({SecuredNativeLibraryInterface, '$class'})):load(SecuredNativeLibraryInterface);
-            false -> ok
-        end.
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    InputRobotFactory.jstatic_inputRobotFactory()
+  end
 
-% throws Exception
-unloadLibraries(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Unloading Libraries", This, "unloadLibraries"),
-        Set = (fun(Target_N68544) -> (get({Target_N68544, '$class'})):keySet(Target_N68544) end)((get({This, '$class'})):get(This)),
-        put({local, inputRobotInterface}, undefined),
-        InputRobotArray = (get({Set, '$class'})):toArray(Set),
-        Size = array:size(InputRobotArray),
-        lists:foreach(fun(Index) ->
-            put({local, inputRobotInterface}, (get({This, '$class'})):get(This, array:get(Index, InputRobotArray))),
-            case 'InterfaceUtil':isImplemented('SecuredNativeLibraryInterface', get({local, inputRobotInterface})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Unloading Library: ", (get({get({local, inputRobotInterface}), '$class'})):getName(get({local, inputRobotInterface}))]), This, "unloadLibraries"),
-                SecuredNativeLibraryInterface = get({local, inputRobotInterface}),
-                (get({SecuredNativeLibraryInterface, '$class'})):unload(SecuredNativeLibraryInterface);
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            l_graphenv = GraphicsEnvironment.jm_getLocalGraphicsEnvironment()
+            l_screens = JR.call(l_graphenv, :jm_getScreenDevices, [])
+            JR.lset(f, :inputRobotInterface, nil)
+            (jloop_n70597 = fn jloop_n70597, l_i ->
+              if (l_i < JR.alength(l_screens)) do
+                JR.lset(f, :inputRobotInterface, InputRobot.jnew(JR.aget(l_screens, l_i)))
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Adding Robot: " <> JR.str(JR.call(JR.lget(f, :inputRobotInterface), :jm_getName, [])), this, "getRobots"])
+                JR.call(JR.call(this, :jm_get, []), :jm_put, [JR.call(JR.lget(f, :inputRobotInterface), :jm_getName, []), JR.lget(f, :inputRobotInterface)])
+                jloop_n70597.(jloop_n70597, JR.int32(l_i + 1))
+              end
             end
-        end, lists:seq(0, Size - 1)).
+            jloop_n70597.(jloop_n70597, 0))
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Robots: " <> JR.str(JR.call(JR.get(this, :hashtable), :jm_size, [])), this, "getRobots"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-get(This) ->
-        get({This, hashtable}).
 
-get(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Getting Robot: ", Name]), This, "getRobots"),
-        (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Name).
+  def jm_addListener(this, p_helpSetListenerInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :helpSetListenerInterface, p_helpSetListenerInterface)
+    end)
+  end
+
+
+  def jm_add(this, p_inputRobotInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Adding InputRobotInterface: " <> JR.str(JR.call(p_inputRobotInterface, :jm_getName, [])), this, "add"])
+        JR.call(JR.call(this, :jm_get, []), :jm_put, [JR.call(p_inputRobotInterface, :jm_getName, []), p_inputRobotInterface])
+        l_helpSet = JR.call(p_inputRobotInterface, :jm_getHelpSet, [])
+        if (JR.get(this, :helpSetListenerInterface) != nil) do
+            if (l_helpSet != nil) do
+                if !JavaHelpSetNotifier.jm_isNotified(l_helpSet) do
+                    l_helpSetEvent = HelpSetEvent.jnew(this, l_helpSet, HelpSetEvent.jstatic_HELPSET_ADDED())
+                    JR.call(JR.get(this, :helpSetListenerInterface), :jm_helpSetAdded, [l_helpSetEvent])
+                end
+            else
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Null HelpSet For: " <> JR.str(JR.call(p_inputRobotInterface, :jm_getName, [])), this, "add"])
+            end
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["No HelpSet Listener", this, "add"])
+        end
+    end)
+  end
+
+
+  def jm_loadLibraries(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_set = JR.call(JR.call(this, :jm_get, []), :jm_keySet, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Loading Libraries", this, "loadLibraries"])
+        l_nameArray = JR.call(l_set, :jm_toArray, [])
+        l_size = JR.alength(l_nameArray)
+        (jloop_n71846 = fn jloop_n71846, l_index ->
+          if (l_index < l_size) do
+            l_inputRobotInterface = JR.call(InputRobotFactory.jm_getInstance(), :jm_get, [JR.aget(l_nameArray, l_index)])
+            InputRobotFactory.jm_loadLibrary(l_inputRobotInterface)
+            jloop_n71846.(jloop_n71846, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71846.(jloop_n71846, 0))
+    end)
+  end
+
+  def jm_loadLibraries(p_collection) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, ["Loading Libraries", "InputRobotFactory", "loadLibraries"])
+        l_iterator = JR.call(p_collection, :jm_iterator, [])
+        JR.jwhile(fn -> JR.call(l_iterator, :jm_hasNext, []) end, fn ->
+            InputRobotFactory.jm_loadLibrary(JR.call(l_iterator, :jm_next, []))
+        end)
+    end)
+  end
+
+
+
+  def jm_loadLibrary(p_inputRobotInterface) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        if InterfaceUtil.jm_isImplemented("SecuredNativeLibraryInterface", p_inputRobotInterface) do
+            JR.call(l_logUtil, :jm_putF, ["Loading Library: " <> JR.str(JR.call(p_inputRobotInterface, :jm_getName, [])), "InputRobotFactory", "loadLibraries"])
+            l_securedNativeLibraryInterface = p_inputRobotInterface
+            JR.call(l_securedNativeLibraryInterface, :jm_load, [])
+        end
+    end)
+  end
+
+
+  def jm_unloadLibraries(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Unloading Libraries", this, "unloadLibraries"])
+        l_set = JR.call(JR.call(this, :jm_get, []), :jm_keySet, [])
+        JR.lset(f, :inputRobotInterface, nil)
+        l_inputRobotArray = JR.call(l_set, :jm_toArray, [])
+        l_size = JR.alength(l_inputRobotArray)
+        (jloop_n72861 = fn jloop_n72861, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :inputRobotInterface, JR.call(this, :jm_get, [JR.aget(l_inputRobotArray, l_index)]))
+            if InterfaceUtil.jm_isImplemented("SecuredNativeLibraryInterface", JR.lget(f, :inputRobotInterface)) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Unloading Library: " <> JR.str(JR.call(JR.lget(f, :inputRobotInterface), :jm_getName, [])), this, "unloadLibraries"])
+                l_securedNativeLibraryInterface = JR.lget(f, :inputRobotInterface)
+                JR.call(l_securedNativeLibraryInterface, :jm_unload, [])
+            end
+            jloop_n72861.(jloop_n72861, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72861.(jloop_n72861, 0))
+    end)
+  end
+
+
+  def jm_get(this) do
+    _ = this
+    JR.get(this, :hashtable)
+  end
+
+
+  def jm_get(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Getting Robot: " <> JR.str(p_name), this, "getRobots"])
+        throw({:jreturn, JR.call(JR.get(this, :hashtable), :jm_get, [p_name])})
+    end)
+  end
+end
+
 

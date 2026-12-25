@@ -1,48 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.init.db
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init.db
 
--module('StaticPagesDbInitInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule StaticPagesDbInitInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('DbInitInfo', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: DbInitInfo
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'INITFILE'}, "staticpagesbinitdata.dat"),
-    ok.
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    ok.
+def jstatic_INITFILE(), do: "staticpagesbinitdata.dat"
+  def jstatic_set_INITFILE(value), do: JR.static_put(__MODULE__, :INITFILE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-        'DbInitInfo':'$init'(This, get({'StaticPagesDbInitInfo', 'INITFILE'}), true).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        DbInitInfo.jinit(this, StaticPagesDbInitInfo.jstatic_INITFILE(), true)
+        StaticPagesDbInitInfo.jinitfields(this)
+    end)
+  end
 
-new(Read) when is_boolean(Read) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Read),
-    This.
 
-'$init'(This, Read) when is_boolean(Read) ->
-        'DbInitInfo':'$init'(This, get({'StaticPagesDbInitInfo', 'INITFILE'}), Read).
+  def jnew(p_read) when is_boolean(p_read) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_read)
+    this
+  end
+
+  def jinit(this, p_read) when is_boolean(p_read) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        DbInitInfo.jinit(this, StaticPagesDbInitInfo.jstatic_INITFILE(), p_read)
+        StaticPagesDbInitInfo.jinitfields(this)
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule MultitouchReleaseHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ReleaseHelper
   def jstatic_method?(_, _), do: false
 
@@ -59,7 +60,7 @@ defmodule MultitouchReleaseHelper do
         l_cancelTouchButtonInput = JR.call(CancelTouchButtonInputFactory.jm_getInstance(), :jm_getCancel, [p_touchButtonInput])
         JR.lset(f, :nextTouchButtonInput, nil)
         JR.lset(f, :gameKeyEvent, nil)
-        (jloop_n65920 = fn jloop_n65920, l_index ->
+        (jloop_n67404 = fn jloop_n67404, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :nextTouchButtonInput, JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_get, [l_index]))
             if (l_cancelTouchButtonInput == JR.lget(f, :nextTouchButtonInput)) do
@@ -68,10 +69,10 @@ defmodule MultitouchReleaseHelper do
                 JR.call(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :upGameKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
                 JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_removeAt, [l_index])
             end
-            jloop_n65920.(jloop_n65920, JR.int32(l_index - 1))
+            jloop_n67404.(jloop_n67404, JR.int32(l_index - 1))
           end
         end
-        jloop_n65920.(jloop_n65920, JR.int32(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_size, []) - 1)))
+        jloop_n67404.(jloop_n67404, JR.int32(JR.call(JR.get(JR.get(this, :touchButtonRecognizer), :currentlyPressedTouchButtonSingleton), :jm_size, []) - 1)))
     end)
   end
 

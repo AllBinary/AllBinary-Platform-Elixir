@@ -1,105 +1,158 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package taghelpers
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
-% import org.allbinary.logic.visual.transform.TransformFactory
-% import org.allbinary.logic.visual.transform.TransformInterface
-% import org.allbinary.logic.visual.transform.data.TransformDocumentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package taghelpers
 
--module('ViewHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransformInterface
+defmodule ViewHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, componentInterface}, undefined),
-    put({This, 'NO_TYPE'}, 0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TransformInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTransformDocumentInterface), do: TransformDocumentInterface
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :componentInterface, nil)
+    JR.put(this, :NO_TYPE, 0)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    init_fields(This),
-        put({This, componentInterface}, (fun(Target_N66145) -> (get({Target_N66145, '$class'})):getInstance(Target_N66145, get({This, abeClientInformation}), HashMap, PageContext) end)('TransformFactory':getInstance())).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        
+        JR.put(this, :NO_TYPE, 0)
+    nil
+  end
 
-getTypeId(This) ->
-        get({This, 'NO_TYPE'}).
 
-% throws Exception
-view(This) ->
-        try
-            (get({get({This, componentInterface}), '$class'})):view(get({This, componentInterface}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed to View: "),
-            case (get({This, componentInterface}) =/= undefined) of
-                true ->
-                put({local, error}, lists:concat([get({local, error}), atom_to_list(get({get({This, componentInterface}), '$class'}))]));
-                false ->
-                put({local, error}, lists:concat([get({local, error}), "Unknown"]))
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-% throws Exception
-toXmlDoc(This) ->
-        try
-            erlang:error({'Exception', lists:concat(["Hmm: ", (fun(Target_N66845) -> (get({Target_N66845, '$class'})):getDoc(Target_N66845) end)((get({get({This, componentInterface}), '$class'})):getTransformDocumentInterface(get({This, componentInterface})))])})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, error}, "Failed to View: "),
-            case (get({This, componentInterface}) =/= undefined) of
-                true ->
-                put({local, error}, lists:concat([get({local, error}), atom_to_list(get({get({This, componentInterface}), '$class'}))]));
-                false ->
-                put({local, error}, lists:concat([get({local, error}), "Unknown"]))
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :componentInterface, JR.call(TransformFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), p_hashMap, p_pageContext]))
+    end)
+  end
 
-getViewObject(This) ->
-        get({This, componentInterface}).
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        (get({get({This, componentInterface}), '$class'})):getTransformInfoInterface(get({This, componentInterface})).
+  def jm_getTypeId(this) do
+    _ = this
+    JR.get(this, :NO_TYPE)
+  end
 
-getTransformDocumentInterface(This) ->
-        undefined.
 
-setTransformDocumentInterface(This, ViewDocumentInterface) ->
-        ok.
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, JR.call(JR.get(this, :componentInterface), :jm_view, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.lset(f, :error, "Failed to View: ")
+            if (JR.get(this, :componentInterface) != nil) do
+                JR.lset(f, :error, JR.str(JR.lget(f, :error)) <> JR.str(JR.class_name(JR.get(this, :componentInterface))))
+            else
+                JR.lset(f, :error, JR.str(JR.lget(f, :error)) <> JR.str("Unknown"))
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jexception, JR.exception("Exception", "Hmm: " <> JR.str(JR.call(JR.call(JR.get(this, :componentInterface), :jm_getTransformDocumentInterface, []), :jm_getDoc, [])))})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.lset(f, :error, "Failed to View: ")
+            if (JR.get(this, :componentInterface) != nil) do
+                JR.lset(f, :error, JR.str(JR.lget(f, :error)) <> JR.str(JR.class_name(JR.get(this, :componentInterface))))
+            else
+                JR.lset(f, :error, JR.str(JR.lget(f, :error)) <> JR.str("Unknown"))
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getViewObject(this) do
+    _ = this
+    JR.get(this, :componentInterface)
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.call(JR.get(this, :componentInterface), :jm_getTransformInfoInterface, [])
+  end
+
+
+  def jm_getTransformDocumentInterface(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_setTransformDocumentInterface(this, p_viewDocumentInterface) do
+    _ = this
+    nil
+  end
+end
+
 

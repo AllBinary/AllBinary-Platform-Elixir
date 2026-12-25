@@ -1,141 +1,270 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonPhoneStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money
 
--module('Money').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule Money do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, units}, undefined),
-    put({This, 'DEFAULT_CURRENCY'}, "USD"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-
-new(UsDollarStr) when (is_list(UsDollarStr) orelse UsDollarStr =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UsDollarStr),
-    This;
-new(Units) when is_integer(Units) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Units),
-    This;
-new(Money) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Money),
-    This.
-
-'$init'(This, UsDollarStr) when (is_list(UsDollarStr) orelse UsDollarStr =:= undefined) ->
-    init_fields(This),
-        case ((UsDollarStr =/= undefined) andalso (fun(Target_N66000) -> (get({Target_N66000, '$class'})):isNumber(Target_N66000, UsDollarStr) end)('StringValidationUtil':getInstance())) of
-            true ->
-            put({This, units}, (get({This, '$class'})):convertUsdToUnits(This, UsDollarStr));
-            false -> ok
-        end;
-'$init'(This, Units) when is_integer(Units) ->
-    init_fields(This),
-        put({This, units}, Units);
-'$init'(This, Money) ->
-    init_fields(This),
-        put({This, units}, (get({Money, '$class'})):getUnits(Money)).
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This),
-        put({This, units}, 0).
+  def jparam_type(:jm_subtract), do: String
+  def jparam_type(:jm_convertUnitsTo), do: String
+  def jparam_type(:jm_convertUsdToUnits), do: String
+  def jparam_type(_), do: nil
 
 
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :units, nil)
+    JR.put(this, :DEFAULT_CURRENCY, nil)
+    nil
+  end
 
-isValid(This) ->
-        try
-        case (((get({This, units}) =/= undefined) andalso ((get({get({This, units}), '$class'})):longValue(get({This, units})) > 0)) andalso ((get({get({This, units}), '$class'})):longValue(get({This, units})) < get({'Long', 'MAX_VALUE'}))) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        JR.rput(this, :DEFAULT_CURRENCY, "USD")
+    nil
+  end
+
+
+  def jnew(p_units) when is_integer(p_units) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_units)
+    this
+  end
+
+  def jnew(p_usDollarStr) when (is_binary(p_usDollarStr) or is_nil(p_usDollarStr)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_usDollarStr)
+    this
+  end
+
+  def jnew(p_money) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_money)
+    this
+  end
+
+  def jinit(this, p_units) when is_integer(p_units) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :units, p_units)
+    end)
+  end
+
+  def jinit(this, p_usDollarStr) when (is_binary(p_usDollarStr) or is_nil(p_usDollarStr)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if ((p_usDollarStr != nil) && JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [p_usDollarStr])) do
+            JR.rput(this, :units, __MODULE__.jm_convertUsdToUnits(this, p_usDollarStr))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-add(This, UsDollarStr) when (is_list(UsDollarStr) orelse UsDollarStr =:= undefined) ->
-        put({This, units}, ((get({get({This, units}), '$class'})):longValue(get({This, units})) + (get({This, '$class'})):convertUsdToUnits(This, UsDollarStr)));
-add(This, MoreMoney) ->
-        (get({This, '$class'})):add(This, (get({MoreMoney, '$class'})):toString(MoreMoney)).
-
-
-subtract(This, UsDollarStr) when (is_list(UsDollarStr) orelse UsDollarStr =:= undefined) ->
-        put({This, units}, ((get({get({This, units}), '$class'})):longValue(get({This, units})) - (get({This, '$class'})):convertUsdToUnits(This, UsDollarStr))).
-
-multiply(This, Multiplier) when is_integer(Multiplier) ->
-        put({This, units}, ((get({get({This, units}), '$class'})):longValue(get({This, units})) * Multiplier));
-multiply(This, Multiplier) ->
-        put({This, units}, (fun(Target_N66747) -> (get({Target_N66747, '$class'})):longValue(Target_N66747) end)(((get({get({This, units}), '$class'})):longValue(get({This, units})) * (get({Multiplier, '$class'})):floatValue(Multiplier)))).
+  def jinit(this, p_money) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :units, JR.call(p_money, :jm_getUnits, []))
+    end)
+  end
+  def jctors_1(), do: [{:jctor_N66975, [Money]}, {:jctor_N67133, [String]}, {:jctor_N67305, [nil]}]
 
 
-convertUnitsTo(This, Currency) when (is_list(Currency) orelse Currency =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        case ((get({Currency, '$class'})):compareTo(Currency, get({This, 'DEFAULT_CURRENCY'})) =:= 0) of
-            true ->
-            Dollar = ((get({get({This, units}), '$class'})):longValue(get({This, units})) / 100),
-            Cents = ((get({get({This, units}), '$class'})):longValue(get({This, units})) - ((Dollar * 100))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({Dollar, '$class'})):toString(Dollar)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-            case (Cents < 10) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonPhoneStrings':getInstance(), 'ZERO'}));
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({Cents, '$class'})):toString(Cents));
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jctor_N66975(this, p_money) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :units, JR.call(p_money, :jm_getUnits, []))
+    end)
+  end
 
-convertUsdToUnits(This, UsDollarStr) when (is_list(UsDollarStr) orelse UsDollarStr =:= undefined) ->
-        put({local, localUnit}, 0),
-        Index = allbinary_java:index_of(UsDollarStr, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        StringUtil = 'StringUtil':getInstance(),
-        put({local, dollarStr}, get({StringUtil, 'EMPTY_STRING'})),
-        put({local, centsStr}, get({StringUtil, 'EMPTY_STRING'})),
-        case (Index < 1) of
-            true ->
-            put({local, dollarStr}, allbinary_java:to_string(UsDollarStr)),
-            put({local, centsStr}, "00");
-            false ->
-            put({local, dollarStr}, allbinary_java:to_string(string:slice(UsDollarStr, 0, (Index) - (0)))),
-            put({local, centsStr}, allbinary_java:to_string(string:slice(UsDollarStr, (Index + 1))))
-        end,
-        put({local, localUnit}, (fun(Target_N67961) -> (get({Target_N67961, '$class'})):longValue(Target_N67961) end)(((get({get({local, dollarStr}), '$class'})):longValue(get({local, dollarStr})) * 100))),
-        put({local, localUnit}, (get({local, localUnit}) + (get({get({local, centsStr}), '$class'})):longValue(get({local, centsStr})))),
-        get({local, localUnit}).
+  def jctor_N67133(this, p_usDollarStr) when (is_binary(p_usDollarStr) or is_nil(p_usDollarStr)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if ((p_usDollarStr != nil) && JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [p_usDollarStr])) do
+            JR.rput(this, :units, __MODULE__.jm_convertUsdToUnits(this, p_usDollarStr))
+        end
+    end)
+  end
 
-getUnits(This) ->
-        (get({get({This, units}), '$class'})):longValue(get({This, units})).
+  def jctor_N67305(this, p_units) when is_integer(p_units) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :units, p_units)
+    end)
+  end
 
-getUnitsLong(This) ->
-        get({This, units}).
 
-toString(This) ->
-        allbinary_java:to_string((get({This, '$class'})):convertUnitsTo(This, get({This, 'DEFAULT_CURRENCY'}))).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :units, 0)
+    end)
+  end
+
+
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (((JR.get(this, :units) != nil) && (JR.call(JR.get(this, :units), :jm_longValue, []) > 0)) && (JR.call(JR.get(this, :units), :jm_longValue, []) < J.Long.jstatic_MAX_VALUE())) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
+
+
+  def jm_add(this, p_usDollarStr) when (is_binary(p_usDollarStr) or is_nil(p_usDollarStr)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :units, JR.int64(JR.call(JR.get(this, :units), :jm_longValue, []) + __MODULE__.jm_convertUsdToUnits(this, p_usDollarStr)))
+    end)
+  end
+
+  def jm_add(this, p_moreMoney) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_add, [JR.call(p_moreMoney, :jm_toString, [])])
+    end)
+  end
+
+
+
+  def jm_subtract(this, p_usDollarStr) when (is_binary(p_usDollarStr) or is_nil(p_usDollarStr)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :units, JR.int64(JR.call(JR.get(this, :units), :jm_longValue, []) - __MODULE__.jm_convertUsdToUnits(this, p_usDollarStr)))
+    end)
+  end
+
+
+  def jm_multiply(this, p_multiplier) when is_integer(p_multiplier) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :units, JR.int64(JR.call(JR.get(this, :units), :jm_longValue, []) * p_multiplier))
+    end)
+  end
+
+  def jm_multiply(this, p_multiplier) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :units, JR.call((JR.f32(JR.call(JR.get(this, :units), :jm_longValue, [])) * JR.call(p_multiplier, :jm_floatValue, [])), :jm_longValue, []))
+    end)
+  end
+
+
+
+  def jm_convertUnitsTo(this, p_currency) when (is_binary(p_currency) or is_nil(p_currency)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        if (JR.call(p_currency, :jm_compareTo, [JR.get(this, :DEFAULT_CURRENCY)]) == 0) do
+            l_dollar = div(JR.call(JR.get(this, :units), :jm_longValue, []), 100)
+            l_cents = JR.int64(JR.call(JR.get(this, :units), :jm_longValue, []) - (JR.int64(l_dollar * 100)))
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_dollar, :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+            if (l_cents < 10) do
+                JR.call(l_stringBuffer, :jm_append, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+            end
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_cents, :jm_toString, [])])
+        end
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_convertUsdToUnits(this, p_usDollarStr) when (is_binary(p_usDollarStr) or is_nil(p_usDollarStr)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :localUnit, 0)
+        l_index = JR.index_of(p_usDollarStr, JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP))
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.lset(f, :dollarStr, JR.get(l_stringUtil, :EMPTY_STRING))
+        JR.lset(f, :centsStr, JR.get(l_stringUtil, :EMPTY_STRING))
+        if (l_index < 1) do
+            JR.lset(f, :dollarStr, JR.new_string(p_usDollarStr))
+            JR.lset(f, :centsStr, "00")
+        else
+            JR.lset(f, :dollarStr, JR.new_string(JR.substring(p_usDollarStr, 0, l_index)))
+            JR.lset(f, :centsStr, JR.new_string(JR.substring(p_usDollarStr, JR.int32(l_index + 1))))
+        end
+        JR.lset(f, :localUnit, JR.call(JR.int64(JR.call(JR.lget(f, :dollarStr), :jm_longValue, []) * 100), :jm_longValue, []))
+        JR.lset(f, :localUnit, JR.int64(JR.lget(f, :localUnit) + JR.call(JR.lget(f, :centsStr), :jm_longValue, [])))
+        throw({:jreturn, JR.lget(f, :localUnit)})
+    end)
+  end
+
+
+  def jm_getUnits(this) do
+    _ = this
+    JR.call(JR.get(this, :units), :jm_longValue, [])
+  end
+
+
+  def jm_getUnitsLong(this) do
+    _ = this
+    JR.get(this, :units)
+  end
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.new_string(__MODULE__.jm_convertUnitsTo(this, JR.get(this, :DEFAULT_CURRENCY)))
+  end
+end
+
 

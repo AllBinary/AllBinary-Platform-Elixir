@@ -1,122 +1,351 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools
-% import java.awt
-% import javax.swing.tree.MutableTreeNode
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom
-% import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
--module('GraphicItemInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule GraphicItemInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setColor), do: J.Color
+  def jparam_type(:jm_setPointsInterface), do: Points
+  def jparam_type(:jm_setFulcrumPoint), do: GPoint
+  def jparam_type(:jm_toDom), do: CanvasDom
+  def jparam_type(:jm_addPoint), do: GPoint
+  def jparam_type(:jm_mouseEntered), do: J.MouseEvent
+  def jparam_type(:jm_mouseExited), do: J.MouseEvent
+  def jparam_type(:jm_keyPressed), do: J.KeyEvent
+  def jparam_type(:jm_keyReleased), do: J.KeyEvent
+  def jparam_type(:jm_keyTyped), do: J.KeyEvent
+  def jparam_type(_), do: nil
 
 
-getName(This) ->
-    erlang:error({abstract_method, getName}).
 
-setColor(This, Color) ->
-    erlang:error({abstract_method, setColor}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getName")})
+    end)
+  end
 
-getTreeNode(This) ->
-    erlang:error({abstract_method, getTreeNode}).
 
-getPointsInterface(This) ->
-    erlang:error({abstract_method, getPointsInterface}).
+  def jm_setColor(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setColor")})
+    end)
+  end
 
-setPointsInterface(This, Points) ->
-    erlang:error({abstract_method, setPointsInterface}).
 
-isValid(This) ->
-    erlang:error({abstract_method, isValid}).
+  def jm_getTreeNode(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTreeNode")})
+    end)
+  end
 
-isActive(This) ->
-    erlang:error({abstract_method, isActive}).
 
-deactivate(This) ->
-    erlang:error({abstract_method, deactivate}).
+  def jm_getPointsInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPointsInterface")})
+    end)
+  end
 
-activate(This) ->
-    erlang:error({abstract_method, activate}).
 
-setFulcrumPoint(This, Point) ->
-    erlang:error({abstract_method, setFulcrumPoint}).
+  def jm_setPointsInterface(this, p_points) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPointsInterface")})
+    end)
+  end
 
-% throws Exception
-translate(This, X, Y) when is_integer(X), is_integer(Y) ->
-    erlang:error({abstract_method, translate}).
 
-setRotate(This, Theta) when is_number(Theta) ->
-    erlang:error({abstract_method, setRotate}).
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isValid")})
+    end)
+  end
 
-addRotate(This, Theta) when is_number(Theta) ->
-    erlang:error({abstract_method, addRotate}).
 
-setAngle(This, Angle) when is_number(Angle) ->
-    erlang:error({abstract_method, setAngle}).
+  def jm_isActive(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isActive")})
+    end)
+  end
 
-addAngle(This, Angle) when is_number(Angle) ->
-    erlang:error({abstract_method, addAngle}).
 
-getAngle(This) ->
-    erlang:error({abstract_method, getAngle}).
+  def jm_deactivate(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "deactivate")})
+    end)
+  end
 
-paint(This, G, CanvasAngle, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
-    erlang:error({abstract_method, paint}).
 
-% throws Exception
-toDom(This, CanvasDom) ->
-    erlang:error({abstract_method, toDom}).
+  def jm_activate(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "activate")})
+    end)
+  end
 
-removePoint(This) ->
-    erlang:error({abstract_method, removePoint}).
 
-addPoint(This, Point) ->
-    erlang:error({abstract_method, addPoint}).
+  def jm_setFulcrumPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setFulcrumPoint")})
+    end)
+  end
 
-mouseClicked(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-    erlang:error({abstract_method, mouseClicked}).
 
-mouseEntered(This, MouseEvent) ->
-    erlang:error({abstract_method, mouseEntered}).
+  def jm_translate(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "translate")})
+    end)
+  end
 
-mouseExited(This, MouseEvent) ->
-    erlang:error({abstract_method, mouseExited}).
 
-mousePressed(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-    erlang:error({abstract_method, mousePressed}).
+  def jm_setRotate(this, p_theta) when is_number(p_theta) do
+    p_theta = p_theta * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setRotate")})
+    end)
+  end
 
-mouseReleased(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-    erlang:error({abstract_method, mouseReleased}).
 
-mouseDragged(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-    erlang:error({abstract_method, mouseDragged}).
+  def jm_addRotate(this, p_theta) when is_number(p_theta) do
+    p_theta = p_theta * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addRotate")})
+    end)
+  end
 
-mouseMoved(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-    erlang:error({abstract_method, mouseMoved}).
 
-keyPressed(This, KeyEvent) ->
-    erlang:error({abstract_method, keyPressed}).
+  def jm_setAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setAngle")})
+    end)
+  end
 
-keyReleased(This, KeyEvent) ->
-    erlang:error({abstract_method, keyReleased}).
 
-keyTyped(This, KeyEvent) ->
-    erlang:error({abstract_method, keyTyped}).
+  def jm_addAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addAngle")})
+    end)
+  end
 
-% throws Exception
-duplicate(This) ->
-    erlang:error({abstract_method, duplicate}).
+
+  def jm_getAngle(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAngle")})
+    end)
+  end
+
+
+  def jm_paint(this, p_g, p_canvasAngle, p_dimension, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "paint")})
+    end)
+  end
+
+
+  def jm_toDom(this, p_canvasDom) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toDom")})
+    end)
+  end
+
+
+  def jm_removePoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "removePoint")})
+    end)
+  end
+
+
+  def jm_addPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addPoint")})
+    end)
+  end
+
+
+  def jm_mouseClicked(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseClicked")})
+    end)
+  end
+
+
+  def jm_mouseEntered(this, p_mouseEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseEntered")})
+    end)
+  end
+
+
+  def jm_mouseExited(this, p_mouseEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseExited")})
+    end)
+  end
+
+
+  def jm_mousePressed(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mousePressed")})
+    end)
+  end
+
+
+  def jm_mouseReleased(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseReleased")})
+    end)
+  end
+
+
+  def jm_mouseDragged(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseDragged")})
+    end)
+  end
+
+
+  def jm_mouseMoved(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "mouseMoved")})
+    end)
+  end
+
+
+  def jm_keyPressed(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "keyPressed")})
+    end)
+  end
+
+
+  def jm_keyReleased(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "keyReleased")})
+    end)
+  end
+
+
+  def jm_keyTyped(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "keyTyped")})
+    end)
+  end
+
+
+  def jm_duplicate(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "duplicate")})
+    end)
+  end
+end
+
 

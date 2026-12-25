@@ -4,6 +4,7 @@
 defmodule LayerManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -31,13 +32,13 @@ defmodule LayerManager do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
         
-        JR.put(this, :list, BasicArrayListD.jnew())
-        JR.put(this, :anyType, SynchObject.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :anyType, SynchObject.jnew())
     nil
   end
 
@@ -55,7 +56,7 @@ defmodule LayerManager do
       JObject.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :layerManagerLogging, p_layerManagerLogging)
+        JR.rput(this, :layerManagerLogging, p_layerManagerLogging)
     end)
   end
 
@@ -75,17 +76,17 @@ defmodule LayerManager do
         if l_had do
             JR.lset(f, :nextLayerInterface, nil)
             l_size = JR.call(JR.get(this, :list), :jm_size, [])
-            (jloop_n66549 = fn jloop_n66549, l_index ->
+            (jloop_n71640 = fn jloop_n71640, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :nextLayerInterface, JR.call(JR.get(this, :list), :jm_get, [l_index]))
                 if (JR.call(p_layerInterface, :jm_getZP, []) > JR.call(JR.lget(f, :nextLayerInterface), :jm_getZP, [])) do
                     JR.call(JR.get(this, :list), :jm_addAt, [l_index, p_layerInterface])
                     throw({:jreturn, nil})
                 end
-                jloop_n66549.(jloop_n66549, JR.int32(l_index + 1))
+                jloop_n71640.(jloop_n71640, JR.int32(l_index + 1))
               end
             end
-            jloop_n66549.(jloop_n66549, 0))
+            jloop_n71640.(jloop_n71640, 0))
             JR.call(JR.get(this, :list), :jm_add, [p_layerInterface])
         end
     end)
@@ -99,17 +100,17 @@ defmodule LayerManager do
       _ = f
         JR.lset(f, :nextLayerInterface, nil)
         l_size = JR.call(JR.get(this, :list), :jm_size, [])
-        (jloop_n66951 = fn jloop_n66951, l_index ->
+        (jloop_n72042 = fn jloop_n72042, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :nextLayerInterface, JR.call(JR.get(this, :list), :jm_get, [l_index]))
             if (JR.call(p_layerInterface, :jm_getZP, []) > JR.call(JR.lget(f, :nextLayerInterface), :jm_getZP, [])) do
                 JR.call(this, :jm_appendAt, [p_layerInterface, l_index])
                 throw({:jreturn, nil})
             end
-            jloop_n66951.(jloop_n66951, JR.int32(l_index + 1))
+            jloop_n72042.(jloop_n72042, JR.int32(l_index + 1))
           end
         end
-        jloop_n66951.(jloop_n66951, 0))
+        jloop_n72042.(jloop_n72042, 0))
         JR.call(this, :jm_append, [p_layerInterface])
     end)
   end
@@ -182,7 +183,7 @@ defmodule LayerManager do
         JR.synchronized(JR.get(this, :anyType), fn ->
             JR.lset(f, :comp, nil)
             JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
-            JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
                 JR.lset(f, :comp, JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index)))
                 if ((JR.lget(f, :comp) != nil) && JR.call(JR.lget(f, :comp), :jm_isVisible, [])) do
                     JR.call(JR.lget(f, :comp), :jm_paint, [p_g])

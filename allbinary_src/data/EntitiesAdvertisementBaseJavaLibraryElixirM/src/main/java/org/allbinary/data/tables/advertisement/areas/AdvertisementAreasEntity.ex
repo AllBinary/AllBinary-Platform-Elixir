@@ -1,123 +1,187 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.advertisement.areas
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.advertisement.area.AdvertisementArea
-% import org.allbinary.business.advertisement.area.AdvertisementAreaData
-% import org.allbinary.business.advertisement.area.AdvertisementAreaInterface
-% import org.allbinary.business.advertisement.campaign.AdvertisementCampaignData
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.string.StringMaker
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.advertisement.areas
 
--module('AdvertisementAreasEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AdvertisementAreasEntityInterface
+defmodule AdvertisementAreasEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [AdvertisementAreasEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "advertisements"),
-    ok.
+  def jparam_type(:jm_delete), do: String
+  def jparam_type(:jm_get), do: String
+  def jparam_type(:jm_update), do: J.HashMap
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :tableName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tableName, "advertisements")
+    nil
+  end
 
-delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        try
-            'AbSqlBean':deleteWhere(This, get({'EntryData':getInstance(), 'ID'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        AdvertisementAreasEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_delete(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, JR.get(EntryData.jm_getInstance(), :ID), p_value])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(JR.get(this, :commonStrings), :delete)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :delete), JR.lget(f, :e)])
             end
-        end.
-
-% throws Exception
-get(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        KeysAndValues = (fun(Target_N66864) -> (get({Target_N66864, '$class'})):createHashMap(Target_N66864) end)('StdUtil':getInstance()),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
-        HashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
-        Vector = 'BasicArrayListD':new(),
-        Size = (get({HashMapVector, '$class'})):size(HashMapVector),
-        lists:foreach(fun(Index) ->
-            HashMap = (get({HashMapVector, '$class'})):get(HashMapVector, Index),
-            case (HashMap =/= undefined) of
-                true ->
-                (get({Vector, '$class'})):add(Vector, 'AdvertisementArea':new(HashMap));
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        Vector.
-
-% throws Exception
-get(This, StoreName, AdvertisementAreaName) when (is_list(StoreName) orelse StoreName =:= undefined), (is_list(AdvertisementAreaName) orelse AdvertisementAreaName =:= undefined) ->
-        try
-        KeysAndValues = (fun(Target_N67410) -> (get({Target_N67410, '$class'})):createHashMap(Target_N67410) end)('StdUtil':getInstance()),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), StoreName),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'AdvertisementAreaData':getInstance(), 'NAME'}), AdvertisementAreaName),
-        HashMap = 'AbSqlBean':getRow(This, KeysAndValues),
-        case (HashMap =/= undefined) of
-            true ->
-            throw({'$return', 'AdvertisementArea':new(HashMap)});
-            false ->
-            throw({'$return', undefined})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-createTableStatement(This) ->
-        AdvertisementAreaData = 'AdvertisementAreaData':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'START'})),
-        (fun(Target_N67970) -> (get({Target_N67970, '$class'})):append(Target_N67970, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N67977) -> (get({Target_N67977, '$class'})):append(Target_N67977, get({AdvertisementAreaData, 'NAME'})) end)((fun(Target_N67984) -> (get({Target_N67984, '$class'})):append(Target_N67984, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N67991) -> (get({Target_N67991, '$class'})):append(Target_N67991, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N67998) -> (get({Target_N67998, '$class'})):append(Target_N67998, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N68005) -> (get({Target_N68005, '$class'})):append(Target_N68005, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N68012) -> (get({Target_N68012, '$class'})):append(Target_N68012, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N68019) -> (get({Target_N68019, '$class'})):append(Target_N68019, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N68026) -> (get({Target_N68026, '$class'})):append(Target_N68026, get({'AdvertisementCampaignData':getInstance(), 'NAME'})) end)((fun(Target_N68033) -> (get({Target_N68033, '$class'})):append(Target_N68033, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N68040) -> (get({Target_N68040, '$class'})):append(Target_N68040, get({AdvertisementAreaData, 'CONSTRAINTS'})) end)((fun(Target_N68047) -> (get({Target_N68047, '$class'})):append(Target_N68047, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N68054) -> (get({Target_N68054, '$class'})):append(Target_N68054, get({AdvertisementAreaData, 'DESCRIPTION'})) end)((fun(Target_N68061) -> (get({Target_N68061, '$class'})):append(Target_N68061, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N68068) -> (get({Target_N68068, '$class'})):append(Target_N68068, get({'StoreFrontData':getInstance(), 'NAME'})) end)((fun(Target_N68075) -> (get({Target_N68075, '$class'})):append(Target_N68075, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({AdvertisementAreaData, 'NAME'})))))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_delete(this, a1), do: JR.scall(AbSqlBean, :jm_delete, [this, a1])
 
-createTable(This) ->
-        ReturnStr = 'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)),
-        ReturnStr.
 
-update(This, UpdatedValues) ->
-        'AbSqlBean':updateWhere(This, get({'AdvertisementAreaData':getInstance(), 'NAME'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'AdvertisementAreaData':getInstance(), 'NAME'})), UpdatedValues).
+  def jm_get(this, p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_keysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_storeName])
+        l_hashMapVector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+        l_vector = BasicArrayListD.jnew()
+        l_size = JR.call(l_hashMapVector, :jm_size, [])
+        (jloop_n74116 = fn jloop_n74116, l_index ->
+          if (l_index < l_size) do
+            l_hashMap = JR.call(l_hashMapVector, :jm_get, [l_index])
+            if (l_hashMap != nil) do
+                JR.call(l_vector, :jm_add, [AdvertisementArea.jnew(l_hashMap)])
+            end
+            jloop_n74116.(jloop_n74116, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74116.(jloop_n74116, 0))
+        throw({:jreturn, l_vector})
+    end)
+  end
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_get(this, a1), do: JR.scall(AbSqlBean, :jm_get, [this, a1])
 
-insert(This, Values) ->
-        'AbSqlBean':insert(This, Values).
+
+  def jm_get(this, p_storeName, p_advertisementAreaName) when (is_binary(p_storeName) or is_nil(p_storeName)) and (is_binary(p_advertisementAreaName) or is_nil(p_advertisementAreaName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_keysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_storeName])
+        JR.call(l_keysAndValues, :jm_put, [JR.get(AdvertisementAreaData.jm_getInstance(), :NAME), p_advertisementAreaName])
+        l_hashMap = JR.scall(AbSqlBean, :jm_getRow, [this, l_keysAndValues])
+        if (l_hashMap != nil) do
+            throw({:jreturn, AdvertisementArea.jnew(l_hashMap)})
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
+
+  def jm_get(this, a1, a2), do: JR.scall(AbSqlBean, :jm_get, [this, a1, a2])
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_advertisementAreaData = AdvertisementAreaData.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getTableName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)])
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(l_advertisementAreaData, :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(l_advertisementAreaData, :DESCRIPTION)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(l_advertisementAreaData, :CONSTRAINTS)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)]), :jm_append, [JR.get(AdvertisementCampaignData.jm_getInstance(), :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [JR.get(l_advertisementAreaData, :NAME)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_returnStr = JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+        throw({:jreturn, l_returnStr})
+    end)
+  end
+
+
+  def jm_update(this, p_updatedValues) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_updateWhere, [this, JR.get(AdvertisementAreaData.jm_getInstance(), :NAME), JR.call(p_updatedValues, :jm_get, [JR.get(AdvertisementAreaData.jm_getInstance(), :NAME)]), p_updatedValues])
+    end)
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+    end)
+  end
+end
+
 

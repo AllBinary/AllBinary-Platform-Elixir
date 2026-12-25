@@ -15,28 +15,54 @@
 
 #ActualPlatform
 defmodule ExceptionUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ExceptionUtil.jnew() end)
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getStackTrace), do: J.Throwable
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
-def jstatic_PRETEND_EXCEPTION(), do: JR.static_get(__MODULE__, :PRETEND_EXCEPTION, fn -> JR.exception("Exception", "Not Really An Exception") end)
+def jstatic_PRETEND_EXCEPTION(), do: JR.static_get(__MODULE__, :PRETEND_EXCEPTION, fn -> nil end)
   def jstatic_set_PRETEND_EXCEPTION(value), do: JR.static_put(__MODULE__, :PRETEND_EXCEPTION, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ExceptionUtil.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :PRETEND_EXCEPTION, fn -> jstatic_set_PRETEND_EXCEPTION(JR.exception("Exception", "Not Really An Exception")) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NONE, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :NONE, nil)
-        JR.put(this, :NONE, "No Stack Trace")
+        JR.rput(this, :NONE, "No Stack Trace")
     nil
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ExceptionUtil.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    ExceptionUtil.jstatic_instance()
   end
 
 
@@ -60,10 +86,10 @@ def jstatic_PRETEND_EXCEPTION(), do: JR.static_get(__MODULE__, :PRETEND_EXCEPTIO
   def jm_getStackTrace(this, p_e) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :e, p_e)
-        JR.call(JR.lget(f, :e), :jm_printStackTrace, [])
+      _ = nil
+        if (p_e != nil) do
+            JR.call(p_e, :jm_printStackTrace, [])
+        end
         throw({:jreturn, JR.get(this, :NONE)})
     end)
   end

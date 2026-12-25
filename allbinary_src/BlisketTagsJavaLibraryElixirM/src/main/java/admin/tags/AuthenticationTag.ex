@@ -1,377 +1,591 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.lang.reflect.Method
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.JspTagException
-% import javax.servlet.jsp.tagext.TagSupport
-% import admin.taghelpers.AuthenticationHelperFactory
-% import admin.taghelpers.AuthenticationRequestHelperFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.CustomTagSupport
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('AuthenticationTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AuthenticationTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CustomTagSupport', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CustomTagSupport
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, command}, undefined),
-    put({This, userName}, undefined),
-    put({This, password}, undefined),
-    put({This, newPassword}, undefined),
-    put({This, roles}, undefined),
-    put({This, propertiesHashMap}, undefined),
-    ok.
+  def jparam_type(:jm_setCommand), do: String
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(:jm_setNewPassword), do: String
+  def jparam_type(:jm_setRoles), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :command, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :password, nil)
+    JR.put(this, :newPassword, nil)
+    JR.put(this, :roles, nil)
+    JR.put(this, :propertiesHashMap, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'CustomTagSupport':'$init'(This),
-    init_fields(This),
-        StringUtil = 'StringUtil':getInstance(),
-        put({This, userName}, get({StringUtil, 'EMPTY_STRING'})),
-        put({This, password}, get({StringUtil, 'EMPTY_STRING'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
 
-setUserName(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        put({This, userName}, UserName).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, password}, Value).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      CustomTagSupport.jinit(this)
+      jinitfields(this)
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.rput(this, :userName, JR.get(l_stringUtil, :EMPTY_STRING))
+        JR.rput(this, :password, JR.get(l_stringUtil, :EMPTY_STRING))
+    end)
+  end
 
-setNewPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, newPassword}, Value).
 
-setRoles(This, Values) ->
-        put({This, roles}, Values).
+  def jm_setCommand(this, p_command) when (is_binary(p_command) or is_nil(p_command)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :command, p_command)
+    end)
+  end
 
-% throws LicensingException
-changePassword(This) ->
-        try
-            AnyType = (fun(Target_N66825) -> (get({Target_N66825, '$class'})):getInstance(Target_N66825, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationRequestHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "changePassword", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setCommand(this, a1), do: JR.scall(CustomTagSupport, :jm_setCommand, [this, a1])
 
-% throws LicensingException
-newPassword(This) ->
-        try
-            AnyType = (fun(Target_N67443) -> (get({Target_N67443, '$class'})):getInstance(Target_N67443, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationRequestHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "newPassword", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
 
-% throws LicensingException
-invalidateSession(This) ->
-        try
-            AnyType = (fun(Target_N68061) -> (get({Target_N68061, '$class'})):getInstance(Target_N68061, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "invalidateSession", undefined),
-            ResultInteger = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({ResultInteger, '$class'})):intValue(ResultInteger)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setUserName(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userName, p_userName)
+    end)
+  end
 
-% throws LicensingException
-isSessionOld(This) ->
-        try
-            AnyType = (fun(Target_N68691) -> (get({Target_N68691, '$class'})):getInstance(Target_N68691, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "isSessionOld", undefined),
-            ResultBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({ResultBoolean, '$class'})):booleanValue(ResultBoolean)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setUserName(this, a1), do: JR.scall(CustomTagSupport, :jm_setUserName, [this, a1])
 
-% throws LicensingException
-isRoleValid(This) ->
-        try
-            AnyType = (fun(Target_N69309) -> (get({Target_N69309, '$class'})):getInstance(Target_N69309, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationRequestHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            MethodParams = array:from_list([get({get({This, userName}), '$class'}), get({get({This, password}), '$class'}), get({get({This, roles}), '$class'})]),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "isRoleValid", MethodParams),
-            MethodArgs = array:from_list([get({This, userName}), get({This, password}), get({This, roles})]),
-            ResultBoolean = (get({Method, '$class'})):invoke(Method, AnyType, MethodArgs),
-            (get({ResultBoolean, '$class'})):booleanValue(ResultBoolean)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
 
-% throws LicensingException
-validRole(This) ->
-        try
-            AnyType = (fun(Target_N70105) -> (get({Target_N70105, '$class'})):getInstance(Target_N70105, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "validRole", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setPassword(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :password, p_value)
+    end)
+  end
 
-% throws LicensingException
-invalidRole(This) ->
-        try
-            AnyType = (fun(Target_N70754) -> (get({Target_N70754, '$class'})):getInstance(Target_N70754, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "invalidRole", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setPassword(this, a1), do: JR.scall(CustomTagSupport, :jm_setPassword, [this, a1])
 
-% throws LicensingException
-isAuthenticationSessionValid(This) ->
-        try
-            AnyType = (fun(Target_N71403) -> (get({Target_N71403, '$class'})):getInstance(Target_N71403, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            MethodParams = array:from_list([get({get({This, roles}), '$class'})]),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "isAuthenticationSessionValid", MethodParams),
-            MethodArgs = array:from_list([get({This, roles})]),
-            ResultBoolean = (get({Method, '$class'})):invoke(Method, AnyType, MethodArgs),
-            (get({ResultBoolean, '$class'})):booleanValue(ResultBoolean)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
 
-% throws LicensingException
-processIfNewLogin(This) ->
-        try
-            AnyType = (fun(Target_N72139) -> (get({Target_N72139, '$class'})):getInstance(Target_N72139, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            MethodParams = array:from_list([get({get({This, userName}), '$class'}), get({get({This, password}), '$class'})]),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "processIfNewLogin", MethodParams),
-            MethodArgs = array:from_list([get({This, userName}), get({This, password})]),
-            ResultBoolean = (get({Method, '$class'})):invoke(Method, AnyType, MethodArgs),
-            (get({ResultBoolean, '$class'})):booleanValue(ResultBoolean)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setNewPassword(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :newPassword, p_value)
+    end)
+  end
 
-% throws LicensingException
-processInvalidation(This) ->
-        try
-            AnyType = (fun(Target_N72905) -> (get({Target_N72905, '$class'})):getInstance(Target_N72905, get({This, propertiesHashMap}), get({This, pageContext})) end)('AuthenticationHelperFactory':new()),
-            AddressHelperClass = get({AnyType, '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "processInvalidation", undefined),
-            ResultBoolean = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            (get({ResultBoolean, '$class'})):booleanValue(ResultBoolean)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_setNewPassword(this, a1), do: JR.scall(CustomTagSupport, :jm_setNewPassword, [this, a1])
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            StringUtil = 'StringUtil':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                true ->
-                Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Request URI: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({Request, '$class'})):getRequestURI(Request)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                false -> ok
-            end,
-            case (get({This, command}) =/= undefined) of
-                true ->
-                put({This, propertiesHashMap}, (fun(Target_N74005) -> (get({Target_N74005, '$class'})):createHashMap(Target_N74005) end)('StdUtil':getInstance())),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'NEWPASSWORD'})) =:= 0) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New Password", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                        false -> ok
-                    end,
-                    case (not (get({This, '$class'})):newPassword(This)) of
-                        true ->
-                        (fun(Target_N78500) -> (get({Target_N78500, '$class'})):print(Target_N78500, "New Password Request Failed.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                        throw({'$return', get({'AuthenticationTag', 'EVAL_BODY_INCLUDE'})});
-                        false ->
-                        (fun(Target_N78446) -> (get({Target_N78446, '$class'})):print(Target_N78446, "New Password Was Sent.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                        throw({'$return', get({'AuthenticationTag', 'SKIP_BODY'})})
-                    end;
-                    false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'CHANGEPASSWORD'})) =:= 0) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Change Password", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                        false -> ok
-                    end,
-                    case (not (get({This, '$class'})):changePassword(This)) of
-                        true ->
-                        (fun(Target_N78141) -> (get({Target_N78141, '$class'})):print(Target_N78141, "Password Change Attempt Failed.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                        throw({'$return', get({'AuthenticationTag', 'EVAL_BODY_INCLUDE'})});
-                        false ->
-                        (fun(Target_N78087) -> (get({Target_N78087, '$class'})):print(Target_N78087, "Password Changed Successfully.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                        throw({'$return', get({'AuthenticationTag', 'SKIP_BODY'})})
-                    end;
-                    false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({'WeblisketSessionData', 'INVALIDATESESSION'})) =:= 0) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "INVALIDATESESSION", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                        false -> ok
-                    end,
-                    throw({'$return', (get({This, '$class'})):invalidateSession(This)});
-                    false ->
-                    case (get({This, '$class'})):isSessionOld(This) of
-                        true ->
-                        case (get({This, '$class'})):processInvalidation(This) of
-                            true ->
-                            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                                true ->
-                                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing Invalidation", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                                false -> ok
-                            end,
-                            (fun(Target_N74865) -> (get({Target_N74865, '$class'})):print(Target_N74865, "Please login again.<p>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                            case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'PROCESSBODYIFAUTHENTICATED'})) =:= 0) of
-                                true ->
-                                throw({'$return', get({'TagSupport', 'SKIP_BODY'})});
-                                false ->
-                                throw({'$return', get({'TagSupport', 'EVAL_BODY_INCLUDE'})})
-                            end;
-                            false ->
-                            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                                true ->
-                                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Preparing session for invalidation", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                                false -> ok
-                            end,
-                            case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'PROCESSBODYIFAUTHENTICATED'})) =:= 0) of
-                                true ->
-                                throw({'$return', get({'TagSupport', 'SKIP_BODY'})});
-                                false ->
-                                throw({'$return', get({'TagSupport', 'EVAL_BODY_INCLUDE'})})
+
+  def jm_setRoles(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :roles, p_values)
+    end)
+  end
+
+
+  def jm_changePassword(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationRequestHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["changePassword", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "changePassword()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_newPassword(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationRequestHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["newPassword", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "newPassword()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_invalidateSession(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["invalidateSession", nil])
+            l_resultInteger = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, JR.call(l_resultInteger, :jm_intValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "invalidateSession()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, TagSupport.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isSessionOld(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["isSessionOld", nil])
+            l_resultBoolean = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, JR.call(l_resultBoolean, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "isSessionOld()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isRoleValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationRequestHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_methodParams = JR.afrom([JR.class_name(JR.get(this, :userName)), JR.class_name(JR.get(this, :password)), JR.class_name(JR.get(this, :roles))])
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["isRoleValid", l_methodParams])
+            l_methodArgs = JR.afrom([JR.get(this, :userName), JR.get(this, :password), JR.get(this, :roles)])
+            l_resultBoolean = JR.call(l_method, :jm_invoke, [l_anyType, l_methodArgs])
+            throw({:jreturn, JR.call(l_resultBoolean, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "isRoleValid()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validRole(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["validRole", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to set valid role"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "validRole()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_invalidRole(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["invalidRole", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to set role invalid"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "invalidRole()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isAuthenticationSessionValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_methodParams = JR.afrom([JR.class_name(JR.get(this, :roles))])
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["isAuthenticationSessionValid", l_methodParams])
+            l_methodArgs = JR.afrom([JR.get(this, :roles)])
+            l_resultBoolean = JR.call(l_method, :jm_invoke, [l_anyType, l_methodArgs])
+            throw({:jreturn, JR.call(l_resultBoolean, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "isAuthenticationSessionValid()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_processIfNewLogin(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_methodParams = JR.afrom([JR.class_name(JR.get(this, :userName)), JR.class_name(JR.get(this, :password))])
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["processIfNewLogin", l_methodParams])
+            l_methodArgs = JR.afrom([JR.get(this, :userName), JR.get(this, :password)])
+            l_resultBoolean = JR.call(l_method, :jm_invoke, [l_anyType, l_methodArgs])
+            throw({:jreturn, JR.call(l_resultBoolean, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "processIfNewLogin()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_processInvalidation(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_addressHelperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["processInvalidation", nil])
+            l_resultBoolean = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, JR.call(l_resultBoolean, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "isSetToInvalidate()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringUtil = StringUtil.jm_getInstance()
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                l_request = JR.call(JR.get(this, :pageContext), :jm_getRequest, [])
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, [" Request URI: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_request, :jm_getRequestURI, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+            end
+            if (JR.get(this, :command) != nil) do
+                JR.rput(this, :propertiesHashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+                if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_NEWPASSWORD()]) == 0) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["New Password", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                    end
+                    if !__MODULE__.jm_newPassword(this) do
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, ["New Password Request Failed.<p/>"])
+                        throw({:jreturn, CustomTagSupport.jstatic_EVAL_BODY_INCLUDE()})
+                    else
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, ["New Password Was Sent.<p/>"])
+                        throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    end
+                else
+                    if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_CHANGEPASSWORD()]) == 0) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Change Password", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                    end
+                    if !__MODULE__.jm_changePassword(this) do
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, ["Password Change Attempt Failed.<p/>"])
+                        throw({:jreturn, CustomTagSupport.jstatic_EVAL_BODY_INCLUDE()})
+                    else
+                        JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, ["Password Changed Successfully.<p/>"])
+                        throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    end
+                else
+                    if (JR.call(JR.get(this, :command), :jm_compareTo, [WeblisketSessionData.jstatic_INVALIDATESESSION()]) == 0) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["INVALIDATESESSION", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                    end
+                    throw({:jreturn, __MODULE__.jm_invalidateSession(this)})
+                else
+                    if __MODULE__.jm_isSessionOld(this) do
+                        if __MODULE__.jm_processInvalidation(this) do
+                            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Invalidation", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
                             end
-                        end;
-                        false -> ok
-                    end,
-                    case ((((((get({This, userName}) =:= undefined) orelse ((get({get({This, userName}), '$class'})):compareTo(get({This, userName}), get({StringUtil, 'EMPTY_STRING'})) =:= 0))) andalso (((get({This, password}) =:= undefined) orelse ((get({get({This, password}), '$class'})):compareTo(get({This, password}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)))) andalso (get({This, roles}) =/= undefined)) andalso (get({This, '$class'})):isAuthenticationSessionValid(This)) of
-                        true ->
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                            true ->
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Authenticated session is valid", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                            false -> ok
-                        end,
-                        case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'PROCESSBODYIFAUTHENTICATED'})) =:= 0) of
-                            true ->
-                            throw({'$return', get({'TagSupport', 'EVAL_BODY_INCLUDE'})});
-                            false ->
-                            throw({'$return', get({'TagSupport', 'SKIP_BODY'})})
-                        end;
-                        false -> ok
-                    end,
-                    case (((get({This, userName}) =/= undefined) andalso (get({This, password}) =/= undefined)) andalso (get({This, '$class'})):processIfNewLogin(This)) of
-                        true ->
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                            true ->
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing new login.", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                            false -> ok
-                        end,
-                        case (get({This, '$class'})):isRoleValid(This) of
-                            true ->
-                            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                                true ->
-                                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Role is valid - Processing new login", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                                false -> ok
-                            end,
-                            (fun(Target_N76946) -> (get({Target_N76946, '$class'})):print(Target_N76946, (get({This, '$class'})):validRole(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                            case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'PROCESSBODYIFAUTHENTICATED'})) =:= 0) of
-                                true ->
-                                throw({'$return', get({'AuthenticationTag', 'EVAL_BODY_INCLUDE'})});
-                                false ->
-                                throw({'$return', get({'AuthenticationTag', 'SKIP_BODY'})})
-                            end;
-                            false ->
-                            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                                true ->
-                                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Role is not valid - Processing new login", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                                false -> ok
-                            end,
-                            (fun(Target_N76564) -> (get({Target_N76564, '$class'})):print(Target_N76564, (get({This, '$class'})):invalidRole(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                            case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'PROCESSBODYIFAUTHENTICATED'})) =:= 0) of
-                                true ->
-                                throw({'$return', get({'AuthenticationTag', 'SKIP_BODY'})});
-                                false ->
-                                throw({'$return', get({'AuthenticationTag', 'EVAL_BODY_INCLUDE'})})
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, ["Please login again.<p>"])
+                            if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED()]) == 0) do
+                                throw({:jreturn, TagSupport.jstatic_SKIP_BODY()})
+                            else
+                                throw({:jreturn, TagSupport.jstatic_EVAL_BODY_INCLUDE()})
                             end
-                        end;
-                        false ->
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                            true ->
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Invalid Login", This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                            false -> ok
-                        end,
-                        case ((((get({This, userName}) =/= undefined) andalso ((get({get({This, userName}), '$class'})):compareTo(get({This, userName}), get({StringUtil, 'EMPTY_STRING'})) =/= 0)) andalso (get({This, password}) =/= undefined)) andalso ((get({get({This, password}), '$class'})):compareTo(get({This, password}), get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
-                            true ->
-                            (fun(Target_N76054) -> (get({Target_N76054, '$class'})):print(Target_N76054, "Sorry your username and/or password is invalid.<p/>") end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                            false -> ok
+                        else
+                            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                                JR.call(JR.get(this, :logUtil), :jm_putF, ["Preparing session for invalidation", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                            end
+                            if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED()]) == 0) do
+                                throw({:jreturn, TagSupport.jstatic_SKIP_BODY()})
+                            else
+                                throw({:jreturn, TagSupport.jstatic_EVAL_BODY_INCLUDE()})
+                            end
                         end
-                    end,
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N77295) -> (get({Target_N77295, '$class'})):toString(Target_N77295) end)((fun(Target_N77302) -> (get({Target_N77302, '$class'})):append(Target_N77302, get({This, command})) end)((fun(Target_N77309) -> (get({Target_N77309, '$class'})):append(Target_N77309, " Command: ") end)((fun(Target_N77316) -> (get({Target_N77316, '$class'})):append(Target_N77316, get({This, password})) end)((fun(Target_N77323) -> (get({Target_N77323, '$class'})):append(Target_N77323, " Password: ") end)((fun(Target_N77330) -> (get({Target_N77330, '$class'})):append(Target_N77330, get({This, userName})) end)((fun(Target_N77337) -> (get({Target_N77337, '$class'})):append(Target_N77337, "Major authentication error - userName: ") end)('StringMaker':new()))))))), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                        false -> ok
-                    end,
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'PROCESSBODYIFAUTHENTICATED'})) =:= 0) of
-                        true ->
-                        throw({'$return', get({'TagSupport', 'SKIP_BODY'})});
-                        false ->
-                        throw({'$return', get({'TagSupport', 'EVAL_BODY_INCLUDE'})})
+                    end
+                    if ((((((JR.get(this, :userName) == nil) || (JR.call(JR.get(this, :userName), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0))) && (((JR.get(this, :password) == nil) || (JR.call(JR.get(this, :password), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0)))) && (JR.get(this, :roles) != nil)) && __MODULE__.jm_isAuthenticationSessionValid(this)) do
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                            JR.call(JR.get(this, :logUtil), :jm_putF, ["Authenticated session is valid", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                        end
+                        if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED()]) == 0) do
+                            throw({:jreturn, TagSupport.jstatic_EVAL_BODY_INCLUDE()})
+                        else
+                            throw({:jreturn, TagSupport.jstatic_SKIP_BODY()})
+                        end
+                    end
+                    if (((JR.get(this, :userName) != nil) && (JR.get(this, :password) != nil)) && __MODULE__.jm_processIfNewLogin(this)) do
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                            JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing new login.", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                        end
+                        if __MODULE__.jm_isRoleValid(this) do
+                            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                                JR.call(JR.get(this, :logUtil), :jm_putF, ["Role is valid - Processing new login", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                            end
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [__MODULE__.jm_validRole(this)])
+                            if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED()]) == 0) do
+                                throw({:jreturn, CustomTagSupport.jstatic_EVAL_BODY_INCLUDE()})
+                            else
+                                throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                            end
+                        else
+                            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                                JR.call(JR.get(this, :logUtil), :jm_putF, ["Role is not valid - Processing new login", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                            end
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [__MODULE__.jm_invalidRole(this)])
+                            if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED()]) == 0) do
+                                throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                            else
+                                throw({:jreturn, CustomTagSupport.jstatic_EVAL_BODY_INCLUDE()})
+                            end
+                        end
+                    else
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                            JR.call(JR.get(this, :logUtil), :jm_putF, ["Invalid Login", this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                        end
+                        if ((((JR.get(this, :userName) != nil) && (JR.call(JR.get(this, :userName), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) != 0)) && (JR.get(this, :password) != nil)) && (JR.call(JR.get(this, :password), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) != 0)) do
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, ["Sorry your username and/or password is invalid.<p/>"])
+                        end
+                    end
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Major authentication error - userName: "]), :jm_append, [JR.get(this, :userName)]), :jm_append, [" Password: "]), :jm_append, [JR.get(this, :password)]), :jm_append, [" Command: "]), :jm_append, [JR.get(this, :command)]), :jm_toString, []), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                    end
+                    if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_PROCESSBODYIFAUTHENTICATED()]) == 0) do
+                        throw({:jreturn, TagSupport.jstatic_SKIP_BODY()})
+                    else
+                        throw({:jreturn, TagSupport.jstatic_EVAL_BODY_INCLUDE()})
                     end
                 end
                 end
-                end;
-                false -> ok
-            end,
-            get({'AuthenticationTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'AuthenticationTag', 'SKIP_BODY'})
+                end
+            end
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule TouchButtonRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -38,12 +39,12 @@ defmodule TouchButtonRecognizer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
-        JR.put(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
-        JR.put(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
-        JR.put(this, :lastPressedTouchButtonInput, JR.get(BasicTouchInputFactory.jm_getInstance(), :NONE))
-        JR.put(this, :currentlyPressedTouchButtonSingleton, CurrentlyPressedTouchButtonSingleton.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
+        JR.rput(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :lastPressedTouchButtonInput, JR.get(BasicTouchInputFactory.jm_getInstance(), :NONE))
+        JR.rput(this, :currentlyPressedTouchButtonSingleton, CurrentlyPressedTouchButtonSingleton.jm_getInstance())
         
     nil
   end
@@ -62,9 +63,9 @@ defmodule TouchButtonRecognizer do
       JObject.jinit(this)
       jinitfields(this)
         if JR.call(TouchScreenFactory.jm_getInstance(), :jm_isMultiTouch, []) do
-            JR.put(this, :releaseHelper, MultitouchReleaseHelper.jnew(this))
+            JR.rput(this, :releaseHelper, MultitouchReleaseHelper.jnew(this))
         else
-            JR.put(this, :releaseHelper, ReleaseHelper.jnew(this))
+            JR.rput(this, :releaseHelper, ReleaseHelper.jnew(this))
         end
     end)
   end
@@ -90,7 +91,7 @@ defmodule TouchButtonRecognizer do
       _ = f
         JR.lset(f, :touchButtonInput, JR.get(this, :lastPressedTouchButtonInput))
         if JR.call(JR.get(this, :currentlyPressedTouchButtonSingleton), :jm_contains, [JR.lget(f, :touchButtonInput)]) do
-            JR.put(this, :lastPressedTouchButtonInput, JR.get(BasicTouchInputFactory.jm_getInstance(), :NONE))
+            JR.rput(this, :lastPressedTouchButtonInput, JR.get(BasicTouchInputFactory.jm_getInstance(), :NONE))
             __MODULE__.jm_processRelease(this, JR.lget(f, :touchButtonInput), p_deviceId)
             throw({:jreturn, true})
         else
@@ -98,7 +99,7 @@ defmodule TouchButtonRecognizer do
             JR.lset(f, :rectangle, nil)
             JR.lset(f, :point, nil)
             JR.lset(f, :touchButton, nil)
-            (jloop_n66998 = fn jloop_n66998, l_index ->
+            (jloop_n71168 = fn jloop_n71168, l_index ->
               if (l_index >= 0) do
                 JR.lset(f, :touchButton, JR.aget(JR.get(l_list, :objectArray), l_index))
                 JR.lset(f, :rectangle, JR.call(JR.lget(f, :touchButton), :jm_getRectangle, []))
@@ -108,10 +109,10 @@ defmodule TouchButtonRecognizer do
                     __MODULE__.jm_processRelease(this, JR.lget(f, :touchButtonInput), p_deviceId)
                     throw({:jreturn, true})
                 end
-                jloop_n66998.(jloop_n66998, JR.int32(l_index - 1))
+                jloop_n71168.(jloop_n71168, JR.int32(l_index - 1))
               end
             end
-            jloop_n66998.(jloop_n66998, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
+            jloop_n71168.(jloop_n71168, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
         end
         throw({:jreturn, false})
     end)
@@ -129,7 +130,7 @@ defmodule TouchButtonRecognizer do
         JR.lset(f, :touchButton, nil)
         JR.lset(f, :touchButtonInput, nil)
         JR.lset(f, :gameKeyEvent, nil)
-        (jloop_n67797 = fn jloop_n67797, l_index ->
+        (jloop_n71967 = fn jloop_n71967, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :touchButton, JR.aget(JR.get(l_list, :objectArray), l_index))
             JR.lset(f, :rectangle, JR.call(JR.lget(f, :touchButton), :jm_getRectangle, []))
@@ -138,7 +139,7 @@ defmodule TouchButtonRecognizer do
                 JR.lset(f, :touchButtonInput, JR.call(JR.lget(f, :touchButton), :jm_getTouchButtonInput, []))
                 if !JR.call(JR.get(this, :currentlyPressedTouchButtonSingleton), :jm_contains, [JR.lget(f, :touchButtonInput)]) do
                     JR.call(JR.get(this, :releaseHelper), :jm_release, [JR.lget(f, :touchButtonInput), p_deviceId])
-                    JR.put(this, :lastPressedTouchButtonInput, JR.lget(f, :touchButtonInput))
+                    JR.rput(this, :lastPressedTouchButtonInput, JR.lget(f, :touchButtonInput))
                     JR.call(JR.get(this, :currentlyPressedTouchButtonSingleton), :jm_add, [JR.lget(f, :touchButtonInput)])
                     JR.lset(f, :gameKeyEvent, JR.call(JR.lget(f, :touchButtonInput), :jm_getGameKeyEvent, []))
                     JR.call(JR.get(this, :downGameKeyEventHandler), :jm_fireEvent, [JR.lget(f, :gameKeyEvent)])
@@ -146,10 +147,10 @@ defmodule TouchButtonRecognizer do
                 end
                 throw({:jreturn, true})
             end
-            jloop_n67797.(jloop_n67797, JR.int32(l_index - 1))
+            jloop_n71967.(jloop_n71967, JR.int32(l_index - 1))
           end
         end
-        jloop_n67797.(jloop_n67797, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
+        jloop_n71967.(jloop_n71967, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
         throw({:jreturn, false})
     end)
   end

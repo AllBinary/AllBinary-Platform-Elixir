@@ -14,8 +14,16 @@
 # package org.allbinary.game.terrain
 
 defmodule TerrainEventListenerInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onTerrainEvent), do: TerrainEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onTerrainEvent(this, p_trackingEvent) do
@@ -23,7 +31,6 @@ defmodule TerrainEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :trackingEvent, p_trackingEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onTerrainEvent")})
     end)
   end

@@ -1,40 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.configuration
-% import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
--module('InputAutomationConfigurationModuleChangeEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationConfigurationModuleChangeEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, inputAutomationModuleConfiguration}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setInputAutomationModuleConfiguration), do: InputAutomationModuleConfiguration
+  def jparam_type(_), do: nil
 
 
-new(InputAutomationModuleConfiguration) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationModuleConfiguration),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :inputAutomationModuleConfiguration, nil)
+    nil
+  end
 
-'$init'(This, InputAutomationModuleConfiguration) ->
-    init_fields(This),
-        (get({This, '$class'})):setInputAutomationModuleConfiguration(This, InputAutomationModuleConfiguration).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getInputAutomationModuleConfiguration(This) ->
-        get({This, inputAutomationModuleConfiguration}).
 
-setInputAutomationModuleConfiguration(This, InputAutomationModuleConfiguration) ->
-        put({This, inputAutomationModuleConfiguration}, InputAutomationModuleConfiguration).
+  def jnew(p_inputAutomationModuleConfiguration) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationModuleConfiguration)
+    this
+  end
+
+  def jinit(this, p_inputAutomationModuleConfiguration) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_setInputAutomationModuleConfiguration(this, p_inputAutomationModuleConfiguration)
+    end)
+  end
+
+
+  def jm_getInputAutomationModuleConfiguration(this) do
+    _ = this
+    JR.get(this, :inputAutomationModuleConfiguration)
+  end
+
+
+  def jm_setInputAutomationModuleConfiguration(this, p_inputAutomationModuleConfiguration) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :inputAutomationModuleConfiguration, p_inputAutomationModuleConfiguration)
+    end)
+  end
+end
+
 

@@ -15,26 +15,47 @@
 
 #J2ME
 defmodule ResourceUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceUtil.jnew() end)
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getResourceAsStream), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ResourceUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ResourceUtil.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    ResourceUtil.jstatic_instance()
   end
 
 
@@ -58,10 +79,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   def jm_setLoadingPaths(this, p_path, p_ext) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_ext) or is_nil(p_ext)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :path, p_path)
-      JR.lset(f, :ext, p_ext)
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED), this, "setLoadingPaths"])
     end)
   end
@@ -72,49 +90,48 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
-        JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resource)]))
+        JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [p_resource]))
         if (JR.lget(f, :inputStream) == nil) do
-            JR.lset(f, :inputStream, JR.call(this, :jm_getResourceAsStreamAtStart, [JR.lget(f, :resource), 2]))
+            JR.lset(f, :inputStream, __MODULE__.jm_getResourceAsStreamAtStart(this, p_resource, 2))
             if (JR.lget(f, :inputStream) == nil) do
-                JR.lset(f, :inputStream, JR.call(this, :jm_getResourceAsStreamAtStart, [JR.lget(f, :resource), 1]))
+                JR.lset(f, :inputStream, __MODULE__.jm_getResourceAsStreamAtStart(this, p_resource, 1))
                 if (JR.lget(f, :inputStream) == nil) do
-                    JR.lset(f, :stringMaker, StringMaker.jnew())
-                    JR.lset(f, :index, JR.call(JR.lget(f, :resource), :jm_lastIndexOf, [?/]))
-                    JR.lset(f, :resourcePath, JR.substring(JR.lget(f, :resource), JR.int32(JR.lget(f, :index) + 1)))
-                    JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                    l_stringMaker = StringMaker.jnew()
+                    l_index = JR.call(p_resource, :jm_lastIndexOf, [?/])
+                    JR.lset(f, :resourcePath, JR.substring(p_resource, JR.int32(l_index + 1)))
+                    JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                     if (JR.lget(f, :inputStream) == nil) do
-                        JR.lset(f, :resourcePath, JR.substring(JR.lget(f, :resource), JR.lget(f, :index)))
-                        JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                        JR.lset(f, :resourcePath, JR.substring(p_resource, l_index))
+                        JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                         if (JR.lget(f, :inputStream) == nil) do
-                            JR.lset(f, :RES, "res")
-                            JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :RES)]), :jm_append, [JR.substring(JR.lget(f, :resource), JR.lget(f, :index))]), :jm_toString, []))
-                            JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                            l_RES = "res"
+                            JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_RES]), :jm_append, [JR.substring(p_resource, l_index)]), :jm_toString, []))
+                            JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                             if (JR.lget(f, :inputStream) == nil) do
-                                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                                JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, ["/"]), :jm_append, [JR.lget(f, :RES)]), :jm_append, [JR.substring(JR.lget(f, :resource), JR.lget(f, :index))]), :jm_toString, []))
-                                JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
-                                JR.lset(f, :COLON, JR.get(CommonSeps.jm_getInstance(), :COLON))
+                                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                                JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, ["/"]), :jm_append, [l_RES]), :jm_append, [JR.substring(p_resource, l_index)]), :jm_toString, []))
+                                JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                                l_COLON = JR.get(CommonSeps.jm_getInstance(), :COLON)
                                 if (JR.lget(f, :inputStream) == nil) do
-                                    JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                                    JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :RES)]), :jm_append, [JR.lget(f, :COLON)]), :jm_append, [JR.substring(JR.lget(f, :resource), JR.lget(f, :index))]), :jm_toString, []))
-                                    JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                                    JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                                    JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_RES]), :jm_append, [l_COLON]), :jm_append, [JR.substring(p_resource, l_index)]), :jm_toString, []))
+                                    JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                                     if (JR.lget(f, :inputStream) == nil) do
-                                        JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                                        JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :RES)]), :jm_append, [JR.lget(f, :COLON)]), :jm_append, [JR.substring(JR.lget(f, :resource), JR.int32(JR.lget(f, :index) + 1))]), :jm_toString, []))
-                                        JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                                        JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                                        JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_RES]), :jm_append, [l_COLON]), :jm_append, [JR.substring(p_resource, JR.int32(l_index + 1))]), :jm_toString, []))
+                                        JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                                         if (JR.lget(f, :inputStream) == nil) do
-                                            JR.lset(f, :RESOURCE_STRING, "resource")
-                                            JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                                            JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :RESOURCE_STRING)]), :jm_append, [JR.lget(f, :COLON)]), :jm_append, [JR.substring(JR.lget(f, :resource), JR.lget(f, :index))]), :jm_toString, []))
-                                            JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                                            l_RESOURCE_STRING = "resource"
+                                            JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                                            JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_RESOURCE_STRING]), :jm_append, [l_COLON]), :jm_append, [JR.substring(p_resource, l_index)]), :jm_toString, []))
+                                            JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                                             if (JR.lget(f, :inputStream) == nil) do
-                                                JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                                                JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, [JR.lget(f, :RESOURCE_STRING)]), :jm_append, [JR.lget(f, :COLON)]), :jm_append, [JR.substring(JR.lget(f, :resource), JR.int32(JR.lget(f, :index) + 1))]), :jm_toString, []))
-                                                JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
+                                                JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                                                JR.lset(f, :resourcePath, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_RESOURCE_STRING]), :jm_append, [l_COLON]), :jm_append, [JR.substring(p_resource, JR.int32(l_index + 1))]), :jm_toString, []))
+                                                JR.lset(f, :inputStream, JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
                                                 if (JR.lget(f, :inputStream) == nil) do
-                                                    JR.call(JR.lget(f, :stringMaker), :jm_delete, [0, JR.call(JR.lget(f, :stringMaker), :jm_length, [])])
-                                                    throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.lget(f, :stringMaker), :jm_append, ["Unable to obtain: "]), :jm_append, [JR.lget(f, :resource)]), :jm_toString, []))})
+                                                    JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
+                                                    throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(l_stringMaker, :jm_append, ["Unable to obtain: "]), :jm_append, [p_resource]), :jm_toString, []))})
                                                 end
                                             end
                                         end
@@ -134,18 +151,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   def jm_getResourceAsStreamAtStart(this, p_resource, p_startIndex) when (is_binary(p_resource) or is_nil(p_resource)) and is_integer(p_startIndex) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :startIndex, p_startIndex)
-        JR.lset(f, :stringMaker, StringMaker.jnew())
-        JR.lset(f, :index, JR.index_of(JR.lget(f, :resource), JR.get(CommonSeps.jm_getInstance(), :COLON)))
-        JR.lset(f, :resourcePath, JR.substring(JR.lget(f, :resource), JR.int32(JR.lget(f, :index) + JR.lget(f, :startIndex))))
-        JR.lset(f, :inputStream, JR.call(JR.class_name(JR.lget(f, :resource)), :jm_getResourceAsStream, [JR.lget(f, :resourcePath)]))
-        if (JR.lget(f, :inputStream) != nil) do
-            throw({:jreturn, JR.lget(f, :inputStream)})
+      _ = nil
+        l_stringMaker = StringMaker.jnew()
+        l_index = JR.index_of(p_resource, JR.get(CommonSeps.jm_getInstance(), :COLON))
+        l_resourcePath = JR.substring(p_resource, JR.int32(l_index + p_startIndex))
+        l_inputStream = JR.call(JR.class_name(p_resource), :jm_getResourceAsStream, [l_resourcePath])
+        if (l_inputStream != nil) do
+            throw({:jreturn, l_inputStream})
         end
-        throw({:jreturn, JR.lget(f, :inputStream)})
+        throw({:jreturn, l_inputStream})
     end)
   end
 
@@ -153,10 +167,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ResourceU
   def jm_addResource(this, p_resource, p_value) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
-      JR.lset(f, :value, p_value)
+      _ = nil
         nil
     end)
   end

@@ -16,6 +16,7 @@
 defmodule BasicPlatormGeographicMapCellType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createType, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -41,13 +42,11 @@ defmodule BasicPlatormGeographicMapCellType do
 
   def jm_createType(p_type) when is_integer(p_type) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        JR.lset(f, :types, BasicArrayListS.jnew(1))
-        JR.call(JR.lget(f, :types), :jm_add, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.lget(f, :type)])])
-        JR.lset(f, :basicPlatormGeographicMapCellType, BasicPlatormGeographicMapCellType.jnew(JR.lget(f, :types)))
-        throw({:jreturn, JR.lget(f, :basicPlatormGeographicMapCellType)})
+      _ = nil
+        l_types = BasicArrayListS.jnew(1)
+        JR.call(l_types, :jm_add, [JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [p_type])])
+        l_basicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType.jnew(l_types)
+        throw({:jreturn, l_basicPlatormGeographicMapCellType})
     end)
   end
 
@@ -62,49 +61,47 @@ defmodule BasicPlatormGeographicMapCellType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :types, p_types)
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :size, JR.call(JR.lget(f, :types), :jm_size, []))
-        JR.lset(f, :typeArray, JR.anew(JR.lget(f, :size), 0, "I"))
+        l_size = JR.call(p_types, :jm_size, [])
+        l_typeArray = JR.anew(l_size, 0, "I")
         JR.lset(f, :typeAsInteger, nil)
         JR.lset(f, :type, 0)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :typeAsInteger, (JR.call(JR.lget(f, :types), :jm_get, [JR.lget(f, :index)])))
+        (jloop_n67218 = fn jloop_n67218, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :typeAsInteger, (JR.call(p_types, :jm_get, [l_index])))
             JR.lset(f, :type, JR.call(JR.lget(f, :typeAsInteger), :jm_intValue, []))
             GeographicMapCellType.jnew(JR.lget(f, :type), 0)
-            JR.aset(JR.lget(f, :typeArray), JR.lget(f, :index), JR.lget(f, :type))
-        end)
-        JR.put(this, :types, JR.lget(f, :typeArray))
+            JR.aset(l_typeArray, l_index, JR.lget(f, :type))
+            jloop_n67218.(jloop_n67218, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67218.(jloop_n67218, 0))
+        JR.rput(this, :types, l_typeArray)
     end)
   end
 
 
   def jm_isType(this, p_type) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        throw({:jreturn, JR.call(this, :jm_hasType, [JR.call(JR.lget(f, :type), :jm_getType, [])])})
-    end)
+    _ = this
+    JR.call(this, :jm_hasType, [JR.call(p_type, :jm_getType, [])])
   end
 
 
   def jm_hasType(this, p_type) when is_integer(p_type) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        JR.lset(f, :size, JR.alength(JR.get(this, :types)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            if (JR.aget(JR.get(this, :types), JR.lget(f, :index)) == JR.lget(f, :type)) do
+      _ = nil
+        l_size = JR.alength(JR.get(this, :types))
+        (jloop_n67667 = fn jloop_n67667, l_index ->
+          if (l_index < l_size) do
+            if (JR.aget(JR.get(this, :types), l_index) == p_type) do
                 throw({:jreturn, true})
             end
-        end)
+            jloop_n67667.(jloop_n67667, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67667.(jloop_n67667, 0))
         throw({:jreturn, false})
     end)
   end

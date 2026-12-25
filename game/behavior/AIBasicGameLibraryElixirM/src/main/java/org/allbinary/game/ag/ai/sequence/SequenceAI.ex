@@ -16,13 +16,14 @@
 defmodule SequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ArrayAI
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
-def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Sequence AI" end)
+def jstatic_SEQUENCE_AI(), do: "Sequence AI"
   def jstatic_set_SEQUENCE_AI(value), do: JR.static_put(__MODULE__, :SEQUENCE_AI, value)
 
   def jdefaults(this) do
@@ -69,7 +70,7 @@ def jstatic_SEQUENCE_AI(), do: JR.static_get(__MODULE__, :SEQUENCE_AI, fn -> "Se
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :index, 1)
+        JR.postinc(this, :index, 1, :int32)
         l_artificialIntelligenceInterface = JR.call(this, :jm_getSelectedArtificialIntelligenceInterface, [])
         if (JR.call(l_artificialIntelligenceInterface, :jm_getId, []) == ArtificialIntelligence.jstatic_AI_ID()) do
             l_artificialIntelligenceTransitionInterface = l_artificialIntelligenceInterface

@@ -16,6 +16,7 @@
 defmodule PathCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule PathCacheFactory do
   def jparam_type(:jm_getOrCreate), do: J.Integer
   def jparam_type(_), do: nil
 
-def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> PathCacheFactory.jnew() end)
+def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> nil end)
   def jstatic_set_pathFactory(value), do: JR.static_put(__MODULE__, :pathFactory, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :pathFactory, fn -> jstatic_set_pathFactory(PathCacheFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,8 +49,8 @@ def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> Pat
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
-        JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.rput(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
     nil
   end
 
@@ -62,32 +73,22 @@ def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> Pat
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PathCacheFactory.jstatic_pathFactory()})
-    end)
+    JR.class_init(__MODULE__)
+    PathCacheFactory.jstatic_pathFactory()
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :hashtable), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :hashtable), :jm_size, [])
   end
 
 
   def jm_add(this, p_pathId, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathId, p_pathId)
-      JR.lset(f, :list, p_list)
-        JR.call(JR.get(this, :hashtable), :jm_put, [JR.lget(f, :pathId), JR.lget(f, :list)])
+      _ = nil
+        JR.call(JR.get(this, :hashtable), :jm_put, [p_pathId, p_list])
     end)
   end
 
@@ -95,10 +96,8 @@ def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> Pat
   def jm_remove(this, p_pathId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathId, p_pathId)
-        JR.call(JR.get(this, :hashtable), :jm_remove, [JR.lget(f, :pathId)])
+      _ = nil
+        JR.call(JR.get(this, :hashtable), :jm_remove, [p_pathId])
     end)
   end
 
@@ -106,8 +105,7 @@ def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> Pat
   def jm_removeAll(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :hashtable), :jm_clear, [])
         if (JR.call(JR.get(this, :hashtable), :jm_size, []) > 0) do
             throw({:jexception, JR.exception("Exception", "Did not clear")})
@@ -121,8 +119,7 @@ def jstatic_pathFactory(), do: JR.static_get(__MODULE__, :pathFactory, fn -> Pat
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pathIdInteger, p_pathIdInteger)
-        JR.lset(f, :listCanBeNull, JR.call(JR.get(this, :hashtable), :jm_get, [JR.lget(f, :pathIdInteger)]))
+        JR.lset(f, :listCanBeNull, JR.call(JR.get(this, :hashtable), :jm_get, [p_pathIdInteger]))
         if (JR.lget(f, :listCanBeNull) == nil) do
             JR.lset(f, :listCanBeNull, JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, []))
         end

@@ -1,47 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module
-% import javax.help.HelpSet
-% import javax.swing
-% import org.allbinary.thread.RunnableInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
--module('InputAutomationModuleFactoryInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationModuleFactoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-getName(This) ->
-        undefined.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-getConfigurationJPanel(This) ->
-        undefined.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-getHelpSet(This) ->
-        undefined.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-% throws Exception
-getInstance(This) ->
-        undefined.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getConfigurationJPanel(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getHelpSet(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getInstance(this) do
+    _ = this
+    nil
+  end
+end
+
 

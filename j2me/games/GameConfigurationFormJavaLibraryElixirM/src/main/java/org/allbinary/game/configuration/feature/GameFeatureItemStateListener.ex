@@ -16,6 +16,7 @@
 defmodule GameFeatureItemStateListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemStateListener]
   def jstatic_method?(:jm_add, 1), do: true
@@ -24,8 +25,18 @@ defmodule GameFeatureItemStateListener do
   def jparam_type(:jm_itemStateChanged), do: MidpItem
   def jparam_type(_), do: nil
 
-def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> BasicArrayListD.jnew() end)
+def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> nil end)
   def jstatic_set_toggleList(value), do: JR.static_put(__MODULE__, :toggleList, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :toggleList, fn -> jstatic_set_toggleList(BasicArrayListD.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,7 +49,7 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -56,7 +67,7 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameOptionsForm, p_gameOptionsForm)
+        JR.rput(this, :gameOptionsForm, p_gameOptionsForm)
         l_gameFeatureFactory = GameFeatureFactory.jm_getInstance()
         GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :ARTIFICIAL_INTELLEGENCE_PROCESSOR))
         GameFeatureItemStateListener.jm_add(JR.get(l_gameFeatureFactory, :COLLIDABLE_INTERFACE_LAYER_PROCESSOR))
@@ -72,6 +83,7 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
 
   def jm_add(p_gameFeature) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if !JR.call(GameFeatureItemStateListener.jstatic_toggleList(), :jm_contains, [p_gameFeature]) do
             JR.call(GameFeatureItemStateListener.jstatic_toggleList(), :jm_add, [p_gameFeature])
@@ -101,10 +113,15 @@ def jstatic_toggleList(), do: JR.static_get(__MODULE__, :toggleList, fn -> Basic
             end
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "itemStateChanged", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

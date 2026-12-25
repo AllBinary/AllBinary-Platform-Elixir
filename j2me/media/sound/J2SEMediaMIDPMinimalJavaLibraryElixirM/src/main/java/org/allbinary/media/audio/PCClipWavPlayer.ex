@@ -16,6 +16,7 @@
 defmodule PCClipWavPlayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicPlayer
   def jinterfaces(), do: [LineListener]
   def jstatic_method?(_, _), do: false
@@ -38,7 +39,7 @@ defmodule PCClipWavPlayer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
     nil
@@ -67,12 +68,17 @@ defmodule PCClipWavPlayer do
                 throw({:jexception, JR.exception("RuntimeException", "")})
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
-        JR.put(this, :audioInputStream, JR.lget(f, :audioInputStream))
-        JR.put(this, :clip, JR.lget(f, :clip))
+        JR.rput(this, :audioInputStream, JR.lget(f, :audioInputStream))
+        JR.rput(this, :clip, JR.lget(f, :clip))
     end)
   end
 
@@ -173,7 +179,7 @@ defmodule PCClipWavPlayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        __MODULE__.jm_setVolumeF(this, (((p_leftVolume * 1.0)) / 100.0))
+        __MODULE__.jm_setVolumeF(this, ((JR.i2f(p_leftVolume)) / 100.0))
     end)
   end
 
@@ -185,20 +191,21 @@ defmodule PCClipWavPlayer do
       _ = this
       _ = nil
         l_masterGainFloatControl = JR.call(JR.get(this, :clip), :jm_getControl, [JR.get(FloatControl.jstatic_Type(), :MASTER_GAIN)])
-        throw({:jreturn, (:math.pow(10.0, (JR.call(l_masterGainFloatControl, :jm_getValue, []) / 20.0)) * 1.0)})
+        throw({:jreturn, JR.f32(:math.pow(10.0, (JR.call(l_masterGainFloatControl, :jm_getValue, []) / 20.0)))})
     end)
   end
 
 
   def jm_setVolumeF(this, p_volume) when is_number(p_volume) do
+    p_volume = JR.f32(p_volume)
     JR.method(fn ->
       _ = this
       _ = nil
         if ((p_volume < 0.0) || (p_volume > 1.0)) do
-            throw({:jexception, JR.exception("IllegalArgumentException", "Volume: " <> JR.str(p_volume))})
+            throw({:jexception, JR.exception("IllegalArgumentException", "Volume: " <> JR.fstr(p_volume))})
         end
         l_masterGainFloatControl = JR.call(JR.get(this, :clip), :jm_getControl, [JR.get(FloatControl.jstatic_Type(), :MASTER_GAIN)])
-        JR.call(l_masterGainFloatControl, :jm_setValue, [(20.0 * (:math.log10(p_volume) * 1.0))])
+        JR.call(l_masterGainFloatControl, :jm_setValue, [(20.0 * JR.f32(:math.log10(p_volume)))])
     end)
   end
 
@@ -207,7 +214,7 @@ defmodule PCClipWavPlayer do
 
   def jm_getDuration(this) do
     _ = this
-    JR.divide(JR.call(JR.get(this, :clip), :jm_getMicrosecondLength, []), 1000)
+    div(JR.call(JR.get(this, :clip), :jm_getMicrosecondLength, []), 1000)
   end
 
 
@@ -217,14 +224,14 @@ defmodule PCClipWavPlayer do
       _ = nil
         if JR.call(JR.call(p_event, :jm_getType, []), :jm_equals, [JR.get(LineEvent.jstatic_Type(), :STOP)]) do
             l_size = JR.call(JR.get(this, :listenersList), :jm_size, [])
-            (jloop_n68610 = fn jloop_n68610, l_index ->
+            (jloop_n87583 = fn jloop_n87583, l_index ->
               if (l_index < l_size) do
                 l_listener = JR.call(JR.get(this, :listenersList), :jm_get, [l_size])
                 JR.call(l_listener, :jm_playerUpdate, [this, PlayerListener.jstatic_END_OF_MEDIA(), nil])
-                jloop_n68610.(jloop_n68610, JR.int32(l_index + 1))
+                jloop_n87583.(jloop_n87583, JR.int32(l_index + 1))
               end
             end
-            jloop_n68610.(jloop_n68610, 0))
+            jloop_n87583.(jloop_n87583, 0))
         end
     end)
   end

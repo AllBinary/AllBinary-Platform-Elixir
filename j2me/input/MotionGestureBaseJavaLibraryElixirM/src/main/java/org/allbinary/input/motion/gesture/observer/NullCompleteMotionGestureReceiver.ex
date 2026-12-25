@@ -16,6 +16,7 @@
 defmodule NullCompleteMotionGestureReceiver do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [CompleteMotionGestureListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -34,7 +35,7 @@ defmodule NullCompleteMotionGestureReceiver do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 

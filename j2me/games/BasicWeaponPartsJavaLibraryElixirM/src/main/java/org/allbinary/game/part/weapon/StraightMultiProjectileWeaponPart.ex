@@ -16,6 +16,7 @@
 defmodule StraightMultiProjectileWeaponPart do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicWeaponPart
   def jstatic_method?(:jm_createStraightMultiProjectileWeaponPart, 2), do: true
   def jstatic_method?(_, _), do: false
@@ -37,7 +38,7 @@ defmodule StraightMultiProjectileWeaponPart do
     _ = this
         
         
-        JR.put(this, :noDecimalTrigTable, NoDecimalTrigTable.jm_getInstance())
+        JR.rput(this, :noDecimalTrigTable, NoDecimalTrigTable.jm_getInstance())
     nil
   end
 
@@ -60,7 +61,7 @@ defmodule StraightMultiProjectileWeaponPart do
         BasicWeaponPart.jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
         StraightMultiProjectileWeaponPart.jinitfields(this)
         JR.put(this, :total, p_total)
-        JR.put(this, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
+        JR.rput(this, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
     end)
   end
 
@@ -71,7 +72,7 @@ defmodule StraightMultiProjectileWeaponPart do
       f = JR.frame()
       _ = f
         l_sourceLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        l_reducedWidth = (JR.divide((JR.call(l_sourceLayerInterface, :jm_getWidth, []) * 8), 10))
+        l_reducedWidth = (div(JR.int32(JR.call(l_sourceLayerInterface, :jm_getWidth, []) * 8), 10))
         l_halfWidth = (Bitwise.bsr(l_reducedWidth, 1))
         l_x = JR.call(JR.get(this, :relativeRelationship), :jm_getX, [])
         l_y = JR.call(JR.get(this, :relativeRelationship), :jm_getY, [])
@@ -80,21 +81,21 @@ defmodule StraightMultiProjectileWeaponPart do
         JR.lset(f, :cosine, 0)
         JR.lset(f, :beamY, 0)
         JR.lset(f, :weaponLayer, nil)
-        l_increment = div(l_reducedWidth, (JR.int32(JR.get(this, :total) - 1)))
-        JR.lset(f, :next, -l_halfWidth)
-        (jloop_n67014 = fn jloop_n67014, l_index ->
+        l_increment = JR.idiv(l_reducedWidth, (JR.int32(JR.get(this, :total) - 1)))
+        JR.lset(f, :next, JR.int32(-l_halfWidth))
+        (jloop_n74501 = fn jloop_n74501, l_index ->
           if (l_index < JR.get(this, :total)) do
-            JR.lset(f, :sine, ((JR.lget(f, :next) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_sin, [JR.int32(p_angle)]))))
-            JR.lset(f, :beamX, JR.int32((JR.divide(JR.lget(f, :sine), JR.get(JR.get(this, :noDecimalTrigTable), :SCALE)))))
-            JR.lset(f, :cosine, ((JR.lget(f, :next) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_cos, [JR.int32(p_angle)]))))
-            JR.lset(f, :beamY, -JR.int32((JR.divide(JR.lget(f, :cosine), JR.get(JR.get(this, :noDecimalTrigTable), :SCALE)))))
+            JR.lset(f, :sine, (JR.int64(JR.lget(f, :next) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_sin, [JR.int32(p_angle)]))))
+            JR.lset(f, :beamX, JR.int32((JR.ldiv(JR.lget(f, :sine), JR.get(JR.get(this, :noDecimalTrigTable), :SCALE)))))
+            JR.lset(f, :cosine, (JR.int64(JR.lget(f, :next) * JR.call(JR.get(this, :noDecimalTrigTable), :jm_cos, [JR.int32(p_angle)]))))
+            JR.lset(f, :beamY, JR.int32(-JR.int32((JR.ldiv(JR.lget(f, :cosine), JR.get(JR.get(this, :noDecimalTrigTable), :SCALE))))))
             JR.lset(f, :weaponLayer, JR.call(JR.get(this, :weaponLayerCircularStaticPool), :jm_getInstanceWeaponLayer, [l_sourceLayerInterface, JR.int32(l_x + JR.lget(f, :beamX)), JR.int32(l_y + JR.lget(f, :beamY)), 0, JR.int32(p_angle), JR.int32(p_otherAngle), p_weaponProperties, p_scoreableInterface]))
             JR.call(p_allbinaryLayerManager, :jm_append, [JR.lget(f, :weaponLayer)])
             JR.lset(f, :next, JR.int32(JR.lget(f, :next) + l_increment))
-            jloop_n67014.(jloop_n67014, JR.int32(l_index + 1))
+            jloop_n74501.(jloop_n74501, JR.int32(l_index + 1))
           end
         end
-        jloop_n67014.(jloop_n67014, 0))
+        jloop_n74501.(jloop_n74501, 0))
     end)
   end
 

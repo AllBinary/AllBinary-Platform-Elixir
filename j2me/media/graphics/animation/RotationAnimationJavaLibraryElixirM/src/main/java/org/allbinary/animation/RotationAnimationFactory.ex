@@ -16,6 +16,7 @@
 defmodule RotationAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(:jm_createFactory, 0), do: true
@@ -47,7 +48,7 @@ defmodule RotationAnimationFactory do
     JR.method(fn ->
       _ = nil
         l_totalAngle = JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)
-        throw({:jreturn, RotationAnimationFactory.jnew(l_totalAngle, JR.int16((JR.divide(l_totalAngle, JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))))})
+        throw({:jreturn, RotationAnimationFactory.jnew(l_totalAngle, JR.int16((JR.idiv(JR.int32(l_totalAngle), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))))})
     end)
   end
 

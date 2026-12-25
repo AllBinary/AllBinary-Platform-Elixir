@@ -1,80 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.bundle.logic.preloader
-% import org.osgi.framework.BundleActivator
-% import org.osgi.framework.BundleContext
-% import org.osgi.framework.ServiceReference
-% import org.osgi.framework.ServiceRegistration
-% import org.allbinary.bundle.logic.system.loader.CryptServiceFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.bundle.logic.preloader
 
--module('AllBinaryPreloaderActivator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements BundleActivator
+defmodule AllBinaryPreloaderActivator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, context}, undefined),
-    put({?MODULE, 'CRYPT_REGISTRY_NAME'}, "bundle.abcs.logic.system.loader.CryptService"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BundleActivator]
+  def jstatic_method?(:jm_getBundleContext, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(:jm_start), do: BundleContext
+  def jparam_type(:jm_stop), do: BundleContext
+  def jparam_type(_), do: nil
+
+def jstatic_context(), do: JR.static_get(__MODULE__, :context, fn -> nil end)
+  def jstatic_set_context(value), do: JR.static_put(__MODULE__, :context, value)
+def jstatic_CRYPT_REGISTRY_NAME(), do: "bundle.abcs.logic.system.loader.CryptService"
+  def jstatic_set_CRYPT_REGISTRY_NAME(value), do: JR.static_put(__MODULE__, :CRYPT_REGISTRY_NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getBundleContext() ->
-        get({'AllBinaryPreloaderActivator', context}).
 
-% throws Exception
-start(This, Context) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "start"),
-            put({'AllBinaryPreloaderActivator', context}, Context),
-            (get({This, '$class'})):registerAsService(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "start", E),
-            erlang:error(E)
-        end.
+  def jm_getBundleContext() do
+    AllBinaryPreloaderActivator.jstatic_context()
+  end
 
-% throws Exception
-registerAsService(This) ->
-        Properties = (fun(Target_N66393) -> (get({Target_N66393, '$class'})):createHashtable(Target_N66393) end)('StdUtil':getInstance()),
-        ServiceRegistration = (get({get({'AllBinaryPreloaderActivator', context}), '$class'})):registerService(get({'AllBinaryPreloaderActivator', context}), get({'AllBinaryPreloaderActivator', 'CRYPT_REGISTRY_NAME'}), 'CryptServiceFactory':new(), Properties),
-        put({local, serviceReference}, (get({ServiceRegistration, '$class'})):getReference(ServiceRegistration)),
-        put({local, serviceReference}, (get({get({'AllBinaryPreloaderActivator', context}), '$class'})):getServiceReference(get({'AllBinaryPreloaderActivator', context}), get({'AllBinaryPreloaderActivator', 'CRYPT_REGISTRY_NAME'}))),
-        case (get({local, serviceReference}) =:= undefined) of
-            true ->
-            erlang:error({'Exception', "No Such Service Reference"});
-            false -> ok
-        end.
 
-% throws Exception
-stop(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "stop").
+  def jm_start(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "start"])
+            AllBinaryPreloaderActivator.jstatic_set_context(p_context)
+            JR.call(this, :jm_registerAsService, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "start", JR.lget(f, :e)])
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_registerAsService(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_properties = JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])
+        l_serviceRegistration = JR.call(AllBinaryPreloaderActivator.jstatic_context(), :jm_registerService, [AllBinaryPreloaderActivator.jstatic_CRYPT_REGISTRY_NAME(), CryptServiceFactory.jnew(), l_properties])
+        JR.lset(f, :serviceReference, JR.call(l_serviceRegistration, :jm_getReference, []))
+        JR.lset(f, :serviceReference, JR.call(AllBinaryPreloaderActivator.jstatic_context(), :jm_getServiceReference, [AllBinaryPreloaderActivator.jstatic_CRYPT_REGISTRY_NAME()]))
+        if (JR.lget(f, :serviceReference) == nil) do
+            throw({:jexception, JR.exception("Exception", "No Such Service Reference")})
+        end
+    end)
+  end
+
+
+  def jm_stop(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "stop"])
+    end)
+  end
+end
+
 

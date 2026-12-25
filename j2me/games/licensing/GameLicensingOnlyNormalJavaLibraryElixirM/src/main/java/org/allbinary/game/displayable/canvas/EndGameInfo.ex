@@ -1,55 +1,106 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.displayable.canvas
-% import org.allbinary.game.GameInfo
-% import org.allbinary.graphics.displayable.MyCanvas
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.displayable.canvas
 
--module('EndGameInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule EndGameInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, 'NORMAL_GAME_OVER'}, "Game Over"),
-    put({This, 'NORMAL_GAME_OVER_WIN'}, "You Won"),
-    put({This, gameOverStr}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    put({This, winStr}, get({This, gameOverStr})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setGameOverStr), do: String
+  def jparam_type(:jm_setWinStr), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NORMAL_GAME_OVER, nil)
+    JR.put(this, :NORMAL_GAME_OVER_WIN, nil)
+    JR.put(this, :gameOverStr, nil)
+    JR.put(this, :winStr, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :NORMAL_GAME_OVER, "Game Over")
+        JR.rput(this, :NORMAL_GAME_OVER_WIN, "You Won")
+        JR.rput(this, :gameOverStr, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :winStr, JR.get(this, :gameOverStr))
+    nil
+  end
 
-update(This, GameInfo, MyCanvas) ->
-        (get({This, '$class'})):setGameOverStr(This, get({This, 'NORMAL_GAME_OVER'})),
-        (get({This, '$class'})):setWinStr(This, get({This, 'NORMAL_GAME_OVER_WIN'})).
 
-getGameOverStr(This) ->
-        get({This, gameOverStr}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setGameOverStr(This, GameOverStr) when (is_list(GameOverStr) orelse GameOverStr =:= undefined) ->
-        put({This, gameOverStr}, GameOverStr).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getWinStr(This) ->
-        get({This, winStr}).
 
-setWinStr(This, WinStr) when (is_list(WinStr) orelse WinStr =:= undefined) ->
-        put({This, winStr}, WinStr).
+  def jm_update(this, p_gameInfo, p_myCanvas) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setGameOverStr, [JR.get(this, :NORMAL_GAME_OVER)])
+        JR.call(this, :jm_setWinStr, [JR.get(this, :NORMAL_GAME_OVER_WIN)])
+    end)
+  end
+
+
+  def jm_getGameOverStr(this) do
+    _ = this
+    JR.get(this, :gameOverStr)
+  end
+
+
+  def jm_setGameOverStr(this, p_gameOverStr) when (is_binary(p_gameOverStr) or is_nil(p_gameOverStr)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :gameOverStr, p_gameOverStr)
+    end)
+  end
+
+
+  def jm_getWinStr(this) do
+    _ = this
+    JR.get(this, :winStr)
+  end
+
+
+  def jm_setWinStr(this, p_winStr) when (is_binary(p_winStr) or is_nil(p_winStr)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :winStr, p_winStr)
+    end)
+  end
+end
+
 

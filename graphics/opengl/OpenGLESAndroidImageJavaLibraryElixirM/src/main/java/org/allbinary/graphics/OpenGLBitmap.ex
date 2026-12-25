@@ -1,42 +1,89 @@
-% Generated Code Do Not Modify
-% package org.allbinary.graphics
-% import android.graphics.Bitmap
-% import org.allbinary.platform.graphics.PlatformBitmapBase
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
 
--module('OpenGLBitmap').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OpenGLBitmap do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('PlatformBitmapBase', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: PlatformBitmapBase
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, bitmap}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Bitmap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Bitmap),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :bitmap, nil)
+    nil
+  end
 
-'$init'(This, Bitmap) ->
-    'PlatformBitmapBase':'$init'(This),
-    init_fields(This),
-        put({This, bitmap}, Bitmap).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getPixels(This, Pixels, Offset, Stride, X, Y, Width, Height) when (is_tuple(Pixels) orelse Pixels =:= undefined), is_integer(Offset), is_integer(Stride), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, bitmap}), '$class'})):getPixels(get({This, bitmap}), Pixels, Offset, Stride, X, Y, Width, Height).
 
-setPixels(This, Pixels, Offset, Stride, X, Y, Width, Height) when (is_tuple(Pixels) orelse Pixels =:= undefined), is_integer(Offset), is_integer(Stride), is_integer(X), is_integer(Y), is_integer(Width), is_integer(Height) ->
-        (get({get({This, bitmap}), '$class'})):setPixels(get({This, bitmap}), Pixels, Offset, Stride, X, Y, Width, Height).
+  def jnew(p_bitmap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bitmap)
+    this
+  end
 
-getWidth(This) ->
-        (get({get({This, bitmap}), '$class'})):getWidth(get({This, bitmap})).
+  def jinit(this, p_bitmap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      PlatformBitmapBase.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :bitmap, p_bitmap)
+    end)
+  end
 
-getHeight(This) ->
-        (get({get({This, bitmap}), '$class'})):getHeight(get({This, bitmap})).
 
-recycle(This) ->
-        (get({get({This, bitmap}), '$class'})):recycle(get({This, bitmap})).
+  def jm_getPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) when is_integer(p_offset) and is_integer(p_stride) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :bitmap), :jm_getPixels, [p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height])
+    end)
+  end
+
+  def jm_getPixels(this, a1, a2, a3, a4, a5, a6, a7), do: JR.scall(PlatformBitmapBase, :jm_getPixels, [this, a1, a2, a3, a4, a5, a6, a7])
+
+
+  def jm_setPixels(this, p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height) when is_integer(p_offset) and is_integer(p_stride) and is_integer(p_x) and is_integer(p_y) and is_integer(p_width) and is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :bitmap), :jm_setPixels, [p_pixels, p_offset, p_stride, p_x, p_y, p_width, p_height])
+    end)
+  end
+
+  def jm_setPixels(this, a1, a2, a3, a4, a5, a6, a7), do: JR.scall(PlatformBitmapBase, :jm_setPixels, [this, a1, a2, a3, a4, a5, a6, a7])
+
+
+  def jm_getWidth(this) do
+    _ = this
+    JR.call(JR.get(this, :bitmap), :jm_getWidth, [])
+  end
+
+
+  def jm_getHeight(this) do
+    _ = this
+    JR.call(JR.get(this, :bitmap), :jm_getHeight, [])
+  end
+
+
+  def jm_recycle(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :bitmap), :jm_recycle, [])
+    end)
+  end
+end
+
 

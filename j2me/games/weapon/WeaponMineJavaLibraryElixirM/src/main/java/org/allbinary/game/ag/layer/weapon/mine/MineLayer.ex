@@ -16,12 +16,13 @@
 defmodule MineLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SimpleWeaponLayer
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
+def jstatic_NAME(), do: "MineLayer"
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
   def jdefaults(this) do
@@ -34,7 +35,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :viewPositionEventHandler, ViewPositionEventHandler.jm_getInstance())
+        JR.rput(this, :viewPositionEventHandler, ViewPositionEventHandler.jm_getInstance())
     nil
   end
 
@@ -72,7 +73,7 @@ def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "MineLayer" end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :totalDamage, JR.add(JR.call(this, :jm_getInitDamage, []), 1))
+        JR.rput(this, :totalDamage, JR.int32(JR.call(this, :jm_getInitDamage, []) + 1))
     end)
   end
 

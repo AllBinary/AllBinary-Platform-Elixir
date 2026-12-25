@@ -1,43 +1,67 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.midlet
-% import javax.microedition.midlet.MIDlet
-% import org.allbinary.canvas.Processor
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.midlet
 
--module('MidletExitProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MidletExitProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Processor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, midlet}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Midlet) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Midlet),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :midlet, nil)
+    nil
+  end
 
-'$init'(This, Midlet) ->
-    'Processor':'$init'(This),
-    init_fields(This),
-        put({This, midlet}, Midlet).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-process(This) ->
-        ok.
+
+  def jnew(p_midlet) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_midlet)
+    this
+  end
+
+  def jinit(this, p_midlet) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Processor.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :midlet, p_midlet)
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

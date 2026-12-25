@@ -16,6 +16,7 @@
 defmodule TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GameInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule TestingInputSingleton_Anon_initInputProcessorsForTestInput_2 do
       _ = f
         GameInputProcessor.jinit(this)
         TestingInputSingleton_Anon_initInputProcessorsForTestInput_2.jinitfields(this)
-        JR.put(this, :testInputInterface, p_testInputInterface)
+        JR.rput(this, :testInputInterface, p_testInputInterface)
     end)
   end
 

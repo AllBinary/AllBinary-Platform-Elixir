@@ -16,6 +16,7 @@
 defmodule ScrollSelectionFormTempHorizontalPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ItemIndexPaintable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule ScrollSelectionFormTempHorizontalPaintable do
       _ = f
       ItemIndexPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :scrollSelectionForm, p_scrollSelectionForm)
+        JR.rput(this, :scrollSelectionForm, p_scrollSelectionForm)
     end)
   end
 

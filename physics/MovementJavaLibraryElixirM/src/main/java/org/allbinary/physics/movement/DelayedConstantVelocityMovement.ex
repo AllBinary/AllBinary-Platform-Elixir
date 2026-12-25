@@ -16,6 +16,7 @@
 defmodule DelayedConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicConstantVelocityMovement
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule DelayedConstantVelocityMovement do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(60))
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(60))
     nil
   end
 

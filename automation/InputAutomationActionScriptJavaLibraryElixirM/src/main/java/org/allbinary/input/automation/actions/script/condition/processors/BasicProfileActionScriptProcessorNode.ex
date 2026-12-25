@@ -1,50 +1,84 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors
 
--module('BasicProfileActionScriptProcessorNode').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicProfileActionScriptProcessorNode do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Node) ->
-    init_fields(This),
-        ActionNode = 'DomSearchHelper':getNode(get({'GenericProfileActionScriptProcessorData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionScriptProcessorData', 'NAME'})),
-        Node.
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_actionNode = DomSearchHelper.jm_getNode(GenericProfileActionScriptProcessorData.jstatic_NAME(), JR.call(p_node, :jm_getChildNodes, []))
+    end)
+  end
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [GenericProfileActionScriptProcessorData.jstatic_NAME()])
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

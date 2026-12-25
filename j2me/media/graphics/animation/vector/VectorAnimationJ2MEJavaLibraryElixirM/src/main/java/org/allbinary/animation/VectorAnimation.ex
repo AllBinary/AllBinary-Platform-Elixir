@@ -16,6 +16,7 @@
 defmodule VectorAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [VectorAnimationInterface]
   def jstatic_method?(:jm_createVectorAnimation, 3), do: true
@@ -37,8 +38,8 @@ defmodule VectorAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(0))
+        JR.rput(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(0))
     nil
   end
 
@@ -48,14 +49,14 @@ defmodule VectorAnimation do
       _ = nil
         l_currentPoints = JR.anew_of(1, fn -> JR.anew_of(JR.alength(p_currentPoints2), fn -> JR.anew(2, 0) end) end)
         l_size = JR.alength(p_currentPoints2)
-        (jloop_n65899 = fn jloop_n65899, l_index ->
+        (jloop_n69185 = fn jloop_n69185, l_index ->
           if (l_index < l_size) do
             JR.aset(JR.aget(JR.aget(l_currentPoints, 0), l_index), 0, JR.aget(JR.aget(p_currentPoints2, l_index), 0))
             JR.aset(JR.aget(JR.aget(l_currentPoints, 0), l_index), 1, JR.aget(JR.aget(p_currentPoints2, l_index), 1))
-            jloop_n65899.(jloop_n65899, JR.int32(l_index + 1))
+            jloop_n69185.(jloop_n69185, JR.int32(l_index + 1))
           end
         end
-        jloop_n65899.(jloop_n65899, 0))
+        jloop_n69185.(jloop_n69185, 0))
         throw({:jreturn, VectorAnimation.jnew(l_currentPoints, p_basicColor, p_animationBehavior)})
     end)
   end
@@ -133,6 +134,8 @@ defmodule VectorAnimation do
 
 
   def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
+    p_scaleX = JR.f32(p_scaleX)
+    p_scaleY = JR.f32(p_scaleY)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -144,6 +147,8 @@ defmodule VectorAnimation do
 
 
   def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
+    p_maxScaleX = JR.f32(p_maxScaleX)
+    p_maxScaleY = JR.f32(p_maxScaleY)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -221,7 +226,7 @@ defmodule VectorAnimation do
             l_currentPointsFrame = JR.aget(JR.get(this, :currentPoints), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
             l_size = JR.alength(l_currentPointsFrame)
             JR.lset(f, :index, JR.int32(l_size - 2))
-            JR.jwhile(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn ->
+            JR.jwhile(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn ->
                 JR.lset(f, :nextPoint, JR.aget(l_currentPointsFrame, JR.lget(f, :index)))
                 JR.lset(f, :point, JR.aget(l_currentPointsFrame, JR.int32(JR.lget(f, :index) + 1)))
                 JR.lset(f, :nextPointX, JR.aget(JR.lget(f, :nextPoint), 0))
@@ -229,13 +234,18 @@ defmodule VectorAnimation do
                 if (JR.lget(f, :nextPointX) != 1000) do
                     JR.call(p_graphics, :jm_drawLine, [JR.int32(JR.aget(JR.lget(f, :point), 0) + p_x), JR.int32(JR.aget(JR.lget(f, :point), 1) + p_y), JR.int32(JR.lget(f, :nextPointX) + p_x), JR.int32(JR.lget(f, :nextPointY) + p_y)])
                 else
-                    JR.lpostinc(f, :index, -1)
+                    JR.lpostinc(f, :index, -1, :int32)
                 end
             end)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "paintVectors", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -284,8 +294,8 @@ defmodule VectorAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentPoints, p_currentPoints)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(p_currentPoints)))
+        JR.rput(this, :currentPoints, p_currentPoints)
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(p_currentPoints)))
     end)
   end
 

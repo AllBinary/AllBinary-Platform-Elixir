@@ -16,6 +16,7 @@
 defmodule RTSLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [TickableInterface, GameInputInterface, GameKeyEventSourceInterface, RTSInterface, PathFindingLayerInterface]
   def jstatic_method?(:jm_createSimulatedInstance, 1), do: true
@@ -44,11 +45,11 @@ defmodule RTSLayer do
   def jparam_type(:jm_setRotationAnimationInterface), do: RotationAnimation
   def jparam_type(_), do: nil
 
-def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
+def jstatic_id(), do: 0
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
-def jstatic_MAIN_INDEX(), do: JR.static_get(__MODULE__, :MAIN_INDEX, fn -> 0 end)
+def jstatic_MAIN_INDEX(), do: 0
   def jstatic_set_MAIN_INDEX(value), do: JR.static_put(__MODULE__, :MAIN_INDEX, value)
-def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, fn -> 1 end)
+def jstatic_SECONDARY_INDEX(), do: 1
   def jstatic_set_SECONDARY_INDEX(value), do: JR.static_put(__MODULE__, :SECONDARY_INDEX, value)
 
   def jdefaults(this) do
@@ -98,11 +99,11 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
     _ = this
         JR.put(this, :debug, true)
         JR.put(this, :showMoreCaptionStates, JR.get(this, :debug))
-        JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
-        JR.put(this, :rtsLayer2LogHelper, RTSLayer2LogHelper.jm_getInstance())
-        JR.put(this, :waypointLogHelperP, WaypointLogHelper.jm_getInstance())
-        JR.put(this, :waypoint2LogHelperP, Waypoint2LogHelper.jm_getInstance())
-        JR.put(this, :waypointRunnableLogHelperP, WaypointRunnableLogHelper.jm_getInstance())
+        JR.rput(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
+        JR.rput(this, :rtsLayer2LogHelper, RTSLayer2LogHelper.jm_getInstance())
+        JR.rput(this, :waypointLogHelperP, WaypointLogHelper.jm_getInstance())
+        JR.rput(this, :waypoint2LogHelperP, Waypoint2LogHelper.jm_getInstance())
+        JR.rput(this, :waypointRunnableLogHelperP, WaypointRunnableLogHelper.jm_getInstance())
         
         
         
@@ -110,19 +111,19 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
         
         
         
-        JR.put(this, :buildFrameTimeHelper, TimeDelayHelper.jnew(50))
+        JR.rput(this, :buildFrameTimeHelper, TimeDelayHelper.jnew(50))
         
         
         
         
         
         
-        JR.put(this, :fireTimeHelper, TimeDelayHelper.jnew(700))
+        JR.rput(this, :fireTimeHelper, TimeDelayHelper.jnew(700))
         
-        JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
         JR.put(this, :BUILD_VALUE, 63)
         
-        JR.put(this, :healthInterface, Health.jstatic_NULL_HEALTH())
+        JR.rput(this, :healthInterface, Health.jstatic_NULL_HEALTH())
         JR.put(this, :level, 1)
         JR.put(this, :maxLevel, 1)
         JR.put(this, :hackVerticleBuild, JR.get(this, :BUILD_VALUE))
@@ -130,20 +131,18 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
         
         JR.put(this, :destroyed, false)
         JR.put(this, :selected, false)
-        JR.put(this, :rtsLayerUtil, RTSLayerUtil.jm_getInstance())
-        JR.put(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
+        JR.rput(this, :rtsLayerUtil, RTSLayerUtil.jm_getInstance())
+        JR.rput(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
     nil
   end
 
 
   def jm_createSimulatedInstance(p_remoteInfo) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-        JR.lset(f, :nullAnimationInterfaceFactoryInterface, NullAnimationFactory.jm_getFactoryInstance())
-        JR.lset(f, :nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.jm_getFactoryInstance())
-        throw({:jreturn, RTSLayer.jnew(RemoteInfo.jstatic_REMOTE_INFO(), JR.get(GroupFactory.jm_getInstance(), :NULL_GROUP_ARRAY), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Health.jstatic_NULL_HEALTH(), NullRTSFormInputFactory.jm_getInstance(), JR.lget(f, :nullAnimationInterfaceFactoryInterface), JR.lget(f, :nullIndexedAnimationInterfaceFactoryInterface), JR.lget(f, :nullAnimationInterfaceFactoryInterface), JR.lget(f, :nullAnimationInterfaceFactoryInterface), JR.lget(f, :nullIndexedAnimationInterfaceFactoryInterface), NullIndexedAnimationFactory.jm_getFactoryInstance(), RectangleFactory.jstatic_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition.jnew())})
+      _ = nil
+        l_nullAnimationInterfaceFactoryInterface = NullAnimationFactory.jm_getFactoryInstance()
+        l_nullIndexedAnimationInterfaceFactoryInterface = NullIndexedAnimationFactory.jm_getFactoryInstance()
+        throw({:jreturn, RTSLayer.jnew(RemoteInfo.jstatic_REMOTE_INFO(), JR.get(GroupFactory.jm_getInstance(), :NULL_GROUP_ARRAY), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Health.jstatic_NULL_HEALTH(), NullRTSFormInputFactory.jm_getInstance(), l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullAnimationInterfaceFactoryInterface, l_nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory.jm_getFactoryInstance(), RectangleFactory.jstatic_SINGLETON(), 0, 0, TileLayerPositionIntoViewPosition.jnew())})
     end)
   end
 
@@ -158,43 +157,27 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :groupInterface, p_groupInterface)
-      JR.lset(f, :rootName, p_rootName)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :healthInterface, p_healthInterface)
-      JR.lset(f, :rtsFormInput, p_rtsFormInput)
-      JR.lset(f, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
-      JR.lset(f, :emptyAnimationInterfaceFactoryInterface, p_emptyAnimationInterfaceFactoryInterface)
-      JR.lset(f, :baseAnimationInterfaceFactoryInterface, p_baseAnimationInterfaceFactoryInterface)
-      JR.lset(f, :buildAnimationInterfaceFactoryInterface, p_buildAnimationInterfaceFactoryInterface)
-      JR.lset(f, :verticleBuildAnimationInterfaceFactoryInterface, p_verticleBuildAnimationInterfaceFactoryInterface)
-      JR.lset(f, :proceduralAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        MultiPlayerGameLayer.jinit(this, JR.lget(f, :remoteInfo), JR.lget(f, :groupInterface), JR.lget(f, :name), JR.lget(f, :rectangle), JR.lget(f, :viewPosition))
+        MultiPlayerGameLayer.jinit(this, p_remoteInfo, p_groupInterface, p_name, p_rectangle, p_viewPosition)
         RTSLayer.jinitfields(this)
         JR.call(this, :jm_initInputProcessors, [])
-        JR.put(this, :rootName, JR.lget(f, :rootName))
-        JR.put(this, :healthInterface, JR.lget(f, :healthInterface))
-        JR.put(this, :rtsFormInput, JR.lget(f, :rtsFormInput))
-        JR.call(this, :jm_setPosition, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :z)])
-        JR.put(this, :verticleBuildAnimationInterface, JR.call(JR.lget(f, :verticleBuildAnimationInterfaceFactoryInterface), :jm_getInstance, [0]))
-        JR.put(this, :buildAnimationInterface, JR.call(JR.lget(f, :buildAnimationInterfaceFactoryInterface), :jm_getInstance, [0]))
-        JR.put(this, :baseAnimationInterface, JR.call(JR.lget(f, :baseAnimationInterfaceFactoryInterface), :jm_getInstance, [0]))
-        JR.put(this, :emptyAnimationInterface, JR.call(JR.lget(f, :emptyAnimationInterfaceFactoryInterface), :jm_getInstance, [0]))
-        JR.put(this, :indexedButShouldBeRotationAnimationInterface, JR.call(JR.lget(f, :animationInterfaceFactoryInterface), :jm_getInstance, [0]))
-        JR.put(this, :initAnimationInterface, JR.get(this, :indexedButShouldBeRotationAnimationInterface))
-        JR.put(this, :destroyAnimationInterface, JR.call(JR.lget(f, :proceduralAnimationInterfaceFactoryInterface), :jm_getInstanceAnimation, [JR.get(this, :indexedButShouldBeRotationAnimationInterface)]))
-        JR.lset(f, :animation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
-        JR.put(this, :rangeAnimation, JR.lget(f, :animation))
-        JR.put(this, :initRangeAnimation, JR.lget(f, :animation))
-        JR.put(this, :sensorRangeAnimation, JR.lget(f, :animation))
-        JR.put(this, :initSensorRangeAnimation, JR.lget(f, :animation))
-        JR.put(this, :animationInterface, JR.get(this, :initAnimationInterface))
-        JR.put(this, :geographicMapCellPositionAreaBase, GeographicMapCellPositionArea.jnew(this))
+        JR.rput(this, :rootName, p_rootName)
+        JR.rput(this, :healthInterface, p_healthInterface)
+        JR.rput(this, :rtsFormInput, p_rtsFormInput)
+        JR.call(this, :jm_setPosition, [p_x, p_y, JR.get(this, :z)])
+        JR.rput(this, :verticleBuildAnimationInterface, JR.call(p_verticleBuildAnimationInterfaceFactoryInterface, :jm_getInstance, [0]))
+        JR.rput(this, :buildAnimationInterface, JR.call(p_buildAnimationInterfaceFactoryInterface, :jm_getInstance, [0]))
+        JR.rput(this, :baseAnimationInterface, JR.call(p_baseAnimationInterfaceFactoryInterface, :jm_getInstance, [0]))
+        JR.rput(this, :emptyAnimationInterface, JR.call(p_emptyAnimationInterfaceFactoryInterface, :jm_getInstance, [0]))
+        JR.rput(this, :indexedButShouldBeRotationAnimationInterface, JR.call(p_animationInterfaceFactoryInterface, :jm_getInstance, [0]))
+        JR.rput(this, :initAnimationInterface, JR.get(this, :indexedButShouldBeRotationAnimationInterface))
+        JR.rput(this, :destroyAnimationInterface, JR.call(p_proceduralAnimationInterfaceFactoryInterface, :jm_getInstanceAnimation, [JR.get(this, :indexedButShouldBeRotationAnimationInterface)]))
+        l_animation = JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])
+        JR.rput(this, :rangeAnimation, l_animation)
+        JR.rput(this, :initRangeAnimation, l_animation)
+        JR.rput(this, :sensorRangeAnimation, l_animation)
+        JR.rput(this, :initSensorRangeAnimation, l_animation)
+        JR.rput(this, :animationInterface, JR.get(this, :initAnimationInterface))
+        JR.rput(this, :geographicMapCellPositionAreaBase, GeographicMapCellPositionArea.jnew(this))
     end)
   end
 
@@ -202,16 +185,14 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        JR.scall(MultiPlayerGameLayer, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
-        JR.lset(f, :geographicMapCompositeInterface, JR.get(this, :allBinaryGameLayerManagerP))
-        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :viewPosition2, JR.call(this, :jm_getViewPosition, []))
-        JR.call(JR.lget(f, :viewPosition2), :jm_setTiledLayer, [JR.lget(f, :tiledLayer)])
-        JR.call(this, :jm_updateWaypointBehavior, [JR.lget(f, :geographicMapInterface)])
+      _ = nil
+        JR.scall(MultiPlayerGameLayer, :jm_setAllBinaryGameLayerManager, [this, p_allBinaryGameLayerManager])
+        l_geographicMapCompositeInterface = JR.get(this, :allBinaryGameLayerManagerP)
+        l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
+        l_tiledLayer = JR.call(l_geographicMapInterface, :jm_getAllBinaryTiledLayer, [])
+        l_viewPosition2 = JR.call(this, :jm_getViewPosition, [])
+        JR.call(l_viewPosition2, :jm_setTiledLayer, [l_tiledLayer])
+        JR.call(this, :jm_updateWaypointBehavior, [l_geographicMapInterface])
     end)
   end
 
@@ -219,10 +200,8 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_updateWaypointBehavior(this, p_geographicMapInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-        JR.call(JR.get(this, :geographicMapCellPositionAreaBase), :jm_update, [JR.lget(f, :geographicMapInterface)])
+      _ = nil
+        JR.call(JR.get(this, :geographicMapCellPositionAreaBase), :jm_update, [p_geographicMapInterface])
     end)
   end
 
@@ -230,11 +209,9 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_construct(this, p_rtsPlayerLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
+      _ = nil
         JR.call(ViewPositionEventHandler.jm_getInstance(), :jm_addListener, [this])
-        JR.put(this, :animationInterface, JR.get(this, :buildAnimationInterface))
+        JR.rput(this, :animationInterface, JR.get(this, :buildAnimationInterface))
         JR.put(this, :hackVerticleBuild, 0)
     end)
   end
@@ -243,10 +220,9 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_select(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.put(this, :rangeAnimation, JR.get(this, :initRangeAnimation))
-        JR.put(this, :sensorRangeAnimation, JR.get(this, :initSensorRangeAnimation))
+      _ = nil
+        JR.rput(this, :rangeAnimation, JR.get(this, :initRangeAnimation))
+        JR.rput(this, :sensorRangeAnimation, JR.get(this, :initSensorRangeAnimation))
         JR.call(this, :jm_setSelected, [true])
     end)
   end
@@ -255,11 +231,10 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_deselect(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :animation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
-        JR.put(this, :rangeAnimation, JR.lget(f, :animation))
-        JR.put(this, :sensorRangeAnimation, JR.lget(f, :animation))
+      _ = nil
+        l_animation = JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])
+        JR.rput(this, :rangeAnimation, l_animation)
+        JR.rput(this, :sensorRangeAnimation, l_animation)
         JR.call(this, :jm_setSelected, [false])
     end)
   end
@@ -268,10 +243,8 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_setSelected(this, p_selected) when is_boolean(p_selected) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selected, p_selected)
-        JR.put(this, :selected, JR.lget(f, :selected))
+      _ = nil
+        JR.put(this, :selected, p_selected)
     end)
   end
 
@@ -279,40 +252,27 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_isSelected(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :selected)})
-    end)
+    _ = this
+    JR.get(this, :selected)
   end
 
 
   def jm_getPercentComplete(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :percentCompleteP)})
-    end)
+    _ = this
+    JR.get(this, :percentCompleteP)
   end
 
 
   def jm_getScrollSelectionForm(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ScrollSelectionForm.jm_getNullScrollSelectionForm()})
-    end)
+    _ = this
+    ScrollSelectionForm.jm_getNullScrollSelectionForm()
   end
 
 
   def jm_initInputProcessors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         GameInputProcessorUtil.jm_init(JR.get(this, :inputProcessorArray))
     end)
   end
@@ -321,10 +281,8 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_processBuiltTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        JR.put(this, :animationInterface, JR.get(this, :indexedButShouldBeRotationAnimationInterface))
+      _ = nil
+        JR.rput(this, :animationInterface, JR.get(this, :indexedButShouldBeRotationAnimationInterface))
     end)
   end
 
@@ -334,17 +292,21 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
         try do
             if JR.call(this, :jm_isCompleted, []) do
-                JR.call(this, :jm_processBuiltTick, [JR.lget(f, :allBinaryLayerManager)])
+                JR.call(this, :jm_processBuiltTick, [p_allBinaryLayerManager])
             else
-                JR.call(this, :jm_build, [])
+                __MODULE__.jm_build(this)
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "processTick", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -353,9 +315,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_processInput(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
+      _ = nil
         nil
     end)
   end
@@ -364,8 +324,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_reload(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -374,9 +333,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_onMovement(this, p_trackingEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :trackingEvent, p_trackingEvent)
+      _ = nil
         nil
     end)
   end
@@ -385,9 +342,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_onMovementFound(this, p_trackingEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :trackingEvent, p_trackingEvent)
+      _ = nil
         nil
     end)
   end
@@ -396,14 +351,12 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(MultiPlayerGameLayer, :jm_paintFirst, [this, JR.lget(f, :graphics)])
-        JR.lset(f, :viewPosition, JR.call(this, :jm_getViewPosition, []))
-        JR.lset(f, :viewX, JR.call(JR.lget(f, :viewPosition), :jm_getX, []))
-        JR.lset(f, :viewY, JR.call(JR.lget(f, :viewPosition), :jm_getY, []))
-        JR.call(JR.call(this, :jm_getAnimationInterface, []), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :viewX), JR.lget(f, :viewY)])
+      _ = nil
+        JR.scall(MultiPlayerGameLayer, :jm_paintFirst, [this, p_graphics])
+        l_viewPosition = JR.call(this, :jm_getViewPosition, [])
+        l_viewX = JR.call(l_viewPosition, :jm_getX, [])
+        l_viewY = JR.call(l_viewPosition, :jm_getY, [])
+        JR.call(JR.call(this, :jm_getAnimationInterface, []), :jm_paintXY, [p_graphics, l_viewX, l_viewY])
     end)
   end
 
@@ -411,10 +364,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         nil
     end)
   end
@@ -423,20 +373,15 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_getSourceId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RTSLayer.jstatic_id()})
-    end)
+    _ = this
+    RTSLayer.jstatic_id()
   end
 
 
   def jm_downgrade(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :rtsLayerUtil), :jm_downgrade, [this])
     end)
   end
@@ -445,8 +390,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_upgrade(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :rtsLayerUtil), :jm_upgrade, [this])
     end)
   end
@@ -455,8 +399,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_isCompleted(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :hackVerticleBuild) < JR.get(this, :BUILD_VALUE)) do
             throw({:jreturn, false})
         else
@@ -469,64 +412,46 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_build(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if JR.call(JR.get(this, :buildFrameTimeHelper), :jm_isTimeTNT, []) do
-            JR.put(this, :animationInterface, JR.get(this, :buildAnimationInterface))
+            JR.rput(this, :animationInterface, JR.get(this, :buildAnimationInterface))
             JR.call(JR.get(this, :verticleBuildAnimationInterface), :jm_nextFrame, [])
-            JR.postinc(this, :hackVerticleBuild, 1)
+            JR.postinc(this, :hackVerticleBuild, 1, :int32)
         end
-        JR.put(this, :percentCompleteP, div(JR.int32(100 * JR.get(this, :hackVerticleBuild)), JR.get(this, :BUILD_VALUE)))
+        JR.put(this, :percentCompleteP, JR.idiv(JR.int32(100 * JR.get(this, :hackVerticleBuild)), JR.get(this, :BUILD_VALUE)))
         JR.call(JR.call(this, :jm_getHudPaintable, []), :jm_updateInfo, [])
     end)
   end
 
 
   def jm_isSelfUpgradeable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_getCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :rtsLayerUtil), :jm_getCost, [this])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :rtsLayerUtil), :jm_getCost, [this])
   end
 
 
   def jm_getDowngradeCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :rtsLayerUtil), :jm_getDowngradeCost, [this])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :rtsLayerUtil), :jm_getDowngradeCost, [this])
   end
 
 
   def jm_getUpgradeCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :rtsLayerUtil), :jm_getUpgradeCost, [this])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :rtsLayerUtil), :jm_getUpgradeCost, [this])
   end
 
 
   def jm_isUpgradeable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getLevel, []) < JR.call(this, :jm_getMaxLevel, [])) do
             throw({:jreturn, true})
         else
@@ -539,8 +464,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_isDowngradeable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getLevel, []) > 1) do
             throw({:jreturn, true})
         else
@@ -551,22 +475,16 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_getLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :level)})
-    end)
+    _ = this
+    JR.get(this, :level)
   end
 
 
   def jm_setLevel(this, p_level) when is_integer(p_level) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :level, p_level)
-        JR.put(this, :level, JR.lget(f, :level))
+      _ = nil
+        JR.put(this, :level, p_level)
     end)
   end
 
@@ -574,32 +492,22 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_getVerticleBuildAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :verticleBuildAnimationInterface)})
-    end)
+    _ = this
+    JR.get(this, :verticleBuildAnimationInterface)
   end
 
 
   def jm_getAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :animationInterface)})
-    end)
+    _ = this
+    JR.get(this, :animationInterface)
   end
 
 
   def jm_setAnimationInterface(this, p_animationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :animationInterface, p_animationInterface)
-        JR.put(this, :animationInterface, JR.lget(f, :animationInterface))
+      _ = nil
+        JR.rput(this, :animationInterface, p_animationInterface)
     end)
   end
 
@@ -607,12 +515,10 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_setTarget(this, p_targetGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :targetGameLayer, p_targetGameLayer)
-        JR.lset(f, :anotherTargetDistance, JR.call(JR.get(this, :layerDistanceUtil), :jm_getDistance, [this, JR.lget(f, :targetGameLayer)]))
-        JR.lset(f, :waypointBehaviorBase, JR.call(this, :jm_getWaypointBehavior, []))
-        JR.call(JR.lget(f, :waypointBehaviorBase), :jm_setTargetWithDistance, [JR.lget(f, :targetGameLayer), JR.lget(f, :anotherTargetDistance)])
+      _ = nil
+        l_anotherTargetDistance = JR.call(JR.get(this, :layerDistanceUtil), :jm_getDistance, [this, p_targetGameLayer])
+        l_waypointBehaviorBase = JR.call(this, :jm_getWaypointBehavior, [])
+        JR.call(l_waypointBehaviorBase, :jm_setTargetWithDistance, [p_targetGameLayer, l_anotherTargetDistance])
     end)
   end
 
@@ -620,8 +526,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_createHudPaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -630,30 +535,23 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getHudPaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_getMaxLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxLevel)})
-    end)
+    _ = this
+    JR.get(this, :maxLevel)
   end
 
 
   def jm_setMaxLevel(this, p_maxLevel) when is_integer(p_maxLevel) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxLevel, p_maxLevel)
-        JR.put(this, :maxLevel, JR.lget(f, :maxLevel))
+      _ = nil
+        JR.put(this, :maxLevel, p_maxLevel)
     end)
   end
 
@@ -661,53 +559,37 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_getHealthInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :healthInterface)})
-    end)
+    _ = this
+    JR.get(this, :healthInterface)
   end
 
 
   def jm_setHealthInterface(this, p_healthInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :healthInterface, p_healthInterface)
-        JR.put(this, :healthInterface, JR.lget(f, :healthInterface))
+      _ = nil
+        JR.rput(this, :healthInterface, p_healthInterface)
     end)
   end
 
 
   def jm_getRTSFormInput(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rtsFormInput)})
-    end)
+    _ = this
+    JR.get(this, :rtsFormInput)
   end
 
 
   def jm_isDestroyed(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :destroyed)})
-    end)
+    _ = this
+    JR.get(this, :destroyed)
   end
 
 
   def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyed, p_destroyed)
-        JR.put(this, :destroyed, JR.lget(f, :destroyed))
+      _ = nil
+        JR.put(this, :destroyed, p_destroyed)
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(DestroyedLayerProcessor.jm_getInstance(), :jm_add, [this])
             JR.call(ViewPositionEventHandler.jm_getInstance(), :jm_removeListener, [this])
@@ -719,41 +601,27 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_getEndGeographicMapCellPositionList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :geographicMapCellPositionAreaBase), :jm_getOccupyingGeographicMapCellPositionList, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :geographicMapCellPositionAreaBase), :jm_getOccupyingGeographicMapCellPositionList, [])
   end
 
 
   def jm_getGeographicMapCellPositionArea(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :geographicMapCellPositionAreaBase)})
-    end)
+    _ = this
+    JR.get(this, :geographicMapCellPositionAreaBase)
   end
 
 
   def jm_shouldHandleStartSameAsEnd(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_handleCost(this, p_ownerLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
+      _ = nil
         nil
     end)
   end
@@ -762,8 +630,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getWaypointBehavior(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -772,90 +639,61 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getParentLayer(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_getRTSLayer2LogHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rtsLayer2LogHelper)})
-    end)
+    _ = this
+    JR.get(this, :rtsLayer2LogHelper)
   end
 
 
   def jm_getWaypointLogHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :waypointLogHelperP)})
-    end)
+    _ = this
+    JR.get(this, :waypointLogHelperP)
   end
 
 
   def jm_getWaypoint2LogHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :waypoint2LogHelperP)})
-    end)
+    _ = this
+    JR.get(this, :waypoint2LogHelperP)
   end
 
 
   def jm_getWaypointRunnableLogHelper(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :waypointRunnableLogHelperP)})
-    end)
+    _ = this
+    JR.get(this, :waypointRunnableLogHelperP)
   end
 
 
   def jm_shouldAddWaypointFromBuilding(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getCaptionAnimationHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_isShowMoreCaptionStates(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :showMoreCaptionStates)})
-    end)
+    _ = this
+    JR.get(this, :showMoreCaptionStates)
   end
 
 
   def jm_init(this, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
+      _ = nil
         nil
     end)
   end
@@ -864,8 +702,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getCurrentGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -874,8 +711,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getTopLeftGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -884,9 +720,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getMoveOutOfBuildAreaPath(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -895,9 +729,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_setClosestGeographicMapCellHistory(this, p_pathsList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathsList, p_pathsList)
+      _ = nil
         nil
     end)
   end
@@ -906,9 +738,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_teleportTo(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         nil
     end)
   end
@@ -917,9 +747,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_setLoad(this, p_resource) when is_integer(p_resource) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
+      _ = nil
         nil
     end)
   end
@@ -930,8 +758,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_getSurroundingGeographicMapCellPositionList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -940,9 +767,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_trackTo(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :reason, p_reason)
+      _ = nil
         nil
     end)
   end
@@ -953,10 +778,7 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_trackToDXY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
+      _ = nil
         nil
     end)
   end
@@ -965,71 +787,49 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_isWaypointListEmptyOrOnlyTargets(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getTrackingEvent(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_buildingChase(this, p_allbinaryLayer, p_cellPosition) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
-      JR.lset(f, :cellPosition, p_cellPosition)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_allStop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getMinStaticType() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 1})
-    end)
+    1
   end
 
 
   def jm_getMaxStaticType() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 4})
-    end)
+    4
   end
 
 
   def jm_isRTSLayer(p_layerInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-        if ((JR.call(JR.lget(f, :layerInterface), :jm_getType, []) >= RTSLayer.jm_getMinStaticType()) && (JR.call(JR.lget(f, :layerInterface), :jm_getType, []) <= RTSLayer.jm_getMaxStaticType())) do
+      _ = nil
+        if ((JR.call(p_layerInterface, :jm_getType, []) >= RTSLayer.jm_getMinStaticType()) && (JR.call(p_layerInterface, :jm_getType, []) <= RTSLayer.jm_getMaxStaticType())) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})
@@ -1038,52 +838,34 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
 
 
   def jm_implmentsTickableInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_implmentsGameInputInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_getRootName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rootName)})
-    end)
+    _ = this
+    JR.get(this, :rootName)
   end
 
 
   def jm_getRotationAnimationInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :indexedButShouldBeRotationAnimationInterface)})
-    end)
+    _ = this
+    JR.get(this, :indexedButShouldBeRotationAnimationInterface)
   end
 
 
   def jm_setFrame(this, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :index, p_index)
-        JR.call(JR.call(this, :jm_getRotationAnimationInterface, []), :jm_setFrame, [JR.lget(f, :index)])
+      _ = nil
+        JR.call(JR.call(this, :jm_getRotationAnimationInterface, []), :jm_setFrame, [p_index])
     end)
   end
 
@@ -1093,10 +875,8 @@ def jstatic_SECONDARY_INDEX(), do: JR.static_get(__MODULE__, :SECONDARY_INDEX, f
   def jm_setRotationAnimationInterface(this, p_rotationAnimationInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rotationAnimationInterface, p_rotationAnimationInterface)
-        JR.put(this, :indexedButShouldBeRotationAnimationInterface, JR.lget(f, :rotationAnimationInterface))
+      _ = nil
+        JR.rput(this, :indexedButShouldBeRotationAnimationInterface, p_rotationAnimationInterface)
     end)
   end
 end

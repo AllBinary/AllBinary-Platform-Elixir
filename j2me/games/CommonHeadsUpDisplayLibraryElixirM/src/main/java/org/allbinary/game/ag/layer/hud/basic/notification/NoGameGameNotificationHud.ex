@@ -16,6 +16,7 @@
 defmodule NoGameGameNotificationHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GameNotificationHud
   def jstatic_method?(_, _), do: false
 
@@ -47,8 +48,8 @@ defmodule NoGameGameNotificationHud do
       _ = f
         GameNotificationHud.jinit(this, JR.get(BasicHudFactory.jm_getInstance(), :TOPCENTER), JR.get(BasicHudFactory.jm_getInstance(), :HORIZONTAL), 2, JR.get(BasicColorFactory.jm_getInstance(), :RED))
         NoGameGameNotificationHud.jinitfields(this)
-        JR.put(this, :updateMaxWidth, 40)
-        JR.put(this, :updateMaxHeight, 14)
+        JR.rput(this, :updateMaxWidth, 40)
+        JR.rput(this, :updateMaxHeight, 14)
     end)
   end
 end

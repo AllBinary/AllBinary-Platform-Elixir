@@ -16,6 +16,7 @@
 defmodule PreGameLockableFormPaintableFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ItemPaintableFactory
   def jstatic_method?(_, _), do: false
 
@@ -48,22 +49,16 @@ defmodule PreGameLockableFormPaintableFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :lockedIndex, p_lockedIndex)
       ItemPaintableFactory.jinit(this)
       jinitfields(this)
-        JR.put(this, :lockedIndex, JR.lget(f, :lockedIndex))
+        JR.put(this, :lockedIndex, p_lockedIndex)
     end)
   end
 
 
   def jm_getInstanceItemPaintable(this, p_paintableForm) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :paintableForm, p_paintableForm)
-        throw({:jreturn, PreGameLockablePaintable.jnew(JR.lget(f, :paintableForm), JR.get(this, :lockedIndex))})
-    end)
+    _ = this
+    PreGameLockablePaintable.jnew(p_paintableForm, JR.get(this, :lockedIndex))
   end
 end
 

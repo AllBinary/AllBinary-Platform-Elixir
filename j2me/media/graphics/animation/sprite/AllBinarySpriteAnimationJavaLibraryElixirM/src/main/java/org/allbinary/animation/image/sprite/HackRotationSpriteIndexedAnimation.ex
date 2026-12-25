@@ -16,6 +16,7 @@
 defmodule HackRotationSpriteIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jstatic_method?(_, _), do: false
 
@@ -50,10 +51,10 @@ defmodule HackRotationSpriteIndexedAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
+        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.idiv(360, JR.int32(JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, [])))), p_animationBehavior)
         HackRotationSpriteIndexedAnimation.jinitfields(this)
-        JR.put(this, :sprite, p_sprite)
-        JR.put(this, :image, p_image)
+        JR.rput(this, :sprite, p_sprite)
+        JR.rput(this, :image, p_image)
     end)
   end
 

@@ -1,81 +1,131 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.generator
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.InputOutputTypeData
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.visual.transform.TransformFactory
-% import org.allbinary.logic.visual.transform.TransformInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoDomNode
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.objectConfig.generator.StoreFileGenerator
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.generator
 
--module('TransformGeneratorUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule TransformGeneratorUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'TransformGeneratorUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TransformGeneratorUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'TransformGeneratorUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    TransformGeneratorUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-generate(This, AbeClientInformation, TransformInfoInterface, OwnerTransformInfoInterface) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Generating View: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "generate()");
-                false -> ok
-            end,
-            ComponentInterface = (fun(Target_N66369) -> (get({Target_N66369, '$class'})):getInstance(Target_N66369, AbeClientInformation, (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface), OwnerTransformInfoInterface) end)('TransformFactory':getInstance()),
-            Result = (get({ComponentInterface, '$class'})):view(ComponentInterface),
-            HttpTransformInfoInterface = (get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface),
-            InputOutputTypeData = 'InputOutputTypeData':getInstance(),
-            case (allbinary_java:index_of(Result, "<HTML>") >= 0) of
-                true ->
-                (fun(Target_N66698) -> (get({Target_N66698, '$class'})):put(Target_N66698, get({InputOutputTypeData, 'NAME'}), get({InputOutputTypeData, 'DEFAULT'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface));
-                false ->
-                (fun(Target_N66628) -> (get({Target_N66628, '$class'})):put(Target_N66628, get({InputOutputTypeData, 'NAME'}), get({InputOutputTypeData, 'DEFAULT_FRAGMENT'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))
-            end,
-            (fun(Target_N66764) -> (get({Target_N66764, '$class'})):process(Target_N66764, Result) end)('StoreFileGenerator':new((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate a view", This, "generate()", E);
-                false -> ok
-            end,
-            erlang:error(E)
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_generate(this, p_abeClientInformation, p_transformInfoInterface, p_ownerTransformInfoInterface) do
+    cond do
+      JR.instance_of(p_transformInfoInterface, TransformInfoInterface) -> jm_generate__LAbeClientInformationInterface_2LTransformInfoInterface_2LTransformInfoInterface_2(this, p_abeClientInformation, p_transformInfoInterface, p_ownerTransformInfoInterface)
+      true -> jm_generate__LAbeClientInformationInterface_2LTransformInfoDomNode_2LTransformInfoInterface_2(this, p_abeClientInformation, p_transformInfoInterface, p_ownerTransformInfoInterface)
+    end
+  end
+
+  # Java overload generate(AbeClientInformationInterface abeClientInformation, TransformInfoDomNode transformInfoDomNode, TransformInfoInterface ownerTransformInfoInterface) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_generate__LAbeClientInformationInterface_2LTransformInfoInterface_2LTransformInfoInterface_2(this, p_abeClientInformation, p_transformInfoInterface, p_ownerTransformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Generating View: " <> JR.str(JR.call(p_transformInfoInterface, :jm_getName, [])), this, "generate()"])
+            end
+            l_componentInterface = JR.call(TransformFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, JR.call(p_transformInfoInterface, :jm_getName, []), p_ownerTransformInfoInterface])
+            l_result = JR.call(l_componentInterface, :jm_view, [])
+            l_httpTransformInfoInterface = JR.call(l_componentInterface, :jm_getTransformInfoInterface, [])
+            l_inputOutputTypeData = InputOutputTypeData.jm_getInstance()
+            if (JR.index_of(l_result, "<HTML>") >= 0) do
+                JR.call(JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, []), :jm_put, [JR.get(l_inputOutputTypeData, :NAME), JR.get(l_inputOutputTypeData, :DEFAULT)])
+            else
+                JR.call(JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, []), :jm_put, [JR.get(l_inputOutputTypeData, :NAME), JR.get(l_inputOutputTypeData, :DEFAULT_FRAGMENT)])
+            end
+            JR.call(StoreFileGenerator.jnew(JR.call(l_componentInterface, :jm_getTransformInfoInterface, [])), :jm_process, [l_result])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate a view", this, "generate()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         end
-% unreachable Java overload generate(AbeClientInformationInterface abeClientInformation, TransformInfoDomNode transformInfoDomNode, TransformInfoInterface ownerTransformInfoInterface) has the same guards as an earlier clause
-.
+    end)
+  end
+
+  def jm_generate__LAbeClientInformationInterface_2LTransformInfoDomNode_2LTransformInfoInterface_2(this, p_abeClientInformation, p_transformInfoDomNode, p_ownerTransformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_generate, [p_abeClientInformation, JR.call(p_transformInfoDomNode, :jm_getTransformInfoInterface, []), p_ownerTransformInfoInterface])
+    end)
+  end
+
+end
 
 

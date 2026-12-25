@@ -16,6 +16,7 @@
 defmodule NumberTextFieldItemValidator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ValidatorBase
   def jstatic_method?(_, _), do: false
 
@@ -57,7 +58,7 @@ defmodule NumberTextFieldItemValidator do
       _ = f
       ValidatorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :textFieldItem, p_textFieldItem)
+        JR.rput(this, :textFieldItem, p_textFieldItem)
         JR.put(this, :min, p_min)
         JR.put(this, :max, p_max)
         JR.put(this, :maxChars, p_maxChars)
@@ -89,9 +90,14 @@ defmodule NumberTextFieldItemValidator do
             try do
                 JR.parse_integer(JR.call(JR.get(this, :textFieldItem), :jm_getString, []), 10, 32)
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "NumberFormatException", J.NumberFormatException) ->
+                            JR.lset(f, :e, jexception)
                 JR.lset(f, :result, JR.get(BooleanFactory.jm_getInstance(), :FALSE))
+                        true -> throw({:jexception, jexception})
+                    end
             end
         else
             if (l_textLength < 1) do
@@ -132,10 +138,15 @@ defmodule NumberTextFieldItemValidator do
                 end
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "NumberFormatException", J.NumberFormatException) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
                 JR.call(l_list, :jm_add, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_name]), :jm_append, [" is not a number"]), :jm_toString, [])])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         else
             if (l_textLength < 1) do

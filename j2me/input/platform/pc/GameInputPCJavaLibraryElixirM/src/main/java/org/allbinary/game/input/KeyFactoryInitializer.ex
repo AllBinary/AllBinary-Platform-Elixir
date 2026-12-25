@@ -14,14 +14,26 @@
 # package org.allbinary.game.input
 
 defmodule KeyFactoryInitializer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: Init
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -40,10 +52,9 @@ defmodule KeyFactoryInitializer do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :INIT)])
-        JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_initWithRange, [0x2D0, 6])
+        JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_initWithRange, [JR.int32(0x2D0), 6])
     end)
   end
 end

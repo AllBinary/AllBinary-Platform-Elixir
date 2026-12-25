@@ -1,92 +1,129 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.template.util
-% import java.util.HashMap
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.regex.replace.Replace
-% import org.allbinary.logic.visual.transform.info.CustomizerTransformInfoData
-% import org.allbinary.logic.visual.transform.template.customizer.bodies.BodyData
-% import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.util
 
--module('TransformTemplateCustomizerUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule TransformTemplateCustomizerUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'TransformTemplateCustomizerUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'CUSTOMIZER_NAME'}, undefined),
-    put({This, 'BODY_VIEWNAMEKEY'}, undefined),
-    put({This, 'TITLE_VIEWNAMEKEY'}, undefined),
-    put({This, 'GLOBALS_NEW'}, undefined),
-    put({This, 'GLOBALS_INSERT'}, undefined),
-    put({This, 'GLOBALS_DELETE'}, undefined),
-    put({This, 'GLOBALS_EDIT'}, undefined),
-    put({This, 'GLOBALS_UPDATE'}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TransformTemplateCustomizerUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :CUSTOMIZER_NAME, nil)
+    JR.put(this, :BODY_VIEWNAMEKEY, nil)
+    JR.put(this, :TITLE_VIEWNAMEKEY, nil)
+    JR.put(this, :GLOBALS_NEW, nil)
+    JR.put(this, :GLOBALS_INSERT, nil)
+    JR.put(this, :GLOBALS_DELETE, nil)
+    JR.put(this, :GLOBALS_EDIT, nil)
+    JR.put(this, :GLOBALS_UPDATE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-getInstance() ->
-        get({'TransformTemplateCustomizerUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    TransformTemplateCustomizerUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        CommonStrings = 'CommonStrings':getInstance(),
-        SPACE = get({'CommonSeps':getInstance(), 'SPACE'}),
-        put({This, 'CUSTOMIZER_NAME'}, lists:concat([SPACE, get({'CustomizerTransformInfoData', 'NAME'})])),
-        put({This, 'BODY_VIEWNAMEKEY'}, lists:concat([SPACE, get({'BodyData':getInstance(), 'VIEWNAMEKEY'})])),
-        put({This, 'TITLE_VIEWNAMEKEY'}, lists:concat([SPACE, get({'TitleData':getInstance(), 'VIEWNAMEKEY'})])),
-        put({This, 'GLOBALS_NEW'}, lists:concat([get({get({'TransformTemplateCustomizerUtil', 'GLOBALS2'}), 'NEW'}), SPACE])),
-        put({This, 'GLOBALS_INSERT'}, lists:concat([get({CommonStrings, 'INSERT'}), SPACE])),
-        put({This, 'GLOBALS_DELETE'}, lists:concat([get({CommonStrings, 'DELETE'}), SPACE])),
-        put({This, 'GLOBALS_EDIT'}, lists:concat([get({get({'TransformTemplateCustomizerUtil', 'GLOBALS2'}), 'EDIT'}), SPACE])),
-        put({This, 'GLOBALS_UPDATE'}, lists:concat([get({CommonStrings, 'UPDATE'}), SPACE])).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getPageNameHack(This, ViewName, StoreName) when (is_list(ViewName) orelse ViewName =:= undefined), (is_list(StoreName) orelse StoreName =:= undefined) ->
-        SPACE = get({'CommonSeps':getInstance(), 'SPACE'}),
-        ONE_EMPTY_STRING_ARRAY = get({'StringUtil':getInstance(), 'ONE_EMPTY_STRING_ARRAY'}),
-        HashMap = (fun(Target_N67076) -> (get({Target_N67076, '$class'})):createHashMap(Target_N67076) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([lists:concat([ViewName, SPACE])]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([lists:concat([StoreName, SPACE])]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'CUSTOMIZER_NAME'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'BODY_VIEWNAMEKEY'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'TITLE_VIEWNAMEKEY'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'GLOBALS_NEW'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'GLOBALS_INSERT'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'GLOBALS_DELETE'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'GLOBALS_EDIT'})]), ONE_EMPTY_STRING_ARRAY),
-        (get({HashMap, '$class'})):put(HashMap, array:from_list([get({This, 'GLOBALS_UPDATE'})]), ONE_EMPTY_STRING_ARRAY),
-        Replace = undefined,
-        RootViewName = (get({Replace, '$class'})):all(Replace, ViewName),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["RootViewName for ObjectConfig: ", RootViewName]), This, "getPageNameHack");
-            false -> ok
-        end,
-        RootViewName.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_SPACE = JR.get(CommonSeps.jm_getInstance(), :SPACE)
+        JR.rput(this, :CUSTOMIZER_NAME, JR.str(l_SPACE) <> JR.str(CustomizerTransformInfoData.jstatic_NAME()))
+        JR.rput(this, :BODY_VIEWNAMEKEY, JR.str(l_SPACE) <> JR.str(JR.get(BodyData.jm_getInstance(), :VIEWNAMEKEY)))
+        JR.rput(this, :TITLE_VIEWNAMEKEY, JR.str(l_SPACE) <> JR.str(JR.get(TitleData.jm_getInstance(), :VIEWNAMEKEY)))
+        JR.rput(this, :GLOBALS_NEW, JR.str(GLOBALS2.jstatic_NEW()) <> JR.str(l_SPACE))
+        JR.rput(this, :GLOBALS_INSERT, JR.str(JR.get(l_commonStrings, :INSERT)) <> JR.str(l_SPACE))
+        JR.rput(this, :GLOBALS_DELETE, JR.str(JR.get(l_commonStrings, :DELETE)) <> JR.str(l_SPACE))
+        JR.rput(this, :GLOBALS_EDIT, JR.str(GLOBALS2.jstatic_EDIT()) <> JR.str(l_SPACE))
+        JR.rput(this, :GLOBALS_UPDATE, JR.str(JR.get(l_commonStrings, :UPDATE)) <> JR.str(l_SPACE))
+    end)
+  end
+
+
+  def jm_getPageNameHack(this, p_viewName, p_storeName) when (is_binary(p_viewName) or is_nil(p_viewName)) and (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_SPACE = JR.get(CommonSeps.jm_getInstance(), :SPACE)
+        l_ONE_EMPTY_STRING_ARRAY = JR.get(StringUtil.jm_getInstance(), :ONE_EMPTY_STRING_ARRAY)
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.str(p_viewName) <> JR.str(l_SPACE)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.str(p_storeName) <> JR.str(l_SPACE)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :CUSTOMIZER_NAME)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :BODY_VIEWNAMEKEY)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :TITLE_VIEWNAMEKEY)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :GLOBALS_NEW)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :GLOBALS_INSERT)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :GLOBALS_DELETE)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :GLOBALS_EDIT)]), l_ONE_EMPTY_STRING_ARRAY])
+        JR.call(l_hashMap, :jm_put, [JR.afrom([JR.get(this, :GLOBALS_UPDATE)]), l_ONE_EMPTY_STRING_ARRAY])
+        l_replace = nil
+        l_rootViewName = JR.call(l_replace, :jm_all, [p_viewName])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["RootViewName for ObjectConfig: " <> JR.str(l_rootViewName), this, "getPageNameHack"])
+        end
+        throw({:jreturn, l_rootViewName})
+    end)
+  end
+end
+
 

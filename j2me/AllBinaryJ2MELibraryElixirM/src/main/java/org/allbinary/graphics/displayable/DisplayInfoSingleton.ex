@@ -16,6 +16,7 @@
 defmodule DisplayInfoSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -25,8 +26,18 @@ defmodule DisplayInfoSingleton do
   def jparam_type(:jm_setScalableListener), do: BaseScalable
   def jparam_type(_), do: nil
 
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> DisplayInfoSingleton.jnew() end)
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(DisplayInfoSingleton.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -75,16 +86,16 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonLabels, CommonLabels.jm_getInstance())
-        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :ORIENTATION, "ORIENTATION")
-        JR.put(this, :ADJUSTING_FOR_SCALING_IN_PORTRAIT, "Adjusting for Scaling in portrait display ratio: ")
-        JR.put(this, :ADJUSTING_FOR_SCALING_IN_LANDSCAPE, "Adjusting for Scaling in landscape display ratio: ")
-        JR.put(this, :last, JR.anew(4, 0, "I"))
-        JR.put(this, :lastHalf, JR.anew(4, 0, "I"))
-        JR.put(this, :full, JR.anew(4, 0, "I"))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonLabels, CommonLabels.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :ORIENTATION, "ORIENTATION")
+        JR.rput(this, :ADJUSTING_FOR_SCALING_IN_PORTRAIT, "Adjusting for Scaling in portrait display ratio: ")
+        JR.rput(this, :ADJUSTING_FOR_SCALING_IN_LANDSCAPE, "Adjusting for Scaling in landscape display ratio: ")
+        JR.rput(this, :last, JR.anew(4, 0, "I"))
+        JR.rput(this, :lastHalf, JR.anew(4, 0, "I"))
+        JR.rput(this, :full, JR.anew(4, 0, "I"))
         
         
         
@@ -94,30 +105,31 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
         JR.put(this, :HEIGHT, 1)
         JR.put(this, :CUSTOM_WIDTH, 2)
         JR.put(this, :CUSTOM_HEIGHT, 3)
-        JR.put(this, :scalableListener, BaseScalable.jnew())
+        JR.rput(this, :scalableListener, BaseScalable.jnew())
         
         JR.put(this, :ratio, 1.0)
-        JR.put(this, :SET_LAST_SIZE_METHOD_NAME, "setLastSize")
-        JR.put(this, :FULL_WIDTH, " FullWidth: ")
-        JR.put(this, :FULL_HEIGHT, " FullHeight: ")
-        JR.put(this, :LAST_WIDTH, "LastWidth: ")
-        JR.put(this, :LAST_HEIGHT, " LastHeight: ")
-        JR.put(this, :PORTRAIT, "Portrait")
-        JR.put(this, :LANDSCAPE, "Landscape")
-        JR.put(this, :displayChangeEvent, DisplayChangeEvent.jnew(this))
-        JR.put(this, :FIRE_METHOD_NAME, "fire")
-        JR.put(this, :REASON, "reason: ")
-        JR.put(this, :UPDATE_FROM_ORIENTATION_CHANGE, "Updating from Orientation Change ")
-        JR.put(this, :list, BasicArrayListD.jnew())
-        JR.put(this, :DISPLAY_INFO, "Display Info: ")
-        JR.put(this, :FULL, "full")
-        JR.put(this, :LAST, "last")
-        JR.put(this, :LAST_HALF, "lastHalf")
+        JR.rput(this, :SET_LAST_SIZE_METHOD_NAME, "setLastSize")
+        JR.rput(this, :FULL_WIDTH, " FullWidth: ")
+        JR.rput(this, :FULL_HEIGHT, " FullHeight: ")
+        JR.rput(this, :LAST_WIDTH, "LastWidth: ")
+        JR.rput(this, :LAST_HEIGHT, " LastHeight: ")
+        JR.rput(this, :PORTRAIT, "Portrait")
+        JR.rput(this, :LANDSCAPE, "Landscape")
+        JR.rput(this, :displayChangeEvent, DisplayChangeEvent.jnew(this))
+        JR.rput(this, :FIRE_METHOD_NAME, "fire")
+        JR.rput(this, :REASON, "reason: ")
+        JR.rput(this, :UPDATE_FROM_ORIENTATION_CHANGE, "Updating from Orientation Change ")
+        JR.rput(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :DISPLAY_INFO, "Display Info: ")
+        JR.rput(this, :FULL, "full")
+        JR.rput(this, :LAST, "last")
+        JR.rput(this, :LAST_HALF, "lastHalf")
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     DisplayInfoSingleton.jstatic_SINGLETON()
   end
 
@@ -135,15 +147,15 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
       JObject.jinit(this)
       jinitfields(this)
         l_size = JR.alength(JR.get(this, :last))
-        (jloop_n67174 = fn jloop_n67174, l_index ->
+        (jloop_n79158 = fn jloop_n79158, l_index ->
           if (l_index < l_size) do
             JR.aset(JR.get(this, :last), l_index, 0)
             JR.aset(JR.get(this, :lastHalf), l_index, 0)
             JR.aset(JR.get(this, :full), l_index, 0)
-            jloop_n67174.(jloop_n67174, JR.int32(l_index + 1))
+            jloop_n79158.(jloop_n79158, JR.int32(l_index + 1))
           end
         end
-        jloop_n67174.(jloop_n67174, 0))
+        jloop_n79158.(jloop_n79158, 0))
         if AndroidUtil.jm_isAndroid() do
             JR.put(this, :scaleLargestTo, 640.0)
         else
@@ -181,7 +193,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :scaleLargestTo, (p_scaleLargestTo * 1.0))
+        JR.put(this, :scaleLargestTo, JR.i2f(p_scaleLargestTo))
     end)
   end
 
@@ -212,31 +224,31 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :FULL_WIDTH)]), :jm_appendint, [l_aFullWidth]), :jm_append, [JR.get(this, :FULL_HEIGHT)]), :jm_appendint, [l_aFullHeight]), :jm_append, [JR.call(this, :jm_toString, [])]), :jm_toString, []), this, JR.get(this, :SET_LAST_SIZE_METHOD_NAME)])
         l_operatingSystemInterface = JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, [])
         if JR.call(l_operatingSystemInterface, :jm_isOverScan, []) do
-            JR.lset(f, :aLastWidth, JR.divide((JR.lget(f, :aLastWidth) * JR.call(l_operatingSystemInterface, :jm_getOverScanXPercent, [])), 100))
-            JR.lset(f, :aLastHeight, JR.divide((JR.lget(f, :aLastHeight) * JR.call(l_operatingSystemInterface, :jm_getOverScanYPercent, [])), 100))
+            JR.lset(f, :aLastWidth, div(JR.int32(JR.lget(f, :aLastWidth) * JR.call(l_operatingSystemInterface, :jm_getOverScanXPercent, [])), 100))
+            JR.lset(f, :aLastHeight, div(JR.int32(JR.lget(f, :aLastHeight) * JR.call(l_operatingSystemInterface, :jm_getOverScanYPercent, [])), 100))
         end
         if JR.call(l_operatingSystemInterface, :jm_isScalable, []) do
             if JR.call(this, :jm_isPortraitWH, [JR.lget(f, :aLastWidth), JR.lget(f, :aLastHeight)]) do
-                if ((JR.lget(f, :aLastHeight) * 1.0) > JR.get(this, :scaleLargestTo)) do
-                    JR.put(this, :displayRatio, (JR.get(this, :scaleLargestTo) / (JR.lget(f, :aLastHeight) * 1.0)))
-                    JR.put(this, :ratio, ((JR.lget(f, :aLastHeight) * 1.0) / JR.get(this, :scaleLargestTo)))
+                if (JR.i2f(JR.lget(f, :aLastHeight)) > JR.get(this, :scaleLargestTo)) do
+                    JR.put(this, :displayRatio, JR.f32(JR.fdiv(JR.get(this, :scaleLargestTo), JR.i2f(JR.lget(f, :aLastHeight)))))
+                    JR.put(this, :ratio, JR.f32(JR.fdiv(JR.i2f(JR.lget(f, :aLastHeight)), JR.get(this, :scaleLargestTo))))
                     JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
                     JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :ADJUSTING_FOR_SCALING_IN_PORTRAIT)]), :jm_appendfloat, [JR.get(this, :displayRatio)]), :jm_toString, []), this, JR.get(this, :SET_LAST_SIZE_METHOD_NAME)])
-                    JR.lset(f, :aLastWidth, JR.int32(JR.d2i((((JR.lget(f, :aLastWidth) * 1.0) * JR.get(this, :displayRatio))))))
-                    JR.lset(f, :aLastHeight, JR.int32(JR.d2i((((JR.lget(f, :aLastHeight) * 1.0) * JR.get(this, :displayRatio))))))
+                    JR.lset(f, :aLastWidth, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastWidth)) * JR.get(this, :displayRatio))))))
+                    JR.lset(f, :aLastHeight, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastHeight)) * JR.get(this, :displayRatio))))))
                     JR.call(JR.get(this, :scalableListener), :jm_scale, [JR.get(this, :ratio)])
                 else
                     JR.put(this, :ratio, 1.0)
                     JR.call(JR.get(this, :scalableListener), :jm_scale, [JR.get(this, :ratio)])
                 end
             else
-                if ((JR.lget(f, :aLastWidth) * 1.0) > JR.get(this, :scaleLargestTo)) do
-                    JR.put(this, :displayRatio, (JR.get(this, :scaleLargestTo) / (JR.lget(f, :aLastWidth) * 1.0)))
-                    JR.put(this, :ratio, ((JR.lget(f, :aLastWidth) * 1.0) / JR.get(this, :scaleLargestTo)))
+                if (JR.i2f(JR.lget(f, :aLastWidth)) > JR.get(this, :scaleLargestTo)) do
+                    JR.put(this, :displayRatio, JR.f32(JR.fdiv(JR.get(this, :scaleLargestTo), JR.i2f(JR.lget(f, :aLastWidth)))))
+                    JR.put(this, :ratio, JR.f32(JR.fdiv(JR.i2f(JR.lget(f, :aLastWidth)), JR.get(this, :scaleLargestTo))))
                     JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
                     JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :ADJUSTING_FOR_SCALING_IN_LANDSCAPE)]), :jm_appendfloat, [JR.get(this, :displayRatio)]), :jm_toString, []), this, JR.get(this, :SET_LAST_SIZE_METHOD_NAME)])
-                    JR.lset(f, :aLastWidth, JR.int32(JR.d2i((((JR.lget(f, :aLastWidth) * 1.0) * JR.get(this, :displayRatio))))))
-                    JR.lset(f, :aLastHeight, JR.int32(JR.d2i((((JR.lget(f, :aLastHeight) * 1.0) * JR.get(this, :displayRatio))))))
+                    JR.lset(f, :aLastWidth, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastWidth)) * JR.get(this, :displayRatio))))))
+                    JR.lset(f, :aLastHeight, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastHeight)) * JR.get(this, :displayRatio))))))
                     JR.call(JR.get(this, :scalableListener), :jm_scale, [JR.get(this, :ratio)])
                 else
                     JR.put(this, :ratio, 1.0)
@@ -305,9 +317,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
             end
             JR.call(JR.get(this, :list), :jm_clear, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :FIRE_METHOD_NAME), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -325,9 +342,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
             JR.call(LastDisplayChangeEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :displayChangeEvent)])
             JR.call(l_swtJOGLProcessor, :jm_onSurfaceChanged, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :FIRE_METHOD_NAME), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -352,31 +374,31 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :UPDATE_FROM_ORIENTATION_CHANGE)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE)])
                 l_operatingSystemInterface = JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, [])
                 if JR.call(l_operatingSystemInterface, :jm_isOverScan, []) do
-                    JR.lset(f, :aLastWidth, JR.divide((JR.lget(f, :aLastWidth) * JR.call(l_operatingSystemInterface, :jm_getOverScanXPercent, [])), 100))
-                    JR.lset(f, :aLastHeight, JR.divide((JR.lget(f, :aLastHeight) * JR.call(l_operatingSystemInterface, :jm_getOverScanYPercent, [])), 100))
+                    JR.lset(f, :aLastWidth, div(JR.int32(JR.lget(f, :aLastWidth) * JR.call(l_operatingSystemInterface, :jm_getOverScanXPercent, [])), 100))
+                    JR.lset(f, :aLastHeight, div(JR.int32(JR.lget(f, :aLastHeight) * JR.call(l_operatingSystemInterface, :jm_getOverScanYPercent, [])), 100))
                 end
                 if JR.call(l_operatingSystemInterface, :jm_isScalable, []) do
                     if JR.call(this, :jm_isPortraitWH, [JR.lget(f, :aLastWidth), JR.lget(f, :aLastHeight)]) do
-                        if ((JR.lget(f, :aLastHeight) * 1.0) > JR.get(this, :scaleLargestTo)) do
-                            JR.put(this, :displayRatio, (JR.get(this, :scaleLargestTo) / (JR.lget(f, :aLastHeight) * 1.0)))
-                            JR.put(this, :ratio, ((JR.lget(f, :aLastHeight) * 1.0) / JR.get(this, :scaleLargestTo)))
+                        if (JR.i2f(JR.lget(f, :aLastHeight)) > JR.get(this, :scaleLargestTo)) do
+                            JR.put(this, :displayRatio, JR.f32(JR.fdiv(JR.get(this, :scaleLargestTo), JR.i2f(JR.lget(f, :aLastHeight)))))
+                            JR.put(this, :ratio, JR.f32(JR.fdiv(JR.i2f(JR.lget(f, :aLastHeight)), JR.get(this, :scaleLargestTo))))
                             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
                             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :ADJUSTING_FOR_SCALING_IN_PORTRAIT)]), :jm_appendfloat, [JR.get(this, :displayRatio)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE)])
-                            JR.lset(f, :aLastWidth, JR.int32(JR.d2i((((JR.lget(f, :aLastWidth) * 1.0) * JR.get(this, :displayRatio))))))
-                            JR.lset(f, :aLastHeight, JR.int32(JR.d2i((((JR.lget(f, :aLastHeight) * 1.0) * JR.get(this, :displayRatio))))))
+                            JR.lset(f, :aLastWidth, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastWidth)) * JR.get(this, :displayRatio))))))
+                            JR.lset(f, :aLastHeight, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastHeight)) * JR.get(this, :displayRatio))))))
                             JR.call(JR.get(this, :scalableListener), :jm_scale, [JR.get(this, :ratio)])
                         else
                             JR.put(this, :ratio, 1.0)
                             JR.call(JR.get(this, :scalableListener), :jm_scale, [JR.get(this, :ratio)])
                         end
                     else
-                        if ((JR.lget(f, :aLastWidth) * 1.0) > JR.get(this, :scaleLargestTo)) do
-                            JR.put(this, :displayRatio, (JR.get(this, :scaleLargestTo) / (JR.lget(f, :aLastWidth) * 1.0)))
-                            JR.put(this, :ratio, ((JR.lget(f, :aLastWidth) * 1.0) / JR.get(this, :scaleLargestTo)))
+                        if (JR.i2f(JR.lget(f, :aLastWidth)) > JR.get(this, :scaleLargestTo)) do
+                            JR.put(this, :displayRatio, JR.f32(JR.fdiv(JR.get(this, :scaleLargestTo), JR.i2f(JR.lget(f, :aLastWidth)))))
+                            JR.put(this, :ratio, JR.f32(JR.fdiv(JR.i2f(JR.lget(f, :aLastWidth)), JR.get(this, :scaleLargestTo))))
                             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
                             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.get(this, :ADJUSTING_FOR_SCALING_IN_LANDSCAPE)]), :jm_appendfloat, [JR.get(this, :displayRatio)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :UPDATE)])
-                            JR.lset(f, :aLastWidth, JR.int32(JR.d2i((((JR.lget(f, :aLastWidth) * 1.0) * JR.get(this, :displayRatio))))))
-                            JR.lset(f, :aLastHeight, JR.int32(JR.d2i((((JR.lget(f, :aLastHeight) * 1.0) * JR.get(this, :displayRatio))))))
+                            JR.lset(f, :aLastWidth, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastWidth)) * JR.get(this, :displayRatio))))))
+                            JR.lset(f, :aLastHeight, JR.int32(JR.d2i(((JR.i2f(JR.lget(f, :aLastHeight)) * JR.get(this, :displayRatio))))))
                             JR.call(JR.get(this, :scalableListener), :jm_scale, [JR.get(this, :ratio)])
                         else
                             JR.put(this, :ratio, 1.0)
@@ -525,7 +547,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Display
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :scalableListener, p_scalableListener)
+        JR.rput(this, :scalableListener, p_scalableListener)
     end)
   end
 

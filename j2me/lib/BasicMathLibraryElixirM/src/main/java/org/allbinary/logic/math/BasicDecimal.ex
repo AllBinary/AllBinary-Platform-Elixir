@@ -16,6 +16,7 @@
 defmodule BasicDecimal do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createBigDecimal, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -27,8 +28,18 @@ defmodule BasicDecimal do
   def jparam_type(:jm_divide), do: BasicDecimal
   def jparam_type(_), do: nil
 
-def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, fn -> BasicDecimal.jnew(0) end)
+def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, fn -> nil end)
   def jstatic_set_ZERO_BIGDECIMAL(value), do: JR.static_put(__MODULE__, :ZERO_BIGDECIMAL, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ZERO_BIGDECIMAL, fn -> jstatic_set_ZERO_BIGDECIMAL(BasicDecimal.jnew(0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -52,6 +63,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
 
 
   def jm_createBigDecimal(p_bigDecimal) do
+    JR.class_init(__MODULE__)
     BasicDecimal.jnew(JR.call(p_bigDecimal, :jm_getUnscaled, []))
   end
 
@@ -198,7 +210,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :units, div(JR.get(this, :units), p_value))
+        JR.put(this, :units, JR.ldiv(JR.get(this, :units), p_value))
         __MODULE__.jm_updateScaled(this)
     end)
   end
@@ -208,7 +220,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :units, div(JR.get(this, :units), p_value))
+        JR.put(this, :units, JR.ldiv(JR.get(this, :units), p_value))
         __MODULE__.jm_updateScaled(this)
     end)
   end
@@ -218,7 +230,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :units, div(JR.get(this, :units), JR.call(p_bigDecimal, :jm_getUnscaled, [])))
+        JR.put(this, :units, JR.ldiv(JR.get(this, :units), JR.call(p_bigDecimal, :jm_getUnscaled, [])))
         __MODULE__.jm_updateScaled(this)
     end)
   end
@@ -234,7 +246,7 @@ def jstatic_ZERO_BIGDECIMAL(), do: JR.static_get(__MODULE__, :ZERO_BIGDECIMAL, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :scaled, JR.int32((div(JR.get(this, :units), JR.get(this, :factorValue)))))
+        JR.put(this, :scaled, JR.int32((JR.ldiv(JR.get(this, :units), JR.get(this, :factorValue)))))
     end)
   end
 

@@ -16,6 +16,7 @@
 defmodule OverScanColorFillPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ColorFillPaintable
   def jstatic_method?(_, _), do: false
 
@@ -57,7 +58,7 @@ defmodule OverScanColorFillPaintable do
       _ = this
       _ = nil
         JR.call(p_graphics, :jm_setColor, [JR.get(this, :colorP)])
-        JR.call(p_graphics, :jm_fillRect, [-JR.call(p_graphics, :jm_getClipX, []), -JR.call(p_graphics, :jm_getClipY, []), JR.add(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []), ((JR.call(p_graphics, :jm_getClipX, []) * 2))), JR.add(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHeight, []), ((JR.call(p_graphics, :jm_getClipY, []) * 2)))])
+        JR.call(p_graphics, :jm_fillRect, [JR.int32(-JR.call(p_graphics, :jm_getClipX, [])), JR.int32(-JR.call(p_graphics, :jm_getClipY, [])), JR.int32(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) + (JR.int32(JR.call(p_graphics, :jm_getClipX, []) * 2))), JR.int32(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHeight, []) + (JR.int32(JR.call(p_graphics, :jm_getClipY, []) * 2)))])
     end)
   end
 end

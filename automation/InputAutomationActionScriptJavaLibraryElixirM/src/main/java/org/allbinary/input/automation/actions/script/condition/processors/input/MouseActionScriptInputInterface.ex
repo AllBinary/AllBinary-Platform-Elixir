@@ -1,39 +1,79 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
-% import java.awt
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('MouseActionScriptInputInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule MouseActionScriptInputInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProfileActionScriptInputInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ProfileActionScriptInputInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setPoint), do: J.Point
+  def jparam_type(_), do: nil
 
 
-setPoint(This, Point) ->
-    erlang:error({abstract_method, setPoint}).
 
-getPoint(This) ->
-    erlang:error({abstract_method, getPoint}).
+  def jm_setPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPoint")})
+    end)
+  end
 
-getButtonClicks(This) ->
-    erlang:error({abstract_method, getButtonClicks}).
 
-setButtonClicks(This, Buttons) when is_integer(Buttons) ->
-    erlang:error({abstract_method, setButtonClicks}).
+  def jm_getPoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPoint")})
+    end)
+  end
 
-log(This) ->
-    erlang:error({abstract_method, log}).
+
+  def jm_getButtonClicks(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getButtonClicks")})
+    end)
+  end
+
+
+  def jm_setButtonClicks(this, p_buttons) when is_integer(p_buttons) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setButtonClicks")})
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "log")})
+    end)
+  end
+end
+
 

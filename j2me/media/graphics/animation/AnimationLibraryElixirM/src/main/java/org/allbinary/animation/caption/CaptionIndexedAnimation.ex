@@ -16,6 +16,7 @@
 defmodule CaptionIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -67,17 +68,17 @@ defmodule CaptionIndexedAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         CaptionIndexedAnimation.jinitfields(this)
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :movieIndexedAnimationInterface, p_movieIndexedAnimationInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :movieIndexedAnimationInterface, p_movieIndexedAnimationInterface)
         JR.put(this, :captionDx, p_captionDx)
         JR.put(this, :captionDy, p_captionDy)
         JR.put(this, :dx, p_dx)
         JR.put(this, :dy, p_dy)
         JR.put(this, :time, p_time)
-        JR.put(this, :END_EVENT, AllBinaryEventObject.jnew(this))
-        l_timePerFrame = div(JR.get(this, :time), JR.call(this, :jm_getSize, []))
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(l_timePerFrame))
-        JR.put(this, :player, p_player)
+        JR.rput(this, :END_EVENT, AllBinaryEventObject.jnew(this))
+        l_timePerFrame = JR.idiv(JR.get(this, :time), JR.call(this, :jm_getSize, []))
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(l_timePerFrame))
+        JR.rput(this, :player, p_player)
         JR.call(JR.get(this, :player), :jm_start, [])
     end)
   end

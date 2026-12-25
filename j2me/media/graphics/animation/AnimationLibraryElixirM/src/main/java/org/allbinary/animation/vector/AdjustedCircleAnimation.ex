@@ -16,6 +16,7 @@
 defmodule AdjustedCircleAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CircleAnimation
   def jstatic_method?(:jm_createAnimation, 5), do: true
   def jstatic_method?(:jm_createW, 4), do: true

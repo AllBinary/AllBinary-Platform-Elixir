@@ -1,109 +1,149 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.types
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData
-% import org.allbinary.business.user.commerce.money.payment.gateway.processor.PaymentProcessorInterfaceFactoryInterface
-% import org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceFactoryInterface
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
--module('PaymentType').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PaymentType do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, basicPaymentType}, undefined),
-    put({This, paymentTransactionInterfaceFactoryInterface}, undefined),
-    put({This, paymentProcessorInterfaceFactoryInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(BasicPaymentType) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BasicPaymentType),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :basicPaymentType, nil)
+    JR.put(this, :paymentTransactionInterfaceFactoryInterface, nil)
+    JR.put(this, :paymentProcessorInterfaceFactoryInterface, nil)
+    nil
+  end
 
-'$init'(This, BasicPaymentType) ->
-    init_fields(This),
-        put({This, basicPaymentType}, BasicPaymentType),
-        put({This, paymentTransactionInterfaceFactoryInterface}, undefined),
-        put({This, paymentProcessorInterfaceFactoryInterface}, undefined),
-        (fun(Target_N66050) -> (get({Target_N66050, '$class'})):add(Target_N66050, This) end)('PaymentTypeUtil':getInstance()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-new(BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface),
-    This.
 
-'$init'(This, BasicPaymentType, PaymentTransactionInterfaceFactoryInterface, PaymentProcessorInterfaceFactoryInterface) ->
-    init_fields(This),
-        put({This, basicPaymentType}, BasicPaymentType),
-        put({This, paymentTransactionInterfaceFactoryInterface}, PaymentTransactionInterfaceFactoryInterface),
-        put({This, paymentProcessorInterfaceFactoryInterface}, PaymentProcessorInterfaceFactoryInterface),
-        (fun(Target_N66210) -> (get({Target_N66210, '$class'})):add(Target_N66210, This) end)('PaymentTypeUtil':getInstance()).
+  def jnew(p_basicPaymentType) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicPaymentType)
+    this
+  end
 
-% throws Exception
-getPaymentTransactionInterfaceFactoryInterface(This) ->
-        case (get({This, paymentTransactionInterfaceFactoryInterface}) =:= undefined) of
-            true ->
-            erlang:error({'Exception', "PaymentTransactionInterfaceFactoryInterface is Null"});
-            false -> ok
-        end,
-        get({This, paymentTransactionInterfaceFactoryInterface}).
+  def jinit(this, p_basicPaymentType) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :basicPaymentType, p_basicPaymentType)
+        JR.rput(this, :paymentTransactionInterfaceFactoryInterface, nil)
+        JR.rput(this, :paymentProcessorInterfaceFactoryInterface, nil)
+        JR.call(PaymentTypeUtil.jm_getInstance(), :jm_add, [this])
+    end)
+  end
 
-% throws Exception
-getPaymentProcessorInterfaceFactoryInterface(This) ->
-        case (get({This, paymentProcessorInterfaceFactoryInterface}) =:= undefined) of
-            true ->
-            erlang:error({'Exception', "PaymentProcessorInterfaceFactoryInterface is Null"});
-            false -> ok
-        end,
-        get({This, paymentProcessorInterfaceFactoryInterface}).
 
-toVector(This) ->
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):addAllList(Vector, (fun(Target_N66594) -> (get({Target_N66594, '$class'})):toVector(Target_N66594) end)((get({This, '$class'})):getBasicPaymentType(This))),
-        case (get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
-            true ->
-            (get({Vector, '$class'})):add(Vector, atom_to_list(get({get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
-            false -> ok
-        end,
-        case (get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
-            true ->
-            (get({Vector, '$class'})):add(Vector, atom_to_list(get({get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
-            false -> ok
-        end,
-        Vector.
+  def jnew(p_basicPaymentType, p_paymentTransactionInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicPaymentType, p_paymentTransactionInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface)
+    this
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N66829) -> (get({Target_N66829, '$class'})):createHashMap(Target_N66829) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):putAll(HashMap, (fun(Target_N66889) -> (get({Target_N66889, '$class'})):toHashMap(Target_N66889) end)((get({This, '$class'})):getBasicPaymentType(This))),
-        case (get({This, paymentTransactionInterfaceFactoryInterface}) =/= undefined) of
-            true ->
-            (get({HashMap, '$class'})):put(HashMap, (get({get({'PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'}), '$class'})):toString(get({'PaymentGatewayData', 'PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE'})), atom_to_list(get({get({This, paymentTransactionInterfaceFactoryInterface}), '$class'})));
-            false -> ok
-        end,
-        case (get({This, paymentProcessorInterfaceFactoryInterface}) =/= undefined) of
-            true ->
-            (get({HashMap, '$class'})):put(HashMap, (get({get({'PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'}), '$class'})):toString(get({'PaymentGatewayData', 'PAYMENTPROCESSORINTERFACEFACTORYINTERFACE'})), atom_to_list(get({get({This, paymentProcessorInterfaceFactoryInterface}), '$class'})));
-            false -> ok
-        end,
-        HashMap.
+  def jinit(this, p_basicPaymentType, p_paymentTransactionInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :basicPaymentType, p_basicPaymentType)
+        JR.rput(this, :paymentTransactionInterfaceFactoryInterface, p_paymentTransactionInterfaceFactoryInterface)
+        JR.rput(this, :paymentProcessorInterfaceFactoryInterface, p_paymentProcessorInterfaceFactoryInterface)
+        JR.call(PaymentTypeUtil.jm_getInstance(), :jm_add, [this])
+    end)
+  end
 
-getBasicPaymentType(This) ->
-        get({This, basicPaymentType}).
+
+  def jm_getPaymentTransactionInterfaceFactoryInterface(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :paymentTransactionInterfaceFactoryInterface) == nil) do
+            throw({:jexception, JR.exception("Exception", "PaymentTransactionInterfaceFactoryInterface is Null")})
+        end
+        throw({:jreturn, JR.get(this, :paymentTransactionInterfaceFactoryInterface)})
+    end)
+  end
+
+
+  def jm_getPaymentProcessorInterfaceFactoryInterface(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :paymentProcessorInterfaceFactoryInterface) == nil) do
+            throw({:jexception, JR.exception("Exception", "PaymentProcessorInterfaceFactoryInterface is Null")})
+        end
+        throw({:jreturn, JR.get(this, :paymentProcessorInterfaceFactoryInterface)})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_addAllList, [JR.call(JR.call(this, :jm_getBasicPaymentType, []), :jm_toVector, [])])
+        if (JR.get(this, :paymentTransactionInterfaceFactoryInterface) != nil) do
+            JR.call(l_vector, :jm_add, [JR.class_name(JR.get(this, :paymentTransactionInterfaceFactoryInterface))])
+        end
+        if (JR.get(this, :paymentProcessorInterfaceFactoryInterface) != nil) do
+            JR.call(l_vector, :jm_add, [JR.class_name(JR.get(this, :paymentProcessorInterfaceFactoryInterface))])
+        end
+        throw({:jreturn, l_vector})
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_putAll, [JR.call(JR.call(this, :jm_getBasicPaymentType, []), :jm_toHashMap, [])])
+        if (JR.get(this, :paymentTransactionInterfaceFactoryInterface) != nil) do
+            JR.call(l_hashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PAYMENTTRANSACTIONINTERFACEFACTORYINTERFACE(), :jm_toString, []), JR.class_name(JR.get(this, :paymentTransactionInterfaceFactoryInterface))])
+        end
+        if (JR.get(this, :paymentProcessorInterfaceFactoryInterface) != nil) do
+            JR.call(l_hashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PAYMENTPROCESSORINTERFACEFACTORYINTERFACE(), :jm_toString, []), JR.class_name(JR.get(this, :paymentProcessorInterfaceFactoryInterface))])
+        end
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_getBasicPaymentType(this) do
+    _ = this
+    JR.get(this, :basicPaymentType)
+  end
+end
+
 

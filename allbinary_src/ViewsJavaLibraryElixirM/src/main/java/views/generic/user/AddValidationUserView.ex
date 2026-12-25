@@ -1,120 +1,153 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.user
-% import org.allbinary.business.user.NewUserFactory
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.data.tables.user.UserEntityFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.user
 
--module('AddValidationUserView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule AddValidationUserView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, user}, undefined),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :user, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        put({This, user}, 'NewUserFactory':getInstance(TransformInfoInterface)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-isValid(This) ->
-        try
-        try
-            case ((fun(Target_N66139) -> (get({Target_N66139, '$class'})):getUser(Target_N66139, (get({get({This, user}), '$class'})):getUserName(get({This, user}))) end)('UserEntityFactory':getInstance()) =/= undefined) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "User already in existance.", This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((get({get({This, user}), '$class'})):isValid(get({This, user})) =:= false) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        AddValidationUserView.jinitfields(this)
+        JR.rput(this, :user, NewUserFactory.jm_getInstance(p_transformInfoInterface))
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.call(UserEntityFactory.jm_getInstance(), :jm_getUser, [JR.call(JR.get(this, :user), :jm_getUserName, [])]) != nil) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["User already in existance.", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            if (JR.call(JR.get(this, :user), :jm_isValid, []) == false) do
+                throw({:jreturn, false})
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case ((fun(Target_N66906) -> (get({Target_N66906, '$class'})):getUser(Target_N66906, (get({get({This, user}), '$class'})):getUserName(get({This, user}))) end)('UserEntityFactory':getInstance()) =/= undefined) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "User already exists", This, "validationInfo()");
-                    false -> ok
-                end,
-                (get({StringBuffer, '$class'})):append(StringBuffer, "The User Name you selected is already in use.<br/>  Please select another User Name.<br />");
-                false -> ok
-            end,
-            case ((get({get({This, user}), '$class'})):isValid(get({This, user})) =:= false) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, user}), '$class'})):validationInfo(get({This, user})));
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Getting Validation Info"
-        end.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if (JR.call(UserEntityFactory.jm_getInstance(), :jm_getUser, [JR.call(JR.get(this, :user), :jm_getUserName, [])]) != nil) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["User already exists", this, "validationInfo()"])
+                end
+                JR.call(l_stringBuffer, :jm_append, ["The User Name you selected is already in use.<br/>  Please select another User Name.<br />"])
+            end
+            if (JR.call(JR.get(this, :user), :jm_isValid, []) == false) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :user), :jm_validationInfo, [])])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Getting Validation Info"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-view(This) ->
-        (fun(Target_N67703) -> (get({Target_N67703, '$class'})):view(Target_N67703, This) end)((get({get({get({This, views}), 'ValidationOnlyTempUtil'}), '$class'})):getInstance(get({get({This, views}), 'ValidationOnlyTempUtil'}))).
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'HttpStoreComponentView':getTransformInfoInterface(This).
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_view(this) do
+    _ = this
+    JR.call(ValidationOnlyTempUtil.jm_getInstance(), :jm_view, [this])
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(HttpStoreComponentView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

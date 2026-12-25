@@ -1,114 +1,229 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.canvas.transition.progress
-% import javax.microedition.lcdui.Graphics
-% import org.allbinary.android.activity.NullProgressActivity
-% import org.allbinary.android.activity.ProgressActivityInterface
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
 
--module('AndroidTitleProgressBar').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AndroidTitleProgressBar do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProgressCanvas', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ProgressCanvas
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, showTitleProgressBarRunnable}, 'ShowTitleProgressBarRunnable':new(This)),
-    put({This, dismissTitleProgressBarRunnable}, 'DismissTitleProgressBarRunnable':new(This)),
-    put({This, progressDialogPortionSetProgressRunnable}, 'TitleProgressBarPortionSetProgressRunnable':new(This)),
-    put({This, progressDialogSetProgressRunnable}, 'TitleProgressBarSetProgressRunnable':new(This)),
-    put({This, progressActivity}, get({'NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'})),
-    put({This, portion}, 0),
-    ok.
+  def jparam_type(:jm_init), do: ProgressActivityInterface
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
 
-new(Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :showTitleProgressBarRunnable, nil)
+    JR.put(this, :dismissTitleProgressBarRunnable, nil)
+    JR.put(this, :progressDialogPortionSetProgressRunnable, nil)
+    JR.put(this, :progressDialogSetProgressRunnable, nil)
+    JR.put(this, :progressActivity, nil)
+    JR.put(this, :portion, 0)
+    nil
+  end
 
-'$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor) when (is_list(Title) orelse Title =:= undefined) ->
-        'ProgressCanvas':'$init'(This, Title, BackgroundBasicColor, ForegroundBasicColor),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :showTitleProgressBarRunnable, ShowTitleProgressBarRunnable.jnew(this, this))
+        JR.rput(this, :dismissTitleProgressBarRunnable, DismissTitleProgressBarRunnable.jnew(this, this))
+        JR.rput(this, :progressDialogPortionSetProgressRunnable, TitleProgressBarPortionSetProgressRunnable.jnew(this, this))
+        JR.rput(this, :progressDialogSetProgressRunnable, TitleProgressBarSetProgressRunnable.jnew(this, this))
+        JR.rput(this, :progressActivity, NullProgressActivity.jstatic_NULL_PROGRESS_ACTIVITY())
+        JR.put(this, :portion, 0)
+    nil
+  end
 
-init(This, Activity) ->
-        put({This, progressActivity}, Activity).
 
-isInitialized(This) ->
-        try
-        case (get({This, progressActivity}) =/= get({'NullProgressActivity', 'NULL_PROGRESS_ACTIVITY'})) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+  def jnew(p_title, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor)
+    this
+  end
+
+  def jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ProgressCanvas.jinit(this, p_title, p_backgroundBasicColor, p_foregroundBasicColor)
+        AndroidTitleProgressBar.jinitfields(this)
+    end)
+  end
+
+
+  def jm_init(this, p_activity) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :progressActivity, p_activity)
+    end)
+  end
+
+
+  def jm_isInitialized(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :progressActivity) != NullProgressActivity.jstatic_NULL_PROGRESS_ACTIVITY()) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-start(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START_METHOD_NAME'})),
-            'ProgressCanvas':start(This),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, showTitleProgressBarRunnable}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'START_METHOD_NAME'}), E)
-        end.
 
-'end'(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'})),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, dismissTitleProgressBarRunnable})),
-            'ProgressCanvas':'end'(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'END_METHOD_NAME'}), E)
-        end.
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :START_METHOD_NAME)])
+            JR.scall(ProgressCanvas, :jm_start, [this])
+            JR.call(JR.get(this, :progressActivity), :jm_runOnUiThread, [JR.get(this, :showTitleProgressBarRunnable)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :START_METHOD_NAME), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-addPortion(This, Value, Text, Index) when is_integer(Value), (is_list(Text) orelse Text =:= undefined), is_integer(Index) ->
-        try
-            'ProgressCanvas':addPortion(This, Value, Text, Index),
-            put({This, portion}, Value),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogPortionSetProgressRunnable}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'ADD_PORTION'}), E)
-        end.
 
-addNormalPortion(This, Value, Text) when is_integer(Value), (is_list(Text) orelse Text =:= undefined) ->
-        try
-            'ProgressCanvas':addNormalPortion(This, Value, Text),
-            put({This, portion}, Value),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogPortionSetProgressRunnable}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'ADD_PORTION'}), E)
-        end.
+  def jm_end(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :END_METHOD_NAME)])
+            JR.call(JR.get(this, :progressActivity), :jm_runOnUiThread, [JR.get(this, :dismissTitleProgressBarRunnable)])
+            JR.scall(ProgressCanvas, :jm_end, [this])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :END_METHOD_NAME), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setValue(This, Value) when is_integer(Value) ->
-        try
-            'ProgressCanvas':setValue(This, Value),
-            (get({get({This, progressActivity}), '$class'})):runOnUiThread(get({This, progressActivity}), get({This, progressDialogSetProgressRunnable}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setValue", E)
-        end.
 
-waitUntilDisplayed(This) ->
-        ok.
+  def jm_addPortion(this, p_value, p_text, p_index) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) and is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(ProgressCanvas, :jm_addPortion, [this, p_value, p_text, p_index])
+            JR.put(this, :portion, p_value)
+            JR.call(JR.get(this, :progressActivity), :jm_runOnUiThread, [JR.get(this, :progressDialogPortionSetProgressRunnable)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :ADD_PORTION), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-paint(This, Graphics) ->
-        ok.
-% Java nested class TitleProgressBarSetProgressRunnable: move it to its own module 'TitleProgressBarSetProgressRunnable'
-% Java nested class TitleProgressBarPortionSetProgressRunnable: move it to its own module 'TitleProgressBarPortionSetProgressRunnable'
-% Java nested class ShowTitleProgressBarRunnable: move it to its own module 'ShowTitleProgressBarRunnable'
-% Java nested class DismissTitleProgressBarRunnable: move it to its own module 'DismissTitleProgressBarRunnable'
+  def jm_addPortion(this, a1, a2, a3), do: JR.scall(ProgressCanvas, :jm_addPortion, [this, a1, a2, a3])
+
+
+  def jm_addNormalPortion(this, p_value, p_text) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(ProgressCanvas, :jm_addNormalPortion, [this, p_value, p_text])
+            JR.put(this, :portion, p_value)
+            JR.call(JR.get(this, :progressActivity), :jm_runOnUiThread, [JR.get(this, :progressDialogPortionSetProgressRunnable)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :ADD_PORTION), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_addNormalPortion(this, a1, a2), do: JR.scall(ProgressCanvas, :jm_addNormalPortion, [this, a1, a2])
+
+
+  def jm_setValue(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(ProgressCanvas, :jm_setValue, [this, p_value])
+            JR.call(JR.get(this, :progressActivity), :jm_runOnUiThread, [JR.get(this, :progressDialogSetProgressRunnable)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setValue", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_setValue(this, a1), do: JR.scall(ProgressCanvas, :jm_setValue, [this, a1])
+
+
+  def jm_waitUntilDisplayed(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

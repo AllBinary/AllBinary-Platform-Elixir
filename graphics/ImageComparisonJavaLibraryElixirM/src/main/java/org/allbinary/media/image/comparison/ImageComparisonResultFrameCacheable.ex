@@ -1,60 +1,113 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.util.cache.CacheableInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
--module('ImageComparisonResultFrameCacheable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CacheableInterface
+defmodule ImageComparisonResultFrameCacheable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, imageComparisonResult}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setFrame), do: J.Long
+  def jparam_type(:jm_setImageComparisonResult), do: ImageComparisonResult
+  def jparam_type(_), do: nil
 
 
-new(ImageComparisonResult, Frame) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageComparisonResult, Frame),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :frame, nil)
+    JR.put(this, :imageComparisonResult, nil)
+    nil
+  end
 
-'$init'(This, ImageComparisonResult, Frame) ->
-    init_fields(This),
-        (get({This, '$class'})):setImageComparisonResult(This, ImageComparisonResult),
-        put({This, frame}, Frame).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getKey(This) ->
-        get({This, frame}).
 
-getFrame(This) ->
-        get({This, frame}).
+  def jnew(p_imageComparisonResult, p_frame) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageComparisonResult, p_frame)
+    this
+  end
 
-setFrame(This, Frame) ->
-        put({This, frame}, Frame).
+  def jinit(this, p_imageComparisonResult, p_frame) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setImageComparisonResult, [p_imageComparisonResult])
+        JR.rput(this, :frame, p_frame)
+    end)
+  end
 
-getImageComparisonResult(This) ->
-        get({This, imageComparisonResult}).
 
-setImageComparisonResult(This, ImageComparisonResult) ->
-        put({This, imageComparisonResult}, ImageComparisonResult).
+  def jm_getKey(this) do
+    _ = this
+    JR.get(this, :frame)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Frame: "),
-        (get({StringBuffer, '$class'})):appendlong(StringBuffer, (get({This, '$class'})):getFrame(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_getFrame(this) do
+    _ = this
+    JR.get(this, :frame)
+  end
+
+
+  def jm_setFrame(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :frame, p_frame)
+    end)
+  end
+
+
+  def jm_getImageComparisonResult(this) do
+    _ = this
+    JR.get(this, :imageComparisonResult)
+  end
+
+
+  def jm_setImageComparisonResult(this, p_imageComparisonResult) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageComparisonResult, p_imageComparisonResult)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.class_name(this)])
+        JR.call(l_stringBuffer, :jm_append, [" Frame: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(this, :jm_getFrame, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

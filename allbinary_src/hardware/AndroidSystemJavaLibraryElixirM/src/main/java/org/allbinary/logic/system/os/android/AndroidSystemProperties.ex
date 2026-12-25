@@ -1,127 +1,239 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.os.android
-% import android.content.Context
-% import android.os.Build
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os.android
 
--module('AndroidSystemProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AndroidSystemProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, 'AndroidSystemProperties':new((fun(Target_N65762) -> (get({Target_N65762, '$class'})):getContext(Target_N65762) end)('ResourceUtil':getInstance()))),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(AndroidSystemProperties.jnew(JR.call(ResourceUtil.jm_getInstance(), :jm_getContext, []))) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'AndroidSystemProperties', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    AndroidSystemProperties.jstatic_SINGLETON()
+  end
 
-new(Context) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Context),
-    This.
 
-'$init'(This, Context) ->
-    init_fields(This),
-        ok.
+  def jnew(p_context) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_context)
+    this
+  end
 
-getDeviceId(This) ->
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+  def jinit(this, p_context) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getDeviceSoftwareVersion(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
 
-getLine1Number(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+  def jm_getDeviceId(this) do
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+  end
 
-getNetworkCountryIso(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
 
-getNetworkOperator(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+  def jm_getDeviceSoftwareVersion(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getNetworkOperatorName(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
 
-getSimCountryIso(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+  def jm_getLine1Number(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getSimOperator(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
 
-getSimOperatorName(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+  def jm_getNetworkCountryIso(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getSimSerialNumber(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
 
-getSubscriberId(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+  def jm_getNetworkOperator(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getVoiceMailAlphaTag(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
 
-getVoiceMailNumber(This) ->
-        get({get({This, commonStrings}), 'DISABLE'}).
+  def jm_getNetworkOperatorName(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getNetworkType(This) ->
-        (-1).
 
-getPhoneType(This) ->
-        (-1).
+  def jm_getSimCountryIso(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getBoard(This) ->
-        get({'Build', 'BOARD'}).
 
-getBrand(This) ->
-        get({'Build', 'BRAND'}).
+  def jm_getSimOperator(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getDevice(This) ->
-        get({'Build', 'DEVICE'}).
 
-getFingerprint(This) ->
-        get({'Build', 'FINGERPRINT'}).
+  def jm_getSimOperatorName(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getHost(This) ->
-        get({'Build', 'HOST'}).
 
-getId(This) ->
-        get({'Build', 'ID'}).
+  def jm_getSimSerialNumber(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getModel(This) ->
-        get({'Build', 'MODEL'}).
 
-getProduct(This) ->
-        get({'Build', 'PRODUCT'}).
+  def jm_getSubscriberId(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getTags(This) ->
-        get({'Build', 'TAGS'}).
 
-getTime(This) ->
-        get({'Build', 'TIME'}).
+  def jm_getVoiceMailAlphaTag(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
 
-getType(This) ->
-        get({'Build', 'TYPE'}).
 
-getUser(This) ->
-        get({'Build', 'USER'}).
+  def jm_getVoiceMailNumber(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :DISABLE)
+  end
+
+
+  def jm_getNetworkType(this) do
+    _ = this
+    -1
+  end
+
+
+  def jm_getPhoneType(this) do
+    _ = this
+    -1
+  end
+
+
+  def jm_getBoard(this) do
+    _ = this
+    Build.jstatic_BOARD()
+  end
+
+
+  def jm_getBrand(this) do
+    _ = this
+    Build.jstatic_BRAND()
+  end
+
+
+  def jm_getDevice(this) do
+    _ = this
+    Build.jstatic_DEVICE()
+  end
+
+
+  def jm_getFingerprint(this) do
+    _ = this
+    Build.jstatic_FINGERPRINT()
+  end
+
+
+  def jm_getHost(this) do
+    _ = this
+    Build.jstatic_HOST()
+  end
+
+
+  def jm_getId(this) do
+    _ = this
+    Build.jstatic_ID()
+  end
+
+
+  def jm_getModel(this) do
+    _ = this
+    Build.jstatic_MODEL()
+  end
+
+
+  def jm_getProduct(this) do
+    _ = this
+    Build.jstatic_PRODUCT()
+  end
+
+
+  def jm_getTags(this) do
+    _ = this
+    Build.jstatic_TAGS()
+  end
+
+
+  def jm_getTime(this) do
+    _ = this
+    Build.jstatic_TIME()
+  end
+
+
+  def jm_getType(this) do
+    _ = this
+    Build.jstatic_TYPE()
+  end
+
+
+  def jm_getUser(this) do
+    _ = this
+    Build.jstatic_USER()
+  end
+end
+
 

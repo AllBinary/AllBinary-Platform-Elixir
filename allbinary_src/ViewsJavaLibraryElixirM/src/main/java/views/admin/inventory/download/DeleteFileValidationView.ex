@@ -1,134 +1,162 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.inventory.download
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.downloads.DownloadItemsEntityFactory
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.inventory.download
 
--module('DeleteFileValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule DeleteFileValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('DownloadableInventoryItemView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: DownloadableInventoryItemView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, downloadItemId}, undefined),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :downloadItemId, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'DownloadableInventoryItemView':'$init'(This, TransformInfoInterface, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        init_fields(This),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-getFormData(This) ->
-        HashMap = (fun(Target_N66392) -> (get({Target_N66392, '$class'})):toHashMap(Target_N66392) end)('RequestParams':new(get({This, request}))),
-        case (HashMap =:= undefined) of
-            true ->
-            erlang:error({'Exception', "No Request Params Found"});
-            false -> ok
-        end,
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'ID'}))),
-        put({This, downloadItemId}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'ID'}))).
 
-isValid(This) ->
-        try
-        try
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66694) -> (get({Target_N66694, '$class'})):isNumber(Target_N66694, get({This, id})) end)('StringValidationUtil':getInstance()))) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            InventoryEntity = (fun(Target_N66773) -> (get({Target_N66773, '$class'})):getInventoryEntityInstance(Target_N66773) end)('InventoryEntityFactory':getInstance()),
-            put({This, itemInterface}, (get({InventoryEntity, '$class'})):getItem(InventoryEntity, get({This, id}))),
-            case (get({This, itemInterface}) =:= undefined) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            DownloadItemsEntity = (fun(Target_N66924) -> (get({Target_N66924, '$class'})):getDownloadItemsEntityInstance(Target_N66924) end)('DownloadItemsEntityFactory':getInstance()),
-            Vector = (get({DownloadItemsEntity, '$class'})):getForItem(DownloadItemsEntity, get({This, id}), get({This, downloadItemId})),
-            case ((get({Vector, '$class'})):size(Vector) =/= 1) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        DownloadableInventoryItemView.jinit(this, p_transformInfoInterface, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        DeleteFileValidationView.jinitfields(this)
+        JR.call(this, :jm_getFormData, [])
+    end)
+  end
+
+
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(RequestParams.jnew(JR.get(this, :request)), :jm_toHashMap, [])
+        if (l_hashMap == nil) do
+            throw({:jexception, JR.exception("Exception", "No Request Params Found")})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.rput(this, :id, JR.call(l_hashMap, :jm_get, [JR.get(JR.get(this, :basicItemData), :ID)]))
+        JR.rput(this, :downloadItemId, JR.call(l_hashMap, :jm_get, [DownloadItemData.jstatic_ID()]))
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if ((JR.get(this, :id) == nil) || !JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [JR.get(this, :id)])) do
+                throw({:jreturn, false})
+            end
+            l_inventoryEntity = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+            JR.rput(this, :itemInterface, JR.call(l_inventoryEntity, :jm_getItem, [JR.get(this, :id)]))
+            if (JR.get(this, :itemInterface) == nil) do
+                throw({:jreturn, false})
+            end
+            l_downloadItemsEntity = JR.call(DownloadItemsEntityFactory.jm_getInstance(), :jm_getDownloadItemsEntityInstance, [])
+            l_vector = JR.call(l_downloadItemsEntity, :jm_getForItem, [JR.get(this, :id), JR.get(this, :downloadItemId)])
+            if (JR.call(l_vector, :jm_size, []) != 1) do
+                throw({:jreturn, false})
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N67363) -> (get({Target_N67363, '$class'})):isNumber(Target_N67363, get({This, id})) end)('StringValidationUtil':getInstance()))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Id is not valid.<br />");
-                false -> ok
-            end,
-            case ((fun(Target_N67445) -> (get({Target_N67445, '$class'})):getItem(Target_N67445, get({This, id})) end)((fun(Target_N67452) -> (get({Target_N67452, '$class'})):getInventoryEntityInstance(Target_N67452) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
-                false -> ok
-            end,
-            DownloadItemsEntity = (fun(Target_N67541) -> (get({Target_N67541, '$class'})):getDownloadItemsEntityInstance(Target_N67541) end)('DownloadItemsEntityFactory':getInstance()),
-            Vector = (get({DownloadItemsEntity, '$class'})):getForItem(DownloadItemsEntity, get({This, id}), get({This, downloadItemId})),
-            case ((get({Vector, '$class'})):size(Vector) =:= 0) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "DownloadItem does not exist.<br />");
-                false -> ok
-            end,
-            case ((get({Vector, '$class'})):size(Vector) > 1) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "To Many DownloadItems exist.<br />");
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "Unkown Validation Error.<br />"
-        end.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'DownloadableInventoryItemView':getTransformInfoInterface(This).
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if ((JR.get(this, :id) == nil) || !JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [JR.get(this, :id)])) do
+                JR.call(l_stringBuffer, :jm_append, ["Id is not valid.<br />"])
+            end
+            if (JR.call(JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, []), :jm_getItem, [JR.get(this, :id)]) == nil) do
+                JR.call(l_stringBuffer, :jm_append, ["Item does not exist.<br />"])
+            end
+            l_downloadItemsEntity = JR.call(DownloadItemsEntityFactory.jm_getInstance(), :jm_getDownloadItemsEntityInstance, [])
+            l_vector = JR.call(l_downloadItemsEntity, :jm_getForItem, [JR.get(this, :id), JR.get(this, :downloadItemId)])
+            if (JR.call(l_vector, :jm_size, []) == 0) do
+                JR.call(l_stringBuffer, :jm_append, ["DownloadItem does not exist.<br />"])
+            end
+            if (JR.call(l_vector, :jm_size, []) > 1) do
+                JR.call(l_stringBuffer, :jm_append, ["To Many DownloadItems exist.<br />"])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, "Unkown Validation Error.<br />"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(DownloadableInventoryItemView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

@@ -1,42 +1,68 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.sql
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
 
--module('AbSqlData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AbSqlData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'ANYSINGLECHARACTERMATCH'}, "_"),
-    put({?MODULE, 'ANYMULTICHARACTERMATCH'}, "%"),
-    put({?MODULE, 'MAXNUM'}, 19),
-    put({?MODULE, 'MINSTRING'}, 1),
-    put({?MODULE, 'MAXSTRING'}, 255),
-    put({?MODULE, 'MAXBLOB'}, 32000),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_ANYSINGLECHARACTERMATCH(), do: "_"
+  def jstatic_set_ANYSINGLECHARACTERMATCH(value), do: JR.static_put(__MODULE__, :ANYSINGLECHARACTERMATCH, value)
+def jstatic_ANYMULTICHARACTERMATCH(), do: "%"
+  def jstatic_set_ANYMULTICHARACTERMATCH(value), do: JR.static_put(__MODULE__, :ANYMULTICHARACTERMATCH, value)
+def jstatic_MAXNUM(), do: 19
+  def jstatic_set_MAXNUM(value), do: JR.static_put(__MODULE__, :MAXNUM, value)
+def jstatic_MINSTRING(), do: 1
+  def jstatic_set_MINSTRING(value), do: JR.static_put(__MODULE__, :MINSTRING, value)
+def jstatic_MAXSTRING(), do: 255
+  def jstatic_set_MAXSTRING(value), do: JR.static_put(__MODULE__, :MAXSTRING, value)
+def jstatic_MAXBLOB(), do: 32000
+  def jstatic_set_MAXBLOB(value), do: JR.static_put(__MODULE__, :MAXBLOB, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+end
+
 

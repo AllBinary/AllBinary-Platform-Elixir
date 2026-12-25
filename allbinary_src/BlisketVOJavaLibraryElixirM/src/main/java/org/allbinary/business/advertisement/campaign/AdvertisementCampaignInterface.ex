@@ -1,37 +1,80 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.advertisement.campaign
-% import org.allbinary.business.advertisement.AdvertisementsInterface
-% import org.allbinary.business.advertisement.search.AdvertisementSearchInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.campaign
 
--module('AdvertisementCampaignInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule AdvertisementCampaignInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setComponentName), do: String
+  def jparam_type(:jm_search), do: AdvertisementSearchInterface
+  def jparam_type(_), do: nil
 
 
-getName(This) ->
-    erlang:error({abstract_method, getName}).
 
-getComponent(This) ->
-    erlang:error({abstract_method, getComponent}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getName")})
+    end)
+  end
 
-setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-    erlang:error({abstract_method, setName}).
 
-setComponentName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-    erlang:error({abstract_method, setComponentName}).
+  def jm_getComponent(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getComponent")})
+    end)
+  end
 
-search(This, AdvertisementSearchInterface) ->
-    erlang:error({abstract_method, search}).
+
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setName")})
+    end)
+  end
+
+
+  def jm_setComponentName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setComponentName")})
+    end)
+  end
+
+
+  def jm_search(this, p_advertisementSearchInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "search")})
+    end)
+  end
+end
+
 

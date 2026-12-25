@@ -16,6 +16,7 @@
 defmodule CircleAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface]
   def jstatic_method?(_, _), do: false

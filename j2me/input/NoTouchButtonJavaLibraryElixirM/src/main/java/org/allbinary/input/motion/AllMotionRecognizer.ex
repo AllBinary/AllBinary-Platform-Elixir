@@ -16,6 +16,7 @@
 defmodule AllMotionRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :id, JR.postinc(AllMotionRecognizer, :index, 1))
+        JR.put(this, :id, JR.postinc(AllMotionRecognizer, :index, 1, :int32))
     end)
   end
 

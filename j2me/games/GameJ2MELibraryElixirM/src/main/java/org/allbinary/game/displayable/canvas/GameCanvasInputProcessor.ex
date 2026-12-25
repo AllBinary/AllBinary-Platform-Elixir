@@ -16,6 +16,7 @@
 defmodule GameCanvasInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: InputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -40,15 +41,15 @@ defmodule GameCanvasInputProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
-        JR.put(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
-        JR.put(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
-        JR.put(this, :downKeyEventHandler, DownKeyEventHandler.jm_getInstance())
-        JR.put(this, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-        JR.put(this, :inputToGameKeyMapping, JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, []))
-        JR.put(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
-        JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        JR.rput(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :downKeyEventHandler, DownKeyEventHandler.jm_getInstance())
+        JR.rput(this, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
+        JR.rput(this, :inputToGameKeyMapping, JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, []))
+        JR.rput(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
+        JR.rput(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
     nil
   end
 
@@ -65,7 +66,7 @@ defmodule GameCanvasInputProcessor do
       _ = f
       InputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+        JR.rput(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
         JR.call(JR.get(this, :inputToGameKeyMapping), :jm_init, [JR.get(this, :allBinaryGameCanvas)])
     end)
   end
@@ -89,9 +90,14 @@ defmodule GameCanvasInputProcessor do
             JR.call(JR.get(this, :downKeyEventHandler), :jm_fireEventI, [l_keyCodeAsInteger])
             JR.call(JR.call(JR.get(this, :downKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEventI, [l_keyCodeAsInteger])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["Key Event Error", this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -126,9 +132,14 @@ defmodule GameCanvasInputProcessor do
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["Key Event Error", this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

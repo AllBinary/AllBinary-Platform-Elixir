@@ -1,224 +1,424 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools
-% import java.awt
-% import java.util.HashMap
-% import javax.swing.tree.MutableTreeNode
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom
-% import org.allbinary.graphics.j2me.workarea.canvas.CanvasJPanel
-% import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.math.RectangleCollisionPointUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
--module('SelectionTool').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements GraphicItemInterface
+defmodule SelectionTool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "Selection Tool"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [GraphicItemInterface]
+  def jstatic_method?(:jm_getStaticName, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, canvasJPanel}, undefined),
-    put({This, active}, true),
-    put({This, controlIdDown}, false),
-    put({This, rectColor}, 'Color':new((fun(Target_N67744) -> (get({Target_N67744, '$class'})):intValue(Target_N67744) end)(get({'BasicColorFactory':getInstance(), 'RED'})))),
-    put({This, startPoint}, get({'PointFactory':getInstance(), 'ZERO_ZERO'})),
-    put({This, endPoint}, get({This, startPoint})),
-    ok.
+  def jparam_type(:jm_setColor), do: J.Color
+  def jparam_type(:jm_setPointsInterface), do: Points
+  def jparam_type(:jm_setFulcrumPoint), do: GPoint
+  def jparam_type(:jm_toDom), do: CanvasDom
+  def jparam_type(:jm_addPoint), do: GPoint
+  def jparam_type(:jm_mouseEntered), do: J.MouseEvent
+  def jparam_type(:jm_mouseExited), do: J.MouseEvent
+  def jparam_type(:jm_keyPressed), do: J.KeyEvent
+  def jparam_type(:jm_keyReleased), do: J.KeyEvent
+  def jparam_type(:jm_keyTyped), do: J.KeyEvent
+  def jparam_type(_), do: nil
+
+def jstatic_NAME(), do: "Selection Tool"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :canvasJPanel, nil)
+    JR.put(this, :active, false)
+    JR.put(this, :controlIdDown, false)
+    JR.put(this, :rectColor, nil)
+    JR.put(this, :startPoint, nil)
+    JR.put(this, :endPoint, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        JR.put(this, :active, true)
+        
+        JR.rput(this, :rectColor, J.Color.jnew(JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, [])))
+        JR.rput(this, :startPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :endPoint, JR.get(this, :startPoint))
+    nil
+  end
 
 
-new(CanvasJPanel) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CanvasJPanel),
-    This.
+  def jnew(p_canvasJPanel) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_canvasJPanel)
+    this
+  end
 
-'$init'(This, CanvasJPanel) ->
-    init_fields(This),
-        put({This, canvasJPanel}, CanvasJPanel).
+  def jinit(this, p_canvasJPanel) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :canvasJPanel, p_canvasJPanel)
+    end)
+  end
 
-setColor(This, Color) ->
-        ok.
 
-getTreeNode(This) ->
-        undefined.
+  def jm_setColor(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-getPointsInterface(This) ->
-        undefined.
 
-setPointsInterface(This, Points) ->
-        ok.
+  def jm_getTreeNode(this) do
+    _ = this
+    nil
+  end
 
-isValid(This) ->
-        true.
 
-isActive(This) ->
-        get({This, active}).
+  def jm_getPointsInterface(this) do
+    _ = this
+    nil
+  end
 
-deactivate(This) ->
-        ok.
 
-activate(This) ->
-        ok.
+  def jm_setPointsInterface(this, p_points) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-setFulcrumPoint(This, Point) ->
-        ok.
 
-% throws Exception
-translate(This, X, Y) when is_integer(X), is_integer(Y) ->
-        ok.
+  def jm_isValid(this) do
+    _ = this
+    true
+  end
 
-setRotate(This, Theta) when is_number(Theta) ->
-        ok.
 
-addRotate(This, Theta) when is_number(Theta) ->
-        ok.
+  def jm_isActive(this) do
+    _ = this
+    JR.get(this, :active)
+  end
 
-setAngle(This, Angle) when is_number(Angle) ->
-        ok.
 
-addAngle(This, Angle) when is_number(Angle) ->
-        ok.
+  def jm_deactivate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-getAngle(This) ->
-        0.0.
 
-makeSelection(This) ->
-        XRect = (get({This, '$class'})):getXRect(This),
-        XRect2 = (erlang:abs(((get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint})))) + XRect),
-        YRect = (get({This, '$class'})):getYRect(This),
-        YRect2 = (erlang:abs(((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint})))) + YRect),
-        HashMap = (get({get({This, canvasJPanel}), '$class'})):getGraphicItemHashMap(get({This, canvasJPanel})),
-        GraphicItemArray = (fun(Target_N67135) -> (get({Target_N67135, '$class'})):toArray(Target_N67135) end)((get({HashMap, '$class'})):keySet(HashMap)),
-        Size = array:size(GraphicItemArray),
-        lists:foreach(fun(Index) ->
-            Item = (get({HashMap, '$class'})):get(HashMap, array:get(Index, GraphicItemArray)),
-            case ((get({Item, '$class'})):getName(Item) =:= 'LinesGraphicItem':getStaticName()) of
-                true ->
-                case 'RectangleCollisionPointUtil':allPointsInsideCell(XRect, YRect, XRect2, YRect2, (fun(Target_N67409) -> (get({Target_N67409, '$class'})):getPoints(Target_N67409) end)((get({Item, '$class'})):getPointsInterface(Item)), (get({get({This, canvasJPanel}), '$class'})):getXPixelsPerWorkAreaPixel(get({This, canvasJPanel})), (get({get({This, canvasJPanel}), '$class'})):getYPixelsPerWorkAreaPixel(get({This, canvasJPanel}))) of
-                    true ->
-                    (get({Item, '$class'})):setColor(Item, get({'Color', 'YELLOW'})),
-                    (get({Item, '$class'})):activate(Item);
-                    false ->
-                    case (not get({This, controlIdDown})) of
-                    true ->
-                    (get({Item, '$class'})):setColor(Item, get({'Color', 'WHITE'})),
-                    (get({Item, '$class'})):deactivate(Item);
-                    false -> ok
+  def jm_activate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_setFulcrumPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_translate(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_setRotate(this, p_theta) when is_number(p_theta) do
+    p_theta = p_theta * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_addRotate(this, p_theta) when is_number(p_theta) do
+    p_theta = p_theta * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_setAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_addAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_getAngle(this) do
+    _ = this
+    0.0
+  end
+
+
+  def jm_makeSelection(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_xRect = JR.call(this, :jm_getXRect, [])
+        l_xRect2 = JR.add(JR.jabs(JR.int32(JR.call(JR.get(this, :endPoint), :jm_getX, []) - JR.call(JR.get(this, :startPoint), :jm_getX, []))), l_xRect)
+        l_yRect = JR.call(this, :jm_getYRect, [])
+        l_yRect2 = JR.add(JR.jabs(JR.int32(JR.call(JR.get(this, :endPoint), :jm_getY, []) - JR.call(JR.get(this, :startPoint), :jm_getY, []))), l_yRect)
+        l_hashMap = JR.call(JR.get(this, :canvasJPanel), :jm_getGraphicItemHashMap, [])
+        l_graphicItemArray = JR.call(JR.call(l_hashMap, :jm_keySet, []), :jm_toArray, [])
+        l_size = JR.alength(l_graphicItemArray)
+        (jloop_n78611 = fn jloop_n78611, l_index ->
+          if (l_index < l_size) do
+            l_item = JR.call(l_hashMap, :jm_get, [JR.aget(l_graphicItemArray, l_index)])
+            if (JR.call(l_item, :jm_getName, []) == LinesGraphicItem.jm_getStaticName()) do
+                if RectangleCollisionPointUtil.jm_allPointsInsideCell(l_xRect, l_yRect, l_xRect2, l_yRect2, JR.call(JR.call(l_item, :jm_getPointsInterface, []), :jm_getPoints, []), JR.call(JR.get(this, :canvasJPanel), :jm_getXPixelsPerWorkAreaPixel, []), JR.call(JR.get(this, :canvasJPanel), :jm_getYPixelsPerWorkAreaPixel, [])) do
+                    JR.call(l_item, :jm_setColor, [J.Color.jstatic_YELLOW()])
+                    JR.call(l_item, :jm_activate, [])
+                else
+                    if !JR.get(this, :controlIdDown) do
+                    JR.call(l_item, :jm_setColor, [J.Color.jstatic_WHITE()])
+                    JR.call(l_item, :jm_deactivate, [])
                 end
-                end;
-                false -> ok
+                end
             end
-        end, lists:seq(0, Size - 1)).
+            jloop_n78611.(jloop_n78611, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n78611.(jloop_n78611, 0))
+    end)
+  end
 
-getXRect(This) ->
-        XDiff = ((get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint}))),
-        put({local, xRect}, (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint}))),
-        case (XDiff < 0) of
-            true ->
-            put({local, xRect}, (get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})));
-            false -> ok
-        end,
-        get({local, xRect}).
 
-getYRect(This) ->
-        YDiff = ((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint}))),
-        put({local, yRect}, (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint}))),
-        case (YDiff < 0) of
-            true ->
-            put({local, yRect}, (get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})));
-            false -> ok
-        end,
-        get({local, yRect}).
+  def jm_getXRect(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_xDiff = JR.int32(JR.call(JR.get(this, :endPoint), :jm_getX, []) - JR.call(JR.get(this, :startPoint), :jm_getX, []))
+        JR.lset(f, :xRect, JR.call(JR.get(this, :startPoint), :jm_getX, []))
+        if (l_xDiff < 0) do
+            JR.lset(f, :xRect, JR.call(JR.get(this, :endPoint), :jm_getX, []))
+        end
+        throw({:jreturn, JR.lget(f, :xRect)})
+    end)
+  end
 
-paint(This, G, CanvasAngle, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
-        (get({G, '$class'})):setColor(G, get({This, rectColor})),
-        XRect = (get({This, '$class'})):getXRect(This),
-        Width = erlang:abs(((get({get({This, endPoint}), '$class'})):getX(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getX(get({This, startPoint})))),
-        YRect = (get({This, '$class'})):getYRect(This),
-        Height = erlang:abs(((get({get({This, endPoint}), '$class'})):getY(get({This, endPoint})) - (get({get({This, startPoint}), '$class'})):getY(get({This, startPoint})))),
-        (get({G, '$class'})):drawRect(G, XRect, YRect, Width, Height).
 
-% throws Exception
-toDom(This, CanvasDom) ->
-        undefined.
+  def jm_getYRect(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_yDiff = JR.int32(JR.call(JR.get(this, :endPoint), :jm_getY, []) - JR.call(JR.get(this, :startPoint), :jm_getY, []))
+        JR.lset(f, :yRect, JR.call(JR.get(this, :startPoint), :jm_getY, []))
+        if (l_yDiff < 0) do
+            JR.lset(f, :yRect, JR.call(JR.get(this, :endPoint), :jm_getY, []))
+        end
+        throw({:jreturn, JR.lget(f, :yRect)})
+    end)
+  end
 
-removePoint(This) ->
-        undefined.
 
-addPoint(This, Point) ->
-        ok.
+  def jm_paint(this, p_g, p_canvasAngle, p_dimension, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_g, :jm_setColor, [JR.get(this, :rectColor)])
+        l_xRect = JR.call(this, :jm_getXRect, [])
+        l_width = JR.jabs(JR.int32(JR.call(JR.get(this, :endPoint), :jm_getX, []) - JR.call(JR.get(this, :startPoint), :jm_getX, [])))
+        l_yRect = JR.call(this, :jm_getYRect, [])
+        l_height = JR.jabs(JR.int32(JR.call(JR.get(this, :endPoint), :jm_getY, []) - JR.call(JR.get(this, :startPoint), :jm_getY, [])))
+        JR.call(p_g, :jm_drawRect, [l_xRect, l_yRect, l_width, l_height])
+    end)
+  end
 
-getName(This) ->
-        get({'SelectionTool', 'NAME'}).
 
-getStaticName() ->
-        get({'SelectionTool', 'NAME'}).
+  def jm_toDom(this, p_canvasDom) do
+    _ = this
+    nil
+  end
 
-mouseClicked(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        ok.
 
-mouseMoved(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        ok.
+  def jm_removePoint(this) do
+    _ = this
+    nil
+  end
 
-mouseEntered(This, MouseEvent) ->
-        ok.
 
-mouseExited(This, MouseEvent) ->
-        ok.
+  def jm_addPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-mousePressed(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({'MouseStrings':getInstance(), 'MOUSE_PRESSED'})),
-        put({This, startPoint}, (fun(Target_N69450) -> (get({Target_N69450, '$class'})):createXY(Target_N69450, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
-        put({This, endPoint}, get({This, startPoint})).
 
-mouseReleased(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({'MouseStrings':getInstance(), 'MOUSE_RELEASED'})),
-        put({This, endPoint}, (fun(Target_N69727) -> (get({Target_N69727, '$class'})):createXY(Target_N69727, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())),
-        put({This, active}, false),
-        (get({This, '$class'})):makeSelection(This).
+  def jm_getName(this) do
+    _ = this
+    SelectionTool.jstatic_NAME()
+  end
 
-mouseDragged(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        put({This, endPoint}, (fun(Target_N69940) -> (get({Target_N69940, '$class'})):createXY(Target_N69940, (get({MouseEvent, '$class'})):getX(MouseEvent), (get({MouseEvent, '$class'})):getY(MouseEvent)) end)('PointFactory':getInstance())).
 
-keyPressed(This, KeyEvent) ->
-        case ((get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= get({KeyEvent, 'VK_CONTROL'})) of
-            true ->
-            put({This, controlIdDown}, true);
-            false -> ok
-        end.
+  def jm_getStaticName() do
+    SelectionTool.jstatic_NAME()
+  end
 
-keyReleased(This, KeyEvent) ->
-        case ((get({KeyEvent, '$class'})):getKeyCode(KeyEvent) =:= get({KeyEvent, 'VK_CONTROL'})) of
-            true ->
-            put({This, controlIdDown}, false);
-            false -> ok
-        end.
 
-keyTyped(This, KeyEvent) ->
-        ok.
+  def jm_mouseClicked(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-% throws Exception
-duplicate(This) ->
-        undefined.
+
+  def jm_mouseMoved(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseEntered(this, p_mouseEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseExited(this, p_mouseEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mousePressed(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(MouseStrings.jm_getInstance(), :MOUSE_PRESSED)])
+        JR.rput(this, :startPoint, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(p_mouseEvent, :jm_getX, []), JR.call(p_mouseEvent, :jm_getY, [])]))
+        JR.rput(this, :endPoint, JR.get(this, :startPoint))
+    end)
+  end
+
+
+  def jm_mouseReleased(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(MouseStrings.jm_getInstance(), :MOUSE_RELEASED)])
+        JR.rput(this, :endPoint, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(p_mouseEvent, :jm_getX, []), JR.call(p_mouseEvent, :jm_getY, [])]))
+        JR.put(this, :active, false)
+        __MODULE__.jm_makeSelection(this)
+    end)
+  end
+
+
+  def jm_mouseDragged(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :endPoint, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(p_mouseEvent, :jm_getX, []), JR.call(p_mouseEvent, :jm_getY, [])]))
+    end)
+  end
+
+
+  def jm_keyPressed(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(p_keyEvent, :jm_getKeyCode, []) == JR.get(p_keyEvent, :VK_CONTROL)) do
+            JR.put(this, :controlIdDown, true)
+        end
+    end)
+  end
+
+
+  def jm_keyReleased(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(p_keyEvent, :jm_getKeyCode, []) == JR.get(p_keyEvent, :VK_CONTROL)) do
+            JR.put(this, :controlIdDown, false)
+        end
+    end)
+  end
+
+
+  def jm_keyTyped(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_duplicate(this) do
+    _ = this
+    nil
+  end
+end
+
 

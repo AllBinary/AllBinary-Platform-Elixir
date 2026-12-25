@@ -16,6 +16,7 @@
 defmodule GameInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -39,8 +40,8 @@ defmodule GameInput do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
@@ -60,8 +61,8 @@ defmodule GameInput do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameKeyEventList, p_gameKeyEventList)
-        JR.put(this, :removalGameKeyEventList, p_removalGameKeyEventList)
+        JR.rput(this, :gameKeyEventList, p_gameKeyEventList)
+        JR.rput(this, :removalGameKeyEventList, p_removalGameKeyEventList)
         JR.put(this, :isRemoveDuplicateKeyPresses, JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :REMOVE_DUPLICATE_KEY_PRESSES)]))
     end)
   end
@@ -115,7 +116,7 @@ defmodule GameInput do
         l_list = JR.get(this, :gameKeyEventList)
         JR.lset(f, :gameKeyEvent, nil)
         JR.lset(f, :index, JR.call(l_list, :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
             if (JR.call(JR.lget(f, :gameKeyEvent), :jm_getSourceId, []) != 1) do
                 JR.call(l_list, :jm_removeAt, [JR.lget(f, :index)])
@@ -133,19 +134,19 @@ defmodule GameInput do
         l_removeList = JR.get(this, :removalGameKeyEventList)
         l_list = JR.get(this, :gameKeyEventList)
         l_size = JR.call(l_removeList, :jm_size, [])
-        (jloop_n67048 = fn jloop_n67048, l_index ->
+        (jloop_n69410 = fn jloop_n69410, l_index ->
           if (l_index < l_size) do
             l_anyType = JR.aget(JR.get(l_removeList, :objectArray), l_index)
             JR.lset(f, :index2, JR.call(l_list, :jm_size, []))
-            JR.jfor(fn -> (JR.lpreinc(f, :index2, -1) >= 0) end, fn -> nil end, fn ->
+            JR.jfor(fn -> (JR.lpreinc(f, :index2, -1, :int32) >= 0) end, fn -> nil end, fn ->
                 if (JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index2)) == l_anyType) do
                     JR.call(l_list, :jm_removeAt, [JR.lget(f, :index2)])
                 end
             end)
-            jloop_n67048.(jloop_n67048, JR.int32(l_index + 1))
+            jloop_n69410.(jloop_n69410, JR.int32(l_index + 1))
           end
         end
-        jloop_n67048.(jloop_n67048, 0))
+        jloop_n69410.(jloop_n69410, 0))
         JR.call(l_removeList, :jm_clear, [])
     end)
   end

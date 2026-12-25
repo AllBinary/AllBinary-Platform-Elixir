@@ -14,15 +14,28 @@
 # package org.allbinary.input.gyro
 
 defmodule OrientationToGameKeyEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setAllBinaryGyroSensor), do: AllBinaryOrientationSensor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :allBinaryGyroSensor, nil)
+    JR.put(this, :MIN, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :allBinaryGyroSensor, nil)
-    JR.put(this, :MIN, 0)
-        JR.put(this, :allBinaryGyroSensor, nil)
+        
         JR.put(this, :MIN, 15)
     nil
   end
@@ -41,7 +54,7 @@ defmodule OrientationToGameKeyEvent do
       JObject.jinit(this)
       jinitfields(this)
         if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(SensorFeatureFactory.jm_getInstance(), :NO_ORIENTATION)]) do
-            JR.put(this, :allBinaryGyroSensor, NoGyroSensor.jnew())
+            JR.rput(this, :allBinaryGyroSensor, NoGyroSensor.jnew())
         else
             throw({:jexception, JR.exception("Exception", "Not Such Feature")})
         end
@@ -52,29 +65,22 @@ defmodule OrientationToGameKeyEvent do
   def jm_setAllBinaryGyroSensor(this, p_allBinaryGyroSensor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGyroSensor, p_allBinaryGyroSensor)
-        JR.put(this, :allBinaryGyroSensor, JR.lget(f, :allBinaryGyroSensor))
+      _ = nil
+        JR.rput(this, :allBinaryGyroSensor, p_allBinaryGyroSensor)
     end)
   end
 
 
   def jm_getAllBinaryGyroSensor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :allBinaryGyroSensor)})
-    end)
+    _ = this
+    JR.get(this, :allBinaryGyroSensor)
   end
 
 
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -83,12 +89,7 @@ defmodule OrientationToGameKeyEvent do
   def jm_updateGameKeyEvents(this, p_orientation, p_yaw, p_pitch, p_roll) when is_integer(p_yaw) and is_integer(p_pitch) and is_integer(p_roll) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :orientation, p_orientation)
-      JR.lset(f, :yaw, p_yaw)
-      JR.lset(f, :pitch, p_pitch)
-      JR.lset(f, :roll, p_roll)
+      _ = nil
         nil
     end)
   end

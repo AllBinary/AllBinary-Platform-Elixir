@@ -16,6 +16,7 @@
 defmodule TileMapPlacementVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -49,10 +50,7 @@ defmodule TileMapPlacementVisitor do
   def jm_visit(this, p_lastMap, p_mapData) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lastMap, p_lastMap)
-      JR.lset(f, :mapData, p_mapData)
+      _ = nil
         nil
     end)
   end

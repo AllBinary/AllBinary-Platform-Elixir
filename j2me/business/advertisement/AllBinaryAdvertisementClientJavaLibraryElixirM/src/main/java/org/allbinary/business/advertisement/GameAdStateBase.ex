@@ -16,6 +16,7 @@
 defmodule GameAdStateBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -37,7 +38,7 @@ defmodule GameAdStateBase do
     _ = f
     _ = this
         
-        JR.put(this, :advertisementsP, Advertisements.jnew())
+        JR.rput(this, :advertisementsP, Advertisements.jnew())
         
     nil
   end
@@ -55,7 +56,7 @@ defmodule GameAdStateBase do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :adConfigurationP, p_adConfiguration)
+        JR.rput(this, :adConfigurationP, p_adConfiguration)
     end)
   end
 

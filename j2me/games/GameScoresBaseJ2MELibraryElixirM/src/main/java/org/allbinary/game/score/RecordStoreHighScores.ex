@@ -16,6 +16,7 @@
 defmodule RecordStoreHighScores do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HighScores
   def jstatic_method?(:jm_getInstance, 6), do: true
   def jstatic_method?(_, _), do: false
@@ -25,8 +26,18 @@ defmodule RecordStoreHighScores do
   def jparam_type(:jm_isBestScore), do: HighScore
   def jparam_type(_), do: nil
 
-def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []) end)
+def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> nil end)
   def jstatic_set_hashTable(value), do: JR.static_put(__MODULE__, :hashTable, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :hashTable, fn -> jstatic_set_hashTable(JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -46,11 +57,11 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :RECORD_ID, "_HS")
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :RECORD_ID, "_HS")
         JR.put(this, :MAXHIGHSCORES, 100)
         
         
@@ -71,9 +82,9 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
       _ = f
         HighScores.jinit(this, p_name, p_heading, p_columnTwoHeading)
         RecordStoreHighScores.jinitfields(this)
-        JR.put(this, :abeClientInformation, p_abeClientInformation)
-        JR.put(this, :gameInfo, p_gameInfo)
-        JR.put(this, :recordComparatorInterface, p_recordComparatorInterface)
+        JR.rput(this, :abeClientInformation, p_abeClientInformation)
+        JR.rput(this, :gameInfo, p_gameInfo)
+        JR.rput(this, :recordComparatorInterface, p_recordComparatorInterface)
         __MODULE__.jm_load(this)
     end)
   end
@@ -81,6 +92,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
 
   def jm_getInstance(p_abeClientInformation, p_gameInfo, p_highScoreName, p_heading, p_columnTwoHeading, p_recordComparatorInterface) when (is_binary(p_highScoreName) or is_nil(p_highScoreName)) and (is_binary(p_heading) or is_nil(p_heading)) and (is_binary(p_columnTwoHeading) or is_nil(p_columnTwoHeading)) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_highScoresCanBeNull = JR.call(RecordStoreHighScores.jstatic_hashTable(), :jm_get, [p_highScoreName])
         if (l_highScoresCanBeNull == nil) do
@@ -118,9 +130,20 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
             l_recordId = JR.call(JR.lget(f, :recordStore), :jm_addRecord, [l_highScoreBytes, 0, JR.alength(l_highScoreBytes)])
             __MODULE__.jm_load(this)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD), JR.lget(f, :e)])
+                    JR.exception_is(jexception, "IOException", J.IOException) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD), JR.lget(f, :e)])
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         after
             try do
                 if (JR.lget(f, :recordStore) != nil) do
@@ -128,9 +151,14 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
                     JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
     end)
@@ -170,9 +198,17 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
                 JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [JR.call(JR.lget(f, :bestHighScore), :jm_getId, [])])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "removeLowestHighScore", JR.lget(f, :e)])
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "removeLowestHighScore", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         after
             try do
                 if (JR.lget(f, :recordStore) != nil) do
@@ -180,9 +216,14 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
                     JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "removeLowestHighScore", JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
     end)
@@ -216,7 +257,7 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
                         l_size = JR.call(l_list, :jm_size, [])
                         JR.lset(f, :lastIndex, l_size)
                         JR.lset(f, :index, 0)
-                        JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                        JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
                             l_highScore = JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index))
                             if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(l_newHighScore, :jm_getAsBytes, []), JR.call(l_highScore, :jm_getAsBytes, [])]) == RecordComparator.jstatic_PRECEDES()) do
                                 JR.lset(f, :lastIndex, JR.lget(f, :index))
@@ -225,17 +266,36 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
                         end)
                         JR.call(l_list, :jm_addAt, [JR.lget(f, :lastIndex), l_newHighScore])
                     catch
-                        {:jexception, jexception} ->
-                            JR.lset(f, :e, jexception)
+                        jkind, jreason ->
+                            jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                            cond do
+                                JR.exception_is(jexception, "EOFException", J.EOFException) ->
+                                    JR.lset(f, :e, jexception)
                         JR.call(JR.get(this, :logUtil), :jm_put, ["EOF", this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
                         throw({:jexception, JR.lget(f, :e)})
+                                true -> throw({:jexception, jexception})
+                            end
                     end
                 end
             end)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "RecordStoreNotFoundException", RecordStoreNotFoundException) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["No High Scores", this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
+                    JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :UNKNOWN), this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
+                    JR.exception_is(jexception, "IOException", J.IOException) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :UNKNOWN), this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :UNKNOWN), this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         after
             try do
                 if (JR.lget(f, :recordStore) != nil) do
@@ -243,9 +303,14 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
                     JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
     end)
@@ -278,25 +343,30 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
             else
                 l_list = JR.call(this, :jm_getList, [])
                 l_size = JR.call(l_list, :jm_size, [])
-                (jloop_n72731 = fn jloop_n72731, l_index ->
+                (jloop_n79313 = fn jloop_n79313, l_index ->
                   if (l_index < l_size) do
                     l_highScore = JR.aget(JR.get(l_list, :objectArray), l_index)
                     if (JR.call(JR.get(this, :recordComparatorInterface), :jm_compare, [JR.call(p_newHighScore, :jm_getAsBytes, []), JR.call(l_highScore, :jm_getAsBytes, [])]) == RecordComparator.jstatic_FOLLOWS()) do
                         JR.call(JR.get(this, :logUtil), :jm_putF, ["Obtained a High Score", this, "isBestScore"])
                         throw({:jreturn, true})
                     end
-                    jloop_n72731.(jloop_n72731, JR.int32(l_index + 1))
+                    jloop_n79313.(jloop_n79313, JR.int32(l_index + 1))
                   end
                 end
-                jloop_n72731.(jloop_n72731, 0))
+                jloop_n79313.(jloop_n79313, 0))
             end
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Not a High Score", this, "isBestScore"])
             throw({:jreturn, false})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD), JR.lget(f, :e)])
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -310,15 +380,15 @@ def jstatic_hashTable(), do: JR.static_get(__MODULE__, :hashTable, fn -> JR.call
         JR.call(l_stringBuffer, :jm_append, [JR.scall(HighScores, :jm_toString, [this])])
         l_list = JR.call(this, :jm_getList, [])
         l_size = JR.call(l_list, :jm_size, [])
-        (jloop_n73482 = fn jloop_n73482, l_index ->
+        (jloop_n80064 = fn jloop_n80064, l_index ->
           if (l_index < l_size) do
             l_highScore = JR.aget(JR.get(l_list, :objectArray), l_index)
             JR.call(l_stringBuffer, :jm_append, [JR.call(l_highScore, :jm_getScoreString, [])])
             JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)])
-            jloop_n73482.(jloop_n73482, JR.int32(l_index + 1))
+            jloop_n80064.(jloop_n80064, JR.int32(l_index + 1))
           end
         end
-        jloop_n73482.(jloop_n73482, 0))
+        jloop_n80064.(jloop_n80064, 0))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

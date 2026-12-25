@@ -16,6 +16,7 @@
 defmodule SimplePathFinderGraphVisitorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PathFinderGraphVisitorFactoryBase
   def jstatic_method?(_, _), do: false
 
@@ -52,26 +53,18 @@ defmodule SimplePathFinderGraphVisitorFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :edgeMinimum, p_edgeMinimum)
-      JR.lset(f, :minPathWeight, p_minPathWeight)
-      JR.lset(f, :maxPathWeight, p_maxPathWeight)
       PathFinderGraphVisitorFactoryBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :edgeMinimum, JR.lget(f, :edgeMinimum))
-        JR.put(this, :minPathWeight, JR.lget(f, :minPathWeight))
-        JR.put(this, :maxPathWeight, JR.lget(f, :maxPathWeight))
+        JR.put(this, :edgeMinimum, p_edgeMinimum)
+        JR.put(this, :minPathWeight, p_minPathWeight)
+        JR.put(this, :maxPathWeight, p_maxPathWeight)
     end)
   end
 
 
   def jm_getInstance(this, p_geographicMapInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-        throw({:jreturn, BasePathFinderGraphVisitor.jnew(JR.lget(f, :geographicMapInterface), JR.get(this, :edgeMinimum), JR.get(this, :minPathWeight), JR.get(this, :maxPathWeight))})
-    end)
+    _ = this
+    BasePathFinderGraphVisitor.jnew(p_geographicMapInterface, JR.get(this, :edgeMinimum), JR.get(this, :minPathWeight), JR.get(this, :maxPathWeight))
   end
 end
 

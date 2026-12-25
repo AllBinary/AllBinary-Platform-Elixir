@@ -16,6 +16,7 @@
 defmodule HealthIncludingLifeBar do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [HealthListenerInterface]
   def jstatic_method?(:jm_createHealthIncludingLifeBar, 5), do: true
@@ -66,10 +67,10 @@ defmodule HealthIncludingLifeBar do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :allbinaryLayer, p_layerInterface)
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :life, p_life)
-        JR.put(this, :healthInterface, p_healthInterface)
+        JR.rput(this, :allbinaryLayer, p_layerInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :life, p_life)
+        JR.rput(this, :healthInterface, p_healthInterface)
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
         JR.call(this, :jm_onHealthChange, [])
     end)
@@ -80,7 +81,7 @@ defmodule HealthIncludingLifeBar do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :animationInterface), :jm_onHealthChange, [JR.divide((((JR.add(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []), ((JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) * JR.call(JR.get(this, :life), :jm_get, []))))) * JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))), (JR.add(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), ((JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) * JR.call(JR.get(this, :life), :jm_getStartLives, []))))))])
+        JR.call(JR.get(this, :animationInterface), :jm_onHealthChange, [JR.idiv((JR.int32((JR.int32(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []) + (JR.int32(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) * JR.int32(JR.call(JR.get(this, :life), :jm_get, [])))))) * JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))), (JR.int32(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) + (JR.int32(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []) * JR.int32(JR.call(JR.get(this, :life), :jm_getStartLives, [])))))))])
     end)
   end
 

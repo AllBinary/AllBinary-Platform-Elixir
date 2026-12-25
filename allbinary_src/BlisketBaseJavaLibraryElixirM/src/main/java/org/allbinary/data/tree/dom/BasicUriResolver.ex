@@ -1,92 +1,138 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.dom
-% import javax.xml.transform.Source
-% import javax.xml.transform.TransformerException
-% import javax.xml.transform.URIResolver
-% import javax.xml.transform.stream.StreamSource
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.crypt.file.CryptFileReader
-% import org.allbinary.logic.io.path.AbFilePath
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
--module('BasicUriResolver').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements URIResolver
+defmodule BasicUriResolver do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, uriResolverStrings}, 'URIResolverStrings':getInstance()),
-    put({This, extension}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [URIResolver]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Extension) when (is_list(Extension) orelse Extension =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Extension),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :uriResolverStrings, nil)
+    JR.put(this, :extension, nil)
+    nil
+  end
 
-'$init'(This, Extension) when (is_list(Extension) orelse Extension =:= undefined) ->
-    init_fields(This),
-        put({This, extension}, Extension).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :uriResolverStrings, URIResolverStrings.jm_getInstance())
+        
+    nil
+  end
 
-getExtension(This) ->
-        get({This, extension}).
 
-% throws TransformerException
-resolve(This, Href, Base) when (is_list(Href) orelse Href =:= undefined), (is_list(Base) orelse Base =:= undefined) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BasicUriResolver', 'URLGLOBALS'}), '$class'})):getMainPath(get({'BasicUriResolver', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BasicUriResolver', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'BasicUriResolver', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Href),
-            AbPath = 'AbFilePath':new((get({StringBuffer, '$class'})):toString(StringBuffer)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XMLLOGGING'})) of
-                true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'ATTEMPT'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Href),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'BASE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Base),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'NEW_PATH'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({AbPath, '$class'})):toString(AbPath)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'NOTE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BasicUriResolver', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'BasicUriResolver', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'URL_GLOBAL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'REQUIRED_EXTENSION'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, extension})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, uriResolverStrings}), 'RESOLVE'}));
-                false -> ok
-            end,
-            'StreamSource':new((fun(Target_N67214) -> (get({Target_N67214, '$class'})):getInputStream(Target_N67214, AbPath) end)('CryptFileReader':new(get({'TransformInfoTemplateData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoTemplateData':getInstance(), 'ENCRYPTED_EXTENSION'}))))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jnew(p_extension) when (is_binary(p_extension) or is_nil(p_extension)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_extension)
+    this
+  end
 
-toString(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'BasicUriResolver', 'URLGLOBALS'}), '$class'})):getMainPath(get({'BasicUriResolver', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'BasicUriResolver', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'BasicUriResolver', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, uriResolverStrings}), 'IMPORT_URL'})),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "BasicUriResolver - Does not work without webapp path should be changed"
-        end.
+  def jinit(this, p_extension) when (is_binary(p_extension) or is_nil(p_extension)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :extension, p_extension)
+    end)
+  end
+
+
+  def jm_getExtension(this) do
+    _ = this
+    JR.get(this, :extension)
+  end
+
+
+  def jm_resolve(this, p_href, p_base) when (is_binary(p_href) or is_nil(p_href)) and (is_binary(p_base) or is_nil(p_base)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+            JR.call(l_stringBuffer, :jm_append, [p_href])
+            l_abPath = AbFilePath.jnew(JR.call(l_stringBuffer, :jm_toString, []))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XMLLOGGING)]) do
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :ATTEMPT)])
+                JR.call(l_stringBuffer, :jm_append, [p_href])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :BASE)])
+                JR.call(l_stringBuffer, :jm_append, [p_base])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :NEW_PATH)])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_abPath, :jm_toString, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :NOTE)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :URL_GLOBAL)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :REQUIRED_EXTENSION)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :extension)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :uriResolverStrings), :RESOLVE)])
+            end
+            throw({:jreturn, StreamSource.jnew(JR.call(CryptFileReader.jnew(JR.get(TransformInfoTemplateData.jm_getInstance(), :UNCRYPTED_EXTENSION), JR.get(TransformInfoTemplateData.jm_getInstance(), :ENCRYPTED_EXTENSION)), :jm_getInputStream, [l_abPath]))})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "TransformerException", TransformerException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, TransformerException.jnew(JR.lget(f, :e))})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :uriResolverStrings), :IMPORT_URL)])
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, "BasicUriResolver - Does not work without webapp path should be changed"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

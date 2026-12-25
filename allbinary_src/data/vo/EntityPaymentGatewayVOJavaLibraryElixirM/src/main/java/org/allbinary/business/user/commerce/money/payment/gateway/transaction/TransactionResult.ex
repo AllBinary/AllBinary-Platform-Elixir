@@ -1,179 +1,338 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway.transaction
-% import java.util.HashMap
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.tokens.Tokenizer
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
--module('TransactionResult').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransactionResultInterface
+defmodule TransactionResult do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, keyValuePairs}, undefined),
-    put({This, result}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TransactionResultInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Result) when (is_list(Result) orelse Result =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Result),
-    This;
-new(KeyValuePairs) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, KeyValuePairs),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :keyValuePairs, nil)
+    JR.put(this, :result, nil)
+    nil
+  end
 
-'$init'(This, Result) when (is_list(Result) orelse Result =:= undefined) ->
-    init_fields(This),
-        try
-            put({This, result}, Result),
-            Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'AMPERSAND'})),
-            Tokens = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, Result, 'BasicArrayListD':new()),
-            Tokenizer2 = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'EQUALS'})),
-            Hashtable = (get({Tokenizer2, '$class'})):getTokens(Tokenizer2, Tokens),
-            (get({get({This, keyValuePairs}), '$class'})):putAll(get({This, keyValuePairs}), Hashtable)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            ExceptionMessage = "TransactionResult Constructor Failed",
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), ExceptionMessage, This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
-        end;
-'$init'(This, KeyValuePairs) ->
-    init_fields(This),
-        put({local, keyValuePairs}, KeyValuePairs),
-        put({local, keyValuePairs}, get({local, keyValuePairs})),
-        put({This, result}, "Needs to have the hashmap converted to string for other constructor").
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-toString(This) ->
-        get({This, result}).
+  def jnew(p_result) when (is_binary(p_result) or is_nil(p_result)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_result)
+    this
+  end
 
-toHashMap(This) ->
-        get({This, keyValuePairs}).
+  def jnew(p_keyValuePairs) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_keyValuePairs)
+    this
+  end
 
-getAllPossibleKeys(This) ->
-        PaymentTransactionKeysFactory = 'PaymentTransactionKeysFactory':getInstance(),
-        VerisignResponseKeys = 'BasicArrayListD':new(),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'RESULT'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'RESULT'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'PNREF'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'PNREF'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'RESPMSG'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'RESPMSG'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'AUTHCODE'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'AUTHCODE'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'AVSADDR'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'AVSADDR'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'AVSZIP'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'AVSZIP'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'ORIGRESULT'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'ORIGRESULT'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'STATUS'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'STATUS'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'FRAUDCODE'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'FRAUDCODE'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'FRAUDMSG'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'FRAUDMSG'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'ERRCODE'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'ERRCODE'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'SCORE'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'SCORE'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'REASON1'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'REASON1'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'REASON2'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'REASON2'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'REASON3'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'REASON3'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION1'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION1'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION2'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION2'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION3'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION3'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION4'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION4'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION5'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION5'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION6'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION6'}))),
-        (get({VerisignResponseKeys, '$class'})):add(VerisignResponseKeys, (get({get({PaymentTransactionKeysFactory, 'EXCEPTION7'}), '$class'})):toString(get({PaymentTransactionKeysFactory, 'EXCEPTION7'}))),
-        VerisignResponseKeys.
+  def jinit(this, p_result) when (is_binary(p_result) or is_nil(p_result)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.rput(this, :result, p_result)
+            l_tokenizer = Tokenizer.jnew(JR.get(CommonSeps.jm_getInstance(), :AMPERSAND))
+            l_tokens = JR.call(l_tokenizer, :jm_getTokensFromString, [p_result, BasicArrayListD.jnew()])
+            l_tokenizer2 = Tokenizer.jnew(JR.get(CommonSeps.jm_getInstance(), :EQUALS))
+            l_hashtable = JR.call(l_tokenizer2, :jm_getTokens, [l_tokens])
+            JR.call(JR.get(this, :keyValuePairs), :jm_putAll, [l_hashtable])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_exceptionMessage = "TransactionResult Constructor Failed"
+            JR.call(JR.get(this, :logUtil), :jm_putF, [l_exceptionMessage, this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getValues(This) ->
-        KeyVector = (get({This, '$class'})):getAllPossibleKeys(This),
-        ValueVector = 'BasicArrayListD':new(),
-        Size = (get({KeyVector, '$class'})):size(KeyVector),
-        lists:foreach(fun(I) ->
-            Key = (get({KeyVector, '$class'})):get(KeyVector, I),
-            case (get({get({This, keyValuePairs}), '$class'})):containsKey(get({This, keyValuePairs}), Key) of
-                true ->
-                (get({ValueVector, '$class'})):add(ValueVector, (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), Key));
-                false ->
-                StringUtil = 'StringUtil':getInstance(),
-                (get({ValueVector, '$class'})):add(ValueVector, get({StringUtil, 'EMPTY_STRING'}))
+  def jinit(this, p_keyValuePairs) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :keyValuePairs, p_keyValuePairs)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :keyValuePairs, JR.lget(f, :keyValuePairs))
+        JR.rput(this, :result, "Needs to have the hashmap converted to string for other constructor")
+    end)
+  end
+  def jctors_1(), do: [{:jctor_N70928, [String]}, {:jctor_N71451, [J.HashMap]}]
+
+
+  def jctor_N70928(this, p_result) when (is_binary(p_result) or is_nil(p_result)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.rput(this, :result, p_result)
+            l_tokenizer = Tokenizer.jnew(JR.get(CommonSeps.jm_getInstance(), :AMPERSAND))
+            l_tokens = JR.call(l_tokenizer, :jm_getTokensFromString, [p_result, BasicArrayListD.jnew()])
+            l_tokenizer2 = Tokenizer.jnew(JR.get(CommonSeps.jm_getInstance(), :EQUALS))
+            l_hashtable = JR.call(l_tokenizer2, :jm_getTokens, [l_tokens])
+            JR.call(JR.get(this, :keyValuePairs), :jm_putAll, [l_hashtable])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_exceptionMessage = "TransactionResult Constructor Failed"
+            JR.call(JR.get(this, :logUtil), :jm_putF, [l_exceptionMessage, this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jctor_N71451(this, p_keyValuePairs) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :keyValuePairs, p_keyValuePairs)
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.lset(f, :keyValuePairs, JR.lget(f, :keyValuePairs))
+        JR.rput(this, :result, "Needs to have the hashmap converted to string for other constructor")
+    end)
+  end
+
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.get(this, :result)
+  end
+
+
+  def jm_toHashMap(this) do
+    _ = this
+    JR.get(this, :keyValuePairs)
+  end
+
+
+  def jm_getAllPossibleKeys(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_paymentTransactionKeysFactory = PaymentTransactionKeysFactory.jm_getInstance()
+        l_verisignResponseKeys = BasicArrayListD.jnew()
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :RESULT), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :PNREF), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :RESPMSG), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :AUTHCODE), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :AVSADDR), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :AVSZIP), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :ORIGRESULT), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :STATUS), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :FRAUDCODE), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :FRAUDMSG), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :ERRCODE), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :SCORE), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :REASON1), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :REASON2), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :REASON3), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION1), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION2), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION3), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION4), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION5), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION6), :jm_toString, [])])
+        JR.call(l_verisignResponseKeys, :jm_add, [JR.call(JR.get(l_paymentTransactionKeysFactory, :EXCEPTION7), :jm_toString, [])])
+        throw({:jreturn, l_verisignResponseKeys})
+    end)
+  end
+
+
+  def jm_getValues(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_keyVector = __MODULE__.jm_getAllPossibleKeys(this)
+        l_valueVector = BasicArrayListD.jnew()
+        l_size = JR.call(l_keyVector, :jm_size, [])
+        (jloop_n72914 = fn jloop_n72914, l_i ->
+          if (l_i < l_size) do
+            l_key = JR.call(l_keyVector, :jm_get, [l_i])
+            if JR.call(JR.get(this, :keyValuePairs), :jm_containsKey, [l_key]) do
+                JR.call(l_valueVector, :jm_add, [JR.call(JR.get(this, :keyValuePairs), :jm_get, [l_key])])
+            else
+                l_stringUtil = StringUtil.jm_getInstance()
+                JR.call(l_valueVector, :jm_add, [JR.get(l_stringUtil, :EMPTY_STRING)])
             end
-        end, lists:seq(0, Size - 1)),
-        ValueVector.
+            jloop_n72914.(jloop_n72914, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n72914.(jloop_n72914, 0))
+        throw({:jreturn, l_valueVector})
+    end)
+  end
 
-getPnRef(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N68408) -> (get({Target_N68408, '$class'})):toString(Target_N68408) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'PNREF'}))).
 
-getRespMsg(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N68508) -> (get({Target_N68508, '$class'})):toString(Target_N68508) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'RESPMSG'}))).
+  def jm_getPnRef(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :PNREF), :jm_toString, [])])
+  end
 
-getResult(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N68608) -> (get({Target_N68608, '$class'})):toString(Target_N68608) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'RESULT'}))).
 
-getScore(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N68708) -> (get({Target_N68708, '$class'})):toString(Target_N68708) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'SCORE'}))).
+  def jm_getRespMsg(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :RESPMSG), :jm_toString, [])])
+  end
 
-getStatus(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N68808) -> (get({Target_N68808, '$class'})):toString(Target_N68808) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'STATUS'}))).
 
-getFraudCode(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N68908) -> (get({Target_N68908, '$class'})):toString(Target_N68908) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'FRAUDCODE'}))).
+  def jm_getResult(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :RESULT), :jm_toString, [])])
+  end
 
-getFraudMsg(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69008) -> (get({Target_N69008, '$class'})):toString(Target_N69008) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'FRAUDMSG'}))).
 
-getOrigResult(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69108) -> (get({Target_N69108, '$class'})):toString(Target_N69108) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'ORIGRESULT'}))).
+  def jm_getScore(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :SCORE), :jm_toString, [])])
+  end
 
-getAvsAddr(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69208) -> (get({Target_N69208, '$class'})):toString(Target_N69208) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'AVSADDR'}))).
 
-getAvsZip(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69308) -> (get({Target_N69308, '$class'})):toString(Target_N69308) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'AVSZIP'}))).
+  def jm_getStatus(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :STATUS), :jm_toString, [])])
+  end
 
-getErrCode(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69408) -> (get({Target_N69408, '$class'})):toString(Target_N69408) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'ERRCODE'}))).
 
-getException1(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69508) -> (get({Target_N69508, '$class'})):toString(Target_N69508) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION1'}))).
+  def jm_getFraudCode(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :FRAUDCODE), :jm_toString, [])])
+  end
 
-getException2(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69608) -> (get({Target_N69608, '$class'})):toString(Target_N69608) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION2'}))).
 
-getException3(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69708) -> (get({Target_N69708, '$class'})):toString(Target_N69708) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION3'}))).
+  def jm_getFraudMsg(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :FRAUDMSG), :jm_toString, [])])
+  end
 
-getException4(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69808) -> (get({Target_N69808, '$class'})):toString(Target_N69808) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION4'}))).
 
-getException5(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N69908) -> (get({Target_N69908, '$class'})):toString(Target_N69908) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION5'}))).
+  def jm_getOrigResult(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :ORIGRESULT), :jm_toString, [])])
+  end
 
-getException6(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N70008) -> (get({Target_N70008, '$class'})):toString(Target_N70008) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION6'}))).
 
-getException7(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N70108) -> (get({Target_N70108, '$class'})):toString(Target_N70108) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'EXCEPTION7'}))).
+  def jm_getAvsAddr(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :AVSADDR), :jm_toString, [])])
+  end
 
-getReason1(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N70208) -> (get({Target_N70208, '$class'})):toString(Target_N70208) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'REASON1'}))).
 
-getReason2(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N70308) -> (get({Target_N70308, '$class'})):toString(Target_N70308) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'REASON2'}))).
+  def jm_getAvsZip(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :AVSZIP), :jm_toString, [])])
+  end
 
-getReason3(This) ->
-        (get({get({This, keyValuePairs}), '$class'})):get(get({This, keyValuePairs}), (fun(Target_N70408) -> (get({Target_N70408, '$class'})):toString(Target_N70408) end)(get({'PaymentTransactionKeysFactory':getInstance(), 'REASON3'}))).
+
+  def jm_getErrCode(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :ERRCODE), :jm_toString, [])])
+  end
+
+
+  def jm_getException1(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION1), :jm_toString, [])])
+  end
+
+
+  def jm_getException2(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION2), :jm_toString, [])])
+  end
+
+
+  def jm_getException3(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION3), :jm_toString, [])])
+  end
+
+
+  def jm_getException4(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION4), :jm_toString, [])])
+  end
+
+
+  def jm_getException5(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION5), :jm_toString, [])])
+  end
+
+
+  def jm_getException6(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION6), :jm_toString, [])])
+  end
+
+
+  def jm_getException7(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :EXCEPTION7), :jm_toString, [])])
+  end
+
+
+  def jm_getReason1(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :REASON1), :jm_toString, [])])
+  end
+
+
+  def jm_getReason2(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :REASON2), :jm_toString, [])])
+  end
+
+
+  def jm_getReason3(this) do
+    _ = this
+    JR.call(JR.get(this, :keyValuePairs), :jm_get, [JR.call(JR.get(PaymentTransactionKeysFactory.jm_getInstance(), :REASON3), :jm_toString, [])])
+  end
+end
+
 

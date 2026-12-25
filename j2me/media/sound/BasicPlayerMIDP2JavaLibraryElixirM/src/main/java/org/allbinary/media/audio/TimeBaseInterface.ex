@@ -14,7 +14,15 @@
 # package org.allbinary.media.audio
 
 defmodule TimeBaseInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTimeBase), do: TimeBase
+  def jparam_type(_), do: nil
+
 
 
   def jm_getTimeBase(this) do
@@ -32,7 +40,6 @@ defmodule TimeBaseInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :timeBase, p_timeBase)
       throw({:jexception, JR.exception("AbstractMethodError", "setTimeBase")})
     end)
   end

@@ -14,9 +14,32 @@
 # package org.allbinary.platform.graphics
 
 defmodule PlatformBitmapBaseFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_PLATFORM_BITMAP_BASE_FACTORY, fn -> PlatformBitmapBaseFactory.jnew() end)
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_createBitmap), do: MidpImage
+  def jparam_type(_), do: nil
+
+def jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_PLATFORM_BITMAP_BASE_FACTORY, fn -> nil end)
   def jstatic_set_NULL_PLATFORM_BITMAP_BASE_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_PLATFORM_BITMAP_BASE_FACTORY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_PLATFORM_BITMAP_BASE_FACTORY, fn -> jstatic_set_NULL_PLATFORM_BITMAP_BASE_FACTORY(PlatformBitmapBaseFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,13 +61,8 @@ def jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), do: JR.static_get(__MODULE__, :
 
 
   def jm_createBitmap(this, p_image) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-        throw({:jreturn, PlatformBitmapBase.jstatic_NULL_PLATFORM_BITMAP_BASE()})
-    end)
+    _ = this
+    PlatformBitmapBase.jstatic_NULL_PLATFORM_BITMAP_BASE()
   end
 end
 

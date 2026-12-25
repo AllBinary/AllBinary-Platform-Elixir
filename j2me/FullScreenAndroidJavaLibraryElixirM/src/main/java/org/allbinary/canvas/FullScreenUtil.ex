@@ -1,54 +1,101 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.canvas
-% import javax.microedition.lcdui.Canvas
-% import javax.microedition.lcdui.CommandListener
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.canvas
 
--module('FullScreenUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule FullScreenUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'FullScreenUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_init), do: MidpCanvas
+  def jparam_type(:jm_isScreenChangeCanvas), do: MidpCanvas
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(FullScreenUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'FullScreenUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    FullScreenUtil.jstatic_instance()
+  end
 
-% throws Exception
-initOnRun(This, FullScreenInterface, CommandListener) ->
-        ok.
 
-init(This, FullScreenInterface) ->
-        ok.
+  def jm_initOnRun(this, p_fullScreenInterface, p_commandListener) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-isScreenChange(This, IsFullScreen) when is_boolean(IsFullScreen) ->
-        false.
 
-isScreenChangeCanvas(This, FullScreenInterface) ->
-        (get({This, '$class'})):isScreenChange(This, (get({FullScreenInterface, '$class'})):isFullScreenMode(FullScreenInterface)).
+  def jm_init(this, p_fullScreenInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_isScreenChange(this, p_isFullScreen) when is_boolean(p_isFullScreen) do
+    _ = this
+    false
+  end
+
+
+  def jm_isScreenChangeCanvas(this, p_fullScreenInterface) do
+    _ = this
+    __MODULE__.jm_isScreenChange(this, JR.call(p_fullScreenInterface, :jm_isFullScreenMode, []))
+  end
+end
+
 

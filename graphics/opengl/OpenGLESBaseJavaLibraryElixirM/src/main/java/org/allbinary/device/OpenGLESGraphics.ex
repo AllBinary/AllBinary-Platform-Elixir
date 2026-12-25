@@ -4,6 +4,7 @@
 defmodule OpenGLESGraphics do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Graphics
   def jinterfaces(), do: [OpenGLSurfaceChangedInterface, GraphicsInterface]
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,8 @@ defmodule OpenGLESGraphics do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :gl, NullGL10.jstatic_NULL_GL10())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :gl, NullGL10.jstatic_NULL_GL10())
     nil
   end
 

@@ -1,154 +1,362 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.store.theme
-% import java.util.HashMap
-% import org.allbinary.business.category.CategoryFactoryInterface
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.business.category.CategoryUtil
-% import org.allbinary.business.category.properties.CategoryPropertiesFactory
-% import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface
-% import org.allbinary.business.category.properties.root.store.theme.RootStoreThemeCategoryPropertiesFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
 
--module('StoreThemeCategoryFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CategoryFactoryInterface
+defmodule StoreThemeCategoryFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, transformInfoInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CategoryFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getRootInstance), do: AbPath
+  def jparam_type(:jm_getRootInstanceFromNode), do: Node
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :transformInfoInterface, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)");
-            false -> ok
-        end,
-        put({This, transformInfoInterface}, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
-getRootInstance(This) ->
-        try
-            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(get({This, transformInfoInterface})),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, 0)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance()", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-getRootInstance(This, CategoryAbPath) ->
-        try
-            Level = 'CategoryUtil':getPathLevel(CategoryAbPath),
-            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(get({This, transformInfoInterface}), CategoryAbPath),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance(String)", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-getRootInstanceFromNode(This, Node) ->
-        try
-            CategoryPropertiesFactoryInterface = 'RootStoreThemeCategoryPropertiesFactory':new(get({This, transformInfoInterface}), Node),
-            CategoryPath = 'AbPath':new('CategoryUtil':getNameFromNode(Node), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            Level = 'CategoryUtil':getPathLevel(CategoryPath),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), Node, CategoryPropertiesFactoryInterface, Level)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getRootInstance(node)", E);
-                false -> ok
-            end,
-            undefined
-        end.
-
-getInstance(This, CategoryPath, Level) when (is_list(CategoryPath) orelse CategoryPath =:= undefined), is_integer(Level) ->
-        try
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPath),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(String, int)", E);
-                false -> ok
-            end,
-            undefined
-        end;
-getInstance(This, Node, Level) when is_integer(Level) ->
-        try
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), CategoryPropertiesFactoryInterface, Level)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(Node, int)", E);
-                false -> ok
-            end,
-            undefined
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "StoreCategoryFactory(TransformInfoInterface transformInfoInterface)"])
         end
-% unreachable Java overload getInstance(HashMap categoryPropertiesHashMap, INT level) has the same guards as an earlier clause
-.
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+    end)
+  end
 
-getInstance(This, RootCategoryInterface, ParentCategoryInterface, CategoryPath) when (is_list(CategoryPath) orelse CategoryPath =:= undefined) ->
-        try
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(CategoryPath),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface , String, int)", E);
-                false -> ok
-            end,
-            undefined
-        end;
-getInstance(This, RootCategoryInterface, ParentCategoryInterface, Node) ->
-        try
-            CategoryPropertiesFactoryInterface = 'CategoryPropertiesFactory':new(Node),
-            'StoreThemeCategory':new(get({This, transformInfoInterface}), RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'ENTITYFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(CategoryInterface, CategoryInterface, Node, int)", E);
-                false -> ok
-            end,
-            undefined
+
+  def jm_getRootInstance(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = RootStoreThemeCategoryPropertiesFactory.jnew(JR.get(this, :transformInfoInterface))
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), l_categoryPropertiesFactoryInterface, 0)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getRootInstance()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
         end
-% unreachable Java overload getInstance(CategoryInterface rootCategoryInterface, CategoryInterface parentCategoryInterface, HashMap categoryPropertiesHashMap) has the same guards as an earlier clause
-.
+    end)
+  end
+
+
+  def jm_getRootInstance(this, p_categoryAbPath) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_level = CategoryUtil.jm_getPathLevel(p_categoryAbPath)
+            l_categoryPropertiesFactoryInterface = RootStoreThemeCategoryPropertiesFactory.jnew(JR.get(this, :transformInfoInterface), p_categoryAbPath)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), l_categoryPropertiesFactoryInterface, l_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getRootInstance(String)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getRootInstanceFromNode(this, p_node) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = RootStoreThemeCategoryPropertiesFactory.jnew(JR.get(this, :transformInfoInterface), p_node)
+            l_categoryPath = AbPath.jnew(CategoryUtil.jm_getNameFromNode(p_node), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            l_level = CategoryUtil.jm_getPathLevel(l_categoryPath)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), p_node, l_categoryPropertiesFactoryInterface, l_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getRootInstance(node)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getInstance(this, p_categoryPath, p_level) when (is_binary(p_categoryPath) or is_nil(p_categoryPath)) and is_integer(p_level) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_categoryPath)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), l_categoryPropertiesFactoryInterface, p_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance(this, p_node, p_level) when is_integer(p_level) do
+    cond do
+      JR.instance_of(p_node, Node) -> jm_getInstance__LNode_2I(this, p_node, p_level)
+      true -> jm_getInstance__LHashMap_2I(this, p_node, p_level)
+    end
+  end
+
+  # Java overload getInstance(HashMap categoryPropertiesHashMap, INT level) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_getInstance__LString_2I(this, p_categoryPath, p_level) when (is_binary(p_categoryPath) or is_nil(p_categoryPath)) and is_integer(p_level) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_categoryPath)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), l_categoryPropertiesFactoryInterface, p_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance__LNode_2I(this, p_node, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_node)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), l_categoryPropertiesFactoryInterface, p_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(Node, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance__LHashMap_2I(this, p_categoryPropertiesHashMap, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_categoryPropertiesHashMap)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), l_categoryPropertiesFactoryInterface, p_level)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(HashMap)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getInstance(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPath) when (is_binary(p_categoryPath) or is_nil(p_categoryPath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_categoryPath)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), p_rootCategoryInterface, p_parentCategoryInterface, l_categoryPropertiesFactoryInterface)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(CategoryInterface, CategoryInterface , String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance(this, p_rootCategoryInterface, p_parentCategoryInterface, p_node) do
+    cond do
+      JR.instance_of(p_node, Node) -> jm_getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(this, p_rootCategoryInterface, p_parentCategoryInterface, p_node)
+      true -> jm_getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2(this, p_rootCategoryInterface, p_parentCategoryInterface, p_node)
+    end
+  end
+
+  # Java overload getInstance(CategoryInterface rootCategoryInterface, CategoryInterface parentCategoryInterface, HashMap categoryPropertiesHashMap) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_getInstance__LCategoryInterface_2LCategoryInterface_2LString_2(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPath) when (is_binary(p_categoryPath) or is_nil(p_categoryPath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_categoryPath)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), p_rootCategoryInterface, p_parentCategoryInterface, l_categoryPropertiesFactoryInterface)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(CategoryInterface, CategoryInterface , String, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance__LCategoryInterface_2LCategoryInterface_2LNode_2(this, p_rootCategoryInterface, p_parentCategoryInterface, p_node) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_node)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), p_rootCategoryInterface, p_parentCategoryInterface, l_categoryPropertiesFactoryInterface)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(CategoryInterface, CategoryInterface, Node, int)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance__LCategoryInterface_2LCategoryInterface_2LHashMap_2(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesHashMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_categoryPropertiesFactoryInterface = CategoryPropertiesFactory.jnew(p_categoryPropertiesHashMap)
+            throw({:jreturn, StoreThemeCategory.jnew(JR.get(this, :transformInfoInterface), p_rootCategoryInterface, p_parentCategoryInterface, l_categoryPropertiesFactoryInterface)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :ENTITYFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(CategoryInterface, CategoryInterface, HashMap)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
 
 
+
+end
 
 

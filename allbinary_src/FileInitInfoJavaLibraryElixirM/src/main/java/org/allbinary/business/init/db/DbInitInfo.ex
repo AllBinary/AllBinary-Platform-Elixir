@@ -1,209 +1,290 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.business.init.db
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.HttpData
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
-% import org.allbinary.logic.io.AbDataInputStream
-% import org.allbinary.logic.io.AbDataOutputStream
-% import org.allbinary.logic.io.AbFileInputStream
-% import org.allbinary.logic.io.DataOutputStreamFactory
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.directory.Directory
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.system.security.crypt.DatabaseEncoder
-% import org.allbinary.logic.system.security.crypt.WeakCrypt
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.business.init.db
 
--module('DbInitInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DbInitInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('DbConnectionInfo', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: DbConnectionInfo
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
-    put({This, httpData}, 'HttpData':getInstance()),
-    put({This, 'GET_URL'}, "getUrl"),
-    put({This, 'PACKAGE'}, get({(get({get({'DbInitInfo', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'DbInitInfo', 'FREEBLISKET_PATH_GLOBALS'})), 'DBINITPATH'})),
-    put({This, initFileName}, undefined),
-    put({This, hasRead}, false),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(InitFileName, Read) when (is_list(InitFileName) orelse InitFileName =:= undefined), is_boolean(Read) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InitFileName, Read),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :directory, nil)
+    JR.put(this, :httpData, nil)
+    JR.put(this, :GET_URL, nil)
+    JR.put(this, :PACKAGE, nil)
+    JR.put(this, :initFileName, nil)
+    JR.put(this, :hasRead, false)
+    nil
+  end
 
-'$init'(This, InitFileName, Read) when (is_list(InitFileName) orelse InitFileName =:= undefined), is_boolean(Read) ->
-        'DbConnectionInfo':'$init'(This),
-        init_fields(This),
-        put({This, initFileName}, InitFileName),
-        case Read of
-            true ->
-            (get({This, '$class'})):updateIfNeeded(This);
-            false ->
-            (get({This, '$class'})):setHasRead(This, true)
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :directory, Directory.jm_getInstance())
+        JR.rput(this, :httpData, HttpData.jm_getInstance())
+        JR.rput(this, :GET_URL, "getUrl")
+        JR.rput(this, :PACKAGE, JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :DBINITPATH))
+        
+        JR.put(this, :hasRead, false)
+    nil
+  end
 
-getUrl(This) ->
-        Url = 'DbConnectionInfo':getUrl(This),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-            true ->
-            'PreLogUtil':put(lists:concat([get({get({This, httpData}), 'URL_LABEL'}), Url]), This, get({This, 'GET_URL'}));
-            false -> ok
-        end,
-        Url.
 
-% throws Exception
-write(This) ->
-        PATH = 'AbPath':new(lists:concat([(get({get({'DbInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DbInitInfo', 'URLGLOBALS'})), get({This, 'PACKAGE'})]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (get({get({This, directory}), '$class'})):create(get({This, directory}), PATH),
-        FILEABPATH = 'AbPath':new(lists:concat([(get({get({'DbInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DbInitInfo', 'URLGLOBALS'})), get({This, 'PACKAGE'})]), get({This, initFileName})),
-        try
-            NewFile = 'AbFile':createAbFileFromAbPath(FILEABPATH),
-            (get({NewFile, '$class'})):createNewFile(NewFile),
-            DataOutputStream = (fun(Target_N67234) -> (get({Target_N67234, '$class'})):getInstanceForAbFile(Target_N67234, NewFile) end)('DataOutputStreamFactory':getInstance()),
-            try
-                CryptedJdbcDriver = (fun(Target_N67361) -> (get({Target_N67361, '$class'})):getBytes(Target_N67361) end)((fun(Target_N67368) -> (get({Target_N67368, '$class'})):encrypt(Target_N67368, (get({This, '$class'})):getJdbcDriver(This)) end)('WeakCrypt':new(1))),
-                CryptedName = (fun(Target_N67445) -> (get({Target_N67445, '$class'})):getBytes(Target_N67445) end)((fun(Target_N67452) -> (get({Target_N67452, '$class'})):encrypt(Target_N67452, (get({This, '$class'})):getName(This)) end)('WeakCrypt':new(2))),
-                CryptedUserName = (fun(Target_N67529) -> (get({Target_N67529, '$class'})):getBytes(Target_N67529) end)((fun(Target_N67536) -> (get({Target_N67536, '$class'})):encrypt(Target_N67536, (get({This, '$class'})):getUserName(This)) end)('WeakCrypt':new(3))),
-                CryptedPassword = (fun(Target_N67613) -> (get({Target_N67613, '$class'})):getBytes(Target_N67613) end)((fun(Target_N67620) -> (get({Target_N67620, '$class'})):encrypt(Target_N67620, (get({This, '$class'})):getPassword(This)) end)('WeakCrypt':new(4))),
-                CryptedSchema = (fun(Target_N67697) -> (get({Target_N67697, '$class'})):getBytes(Target_N67697) end)((fun(Target_N67704) -> (get({Target_N67704, '$class'})):encrypt(Target_N67704, (get({This, '$class'})):getSchema(This)) end)('WeakCrypt':new(5))),
-                CryptedServer = (fun(Target_N67781) -> (get({Target_N67781, '$class'})):getBytes(Target_N67781) end)((fun(Target_N67788) -> (get({Target_N67788, '$class'})):encrypt(Target_N67788, (get({This, '$class'})):getServer(This)) end)('WeakCrypt':new(6))),
-                CryptedPort = (fun(Target_N67865) -> (get({Target_N67865, '$class'})):getBytes(Target_N67865) end)((fun(Target_N67872) -> (get({Target_N67872, '$class'})):encrypt(Target_N67872, (get({This, '$class'})):getPort(This)) end)('WeakCrypt':new(7))),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedJdbcDriver)),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedName)),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedUserName)),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedPassword)),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedSchema)),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedServer)),
-                (get({DataOutputStream, '$class'})):writeUTF(DataOutputStream, 'DatabaseEncoder':encode(CryptedPort)),
-                put({This, hasRead}, false)
+  def jnew(p_initFileName, p_read) when (is_binary(p_initFileName) or is_nil(p_initFileName)) and is_boolean(p_read) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_initFileName, p_read)
+    this
+  end
+
+  def jinit(this, p_initFileName, p_read) when (is_binary(p_initFileName) or is_nil(p_initFileName)) and is_boolean(p_read) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        DbConnectionInfo.jinit(this)
+        DbInitInfo.jinitfields(this)
+        JR.rput(this, :initFileName, p_initFileName)
+        if p_read do
+            __MODULE__.jm_updateIfNeeded(this)
+        else
+            JR.call(this, :jm_setHasRead, [true])
+        end
+    end)
+  end
+
+
+  def jm_getUrl(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_url = JR.scall(DbConnectionInfo, :jm_getUrl, [this])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+            PreLogUtil.jm_put(JR.str(JR.get(JR.get(this, :httpData), :URL_LABEL)) <> JR.str(l_url), this, JR.get(this, :GET_URL))
+        end
+        throw({:jreturn, l_url})
+    end)
+  end
+
+
+  def jm_write(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_PATH = AbPath.jnew(JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.get(this, :PACKAGE)), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.call(JR.get(this, :directory), :jm_create, [l_PATH])
+        l_FILEABPATH = AbPath.jnew(JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.get(this, :PACKAGE)), JR.get(this, :initFileName))
+        try do
+            l_newFile = AbFile.jm_createAbFileFromAbPath(l_FILEABPATH)
+            JR.call(l_newFile, :jm_createNewFile, [])
+            l_dataOutputStream = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [l_newFile])
+            try do
+                l_cryptedJdbcDriver = JR.call(JR.call(WeakCrypt.jnew(1), :jm_encrypt, [JR.call(this, :jm_getJdbcDriver, [])]), :jm_getBytes, [])
+                l_cryptedName = JR.call(JR.call(WeakCrypt.jnew(2), :jm_encrypt, [JR.call(this, :jm_getName, [])]), :jm_getBytes, [])
+                l_cryptedUserName = JR.call(JR.call(WeakCrypt.jnew(3), :jm_encrypt, [JR.call(this, :jm_getUserName, [])]), :jm_getBytes, [])
+                l_cryptedPassword = JR.call(JR.call(WeakCrypt.jnew(4), :jm_encrypt, [JR.call(this, :jm_getPassword, [])]), :jm_getBytes, [])
+                l_cryptedSchema = JR.call(JR.call(WeakCrypt.jnew(5), :jm_encrypt, [JR.call(this, :jm_getSchema, [])]), :jm_getBytes, [])
+                l_cryptedServer = JR.call(JR.call(WeakCrypt.jnew(6), :jm_encrypt, [JR.call(this, :jm_getServer, [])]), :jm_getBytes, [])
+                l_cryptedPort = JR.call(JR.call(WeakCrypt.jnew(7), :jm_encrypt, [JR.call(this, :jm_getPort, [])]), :jm_getBytes, [])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedJdbcDriver)])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedName)])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedUserName)])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedPassword)])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedSchema)])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedServer)])
+                JR.call(l_dataOutputStream, :jm_writeUTF, [DatabaseEncoder.jm_encode(l_cryptedPort)])
+                JR.put(this, :hasRead, false)
             after
-                (fun(Target_N67300) -> (get({Target_N67300, '$class'})):close(Target_N67300, DataOutputStream) end)('StreamUtil':getInstance())
+                JR.call(StreamUtil.jm_getInstance(), :jm_close, [l_dataOutputStream])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE(lists:concat(["Failed Write: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, "write", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("Failed Write: " <> JR.str(JR.call(l_FILEABPATH, :jm_toString, [])), this, "write", JR.lget(f, :e))
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-load(This) ->
-        FILEABPATH = 'AbPath':new(lists:concat([(get({get({'DbInitInfo', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DbInitInfo', 'URLGLOBALS'})), get({This, 'PACKAGE'})]), get({This, initFileName})),
-        try
-            File = 'AbFile':createAbFileFromAbPath(FILEABPATH),
-            case (get({File, '$class'})):isFile(File) of
-                true ->
-                IFile = 'AbFileInputStream':createFromAbFile(File),
-                IData = 'AbDataInputStream':new(IFile),
-                try
-                    DecryptedJdbcDriver = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    DecryptedName = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    DecryptedUserName = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    DecryptedPassword = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    DecryptedSchema = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    DecryptedServer = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    DecryptedPort = allbinary_java:to_string('DatabaseEncoder':decode((get({IData, '$class'})):readUTF(IData))),
-                    (get({This, '$class'})):setJdbcDriver(This, (fun(Target_N69626) -> (get({Target_N69626, '$class'})):decrypt(Target_N69626, DecryptedJdbcDriver) end)('WeakCrypt':new(1))),
-                    (get({This, '$class'})):setName(This, (fun(Target_N69682) -> (get({Target_N69682, '$class'})):decrypt(Target_N69682, DecryptedName) end)('WeakCrypt':new(2))),
-                    (get({This, '$class'})):setUserName(This, (fun(Target_N69738) -> (get({Target_N69738, '$class'})):decrypt(Target_N69738, DecryptedUserName) end)('WeakCrypt':new(3))),
-                    (get({This, '$class'})):setPassword(This, (fun(Target_N69794) -> (get({Target_N69794, '$class'})):decrypt(Target_N69794, DecryptedPassword) end)('WeakCrypt':new(4))),
-                    (get({This, '$class'})):setSchema(This, (fun(Target_N69850) -> (get({Target_N69850, '$class'})):decrypt(Target_N69850, DecryptedSchema) end)('WeakCrypt':new(5))),
-                    (get({This, '$class'})):setServer(This, (fun(Target_N69906) -> (get({Target_N69906, '$class'})):decrypt(Target_N69906, DecryptedServer) end)('WeakCrypt':new(6))),
-                    (get({This, '$class'})):setPort(This, (fun(Target_N69962) -> (get({Target_N69962, '$class'})):decrypt(Target_N69962, DecryptedPort) end)('WeakCrypt':new(7))),
-                    StringUtil = 'StringUtil':getInstance()
+
+  def jm_load(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_FILEABPATH = AbPath.jnew(JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.get(this, :PACKAGE)), JR.get(this, :initFileName))
+        try do
+            l_file = AbFile.jm_createAbFileFromAbPath(l_FILEABPATH)
+            if JR.call(l_file, :jm_isFile, []) do
+                l_iFile = AbFileInputStream.jm_createFromAbFile(l_file)
+                l_iData = AbDataInputStream.jnew(l_iFile)
+                try do
+                    l_decryptedJdbcDriver = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    l_decryptedName = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    l_decryptedUserName = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    l_decryptedPassword = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    l_decryptedSchema = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    l_decryptedServer = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    l_decryptedPort = JR.new_string(DatabaseEncoder.jm_decode(JR.call(l_iData, :jm_readUTF, [])))
+                    JR.call(this, :jm_setJdbcDriver, [JR.call(WeakCrypt.jnew(1), :jm_decrypt, [l_decryptedJdbcDriver])])
+                    JR.call(this, :jm_setName, [JR.call(WeakCrypt.jnew(2), :jm_decrypt, [l_decryptedName])])
+                    JR.call(this, :jm_setUserName, [JR.call(WeakCrypt.jnew(3), :jm_decrypt, [l_decryptedUserName])])
+                    JR.call(this, :jm_setPassword, [JR.call(WeakCrypt.jnew(4), :jm_decrypt, [l_decryptedPassword])])
+                    JR.call(this, :jm_setSchema, [JR.call(WeakCrypt.jnew(5), :jm_decrypt, [l_decryptedSchema])])
+                    JR.call(this, :jm_setServer, [JR.call(WeakCrypt.jnew(6), :jm_decrypt, [l_decryptedServer])])
+                    JR.call(this, :jm_setPort, [JR.call(WeakCrypt.jnew(7), :jm_decrypt, [l_decryptedPort])])
+                    l_stringUtil = StringUtil.jm_getInstance()
                 after
-                    (fun(Target_N68980) -> (get({Target_N68980, '$class'})):close(Target_N68980, IData) end)('StreamUtil':getInstance())
-                end;
-                false ->
-                put({This, hasRead}, false),
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-                    true ->
-                    'PreLogUtil':put(lists:concat(["Not a File - Failed Loading: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, get({get({This, commonStrings}), 'LOAD'}));
-                    false -> ok
+                    JR.call(StreamUtil.jm_getInstance(), :jm_close, [l_iData])
+                end
+            else
+                JR.put(this, :hasRead, false)
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+                    PreLogUtil.jm_put("Not a File - Failed Loading: " <> JR.str(JR.call(l_FILEABPATH, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :LOAD))
                 end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE(lists:concat(["Failed Loading: ", (get({FILEABPATH, '$class'})):toString(FILEABPATH)]), This, get({get({This, commonStrings}), 'LOAD'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("Failed Loading: " <> JR.str(JR.call(l_FILEABPATH, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e))
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setHasRead(This, Value) when is_boolean(Value) ->
-        put({This, hasRead}, Value).
 
-updateIfNeeded(This) ->
-        try
-            case (not get({This, hasRead})) of
-                true ->
-                put({This, hasRead}, true),
-                (get({This, '$class'})):load(This);
-                false -> ok
+  def jm_setHasRead(this, p_value) when is_boolean(p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :hasRead, p_value)
+    end)
+  end
+
+  def jm_setHasRead(this, a1), do: JR.scall(DbConnectionInfo, :jm_setHasRead, [this, a1])
+
+
+  def jm_updateIfNeeded(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if !JR.get(this, :hasRead) do
+                JR.put(this, :hasRead, true)
+                __MODULE__.jm_load(this)
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateIfNeeded", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "updateIfNeeded", JR.lget(f, :e))
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getName(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-            true ->
-            'PreLogUtil':put(lists:concat(["Name: ", 'DbConnectionInfo':getName(This)]), This, "getName");
-            false -> ok
-        end,
-        'DbConnectionInfo':getName(This).
 
-getUserName(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-            true ->
-            'PreLogUtil':put(lists:concat(["Name: ", 'DbConnectionInfo':getUserName(This)]), This, "getUserName");
-            false -> ok
-        end,
-        'DbConnectionInfo':getUserName(This).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+            PreLogUtil.jm_put("Name: " <> JR.str(JR.scall(DbConnectionInfo, :jm_getName, [this])), this, "getName")
+        end
+        throw({:jreturn, JR.scall(DbConnectionInfo, :jm_getName, [this])})
+    end)
+  end
 
-getPassword(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        'DbConnectionInfo':getPassword(This).
 
-getSchema(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        'DbConnectionInfo':getSchema(This).
+  def jm_getUserName(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+            PreLogUtil.jm_put("Name: " <> JR.str(JR.scall(DbConnectionInfo, :jm_getUserName, [this])), this, "getUserName")
+        end
+        throw({:jreturn, JR.scall(DbConnectionInfo, :jm_getUserName, [this])})
+    end)
+  end
 
-getServer(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        'DbConnectionInfo':getServer(This).
 
-getPort(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        'DbConnectionInfo':getPort(This).
+  def jm_getPassword(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        throw({:jreturn, JR.scall(DbConnectionInfo, :jm_getPassword, [this])})
+    end)
+  end
+
+
+  def jm_getSchema(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        throw({:jreturn, JR.scall(DbConnectionInfo, :jm_getSchema, [this])})
+    end)
+  end
+
+
+  def jm_getServer(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        throw({:jreturn, JR.scall(DbConnectionInfo, :jm_getServer, [this])})
+    end)
+  end
+
+
+  def jm_getPort(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        throw({:jreturn, JR.scall(DbConnectionInfo, :jm_getPort, [this])})
+    end)
+  end
+end
+
 

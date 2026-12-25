@@ -16,6 +16,7 @@
 defmodule SteeringVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Visitor
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule SteeringVisitor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 
@@ -49,12 +50,8 @@ defmodule SteeringVisitor do
 
 
   def jm_getList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :list)})
-    end)
+    _ = this
+    JR.get(this, :list)
   end
 end
 

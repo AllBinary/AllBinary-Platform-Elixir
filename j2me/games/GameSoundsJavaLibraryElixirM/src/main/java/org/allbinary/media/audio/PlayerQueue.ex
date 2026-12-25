@@ -16,13 +16,14 @@
 defmodule PlayerQueue do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_add), do: Sound
   def jparam_type(_), do: nil
 
-def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queue: " end)
+def jstatic_TOTAL(), do: "Sounds In Queue: "
   def jstatic_set_TOTAL(value), do: JR.static_put(__MODULE__, :TOTAL, value)
 
   def jdefaults(this) do
@@ -37,8 +38,8 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :list, BasicArrayListD.jnew())
         
     nil
   end
@@ -71,9 +72,14 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
                 JR.call(JR.get(this, :list), :jm_add, [p_sound])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_put(JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -99,14 +105,19 @@ def jstatic_TOTAL(), do: JR.static_get(__MODULE__, :TOTAL, fn -> "Sounds In Queu
             end
             throw({:jreturn, JR.lget(f, :played)})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.lset(f, :resource, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
             if (JR.lget(f, :sound) != nil) do
                 JR.lset(f, :resource, JR.call(JR.lget(f, :sound), :jm_getResource, []))
             end
             PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.lget(f, :resource)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS))
             throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

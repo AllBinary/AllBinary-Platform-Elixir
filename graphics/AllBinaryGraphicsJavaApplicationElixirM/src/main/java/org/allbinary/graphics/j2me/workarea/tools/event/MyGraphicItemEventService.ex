@@ -1,83 +1,133 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools.event
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools.event
 
--module('MyGraphicItemEventService').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule MyGraphicItemEventService do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, listenerList}, 'EventListenerList':new()),
-    put({?MODULE, 'DELETE'}, "delete"),
-    put({?MODULE, 'DESELECT'}, "deselect"),
-    put({?MODULE, 'SELECT'}, "select"),
-    put({?MODULE, 'DUPLICATE'}, "duplicate"),
-    put({?MODULE, 'ROTATE'}, "rotate"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_addListener, 1), do: true
+  def jstatic_method?(:jm_removeListener, 1), do: true
+  def jstatic_method?(:jm_fire, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_listenerList(), do: JR.static_get(__MODULE__, :listenerList, fn -> nil end)
+  def jstatic_set_listenerList(value), do: JR.static_put(__MODULE__, :listenerList, value)
+def jstatic_DELETE(), do: JR.static_get(__MODULE__, :DELETE, fn -> "delete" end)
+  def jstatic_set_DELETE(value), do: JR.static_put(__MODULE__, :DELETE, value)
+def jstatic_DESELECT(), do: JR.static_get(__MODULE__, :DESELECT, fn -> "deselect" end)
+  def jstatic_set_DESELECT(value), do: JR.static_put(__MODULE__, :DESELECT, value)
+def jstatic_SELECT(), do: JR.static_get(__MODULE__, :SELECT, fn -> "select" end)
+  def jstatic_set_SELECT(value), do: JR.static_put(__MODULE__, :SELECT, value)
+def jstatic_DUPLICATE(), do: JR.static_get(__MODULE__, :DUPLICATE, fn -> "duplicate" end)
+  def jstatic_set_DUPLICATE(value), do: JR.static_put(__MODULE__, :DUPLICATE, value)
+def jstatic_ROTATE(), do: JR.static_get(__MODULE__, :ROTATE, fn -> "rotate" end)
+  def jstatic_set_ROTATE(value), do: JR.static_put(__MODULE__, :ROTATE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :listenerList, fn -> jstatic_set_listenerList(EventListenerList.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-addListener(Listener) ->
-        (get({get({'MyGraphicItemEventService', listenerList}), '$class'})):add(get({'MyGraphicItemEventService', listenerList}), get({Listener, '$class'}), Listener).
 
-removeListener(Listener) ->
-        (get({get({'MyGraphicItemEventService', listenerList}), '$class'})):remove(get({'MyGraphicItemEventService', listenerList}), get({Listener, '$class'}), Listener).
+  def jm_addListener(p_listener) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        JR.call(MyGraphicItemEventService.jstatic_listenerList(), :jm_add, [JR.class_name(p_listener), p_listener])
+    end)
+  end
 
-% throws Exception
-fire(Evt) ->
-        Listeners = (get({get({'MyGraphicItemEventService', listenerList}), '$class'})):getListenerList(get({'MyGraphicItemEventService', listenerList})),
-        lists:foreach(fun(I) ->
-            case (array:get(I, Listeners) =:= get({array:get((I + 1), Listeners), '$class'})) of
-                true ->
-                case ((fun(Target_N66346) -> (get({Target_N66346, '$class'})):compareTo(Target_N66346, get({'MyGraphicItemEventService', 'SELECT'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
-                    true ->
-                    (fun(Target_N66926) -> (get({Target_N66926, '$class'})):highlight(Target_N66926, Evt) end)((array:get((I + 1), Listeners)));
-                    false ->
-                    case ((fun(Target_N66401) -> (get({Target_N66401, '$class'})):compareTo(Target_N66401, get({'MyGraphicItemEventService', 'DESELECT'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
-                    true ->
-                    (fun(Target_N66850) -> (get({Target_N66850, '$class'})):deselect(Target_N66850, Evt) end)((array:get((I + 1), Listeners)));
-                    false ->
-                    case ((fun(Target_N66456) -> (get({Target_N66456, '$class'})):compareTo(Target_N66456, get({'MyGraphicItemEventService', 'DELETE'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
-                    true ->
-                    (fun(Target_N66774) -> (get({Target_N66774, '$class'})):delete(Target_N66774, Evt) end)((array:get((I + 1), Listeners)));
-                    false ->
-                    case ((fun(Target_N66511) -> (get({Target_N66511, '$class'})):compareTo(Target_N66511, get({'MyGraphicItemEventService', 'DUPLICATE'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
-                    true ->
-                    (fun(Target_N66698) -> (get({Target_N66698, '$class'})):duplicate(Target_N66698, Evt) end)((array:get((I + 1), Listeners)));
-                    false ->
-                    case ((fun(Target_N66566) -> (get({Target_N66566, '$class'})):compareTo(Target_N66566, get({'MyGraphicItemEventService', 'ROTATE'})) end)((get({Evt, '$class'})):getCommand(Evt)) =:= 0) of
-                    true ->
-                    (fun(Target_N66622) -> (get({Target_N66622, '$class'})):rotate(Target_N66622, Evt) end)((array:get((I + 1), Listeners)));
-                    false -> ok
+
+  def jm_removeListener(p_listener) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        JR.call(MyGraphicItemEventService.jstatic_listenerList(), :jm_remove, [JR.class_name(p_listener), p_listener])
+    end)
+  end
+
+
+  def jm_fire(p_evt) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        l_listeners = JR.call(MyGraphicItemEventService.jstatic_listenerList(), :jm_getListenerList, [])
+        JR.lset(f, :i, 0)
+        JR.jfor(fn -> (JR.lget(f, :i) < JR.alength(l_listeners)) end, fn -> JR.lset(f, :i, JR.int32(JR.lget(f, :i) + 2)) end, fn ->
+            if (JR.aget(l_listeners, JR.lget(f, :i)) == JR.class_name(JR.aget(l_listeners, JR.int32(JR.lget(f, :i) + 1)))) do
+                if (JR.call(JR.call(p_evt, :jm_getCommand, []), :jm_compareTo, [MyGraphicItemEventService.jstatic_SELECT()]) == 0) do
+                    JR.call((JR.aget(l_listeners, JR.int32(JR.lget(f, :i) + 1))), :jm_highlight, [p_evt])
+                else
+                    if (JR.call(JR.call(p_evt, :jm_getCommand, []), :jm_compareTo, [MyGraphicItemEventService.jstatic_DESELECT()]) == 0) do
+                    JR.call((JR.aget(l_listeners, JR.int32(JR.lget(f, :i) + 1))), :jm_deselect, [p_evt])
+                else
+                    if (JR.call(JR.call(p_evt, :jm_getCommand, []), :jm_compareTo, [MyGraphicItemEventService.jstatic_DELETE()]) == 0) do
+                    JR.call((JR.aget(l_listeners, JR.int32(JR.lget(f, :i) + 1))), :jm_delete, [p_evt])
+                else
+                    if (JR.call(JR.call(p_evt, :jm_getCommand, []), :jm_compareTo, [MyGraphicItemEventService.jstatic_DUPLICATE()]) == 0) do
+                    JR.call((JR.aget(l_listeners, JR.int32(JR.lget(f, :i) + 1))), :jm_duplicate, [p_evt])
+                else
+                    if (JR.call(JR.call(p_evt, :jm_getCommand, []), :jm_compareTo, [MyGraphicItemEventService.jstatic_ROTATE()]) == 0) do
+                    JR.call((JR.aget(l_listeners, JR.int32(JR.lget(f, :i) + 1))), :jm_rotate, [p_evt])
                 end
                 end
                 end
                 end
-                end;
-                false -> ok
+                end
             end
-        end, lists:seq(0, array:size(Listeners) - 1, 2)).
+        end)
+    end)
+  end
+end
+
 

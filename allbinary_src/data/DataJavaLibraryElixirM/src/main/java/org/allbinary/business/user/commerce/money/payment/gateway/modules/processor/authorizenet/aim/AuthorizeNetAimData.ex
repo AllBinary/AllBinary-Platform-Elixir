@@ -1,44 +1,72 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.aim
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.modules.processor.authorizenet.aim
 
--module('AuthorizeNetAimData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AuthorizeNetAimData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'X_DELIM_DATA'}, "x_delim_data"),
-    put({?MODULE, 'X_DELIM_CHAR'}, "x_delim_char"),
-    put({?MODULE, 'X_ENCAP_CHAR'}, "x_encap_char"),
-    put({?MODULE, 'X_AUTHENTICATION_INDICATOR'}, "x_authentication_indicator"),
-    put({?MODULE, 'X_CARDHOLDER_AUTHENTICATION_VALUE'}, "x_cardholder_authentication_value"),
-    put({?MODULE, 'X_DRIVERS_LICENSE_NUM'}, "x_drivers_license_num"),
-    put({?MODULE, 'X_DRIVERS_LICENSE_STATE'}, "x_drivers_license_state"),
-    put({?MODULE, 'X_DRIVERS_LICENSE_DOB'}, "x_drivers_license_dob"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_X_DELIM_DATA(), do: "x_delim_data"
+  def jstatic_set_X_DELIM_DATA(value), do: JR.static_put(__MODULE__, :X_DELIM_DATA, value)
+def jstatic_X_DELIM_CHAR(), do: "x_delim_char"
+  def jstatic_set_X_DELIM_CHAR(value), do: JR.static_put(__MODULE__, :X_DELIM_CHAR, value)
+def jstatic_X_ENCAP_CHAR(), do: "x_encap_char"
+  def jstatic_set_X_ENCAP_CHAR(value), do: JR.static_put(__MODULE__, :X_ENCAP_CHAR, value)
+def jstatic_X_AUTHENTICATION_INDICATOR(), do: "x_authentication_indicator"
+  def jstatic_set_X_AUTHENTICATION_INDICATOR(value), do: JR.static_put(__MODULE__, :X_AUTHENTICATION_INDICATOR, value)
+def jstatic_X_CARDHOLDER_AUTHENTICATION_VALUE(), do: "x_cardholder_authentication_value"
+  def jstatic_set_X_CARDHOLDER_AUTHENTICATION_VALUE(value), do: JR.static_put(__MODULE__, :X_CARDHOLDER_AUTHENTICATION_VALUE, value)
+def jstatic_X_DRIVERS_LICENSE_NUM(), do: "x_drivers_license_num"
+  def jstatic_set_X_DRIVERS_LICENSE_NUM(value), do: JR.static_put(__MODULE__, :X_DRIVERS_LICENSE_NUM, value)
+def jstatic_X_DRIVERS_LICENSE_STATE(), do: "x_drivers_license_state"
+  def jstatic_set_X_DRIVERS_LICENSE_STATE(value), do: JR.static_put(__MODULE__, :X_DRIVERS_LICENSE_STATE, value)
+def jstatic_X_DRIVERS_LICENSE_DOB(), do: "x_drivers_license_dob"
+  def jstatic_set_X_DRIVERS_LICENSE_DOB(value), do: JR.static_put(__MODULE__, :X_DRIVERS_LICENSE_DOB, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+end
+
 

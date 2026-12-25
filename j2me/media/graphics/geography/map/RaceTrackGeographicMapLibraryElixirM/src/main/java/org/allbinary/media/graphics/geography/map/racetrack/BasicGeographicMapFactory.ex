@@ -16,6 +16,7 @@
 defmodule BasicGeographicMapFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -47,17 +48,8 @@ defmodule BasicGeographicMapFactory do
 
 
   def jm_getInstance(this, p_raceTrackInfo, p_raceTrackData, p_tiledLayerFactoryInterface, p_geographicMapCellPositionFactoryInterface, p_geographicMapCellTypeFactory) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :raceTrackInfo, p_raceTrackInfo)
-      JR.lset(f, :raceTrackData, p_raceTrackData)
-      JR.lset(f, :tiledLayerFactoryInterface, p_tiledLayerFactoryInterface)
-      JR.lset(f, :geographicMapCellPositionFactoryInterface, p_geographicMapCellPositionFactoryInterface)
-      JR.lset(f, :geographicMapCellTypeFactory, p_geographicMapCellTypeFactory)
-        throw({:jreturn, BasicGeographicMap.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.add(JR.add(JR.call(JR.call(JR.lget(f, :raceTrackInfo), :jm_getId, []), :jm_intValue, []), 100), 1)]), JR.call(JR.lget(f, :raceTrackInfo), :jm_getName, []), JR.call(JR.lget(f, :raceTrackData), :jm_getCellTypeIdToGeographicMapCellTypeArray, []), JR.call(JR.lget(f, :tiledLayerFactoryInterface), :jm_getMiniInstance, [JR.lget(f, :raceTrackData)]), JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR), JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR), JR.lget(f, :geographicMapCellPositionFactoryInterface), GeographicMapCellPositionBaseFactory.jnew(), JR.lget(f, :geographicMapCellTypeFactory))})
-    end)
+    _ = this
+    BasicGeographicMap.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [JR.int32(JR.int32(JR.call(JR.call(p_raceTrackInfo, :jm_getId, []), :jm_intValue, []) + 100) + 1)]), JR.call(p_raceTrackInfo, :jm_getName, []), JR.call(p_raceTrackData, :jm_getCellTypeIdToGeographicMapCellTypeArray, []), JR.call(p_tiledLayerFactoryInterface, :jm_getMiniInstance, [p_raceTrackData]), JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR), JR.get(BasicColorFactory.jm_getInstance(), :CLEAR_COLOR), p_geographicMapCellPositionFactoryInterface, GeographicMapCellPositionBaseFactory.jnew(), p_geographicMapCellTypeFactory)
   end
 end
 

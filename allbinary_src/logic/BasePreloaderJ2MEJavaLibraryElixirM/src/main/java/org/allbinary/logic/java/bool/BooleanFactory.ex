@@ -16,14 +16,25 @@
 defmodule BooleanFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BooleanFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -40,12 +51,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFa
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :TRUE, true)
-        JR.put(this, :FALSE, false)
-        JR.put(this, :TRUE_STRING, JR.call(JR.get(this, :TRUE), :jm_toString, []))
-        JR.put(this, :FALSE_STRING, JR.call(JR.get(this, :FALSE), :jm_toString, []))
-        JR.put(this, :YES, "yes")
-        JR.put(this, :NO, "no")
+        JR.rput(this, :TRUE, true)
+        JR.rput(this, :FALSE, false)
+        JR.rput(this, :TRUE_STRING, JR.call(JR.get(this, :TRUE), :jm_toString, []))
+        JR.rput(this, :FALSE_STRING, JR.call(JR.get(this, :FALSE), :jm_toString, []))
+        JR.rput(this, :YES, "yes")
+        JR.rput(this, :NO, "no")
     nil
   end
 
@@ -62,6 +73,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BooleanFa
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     BooleanFactory.jstatic_instance()
   end
 

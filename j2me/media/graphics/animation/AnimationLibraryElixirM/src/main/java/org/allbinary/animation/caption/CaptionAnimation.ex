@@ -16,6 +16,7 @@
 defmodule CaptionAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Animation
   def jstatic_method?(_, _), do: false
 
@@ -59,8 +60,8 @@ defmodule CaptionAnimation do
       _ = f
       Animation.jinit(this)
       jinitfields(this)
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :overlayAnimationInterface, p_overlayAnimationInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :overlayAnimationInterface, p_overlayAnimationInterface)
         JR.put(this, :captionDx, p_captionDx)
         JR.put(this, :captionDy, p_captionDy)
         JR.put(this, :dx, p_dx)

@@ -16,6 +16,7 @@
 defmodule GameMotionGestureListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [MotionGestureEventListener]
   def jstatic_method?(_, _), do: false
@@ -50,10 +51,10 @@ defmodule GameMotionGestureListener do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :motionGestureCollection, BasicArrayListD.jnew())
-        JR.put(this, :touchGestureCollection, BasicArrayListD.jnew())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :motionGestureCollection, BasicArrayListD.jnew())
+        JR.rput(this, :touchGestureCollection, BasicArrayListD.jnew())
         
     nil
   end
@@ -72,7 +73,7 @@ defmodule GameMotionGestureListener do
       JObject.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :signed, p_signed)
+        JR.rput(this, :signed, p_signed)
     end)
   end
 
@@ -177,12 +178,17 @@ defmodule GameMotionGestureListener do
             JR.call(JR.get(this, :signed), :jm_onMotionGestureCompleted, [JR.get(this, :touchGestureCollection)])
             JR.call(JR.get(this, :touchGestureCollection), :jm_clear, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_stringBuffer = StringMaker.jnew()
             JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)])
             JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(p_ev, :jm_getMotionGesture, [])])])
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(l_stringBuffer, :jm_toString, []), this, "release", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -217,12 +223,17 @@ defmodule GameMotionGestureListener do
             end
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_stringBuffer = StringMaker.jnew()
             JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)])
             JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(p_ev, :jm_getMotionGesture, [])])])
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(l_stringBuffer, :jm_toString, []), this, "onMotionGestureEvent", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

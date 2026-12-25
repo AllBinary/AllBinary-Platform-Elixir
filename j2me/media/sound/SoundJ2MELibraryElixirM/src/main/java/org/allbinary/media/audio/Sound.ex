@@ -16,6 +16,7 @@
 defmodule Sound do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [SoundInterface, J.Runnable]
   def jstatic_method?(_, _), do: false
@@ -36,7 +37,7 @@ defmodule Sound do
     _ = f
     _ = this
         
-        JR.put(this, :player, NoPlayer.jstatic_NO_PLAYER())
+        JR.rput(this, :player, NoPlayer.jstatic_NO_PLAYER())
     nil
   end
 
@@ -53,7 +54,7 @@ defmodule Sound do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :resource, p_resource)
+        JR.rput(this, :resource, p_resource)
     end)
   end
 
@@ -74,7 +75,7 @@ defmodule Sound do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :player, p_player)
+        JR.rput(this, :player, p_player)
     end)
   end
 
@@ -102,10 +103,15 @@ defmodule Sound do
         try do
             JR.call(JR.get(this, :player), :jm_start, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             PreLogUtil.jm_put(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

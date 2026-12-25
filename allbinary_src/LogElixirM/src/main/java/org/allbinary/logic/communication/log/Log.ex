@@ -16,6 +16,7 @@
 defmodule Log do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -36,7 +37,7 @@ defmodule Log do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logFormatUtil, LogFormatUtil.jm_getInstance())
+        JR.rput(this, :logFormatUtil, LogFormatUtil.jm_getInstance())
         
         
         
@@ -57,10 +58,10 @@ defmodule Log do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :specialMessage, p_specialMessage)
-        JR.put(this, :anyType, p_anyType)
-        JR.put(this, :functionName, p_functionName)
-        JR.put(this, :exception, p_exception)
+        JR.rput(this, :specialMessage, p_specialMessage)
+        JR.rput(this, :anyType, p_anyType)
+        JR.rput(this, :functionName, p_functionName)
+        JR.rput(this, :exception, p_exception)
     end)
   end
 

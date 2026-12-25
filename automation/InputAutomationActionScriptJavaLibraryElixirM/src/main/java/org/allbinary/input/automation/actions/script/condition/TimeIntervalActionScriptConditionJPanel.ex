@@ -1,108 +1,184 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
--module('TimeIntervalActionScriptConditionJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TimeIntervalActionScriptConditionJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, timeIntervalActionScriptConditionInterface}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jLabel2}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, timeIntervalActionJButton}, undefined),
-    put({This, timeIntervalActionJDialog}, undefined),
-    put({This, timeIntervalJTextField}, undefined),
-    put({This, titleJLabel}, undefined),
-    ok.
+  def jparam_type(:jm_setTimeIntervalJTextField), do: JTextField
+  def jparam_type(:jm_setTimeIntervalActionJDialog), do: JDialog
+  def jparam_type(:jm_okJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_timeIntervalActionJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(TimeIntervalActionScriptConditionInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TimeIntervalActionScriptConditionInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :timeIntervalActionScriptConditionInterface, nil)
+    JR.put(this, :jLabel1, nil)
+    JR.put(this, :jLabel2, nil)
+    JR.put(this, :okJButton, nil)
+    JR.put(this, :timeIntervalActionJButton, nil)
+    JR.put(this, :timeIntervalActionJDialog, nil)
+    JR.put(this, :timeIntervalJTextField, nil)
+    JR.put(this, :titleJLabel, nil)
+    nil
+  end
 
-'$init'(This, TimeIntervalActionScriptConditionInterface) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This),
-        put({This, timeIntervalActionScriptConditionInterface}, TimeIntervalActionScriptConditionInterface),
-        (get({This, '$class'})):set(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-set(This) ->
-        (fun(Target_N66001) -> (get({Target_N66001, '$class'})):setText(Target_N66001, allbinary_java:to_string(get({(get({get({This, timeIntervalActionScriptConditionInterface}), '$class'})):getTimeDelayHelper(get({This, timeIntervalActionScriptConditionInterface})), delay}))) end)((get({This, '$class'})):getTimeIntervalJTextField(This)),
-        (get({get({This, timeIntervalActionScriptConditionInterface}), '$class'})):log(get({This, timeIntervalActionScriptConditionInterface})).
 
-update(This) ->
-        put({(get({get({This, timeIntervalActionScriptConditionInterface}), '$class'})):getTimeDelayHelper(get({This, timeIntervalActionScriptConditionInterface})), delay}, allbinary_java:to_string((fun(Target_N66169) -> (get({Target_N66169, '$class'})):getText(Target_N66169) end)((get({This, '$class'})):getTimeIntervalJTextField(This)))),
-        (get({get({This, timeIntervalActionScriptConditionInterface}), '$class'})):log(get({This, timeIntervalActionScriptConditionInterface})).
+  def jnew(p_timeIntervalActionScriptConditionInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_timeIntervalActionScriptConditionInterface)
+    this
+  end
 
-getTimeIntervalJTextField(This) ->
-        get({This, timeIntervalJTextField}).
+  def jinit(this, p_timeIntervalActionScriptConditionInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :timeIntervalActionScriptConditionInterface, p_timeIntervalActionScriptConditionInterface)
+        __MODULE__.jm_set(this)
+    end)
+  end
 
-setTimeIntervalJTextField(This, TimeIntervalJTextField) ->
-        put({This, timeIntervalJTextField}, TimeIntervalJTextField).
 
-getTimeIntervalActionJDialog(This) ->
-        get({This, timeIntervalActionJDialog}).
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getTimeIntervalJTextField, []), :jm_setText, [JR.str(JR.get(JR.call(JR.get(this, :timeIntervalActionScriptConditionInterface), :jm_getTimeDelayHelper, []), :delay))])
+        JR.call(JR.get(this, :timeIntervalActionScriptConditionInterface), :jm_log, [])
+    end)
+  end
 
-setTimeIntervalActionJDialog(This, TimeIntervalActionJDialog) ->
-        put({This, timeIntervalActionJDialog}, TimeIntervalActionJDialog).
 
-initComponents(This) ->
-        put({This, timeIntervalActionJDialog}, 'JDialog':new()),
-        put({This, titleJLabel}, 'JLabel':new()),
-        put({This, okJButton}, 'JButton':new()),
-        put({This, jLabel2}, 'JLabel':new()),
-        put({This, timeIntervalJTextField}, 'JTextField':new()),
-        put({This, timeIntervalActionJButton}, 'JButton':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, timeIntervalActionJDialog}), '$class'})):setMinimumSize(get({This, timeIntervalActionJDialog}), 'Dimension':new(250, 150)),
-        (get({get({This, titleJLabel}), '$class'})):setText(get({This, titleJLabel}), "Time Interval Condition Options"),
-        (get({get({This, okJButton}), '$class'})):setText(get({This, okJButton}), "OK"),
-        (get({get({This, okJButton}), '$class'})):addActionListener(get({This, okJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel2}), '$class'})):setText(get({This, jLabel2}), "Time (ms):"),
-        TimeIntervalActionJDialogLayout = 'GroupLayout':new((get({get({This, timeIntervalActionJDialog}), '$class'})):getContentPane(get({This, timeIntervalActionJDialog}))),
-        (fun(Target_N67284) -> (get({Target_N67284, '$class'})):setLayout(Target_N67284, TimeIntervalActionJDialogLayout) end)((get({get({This, timeIntervalActionJDialog}), '$class'})):getContentPane(get({This, timeIntervalActionJDialog}))),
-        (get({TimeIntervalActionJDialogLayout, '$class'})):setHorizontalGroup(TimeIntervalActionJDialogLayout, (fun(Target_N67343) -> (get({Target_N67343, '$class'})):addGroup(Target_N67343, (fun(Target_N67411) -> (get({Target_N67411, '$class'})):addContainerGap(Target_N67411, 36, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N67418) -> (get({Target_N67418, '$class'})):addGroup(Target_N67418, (fun(Target_N67443) -> (get({Target_N67443, '$class'})):addGroup(Target_N67443, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), (fun(Target_N67660) -> (get({Target_N67660, '$class'})):addGroup(Target_N67660, (fun(Target_N67708) -> (get({Target_N67708, '$class'})):addComponent(Target_N67708, get({This, titleJLabel})) end)((fun(Target_N67715) -> (get({Target_N67715, '$class'})):addGroup(Target_N67715, (fun(Target_N67783) -> (get({Target_N67783, '$class'})):addComponent(Target_N67783, get({This, timeIntervalJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 85, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N67790) -> (get({Target_N67790, '$class'})):addGap(Target_N67790, 16, 16, 16) end)((fun(Target_N67797) -> (get({Target_N67797, '$class'})):addComponent(Target_N67797, get({This, jLabel2})) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createSequentialGroup(TimeIntervalActionJDialogLayout))))) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createParallelGroup(TimeIntervalActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N67667) -> (get({Target_N67667, '$class'})):addGap(Target_N67667, 32, 32, 32) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createSequentialGroup(TimeIntervalActionJDialogLayout)))) end)((fun(Target_N67450) -> (get({Target_N67450, '$class'})):addGroup(Target_N67450, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), (fun(Target_N67558) -> (get({Target_N67558, '$class'})):addComponent(Target_N67558, get({This, okJButton})) end)((fun(Target_N67565) -> (get({Target_N67565, '$class'})):addGap(Target_N67565, 82, 82, 82) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createSequentialGroup(TimeIntervalActionJDialogLayout)))) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createParallelGroup(TimeIntervalActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}))))) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createSequentialGroup(TimeIntervalActionJDialogLayout)))) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createParallelGroup(TimeIntervalActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({TimeIntervalActionJDialogLayout, '$class'})):setVerticalGroup(TimeIntervalActionJDialogLayout, (fun(Target_N67981) -> (get({Target_N67981, '$class'})):addGroup(Target_N67981, (fun(Target_N68049) -> (get({Target_N68049, '$class'})):addContainerGap(Target_N68049) end)((fun(Target_N68056) -> (get({Target_N68056, '$class'})):addComponent(Target_N68056, get({This, okJButton})) end)((fun(Target_N68063) -> (get({Target_N68063, '$class'})):addGap(Target_N68063, 15, 15, 15) end)((fun(Target_N68070) -> (get({Target_N68070, '$class'})):addGroup(Target_N68070, (fun(Target_N68145) -> (get({Target_N68145, '$class'})):addComponent(Target_N68145, get({This, timeIntervalJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N68152) -> (get({Target_N68152, '$class'})):addComponent(Target_N68152, get({This, jLabel2})) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createParallelGroup(TimeIntervalActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N68077) -> (get({Target_N68077, '$class'})):addGap(Target_N68077, 20, 20, 20) end)((fun(Target_N68084) -> (get({Target_N68084, '$class'})):addComponent(Target_N68084, get({This, titleJLabel})) end)((fun(Target_N68091) -> (get({Target_N68091, '$class'})):addContainerGap(Target_N68091) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createSequentialGroup(TimeIntervalActionJDialogLayout))))))))) end)((get({TimeIntervalActionJDialogLayout, '$class'})):createParallelGroup(TimeIntervalActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
-        (get({get({This, timeIntervalActionJButton}), '$class'})):setText(get({This, timeIntervalActionJButton}), "Edit"),
-        (get({get({This, timeIntervalActionJButton}), '$class'})):addActionListener(get({This, timeIntervalActionJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Time Interval:"),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N68768) -> (get({Target_N68768, '$class'})):addGroup(Target_N68768, (fun(Target_N68836) -> (get({Target_N68836, '$class'})):addComponent(Target_N68836, get({This, timeIntervalActionJButton})) end)((fun(Target_N68843) -> (get({Target_N68843, '$class'})):addPreferredGap(Target_N68843, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N68850) -> (get({Target_N68850, '$class'})):addComponent(Target_N68850, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69014) -> (get({Target_N69014, '$class'})):addGroup(Target_N69014, (fun(Target_N69082) -> (get({Target_N69082, '$class'})):addComponent(Target_N69082, get({This, timeIntervalActionJButton})) end)((fun(Target_N69089) -> (get({Target_N69089, '$class'})):addComponent(Target_N69089, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(JR.call(JR.get(this, :timeIntervalActionScriptConditionInterface), :jm_getTimeDelayHelper, []), :delay, JR.box_integer(JR.call(JR.call(this, :jm_getTimeIntervalJTextField, []), :jm_getText, []), 32))
+        JR.call(JR.get(this, :timeIntervalActionScriptConditionInterface), :jm_log, [])
+    end)
+  end
 
-okJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):update(This),
-        (fun(Target_N69235) -> (get({Target_N69235, '$class'})):setVisible(Target_N69235, false) end)((get({This, '$class'})):getTimeIntervalActionJDialog(This)).
 
-timeIntervalActionJButtonActionPerformed(This, Evt) ->
-        (fun(Target_N69352) -> (get({Target_N69352, '$class'})):setVisible(Target_N69352, true) end)((get({This, '$class'})):getTimeIntervalActionJDialog(This)).
+  def jm_getTimeIntervalJTextField(this) do
+    _ = this
+    JR.get(this, :timeIntervalJTextField)
+  end
+
+
+  def jm_setTimeIntervalJTextField(this, p_timeIntervalJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeIntervalJTextField, p_timeIntervalJTextField)
+    end)
+  end
+
+
+  def jm_getTimeIntervalActionJDialog(this) do
+    _ = this
+    JR.get(this, :timeIntervalActionJDialog)
+  end
+
+
+  def jm_setTimeIntervalActionJDialog(this, p_timeIntervalActionJDialog) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeIntervalActionJDialog, p_timeIntervalActionJDialog)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeIntervalActionJDialog, JDialog.jnew())
+        JR.rput(this, :titleJLabel, JLabel.jnew())
+        JR.rput(this, :okJButton, JButton.jnew())
+        JR.rput(this, :jLabel2, JLabel.jnew())
+        JR.rput(this, :timeIntervalJTextField, JTextField.jnew())
+        JR.rput(this, :timeIntervalActionJButton, JButton.jnew())
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.call(JR.get(this, :timeIntervalActionJDialog), :jm_setMinimumSize, [Dimension.jnew(250, 150)])
+        JR.call(JR.get(this, :titleJLabel), :jm_setText, ["Time Interval Condition Options"])
+        JR.call(JR.get(this, :okJButton), :jm_setText, ["OK"])
+        JR.call(JR.get(this, :okJButton), :jm_addActionListener, [TimeIntervalActionScriptConditionJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :jLabel2), :jm_setText, ["Time (ms):"])
+        l_timeIntervalActionJDialogLayout = GroupLayout.jnew(JR.call(JR.get(this, :timeIntervalActionJDialog), :jm_getContentPane, []))
+        JR.call(JR.call(JR.get(this, :timeIntervalActionJDialog), :jm_getContentPane, []), :jm_setLayout, [l_timeIntervalActionJDialogLayout])
+        JR.call(l_timeIntervalActionJDialogLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING), JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [82, 82, 82]), :jm_addComponent, [JR.get(this, :okJButton)])]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING), JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [32, 32, 32]), :jm_addGroup, [JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addGap, [16, 16, 16]), :jm_addComponent, [JR.get(this, :timeIntervalJTextField), GroupLayout.jstatic_DEFAULT_SIZE(), 85, J.Short.jstatic_MAX_VALUE()])]), :jm_addComponent, [JR.get(this, :titleJLabel)])])])]), :jm_addContainerGap, [36, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_timeIntervalActionJDialogLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :titleJLabel)]), :jm_addGap, [20, 20, 20]), :jm_addGroup, [JR.call(JR.call(JR.call(l_timeIntervalActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addComponent, [JR.get(this, :timeIntervalJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addGap, [15, 15, 15]), :jm_addComponent, [JR.get(this, :okJButton)]), :jm_addContainerGap, [])])])
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(100, 0)])
+        JR.call(JR.get(this, :timeIntervalActionJButton), :jm_setText, ["Edit"])
+        JR.call(JR.get(this, :timeIntervalActionJButton), :jm_addActionListener, [TimeIntervalActionScriptConditionJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["Time Interval:"])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :timeIntervalActionJButton)])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addComponent, [JR.get(this, :timeIntervalActionJButton)])])])
+    end)
+  end
+
+
+  def jm_okJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_update(this)
+        JR.call(JR.call(this, :jm_getTimeIntervalActionJDialog, []), :jm_setVisible, [false])
+    end)
+  end
+
+
+  def jm_timeIntervalActionJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getTimeIntervalActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
+end
+
 

@@ -1,48 +1,83 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation
-% import java.awt
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
--module('PointFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PointFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, pointArray}, array:new(3000, {default, array:new(3000, {default, undefined})})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_pointArray(), do: JR.static_get(__MODULE__, :pointArray, fn -> nil end)
+  def jstatic_set_pointArray(value), do: JR.static_put(__MODULE__, :pointArray, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :pointArray, fn -> jstatic_set_pointArray(JR.anew_of(3000, fn -> JR.anew(3000, nil) end)) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getInstance(X, Y) when is_integer(X), is_integer(Y) ->
-        put({local, point}, array:get(Y, array:get(X, get({'PointFactory', pointArray})))),
-        case (get({local, point}) =:= undefined) of
-            true ->
-            put({'PointFactory', pointArray}, array:set(X, array:set(Y, 'Point':new(X, Y), array:get(X, get({'PointFactory', pointArray}))), get({'PointFactory', pointArray}))),
-            put({local, point}, array:get(Y, array:get(X, get({'PointFactory', pointArray}))));
-            false -> ok
-        end,
-        get({local, point}).
+
+  def jm_getInstance(p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :point, JR.aget(JR.aget(PointFactory.jstatic_pointArray(), p_x), p_y))
+        if (JR.lget(f, :point) == nil) do
+            JR.lset(f, :point, JR.aset(JR.aget(PointFactory.jstatic_pointArray(), p_x), p_y, J.Point.jnew(p_x, p_y)))
+        end
+        throw({:jreturn, JR.lget(f, :point)})
+    end)
+  end
+end
+
 

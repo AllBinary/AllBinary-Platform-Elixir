@@ -16,14 +16,25 @@
 defmodule BufferedWriterUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedWriterUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BufferedWriterUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,10 +49,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :commonLabels, CommonLabels.jm_getInstance())
-        JR.put(this, :REMOVING_OLD, "Remove old for overwriting: ")
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonLabels, CommonLabels.jm_getInstance())
+        JR.rput(this, :REMOVING_OLD, "Remove old for overwriting: ")
     nil
   end
 
@@ -58,6 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     BufferedWriterUtil.jstatic_instance()
   end
 
@@ -68,7 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
       _ = nil
         l_abFile = AbFile.jm_createAbFile(p_path)
         if JR.call(l_abFile, :jm_exists, []) do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :REMOVING_OLD) <> p_path, this, JR.get(JR.get(this, :commonStrings), :CREATE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :REMOVING_OLD)) <> JR.str(p_path), this, JR.get(JR.get(this, :commonStrings), :CREATE)])
             JR.call(l_abFile, :jm_delete, [])
         else
             l_name = JR.call(AbPathData.jm_getInstance(), :jm_removeNameFromPath, [p_path])
@@ -92,7 +104,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BufferedW
       _ = this
       _ = nil
         if JR.call(p_abFile, :jm_exists, []) do
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :REMOVING_OLD) <> JR.str(JR.call(p_abFile, :jm_getPath, [])), this, JR.get(JR.get(this, :commonStrings), :CREATE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :REMOVING_OLD)) <> JR.str(JR.call(p_abFile, :jm_getPath, [])), this, JR.get(JR.get(this, :commonStrings), :CREATE)])
             JR.call(p_abFile, :jm_delete, [])
         else
             l_name = JR.call(AbPathData.jm_getInstance(), :jm_removeNameFromPath, [JR.call(p_abFile, :jm_getAbsolutePath, [])])

@@ -1,54 +1,87 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.order.history
-% import org.allbinary.globals.MESSAGES
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.order.history
 
--module('ValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule ValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('OrderHistoryView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: OrderHistoryView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'OrderHistoryView':'$init'(This, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isValid(This) ->
-        true.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        OrderHistoryView.jinit(this, p_transformInfoInterface)
+        ValidationView.jinitfields(this)
+    end)
+  end
 
-validationInfo(This) ->
-        get({get({'ValidationView', 'MESSAGES'}), 'CONTACTADMIN'}).
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'OrderHistoryView':getTransformInfoInterface(This).
+  def jm_isValid(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    MESSAGES.jstatic_CONTACTADMIN()
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(OrderHistoryView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule HudTimer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -44,11 +45,11 @@ defmodule HudTimer do
         
         
         
-        JR.put(this, :hundrethsString, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
+        JR.rput(this, :hundrethsString, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
         JR.put(this, :totalDigits, 1)
         
-        JR.put(this, :MAX, JR.afrom([?L, ?O, ?L]))
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :MAX, JR.afrom([?L, ?O, ?L]))
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
     nil
   end
 
@@ -65,7 +66,7 @@ defmodule HudTimer do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(p_maxTime))
+        JR.rput(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(p_maxTime))
         JR.put(this, :maxTime, p_maxTime)
     end)
   end
@@ -100,11 +101,11 @@ defmodule HudTimer do
         JR.put(this, :hundredthTime, div(JR.lget(f, :currentTime), 100))
         if (JR.get(this, :hundredthTime) >= JR.get(this, :maxTime)) do
             if (JR.get(this, :startTime) > 0) do
-                JR.put(this, :hundrethsString, JR.get(this, :MAX))
+                JR.rput(this, :hundrethsString, JR.get(this, :MAX))
             end
         else
             if (l_lastLowerTime != JR.get(this, :hundredthTime)) do
-            JR.put(this, :hundrethsString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.int32(JR.get(this, :hundredthTime))]))
+            JR.rput(this, :hundrethsString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [JR.int32(JR.get(this, :hundredthTime))]))
             JR.put(this, :totalDigits, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, []))
         end
         end

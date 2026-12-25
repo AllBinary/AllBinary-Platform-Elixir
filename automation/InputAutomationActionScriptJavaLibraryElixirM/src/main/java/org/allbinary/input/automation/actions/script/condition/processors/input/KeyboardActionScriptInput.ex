@@ -1,259 +1,374 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
-% import java.awt.event.KeyEvent
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.input.KeySingletonFactory
-% import org.allbinary.input.KeyUtil
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonLabels
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('KeyboardActionScriptInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements KeyboardActionScriptInputInterface
+defmodule KeyboardActionScriptInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicProfileActionScriptInput', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicProfileActionScriptInput
+  def jinterfaces(), do: [KeyboardActionScriptInputInterface]
+  def jstatic_method?(:jm_getText, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "Keyboard"),
-    ok.
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(:jm_integerArrayValue), do: String
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_process), do: J.Long
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, keyArray}, array:from_list(['KeySingletonFactory':getInstance(get({'KeyEvent', 'VK_0'}))])),
-    put({This, keyboardActionScriptInputJPanel}, undefined),
-    put({This, press}, false),
-    put({This, release}, false),
-    put({This, delayBetweenKeys}, 0),
-    ok.
+def jstatic_NAME(), do: "Keyboard"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :keyArray, nil)
+    JR.put(this, :keyboardActionScriptInputJPanel, nil)
+    JR.put(this, :press, false)
+    JR.put(this, :release, false)
+    JR.put(this, :delayBetweenKeys, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :keyArray, JR.afrom([KeySingletonFactory.jm_getInstance(48)]))
+        
+        
+        
+        
+    nil
+  end
 
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-'$init'(This, Node) ->
-        'BasicProfileActionScriptInput':'$init'(This, get({'KeyboardActionScriptInput', 'NAME'}), Node),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        ActionNode = 'DomSearchHelper':getNode(get({'KeyboardActionScriptInputData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (ActionNode =/= undefined) of
-            true ->
-            NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
-            Vector = 'BasicArrayListD':new(),
-            lists:foreach(fun(Index) ->
-                ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case (fun(Target_N66725) -> (get({Target_N66725, '$class'})):startsWith(Target_N66725, get({'KeyboardActionScriptInputData', 'KEY'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) of
-                    true ->
-                    KeyString = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                    (get({Vector, '$class'})):add(Vector, allbinary_java:to_string(KeyString));
-                    false ->
-                    case ((fun(Target_N66775) -> (get({Target_N66775, '$class'})):compareTo(Target_N66775, get({'KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                    true ->
-                    Time = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                    (get({This, '$class'})):setDelayBetweenKeys(This, (fun(Target_N67251) -> (get({Target_N67251, '$class'})):intValue(Target_N67251) end)(allbinary_java:to_string(Time)));
-                    false ->
-                    case ((fun(Target_N66830) -> (get({Target_N66830, '$class'})):compareTo(Target_N66830, get({'KeyboardActionScriptInputData', 'PRESS'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                    true ->
-                    put({local, value}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
-                    (get({This, '$class'})):setPress(This, allbinary_java:to_string(get({local, value})));
-                    false ->
-                    case ((fun(Target_N66885) -> (get({Target_N66885, '$class'})):compareTo(Target_N66885, get({'KeyboardActionScriptInputData', 'RELEASE'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                    true ->
-                    put({local, value}, 'DomNodeHelper':getTextNodeValue(ChildNode)),
-                    (get({This, '$class'})):setRelease(This, allbinary_java:to_string(get({local, value})));
-                    false ->
-                    erlang:error({'Exception', "Action Script Input Unknown Node"})
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptInput.jinit(this, KeyboardActionScriptInput.jstatic_NAME(), p_node)
+        KeyboardActionScriptInput.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        l_actionNode = DomSearchHelper.jm_getNode(KeyboardActionScriptInputData.jstatic_NAME(), JR.call(p_node, :jm_getChildNodes, []))
+        if (l_actionNode != nil) do
+            l_nodeList = JR.call(l_actionNode, :jm_getChildNodes, [])
+            l_vector = BasicArrayListD.jnew()
+            (jloop_n76839 = fn jloop_n76839, l_index ->
+              if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+                l_childNode = JR.call(l_nodeList, :jm_item, [l_index])
+                if JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_startsWith, [KeyboardActionScriptInputData.jstatic_KEY()]) do
+                    l_keyString = DomNodeHelper.jm_getTextNodeValue(l_childNode)
+                    JR.call(l_vector, :jm_add, [l_keyString])
+                else
+                    if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [KeyboardActionScriptInputData.jstatic_DELAY_BETWEEN_KEYS()]) == 0) do
+                    l_time = DomNodeHelper.jm_getTextNodeValue(l_childNode)
+                    JR.call(this, :jm_setDelayBetweenKeys, [JR.call(l_time, :jm_intValue, [])])
+                else
+                    if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [KeyboardActionScriptInputData.jstatic_PRESS()]) == 0) do
+                    JR.lset(f, :value, DomNodeHelper.jm_getTextNodeValue(l_childNode))
+                    JR.call(this, :jm_setPress, [JR.box_boolean(JR.lget(f, :value))])
+                else
+                    if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [KeyboardActionScriptInputData.jstatic_RELEASE()]) == 0) do
+                    JR.lset(f, :value, DomNodeHelper.jm_getTextNodeValue(l_childNode))
+                    JR.call(this, :jm_setRelease, [JR.box_boolean(JR.lget(f, :value))])
+                else
+                    throw({:jexception, JR.exception("Exception", "Action Script Input Unknown Node")})
                 end
                 end
                 end
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
-            (get({This, '$class'})):setKeyArray(This, (get({Vector, '$class'})):toArrayType(Vector, array:new((get({Vector, '$class'})):size(Vector), {default, undefined})));
-            false ->
-            erlang:error({'Exception', "Action Script Input Node Null"})
-        end,
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        case ((not (get({This, '$class'})):isPress(This)) andalso (not (get({This, '$class'})):isRelease(This))) of
-            true ->
-            (get({This, '$class'})):setNormal(This);
-            false -> ok
-        end,
-        put({This, keyboardActionScriptInputJPanel}, 'KeyboardActionScriptInputJPanel':new(This)).
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-        'BasicProfileActionScriptInput':'$init'(This, get({'KeyboardActionScriptInput', 'NAME'})),
-        init_fields(This),
-        case ((not (get({This, '$class'})):isPress(This)) andalso (not (get({This, '$class'})):isRelease(This))) of
-            true ->
-            (get({This, '$class'})):setNormal(This);
-            false -> ok
-        end,
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        (get({This, '$class'})):setTime(This, 120),
-        put({This, keyboardActionScriptInputJPanel}, 'KeyboardActionScriptInputJPanel':new(This)).
-
-getDelayBetweenKeys(This) ->
-        get({This, delayBetweenKeys}).
-
-setDelayBetweenKeys(This, DelayBetweenKeys) when is_integer(DelayBetweenKeys) ->
-        put({This, delayBetweenKeys}, DelayBetweenKeys).
-
-isPress(This) ->
-        get({This, press}).
-
-setPress(This, Press) when is_boolean(Press) ->
-        put({This, press}, Press).
-
-isRelease(This) ->
-        get({This, release}).
-
-setRelease(This, Release) when is_boolean(Release) ->
-        put({This, release}, Release).
-
-isNormal(This) ->
-        ((get({This, '$class'})):isRelease(This) andalso (get({This, '$class'})):isPress(This)).
-
-setNormal(This) ->
-        (get({This, '$class'})):setPress(This, true),
-        (get({This, '$class'})):setRelease(This, true).
-
-getKeyArray(This) ->
-        get({This, keyArray}).
-
-setKeyArray(This, KeyArray) when (is_tuple(KeyArray) orelse KeyArray =:= undefined) ->
-        case (KeyArray =/= undefined) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'START'}) + array:size(KeyArray)), This, "setKeyArray");
-            false -> ok
-        end,
-        put({This, keyArray}, KeyArray).
-
-showDialog(This) ->
-        (fun(Target_N68625) -> (get({Target_N68625, '$class'})):setVisible(Target_N68625, true) end)((get({get({This, keyboardActionScriptInputJPanel}), '$class'})):getKeyActionJDialog(get({This, keyboardActionScriptInputJPanel}))).
-
-getText(IntegerArray) when (is_tuple(IntegerArray) orelse IntegerArray =:= undefined) ->
-        put({local, index}, 0),
-        StringBuffer = 'StringMaker':new(),
-        (fun Loop() -> case (get({local, index}) < array:size(IntegerArray)) of true ->
-            NextInteger = array:get(get({local, index}), IntegerArray),
-            case 'KeyUtil':isNormallyDisplayed(NextInteger) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, 'KeyEvent':getKeyText(NextInteger));
-                false ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["&#", NextInteger]), ";"]))
-            end,
-            put({local, index}, get({local, index}) + 1),
-            Loop();
-        false -> ok end end)(),
-        (get({StringBuffer, '$class'})):toString(StringBuffer);
-getText(This) ->
-        (get({This, '$class'})):getText(This, (get({This, '$class'})):getKeyArray(This)).
-
-setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START'}), Text]), This, "setText"),
-        IntegerArray = (get({This, '$class'})):integerArrayValue(This, Text),
-        (get({This, '$class'})):setKeyArray(This, IntegerArray).
+                jloop_n76839.(jloop_n76839, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76839.(jloop_n76839, 0))
+            JR.call(this, :jm_setKeyArray, [JR.call(l_vector, :jm_toArrayType, [JR.anew(JR.call(l_vector, :jm_size, []), nil)])])
+        else
+            throw({:jexception, JR.exception("Exception", "Action Script Input Node Null")})
+        end
+        JR.call(this, :jm_setAllowsChildren, [false])
+        if (!JR.call(this, :jm_isPress, []) && !JR.call(this, :jm_isRelease, [])) do
+            JR.call(this, :jm_setNormal, [])
+        end
+        JR.rput(this, :keyboardActionScriptInputJPanel, KeyboardActionScriptInputJPanel.jnew(this))
+    end)
+  end
 
 
-integerArrayValue(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START'}), Text]), This, "integerArrayValue"),
-        Vector = 'BasicArrayListD':new(),
-        put({local, index}, 0),
-        (fun Loop() -> case (get({local, index}) < string:length(Text)) of true ->
-            try
-            AChar = lists:nth((get({local, index})) + 1, Text),
-            case (AChar =:= $&) of
-                true ->
-                case (lists:nth(((get({local, index}) + 1)) + 1, Text) =:= $#) of
-                    true ->
-                    EndIndex = (get({Text, '$class'})):indexOf(Text, $;, (get({local, index}) + 1)),
-                    case (EndIndex =/= (-1)) of
-                        true ->
-                        NextCharString = string:slice(Text, (get({local, index}) + 2), (EndIndex) - ((get({local, index}) + 2))),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([get({'CommonLabels':getInstance(), 'NEXT'}), " Char String: "]), NextCharString]), This, "integerArrayValue"),
-                        (get({Vector, '$class'})):add(Vector, allbinary_java:to_string(string:slice(NextCharString, get({local, index}), (string:length(NextCharString)) - (get({local, index}))))),
-                        put({local, index}, ((get({local, index}) + string:length(NextCharString)) + 3)),
-                        throw('$continue');
-                        false -> ok
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N70019) -> (get({Target_N70019, '$class'})):get(Target_N70019, allbinary_java:to_string(AChar)) end)('KeySingletonFactory':getHashtable())),
-            put({local, index}, get({local, index}) + 1)
-            catch throw:'$continue' -> ok end,
-            Loop();
-        false -> ok end end)(),
-        IntegerArray = (get({Vector, '$class'})):toArrayType(Vector, array:new((get({Vector, '$class'})):size(Vector), {default, undefined})),
-        IntegerArray.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N70306) -> (get({Target_N70306, '$class'})):createHashMap(Target_N70306) end)('StdUtil':getInstance()),
-        lists:foreach(fun(Index) ->
-            (get({HashMap, '$class'})):put(HashMap, (get({'KeyboardActionScriptInputData', 'KEY'}) + Index), allbinary_java:to_string(array:get(Index, (get({This, '$class'})):getKeyArray(This))))
-        end, lists:seq(0, array:size((get({This, '$class'})):getKeyArray(This)) - 1)),
-        (get({HashMap, '$class'})):put(HashMap, get({'KeyboardActionScriptInputData', 'DELAY_BETWEEN_KEYS'}), allbinary_java:to_string((get({This, '$class'})):getDelayBetweenKeys(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'KeyboardActionScriptInputData', 'PRESS'}), allbinary_java:to_string((get({This, '$class'})):isPress(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'KeyboardActionScriptInputData', 'RELEASE'}), allbinary_java:to_string((get({This, '$class'})):isRelease(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
-        HashMap.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptInput.jinit(this, KeyboardActionScriptInput.jstatic_NAME())
+        KeyboardActionScriptInput.jinitfields(this)
+        if (!JR.call(this, :jm_isPress, []) && !JR.call(this, :jm_isRelease, [])) do
+            JR.call(this, :jm_setNormal, [])
+        end
+        JR.call(this, :jm_setAllowsChildren, [false])
+        JR.call(this, :jm_setTime, [120])
+        JR.rput(this, :keyboardActionScriptInputJPanel, KeyboardActionScriptInputJPanel.jnew(this))
+    end)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = 'BasicProfileActionScriptInput':toXmlNode(This, Document),
-        (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNodeWithValueNodes(Document, get({'KeyboardActionScriptInputData', 'NAME'}), (get({This, '$class'})):toHashMap(This))),
-        Node.
 
-% throws Exception
-process(This, Frame) ->
-        'KeyboardInputAutomationProcessor':process(This).
+  def jm_getDelayBetweenKeys(this) do
+    _ = this
+    JR.get(this, :delayBetweenKeys)
+  end
 
-log(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):toString(This), This, "log").
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'BasicProfileActionScriptInput':toString(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Text: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getText(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isPress: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isPress(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isRelease: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isRelease(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Between Key Delay: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getDelayBetweenKeys(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setDelayBetweenKeys(this, p_delayBetweenKeys) when is_integer(p_delayBetweenKeys) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :delayBetweenKeys, p_delayBetweenKeys)
+    end)
+  end
+
+  def jm_setDelayBetweenKeys(this, a1), do: JR.scall(BasicProfileActionScriptInput, :jm_setDelayBetweenKeys, [this, a1])
+
+
+  def jm_isPress(this) do
+    _ = this
+    JR.get(this, :press)
+  end
+
+
+  def jm_setPress(this, p_press) when is_boolean(p_press) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :press, p_press)
+    end)
+  end
+
+  def jm_setPress(this, a1), do: JR.scall(BasicProfileActionScriptInput, :jm_setPress, [this, a1])
+
+
+  def jm_isRelease(this) do
+    _ = this
+    JR.get(this, :release)
+  end
+
+
+  def jm_setRelease(this, p_release) when is_boolean(p_release) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :release, p_release)
+    end)
+  end
+
+  def jm_setRelease(this, a1), do: JR.scall(BasicProfileActionScriptInput, :jm_setRelease, [this, a1])
+
+
+  def jm_isNormal(this) do
+    _ = this
+    (JR.call(this, :jm_isRelease, []) && JR.call(this, :jm_isPress, []))
+  end
+
+
+  def jm_setNormal(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setPress, [true])
+        JR.call(this, :jm_setRelease, [true])
+    end)
+  end
+
+
+  def jm_getKeyArray(this) do
+    _ = this
+    JR.get(this, :keyArray)
+  end
+
+
+  def jm_setKeyArray(this, p_keyArray) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (p_keyArray != nil) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :START)) <> JR.str(JR.alength(p_keyArray)), this, "setKeyArray"])
+        end
+        JR.rput(this, :keyArray, p_keyArray)
+    end)
+  end
+
+
+  def jm_showDialog(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(JR.get(this, :keyboardActionScriptInputJPanel), :jm_getKeyActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
+
+
+  def jm_getText(this) do
+    _ = this
+    JR.call(this, :jm_getText, [JR.call(this, :jm_getKeyArray, [])])
+  end
+
+  def jm_getText(p_integerArray) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :index, 0)
+        l_stringBuffer = StringMaker.jnew()
+        JR.jwhile(fn -> (JR.lget(f, :index) < JR.alength(p_integerArray)) end, fn ->
+            l_nextInteger = JR.aget(p_integerArray, JR.lget(f, :index))
+            if KeyUtil.jm_isNormallyDisplayed(l_nextInteger) do
+                JR.call(l_stringBuffer, :jm_append, [J.KeyEvent.jm_getKeyText(l_nextInteger)])
+            else
+                JR.call(l_stringBuffer, :jm_append, ["&\#" <> JR.str(l_nextInteger) <> ";"])
+            end
+            JR.lpostinc(f, :index, 1, :int32)
+        end)
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :START)) <> JR.str(p_text), this, "setText"])
+        l_integerArray = __MODULE__.jm_integerArrayValue(this, p_text)
+        JR.call(this, :jm_setKeyArray, [l_integerArray])
+    end)
+  end
+
+  def jm_setText(this, a1), do: JR.scall(BasicProfileActionScriptInput, :jm_setText, [this, a1])
+
+
+
+  def jm_integerArrayValue(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :START)) <> JR.str(p_text), this, "integerArrayValue"])
+        l_vector = BasicArrayListD.jnew()
+        JR.lset(f, :index, 0)
+        JR.jwhile(fn -> (JR.lget(f, :index) < JR.string_length(p_text)) end, fn ->
+            l_aChar = JR.char_at(p_text, JR.lget(f, :index))
+            if (l_aChar == ?&) do
+                if (JR.char_at(p_text, JR.int32(JR.lget(f, :index) + 1)) == ?#) do
+                    l_endIndex = JR.index_of(p_text, ?;)
+                    if (l_endIndex != -1) do
+                        l_nextCharString = JR.substring(p_text, JR.int32(JR.lget(f, :index) + 2), l_endIndex)
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :NEXT)) <> " Char String: " <> JR.str(l_nextCharString), this, "integerArrayValue"])
+                        JR.call(l_vector, :jm_add, [JR.box_integer(JR.substring(l_nextCharString, JR.lget(f, :index), JR.string_length(l_nextCharString)), 32)])
+                        JR.lset(f, :index, JR.int32(JR.int32(JR.lget(f, :index) + JR.string_length(l_nextCharString)) + 3))
+                        throw(:jcontinue)
+                    end
+                end
+            end
+            JR.call(l_vector, :jm_add, [JR.call(KeySingletonFactory.jm_getHashtable(), :jm_get, [JR.char_str(l_aChar)])])
+            JR.lpostinc(f, :index, 1, :int32)
+        end)
+        l_integerArray = JR.call(l_vector, :jm_toArrayType, [JR.anew(JR.call(l_vector, :jm_size, []), nil)])
+        throw({:jreturn, l_integerArray})
+    end)
+  end
+
+  def jm_integerArrayValue(this, a1), do: JR.scall(BasicProfileActionScriptInput, :jm_integerArrayValue, [this, a1])
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        (jloop_n80525 = fn jloop_n80525, l_index ->
+          if (l_index < JR.alength(JR.call(this, :jm_getKeyArray, []))) do
+            JR.call(l_hashMap, :jm_put, [JR.str(KeyboardActionScriptInputData.jstatic_KEY()) <> JR.str(l_index), JR.str(JR.aget(JR.call(this, :jm_getKeyArray, []), l_index))])
+            jloop_n80525.(jloop_n80525, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n80525.(jloop_n80525, 0))
+        JR.call(l_hashMap, :jm_put, [KeyboardActionScriptInputData.jstatic_DELAY_BETWEEN_KEYS(), JR.str(JR.call(this, :jm_getDelayBetweenKeys, []))])
+        JR.call(l_hashMap, :jm_put, [KeyboardActionScriptInputData.jstatic_PRESS(), JR.str(JR.call(this, :jm_isPress, []))])
+        JR.call(l_hashMap, :jm_put, [KeyboardActionScriptInputData.jstatic_RELEASE(), JR.str(JR.call(this, :jm_isRelease, []))])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toHashMap()"])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.scall(BasicProfileActionScriptInput, :jm_toXmlNode, [this, p_document])
+        JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNodeWithValueNodes(p_document, KeyboardActionScriptInputData.jstatic_NAME(), JR.call(this, :jm_toHashMap, []))])
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_process(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        KeyboardInputAutomationProcessor.jm_process(this)
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(this, :jm_toString, []), this, "log"])
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.scall(BasicProfileActionScriptInput, :jm_toString, [this])])
+        JR.call(l_stringBuffer, :jm_append, [" Text: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getText, [])])
+        JR.call(l_stringBuffer, :jm_append, [" isPress: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isPress, [])])
+        JR.call(l_stringBuffer, :jm_append, [" isRelease: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isRelease, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Between Key Delay: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getDelayBetweenKeys, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

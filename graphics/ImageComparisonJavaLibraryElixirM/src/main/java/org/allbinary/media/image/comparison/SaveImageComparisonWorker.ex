@@ -1,75 +1,132 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.time.TimeDelayHelper
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
--module('SaveImageComparisonWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ImageComparisonResultsListener
+defmodule SaveImageComparisonWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, running}, false),
-    put({This, imageComparisonInfoVector}, 'BasicArrayListD':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ImageComparisonResultsListener]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onImageComparisonResultsEvent), do: ImageComparisonResultsEvent
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :running, false)
+    JR.put(this, :imageComparisonInfoVector, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        JR.rput(this, :imageComparisonInfoVector, BasicArrayListD.jnew())
+    nil
+  end
 
-onImageComparisonResultsEvent(This, ImageComparisonResultsEvent) ->
-        (get({get({This, imageComparisonInfoVector}), '$class'})):add(get({This, imageComparisonInfoVector}), ImageComparisonResultsEvent),
-        (get({This, '$class'})):run(This).
 
-onEvent(This, AllBinaryEventObject) ->
-        (get({This, '$class'})):onImageComparisonResultsEvent(This, AllBinaryEventObject).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-isRunning(This) ->
-        get({This, running}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
 
-run(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
-            TimeHelper = 'TimeDelayHelper':new(1000),
-            (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-            ImageComparisonResultsEvent = (get({get({This, imageComparisonInfoVector}), '$class'})):get(get({This, imageComparisonInfoVector}), 0),
-            ImageComparisonInfo = (get({ImageComparisonResultsEvent, '$class'})):getImageComparisonResult(ImageComparisonResultsEvent),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({ImageComparisonInfo, '$class'})):toString(ImageComparisonInfo), This, get({get({This, commonStrings}), 'RUN'})),
-            (fun(Target_N66692) -> (get({Target_N66692, '$class'})):save(Target_N66692, ImageComparisonInfo, (get({ImageComparisonInfo, '$class'})):getFrameTwo(ImageComparisonInfo)) end)('ComparisonImageInputOutput':new()),
-            (get({get({This, imageComparisonInfoVector}), '$class'})):remove(get({This, imageComparisonInfoVector}), ImageComparisonInfo),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
-        end.
+  def jm_onImageComparisonResultsEvent(this, p_imageComparisonResultsEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :imageComparisonInfoVector), :jm_add, [p_imageComparisonResultsEvent])
+        JR.call(this, :jm_run, [])
+    end)
+  end
+
+
+  def jm_onEvent(this, p_allBinaryEventObject) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_onImageComparisonResultsEvent, [p_allBinaryEventObject])
+    end)
+  end
+
+
+  def jm_isRunning(this) do
+    _ = this
+    JR.get(this, :running)
+  end
+
+
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :running, p_running)
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(this, :jm_setRunning, [true])
+            l_timeHelper = TimeDelayHelper.jnew(1000)
+            JR.call(l_timeHelper, :jm_setStartTimeTNT, [])
+            l_imageComparisonResultsEvent = JR.call(JR.get(this, :imageComparisonInfoVector), :jm_get, [0])
+            l_imageComparisonInfo = JR.call(l_imageComparisonResultsEvent, :jm_getImageComparisonResult, [])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_imageComparisonInfo, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(ComparisonImageInputOutput.jnew(), :jm_save, [l_imageComparisonInfo, JR.call(l_imageComparisonInfo, :jm_getFrameTwo, [])])
+            JR.call(JR.get(this, :imageComparisonInfoVector), :jm_remove, [l_imageComparisonInfo])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :ELAPSED)) <> JR.str(JR.call(l_timeHelper, :jm_getElapsedTNT, [])), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule GameConfigurationGauge do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Gauge
   def jstatic_method?(_, _), do: false
 
@@ -45,7 +46,7 @@ defmodule GameConfigurationGauge do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        Gauge.jinit(this, JR.call(p_gameConfiguration, :jm_getName, []), JR.call(JR.call(p_gameConfiguration, :jm_isModifiable, []), :jm_booleanValue, []), (JR.call(JR.call(p_gameConfiguration, :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(p_gameConfiguration, :jm_getMinValue, []), :jm_intValue, [])), (JR.call(JR.call(p_gameConfiguration, :jm_getValue, []), :jm_intValue, []) - JR.call(JR.call(p_gameConfiguration, :jm_getMinValue, []), :jm_intValue, [])))
+        Gauge.jinit(this, JR.call(p_gameConfiguration, :jm_getName, []), JR.call(JR.call(p_gameConfiguration, :jm_isModifiable, []), :jm_booleanValue, []), JR.int32(JR.call(JR.call(p_gameConfiguration, :jm_getMaxValue, []), :jm_intValue, []) - JR.call(JR.call(p_gameConfiguration, :jm_getMinValue, []), :jm_intValue, [])), JR.int32(JR.call(JR.call(p_gameConfiguration, :jm_getValue, []), :jm_intValue, []) - JR.call(JR.call(p_gameConfiguration, :jm_getMinValue, []), :jm_intValue, [])))
         GameConfigurationGauge.jinitfields(this)
     end)
   end

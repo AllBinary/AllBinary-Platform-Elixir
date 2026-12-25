@@ -1,75 +1,104 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import javax.servlet.jsp.JspTagException
-% import javax.servlet.jsp.tagext.Tag
-% import admin.taghelpers.InventoryHelperFactory
-% import admin.taghelpers.InventoryRequestHelperFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('InventoryTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InventoryTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TableTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, storeName}, undefined),
-    ok.
+  def jparam_type(:jm_setStoreName), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :storeName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'TableTag':'$init'(This),
-        init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'InventoryHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'InventoryRequestHelperFactory':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value).
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case (get({This, '$class'})):isEnabled(This) of
-                true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                    true ->
-                    case (((((fun(Target_N66029) -> (get({Target_N66029, '$class'})):compareTo(Target_N66029, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'BACKUP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0) andalso ((fun(Target_N66100) -> (get({Target_N66100, '$class'})):compareTo(Target_N66100, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'RESTORE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66172) -> (get({Target_N66172, '$class'})):compareTo(Target_N66172, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66223) -> (get({Target_N66223, '$class'})):compareTo(Target_N66223, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) of
-                        true ->
-                        ParentTag = (get({This, '$class'})):getParent(This),
-                        (fun(Target_N66316) -> (get({Target_N66316, '$class'})):isValid(Target_N66316, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
-                        (fun(Target_N66358) -> (get({Target_N66358, '$class'})):put(Target_N66358, get({'AbTagData', 'PARENT'}), ParentTag) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                        (fun(Target_N66408) -> (get({Target_N66408, '$class'})):put(Target_N66408, get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})) end)((get({This, '$class'})):getPropertiesHashMap(This));
-                        false -> ok
-                    end,
-                    throw({'$return', 'TableTag':doStartTag(This)});
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            get({'InventoryTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'InventoryTag', 'SKIP_BODY'})
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TableTag.jinit(this)
+        InventoryTag.jinitfields(this)
+        JR.call(this, :jm_setTagHelperFactory, [InventoryHelperFactory.jnew()])
+        JR.call(this, :jm_setTagRequestHelperFactory, [InventoryRequestHelperFactory.jnew()])
+    end)
+  end
+
+
+  def jm_setStoreName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :storeName, p_value)
+    end)
+  end
+
+  def jm_setStoreName(this, a1), do: JR.scall(TableTag, :jm_setStoreName, [this, a1])
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(this, :jm_isEnabled, []) do
+                if (JR.call(this, :jm_getCommand, []) != nil) do
+                    if ((((JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_BACKUP()]) != 0) && (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_RESTORE()]) != 0)) && (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :CREATE)]) != 0)) && (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :DROP)]) != 0)) do
+                        l_parentTag = JR.call(this, :jm_getParent, [])
+                        JR.call(ParentInventoryTagHelper.jm_getInstance(), :jm_isValid, [this, l_parentTag])
+                        JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_put, [AbTagData.jstatic_PARENT(), l_parentTag])
+                        JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), JR.get(this, :storeName)])
+                    end
+                    throw({:jreturn, JR.scall(TableTag, :jm_doStartTag, [this])})
+                end
+            end
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

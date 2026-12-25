@@ -1,78 +1,121 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.properties.root.store.theme
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.category.properties.root.store.RootStoreCategoryProperties
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.properties.root.store.theme
 
--module('RootStoreThemeCategoryProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RootStoreThemeCategoryProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RootStoreCategoryProperties', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: RootStoreCategoryProperties
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface).
-
-new(TransformInfoInterface, AbPath) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, AbPath),
-    This.
-
-'$init'(This, TransformInfoInterface, AbPath) ->
-        'RootStoreCategoryProperties':'$init'(This, TransformInfoInterface, AbPath)
-% unreachable Java constructor overload with the same guards as an earlier clause
-
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-% throws Exception
-initPath(This) ->
-        TransformInfoHttpStoreInterface = get({This, transformInfoInterface}),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'RootStoreThemeCategoryProperties', 'FREEBLISKET_PATH_GLOBALS'})), 'THEMEPATH'})),
-        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        HttpServletRequest = (fun(Target_N66906) -> (get({Target_N66906, '$class'})):getRequest(Target_N66906) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
-        put({This, webAppAbPath}, 'AbPath':new(lists:concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(lists:concat([(get({get({'RootStoreThemeCategoryProperties', 'URLGLOBALS'}), '$class'})):getMainPath(get({'RootStoreThemeCategoryProperties', 'URLGLOBALS'})), (get({AbPath, '$class'})):toString(AbPath)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RootStoreCategoryProperties.jinit(this, p_transformInfoInterface)
+        RootStoreThemeCategoryProperties.jinitfields(this)
+    end)
+  end
+
+
+  def jnew(p_transformInfoInterface, p_abPath) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_abPath)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_abPath) do
+    cond do
+      JR.instance_of(p_abPath, AbPath) -> jctor_N71281(this, p_transformInfoInterface, p_abPath)
+      JR.instance_of(p_abPath, Node) -> jctor_N71375(this, p_transformInfoInterface, p_abPath)
+      true -> jctor_N71469(this, p_transformInfoInterface, p_abPath)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N71281, [TransformInfoInterface, AbPath]}, {:jctor_N71375, [TransformInfoInterface, Node]}, {:jctor_N71469, [TransformInfoInterface, J.HashMap]}]
+
+
+  def jctor_N71281(this, p_transformInfoInterface, p_abPath) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RootStoreCategoryProperties.jinit(this, p_transformInfoInterface, p_abPath)
+        RootStoreThemeCategoryProperties.jinitfields(this)
+    end)
+  end
+
+  def jctor_N71375(this, p_transformInfoInterface, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RootStoreCategoryProperties.jinit(this, p_transformInfoInterface, p_node)
+        RootStoreThemeCategoryProperties.jinitfields(this)
+    end)
+  end
+
+  def jctor_N71469(this, p_transformInfoInterface, p_categoryPropertiesHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RootStoreCategoryProperties.jinit(this, p_transformInfoInterface, p_categoryPropertiesHashMap)
+        RootStoreThemeCategoryProperties.jinitfields(this)
+    end)
+  end
+
+
+
+
+  def jm_initPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_transformInfoHttpStoreInterface = JR.get(this, :transformInfoInterface)
+        l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(l_transformInfoHttpStoreInterface, :jm_getStoreName, []))
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_storeFrontInterface, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :THEMEPATH)])
+        l_abPath = AbPath.jnew(JR.call(l_stringBuffer, :jm_toString, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        l_httpServletRequest = JR.call(JR.call(l_transformInfoHttpStoreInterface, :jm_getPageContext, []), :jm_getRequest, [])
+        JR.rput(this, :webAppAbPath, AbPath.jnew(JR.str(JR.call(l_httpServletRequest, :jm_getContextPath, [])) <> JR.str(JR.call(l_abPath, :jm_toString, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.call(this, :jm_setRootFilePath, [AbPath.jnew(JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(JR.call(l_abPath, :jm_toString, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))])
+    end)
+  end
+end
+
 

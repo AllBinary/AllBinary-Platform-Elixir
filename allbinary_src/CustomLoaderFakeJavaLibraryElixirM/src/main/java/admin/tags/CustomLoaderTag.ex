@@ -1,90 +1,145 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import javax.servlet.jsp.JspTagException
-% import org.allbinary.globals.AppUrlGlobals
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.CustomTagSupport
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('CustomLoaderTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CustomLoaderTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CustomTagSupport', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CustomTagSupport
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, command}, undefined),
-    put({This, webappPath}, undefined),
-    ok.
+  def jparam_type(:jm_setCommand), do: String
+  def jparam_type(:jm_setWebappPath), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :command, nil)
+    JR.put(this, :webappPath, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'CustomTagSupport':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
-setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
 
-setWebappPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, webappPath}, Value).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws LicensingException
-setCustomLoaderWebappPath(This) ->
-        try
-            UrlGlobals = 'AppUrlGlobals':new(),
-            (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, get({This, webappPath})),
-            (get({get({'CustomLoaderTag', 'URLGLOBALS'}), '$class'})):init(get({'CustomLoaderTag', 'URLGLOBALS'}), UrlGlobals)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setCustomLoaderWebappPath()", E);
-                false -> ok
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      CustomTagSupport.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_setCommand(this, p_command) when (is_binary(p_command) or is_nil(p_command)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :command, p_command)
+    end)
+  end
+
+  def jm_setCommand(this, a1), do: JR.scall(CustomTagSupport, :jm_setCommand, [this, a1])
+
+
+  def jm_setWebappPath(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :webappPath, p_value)
+    end)
+  end
+
+  def jm_setWebappPath(this, a1), do: JR.scall(CustomTagSupport, :jm_setWebappPath, [this, a1])
+
+
+  def jm_setCustomLoaderWebappPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_urlGlobals = AppUrlGlobals.jnew()
+            JR.call(l_urlGlobals, :jm_setWebappPath, [JR.get(this, :webappPath)])
+            URLGLOBALS.jm_init(l_urlGlobals)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setCustomLoaderWebappPath()", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                false -> ok
-            end,
-            case (get({This, command}) =/= undefined) of
-                true ->
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({'CustomLoaderTag', 'GLOBALS2'}), 'SET'})) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):setCustomLoaderWebappPath(This);
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            get({'CustomLoaderTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'CustomLoaderTag', 'SKIP_BODY'})
-        end.
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+            end
+            if (JR.get(this, :command) != nil) do
+                if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_SET()]) == 0) do
+                    __MODULE__.jm_setCustomLoaderWebappPath(this)
+                end
+            end
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

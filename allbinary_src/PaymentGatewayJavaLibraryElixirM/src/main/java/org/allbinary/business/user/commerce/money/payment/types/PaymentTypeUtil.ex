@@ -1,172 +1,224 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.types
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.crypt.file.CryptFileReader
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
--module('PaymentTypeUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PaymentTypeUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'PaymentTypeUtil':new()),
-        ok,
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'PAYMENTGATEWAYFILEPATHSTRING'}, undefined),
-    put({This, 'SHIPPINGMETHODSFILENAME'}, "paymentGatewayTypes.xml"),
-    put({This, defaultName}, undefined),
-    put({This, paymentTypeVector}, 'BasicArrayListD':new()),
-    ok.
+  def jparam_type(:jm_add), do: PaymentType
+  def jparam_type(:jm_get), do: String
+  def jparam_type(:jm_initDefault), do: String
+  def jparam_type(:jm_getDefault), do: String
+  def jparam_type(:jm_isContain), do: PaymentType
+  def jparam_type(:jm_difference), do: BasicArrayList
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PaymentTypeUtil.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        nil
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :PAYMENTGATEWAYFILEPATHSTRING, nil)
+    JR.put(this, :SHIPPINGMETHODSFILENAME, nil)
+    JR.put(this, :defaultName, nil)
+    JR.put(this, :paymentTypeVector, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        JR.rput(this, :SHIPPINGMETHODSFILENAME, "paymentGatewayTypes.xml")
+        JR.rput(this, :defaultName, nil)
+        JR.rput(this, :paymentTypeVector, BasicArrayListD.jnew())
+    nil
+  end
 
 
 
-getInstance() ->
-        get({'PaymentTypeUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    PaymentTypeUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        StringBuffer = 'StringMaker':new(),
-        Sep = get({'AbPathData':getInstance(), 'SEPARATOR'}),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "user"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "commerce"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "money"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "payment"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "gateway"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        put({This, 'PAYMENTGATEWAYFILEPATHSTRING'}, (get({StringBuffer, '$class'})):toString(StringBuffer)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-add(This, PaymentType) ->
-        (get({get({This, paymentTypeVector}), '$class'})):add(get({This, paymentTypeVector}), PaymentType).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_stringBuffer = StringMaker.jnew()
+        l_sep = JR.get(AbPathData.jm_getInstance(), :SEPARATOR)
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, ["generic"])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, ["user"])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, ["commerce"])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, ["money"])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, ["payment"])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, ["gateway"])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.rput(this, :PAYMENTGATEWAYFILEPATHSTRING, JR.call(l_stringBuffer, :jm_toString, []))
+    end)
+  end
 
-% throws Exception
-get(This, PaymentTypeString) when (is_list(PaymentTypeString) orelse PaymentTypeString =:= undefined) ->
-        try
-        Size = (get({get({This, paymentTypeVector}), '$class'})):size(get({This, paymentTypeVector})),
-        lists:foreach(fun(I) ->
-            PaymentType = (get({get({This, paymentTypeVector}), '$class'})):get(get({This, paymentTypeVector}), I),
-            case ((fun(Target_N67389) -> (get({Target_N67389, '$class'})):compareTo(Target_N67389, PaymentTypeString) end)((fun(Target_N67396) -> (get({Target_N67396, '$class'})):getName(Target_N67396) end)((get({PaymentType, '$class'})):getBasicPaymentType(PaymentType))) =:= 0) of
-                true ->
-                throw({'$return', PaymentType});
-                false -> ok
+
+  def jm_add(this, p_paymentType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :paymentTypeVector), :jm_add, [p_paymentType])
+    end)
+  end
+
+
+  def jm_get(this, p_paymentTypeString) when (is_binary(p_paymentTypeString) or is_nil(p_paymentTypeString)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_size = JR.call(JR.get(this, :paymentTypeVector), :jm_size, [])
+        (jloop_n74376 = fn jloop_n74376, l_i ->
+          if (l_i < l_size) do
+            l_paymentType = JR.call(JR.get(this, :paymentTypeVector), :jm_get, [l_i])
+            if (JR.call(JR.call(JR.call(l_paymentType, :jm_getBasicPaymentType, []), :jm_getName, []), :jm_compareTo, [p_paymentTypeString]) == 0) do
+                throw({:jreturn, l_paymentType})
             end
-        end, lists:seq(0, Size - 1)),
-        erlang:error({'Exception', lists:concat(["Unknown PaymentType: ", PaymentTypeString])})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n74376.(jloop_n74376, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n74376.(jloop_n74376, 0))
+        throw({:jexception, JR.exception("Exception", "Unknown PaymentType: " <> JR.str(p_paymentTypeString))})
+    end)
+  end
 
-% throws Exception
-initDefault(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["initDefault Payment: ", get({This, defaultName})]), This, "initDefault");
-            false -> ok
-        end,
-        case (fun(Target_N67850) -> (get({Target_N67850, '$class'})):isEmpty(Target_N67850, get({This, defaultName})) end)('StringValidationUtil':getInstance()) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'PaymentTypeUtil', 'URLGLOBALS'}), '$class'})):getMainPath(get({'PaymentTypeUtil', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'PaymentTypeUtil', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'PaymentTypeUtil', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, StoreName),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'PAYMENTGATEWAYFILEPATHSTRING'})),
-            AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'SHIPPINGMETHODSFILENAME'})),
-            Data = (fun(Target_N68222) -> (get({Target_N68222, '$class'})):get(Target_N68222, AbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-            Document = 'DomDocumentHelper':create(Data),
-            NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'PaymentGatewaysData', 'NAME'})),
-            lists:foreach(fun(Index) ->
-                Node = (get({NodeList, '$class'})):item(NodeList, Index),
-                DefaultPaymentGatewayNode = 'DomSearchHelper':getNode(get({'EntryData':getInstance(), 'DEFAULT'}), (get({Node, '$class'})):getChildNodes(Node)),
-                DefaultPaymentGatewayNodeValue = 'DomNodeHelper':getTextNodeValue(DefaultPaymentGatewayNode),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["DefaultPaymentGatewayNodeValue: ", DefaultPaymentGatewayNodeValue]), This, "initDefault");
-                    false -> ok
-                end,
-                case (not (fun(Target_N68877) -> (get({Target_N68877, '$class'})):isEmpty(Target_N68877, DefaultPaymentGatewayNodeValue) end)('StringValidationUtil':getInstance())) of
-                    true ->
-                    put({This, defaultName}, DefaultPaymentGatewayNodeValue);
-                    false -> ok
+
+  def jm_initDefault(this, p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENT)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["initDefault Payment: " <> JR.str(JR.get(this, :defaultName)), this, "initDefault"])
+        end
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :defaultName)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+            JR.call(l_stringBuffer, :jm_append, [p_storeName])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :PAYMENTGATEWAYFILEPATHSTRING)])
+            l_abPath = AbPath.jnew(JR.call(l_stringBuffer, :jm_toString, []), JR.get(this, :SHIPPINGMETHODSFILENAME))
+            l_data = JR.call(CryptFileReader.jnew(JR.get(TransformInfoObjectConfigData.jm_getInstance(), :UNCRYPTED_EXTENSION), JR.get(TransformInfoObjectConfigData.jm_getInstance(), :ENCRYPTED_EXTENSION)), :jm_get, [l_abPath])
+            l_document = DomDocumentHelper.jm_create(l_data)
+            l_nodeList = JR.call(l_document, :jm_getElementsByTagName, [PaymentGatewaysData.jstatic_NAME()])
+            (jloop_n75395 = fn jloop_n75395, l_index ->
+              if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+                l_node = JR.call(l_nodeList, :jm_item, [l_index])
+                l_defaultPaymentGatewayNode = DomSearchHelper.jm_getNode(JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.call(l_node, :jm_getChildNodes, []))
+                l_defaultPaymentGatewayNodeValue = DomNodeHelper.jm_getTextNodeValue(l_defaultPaymentGatewayNode)
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENT)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["DefaultPaymentGatewayNodeValue: " <> JR.str(l_defaultPaymentGatewayNodeValue), this, "initDefault"])
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
-            false -> ok
-        end.
-
-% throws Exception
-getDefault(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-        try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getDefault");
-            false -> ok
-        end,
-        (get({This, '$class'})):initDefault(This, StoreName),
-        case (not (fun(Target_N69341) -> (get({Target_N69341, '$class'})):isEmpty(Target_N69341, get({This, defaultName})) end)('StringValidationUtil':getInstance())) of
-            true ->
-            throw({'$return', (get({This, '$class'})):get(This, get({This, defaultName}))});
-            false -> ok
-        end,
-        erlang:error({'Exception', lists:concat(["No Default: ", get({This, defaultName})])})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-isContain(This, PaymentType) ->
-        (get({get({This, paymentTypeVector}), '$class'})):contains(get({This, paymentTypeVector}), PaymentType).
-
-difference(This, A_PaymentTypeVector) ->
-        Diff = 'BasicArrayListD':new(),
-        Size = (get({get({This, paymentTypeVector}), '$class'})):size(get({This, paymentTypeVector})),
-        lists:foreach(fun(I) ->
-            PaymentType = (get({get({This, paymentTypeVector}), '$class'})):get(get({This, paymentTypeVector}), I),
-            case (not (get({A_PaymentTypeVector, '$class'})):contains(A_PaymentTypeVector, PaymentType)) of
-                true ->
-                (get({Diff, '$class'})):add(Diff, PaymentType);
-                false -> ok
+                if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_defaultPaymentGatewayNodeValue]) do
+                    JR.rput(this, :defaultName, l_defaultPaymentGatewayNodeValue)
+                end
+                jloop_n75395.(jloop_n75395, JR.int32(l_index + 1))
+              end
             end
-        end, lists:seq(0, Size - 1)),
-        Diff.
+            jloop_n75395.(jloop_n75395, 0))
+        end
+    end)
+  end
+
+
+  def jm_getDefault(this, p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENT)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "getDefault"])
+        end
+        JR.call(this, :jm_initDefault, [p_storeName])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :defaultName)]) do
+            throw({:jreturn, JR.call(this, :jm_get, [JR.get(this, :defaultName)])})
+        end
+        throw({:jexception, JR.exception("Exception", "No Default: " <> JR.str(JR.get(this, :defaultName)))})
+    end)
+  end
+
+
+  def jm_isContain(this, p_paymentType) do
+    _ = this
+    JR.call(JR.get(this, :paymentTypeVector), :jm_contains, [p_paymentType])
+  end
+
+
+  def jm_difference(this, p_a_PaymentTypeVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_diff = BasicArrayListD.jnew()
+        l_size = JR.call(JR.get(this, :paymentTypeVector), :jm_size, [])
+        (jloop_n76413 = fn jloop_n76413, l_i ->
+          if (l_i < l_size) do
+            l_paymentType = JR.call(JR.get(this, :paymentTypeVector), :jm_get, [l_i])
+            if !JR.call(p_a_PaymentTypeVector, :jm_contains, [l_paymentType]) do
+                JR.call(l_diff, :jm_add, [l_paymentType])
+            end
+            jloop_n76413.(jloop_n76413, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n76413.(jloop_n76413, 0))
+        throw({:jreturn, l_diff})
+    end)
+  end
+end
+
 

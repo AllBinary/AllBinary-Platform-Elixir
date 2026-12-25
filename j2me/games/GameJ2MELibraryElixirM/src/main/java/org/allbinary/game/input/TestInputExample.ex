@@ -16,6 +16,7 @@
 defmodule TestInputExample do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [TestInputInterface]
   def jstatic_method?(_, _), do: false
@@ -73,7 +74,7 @@ defmodule TestInputExample do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :testValue, 1)
+        JR.postinc(this, :testValue, 1, :int32)
     end)
   end
 
@@ -82,7 +83,7 @@ defmodule TestInputExample do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :testValue, -1)
+        JR.postinc(this, :testValue, -1, :int32)
     end)
   end
 

@@ -1,167 +1,233 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.image.gui
-% import java.awt
-% import java.awt.image.BufferedImage
-% import java.awt.image.RenderedImage
-% import java.io.File
-% import java.io.IOException
-% import javax.imageio.ImageIO
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.media.image.CanvasExpandUtil
-% import org.allbinary.media.image.CanvasTrimUtil
-% import org.allbinary.media.image.ImageProcessedVisitor
-% import org.allbinary.media.image.ImageProcessorInput
-% import org.allbinary.media.image.ImageStrings
-% import org.allbinary.string.CommonPhoneStrings
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
 
--module('CanvasImageJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ImageProcessedVisitor
+defmodule CanvasImageJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jinterfaces(), do: [ImageProcessedVisitor]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, imageStrings}, 'ImageStrings':getInstance()),
-    put({This, imageProcessorInput}, undefined),
-    put({This, result}, undefined),
-    put({This, generateJButton}, undefined),
-    put({This, heightReductionTextField}, undefined),
-    put({This, heightReductionTextField1}, undefined),
-    put({This, jLabel4}, undefined),
-    put({This, jLabel5}, undefined),
-    put({This, jLabel6}, undefined),
-    put({This, jLabel7}, undefined),
-    put({This, jLabel8}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, jPanel2}, undefined),
-    put({This, widthReductionTextField}, undefined),
-    put({This, widthReductionTextField1}, undefined),
-    put({This, writeOverOriginalJCheckBox}, undefined),
-    ok.
+  def jparam_type(:jm_writeOverOriginalJCheckBoxActionPerformed), do: ActionEvent
+  def jparam_type(:jm_generateJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_widthReductionTextFieldActionPerformed), do: ActionEvent
+  def jparam_type(:jm_widthReductionTextField1ActionPerformed), do: ActionEvent
+  def jparam_type(:jm_setImageProcessorInput), do: ImageProcessorInput
+  def jparam_type(_), do: nil
 
 
-new(ImageProcessorInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageProcessorInput),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :imageStrings, nil)
+    JR.put(this, :imageProcessorInput, nil)
+    JR.put(this, :result, nil)
+    JR.put(this, :generateJButton, nil)
+    JR.put(this, :heightReductionTextField, nil)
+    JR.put(this, :heightReductionTextField1, nil)
+    JR.put(this, :jLabel4, nil)
+    JR.put(this, :jLabel5, nil)
+    JR.put(this, :jLabel6, nil)
+    JR.put(this, :jLabel7, nil)
+    JR.put(this, :jLabel8, nil)
+    JR.put(this, :jPanel1, nil)
+    JR.put(this, :jPanel2, nil)
+    JR.put(this, :widthReductionTextField, nil)
+    JR.put(this, :widthReductionTextField1, nil)
+    JR.put(this, :writeOverOriginalJCheckBox, nil)
+    nil
+  end
 
-'$init'(This, ImageProcessorInput) ->
-        'JPanel':'$init'(This),
-        init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        put({This, imageProcessorInput}, ImageProcessorInput).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :imageStrings, ImageStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-process(This) ->
-        (fun(Target_N66445) -> (get({Target_N66445, '$class'})):start(Target_N66445) end)('Thread':new() % Java anonymous class body: implement it as a module
-%             ok % run
-).
 
-initComponents(This) ->
-        put({This, writeOverOriginalJCheckBox}, 'JCheckBox':new()),
-        put({This, jPanel1}, 'JPanel':new() % Java anonymous class body: implement it as a module
-%             ok % paint
-),
-        put({This, generateJButton}, 'JButton':new()),
-        put({This, jLabel4}, 'JLabel':new()),
-        put({This, jPanel2}, 'JPanel':new()),
-        put({This, jLabel5}, 'JLabel':new()),
-        put({This, widthReductionTextField}, 'JTextField':new()),
-        put({This, jLabel6}, 'JLabel':new()),
-        put({This, heightReductionTextField}, 'JTextField':new()),
-        put({This, widthReductionTextField1}, 'JTextField':new()),
-        put({This, jLabel7}, 'JLabel':new()),
-        put({This, jLabel8}, 'JLabel':new()),
-        put({This, heightReductionTextField1}, 'JTextField':new()),
-        (get({get({This, writeOverOriginalJCheckBox}), '$class'})):setSelected(get({This, writeOverOriginalJCheckBox}), true),
-        (get({get({This, writeOverOriginalJCheckBox}), '$class'})):setText(get({This, writeOverOriginalJCheckBox}), "Write Over Original"),
-        (get({get({This, writeOverOriginalJCheckBox}), '$class'})):addActionListener(get({This, writeOverOriginalJCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        JPanel1Layout = 'GroupLayout':new(get({This, jPanel1})),
-        (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), JPanel1Layout),
-        (get({JPanel1Layout, '$class'})):setHorizontalGroup(JPanel1Layout, (fun(Target_N68473) -> (get({Target_N68473, '$class'})):addGap(Target_N68473, 0, 0, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({JPanel1Layout, '$class'})):setVerticalGroup(JPanel1Layout, (fun(Target_N68590) -> (get({Target_N68590, '$class'})):addGap(Target_N68590, 0, 196, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({get({This, generateJButton}), '$class'})):setText(get({This, generateJButton}), "Generate"),
-        (get({get({This, generateJButton}), '$class'})):addActionListener(get({This, generateJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel4}), '$class'})):setText(get({This, jLabel4}), "Results:"),
-        (get({get({This, jLabel5}), '$class'})):setText(get({This, jLabel5}), "Right:"),
-        (get({get({This, widthReductionTextField}), '$class'})):setText(get({This, widthReductionTextField}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({get({This, widthReductionTextField}), '$class'})):addActionListener(get({This, widthReductionTextField}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel6}), '$class'})):setText(get({This, jLabel6}), "Bottom"),
-        (get({get({This, heightReductionTextField}), '$class'})):setText(get({This, heightReductionTextField}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({get({This, widthReductionTextField1}), '$class'})):setText(get({This, widthReductionTextField1}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({get({This, widthReductionTextField1}), '$class'})):addActionListener(get({This, widthReductionTextField1}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel7}), '$class'})):setText(get({This, jLabel7}), "Top"),
-        (get({get({This, jLabel8}), '$class'})):setText(get({This, jLabel8}), "Left:"),
-        (get({get({This, heightReductionTextField1}), '$class'})):setText(get({This, heightReductionTextField1}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        JPanel2Layout = 'GroupLayout':new(get({This, jPanel2})),
-        (get({get({This, jPanel2}), '$class'})):setLayout(get({This, jPanel2}), JPanel2Layout),
-        (get({JPanel2Layout, '$class'})):setHorizontalGroup(JPanel2Layout, (fun(Target_N69677) -> (get({Target_N69677, '$class'})):addGroup(Target_N69677, (fun(Target_N69745) -> (get({Target_N69745, '$class'})):addContainerGap(Target_N69745, 140, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69752) -> (get({Target_N69752, '$class'})):addComponent(Target_N69752, get({This, heightReductionTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 46, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N69759) -> (get({Target_N69759, '$class'})):addPreferredGap(Target_N69759, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69766) -> (get({Target_N69766, '$class'})):addComponent(Target_N69766, get({This, jLabel6})) end)((fun(Target_N69773) -> (get({Target_N69773, '$class'})):addPreferredGap(Target_N69773, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69780) -> (get({Target_N69780, '$class'})):addComponent(Target_N69780, get({This, heightReductionTextField1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 46, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N69787) -> (get({Target_N69787, '$class'})):addPreferredGap(Target_N69787, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69794) -> (get({Target_N69794, '$class'})):addComponent(Target_N69794, get({This, jLabel7})) end)((fun(Target_N69801) -> (get({Target_N69801, '$class'})):addPreferredGap(Target_N69801, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69808) -> (get({Target_N69808, '$class'})):addComponent(Target_N69808, get({This, widthReductionTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 41, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N69815) -> (get({Target_N69815, '$class'})):addPreferredGap(Target_N69815, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69822) -> (get({Target_N69822, '$class'})):addComponent(Target_N69822, get({This, jLabel5})) end)((fun(Target_N69829) -> (get({Target_N69829, '$class'})):addPreferredGap(Target_N69829, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69836) -> (get({Target_N69836, '$class'})):addComponent(Target_N69836, get({This, widthReductionTextField1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 41, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N69843) -> (get({Target_N69843, '$class'})):addPreferredGap(Target_N69843, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69850) -> (get({Target_N69850, '$class'})):addComponent(Target_N69850, get({This, jLabel8})) end)((fun(Target_N69857) -> (get({Target_N69857, '$class'})):addContainerGap(Target_N69857) end)((get({JPanel2Layout, '$class'})):createSequentialGroup(JPanel2Layout))))))))))))))))))) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({JPanel2Layout, '$class'})):setVerticalGroup(JPanel2Layout, (fun(Target_N70606) -> (get({Target_N70606, '$class'})):addGroup(Target_N70606, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N70714) -> (get({Target_N70714, '$class'})):addGroup(Target_N70714, (fun(Target_N70774) -> (get({Target_N70774, '$class'})):addGroup(Target_N70774, (fun(Target_N71356) -> (get({Target_N71356, '$class'})):addComponent(Target_N71356, get({This, widthReductionTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 22, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71363) -> (get({Target_N71363, '$class'})):addComponent(Target_N71363, get({This, jLabel5})) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N70781) -> (get({Target_N70781, '$class'})):addGroup(Target_N70781, (fun(Target_N71053) -> (get({Target_N71053, '$class'})):addComponent(Target_N71053, get({This, heightReductionTextField1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71060) -> (get({Target_N71060, '$class'})):addComponent(Target_N71060, get({This, jLabel7})) end)((fun(Target_N71067) -> (get({Target_N71067, '$class'})):addComponent(Target_N71067, get({This, widthReductionTextField1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 22, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71074) -> (get({Target_N71074, '$class'})):addComponent(Target_N71074, get({This, jLabel8})) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))))) end)((fun(Target_N70788) -> (get({Target_N70788, '$class'})):addGroup(Target_N70788, (fun(Target_N70856) -> (get({Target_N70856, '$class'})):addComponent(Target_N70856, get({This, heightReductionTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N70863) -> (get({Target_N70863, '$class'})):addComponent(Target_N70863, get({This, jLabel6})) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))))) end)((fun(Target_N70721) -> (get({Target_N70721, '$class'})):addGap(Target_N70721, 0, 16, get({'Short', 'MAX_VALUE'})) end)((get({JPanel2Layout, '$class'})):createSequentialGroup(JPanel2Layout)))) end)((get({JPanel2Layout, '$class'})):createParallelGroup(JPanel2Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N71653) -> (get({Target_N71653, '$class'})):addGroup(Target_N71653, (fun(Target_N71870) -> (get({Target_N71870, '$class'})):addContainerGap(Target_N71870) end)((fun(Target_N71877) -> (get({Target_N71877, '$class'})):addGroup(Target_N71877, (fun(Target_N71902) -> (get({Target_N71902, '$class'})):addGroup(Target_N71902, (fun(Target_N72104) -> (get({Target_N72104, '$class'})):addGap(Target_N72104, 0, 0, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N72111) -> (get({Target_N72111, '$class'})):addGroup(Target_N72111, (fun(Target_N72136) -> (get({Target_N72136, '$class'})):addGroup(Target_N72136, (fun(Target_N72223) -> (get({Target_N72223, '$class'})):addComponent(Target_N72223, get({This, generateJButton})) end)((fun(Target_N72230) -> (get({Target_N72230, '$class'})):addPreferredGap(Target_N72230, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72237) -> (get({Target_N72237, '$class'})):addComponent(Target_N72237, get({This, writeOverOriginalJCheckBox})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((fun(Target_N72143) -> (get({Target_N72143, '$class'})):addComponent(Target_N72143, get({This, jLabel4})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((fun(Target_N71909) -> (get({Target_N71909, '$class'})):addGroup(Target_N71909, (fun(Target_N71977) -> (get({Target_N71977, '$class'})):addComponent(Target_N71977, get({This, jPanel1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N71984) -> (get({Target_N71984, '$class'})):addContainerGap(Target_N71984) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((fun(Target_N71660) -> (get({Target_N71660, '$class'})):addGroup(Target_N71660, (fun(Target_N71728) -> (get({Target_N71728, '$class'})):addGap(Target_N71728, 78, 78, 78) end)((fun(Target_N71735) -> (get({Target_N71735, '$class'})):addComponent(Target_N71735, get({This, jPanel2}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N72390) -> (get({Target_N72390, '$class'})):addGroup(Target_N72390, (fun(Target_N72458) -> (get({Target_N72458, '$class'})):addComponent(Target_N72458, get({This, jPanel1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N72465) -> (get({Target_N72465, '$class'})):addPreferredGap(Target_N72465, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72472) -> (get({Target_N72472, '$class'})):addComponent(Target_N72472, get({This, jLabel4})) end)((fun(Target_N72479) -> (get({Target_N72479, '$class'})):addPreferredGap(Target_N72479, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72486) -> (get({Target_N72486, '$class'})):addGroup(Target_N72486, (fun(Target_N72677) -> (get({Target_N72677, '$class'})):addComponent(Target_N72677, get({This, writeOverOriginalJCheckBox})) end)((fun(Target_N72684) -> (get({Target_N72684, '$class'})):addComponent(Target_N72684, get({This, generateJButton})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N72493) -> (get({Target_N72493, '$class'})):addPreferredGap(Target_N72493, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72500) -> (get({Target_N72500, '$class'})):addComponent(Target_N72500, get({This, jPanel2}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+  def jnew(p_imageProcessorInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageProcessorInput)
+    this
+  end
 
-writeOverOriginalJCheckBoxActionPerformed(This, Evt) ->
-        ok.
+  def jinit(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JPanel.jinit(this)
+        CanvasImageJPanel.jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+    end)
+  end
 
-generateJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):process(This).
 
-widthReductionTextFieldActionPerformed(This, Evt) ->
-        ok.
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(CanvasImageJPanel_Anon_process_1.jnew(this), :jm_start, [])
+    end)
+  end
 
-widthReductionTextField1ActionPerformed(This, Evt) ->
-        ok.
 
-getImageProcessorInput(This) ->
-        get({This, imageProcessorInput}).
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :writeOverOriginalJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :jPanel1, CanvasImageJPanel_Anon_initComponents_1.jnew(this))
+        JR.rput(this, :generateJButton, JButton.jnew())
+        JR.rput(this, :jLabel4, JLabel.jnew())
+        JR.rput(this, :jPanel2, JPanel.jnew())
+        JR.rput(this, :jLabel5, JLabel.jnew())
+        JR.rput(this, :widthReductionTextField, JTextField.jnew())
+        JR.rput(this, :jLabel6, JLabel.jnew())
+        JR.rput(this, :heightReductionTextField, JTextField.jnew())
+        JR.rput(this, :widthReductionTextField1, JTextField.jnew())
+        JR.rput(this, :jLabel7, JLabel.jnew())
+        JR.rput(this, :jLabel8, JLabel.jnew())
+        JR.rput(this, :heightReductionTextField1, JTextField.jnew())
+        JR.call(JR.get(this, :writeOverOriginalJCheckBox), :jm_setSelected, [true])
+        JR.call(JR.get(this, :writeOverOriginalJCheckBox), :jm_setText, ["Write Over Original"])
+        JR.call(JR.get(this, :writeOverOriginalJCheckBox), :jm_addActionListener, [CanvasImageJPanel_Anon_initComponents_2.jnew(this)])
+        l_jPanel1Layout = GroupLayout.jnew(JR.get(this, :jPanel1))
+        JR.call(JR.get(this, :jPanel1), :jm_setLayout, [l_jPanel1Layout])
+        JR.call(l_jPanel1Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 0, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(l_jPanel1Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 196, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(JR.get(this, :generateJButton), :jm_setText, ["Generate"])
+        JR.call(JR.get(this, :generateJButton), :jm_addActionListener, [CanvasImageJPanel_Anon_initComponents_3.jnew(this)])
+        JR.call(JR.get(this, :jLabel4), :jm_setText, ["Results:"])
+        JR.call(JR.get(this, :jLabel5), :jm_setText, ["Right:"])
+        JR.call(JR.get(this, :widthReductionTextField), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        JR.call(JR.get(this, :widthReductionTextField), :jm_addActionListener, [CanvasImageJPanel_Anon_initComponents_4.jnew(this)])
+        JR.call(JR.get(this, :jLabel6), :jm_setText, ["Bottom"])
+        JR.call(JR.get(this, :heightReductionTextField), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        JR.call(JR.get(this, :widthReductionTextField1), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        JR.call(JR.get(this, :widthReductionTextField1), :jm_addActionListener, [CanvasImageJPanel_Anon_initComponents_5.jnew(this)])
+        JR.call(JR.get(this, :jLabel7), :jm_setText, ["Top"])
+        JR.call(JR.get(this, :jLabel8), :jm_setText, ["Left:"])
+        JR.call(JR.get(this, :heightReductionTextField1), :jm_setText, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        l_jPanel2Layout = GroupLayout.jnew(JR.get(this, :jPanel2))
+        JR.call(JR.get(this, :jPanel2), :jm_setLayout, [l_jPanel2Layout])
+        JR.call(l_jPanel2Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :jLabel8)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :widthReductionTextField1), GroupLayout.jstatic_PREFERRED_SIZE(), 41, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel5)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :widthReductionTextField), GroupLayout.jstatic_PREFERRED_SIZE(), 41, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel7)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :heightReductionTextField1), GroupLayout.jstatic_PREFERRED_SIZE(), 46, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel6)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :heightReductionTextField), GroupLayout.jstatic_PREFERRED_SIZE(), 46, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addContainerGap, [140, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_jPanel2Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createSequentialGroup, []), :jm_addGap, [0, 16, J.Short.jstatic_MAX_VALUE()]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel6)]), :jm_addComponent, [JR.get(this, :heightReductionTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel8)]), :jm_addComponent, [JR.get(this, :widthReductionTextField1), GroupLayout.jstatic_PREFERRED_SIZE(), 22, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addComponent, [JR.get(this, :jLabel7)]), :jm_addComponent, [JR.get(this, :heightReductionTextField1), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel2Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel5)]), :jm_addComponent, [JR.get(this, :widthReductionTextField), GroupLayout.jstatic_PREFERRED_SIZE(), 22, GroupLayout.jstatic_PREFERRED_SIZE()])])])])])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jPanel2), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addGap, [78, 78, 78])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :jPanel1), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :jLabel4)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :writeOverOriginalJCheckBox)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :generateJButton)])])]), :jm_addGap, [0, 0, J.Short.jstatic_MAX_VALUE()])])]), :jm_addContainerGap, [])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jPanel2), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :generateJButton)]), :jm_addComponent, [JR.get(this, :writeOverOriginalJCheckBox)])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel4)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jPanel1), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()])])])
+    end)
+  end
 
-setImageProcessorInput(This, ImageProcessorInput) ->
-        put({This, imageProcessorInput}, ImageProcessorInput).
 
-% throws IOException
-visit(This, GeneratedBufferedImage, Name, Index) when (is_list(Name) orelse Name =:= undefined), is_integer(Index) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'VISIT'}), This, get({get({This, commonStrings}), 'VISIT'})),
-        put({This, result}, GeneratedBufferedImage),
-        (fun(Target_N74143) -> (get({Target_N74143, '$class'})):repaint(Target_N74143) end)((get({This, '$class'})):getParent(This)),
-        put({local, file}, array:get(Index, (get({get({This, imageProcessorInput}), '$class'})):getFiles(get({This, imageProcessorInput})))),
-        case (not (get({get({This, writeOverOriginalJCheckBox}), '$class'})):isSelected(get({This, writeOverOriginalJCheckBox}))) of
-            true ->
-            put({local, filePath}, (get({get({local, file}), '$class'})):getAbsolutePath(get({local, file}))),
-            ExtensionIndex = allbinary_java:index_of(get({local, filePath}), get({get({This, imageStrings}), 'PNG_EXTENSION'})),
-            put({local, filePath}, (fun(Target_N74383) -> (get({Target_N74383, '$class'})):toString(Target_N74383) end)((fun(Target_N74390) -> (get({Target_N74390, '$class'})):append(Target_N74390, get({get({This, imageStrings}), 'PNG_EXTENSION'})) end)((fun(Target_N74397) -> (get({Target_N74397, '$class'})):append(Target_N74397, Name) end)((fun(Target_N74404) -> (get({Target_N74404, '$class'})):append(Target_N74404, get({get({This, commonSeps}), 'UNDERSCORE'})) end)((fun(Target_N74411) -> (get({Target_N74411, '$class'})):append(Target_N74411, string:slice(get({local, filePath}), 0, (ExtensionIndex) - (0))) end)('StringMaker':new())))))),
-            put({local, file}, 'File':new(get({local, filePath})));
-            false -> ok
-        end,
-        IsWritten = 'ImageIO':write(get({This, result}), get({get({This, imageStrings}), 'PNG'}), get({local, file})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N74693) -> (get({Target_N74693, '$class'})):toString(Target_N74693) end)((fun(Target_N74700) -> (get({Target_N74700, '$class'})):appendboolean(Target_N74700, IsWritten) end)((fun(Target_N74707) -> (get({Target_N74707, '$class'})):append(Target_N74707, " Wrote: ") end)((fun(Target_N74714) -> (get({Target_N74714, '$class'})):append(Target_N74714, (fun(Target_N74750) -> (get({Target_N74750, '$class'})):toString(Target_N74750, get({local, file})) end)('StringUtil':getInstance())) end)((fun(Target_N74721) -> (get({Target_N74721, '$class'})):append(Target_N74721, "File: ") end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'RUN'})).
+  def jm_writeOverOriginalJCheckBoxActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_generateJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_process, [])
+    end)
+  end
+
+
+  def jm_widthReductionTextFieldActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_widthReductionTextField1ActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_getImageProcessorInput(this) do
+    _ = this
+    JR.get(this, :imageProcessorInput)
+  end
+
+
+  def jm_setImageProcessorInput(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+    end)
+  end
+
+
+  def jm_visit(this, p_generatedBufferedImage, p_name, p_index) when (is_binary(p_name) or is_nil(p_name)) and is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :VISIT), this, JR.get(JR.get(this, :commonStrings), :VISIT)])
+        JR.rput(this, :result, p_generatedBufferedImage)
+        JR.call(JR.call(this, :jm_getParent, []), :jm_repaint, [])
+        JR.lset(f, :file, JR.aget(JR.call(JR.get(this, :imageProcessorInput), :jm_getFiles, []), p_index))
+        if !JR.call(JR.get(this, :writeOverOriginalJCheckBox), :jm_isSelected, []) do
+            JR.lset(f, :filePath, JR.call(JR.lget(f, :file), :jm_getAbsolutePath, []))
+            l_extensionIndex = JR.index_of(JR.lget(f, :filePath), JR.get(JR.get(this, :imageStrings), :PNG_EXTENSION))
+            JR.lset(f, :filePath, JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.substring(JR.lget(f, :filePath), 0, l_extensionIndex)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :UNDERSCORE)]), :jm_append, [p_name]), :jm_append, [JR.get(JR.get(this, :imageStrings), :PNG_EXTENSION)]), :jm_toString, []))
+            JR.lset(f, :file, J.File.jnew(JR.lget(f, :filePath)))
+        end
+        l_isWritten = ImageIO.jm_write(JR.get(this, :result), JR.get(JR.get(this, :imageStrings), :PNG), JR.lget(f, :file))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["File: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :file)])]), :jm_append, [" Wrote: "]), :jm_appendboolean, [l_isWritten]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+    end)
+  end
+
+  def jm_visit(this, a1, a2, a3), do: JR.scall(JPanel, :jm_visit, [this, a1, a2, a3])
+end
+
 

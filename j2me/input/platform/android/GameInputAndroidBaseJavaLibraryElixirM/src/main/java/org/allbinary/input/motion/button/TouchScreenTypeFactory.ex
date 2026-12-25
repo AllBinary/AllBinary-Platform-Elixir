@@ -1,82 +1,106 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.motion.button
-% import android.app.Activity
-% import android.content.res.Configuration
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.PreLogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.motion.button
 
--module('TouchScreenTypeFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule TouchScreenTypeFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'TouchScreenTypeFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_update), do: Activity
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TouchScreenTypeFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'TouchScreenTypeFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    TouchScreenTypeFactory.jstatic_instance()
+  end
 
-update(This, Activity) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        TouchScreenFactory = 'TouchScreenFactory':getInstance(),
-        TouchScreenTypesFactory = 'TouchScreenTypesFactory':getInstance(),
-        Configuration = (fun(Target_N65970) -> (get({Target_N65970, '$class'})):getConfiguration(Target_N65970) end)((get({Activity, '$class'})):getResources(Activity)),
-        TouchScreen = get({Configuration, touchscreen}),
-        case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_FINGER'})) of
-            true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'FINGER'})),
-            case (not (get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
-                true ->
-                'PreLogUtil':put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", This, get({CommonStrings, 'PROCESS'})),
-                (get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, true);
-                false -> ok
-            end;
-            false ->
-            case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_STYLUS'})) of
-            true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'STYLUS'})),
-            case (not (get({TouchScreenFactory, '$class'})):isTouch(TouchScreenFactory)) of
-                true ->
-                'PreLogUtil':put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", This, get({CommonStrings, 'PROCESS'})),
-                (get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, true);
-                false -> ok
-            end;
-            false ->
-            case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_NOTOUCH'})) of
-            true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'NOTOUCH'}));
-            false ->
-            case (TouchScreen =:= get({'Configuration', 'TOUCHSCREEN_UNDEFINED'})) of
-            true ->
-            (get({TouchScreenFactory, '$class'})):setTouchScreenType(TouchScreenFactory, get({TouchScreenTypesFactory, 'UNDEFINED'}));
-            false -> ok
+
+  def jm_update(this, p_activity) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_touchScreenFactory = TouchScreenFactory.jm_getInstance()
+        l_touchScreenTypesFactory = TouchScreenTypesFactory.jm_getInstance()
+        l_configuration = JR.call(JR.call(p_activity, :jm_getResources, []), :jm_getConfiguration, [])
+        l_touchScreen = JR.get(l_configuration, :touchscreen)
+        if (l_touchScreen == Configuration.jstatic_TOUCHSCREEN_FINGER()) do
+            JR.call(l_touchScreenFactory, :jm_setTouchScreenType, [JR.get(l_touchScreenTypesFactory, :FINGER)])
+            if !JR.call(l_touchScreenFactory, :jm_isTouch, []) do
+                PreLogUtil.jm_put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", this, JR.get(l_commonStrings, :PROCESS))
+                JR.call(l_touchScreenFactory, :jm_setTouch, [true])
+            end
+        else
+            if (l_touchScreen == Configuration.jstatic_TOUCHSCREEN_STYLUS()) do
+            JR.call(l_touchScreenFactory, :jm_setTouchScreenType, [JR.get(l_touchScreenTypesFactory, :STYLUS)])
+            if !JR.call(l_touchScreenFactory, :jm_isTouch, []) do
+                PreLogUtil.jm_put("Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it", this, JR.get(l_commonStrings, :PROCESS))
+                JR.call(l_touchScreenFactory, :jm_setTouch, [true])
+            end
+        else
+            if (l_touchScreen == Configuration.jstatic_TOUCHSCREEN_NOTOUCH()) do
+            JR.call(l_touchScreenFactory, :jm_setTouchScreenType, [JR.get(l_touchScreenTypesFactory, :NOTOUCH)])
+        else
+            if (l_touchScreen == Configuration.jstatic_TOUCHSCREEN_UNDEFINED()) do
+            JR.call(l_touchScreenFactory, :jm_setTouchScreenType, [JR.get(l_touchScreenTypesFactory, :UNDEFINED)])
         end
         end
         end
-        end.
+        end
+    end)
+  end
+end
+
 

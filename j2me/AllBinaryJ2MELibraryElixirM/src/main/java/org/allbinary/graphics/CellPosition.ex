@@ -16,6 +16,7 @@
 defmodule CellPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: V
   def jstatic_method?(:jm_toStringCellPosition, 1), do: true
   def jstatic_method?(:jm_toStringColRow, 2), do: true

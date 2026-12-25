@@ -1,113 +1,171 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.dhtml.html.table
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.dhtml.html.HtmlTag
-% import org.allbinary.string.CommonPhoneStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html.table
 
--module('HtmlTable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule HtmlTable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HtmlTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HtmlTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'END'}, ">"),
-    put({This, 'START'}, "<table "),
-    put({This, 'ENDTAG'}, "</table>"),
-    put({This, 'CLASS'}, "class"),
-    put({This, 'DIRECTION'}, "dir"),
-    put({This, 'ID'}, "id"),
-    put({This, 'LANG'}, "lang"),
-    put({This, 'UNITS'}, "units"),
-    put({This, 'BORDER'}, "border"),
-    put({This, 'CELLPADDING'}, "cellpadding"),
-    put({This, 'CELLSPACING'}, "cellspacing"),
-    put({This, 'COLS'}, "cols"),
-    put({This, 'FLOAT'}, "float"),
-    put({This, 'FRAME'}, "frame"),
-    put({This, 'RULES'}, "rules"),
-    put({This, 'STYLE'}, "style"),
-    put({This, 'BORDERCOLLAPSE'}, "border-collapse: collapse"),
-    put({This, numberOfColumns}, 0),
-    put({This, before}, undefined),
-    put({This, border}, undefined),
-    put({This, cellpadding}, undefined),
-    put({This, cellspacing}, undefined),
-    put({This, style}, undefined),
-    put({This, name}, undefined),
-    put({This, 'after'}, undefined),
-    put({This, htmlRowsVector}, undefined),
-    ok.
+  def jparam_type(:jm_addRow), do: HtmlRow
+  def jparam_type(_), do: nil
 
 
-new(Before, Cellpadding, Cellspacing, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Cellpadding) orelse Cellpadding =:= undefined), (is_list(Cellspacing) orelse Cellspacing =:= undefined), (is_list(After) orelse After =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Before, Cellpadding, Cellspacing, After),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :END, nil)
+    JR.put(this, :START, nil)
+    JR.put(this, :ENDTAG, nil)
+    JR.put(this, :CLASS, nil)
+    JR.put(this, :DIRECTION, nil)
+    JR.put(this, :ID, nil)
+    JR.put(this, :LANG, nil)
+    JR.put(this, :UNITS, nil)
+    JR.put(this, :BORDER, nil)
+    JR.put(this, :CELLPADDING, nil)
+    JR.put(this, :CELLSPACING, nil)
+    JR.put(this, :COLS, nil)
+    JR.put(this, :FLOAT, nil)
+    JR.put(this, :FRAME, nil)
+    JR.put(this, :RULES, nil)
+    JR.put(this, :STYLE, nil)
+    JR.put(this, :BORDERCOLLAPSE, nil)
+    JR.put(this, :numberOfColumns, 0)
+    JR.put(this, :before, nil)
+    JR.put(this, :border, nil)
+    JR.put(this, :cellpadding, nil)
+    JR.put(this, :cellspacing, nil)
+    JR.put(this, :style, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :after, nil)
+    JR.put(this, :htmlRowsVector, nil)
+    nil
+  end
 
-'$init'(This, Before, Cellpadding, Cellspacing, After) when (is_list(Before) orelse Before =:= undefined), (is_list(Cellpadding) orelse Cellpadding =:= undefined), (is_list(Cellspacing) orelse Cellspacing =:= undefined), (is_list(After) orelse After =:= undefined) ->
-    'HtmlTag':'$init'(This),
-    init_fields(This),
-        put({This, before}, Before),
-        put({This, cellpadding}, Cellpadding),
-        put({This, cellspacing}, Cellspacing),
-        put({This, 'after'}, After),
-        put({This, htmlRowsVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):addAttribute(This, get({This, 'BORDER'}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'CELLPADDING'}), get({This, cellpadding})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'CELLSPACING'}), get({This, cellspacing})),
-        (get({This, '$class'})):addAttribute(This, get({This, 'STYLE'}), get({This, 'BORDERCOLLAPSE'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :END, ">")
+        JR.rput(this, :START, "<table ")
+        JR.rput(this, :ENDTAG, "</table>")
+        JR.rput(this, :CLASS, "class")
+        JR.rput(this, :DIRECTION, "dir")
+        JR.rput(this, :ID, "id")
+        JR.rput(this, :LANG, "lang")
+        JR.rput(this, :UNITS, "units")
+        JR.rput(this, :BORDER, "border")
+        JR.rput(this, :CELLPADDING, "cellpadding")
+        JR.rput(this, :CELLSPACING, "cellspacing")
+        JR.rput(this, :COLS, "cols")
+        JR.rput(this, :FLOAT, "float")
+        JR.rput(this, :FRAME, "frame")
+        JR.rput(this, :RULES, "rules")
+        JR.rput(this, :STYLE, "style")
+        JR.rput(this, :BORDERCOLLAPSE, "border-collapse: collapse")
+        JR.put(this, :numberOfColumns, 0)
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-addRow(This, HtmlRow) ->
-        case (get({This, numberOfColumns}) < (get({HtmlRow, '$class'})):getNumberOfColumns(HtmlRow)) of
-            true ->
-            put({This, numberOfColumns}, (get({HtmlRow, '$class'})):getNumberOfColumns(HtmlRow));
-            false -> ok
-        end,
-        (get({get({This, htmlRowsVector}), '$class'})):add(get({This, htmlRowsVector}), HtmlRow).
 
-toString(This) ->
-        StringUtil = 'StringUtil':getInstance(),
-        put({local, result}, get({StringUtil, 'EMPTY_STRING'})),
-        AttributeKeys = (fun(Target_N67364) -> (get({Target_N67364, '$class'})):toArray(Target_N67364) end)((get({get({This, otherAttributes}), '$class'})):keySet(get({This, otherAttributes}))),
-        put({local, result}, get({This, before})),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'START'})])),
-        put({local, result}, lists:concat([get({local, result}), " "])),
-        lists:foreach(fun(I) ->
-            Key = array:get(I, AttributeKeys),
-            Value = (get({get({This, otherAttributes}), '$class'})):get(get({This, otherAttributes}), Key),
-            case ((Value =/= undefined) andalso ((get({Value, '$class'})):compareTo(Value, get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
-                true ->
-                put({local, result}, lists:concat([get({local, result}), Key])),
-                put({local, result}, lists:concat([get({local, result}), "=\""])),
-                put({local, result}, lists:concat([get({local, result}), Value])),
-                put({local, result}, lists:concat([get({local, result}), "\" "]));
-                false -> ok
+  def jnew(p_before, p_cellpadding, p_cellspacing, p_after) when (is_binary(p_before) or is_nil(p_before)) and (is_binary(p_cellpadding) or is_nil(p_cellpadding)) and (is_binary(p_cellspacing) or is_nil(p_cellspacing)) and (is_binary(p_after) or is_nil(p_after)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_before, p_cellpadding, p_cellspacing, p_after)
+    this
+  end
+
+  def jinit(this, p_before, p_cellpadding, p_cellspacing, p_after) when (is_binary(p_before) or is_nil(p_before)) and (is_binary(p_cellpadding) or is_nil(p_cellpadding)) and (is_binary(p_cellspacing) or is_nil(p_cellspacing)) and (is_binary(p_after) or is_nil(p_after)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      HtmlTag.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :before, p_before)
+        JR.rput(this, :cellpadding, p_cellpadding)
+        JR.rput(this, :cellspacing, p_cellspacing)
+        JR.rput(this, :after, p_after)
+        JR.rput(this, :htmlRowsVector, BasicArrayListD.jnew())
+        JR.implicit(this, __MODULE__, :jm_addAttribute, [JR.get(this, :BORDER), JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)])
+        JR.implicit(this, __MODULE__, :jm_addAttribute, [JR.get(this, :CELLPADDING), JR.get(this, :cellpadding)])
+        JR.implicit(this, __MODULE__, :jm_addAttribute, [JR.get(this, :CELLSPACING), JR.get(this, :cellspacing)])
+        JR.implicit(this, __MODULE__, :jm_addAttribute, [JR.get(this, :STYLE), JR.get(this, :BORDERCOLLAPSE)])
+    end)
+  end
+
+
+  def jm_addRow(this, p_htmlRow) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :numberOfColumns) < JR.call(p_htmlRow, :jm_getNumberOfColumns, [])) do
+            JR.put(this, :numberOfColumns, JR.call(p_htmlRow, :jm_getNumberOfColumns, []))
+        end
+        JR.call(JR.get(this, :htmlRowsVector), :jm_add, [p_htmlRow])
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.lset(f, :result, JR.get(l_stringUtil, :EMPTY_STRING))
+        l_attributeKeys = JR.call(JR.call(JR.get(this, :otherAttributes), :jm_keySet, []), :jm_toArray, [])
+        JR.lset(f, :result, JR.get(this, :before))
+        JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(JR.get(this, :START)))
+        JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(" "))
+        (jloop_n69636 = fn jloop_n69636, l_i ->
+          if (l_i < JR.alength(l_attributeKeys)) do
+            l_key = JR.aget(l_attributeKeys, l_i)
+            l_value = JR.call(JR.get(this, :otherAttributes), :jm_get, [l_key])
+            if ((l_value != nil) && (JR.call(l_value, :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) != 0)) do
+                JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(l_key))
+                JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str("=\""))
+                JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(l_value))
+                JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str("\" "))
             end
-        end, lists:seq(0, array:size(AttributeKeys) - 1)),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'END'})])),
-        Size = (get({get({This, htmlRowsVector}), '$class'})):size(get({This, htmlRowsVector})),
-        lists:foreach(fun(I) ->
-            put({local, result}, lists:concat([get({local, result}), (fun(Target_N67964) -> (get({Target_N67964, '$class'})):toString(Target_N67964) end)((get({get({This, htmlRowsVector}), '$class'})):get(get({This, htmlRowsVector}), I))])),
-            put({local, result}, lists:concat([get({local, result}), " "]))
-        end, lists:seq(0, Size - 1)),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'ENDTAG'})])),
-        put({local, result}, lists:concat([get({local, result}), get({This, 'after'})])),
-        get({local, result}).
+            jloop_n69636.(jloop_n69636, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n69636.(jloop_n69636, 0))
+        JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(JR.get(this, :END)))
+        l_size = JR.call(JR.get(this, :htmlRowsVector), :jm_size, [])
+        (jloop_n70088 = fn jloop_n70088, l_i ->
+          if (l_i < l_size) do
+            JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(JR.call(JR.call(JR.get(this, :htmlRowsVector), :jm_get, [l_i]), :jm_toString, [])))
+            JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(" "))
+            jloop_n70088.(jloop_n70088, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n70088.(jloop_n70088, 0))
+        JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(JR.get(this, :ENDTAG)))
+        JR.lset(f, :result, JR.str(JR.lget(f, :result)) <> JR.str(JR.get(this, :after)))
+        throw({:jreturn, JR.lget(f, :result)})
+    end)
+  end
+end
+
 

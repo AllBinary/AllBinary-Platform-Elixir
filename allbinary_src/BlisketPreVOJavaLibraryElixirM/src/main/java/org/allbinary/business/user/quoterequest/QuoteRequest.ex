@@ -1,247 +1,338 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.quoterequest
-% import java.util.Calendar
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.quoterequest.QuoteRequestData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.data.generator.QuoteRequestIdGenerator
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.quoterequest
 
--module('QuoteRequest').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule QuoteRequest do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, id}, undefined),
-    put({This, userName}, undefined),
-    put({This, projectInfo}, undefined),
-    put({This, userComments}, undefined),
-    put({This, budget}, undefined),
-    put({This, timeFrame}, undefined),
-    put({This, comments}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setProjectInfo), do: String
+  def jparam_type(:jm_setUserComments), do: String
+  def jparam_type(:jm_setBudget), do: String
+  def jparam_type(:jm_setTimeFrame), do: String
+  def jparam_type(:jm_setComments), do: String
+  def jparam_type(_), do: nil
 
 
-new(UserName, Request) when (is_list(UserName) orelse UserName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UserName, Request),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :projectInfo, nil)
+    JR.put(this, :userComments, nil)
+    JR.put(this, :budget, nil)
+    JR.put(this, :timeFrame, nil)
+    JR.put(this, :comments, nil)
+    nil
+  end
 
-'$init'(This, UserName, Request) when (is_list(UserName) orelse UserName =:= undefined) ->
-    init_fields(This),
-        QuoteRequestData = 'QuoteRequestData':getInstance(),
-        put({This, id}, (fun(Target_N66382) -> (get({Target_N66382, '$class'})):getNext(Target_N66382) end)('QuoteRequestIdGenerator':new())),
-        (get({This, '$class'})):setUserName(This, UserName),
-        (get({This, '$class'})):setProjectInfo(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'PROJECT_INFO'}))),
-        (get({This, '$class'})):setUserComments(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'CUSTOMER_COMMENTS'}))),
-        (get({This, '$class'})):setBudget(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'BUDGET'}))),
-        (get({This, '$class'})):setTimeFrame(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'TIMEFRAME'}))),
-        (get({This, '$class'})):setComments(This, (get({Request, '$class'})):getParameter(Request, get({QuoteRequestData, 'COMMENTS'}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created with: ", (get({This, '$class'})):toHashMap(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        QuoteRequestData = 'QuoteRequestData':getInstance(),
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'ID'}))),
-        (get({This, '$class'})):setUserName(This, (get({HashMap, '$class'})):get(HashMap, get({'UserData', 'USERNAME'}))),
-        (get({This, '$class'})):setProjectInfo(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'PROJECT_INFO'}))),
-        (get({This, '$class'})):setUserComments(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'CUSTOMER_COMMENTS'}))),
-        (get({This, '$class'})):setBudget(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'BUDGET'}))),
-        (get({This, '$class'})):setTimeFrame(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'TIMEFRAME'}))),
-        (get({This, '$class'})):setComments(This, (get({HashMap, '$class'})):get(HashMap, get({QuoteRequestData, 'COMMENTS'}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created with: ", (get({This, '$class'})):toHashMap(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jnew(p_userName, p_request) when (is_binary(p_userName) or is_nil(p_userName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_userName, p_request)
+    this
+  end
 
-isValid(This) ->
-        try
-            put({local, valid}, true),
-            case (((get({This, userName}) =:= undefined) orelse (string:length(get({This, userName})) < 4)) orelse (string:length(get({This, userName})) > 250)) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (((get({This, projectInfo}) =:= undefined) orelse (string:length(get({This, projectInfo})) < 0)) orelse (string:length(get({This, projectInfo})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (((get({This, userComments}) =:= undefined) orelse (string:length(get({This, userComments})) < 0)) orelse (string:length(get({This, userComments})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (((get({This, budget}) =:= undefined) orelse (string:length(get({This, budget})) < 0)) orelse (string:length(get({This, budget})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (((get({This, timeFrame}) =:= undefined) orelse (string:length(get({This, timeFrame})) < 0)) orelse (string:length(get({This, timeFrame})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (((get({This, comments}) =:= undefined) orelse (string:length(get({This, comments})) < 0)) orelse (string:length(get({This, comments})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            get({local, valid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+  def jinit(this, p_userName, p_request) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_quoteRequestData = QuoteRequestData.jm_getInstance()
+        JR.rput(this, :id, JR.call(QuoteRequestIdGenerator.jnew(), :jm_getNext, []))
+        JR.call(this, :jm_setUserName, [p_userName])
+        JR.call(this, :jm_setProjectInfo, [JR.call(p_request, :jm_getParameter, [JR.get(l_quoteRequestData, :PROJECT_INFO)])])
+        JR.call(this, :jm_setUserComments, [JR.call(p_request, :jm_getParameter, [JR.get(l_quoteRequestData, :CUSTOMER_COMMENTS)])])
+        JR.call(this, :jm_setBudget, [JR.call(p_request, :jm_getParameter, [JR.get(l_quoteRequestData, :BUDGET)])])
+        JR.call(this, :jm_setTimeFrame, [JR.call(p_request, :jm_getParameter, [JR.get(l_quoteRequestData, :TIMEFRAME)])])
+        JR.call(this, :jm_setComments, [JR.call(p_request, :jm_getParameter, [JR.get(l_quoteRequestData, :COMMENTS)])])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Created with: " <> JR.str(JR.call(this, :jm_toHashMap, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case (((get({This, userName}) =:= undefined) orelse (string:length(get({This, userName})) < 4)) orelse (string:length(get({This, userName})) > 250)) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a User Name with more than 4 characters.<br>");
-                false -> ok
-            end,
-            case (((get({This, projectInfo}) =:= undefined) orelse (string:length(get({This, projectInfo})) < 0)) orelse (string:length(get({This, projectInfo})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Please enter Project Info with less than ", get({'AbSqlData', 'MAXBLOB'})]), " characters.<br>"]));
-                false -> ok
-            end,
-            case (((get({This, userComments}) =:= undefined) orelse (string:length(get({This, userComments})) < 0)) orelse (string:length(get({This, userComments})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Please enter User Comments with less than ", get({'AbSqlData', 'MAXBLOB'})]), " characters.<br>"]));
-                false -> ok
-            end,
-            case (((get({This, budget}) =:= undefined) orelse (string:length(get({This, budget})) < 0)) orelse (string:length(get({This, budget})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Please enter Budget with less than ", get({'AbSqlData', 'MAXBLOB'})]), " characters.<br>"]));
-                false -> ok
-            end,
-            case (((get({This, timeFrame}) =:= undefined) orelse (string:length(get({This, timeFrame})) < 0)) orelse (string:length(get({This, timeFrame})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Please enter time frame with less than ", get({'AbSqlData', 'MAXBLOB'})]), " characters.<br>"]));
-                false -> ok
-            end,
-            case (((get({This, comments}) =:= undefined) orelse (string:length(get({This, comments})) < 0)) orelse (string:length(get({This, comments})) > get({'AbSqlData', 'MAXBLOB'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, lists:concat([lists:concat(["Please enter comments with less than ", get({'AbSqlData', 'MAXBLOB'})]), " characters.<br>"]));
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
 
-toVector(This) ->
-        Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, get({This, id})),
-        (get({Values, '$class'})):add(Values, get({This, userName})),
-        (get({Values, '$class'})):add(Values, get({This, projectInfo})),
-        (get({Values, '$class'})):add(Values, get({This, userComments})),
-        (get({Values, '$class'})):add(Values, get({This, budget})),
-        (get({Values, '$class'})):add(Values, get({This, timeFrame})),
-        (get({Values, '$class'})):add(Values, get({This, comments})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N70735) -> (get({Target_N70735, '$class'})):toString(Target_N70735) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
-        Values.
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-toHashMap(This) ->
-        QuoteRequestData = 'QuoteRequestData':getInstance(),
-        Values = (fun(Target_N70950) -> (get({Target_N70950, '$class'})):createHashMap(Target_N70950) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'USERNAME'}), get({This, userName})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'PROJECT_INFO'}), get({This, projectInfo})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'CUSTOMER_COMMENTS'}), get({This, userComments})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'BUDGET'}), get({This, budget})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'TIMEFRAME'}), get({This, timeFrame})),
-        (get({Values, '$class'})):put(Values, get({QuoteRequestData, 'COMMENTS'}), get({This, comments})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N71354) -> (get({Target_N71354, '$class'})):toString(Target_N71354) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        Values.
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_quoteRequestData = QuoteRequestData.jm_getInstance()
+        JR.rput(this, :id, JR.call(p_hashMap, :jm_get, [JR.get(l_quoteRequestData, :ID)]))
+        JR.call(this, :jm_setUserName, [JR.call(p_hashMap, :jm_get, [UserData.jstatic_USERNAME()])])
+        JR.call(this, :jm_setProjectInfo, [JR.call(p_hashMap, :jm_get, [JR.get(l_quoteRequestData, :PROJECT_INFO)])])
+        JR.call(this, :jm_setUserComments, [JR.call(p_hashMap, :jm_get, [JR.get(l_quoteRequestData, :CUSTOMER_COMMENTS)])])
+        JR.call(this, :jm_setBudget, [JR.call(p_hashMap, :jm_get, [JR.get(l_quoteRequestData, :BUDGET)])])
+        JR.call(this, :jm_setTimeFrame, [JR.call(p_hashMap, :jm_get, [JR.get(l_quoteRequestData, :TIMEFRAME)])])
+        JR.call(this, :jm_setComments, [JR.call(p_hashMap, :jm_get, [JR.get(l_quoteRequestData, :COMMENTS)])])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Created with: " <> JR.str(JR.call(this, :jm_toHashMap, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
 
-setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
 
-setProjectInfo(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, projectInfo}, Value).
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :valid, true)
+            if (((JR.get(this, :userName) == nil) || (JR.string_length(JR.get(this, :userName)) < 4)) || (JR.string_length(JR.get(this, :userName)) > 250)) do
+                JR.lset(f, :valid, false)
+            end
+            if (((JR.get(this, :projectInfo) == nil) || (JR.string_length(JR.get(this, :projectInfo)) < 0)) || (JR.string_length(JR.get(this, :projectInfo)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.lset(f, :valid, false)
+            end
+            if (((JR.get(this, :userComments) == nil) || (JR.string_length(JR.get(this, :userComments)) < 0)) || (JR.string_length(JR.get(this, :userComments)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.lset(f, :valid, false)
+            end
+            if (((JR.get(this, :budget) == nil) || (JR.string_length(JR.get(this, :budget)) < 0)) || (JR.string_length(JR.get(this, :budget)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.lset(f, :valid, false)
+            end
+            if (((JR.get(this, :timeFrame) == nil) || (JR.string_length(JR.get(this, :timeFrame)) < 0)) || (JR.string_length(JR.get(this, :timeFrame)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.lset(f, :valid, false)
+            end
+            if (((JR.get(this, :comments) == nil) || (JR.string_length(JR.get(this, :comments)) < 0)) || (JR.string_length(JR.get(this, :comments)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.lset(f, :valid, false)
+            end
+            throw({:jreturn, JR.lget(f, :valid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setUserComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userComments}, Value).
 
-setBudget(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, budget}, Value).
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if (((JR.get(this, :userName) == nil) || (JR.string_length(JR.get(this, :userName)) < 4)) || (JR.string_length(JR.get(this, :userName)) > 250)) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter a User Name with more than 4 characters.<br>"])
+            end
+            if (((JR.get(this, :projectInfo) == nil) || (JR.string_length(JR.get(this, :projectInfo)) < 0)) || (JR.string_length(JR.get(this, :projectInfo)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter Project Info with less than " <> JR.str(AbSqlData.jstatic_MAXBLOB()) <> " characters.<br>"])
+            end
+            if (((JR.get(this, :userComments) == nil) || (JR.string_length(JR.get(this, :userComments)) < 0)) || (JR.string_length(JR.get(this, :userComments)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter User Comments with less than " <> JR.str(AbSqlData.jstatic_MAXBLOB()) <> " characters.<br>"])
+            end
+            if (((JR.get(this, :budget) == nil) || (JR.string_length(JR.get(this, :budget)) < 0)) || (JR.string_length(JR.get(this, :budget)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter Budget with less than " <> JR.str(AbSqlData.jstatic_MAXBLOB()) <> " characters.<br>"])
+            end
+            if (((JR.get(this, :timeFrame) == nil) || (JR.string_length(JR.get(this, :timeFrame)) < 0)) || (JR.string_length(JR.get(this, :timeFrame)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter time frame with less than " <> JR.str(AbSqlData.jstatic_MAXBLOB()) <> " characters.<br>"])
+            end
+            if (((JR.get(this, :comments) == nil) || (JR.string_length(JR.get(this, :comments)) < 0)) || (JR.string_length(JR.get(this, :comments)) > AbSqlData.jstatic_MAXBLOB())) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter comments with less than " <> JR.str(AbSqlData.jstatic_MAXBLOB()) <> " characters.<br>"])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setTimeFrame(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeFrame}, Value).
 
-setComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, comments}, Value),
-        StringUtil = 'StringUtil':getInstance(),
-        case (get({This, comments}) =:= undefined) of
-            true ->
-            put({This, comments}, get({StringUtil, 'EMPTY_STRING'}));
-            false -> ok
-        end.
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = BasicArrayListD.jnew()
+        JR.call(l_values, :jm_add, [JR.get(this, :id)])
+        JR.call(l_values, :jm_add, [JR.get(this, :userName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :projectInfo)])
+        JR.call(l_values, :jm_add, [JR.get(this, :userComments)])
+        JR.call(l_values, :jm_add, [JR.get(this, :budget)])
+        JR.call(l_values, :jm_add, [JR.get(this, :timeFrame)])
+        JR.call(l_values, :jm_add, [JR.get(this, :comments)])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_add, [l_time])
+        JR.call(l_values, :jm_add, [l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
 
-getUserName(This) ->
-        get({This, userName}).
 
-getProjectInfo(This) ->
-        get({This, projectInfo}).
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_quoteRequestData = QuoteRequestData.jm_getInstance()
+        l_values = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_values, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+        JR.call(l_values, :jm_put, [JR.get(l_quoteRequestData, :PROJECT_INFO), JR.get(this, :projectInfo)])
+        JR.call(l_values, :jm_put, [JR.get(l_quoteRequestData, :CUSTOMER_COMMENTS), JR.get(this, :userComments)])
+        JR.call(l_values, :jm_put, [JR.get(l_quoteRequestData, :BUDGET), JR.get(this, :budget)])
+        JR.call(l_values, :jm_put, [JR.get(l_quoteRequestData, :TIMEFRAME), JR.get(this, :timeFrame)])
+        JR.call(l_values, :jm_put, [JR.get(l_quoteRequestData, :COMMENTS), JR.get(this, :comments)])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
 
-getUserComments(This) ->
-        get({This, userComments}).
 
-getBudget(This) ->
-        get({This, budget}).
+  def jm_setUserName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userName, p_value)
+    end)
+  end
 
-getTimeFrame(This) ->
-        get({This, timeFrame}).
 
-getComments(This) ->
-        get({This, comments}).
+  def jm_setProjectInfo(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :projectInfo, p_value)
+    end)
+  end
+
+
+  def jm_setUserComments(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userComments, p_value)
+    end)
+  end
+
+
+  def jm_setBudget(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :budget, p_value)
+    end)
+  end
+
+
+  def jm_setTimeFrame(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeFrame, p_value)
+    end)
+  end
+
+
+  def jm_setComments(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :comments, p_value)
+        l_stringUtil = StringUtil.jm_getInstance()
+        if (JR.get(this, :comments) == nil) do
+            JR.rput(this, :comments, JR.get(l_stringUtil, :EMPTY_STRING))
+        end
+    end)
+  end
+
+
+  def jm_getUserName(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
+
+
+  def jm_getProjectInfo(this) do
+    _ = this
+    JR.get(this, :projectInfo)
+  end
+
+
+  def jm_getUserComments(this) do
+    _ = this
+    JR.get(this, :userComments)
+  end
+
+
+  def jm_getBudget(this) do
+    _ = this
+    JR.get(this, :budget)
+  end
+
+
+  def jm_getTimeFrame(this) do
+    _ = this
+    JR.get(this, :timeFrame)
+  end
+
+
+  def jm_getComments(this) do
+    _ = this
+    JR.get(this, :comments)
+  end
+end
+
 

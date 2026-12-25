@@ -17,6 +17,7 @@
 defmodule PositionWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jstatic_method?(:jm_toString, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -37,7 +38,7 @@ defmodule PositionWidget do
     _ = f
     _ = this
         
-        JR.put(this, :positionString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :positionString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -52,36 +53,26 @@ defmodule PositionWidget do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :position, p_position)
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :basicColor, p_basicColor)
-        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), 2, JR.lget(f, :basicColor))
+        BasicHud.jinit(this, p_location, p_direction, 2, p_basicColor)
         PositionWidget.jinitfields(this)
-        JR.put(this, :updateMaxHeight, 10)
-        JR.put(this, :updateMaxWidth, 40)
+        JR.rput(this, :updateMaxHeight, 10)
+        JR.rput(this, :updateMaxWidth, 40)
     end)
   end
 
 
   def jm_get(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :position)})
-    end)
+    _ = this
+    JR.get(this, :position)
   end
 
 
   def jm_set(this, p_position) when is_integer(p_position) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :position, p_position)
-        JR.put(this, :position, JR.lget(f, :position))
-        JR.put(this, :positionString, PositionWidget.jm_toString(JR.call(this, :jm_get, [])))
+      _ = nil
+        JR.put(this, :position, p_position)
+        JR.rput(this, :positionString, PositionWidget.jm_toString(JR.call(this, :jm_get, [])))
     end)
   end
 
@@ -91,35 +82,31 @@ defmodule PositionWidget do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(BasicHud, :jm_paintString, [this, JR.lget(f, :graphics), JR.get(this, :positionString)])
+      _ = nil
+        JR.scall(BasicHud, :jm_paintString, [this, p_graphics, JR.get(this, :positionString)])
     end)
   end
 
 
   def jm_toString(p_position) when is_integer(p_position) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :position, p_position)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.str(JR.lget(f, :position))])
-        if (JR.lget(f, :position) == 1) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["st"])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.str(p_position)])
+        if (p_position == 1) do
+            JR.call(l_stringBuffer, :jm_append, ["st"])
         else
-            if (JR.lget(f, :position) == 2) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["nd"])
+            if (p_position == 2) do
+            JR.call(l_stringBuffer, :jm_append, ["nd"])
         else
-            if (JR.lget(f, :position) == 3) do
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["rd"])
+            if (p_position == 3) do
+            JR.call(l_stringBuffer, :jm_append, ["rd"])
         else
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, ["th"])
+            JR.call(l_stringBuffer, :jm_append, ["th"])
         end
         end
         end
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 

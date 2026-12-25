@@ -16,6 +16,7 @@
 defmodule ComboSequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SequenceAI
   def jstatic_method?(_, _), do: false
 
@@ -58,14 +59,14 @@ defmodule ComboSequenceAI do
       _ = nil
         l_artificialIntelligenceInterfaceArray = JR.call(this, :jm_getArtificialIntelligenceInterface, [])
         l_size = JR.alength(l_artificialIntelligenceInterfaceArray)
-        (jloop_n65961 = fn jloop_n65961, l_index ->
+        (jloop_n70350 = fn jloop_n70350, l_index ->
           if (l_index < l_size) do
             JR.call(this, :jm_setIndex, [l_index])
             JR.scall(SequenceAI, :jm_processAI, [this, p_allBinaryLayerManager])
-            jloop_n65961.(jloop_n65961, JR.int32(l_index + 1))
+            jloop_n70350.(jloop_n70350, JR.int32(l_index + 1))
           end
         end
-        jloop_n65961.(jloop_n65961, 0))
+        jloop_n70350.(jloop_n70350, 0))
     end)
   end
 end

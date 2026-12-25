@@ -1,14 +1,27 @@
-% Generated Code Do Not Modify
-% package org.osgi.framework
-% import org.allbinary.logic.string.StringUtil
+# Generated Code Do Not Modify
+# package org.osgi.framework
 
--module('Constants').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% Java interface
+defmodule Constants do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'BUNDLE_SYMBOLICNAME'}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_BUNDLE_SYMBOLICNAME(), do: JR.static_get(__MODULE__, :BUNDLE_SYMBOLICNAME, fn -> nil end)
+  def jstatic_set_BUNDLE_SYMBOLICNAME(value), do: JR.static_put(__MODULE__, :BUNDLE_SYMBOLICNAME, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :BUNDLE_SYMBOLICNAME, fn -> jstatic_set_BUNDLE_SYMBOLICNAME(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) end)
+    end)
+    nil
+  end
+end
 
 

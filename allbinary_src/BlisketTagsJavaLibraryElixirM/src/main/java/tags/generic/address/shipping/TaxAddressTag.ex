@@ -1,81 +1,106 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package tags.generic.address.shipping
-% import javax.servlet.jsp.JspTagException
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.StoreValidationTransformTag
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags.generic.address.shipping
 
--module('TaxAddressTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TaxAddressTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('StoreValidationTransformTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: StoreValidationTransformTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'StoreValidationTransformTag':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                true ->
-                case ((fun(Target_N65786) -> (get({Target_N65786, '$class'})):compareTo(Target_N65786, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.TaxValidationView");
-                    false ->
-                    case ((fun(Target_N65860) -> (get({Target_N65860, '$class'})):compareTo(Target_N65860, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'NEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.NewValidationView");
-                    false ->
-                    case ((fun(Target_N65934) -> (get({Target_N65934, '$class'})):compareTo(Target_N65934, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.AddTaxValidationView");
-                    false ->
-                    case ((fun(Target_N65987) -> (get({Target_N65987, '$class'})):compareTo(Target_N65987, get({get({This, commonStrings}), 'UPDATE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):setName(This, "Basic Shipping Address View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.generic.address.shipping.UpdateTaxValidationView");
-                    false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      StoreValidationTransformTag.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.call(this, :jm_getCommand, []) != nil) do
+                if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_VIEW()]) == 0) do
+                    JR.call(this, :jm_setName, ["Basic Shipping Address View"])
+                    JR.call(this, :jm_setObjectFile, ["views.generic.address.shipping.TaxValidationView"])
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_NEW()]) == 0) do
+                    JR.call(this, :jm_setName, ["Basic Shipping Address View"])
+                    JR.call(this, :jm_setObjectFile, ["views.generic.address.shipping.NewValidationView"])
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :INSERT)]) == 0) do
+                    JR.call(this, :jm_setName, ["Basic Shipping Address View"])
+                    JR.call(this, :jm_setObjectFile, ["views.generic.address.shipping.AddTaxValidationView"])
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :UPDATE)]) == 0) do
+                    JR.call(this, :jm_setName, ["Basic Shipping Address View"])
+                    JR.call(this, :jm_setObjectFile, ["views.generic.address.shipping.UpdateTaxValidationView"])
+                else
+                    throw({:jexception, JR.exception("Exception", "No Such View Command: " <> JR.str(JR.call(this, :jm_getCommand, [])))})
                 end
                 end
                 end
-                end,
-                throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
-                false -> ok
-            end,
-            erlang:error({'Exception', "Command Null"})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'TaxAddressTag', 'SKIP_BODY'})
+                end
+                throw({:jreturn, JR.scall(StoreValidationTransformTag, :jm_doStartTag, [this])})
+            end
+            throw({:jexception, JR.exception("Exception", "Command Null")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, StoreValidationTransformTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, StoreValidationTransformTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

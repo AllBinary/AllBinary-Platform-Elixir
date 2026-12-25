@@ -1,82 +1,150 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2025 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.android.activity
-% import android.app.Activity
-% import android.view.MotionEvent
-% import android.view.View
-% import org.allbinary.android.GenericMotionEventVerifyInterface
-% import org.allbinary.game.configuration.event.GameFeatureEvent
-% import org.allbinary.game.configuration.event.GameFeatureListenerInterface
-% import org.allbinary.game.configuration.event.GameInitializedEvent
-% import org.allbinary.game.configuration.event.GameInitializedListenerInterface
-% import org.allbinary.logic.util.event.AllBinaryEventObject
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2025 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.android.activity
 
--module('MidletActivityBase').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements GameFeatureListenerInterface
-% implements GameInitializedListenerInterface
-% implements SimpleProgressActivityInterface
-% implements KeyInputViewCompositeInterface
-% implements GenericMotionEventVerifyInterface
+defmodule MidletActivityBase do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Activity', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Activity
+  def jinterfaces(), do: [GameFeatureListenerInterface, GameInitializedListenerInterface, SimpleProgressActivityInterface, KeyInputViewCompositeInterface, GenericMotionEventVerifyInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'Activity':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_onGameFeatureChange), do: GameFeatureEvent
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onGameInitialized), do: GameInitializedEvent
+  def jparam_type(:jm_setKeyInputView), do: View
+  def jparam_type(:jm_onGenericMotionEvent), do: MotionEvent
+  def jparam_type(_), do: nil
 
 
-onGameFeatureChange(This, GameFeatureEvent) ->
-        ok.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-onEvent(This, EventObject) ->
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-onGameInitialized(This, GameInitializedEvent) ->
-        ok.
+  def jinit(this) do
+    Activity.jinit(this)
+    jinitfields(this)
+  end
 
-% throws Exception
-onSetProgress(This, Value, Text) when is_integer(Value), (is_list(Text) orelse Text =:= undefined) ->
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-onDismissProgress(This, AnimationSequence) when (is_tuple(AnimationSequence) orelse AnimationSequence =:= undefined) ->
-        ok.
 
-% throws Exception
-onShowProgress(This, Indeterminate, AnimationSequence) when is_boolean(Indeterminate), (is_tuple(AnimationSequence) orelse AnimationSequence =:= undefined) ->
-        ok.
+  def jm_onGameFeatureChange(this, p_gameFeatureEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-getRootView(This) ->
-        erlang:error({'RuntimeException'}).
 
-getView(This) ->
-        erlang:error({'RuntimeException'}).
+  def jm_onEvent(this, p_eventObject) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-setKeyInputView(This, KeyInputView) ->
-        ok.
 
-onGenericMotionEvent(This, Event) ->
-        erlang:error({'RuntimeException'}).
+  def jm_onGameInitialized(this, p_gameInitializedEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_onSetProgress(this, p_value, p_text) when is_integer(p_value) and (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_onSetProgress(this, a1, a2), do: JR.scall(Activity, :jm_onSetProgress, [this, a1, a2])
+
+
+  def jm_onDismissProgress(this, p_animationSequence) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_onShowProgress(this, p_indeterminate, p_animationSequence) when is_boolean(p_indeterminate) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_onShowProgress(this, a1, a2), do: JR.scall(Activity, :jm_onShowProgress, [this, a1, a2])
+
+
+  def jm_getRootView(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getView(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_setKeyInputView(this, p_keyInputView) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_onGenericMotionEvent(this, p_event) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+end
+
 

@@ -16,13 +16,24 @@
 defmodule CheatGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PlayerGameInput
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn -> SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT() end)
+def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn -> nil end)
   def jstatic_set_inputProcessor(value), do: JR.static_put(__MODULE__, :inputProcessor, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :inputProcessor, fn -> jstatic_set_inputProcessor(SpecialGameInputFactory.jstatic_NO_SPECIAL_GAME_INPUT()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -36,9 +47,9 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :PROCESS_GAME, "processGame")
+        JR.rput(this, :PROCESS_GAME, "processGame")
         
-        JR.put(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())
+        JR.rput(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())
     nil
   end
 
@@ -55,7 +66,7 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
       _ = f
         PlayerGameInput.jinit(this, BasicArrayListD.jnew(), BasicArrayListD.jnew(), -1)
         CheatGameInputProcessor.jinitfields(this)
-        JR.put(this, :gameCanvas, p_gameCanvas)
+        JR.rput(this, :gameCanvas, p_gameCanvas)
     end)
   end
 
@@ -70,7 +81,7 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
             l_list = JR.call(this, :jm_getGameKeyEventList, [])
             l_size = JR.call(l_list, :jm_size, [])
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
                 l_anyType = JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index))
                 l_key = GameKeyEventUtil.jm_getKey(l_anyType)
                 if (l_key == JR.call(JR.get(JR.get(this, :gameKeyFactory), :LEVEL_DOWN), :jm_getId, [])) do
@@ -114,9 +125,14 @@ def jstatic_inputProcessor(), do: JR.static_get(__MODULE__, :inputProcessor, fn 
             end)
             JR.call(l_list, :jm_clear, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :UPDATE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

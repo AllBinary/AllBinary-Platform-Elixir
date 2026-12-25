@@ -16,6 +16,7 @@
 defmodule ViewPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ViewPositionBase
   def jstatic_method?(:jm_getInstanceD, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -34,7 +35,7 @@ defmodule ViewPosition do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :allbinaryLayer, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :allbinaryLayer, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
     nil
   end
 
@@ -80,19 +81,19 @@ defmodule ViewPosition do
 
   def jm_getX2(this) do
     _ = this
-    JR.add(JR.call(this, :jm_getX, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))
+    JR.int32(JR.call(this, :jm_getX, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []))
   end
 
 
   def jm_getY2(this) do
     _ = this
-    JR.add(JR.call(this, :jm_getY, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, []))
+    JR.int32(JR.call(this, :jm_getY, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, []))
   end
 
 
   def jm_getZ2(this) do
     _ = this
-    JR.int32((JR.add(JR.call(this, :jm_getZ, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getDepth, []))))
+    JR.int32((JR.int64(JR.call(this, :jm_getZ, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getDepth, []))))
   end
 
 
@@ -100,7 +101,7 @@ defmodule ViewPosition do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :allbinaryLayer, p_allbinaryLayer)
+        JR.rput(this, :allbinaryLayer, p_allbinaryLayer)
     end)
   end
 end

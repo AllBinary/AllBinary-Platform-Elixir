@@ -1,95 +1,155 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.workflow
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.DynamicObjectData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.system.loader.AbeFactory
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow
 
--module('NewWorkFlowFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule NewWorkFlowFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'NewWorkFlowFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(NewWorkFlowFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'NewWorkFlowFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    NewWorkFlowFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception, LicensingException
-getInstance(This, AbeClientInformation, HashMap, PageContext) ->
-        try
-            ClassName = (get({HashMap, '$class'})):get(HashMap, get({'DynamicObjectData', 'NAME'})),
-            Params = array:new(2, {default, undefined}),
-            Classes = array:new(2, {default, undefined}),
-            array:set(0, get({HashMap, '$class'}), Classes),
-            array:set(1, (fun(Target_N66328) -> (get({Target_N66328, '$class'})):getClass(Target_N66328, AbeClientInformation, "javax.servlet.jsp.PageContext") end)('AbeFactory':getInstance()), Classes),
-            array:set(0, HashMap, Params),
-            array:set(1, PageContext, Params),
-            AnyType = (fun(Target_N66481) -> (get({Target_N66481, '$class'})):getInstance(Target_N66481, AbeClientInformation, ClassName, Classes, Params) end)('AbeFactory':getInstance()),
-            'WorkFlowWrapper':new(AnyType)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, "getInstance(HashMap)", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception, LicensingException
-getInstance(This, AbeClientInformation, ClassName) when (is_list(ClassName) orelse ClassName =:= undefined) ->
-        try
-        try
-            StringUtil = 'StringUtil':getInstance(),
-            case ((ClassName =/= undefined) andalso ((get({ClassName, '$class'})):compareTo(ClassName, get({StringUtil, 'EMPTY_STRING'})) =/= 0)) of
-                true ->
-                AnyType = (fun(Target_N67547) -> (get({Target_N67547, '$class'})):getInstance(Target_N67547, AbeClientInformation, ClassName, undefined, undefined) end)('AbeFactory':getInstance()),
-                throw({'$return', 'WorkFlowWrapper':new(AnyType)});
-                false ->
-                erlang:error({'Exception', "No WorkFlow ClassName"})
+
+  def jm_getInstance(this, p_abeClientInformation, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_className = JR.call(p_hashMap, :jm_get, [DynamicObjectData.jstatic_NAME()])
+            l_params = JR.anew(2, nil)
+            l_classes = JR.anew(2, nil)
+            JR.aset(l_classes, 0, JR.class_name(p_hashMap))
+            JR.aset(l_classes, 1, JR.call(AbeFactory.jm_getInstance(), :jm_getClass, [p_abeClientInformation, "javax.servlet.jsp.PageContext"]))
+            JR.aset(l_params, 0, p_hashMap)
+            JR.aset(l_params, 1, p_pageContext)
+            l_anyType = JR.call(AbeFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, l_className, l_classes, l_params])
+            throw({:jreturn, WorkFlowWrapper.jnew(l_anyType)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "getInstance(HashMap)", JR.lget(f, :e)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                put({local, commonStrings}, 'CommonStrings':getInstance()),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({local, commonStrings}), 'EXCEPTION'}), This, get({get({local, commonStrings}), 'GET_INSTANCE'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "getInstance(HashMap)", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_getInstance(this, p_abeClientInformation, p_className) when (is_binary(p_className) or is_nil(p_className)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringUtil = StringUtil.jm_getInstance()
+            if ((p_className != nil) && (JR.call(p_className, :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) != 0)) do
+                l_anyType = JR.call(AbeFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, p_className, nil, nil])
+                throw({:jreturn, WorkFlowWrapper.jnew(l_anyType)})
+            else
+                throw({:jexception, JR.exception("Exception", "No WorkFlow ClassName")})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

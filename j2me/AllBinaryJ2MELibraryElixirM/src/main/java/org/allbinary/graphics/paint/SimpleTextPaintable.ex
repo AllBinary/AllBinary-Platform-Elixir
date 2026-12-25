@@ -16,6 +16,7 @@
 defmodule SimpleTextPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -44,9 +45,9 @@ defmodule SimpleTextPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         
         
         JR.put(this, :topScoresWidth, 0)
@@ -68,8 +69,8 @@ defmodule SimpleTextPaintable do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :text, p_text)
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :text, p_text)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 
@@ -81,7 +82,7 @@ defmodule SimpleTextPaintable do
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :topScoresWidth, (Bitwise.bsr(JR.call(l_font, :jm_stringWidth, [JR.get(this, :text)]), 1)))
         JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -102,7 +103,7 @@ defmodule SimpleTextPaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 
@@ -117,8 +118,8 @@ defmodule SimpleTextPaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :text, p_text)
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :text, p_text)
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 

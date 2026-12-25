@@ -1,139 +1,251 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module
-% import org.allbinary.input.media.image.capture.CaptureWorkerInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.media.image.comparison.ImageComparisonWorker
-% import org.allbinary.media.image.comparison.motion.MotionRectanglesWorker
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.thread.RunnableInterface
-% import org.allbinary.time.TimeDelayHelper
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
--module('AbstractInputAutomationWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements RunnableInterface
+defmodule AbstractInputAutomationWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, index}, 0),
-    put({This, running}, false),
-    put({This, inputAutomationActionInterface}, undefined),
-    put({This, captureWorkerInterface}, undefined),
-    put({This, imageComparisonWorker}, undefined),
-    put({This, motionRectanglesWorker}, undefined),
-    put({This, captureThread}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [RunnableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setThread), do: J.Thread
+  def jparam_type(:jm_setInputAutomationActionInterface), do: InputAutomationActionInterface
+  def jparam_type(:jm_setCaptureWorker), do: CaptureWorkerInterface
+  def jparam_type(:jm_setImageComparisonWorker), do: ImageComparisonWorker
+  def jparam_type(:jm_setMotionRectanglesWorker), do: MotionRectanglesWorker
+  def jparam_type(_), do: nil
 
 
-new(InputAutomationActionInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationActionInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :index, 0)
+    JR.put(this, :running, false)
+    JR.put(this, :inputAutomationActionInterface, nil)
+    JR.put(this, :captureWorkerInterface, nil)
+    JR.put(this, :imageComparisonWorker, nil)
+    JR.put(this, :motionRectanglesWorker, nil)
+    JR.put(this, :captureThread, nil)
+    nil
+  end
 
-'$init'(This, InputAutomationActionInterface) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-setThread(This, Thread) ->
-        ok.
 
-isRunning(This) ->
-        get({This, running}).
+  def jnew(p_inputAutomationActionInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationActionInterface)
+    this
+  end
 
-setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+  def jinit(this, p_inputAutomationActionInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-isAnyDataWorkerRunning(This) ->
-        try
-        case ((get({This, captureThread}) =/= undefined) andalso (((((get({get({This, captureThread}), '$class'})):isAlive(get({This, captureThread})) orelse (fun(Target_N66446) -> (get({Target_N66446, '$class'})):isRunning(Target_N66446) end)((get({This, '$class'})):getCaptureWorker(This))) orelse (fun(Target_N66466) -> (get({Target_N66466, '$class'})):isRunning(Target_N66466) end)((get({This, '$class'})):getMotionRectanglesWorker(This))) orelse (fun(Target_N66486) -> (get({Target_N66486, '$class'})):isRunning(Target_N66486) end)((get({This, '$class'})):getImageComparisonWorker(This))))) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-startDataWorkers(This) ->
-        case (not (get({This, '$class'})):isAnyDataWorkerRunning(This)) of
-            true ->
-            put({This, captureThread}, 'Thread':new((get({This, '$class'})):getCaptureWorker(This))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Starting CaptureWorkers - Need more images - Thread State: ", (fun(Target_N66660) -> (get({Target_N66660, '$class'})):toString(Target_N66660) end)((get({get({This, captureThread}), '$class'})):getState(get({This, captureThread})))]), This, "startCaptureWorkers"),
-            (get({get({This, captureThread}), '$class'})):start(get({This, captureThread}));
-            false -> ok
-        end.
+  def jm_setThread(this, p_thread) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-% throws Exception
-waitForDataWorkers(This) ->
-        (fun Loop() -> case (get({This, '$class'})):isAnyDataWorkerRunning(This) of true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Waiting", This, get({get({This, commonStrings}), 'RUN'})),
-            timer:sleep(250),
-            Loop();
-        false -> ok end end)().
 
-% throws Exception
-stopDataWorkers(This) ->
-        (fun(Target_N66905) -> (get({Target_N66905, '$class'})):setRunning(Target_N66905, false) end)((get({This, '$class'})):getCaptureWorker(This)).
+  def jm_isRunning(this) do
+    _ = this
+    JR.get(this, :running)
+  end
 
-% throws Exception
-process(This) ->
-        erlang:error({'RuntimeException'}).
 
-run(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
-            TimeHelper = 'TimeDelayHelper':new(1000),
-            (fun Loop() -> case (get({This, '$class'})):isRunning(This) of true ->
-                (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-                (get({This, '$class'})):process(This),
-                put({This, index}, get({This, index}) + 1),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([(get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), " Index: "]), get({This, index})]), This, get({get({This, commonStrings}), 'RUN'})),
-                Loop();
-            false -> ok end end)(),
-            (get({This, '$class'})):stopDataWorkers(This),
-            (get({This, '$class'})):waitForDataWorkers(This),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
-        end.
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :running, p_running)
+    end)
+  end
 
-getInputAutomationActionInterface(This) ->
-        get({This, inputAutomationActionInterface}).
 
-setInputAutomationActionInterface(This, InputAutomationActionInterface) ->
-        put({This, inputAutomationActionInterface}, InputAutomationActionInterface).
+  def jm_isAnyDataWorkerRunning(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if ((JR.get(this, :captureThread) != nil) && ((((JR.call(JR.get(this, :captureThread), :jm_isAlive, []) || JR.call(JR.call(this, :jm_getCaptureWorker, []), :jm_isRunning, [])) || JR.call(JR.call(this, :jm_getMotionRectanglesWorker, []), :jm_isRunning, [])) || JR.call(JR.call(this, :jm_getImageComparisonWorker, []), :jm_isRunning, [])))) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
 
-getCaptureWorker(This) ->
-        get({This, captureWorkerInterface}).
 
-setCaptureWorker(This, CaptureWorkerInterface) ->
-        put({This, captureWorkerInterface}, CaptureWorkerInterface).
+  def jm_startDataWorkers(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !JR.implicit(this, __MODULE__, :jm_isAnyDataWorkerRunning, []) do
+            JR.rput(this, :captureThread, J.Thread.jnew(JR.call(this, :jm_getCaptureWorker, [])))
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting CaptureWorkers - Need more images - Thread State: " <> JR.str(JR.call(JR.call(JR.get(this, :captureThread), :jm_getState, []), :jm_toString, [])), this, "startCaptureWorkers"])
+            JR.call(JR.get(this, :captureThread), :jm_start, [])
+        end
+    end)
+  end
 
-getImageComparisonWorker(This) ->
-        get({This, imageComparisonWorker}).
 
-setImageComparisonWorker(This, ImageComparisonWorker) ->
-        put({This, imageComparisonWorker}, ImageComparisonWorker).
+  def jm_waitForDataWorkers(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.jwhile(fn -> JR.implicit(this, __MODULE__, :jm_isAnyDataWorkerRunning, []) end, fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Waiting", this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            J.Thread.jm_sleep(250)
+        end)
+    end)
+  end
 
-getMotionRectanglesWorker(This) ->
-        get({This, motionRectanglesWorker}).
 
-setMotionRectanglesWorker(This, MotionRectanglesWorker) ->
-        put({This, motionRectanglesWorker}, MotionRectanglesWorker).
+  def jm_stopDataWorkers(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getCaptureWorker, []), :jm_setRunning, [false])
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(this, :jm_setRunning, [true])
+            l_timeHelper = TimeDelayHelper.jnew(1000)
+            JR.jwhile(fn -> JR.call(this, :jm_isRunning, []) end, fn ->
+                JR.call(l_timeHelper, :jm_setStartTimeTNT, [])
+                JR.call(this, :jm_process, [])
+                JR.postinc(this, :index, 1, :int64)
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :ELAPSED)) <> JR.str(JR.call(l_timeHelper, :jm_getElapsedTNT, [])) <> " Index: " <> JR.str(JR.get(this, :index)), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            end)
+            JR.call(this, :jm_stopDataWorkers, [])
+            JR.call(this, :jm_waitForDataWorkers, [])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getInputAutomationActionInterface(this) do
+    _ = this
+    JR.get(this, :inputAutomationActionInterface)
+  end
+
+
+  def jm_setInputAutomationActionInterface(this, p_inputAutomationActionInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :inputAutomationActionInterface, p_inputAutomationActionInterface)
+    end)
+  end
+
+
+  def jm_getCaptureWorker(this) do
+    _ = this
+    JR.get(this, :captureWorkerInterface)
+  end
+
+
+  def jm_setCaptureWorker(this, p_captureWorkerInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :captureWorkerInterface, p_captureWorkerInterface)
+    end)
+  end
+
+
+  def jm_getImageComparisonWorker(this) do
+    _ = this
+    JR.get(this, :imageComparisonWorker)
+  end
+
+
+  def jm_setImageComparisonWorker(this, p_imageComparisonWorker) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageComparisonWorker, p_imageComparisonWorker)
+    end)
+  end
+
+
+  def jm_getMotionRectanglesWorker(this) do
+    _ = this
+    JR.get(this, :motionRectanglesWorker)
+  end
+
+
+  def jm_setMotionRectanglesWorker(this, p_motionRectanglesWorker) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :motionRectanglesWorker, p_motionRectanglesWorker)
+    end)
+  end
+end
+
 

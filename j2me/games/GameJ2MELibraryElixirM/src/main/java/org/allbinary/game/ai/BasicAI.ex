@@ -16,6 +16,7 @@
 defmodule BasicAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ArtificialIntelligence
   def jinterfaces(), do: [GameKeyEventSourceInterface]
   def jstatic_method?(_, _), do: false
@@ -23,10 +24,25 @@ defmodule BasicAI do
   def jparam_type(:jm_processAI), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
-def jstatic_AI_VISITOR(), do: JR.static_get(__MODULE__, :AI_VISITOR, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]) end)
+def jstatic_AI_VISITOR(), do: JR.static_get(__MODULE__, :AI_VISITOR, fn -> nil end)
   def jstatic_set_AI_VISITOR(value), do: JR.static_put(__MODULE__, :AI_VISITOR, value)
-def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1]) end)
+def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> nil end)
   def jstatic_set_ID(value), do: JR.static_put(__MODULE__, :ID, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :AI_VISITOR, fn -> jstatic_set_AI_VISITOR(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2])) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ID, fn -> jstatic_set_ID(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [1])) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -43,9 +59,9 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
         
         
         JR.put(this, :lastKey, -1)
@@ -65,8 +81,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
       _ = f
       ArtificialIntelligence.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownerLayerInterface, p_ownerLayerInterface)
-        JR.put(this, :gameInput, p_gameInput)
+        JR.rput(this, :ownerLayerInterface, p_ownerLayerInterface)
+        JR.rput(this, :gameInput, p_gameInput)
     end)
   end
 

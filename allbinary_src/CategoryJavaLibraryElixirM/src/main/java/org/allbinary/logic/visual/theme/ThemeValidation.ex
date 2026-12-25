@@ -1,239 +1,338 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.theme
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.business.category.CategoryFactoryInterface
-% import org.allbinary.business.category.store.theme.StoreThemeCategoryFactory
-% import org.allbinary.business.category.store.theme.StoreThemeCategoryInterface
-% import org.allbinary.data.tree.category.CategoryLoaderFactory
-% import org.allbinary.data.tree.category.CategoryLoaderInterface
-% import org.allbinary.data.tree.dom.DomData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlData
-% import org.allbinary.logic.control.crypt.file.CryptFileReader
-% import org.allbinary.logic.control.validate.ValidationInterface
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.io.path.PathUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.CompositeTransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail.CssStyleValidation
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.theme
 
--module('ThemeValidation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ThemeInterface
-% implements ValidationInterface
-% implements DomNodeInterface
-% implements CompositeTransformInfoInterface
+defmodule ThemeValidation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, transformInfoInterface}, undefined),
-    put({This, styleValidationInterface}, undefined),
-    put({This, themeName}, undefined),
-    put({This, themePreviewImageName}, undefined),
-    put({This, webAppAbPath}, undefined),
-    put({This, categoryAbPath}, undefined),
-    put({This, fileAbPath}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ThemeInterface, ValidationInterface, DomNodeInterface, CompositeTransformInfoInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: StoreThemeCategoryInterface
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface, CssStyleValidation, CategoryThemePath) when (is_list(CategoryThemePath) orelse CategoryThemePath =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, CssStyleValidation, CategoryThemePath),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :transformInfoInterface, nil)
+    JR.put(this, :styleValidationInterface, nil)
+    JR.put(this, :themeName, nil)
+    JR.put(this, :themePreviewImageName, nil)
+    JR.put(this, :webAppAbPath, nil)
+    JR.put(this, :categoryAbPath, nil)
+    JR.put(this, :fileAbPath, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface, CssStyleValidation, CategoryThemePath) when (is_list(CategoryThemePath) orelse CategoryThemePath =:= undefined) ->
-    init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        PathData = 'AbPathData':getInstance(),
-        PathUtil = 'PathUtil':getInstance(),
-        put({This, categoryAbPath}, (get({PathUtil, '$class'})):removeNameFromPath(PathUtil, CategoryThemePath)),
-        put({This, themeName}, (get({PathData, '$class'})):getNameFromPath(PathData, CategoryThemePath)),
-        put({This, styleValidationInterface}, CssStyleValidation),
-        (get({This, '$class'})):init(This).
-
-new(TransformInfoInterface, HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, HashMap),
-    This.
-
-'$init'(This, TransformInfoInterface, HashMap) ->
-    init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        CategoryThemeAbPath = 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({'ThemeData':getInstance(), 'PATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        PathData = 'AbPathData':getInstance(),
-        PathUtil = 'PathUtil':getInstance(),
-        put({This, categoryAbPath}, (get({PathUtil, '$class'})):removeNameFromPath(PathUtil, (get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath))),
-        put({This, themeName}, (get({PathData, '$class'})):getNameFromPath(PathData, (get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "CategoryThemePath: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({CategoryThemeAbPath, '$class'})):toString(CategoryThemeAbPath)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " & CategoryPath: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " & ThemeName: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, themeName})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Http Request Constructor", This, (get({StringBuffer, '$class'})):toString(StringBuffer));
-            false -> ok
-        end,
-        (get({This, '$class'})):init(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-% throws Exception
-init(This) ->
-        CategoryFactoryInterface = 'StoreThemeCategoryFactory':new((get({This, '$class'})):getTransformInfoInterface(This)),
-        CategoryLoaderInterface = 'CategoryLoaderFactory':getInstance(CategoryFactoryInterface),
-        RootStoreThemeCategoryInterface = (get({CategoryFactoryInterface, '$class'})):getRootInstance(CategoryFactoryInterface),
-        (get({This, '$class'})):init(This, RootStoreThemeCategoryInterface).
+  def jnew(p_transformInfoInterface, p_cssStyleValidation, p_categoryThemePath) when (is_binary(p_categoryThemePath) or is_nil(p_categoryThemePath)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_cssStyleValidation, p_categoryThemePath)
+    this
+  end
 
-% throws Exception
-init(This, StoreThemeCategoryInterface) ->
-        put({This, fileAbPath}, 'AbPath':new(lists:concat([(fun(Target_N69173) -> (get({Target_N69173, '$class'})):toString(Target_N69173) end)((get({StoreThemeCategoryInterface, '$class'})):getRootFilePath(StoreThemeCategoryInterface)), (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath}))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        put({This, webAppAbPath}, (get({StoreThemeCategoryInterface, '$class'})):getWebAppPath(StoreThemeCategoryInterface)).
+  def jinit(this, p_transformInfoInterface, p_cssStyleValidation, p_categoryThemePath) when (is_binary(p_categoryThemePath) or is_nil(p_categoryThemePath)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        l_pathData = AbPathData.jm_getInstance()
+        l_pathUtil = PathUtil.jm_getInstance()
+        JR.rput(this, :categoryAbPath, JR.call(l_pathUtil, :jm_removeNameFromPath, [p_categoryThemePath]))
+        JR.rput(this, :themeName, JR.call(l_pathData, :jm_getNameFromPath, [p_categoryThemePath]))
+        JR.rput(this, :styleValidationInterface, p_cssStyleValidation)
+        __MODULE__.jm_init(this)
+    end)
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        get({This, transformInfoInterface}).
 
-getName(This) ->
-        get({This, themeName}).
+  def jnew(p_transformInfoInterface, p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_hashMap)
+    this
+  end
 
-getPreviewImageName(This) ->
-        get({This, themePreviewImageName}).
+  def jinit(this, p_transformInfoInterface, p_hashMap) do
+    cond do
+      JR.instance_of(p_transformInfoInterface, TransformInfoInterface) and JR.instance_of(p_hashMap, J.HashMap) -> jctor_N75305(this, p_transformInfoInterface, p_hashMap)
+      true -> jctor_N76099(this, p_transformInfoInterface, p_hashMap)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N75305, [TransformInfoInterface, J.HashMap]}, {:jctor_N76099, [StoreThemeCategoryInterface, Node]}]
 
-getPreviewImagePath(This) ->
-        lists:concat([(get({get({This, webAppAbPath}), '$class'})):toString(get({This, webAppAbPath})), (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath}))]).
 
-getPath(This) ->
-        (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath})).
+  def jctor_N75305(this, p_transformInfoInterface, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        l_categoryThemeAbPath = AbPath.jnew(JR.call(p_hashMap, :jm_get, [JR.get(ThemeData.jm_getInstance(), :PATH)]), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        l_pathData = AbPathData.jm_getInstance()
+        l_pathUtil = PathUtil.jm_getInstance()
+        JR.rput(this, :categoryAbPath, JR.call(l_pathUtil, :jm_removeNameFromPath, [JR.call(l_categoryThemeAbPath, :jm_toString, [])]))
+        JR.rput(this, :themeName, JR.call(l_pathData, :jm_getNameFromPath, [JR.call(l_categoryThemeAbPath, :jm_toString, [])]))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["CategoryThemePath: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_categoryThemeAbPath, :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [" & CategoryPath: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :categoryAbPath), :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [" & ThemeName: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :themeName)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Http Request Constructor", this, JR.call(l_stringBuffer, :jm_toString, [])])
+        end
+        __MODULE__.jm_init(this)
+    end)
+  end
 
-% throws Exception
-getCssStyleValidation(This) ->
-        case (get({This, styleValidationInterface}) =:= undefined) of
-            true ->
-            CssStyleFileAbPath = 'AbPath':new((get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath})), lists:concat([lists:concat([get({This, themeName}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})]), get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})])),
-            CryptFileReader = 'CryptFileReader':new(get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'CategoryData':getInstance(), 'ENCRYPTED_EXTENSION'})),
-            Document = 'DomDocumentHelper':create((get({CryptFileReader, '$class'})):get(CryptFileReader, CssStyleFileAbPath)),
-            put({This, styleValidationInterface}, 'CssStyleValidation':new(Document));
-            false -> ok
-        end,
-        get({This, styleValidationInterface}).
+  def jctor_N76099(this, p_storeThemeCategoryInterface, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, JR.call(p_storeThemeCategoryInterface, :jm_getTransformInfoInterface, []))
+        JR.rput(this, :categoryAbPath, JR.call(p_storeThemeCategoryInterface, :jm_getPath, []))
+        l_themeNameNode = DomSearchHelper.jm_getNode(JR.get(ThemeData.jm_getInstance(), :NAME), JR.call(p_node, :jm_getChildNodes, []))
+        l_valueNode = DomSearchHelper.jm_getNode(DomData.jstatic_VALUE(), JR.call(l_themeNameNode, :jm_getChildNodes, []))
+        JR.rput(this, :themeName, DomNodeHelper.jm_getTextNodeValue(l_valueNode))
+        l_previewImageNameNode = DomSearchHelper.jm_getNode(JR.get(ThemeData.jm_getInstance(), :PREVIEW_IMAGE_NAME), JR.call(p_node, :jm_getChildNodes, []))
+        l_previewImageNameValueNode = DomSearchHelper.jm_getNode(DomData.jstatic_VALUE(), JR.call(l_previewImageNameNode, :jm_getChildNodes, []))
+        JR.rput(this, :themePreviewImageName, DomNodeHelper.jm_getTextNodeValue(l_previewImageNameValueNode))
+        JR.rput(this, :webAppAbPath, JR.call(p_storeThemeCategoryInterface, :jm_getWebAppPath, []))
+        __MODULE__.jm_init(this, p_storeThemeCategoryInterface)
+    end)
+  end
 
-isValid(This) ->
-        try
-            put({local, isValid}, true),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            case (not (fun(Target_N70350) -> (get({Target_N70350, '$class'})):isValidRequired(Target_N70350, (get({get({This, categoryAbPath}), '$class'})):toString(get({This, categoryAbPath})), get({'AbSqlData', 'MINSTRING'}), get({'AbSqlData', 'MAXSTRING'})) end)('StringValidationUtil':getInstance())) of
-                true ->
-                put({local, isValid}, false);
-                false -> ok
-            end,
-            case (not (fun(Target_N70477) -> (get({Target_N70477, '$class'})):isValidRequired(Target_N70477, get({This, themeName}), get({'AbSqlData', 'MINSTRING'}), get({'AbSqlData', 'MAXSTRING'})) end)('StringValidationUtil':getInstance())) of
-                true ->
-                put({local, isValid}, false);
-                false -> ok
-            end,
-            case (not (fun(Target_N70596) -> (get({Target_N70596, '$class'})):booleanValue(Target_N70596) end)((fun(Target_N70603) -> (get({Target_N70603, '$class'})):isValid(Target_N70603) end)((get({This, '$class'})):getCssStyleValidation(This)))) of
-                true ->
-                put({local, isValid}, false);
-                false -> ok
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["End: ", get({local, isValid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            get({local, isValid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Theme Validation Error"),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_categoryFactoryInterface = StoreThemeCategoryFactory.jnew(JR.call(this, :jm_getTransformInfoInterface, []))
+        l_categoryLoaderInterface = CategoryLoaderFactory.jm_getInstance(l_categoryFactoryInterface)
+        l_rootStoreThemeCategoryInterface = JR.call(l_categoryFactoryInterface, :jm_getRootInstance, [])
+        __MODULE__.jm_init(this, l_rootStoreThemeCategoryInterface)
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-getKey(This) ->
-        (get({This, '$class'})):getName(This).
+  def jm_init(this, p_storeThemeCategoryInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :fileAbPath, AbPath.jnew(JR.str(JR.call(JR.call(p_storeThemeCategoryInterface, :jm_getRootFilePath, []), :jm_toString, [])) <> JR.str(JR.call(JR.get(this, :categoryAbPath), :jm_toString, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.rput(this, :webAppAbPath, JR.call(p_storeThemeCategoryInterface, :jm_getWebAppPath, []))
+    end)
+  end
 
-toVector(This) ->
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getName(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getPath(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getPreviewImageName(This)),
-        (get({Vector, '$class'})):add(Vector, (get({This, '$class'})):getPreviewImagePath(This)),
-        Vector.
 
-toHashMap(This) ->
-        ThemeData = 'ThemeData':getInstance(),
-        HashMap = (fun(Target_N72041) -> (get({Target_N72041, '$class'})):createHashMap(Target_N72041) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'NAME'}), (get({This, '$class'})):getName(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'PATH'}), (get({This, '$class'})):getPath(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'PREVIEW_IMAGE_NAME'}), (get({This, '$class'})):getPreviewImageName(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({ThemeData, 'PREVIEW_IMAGE_PATH'}), (get({This, '$class'})):getPreviewImagePath(This)),
-        HashMap.
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.get(this, :transformInfoInterface)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'ThemeData':getInstance(), 'NAME'}), (get({This, '$class'})):toHashMap(This)),
-        DomNodeInterface = (get({This, '$class'})):getCssStyleValidation(This),
-        (get({Node, '$class'})):appendChild(Node, (get({DomNodeInterface, '$class'})):toXmlNode(DomNodeInterface, Document)),
-        Node.
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :themeName)
+  end
+
+
+  def jm_getPreviewImageName(this) do
+    _ = this
+    JR.get(this, :themePreviewImageName)
+  end
+
+
+  def jm_getPreviewImagePath(this) do
+    _ = this
+    JR.str(JR.call(JR.get(this, :webAppAbPath), :jm_toString, [])) <> JR.str(JR.call(JR.get(this, :categoryAbPath), :jm_toString, []))
+  end
+
+
+  def jm_getPath(this) do
+    _ = this
+    JR.call(JR.get(this, :categoryAbPath), :jm_toString, [])
+  end
+
+
+  def jm_getCssStyleValidation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :styleValidationInterface) == nil) do
+            l_cssStyleFileAbPath = AbPath.jnew(JR.call(JR.get(this, :fileAbPath), :jm_toString, []), JR.str(JR.get(this, :themeName)) <> JR.str(JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)) <> JR.str(JR.get(CategoryData.jm_getInstance(), :UNCRYPTED_EXTENSION)))
+            l_cryptFileReader = CryptFileReader.jnew(JR.get(CategoryData.jm_getInstance(), :UNCRYPTED_EXTENSION), JR.get(CategoryData.jm_getInstance(), :ENCRYPTED_EXTENSION))
+            l_document = DomDocumentHelper.jm_create(JR.call(l_cryptFileReader, :jm_get, [l_cssStyleFileAbPath]))
+            JR.rput(this, :styleValidationInterface, CssStyleValidation.jnew(l_document))
+        end
+        throw({:jreturn, JR.get(this, :styleValidationInterface)})
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :isValid, true)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [JR.call(JR.get(this, :categoryAbPath), :jm_toString, []), AbSqlData.jstatic_MINSTRING(), AbSqlData.jstatic_MAXSTRING()]) do
+                JR.lset(f, :isValid, false)
+            end
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [JR.get(this, :themeName), AbSqlData.jstatic_MINSTRING(), AbSqlData.jstatic_MAXSTRING()]) do
+                JR.lset(f, :isValid, false)
+            end
+            if !JR.call(JR.call(JR.call(this, :jm_getCssStyleValidation, []), :jm_isValid, []), :jm_booleanValue, []) do
+                JR.lset(f, :isValid, false)
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["End: " <> JR.str(JR.lget(f, :isValid)), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            throw({:jreturn, JR.lget(f, :isValid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Theme Validation Error"])
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JR.call(this, :jm_getName, [])
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getName, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getPath, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getPreviewImageName, [])])
+        JR.call(l_vector, :jm_add, [JR.call(this, :jm_getPreviewImagePath, [])])
+        throw({:jreturn, l_vector})
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_themeData = ThemeData.jm_getInstance()
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_themeData, :NAME), JR.call(this, :jm_getName, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_themeData, :PATH), JR.call(this, :jm_getPath, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_themeData, :PREVIEW_IMAGE_NAME), JR.call(this, :jm_getPreviewImageName, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_themeData, :PREVIEW_IMAGE_PATH), JR.call(this, :jm_getPreviewImagePath, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = ModDomHelper.jm_createNameValueNodes(p_document, JR.get(ThemeData.jm_getInstance(), :NAME), JR.call(this, :jm_toHashMap, []))
+        l_domNodeInterface = JR.call(this, :jm_getCssStyleValidation, [])
+        JR.call(l_node, :jm_appendChild, [JR.call(l_domNodeInterface, :jm_toXmlNode, [p_document])])
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

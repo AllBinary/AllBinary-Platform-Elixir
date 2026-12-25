@@ -1,50 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.security.licensing
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
--module('LicensingException').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LicensingException do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Exception', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: J.Exception
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, serialVersionUID}, 1),
-    ok.
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    ok.
+def jstatic_serialVersionUID(), do: 1
+  def jstatic_set_serialVersionUID(value), do: JR.static_put(__MODULE__, :serialVersionUID, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'Exception':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      J.Exception.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-new(Msg) when (is_list(Msg) orelse Msg =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Msg),
-    This.
 
-'$init'(This, Msg) when (is_list(Msg) orelse Msg =:= undefined) ->
-        'Exception':'$init'(This, Msg).
+  def jnew(p_msg) when (is_binary(p_msg) or is_nil(p_msg)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_msg)
+    this
+  end
+
+  def jinit(this, p_msg) when (is_binary(p_msg) or is_nil(p_msg)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        J.Exception.jinit(this, p_msg)
+        LicensingException.jinitfields(this)
+    end)
+  end
+end
+
 

@@ -16,14 +16,25 @@
 defmodule PickedUpLayerInterfaceFactoryBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PickedUpLayerInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, fn -> PickedUpLayerInterfaceFactoryBase.jnew() end)
+def jstatic_NULL_PICKED_UP_LAYER_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, fn -> nil end)
   def jstatic_set_NULL_PICKED_UP_LAYER_FACTORY_BASE(value), do: JR.static_put(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_PICKED_UP_LAYER_FACTORY_BASE, fn -> jstatic_set_NULL_PICKED_UP_LAYER_FACTORY_BASE(PickedUpLayerInterfaceFactoryBase.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this

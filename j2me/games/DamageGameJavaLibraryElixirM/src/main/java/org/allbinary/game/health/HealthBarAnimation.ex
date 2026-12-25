@@ -16,6 +16,7 @@
 defmodule HealthBarAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Animation
   def jstatic_method?(_, _), do: false
 
@@ -36,7 +37,7 @@ defmodule HealthBarAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         
         
         
@@ -57,7 +58,7 @@ defmodule HealthBarAnimation do
       _ = f
       Animation.jinit(this)
       jinitfields(this)
-        JR.put(this, :allbinaryLayer, p_layerInterface)
+        JR.rput(this, :allbinaryLayer, p_layerInterface)
         JR.put(this, :location, p_location)
         l_basicHudFactory = BasicHudFactory.jm_getInstance()
         if ((JR.get(this, :location) != JR.get(l_basicHudFactory, :TOPLEFT)) && (JR.get(this, :location) != JR.get(l_basicHudFactory, :BOTTOMLEFT))) do
@@ -83,19 +84,19 @@ defmodule HealthBarAnimation do
         JR.put(this, :x2, p_newX2)
         l_quarter = (Bitwise.bsr(JR.call(JR.get(this, :allbinaryLayer), :jm_getWidth, []), 2))
         if (JR.get(this, :x2) > JR.int32(l_quarter * 3)) do
-            JR.put(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :GREEN))
-            JR.put(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
+            JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :GREEN))
+            JR.rput(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         else
             if (JR.get(this, :x2) > JR.int32(l_quarter * 2)) do
-            JR.put(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :YELLOW))
-            JR.put(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
+            JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :YELLOW))
+            JR.rput(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         else
             if (JR.get(this, :x2) > l_quarter) do
-            JR.put(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :ORANGE))
-            JR.put(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
+            JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :ORANGE))
+            JR.rput(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         else
-            JR.put(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :RED))
-            JR.put(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
+            JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :RED))
+            JR.rput(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         end
         end
         end
@@ -114,7 +115,7 @@ defmodule HealthBarAnimation do
             throw({:jreturn, (JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getY, []) - 4)})
         else
             if (JR.get(this, :location) == JR.get(l_basicHudFactory, :BOTTOMLEFT)) do
-            throw({:jreturn, JR.add(JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getY2, []), 4)})
+            throw({:jreturn, JR.int32(JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getY2, []) + 4)})
         end
         end
         throw({:jreturn, -1})

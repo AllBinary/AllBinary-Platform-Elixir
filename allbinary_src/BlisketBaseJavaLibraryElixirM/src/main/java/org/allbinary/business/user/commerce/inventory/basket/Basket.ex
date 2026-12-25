@@ -1,123 +1,190 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.basket
-% import java.io.Serializable
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.business.user.commerce.money.MoneyException
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.basket
 
--module('Basket').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements BasketInterface
-% implements Serializable
+defmodule Basket do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, items}, (fun(Target_N65942) -> (get({Target_N65942, '$class'})):createHashMap(Target_N65942) end)('StdUtil':getInstance())),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BasketInterface, J.Serializable]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_removeItem), do: String
+  def jparam_type(:jm_getNumberOf), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :items, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :items, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+    nil
+  end
 
-addItem(This, Id, Num) when (is_list(Id) orelse Id =:= undefined), (is_list(Num) orelse Num =:= undefined) ->
-        case (get({get({This, items}), '$class'})):containsKey(get({This, items}), Id) of
-            true ->
-            OldNumStr = allbinary_java:to_string((get({get({This, items}), '$class'})):get(get({This, items}), Id)),
-            OldNumInt = allbinary_java:to_string(OldNumStr),
-            NumInt = allbinary_java:to_string(Num),
-            NewNumInt = ((get({OldNumInt, '$class'})):intValue(OldNumInt) + (get({NumInt, '$class'})):intValue(NumInt)),
-            (get({get({This, items}), '$class'})):put(get({This, items}), Id, (get({NewNumInt, '$class'})):toString(NewNumInt));
-            false ->
-            (get({get({This, items}), '$class'})):put(get({This, items}), Id, Num)
-        end.
 
-removeItem(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-        (get({get({This, items}), '$class'})):remove(get({This, items}), Id).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-adjustItem(This, Id, Num) when (is_list(Id) orelse Id =:= undefined), (is_list(Num) orelse Num =:= undefined) ->
-        case ((fun(Target_N66566) -> (get({Target_N66566, '$class'})):intValue(Target_N66566) end)(allbinary_java:to_string(Num)) > 0) of
-            true ->
-            (get({get({This, items}), '$class'})):put(get({This, items}), Id, Num);
-            false ->
-            (get({get({This, items}), '$class'})):remove(get({This, items}), Id)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getTotalWeight(This) ->
-        ItemsAndNumberInBasket = (get({This, '$class'})):getItems(This),
-        TotalWeight = 'Money':new(),
-        case ((get({ItemsAndNumberInBasket, '$class'})):size(ItemsAndNumberInBasket) > 0) of
-            true ->
-            Items = (get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
-            put({local, product}, undefined),
-            put({local, weightFloat}, undefined),
-            ItemArray = (get({Items, '$class'})):toArray(Items),
-            Size = array:size(ItemArray),
-            lists:foreach(fun(Index) ->
-                put({local, product}, allbinary_java:to_string(array:get(Index, ItemArray))),
-                put({local, weightFloat}, (fun(Target_N67188) -> (get({Target_N67188, '$class'})):getWeight(Target_N67188, get({local, product})) end)('InventoryEntity':new())),
-                put({local, weightFloat}, ((fun(Target_N67255) -> (get({Target_N67255, '$class'})):floatValue(Target_N67255) end)((get({This, '$class'})):getNumberOf(This, get({local, product}))) * (get({get({local, weightFloat}), '$class'})):floatValue(get({local, weightFloat})))),
-                (get({TotalWeight, '$class'})):add(TotalWeight, (get({get({local, weightFloat}), '$class'})):toString(get({local, weightFloat})))
-            end, lists:seq(0, Size - 1));
-            false -> ok
-        end,
-        (get({TotalWeight, '$class'})):toString(TotalWeight).
 
-getNumberOfItems(This) ->
-        (get({get({This, items}), '$class'})):size(get({This, items})).
+  def jm_addItem(this, p_id, p_num) when (is_binary(p_id) or is_nil(p_id)) and (is_binary(p_num) or is_nil(p_num)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(JR.get(this, :items), :jm_containsKey, [p_id]) do
+            l_oldNumStr = JR.new_string(JR.call(JR.get(this, :items), :jm_get, [p_id]))
+            l_oldNumInt = l_oldNumStr
+            l_numInt = p_num
+            l_newNumInt = JR.int32(JR.call(l_oldNumInt, :jm_intValue, []) + JR.call(l_numInt, :jm_intValue, []))
+            JR.call(JR.get(this, :items), :jm_put, [p_id, JR.call(l_newNumInt, :jm_toString, [])])
+        else
+            JR.call(JR.get(this, :items), :jm_put, [p_id, p_num])
+        end
+    end)
+  end
 
-getIds(This) ->
-        Set = (get({get({This, items}), '$class'})):keySet(get({This, items})),
-        Set.
 
-getItems(This) ->
-        get({This, items}).
+  def jm_removeItem(this, p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :items), :jm_remove, [p_id])
+    end)
+  end
 
-getNumberOf(This, Product) when (is_list(Product) orelse Product =:= undefined) ->
-        NumStr = (get({get({This, items}), '$class'})):get(get({This, items}), Product),
-        allbinary_java:to_string(NumStr).
 
-% throws MoneyException
-getSubTotal(This) ->
-        ItemsAndNumberInBasket = (get({This, '$class'})):getItems(This),
-        SubTotal = 'Money':new(),
-        case ((get({ItemsAndNumberInBasket, '$class'})):size(ItemsAndNumberInBasket) > 0) of
-            true ->
-            Items = (get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
-            InventoryEntityFactory = 'InventoryEntityFactory':getInstance(),
-            InventoryEntity = (get({InventoryEntityFactory, '$class'})):getInventoryEntityInstance(InventoryEntityFactory),
-            ItemArray = (get({Items, '$class'})):toArray(Items),
-            Size = array:size(ItemArray),
-            lists:foreach(fun(Index) ->
-                Product = allbinary_java:to_string(array:get(Index, ItemArray)),
-                ItemInterface = (get({InventoryEntity, '$class'})):getItem(InventoryEntity, Product),
-                ProductTotal = (get({ItemInterface, '$class'})):getPrice(ItemInterface),
-                (get({ProductTotal, '$class'})):multiply(ProductTotal, (fun(Target_N68363) -> (get({Target_N68363, '$class'})):intValue(Target_N68363) end)((get({This, '$class'})):getNumberOf(This, Product))),
-                (get({SubTotal, '$class'})):add(SubTotal, (get({ProductTotal, '$class'})):toString(ProductTotal))
-            end, lists:seq(0, Size - 1));
-            false -> ok
-        end,
-        SubTotal.
+  def jm_adjustItem(this, p_id, p_num) when (is_binary(p_id) or is_nil(p_id)) and (is_binary(p_num) or is_nil(p_num)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(p_num, :jm_intValue, []) > 0) do
+            JR.call(JR.get(this, :items), :jm_put, [p_id, p_num])
+        else
+            JR.call(JR.get(this, :items), :jm_remove, [p_id])
+        end
+    end)
+  end
+
+
+  def jm_getTotalWeight(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_itemsAndNumberInBasket = JR.call(this, :jm_getItems, [])
+        l_totalWeight = Money.jnew()
+        if (JR.call(l_itemsAndNumberInBasket, :jm_size, []) > 0) do
+            l_items = JR.call(l_itemsAndNumberInBasket, :jm_keySet, [])
+            JR.lset(f, :product, nil)
+            JR.lset(f, :weightFloat, nil)
+            l_itemArray = JR.call(l_items, :jm_toArray, [])
+            l_size = JR.alength(l_itemArray)
+            (jloop_n73290 = fn jloop_n73290, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :product, JR.new_string(JR.aget(l_itemArray, l_index)))
+                JR.lset(f, :weightFloat, JR.call(InventoryEntity.jnew(), :jm_getWeight, [JR.lget(f, :product)]))
+                JR.lset(f, :weightFloat, (JR.call(JR.implicit(this, __MODULE__, :jm_getNumberOf, [JR.lget(f, :product)]), :jm_floatValue, []) * JR.call(JR.lget(f, :weightFloat), :jm_floatValue, [])))
+                JR.call(l_totalWeight, :jm_add, [JR.call(JR.lget(f, :weightFloat), :jm_toString, [])])
+                jloop_n73290.(jloop_n73290, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n73290.(jloop_n73290, 0))
+        end
+        throw({:jreturn, JR.call(l_totalWeight, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getNumberOfItems(this) do
+    _ = this
+    JR.call(JR.get(this, :items), :jm_size, [])
+  end
+
+
+  def jm_getIds(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_set = JR.call(JR.get(this, :items), :jm_keySet, [])
+        throw({:jreturn, l_set})
+    end)
+  end
+
+
+  def jm_getItems(this) do
+    _ = this
+    JR.get(this, :items)
+  end
+
+
+  def jm_getNumberOf(this, p_product) when (is_binary(p_product) or is_nil(p_product)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_numStr = JR.call(JR.get(this, :items), :jm_get, [p_product])
+        throw({:jreturn, l_numStr})
+    end)
+  end
+
+
+  def jm_getSubTotal(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_itemsAndNumberInBasket = JR.call(this, :jm_getItems, [])
+        l_subTotal = Money.jnew()
+        if (JR.call(l_itemsAndNumberInBasket, :jm_size, []) > 0) do
+            l_items = JR.call(l_itemsAndNumberInBasket, :jm_keySet, [])
+            l_inventoryEntityFactory = InventoryEntityFactory.jm_getInstance()
+            l_inventoryEntity = JR.call(l_inventoryEntityFactory, :jm_getInventoryEntityInstance, [])
+            l_itemArray = JR.call(l_items, :jm_toArray, [])
+            l_size = JR.alength(l_itemArray)
+            (jloop_n74366 = fn jloop_n74366, l_index ->
+              if (l_index < l_size) do
+                l_product = JR.new_string(JR.aget(l_itemArray, l_index))
+                l_itemInterface = JR.call(l_inventoryEntity, :jm_getItem, [l_product])
+                l_productTotal = JR.call(l_itemInterface, :jm_getPrice, [])
+                JR.call(l_productTotal, :jm_multiply, [JR.call(JR.implicit(this, __MODULE__, :jm_getNumberOf, [l_product]), :jm_intValue, [])])
+                JR.call(l_subTotal, :jm_add, [JR.call(l_productTotal, :jm_toString, [])])
+                jloop_n74366.(jloop_n74366, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n74366.(jloop_n74366, 0))
+        end
+        throw({:jreturn, l_subTotal})
+    end)
+  end
+end
+
 

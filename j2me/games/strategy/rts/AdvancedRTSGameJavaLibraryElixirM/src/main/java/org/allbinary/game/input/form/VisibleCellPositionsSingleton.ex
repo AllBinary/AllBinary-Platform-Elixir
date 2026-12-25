@@ -16,6 +16,7 @@
 defmodule VisibleCellPositionsSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [BuildingEventListenerInterface, ScrollMapEventListenerInterface]
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -33,8 +34,18 @@ defmodule VisibleCellPositionsSingleton do
   def jparam_type(:jm_setSimpleTiledLayer), do: SimpleTiledLayer
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCellPositionsSingleton.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(VisibleCellPositionsSingleton.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -52,23 +63,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :stationaryVisibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
-        JR.put(this, :visibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
-        JR.put(this, :currentlyVisibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
-        JR.put(this, :ALL_VISIBLE_TILEDLAYER, SimpleTiledLayer.jnew(0, 0, 0, 0))
-        JR.put(this, :simpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
-        JR.put(this, :paintSimpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
+        JR.rput(this, :stationaryVisibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
+        JR.rput(this, :visibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
+        JR.rput(this, :currentlyVisibleCellPositions, JR.get(NullUtil.jm_getInstance(), :NULL_SHORT_ARRAY_ARRAY))
+        JR.rput(this, :ALL_VISIBLE_TILEDLAYER, SimpleTiledLayer.jnew(0, 0, 0, 0))
+        JR.rput(this, :simpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
+        JR.rput(this, :paintSimpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
         
     nil
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, VisibleCellPositionsSingleton.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    VisibleCellPositionsSingleton.jstatic_instance()
   end
 
 
@@ -93,17 +101,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_init(this, p_simpleTiledLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :simpleTiledLayer, p_simpleTiledLayer)
-        JR.put(this, :paintSimpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
+      _ = nil
+        JR.rput(this, :paintSimpleTiledLayer, JR.get(this, :ALL_VISIBLE_TILEDLAYER))
         JR.put(this, :currentIndex, 0)
-        JR.lset(f, :rows, JR.call(JR.lget(f, :simpleTiledLayer), :jm_getRows, []))
-        JR.lset(f, :columns, JR.call(JR.lget(f, :simpleTiledLayer), :jm_getColumns, []))
-        JR.put(this, :stationaryVisibleCellPositions, JR.anew_of(JR.lget(f, :rows), fn -> JR.anew(JR.lget(f, :columns), 0) end))
-        JR.put(this, :visibleCellPositions, JR.anew_of(JR.lget(f, :rows), fn -> JR.anew(JR.lget(f, :columns), 0) end))
-        JR.put(this, :currentlyVisibleCellPositions, JR.anew_of(JR.lget(f, :rows), fn -> JR.anew(JR.lget(f, :columns), 0) end))
-        JR.call(this, :jm_setSimpleTiledLayer, [JR.lget(f, :simpleTiledLayer)])
+        l_rows = JR.call(p_simpleTiledLayer, :jm_getRows, [])
+        l_columns = JR.call(p_simpleTiledLayer, :jm_getColumns, [])
+        JR.rput(this, :stationaryVisibleCellPositions, JR.anew_of(l_rows, fn -> JR.anew(l_columns, 0) end))
+        JR.rput(this, :visibleCellPositions, JR.anew_of(l_rows, fn -> JR.anew(l_columns, 0) end))
+        JR.rput(this, :currentlyVisibleCellPositions, JR.anew_of(l_rows, fn -> JR.anew(l_columns, 0) end))
+        __MODULE__.jm_setSimpleTiledLayer(this, p_simpleTiledLayer)
     end)
   end
 
@@ -111,9 +117,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -122,10 +126,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_onBuildingEvent(this, p_event) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :event, p_event)
-        JR.put(this, :paintSimpleTiledLayer, JR.get(this, :simpleTiledLayer))
+      _ = nil
+        JR.rput(this, :paintSimpleTiledLayer, JR.get(this, :simpleTiledLayer))
     end)
   end
 
@@ -133,10 +135,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_onMoveEvent(this, p_scrollMapEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scrollMapEvent, p_scrollMapEvent)
-        JR.call(this, :jm_move, [JR.call(JR.lget(f, :scrollMapEvent), :jm_getDx, []), JR.call(JR.lget(f, :scrollMapEvent), :jm_getDy, [])])
+      _ = nil
+        JR.call(this, :jm_move, [JR.call(p_scrollMapEvent, :jm_getDx, []), JR.call(p_scrollMapEvent, :jm_getDy, [])])
     end)
   end
 
@@ -144,14 +144,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_addStationaryCellPositions(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :cellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            JR.apostinc(JR.aget(JR.get(this, :stationaryVisibleCellPositions), JR.call(JR.lget(f, :cellPosition), :jm_getRow, [])), JR.call(JR.lget(f, :cellPosition), :jm_getColumn, []), 1)
-        end)
+      _ = nil
+        (jloop_n71133 = fn jloop_n71133, l_index ->
+          if (l_index >= 0) do
+            l_cellPosition = JR.call(p_list, :jm_get, [l_index])
+            JR.apostinc(JR.aget(JR.get(this, :stationaryVisibleCellPositions), JR.call(l_cellPosition, :jm_getRow, [])), JR.call(l_cellPosition, :jm_getColumn, []), 1, :auto)
+            jloop_n71133.(jloop_n71133, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n71133.(jloop_n71133, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 
@@ -159,14 +160,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_removeStationaryCellPositions(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :cellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            JR.apostinc(JR.aget(JR.get(this, :stationaryVisibleCellPositions), JR.call(JR.lget(f, :cellPosition), :jm_getRow, [])), JR.call(JR.lget(f, :cellPosition), :jm_getColumn, []), -1)
-        end)
+      _ = nil
+        (jloop_n71395 = fn jloop_n71395, l_index ->
+          if (l_index >= 0) do
+            l_cellPosition = JR.call(p_list, :jm_get, [l_index])
+            JR.apostinc(JR.aget(JR.get(this, :stationaryVisibleCellPositions), JR.call(l_cellPosition, :jm_getRow, [])), JR.call(l_cellPosition, :jm_getColumn, []), -1, :auto)
+            jloop_n71395.(jloop_n71395, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n71395.(jloop_n71395, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 
@@ -174,21 +176,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :currentIndex) == 0) do
-            JR.lset(f, :temp, JR.get(this, :currentlyVisibleCellPositions))
-            JR.put(this, :currentlyVisibleCellPositions, JR.get(this, :visibleCellPositions))
-            JR.put(this, :visibleCellPositions, JR.lget(f, :temp))
-            JR.lset(f, :index, JR.int32(JR.alength(JR.get(this, :visibleCellPositions)) - 1))
-            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                JR.lset(f, :index2, JR.int32(JR.alength(JR.aget(JR.get(this, :visibleCellPositions), 0)) - 1))
-                JR.jfor(fn -> (JR.lget(f, :index2) >= 0) end, fn -> JR.lpostinc(f, :index2, -1) end, fn ->
-                    JR.aset(JR.aget(JR.get(this, :visibleCellPositions), JR.lget(f, :index)), JR.lget(f, :index2), JR.aget(JR.aget(JR.get(this, :stationaryVisibleCellPositions), JR.lget(f, :index)), JR.lget(f, :index2)))
-                end)
-            end)
+            l_temp = JR.get(this, :currentlyVisibleCellPositions)
+            JR.rput(this, :currentlyVisibleCellPositions, JR.get(this, :visibleCellPositions))
+            JR.rput(this, :visibleCellPositions, l_temp)
+            (jloop_n71795 = fn jloop_n71795, l_index ->
+              if (l_index >= 0) do
+                (jloop_n71803 = fn jloop_n71803, l_index2 ->
+                  if (l_index2 >= 0) do
+                    JR.aset(JR.aget(JR.get(this, :visibleCellPositions), l_index), l_index2, JR.aget(JR.aget(JR.get(this, :stationaryVisibleCellPositions), l_index), l_index2))
+                    jloop_n71803.(jloop_n71803, JR.int32(l_index2 - 1))
+                  end
+                end
+                jloop_n71803.(jloop_n71803, JR.int32(JR.alength(JR.aget(JR.get(this, :visibleCellPositions), 0)) - 1)))
+                jloop_n71795.(jloop_n71795, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n71795.(jloop_n71795, JR.int32(JR.alength(JR.get(this, :visibleCellPositions)) - 1)))
         end
-        JR.postinc(this, :currentIndex, 1)
+        JR.postinc(this, :currentIndex, 1, :int32)
         if (JR.get(this, :currentIndex) > 10) do
             JR.put(this, :currentIndex, 0)
         end
@@ -199,8 +206,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_shouldProcess(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.get(this, :currentIndex) == 0) do
             throw({:jreturn, true})
         else
@@ -213,14 +219,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_addCellPositions(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :cellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            JR.apostinc(JR.aget(JR.get(this, :visibleCellPositions), JR.call(JR.lget(f, :cellPosition), :jm_getRow, [])), JR.call(JR.lget(f, :cellPosition), :jm_getColumn, []), 1)
-        end)
+      _ = nil
+        (jloop_n72257 = fn jloop_n72257, l_index ->
+          if (l_index >= 0) do
+            l_cellPosition = JR.call(p_list, :jm_get, [l_index])
+            JR.apostinc(JR.aget(JR.get(this, :visibleCellPositions), JR.call(l_cellPosition, :jm_getRow, [])), JR.call(l_cellPosition, :jm_getColumn, []), 1, :auto)
+            jloop_n72257.(jloop_n72257, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n72257.(jloop_n72257, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 
@@ -228,10 +235,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_isVisible(this, p_cellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cellPosition, p_cellPosition)
-        if (JR.aget(JR.aget(JR.get(this, :visibleCellPositions), JR.call(JR.lget(f, :cellPosition), :jm_getRow, [])), JR.call(JR.lget(f, :cellPosition), :jm_getColumn, [])) > 0) do
+      _ = nil
+        if (JR.aget(JR.aget(JR.get(this, :visibleCellPositions), JR.call(p_cellPosition, :jm_getRow, [])), JR.call(p_cellPosition, :jm_getColumn, [])) > 0) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -243,11 +248,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_move(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.call(JR.call(this, :jm_getSimpleTiledLayer, []), :jm_moveDXY, [JR.lget(f, :dx), JR.lget(f, :dy)])
+      _ = nil
+        JR.call(JR.call(this, :jm_getSimpleTiledLayer, []), :jm_moveDXY, [p_dx, p_dy])
     end)
   end
 
@@ -255,10 +257,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :paintSimpleTiledLayer), :jm_paint, [JR.lget(f, :graphics), JR.get(this, :currentlyVisibleCellPositions)])
+      _ = nil
+        JR.call(JR.get(this, :paintSimpleTiledLayer), :jm_paint, [p_graphics, JR.get(this, :currentlyVisibleCellPositions)])
     end)
   end
 
@@ -266,21 +266,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> VisibleCe
   def jm_setSimpleTiledLayer(this, p_simpleTiledLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :simpleTiledLayer, p_simpleTiledLayer)
-        JR.put(this, :simpleTiledLayer, JR.lget(f, :simpleTiledLayer))
+      _ = nil
+        JR.rput(this, :simpleTiledLayer, p_simpleTiledLayer)
     end)
   end
 
 
   def jm_getSimpleTiledLayer(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :simpleTiledLayer)})
-    end)
+    _ = this
+    JR.get(this, :simpleTiledLayer)
   end
 end
 

@@ -16,6 +16,7 @@
 defmodule ColorFillPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ColorFillBasePaintable
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule ColorFillPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
     nil
   end
 

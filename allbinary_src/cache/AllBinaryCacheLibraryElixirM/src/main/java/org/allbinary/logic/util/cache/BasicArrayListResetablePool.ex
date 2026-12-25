@@ -14,7 +14,20 @@
 # package org.allbinary.logic.util.cache
 
 defmodule BasicArrayListResetablePool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: AbstractArrayListPool
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_remove), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,8 +47,7 @@ defmodule BasicArrayListResetablePool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cacheableInterfaceFactoryInterface, p_cacheableInterfaceFactoryInterface)
-        AbstractArrayListPool.jinit(this, JR.lget(f, :cacheableInterfaceFactoryInterface))
+        AbstractArrayListPool.jinit(this, p_cacheableInterfaceFactoryInterface)
         BasicArrayListResetablePool.jinitfields(this)
     end)
   end
@@ -44,8 +56,7 @@ defmodule BasicArrayListResetablePool do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -54,14 +65,12 @@ defmodule BasicArrayListResetablePool do
   def jm_remove(this, p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        JR.lset(f, :size, JR.call(JR.get(this, :buffers), :jm_size, []))
-        if (JR.lget(f, :size) > 0) do
-            throw({:jreturn, JR.call(JR.get(this, :buffers), :jm_removeAt, [JR.int32(JR.lget(f, :size) - 1)])})
+      _ = nil
+        l_size = JR.call(JR.get(this, :buffers), :jm_size, [])
+        if (l_size > 0) do
+            throw({:jreturn, JR.call(JR.get(this, :buffers), :jm_removeAt, [JR.int32(l_size - 1)])})
         else
-            throw({:jreturn, JR.call(JR.get(this, :cacheableInterfaceFactoryInterface), :jm_getInstance, [JR.lget(f, :key)])})
+            throw({:jreturn, JR.call(JR.get(this, :cacheableInterfaceFactoryInterface), :jm_getInstance, [p_key])})
         end
     end)
   end

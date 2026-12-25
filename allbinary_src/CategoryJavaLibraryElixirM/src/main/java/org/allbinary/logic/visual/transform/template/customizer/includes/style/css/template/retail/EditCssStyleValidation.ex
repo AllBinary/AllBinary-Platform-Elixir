@@ -1,83 +1,140 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
-% import java.util.HashMap
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.logic.control.validate.ValidationInterface
-% import org.allbinary.logic.visual.dhtml.style.StyleData
-% import org.allbinary.logic.visual.dhtml.style.StylesData
-% import org.allbinary.logic.visual.dhtml.style.color.ColorsView
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.includes.style.css.template.retail
 
--module('EditCssStyleValidation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationInterface
-% implements DomNodeInterface
+defmodule EditCssStyleValidation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CssStyleValidation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CssStyleValidation
+  def jinterfaces(), do: [ValidationInterface, DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'CssStyleValidation':'$init'(This),
-    init_fields(This),
-        ok.
-
-new(Document) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Document),
-    This.
-
-'$init'(This, Document) ->
-        'CssStyleValidation':'$init'(This, Document)
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-isValid(This) ->
-        'CssStyleValidation':isValid(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-validationInfo(This) ->
-        'CssStyleValidation':validationInfo(This).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      CssStyleValidation.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jnew(p_document) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_document)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'StylesData':getInstance(), 'NAME'})),
-        StyleNode = (get({Document, '$class'})):createElement(Document, get({'StyleData':getInstance(), 'NAME'})),
-        (get({Node, '$class'})):appendChild(Node, StyleNode),
-        (get({StyleNode, '$class'})):appendChild(StyleNode, (fun(Target_N66457) -> (get({Target_N66457, '$class'})):toXmlNode(Target_N66457, Document) end)('ColorsView':new())),
-        Size = (get({get({This, cssStyleElementVector}), '$class'})):size(get({This, cssStyleElementVector})),
-        lists:foreach(fun(I) ->
-            StyleDomNodeInterface = (get({get({This, cssStyleElementVector}), '$class'})):get(get({This, cssStyleElementVector}), I),
-            (get({StyleNode, '$class'})):appendChild(StyleNode, (get({StyleDomNodeInterface, '$class'})):toXmlNode(StyleDomNodeInterface, Document))
-        end, lists:seq(0, Size - 1)),
-        Node.
+  def jinit(this, p_document) do
+    cond do
+      JR.instance_of(p_document, Document) -> jctor_N69218(this, p_document)
+      true -> jctor_N69287(this, p_document)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N69218, [Document]}, {:jctor_N69287, [J.HashMap]}]
+
+
+  def jctor_N69218(this, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CssStyleValidation.jinit(this, p_document)
+        EditCssStyleValidation.jinitfields(this)
+    end)
+  end
+
+  def jctor_N69287(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CssStyleValidation.jinit(this, p_hashMap)
+        EditCssStyleValidation.jinitfields(this)
+    end)
+  end
+
+
+
+  def jm_isValid(this) do
+    _ = this
+    JR.scall(CssStyleValidation, :jm_isValid, [this])
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    JR.scall(CssStyleValidation, :jm_validationInfo, [this])
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [JR.get(StylesData.jm_getInstance(), :NAME)])
+        l_styleNode = JR.call(p_document, :jm_createElement, [JR.get(StyleData.jm_getInstance(), :NAME)])
+        JR.call(l_node, :jm_appendChild, [l_styleNode])
+        JR.call(l_styleNode, :jm_appendChild, [JR.call(ColorsView.jnew(), :jm_toXmlNode, [p_document])])
+        l_size = JR.call(JR.get(this, :cssStyleElementVector), :jm_size, [])
+        (jloop_n69815 = fn jloop_n69815, l_i ->
+          if (l_i < l_size) do
+            l_styleDomNodeInterface = JR.call(JR.get(this, :cssStyleElementVector), :jm_get, [l_i])
+            JR.call(l_styleNode, :jm_appendChild, [JR.call(l_styleDomNodeInterface, :jm_toXmlNode, [p_document])])
+            jloop_n69815.(jloop_n69815, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n69815.(jloop_n69815, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

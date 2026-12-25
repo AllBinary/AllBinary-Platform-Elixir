@@ -1,65 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.pixel
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.TsUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.util.cache.CacheableInterface
-% import org.allbinary.media.image.comparison.color.ColorDelta
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.pixel
 
--module('PixelDelta').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CacheableInterface
+defmodule PixelDelta do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, point}, undefined),
-    put({This, colorDelta}, undefined),
-    put({This, key}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(:jm_getKey, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setPoint), do: GPoint
+  def jparam_type(:jm_setColorDelta), do: ColorDelta
+  def jparam_type(_), do: nil
 
 
-new(Point, ColorDelta) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Point, ColorDelta),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :point, nil)
+    JR.put(this, :colorDelta, nil)
+    JR.put(this, :key, nil)
+    nil
+  end
 
-'$init'(This, Point, ColorDelta) ->
-    init_fields(This),
-        (get({This, '$class'})):setPoint(This, Point),
-        (get({This, '$class'})):setColorDelta(This, ColorDelta),
-        put({This, key}, 'PixelDelta':getKey((get({This, '$class'})):getPoint(This), (get({This, '$class'})):getColorDelta(This))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-getKey(This) ->
-        get({This, key}).
 
-getKey(Point, ColorDelta) ->
-        (fun(Target_N66097) -> (get({Target_N66097, '$class'})):toString(Target_N66097) end)((fun(Target_N66104) -> (get({Target_N66104, '$class'})):append(Target_N66104, (fun(Target_N66206) -> (get({Target_N66206, '$class'})):toString(Target_N66206) end)((get({ColorDelta, '$class'})):getKey(ColorDelta))) end)((fun(Target_N66111) -> (get({Target_N66111, '$class'})):append(Target_N66111, get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)((fun(Target_N66118) -> (get({Target_N66118, '$class'})):appendint(Target_N66118, trunc((fun(Target_N66139) -> (get({Target_N66139, '$class'})):hashCode(Target_N66139, Point) end)('TsUtil':getInstance()))) end)('StringMaker':new())))).
+  def jnew(p_point, p_colorDelta) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_point, p_colorDelta)
+    this
+  end
 
-getPoint(This) ->
-        get({This, point}).
+  def jinit(this, p_point, p_colorDelta) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setPoint, [p_point])
+        JR.call(this, :jm_setColorDelta, [p_colorDelta])
+        JR.rput(this, :key, PixelDelta.jm_getKey(JR.call(this, :jm_getPoint, []), JR.call(this, :jm_getColorDelta, [])))
+    end)
+  end
 
-setPoint(This, Point) ->
-        put({This, point}, Point).
 
-getColorDelta(This) ->
-        get({This, colorDelta}).
+  def jm_getKey(this) do
+    _ = this
+    JR.get(this, :key)
+  end
 
-setColorDelta(This, ColorDelta) ->
-        put({This, colorDelta}, ColorDelta).
 
-toString(This) ->
-        (fun(Target_N66544) -> (get({Target_N66544, '$class'})):toString(Target_N66544) end)((fun(Target_N66551) -> (get({Target_N66551, '$class'})):append(Target_N66551, (get({get({This, colorDelta}), '$class'})):toString(get({This, colorDelta}))) end)((fun(Target_N66558) -> (get({Target_N66558, '$class'})):append(Target_N66558, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N66565) -> (get({Target_N66565, '$class'})):append(Target_N66565, (get({get({This, point}), '$class'})):toString(get({This, point}))) end)((fun(Target_N66572) -> (get({Target_N66572, '$class'})):append(Target_N66572, "PixelDelta: Point: ") end)('StringMaker':new()))))).
+  def jm_getKey(p_point, p_colorDelta) do
+    JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_appendint, [JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [p_point])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [JR.call(JR.call(p_colorDelta, :jm_getKey, []), :jm_toString, [])]), :jm_toString, [])
+  end
+
+
+  def jm_getPoint(this) do
+    _ = this
+    JR.get(this, :point)
+  end
+
+
+  def jm_setPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :point, p_point)
+    end)
+  end
+
+
+  def jm_getColorDelta(this) do
+    _ = this
+    JR.get(this, :colorDelta)
+  end
+
+
+  def jm_setColorDelta(this, p_colorDelta) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :colorDelta, p_colorDelta)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["PixelDelta: Point: "]), :jm_append, [JR.call(JR.get(this, :point), :jm_toString, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.call(JR.get(this, :colorDelta), :jm_toString, [])]), :jm_toString, [])})
+    end)
+  end
+end
+
 

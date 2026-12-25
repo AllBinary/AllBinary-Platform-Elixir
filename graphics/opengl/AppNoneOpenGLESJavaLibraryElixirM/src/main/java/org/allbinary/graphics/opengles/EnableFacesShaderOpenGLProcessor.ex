@@ -1,37 +1,72 @@
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import javax.microedition.khronos.opengles.GL10
-% import org.allbinary.graphics.threed.min3d.renderer.processor.ObjectThreedOpenGLProcessor
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('EnableFacesShaderOpenGLProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule EnableFacesShaderOpenGLProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ObjectThreedOpenGLProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ObjectThreedOpenGLProcessor
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, instance}, 'EnableFacesShaderOpenGLProcessor':new()),
-    ok.
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    ok.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(EnableFacesShaderOpenGLProcessor.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'EnableFacesShaderOpenGLProcessor', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    EnableFacesShaderOpenGLProcessor.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'ObjectThreedOpenGLProcessor':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-process(This, Gl, AnyType) ->
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ObjectThreedOpenGLProcessor.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_process(this, p_gl, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

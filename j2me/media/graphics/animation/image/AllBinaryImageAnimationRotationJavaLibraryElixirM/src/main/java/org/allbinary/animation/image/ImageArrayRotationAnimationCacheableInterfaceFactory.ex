@@ -14,8 +14,21 @@
 # package org.allbinary.animation.image
 
 defmodule ImageArrayRotationAnimationCacheableInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [CacheableInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstance), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -37,13 +50,8 @@ defmodule ImageArrayRotationAnimationCacheableInterfaceFactory do
 
 
   def jm_getInstance(this, p_key) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        throw({:jreturn, ImageArrayRotationAnimationCacheable.jnew(JR.lget(f, :key), AnimationBehavior.jm_getInstance())})
-    end)
+    _ = this
+    ImageArrayRotationAnimationCacheable.jnew(p_key, AnimationBehavior.jm_getInstance())
   end
 end
 

@@ -17,6 +17,7 @@
 defmodule BasicPlayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [Player, Controllable2]
   def jstatic_method?(_, _), do: false
@@ -42,8 +43,8 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :listenersList, BasicArrayListD.jnew())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :listenersList, BasicArrayListD.jnew())
         
         
     nil

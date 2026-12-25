@@ -16,6 +16,7 @@
 defmodule AllBinaryEventCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseCircularPool
   def jstatic_method?(_, _), do: false
 
@@ -48,8 +49,8 @@ defmodule AllBinaryEventCircularPool do
       _ = f
       BaseCircularPool.jinit(this)
       jinitfields(this)
-        JR.put(this, :OBJECT_ARRAY, JR.anew(p_max, nil))
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(p_max))
+        JR.rput(this, :OBJECT_ARRAY, JR.anew(p_max, nil))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(p_max))
     end)
   end
 
@@ -60,13 +61,13 @@ defmodule AllBinaryEventCircularPool do
       _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [0])
         l_size = JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, [])
-        (jloop_n65901 = fn jloop_n65901, l_index ->
+        (jloop_n66491 = fn jloop_n66491, l_index ->
           if (l_index < l_size) do
             JR.aset(JR.get(this, :OBJECT_ARRAY), l_index, JR.call(p_allBinaryEventObjectFactoryInterface, :jm_getInstance, []))
-            jloop_n65901.(jloop_n65901, JR.int32(l_index + 1))
+            jloop_n66491.(jloop_n66491, JR.int32(l_index + 1))
           end
         end
-        jloop_n65901.(jloop_n65901, 0))
+        jloop_n66491.(jloop_n66491, 0))
     end)
   end
 end

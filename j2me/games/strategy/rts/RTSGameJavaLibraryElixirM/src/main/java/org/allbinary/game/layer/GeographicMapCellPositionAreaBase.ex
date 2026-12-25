@@ -16,6 +16,7 @@
 defmodule GeographicMapCellPositionAreaBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GeographicMapCellPositionAreaInterface]
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule GeographicMapCellPositionAreaBase do
   def jparam_type(:jm_update), do: BasicGeographicMap
   def jparam_type(_), do: nil
 
-def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE__, :NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, fn -> GeographicMapCellPositionAreaBase.jnew() end)
+def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE__, :NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, fn -> nil end)
   def jstatic_set_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(value), do: JR.static_put(__MODULE__, :NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE, fn -> jstatic_set_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(GeographicMapCellPositionAreaBase.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -53,8 +64,7 @@ def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE
   def jm_getNextSurroundingGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -63,8 +73,7 @@ def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE
   def jm_getOccupyingGeographicMapCellPositionList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -73,8 +82,7 @@ def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE
   def jm_getSurroundingGeographicMapCellPositionList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -83,9 +91,7 @@ def jstatic_NULL_GEOGRPAHIC_MAP_POSITION_AREA_BASE(), do: JR.static_get(__MODULE
   def jm_update(this, p_geographicMapInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

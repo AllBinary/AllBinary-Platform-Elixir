@@ -1,52 +1,114 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import javax.microedition.khronos.opengles.GL10
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLESImageProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLESImageProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'OpenGLESImageProcessor':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(OpenGLESImageProcessor.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'OpenGLESImageProcessor', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    OpenGLESImageProcessor.jstatic_instance()
+  end
 
-translate(This, Gl, TranslateX, TranslateY) when is_number(TranslateX), is_number(TranslateY) ->
-        (get({Gl, '$class'})):glTranslatef(Gl, TranslateX, TranslateY, 0).
 
-rotate(This, Gl, Angle) when is_number(Angle) ->
-        (get({Gl, '$class'})):glRotatef(Gl, (-Angle), 0, 0, 1).
+  def jm_translate(this, p_gl, p_translateX, p_translateY) when is_number(p_translateX) and is_number(p_translateY) do
+    p_translateX = JR.f32(p_translateX)
+    p_translateY = JR.f32(p_translateY)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_gl, :jm_glTranslatef, [p_translateX, p_translateY, 0])
+    end)
+  end
 
-scale(This, Gl, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
-        (get({Gl, '$class'})):glScalef(Gl, ScaleX, ScaleY, 1).
 
-colorMask(This, Gl, Red, Green, Blue, Alpha) when is_number(Red), is_number(Green), is_number(Blue), is_number(Alpha) ->
-        ok.
+  def jm_rotate(this, p_gl, p_angle) when is_number(p_angle) do
+    p_angle = JR.f32(p_angle)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_gl, :jm_glRotatef, [-p_angle, 0, 0, 1])
+    end)
+  end
+
+
+  def jm_scale(this, p_gl, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
+    p_scaleX = JR.f32(p_scaleX)
+    p_scaleY = JR.f32(p_scaleY)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_gl, :jm_glScalef, [p_scaleX, p_scaleY, 1])
+    end)
+  end
+
+
+  def jm_colorMask(this, p_gl, p_red, p_green, p_blue, p_alpha) when is_number(p_red) and is_number(p_green) and is_number(p_blue) and is_number(p_alpha) do
+    p_red = JR.f32(p_red)
+    p_green = JR.f32(p_green)
+    p_blue = JR.f32(p_blue)
+    p_alpha = JR.f32(p_alpha)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

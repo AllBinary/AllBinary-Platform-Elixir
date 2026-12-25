@@ -16,6 +16,7 @@
 defmodule TouchButtonsPaintableComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ProcessPaintable
   def jinterfaces(), do: [CompleteMotionGestureInputEventListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -44,16 +45,16 @@ defmodule TouchButtonsPaintableComposite do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
-        JR.put(this, :timeHelper, TimeDelayHelper.jnew(250))
+        JR.rput(this, :timeHelper, TimeDelayHelper.jnew(250))
         JR.put(this, :released, true)
-        JR.put(this, :METHOD_NAME, "onCompleteMotionGestureInputEvent")
-        JR.put(this, :RELEASE, "Ignoring: MotionGestureInput Release")
-        JR.put(this, :FAST_REPEAT, "Ignoring: MotionGestureInput Repeated To Quickly")
-        JR.put(this, :IGNORE, "Ignoring: Until Released")
+        JR.rput(this, :METHOD_NAME, "onCompleteMotionGestureInputEvent")
+        JR.rput(this, :RELEASE, "Ignoring: MotionGestureInput Release")
+        JR.rput(this, :FAST_REPEAT, "Ignoring: MotionGestureInput Repeated To Quickly")
+        JR.rput(this, :IGNORE, "Ignoring: Until Released")
     nil
   end
 
@@ -70,9 +71,9 @@ defmodule TouchButtonsPaintableComposite do
       _ = f
       ProcessPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :inputMappingInterface, p_inputMappingInterface)
+        JR.rput(this, :inputMappingInterface, p_inputMappingInterface)
         JR.call(CompleteMotionGestureInputEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
-        JR.put(this, :touchButtonsPaintable, TouchButtonsMappingPaintable.jnew(p_basicColor))
+        JR.rput(this, :touchButtonsPaintable, TouchButtonsMappingPaintable.jnew(p_basicColor))
     end)
   end
 
@@ -114,9 +115,14 @@ defmodule TouchButtonsPaintableComposite do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["GameKey: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [l_gameKey])]), :jm_append, [" MotionGestureInput: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [l_motionGestureInput])]), :jm_toString, []), this, JR.get(this, :METHOD_NAME)])
             JR.call(JR.get(this, :inputMappingInterface), :jm_processInputMapping, [l_gameKey, l_motionGestureInput])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :METHOD_NAME), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

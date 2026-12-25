@@ -16,6 +16,7 @@
 defmodule IndexedAnimationToImageArrayUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 3), do: true
   def jstatic_method?(_, _), do: false
@@ -52,14 +53,14 @@ defmodule IndexedAnimationToImageArrayUtil do
       _ = nil
         l_size = JR.call(p_sequentialAnimationInterface, :jm_getAnimationSize, [])
         l_imageArray = JR.anew(l_size, nil)
-        (jloop_n65757 = fn jloop_n65757, l_index ->
+        (jloop_n67936 = fn jloop_n67936, l_index ->
           if (l_index < l_size) do
             JR.call(p_sequentialAnimationInterface, :jm_setFrame, [l_index])
             JR.aset(l_imageArray, l_index, JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceWH, [p_width, p_height, p_sequentialAnimationInterface]))
-            jloop_n65757.(jloop_n65757, JR.int32(l_index + 1))
+            jloop_n67936.(jloop_n67936, JR.int32(l_index + 1))
           end
         end
-        jloop_n65757.(jloop_n65757, 0))
+        jloop_n67936.(jloop_n67936, 0))
         throw({:jreturn, l_imageArray})
     end)
   end

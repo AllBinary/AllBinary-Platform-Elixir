@@ -1,74 +1,132 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.modules.configuration
-% import java.util.HashMap
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.time.created.TimeCreated
-% import org.allbinary.business.time.modified.TimeLastModified
-% import org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfiguration
-% import org.allbinary.logic.communication.smtp.configuration.user.UserEmailConfigurationInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
 
--module('UserConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UserConfigurationInterface
+defmodule UserConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, userEmailConfigurationInterface}, undefined),
-    put({This, timeCreated}, undefined),
-    put({This, timeLastModified}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [UserConfigurationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setUserEmailConfigurationInterface), do: UserEmailConfigurationInterface
+  def jparam_type(:jm_setTimeCreated), do: TimeCreated
+  def jparam_type(:jm_setTimeLastModified), do: TimeLastModified
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :userEmailConfigurationInterface, nil)
+    JR.put(this, :timeCreated, nil)
+    JR.put(this, :timeLastModified, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new()),
-        put({This, timeCreated}, 'TimeCreated':new(0)),
-        put({This, timeLastModified}, 'TimeLastModified':new(0)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        put({This, userEmailConfigurationInterface}, 'UserEmailConfiguration':new(HashMap)),
-        put({This, timeCreated}, 'TimeCreated':new((get({HashMap, '$class'})):get(HashMap, get({'EntryData':getInstance(), 'TIMECREATED'})))),
-        put({This, timeLastModified}, 'TimeLastModified':new((get({HashMap, '$class'})):get(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'})))).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getUserEmailConfigurationInterface(This) ->
-        get({This, userEmailConfigurationInterface}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userEmailConfigurationInterface, UserEmailConfiguration.jnew())
+        JR.rput(this, :timeCreated, TimeCreated.jnew(0))
+        JR.rput(this, :timeLastModified, TimeLastModified.jnew(0))
+    end)
+  end
 
-setUserEmailConfigurationInterface(This, UserEmailConfigurationInterface) ->
-        put({This, userEmailConfigurationInterface}, UserEmailConfigurationInterface).
 
-getTimeCreated(This) ->
-        get({This, timeCreated}).
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-getTimeLastModified(This) ->
-        get({This, timeLastModified}).
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userEmailConfigurationInterface, UserEmailConfiguration.jnew(p_hashMap))
+        JR.rput(this, :timeCreated, TimeCreated.jnew(JR.call(p_hashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)])))
+        JR.rput(this, :timeLastModified, TimeLastModified.jnew(JR.call(p_hashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)])))
+    end)
+  end
 
-setTimeCreated(This, TimeCreated) ->
-        put({This, timeCreated}, TimeCreated).
 
-setTimeLastModified(This, TimeLastModified) ->
-        put({This, timeLastModified}, TimeLastModified).
+  def jm_getUserEmailConfigurationInterface(this) do
+    _ = this
+    JR.get(this, :userEmailConfigurationInterface)
+  end
+
+
+  def jm_setUserEmailConfigurationInterface(this, p_userEmailConfigurationInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userEmailConfigurationInterface, p_userEmailConfigurationInterface)
+    end)
+  end
+
+
+  def jm_getTimeCreated(this) do
+    _ = this
+    JR.get(this, :timeCreated)
+  end
+
+
+  def jm_getTimeLastModified(this) do
+    _ = this
+    JR.get(this, :timeLastModified)
+  end
+
+
+  def jm_setTimeCreated(this, p_timeCreated) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeCreated, p_timeCreated)
+    end)
+  end
+
+
+  def jm_setTimeLastModified(this, p_timeLastModified) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeLastModified, p_timeLastModified)
+    end)
+  end
+end
+
 

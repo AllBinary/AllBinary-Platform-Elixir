@@ -16,6 +16,7 @@
 defmodule UpGameKeyEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: UpGameKeyEventHandlerBase
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -24,10 +25,25 @@ defmodule UpGameKeyEventHandler do
   def jparam_type(:jm_removeListener), do: EventListenerInterface
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> UpGameKeyEventHandler.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
-def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn -> JR.afrom([UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew()]) end)
+def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn -> nil end)
   def jstatic_set_instanceArray(value), do: JR.static_put(__MODULE__, :instanceArray, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(UpGameKeyEventHandler.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instanceArray, fn -> jstatic_set_instanceArray(JR.afrom([UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew(), UpGameKeyEventHandlerBase.jnew()])) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,12 +55,13 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :playerInputIdFactory, LocalPlayerInputIdFactory.jm_getInstance())
+        JR.rput(this, :playerInputIdFactory, LocalPlayerInputIdFactory.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     UpGameKeyEventHandler.jstatic_instance()
   end
 
@@ -91,13 +108,13 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       _ = this
       _ = nil
         JR.scall(UpGameKeyEventHandlerBase, :jm_removeAllListeners, [this])
-        (jloop_n66227 = fn jloop_n66227, l_index ->
+        (jloop_n67480 = fn jloop_n67480, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(UpGameKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeAllListeners, [])
-            jloop_n66227.(jloop_n66227, JR.int32(l_index - 1))
+            jloop_n67480.(jloop_n67480, JR.int32(l_index - 1))
           end
         end
-        jloop_n66227.(jloop_n66227, JR.int32(JR.alength(UpGameKeyEventHandler.jstatic_instanceArray()) - 1)))
+        jloop_n67480.(jloop_n67480, JR.int32(JR.alength(UpGameKeyEventHandler.jstatic_instanceArray()) - 1)))
     end)
   end
 
@@ -107,13 +124,13 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       _ = this
       _ = nil
         JR.scall(UpGameKeyEventHandlerBase, :jm_removeListenerSingleThreaded, [this, p_eventListenerInterface])
-        (jloop_n66428 = fn jloop_n66428, l_index ->
+        (jloop_n67681 = fn jloop_n67681, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(UpGameKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeListenerSingleThreaded, [p_eventListenerInterface])
-            jloop_n66428.(jloop_n66428, JR.int32(l_index - 1))
+            jloop_n67681.(jloop_n67681, JR.int32(l_index - 1))
           end
         end
-        jloop_n66428.(jloop_n66428, JR.int32(JR.alength(UpGameKeyEventHandler.jstatic_instanceArray()) - 1)))
+        jloop_n67681.(jloop_n67681, JR.int32(JR.alength(UpGameKeyEventHandler.jstatic_instanceArray()) - 1)))
     end)
   end
 
@@ -123,13 +140,13 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       _ = this
       _ = nil
         JR.scall(UpGameKeyEventHandlerBase, :jm_removeListener, [this, p_eventListenerInterface])
-        (jloop_n66660 = fn jloop_n66660, l_index ->
+        (jloop_n67913 = fn jloop_n67913, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(UpGameKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeListener, [p_eventListenerInterface])
-            jloop_n66660.(jloop_n66660, JR.int32(l_index - 1))
+            jloop_n67913.(jloop_n67913, JR.int32(l_index - 1))
           end
         end
-        jloop_n66660.(jloop_n66660, JR.int32(JR.alength(UpGameKeyEventHandler.jstatic_instanceArray()) - 1)))
+        jloop_n67913.(jloop_n67913, JR.int32(JR.alength(UpGameKeyEventHandler.jstatic_instanceArray()) - 1)))
     end)
   end
 end

@@ -1,68 +1,92 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea
-% import org.allbinary.dom.DomHelper
-% import org.allbinary.util.BasicArrayList
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea
 
--module('WorkAreaDom').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule WorkAreaDom do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'WORKAREA'}, "workArea"),
-    put({?MODULE, 'NAME'}, "name"),
-    put({?MODULE, 'FRAMES'}, "frames"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, canvasNodeList}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_WORKAREA(), do: "workArea"
+  def jstatic_set_WORKAREA(value), do: JR.static_put(__MODULE__, :WORKAREA, value)
+def jstatic_NAME(), do: "name"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+def jstatic_FRAMES(), do: "frames"
+  def jstatic_set_FRAMES(value), do: JR.static_put(__MODULE__, :FRAMES, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :canvasNodeList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
 
-new(Document) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Document),
-    This.
+  def jnew(p_document) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_document)
+    this
+  end
 
-'$init'(This, Document) ->
-    init_fields(This),
-        WorkAreaNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({?MODULE, 'WORKAREA'})),
-        case (WorkAreaNodeList =/= undefined) of
-            true ->
-            NumberOfworkAreas = (get({WorkAreaNodeList, '$class'})):getLength(WorkAreaNodeList),
-            case (NumberOfworkAreas =:= 1) of
-                true ->
-                NumberOfNodes = (get({WorkAreaNodeList, '$class'})):getLength(WorkAreaNodeList),
-                NameNode = (fun(Target_N66175) -> (get({Target_N66175, '$class'})):searchNodeList(Target_N66175, get({?MODULE, 'NAME'}), (fun(Target_N66211) -> (get({Target_N66211, '$class'})):getChildNodes(Target_N66211) end)((get({WorkAreaNodeList, '$class'})):item(WorkAreaNodeList, 0))) end)('DomHelper':getInstance()),
-                NameTextNode = (get({NameNode, '$class'})):getFirstChild(NameNode),
-                put({This, name}, (get({NameTextNode, '$class'})):getNodeValue(NameTextNode));
-                false ->
-                erlang:error({'Exception', lists:concat(["Wrong Number of WorkAreas: ", NumberOfworkAreas])})
-            end,
-            put({This, canvasNodeList}, (fun(Target_N66364) -> (get({Target_N66364, '$class'})):getChildrenWithoutTextNodes(Target_N66364, get({'WorkAreaDom', 'FRAMES'}), (fun(Target_N66405) -> (get({Target_N66405, '$class'})):getChildNodes(Target_N66405) end)((get({WorkAreaNodeList, '$class'})):item(WorkAreaNodeList, 0))) end)('DomHelper':getInstance()));
-            false ->
-            erlang:error({'Exception', "workArea Node Not Found"})
-        end.
+  def jinit(this, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_workAreaNodeList = JR.call(p_document, :jm_getElementsByTagName, [WorkAreaDom.jstatic_WORKAREA()])
+        if (l_workAreaNodeList != nil) do
+            l_numberOfworkAreas = JR.call(l_workAreaNodeList, :jm_getLength, [])
+            if (l_numberOfworkAreas == 1) do
+                l_numberOfNodes = JR.call(l_workAreaNodeList, :jm_getLength, [])
+                l_nameNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [WorkAreaDom.jstatic_NAME(), JR.call(JR.call(l_workAreaNodeList, :jm_item, [0]), :jm_getChildNodes, [])])
+                l_nameTextNode = JR.call(l_nameNode, :jm_getFirstChild, [])
+                JR.rput(this, :name, JR.call(l_nameTextNode, :jm_getNodeValue, []))
+            else
+                throw({:jexception, JR.exception("Exception", "Wrong Number of WorkAreas: " <> JR.str(l_numberOfworkAreas))})
+            end
+            JR.rput(this, :canvasNodeList, JR.call(DomHelper.jm_getInstance(), :jm_getChildrenWithoutTextNodes, [WorkAreaDom.jstatic_FRAMES(), JR.call(JR.call(l_workAreaNodeList, :jm_item, [0]), :jm_getChildNodes, [])]))
+        else
+            throw({:jexception, JR.exception("Exception", "workArea Node Not Found")})
+        end
+    end)
+  end
 
-getName(This) ->
-        get({This, name}).
 
-getCanvasNodes(This) ->
-        get({This, canvasNodeList}).
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_getCanvasNodes(this) do
+    _ = this
+    JR.get(this, :canvasNodeList)
+  end
+end
+
 

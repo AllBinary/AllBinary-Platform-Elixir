@@ -1,52 +1,83 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.actions.script.condition.processors.output
-% import org.allbinary.input.automation.actions.script.condition.processors.BasicProfileActionScriptProcessor
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
--module('BasicProfileActionScriptOutput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ProfileActionScriptOutputInterface
+defmodule BasicProfileActionScriptOutput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicProfileActionScriptProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicProfileActionScriptProcessor
+  def jinterfaces(), do: [ProfileActionScriptOutputInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-        'BasicProfileActionScriptProcessor':'$init'(This, Label, Node).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-new(Label) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label),
-    This.
 
-'$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
-        'BasicProfileActionScriptProcessor':'$init'(This, Label).
+  def jnew(p_label, p_node) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_node)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionScriptOutputData', 'NAME'})),
-        Node.
+  def jinit(this, p_label, p_node) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptProcessor.jinit(this, p_label, p_node)
+        BasicProfileActionScriptOutput.jinitfields(this)
+    end)
+  end
+
+
+  def jnew(p_label) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label)
+    this
+  end
+
+  def jinit(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptProcessor.jinit(this, p_label)
+        BasicProfileActionScriptOutput.jinitfields(this)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [GenericProfileActionScriptOutputData.jstatic_NAME()])
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

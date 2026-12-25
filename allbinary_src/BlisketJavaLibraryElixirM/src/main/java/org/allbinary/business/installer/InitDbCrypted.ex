@@ -1,216 +1,232 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.business.installer
-% import org.allbinary.business.init.InitInfoEntity
-% import org.allbinary.business.init.db.DatabaseConnectionInfoInterface
-% import org.allbinary.business.init.db.DbConnectionInfo
-% import org.allbinary.business.init.db.HistoryDbInitInfo
-% import org.allbinary.business.init.db.InventoryDbInitInfo
-% import org.allbinary.business.init.db.LogDbInitInfo
-% import org.allbinary.business.init.db.StaticPagesDbInitInfo
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory
-% import org.allbinary.data.tables.log.LogTableEntityFactory
-% import org.allbinary.data.tables.staticpages.StaticPagesEntityFactory
-% import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder
-% import org.allbinary.data.tables.user.UserEntityFactory
-% import org.allbinary.data.tables.user.address.billing.BillingAddressesEntityFactory
-% import org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory
-% import org.allbinary.data.tables.user.commerce.money.payment.PaymentEntityFactory
-% import org.allbinary.data.tables.user.commerce.money.payment.gateway.PaymentGatewayEntityFactory
-% import org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionEntityFactory
-% import org.allbinary.data.tables.user.commerce.money.payment.transaction.TransactionResultEntityFactory
-% import org.allbinary.data.tables.user.quoterequest.QuoteRequestEntityFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbDatabaseManagement
-% import org.allbinary.logic.io.AbDataOutputStream
-% import org.allbinary.logic.io.DataOutputStreamFactory
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FileFactory
-% import org.allbinary.logic.string.StringMaker
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
--module('InitDbCrypted').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#Warning you must have sql root access
+defmodule InitDbCrypted do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbDatabaseManagement', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbDatabaseManagement
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userDbInitInfo}, undefined),
-    put({This, inventoryDbInitInfo}, undefined),
-    put({This, historyDbInitInfo}, undefined),
-    put({This, staticpagesDbInitInfo}, undefined),
-    put({This, logDbInitInfo}, undefined),
-    put({This, 'SQL_FILE'}, "initWeblisket.sql"),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(DatabaseConnectionInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DatabaseConnectionInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :userDbInitInfo, nil)
+    JR.put(this, :inventoryDbInitInfo, nil)
+    JR.put(this, :historyDbInitInfo, nil)
+    JR.put(this, :staticpagesDbInitInfo, nil)
+    JR.put(this, :logDbInitInfo, nil)
+    JR.put(this, :SQL_FILE, nil)
+    nil
+  end
 
-'$init'(This, DatabaseConnectionInfoInterface) ->
-        'AbDatabaseManagement':'$init'(This, DatabaseConnectionInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        JR.rput(this, :SQL_FILE, "initWeblisket.sql")
+    nil
+  end
 
-addUsers(This) ->
-        try
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'METHOD_ADD_USERS'})),
-            put({This, userDbInitInfo}, 'UserDbInitInfo':new()),
-            put({This, inventoryDbInitInfo}, 'InventoryDbInitInfo':new()),
-            put({This, historyDbInitInfo}, 'HistoryDbInitInfo':new()),
-            put({This, staticpagesDbInitInfo}, 'StaticPagesDbInitInfo':new()),
-            put({This, logDbInitInfo}, 'LogDbInitInfo':new()),
-            CUSTOMERDB = (get({get({This, userDbInitInfo}), '$class'})):getName(get({This, userDbInitInfo})),
-            CUSTOMERDBUSER = (get({get({This, userDbInitInfo}), '$class'})):getUserName(get({This, userDbInitInfo})),
-            CUSTOMERDBPASSWORD = (get({get({This, userDbInitInfo}), '$class'})):getPassword(get({This, userDbInitInfo})),
-            case (not (get({This, '$class'})):addDbUser(This, CUSTOMERDB, CUSTOMERDBUSER, CUSTOMERDBPASSWORD)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), CUSTOMERDBUSER]), This, get({This, 'METHOD_ADD_USERS'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            INVENTORYDB = (get({get({This, inventoryDbInitInfo}), '$class'})):getName(get({This, inventoryDbInitInfo})),
-            INVENTORYDBUSER = (get({get({This, inventoryDbInitInfo}), '$class'})):getUserName(get({This, inventoryDbInitInfo})),
-            INVENTORYDBPASSWORD = (get({get({This, inventoryDbInitInfo}), '$class'})):getPassword(get({This, inventoryDbInitInfo})),
-            case (not (get({This, '$class'})):addDbUser(This, INVENTORYDB, INVENTORYDBUSER, INVENTORYDBPASSWORD)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), INVENTORYDBUSER]), This, get({This, 'METHOD_ADD_USERS'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            HISTORYDB = (get({get({This, historyDbInitInfo}), '$class'})):getName(get({This, historyDbInitInfo})),
-            HISTORYDBUSER = (get({get({This, historyDbInitInfo}), '$class'})):getUserName(get({This, historyDbInitInfo})),
-            HISTORYDBPASSWORD = (get({get({This, historyDbInitInfo}), '$class'})):getPassword(get({This, historyDbInitInfo})),
-            case (not (get({This, '$class'})):addDbUser(This, HISTORYDB, HISTORYDBUSER, HISTORYDBPASSWORD)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), HISTORYDBUSER]), This, get({This, 'METHOD_ADD_USERS'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            STATICPAGESDB = (get({get({This, staticpagesDbInitInfo}), '$class'})):getName(get({This, staticpagesDbInitInfo})),
-            STATICPAGESDBUSER = (get({get({This, staticpagesDbInitInfo}), '$class'})):getUserName(get({This, staticpagesDbInitInfo})),
-            STATICPAGESDBPASSWORD = (get({get({This, staticpagesDbInitInfo}), '$class'})):getPassword(get({This, staticpagesDbInitInfo})),
-            case (not (get({This, '$class'})):addDbUser(This, STATICPAGESDB, STATICPAGESDBUSER, STATICPAGESDBPASSWORD)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), STATICPAGESDBUSER]), This, get({This, 'METHOD_ADD_USERS'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            LOGDB = (get({get({This, logDbInitInfo}), '$class'})):getName(get({This, logDbInitInfo})),
-            LOGDBUSER = (get({get({This, logDbInitInfo}), '$class'})):getUserName(get({This, logDbInitInfo})),
-            LOGDBPASSWORD = (get({get({This, logDbInitInfo}), '$class'})):getPassword(get({This, logDbInitInfo})),
-            case (not (get({This, '$class'})):addDbUser(This, LOGDB, LOGDBUSER, LOGDBPASSWORD)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), LOGDBUSER]), This, get({This, 'METHOD_ADD_USERS'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({This, 'METHOD_ADD_USERS'})),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'METHOD_ADD_USERS'}), E),
-            true
+
+  def jnew(p_databaseConnectionInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_databaseConnectionInfoInterface)
+    this
+  end
+
+  def jinit(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbDatabaseManagement.jinit(this, p_databaseConnectionInfoInterface)
+        InitDbCrypted.jinitfields(this)
+    end)
+  end
+
+
+  def jm_addUsers(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(this, :METHOD_ADD_USERS)])
+            JR.rput(this, :userDbInitInfo, UserDbInitInfo.jnew())
+            JR.rput(this, :inventoryDbInitInfo, InventoryDbInitInfo.jnew())
+            JR.rput(this, :historyDbInitInfo, HistoryDbInitInfo.jnew())
+            JR.rput(this, :staticpagesDbInitInfo, StaticPagesDbInitInfo.jnew())
+            JR.rput(this, :logDbInitInfo, LogDbInitInfo.jnew())
+            l_CUSTOMERDB = JR.call(JR.get(this, :userDbInitInfo), :jm_getName, [])
+            l_CUSTOMERDBUSER = JR.call(JR.get(this, :userDbInitInfo), :jm_getUserName, [])
+            l_CUSTOMERDBPASSWORD = JR.call(JR.get(this, :userDbInitInfo), :jm_getPassword, [])
+            if !JR.call(this, :jm_addDbUser, [l_CUSTOMERDB, l_CUSTOMERDBUSER, l_CUSTOMERDBPASSWORD]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_USER)) <> JR.str(l_CUSTOMERDBUSER), this, JR.get(this, :METHOD_ADD_USERS)])
+                throw({:jreturn, false})
+            end
+            l_INVENTORYDB = JR.call(JR.get(this, :inventoryDbInitInfo), :jm_getName, [])
+            l_INVENTORYDBUSER = JR.call(JR.get(this, :inventoryDbInitInfo), :jm_getUserName, [])
+            l_INVENTORYDBPASSWORD = JR.call(JR.get(this, :inventoryDbInitInfo), :jm_getPassword, [])
+            if !JR.call(this, :jm_addDbUser, [l_INVENTORYDB, l_INVENTORYDBUSER, l_INVENTORYDBPASSWORD]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_USER)) <> JR.str(l_INVENTORYDBUSER), this, JR.get(this, :METHOD_ADD_USERS)])
+                throw({:jreturn, false})
+            end
+            l_HISTORYDB = JR.call(JR.get(this, :historyDbInitInfo), :jm_getName, [])
+            l_HISTORYDBUSER = JR.call(JR.get(this, :historyDbInitInfo), :jm_getUserName, [])
+            l_HISTORYDBPASSWORD = JR.call(JR.get(this, :historyDbInitInfo), :jm_getPassword, [])
+            if !JR.call(this, :jm_addDbUser, [l_HISTORYDB, l_HISTORYDBUSER, l_HISTORYDBPASSWORD]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_USER)) <> JR.str(l_HISTORYDBUSER), this, JR.get(this, :METHOD_ADD_USERS)])
+                throw({:jreturn, false})
+            end
+            l_STATICPAGESDB = JR.call(JR.get(this, :staticpagesDbInitInfo), :jm_getName, [])
+            l_STATICPAGESDBUSER = JR.call(JR.get(this, :staticpagesDbInitInfo), :jm_getUserName, [])
+            l_STATICPAGESDBPASSWORD = JR.call(JR.get(this, :staticpagesDbInitInfo), :jm_getPassword, [])
+            if !JR.call(this, :jm_addDbUser, [l_STATICPAGESDB, l_STATICPAGESDBUSER, l_STATICPAGESDBPASSWORD]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_USER)) <> JR.str(l_STATICPAGESDBUSER), this, JR.get(this, :METHOD_ADD_USERS)])
+                throw({:jreturn, false})
+            end
+            l_LOGDB = JR.call(JR.get(this, :logDbInitInfo), :jm_getName, [])
+            l_LOGDBUSER = JR.call(JR.get(this, :logDbInitInfo), :jm_getUserName, [])
+            l_LOGDBPASSWORD = JR.call(JR.get(this, :logDbInitInfo), :jm_getPassword, [])
+            if !JR.call(this, :jm_addDbUser, [l_LOGDB, l_LOGDBUSER, l_LOGDBPASSWORD]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_USER)) <> JR.str(l_LOGDBUSER), this, JR.get(this, :METHOD_ADD_USERS)])
+                throw({:jreturn, false})
+            end
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.get(this, :METHOD_ADD_USERS)])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :METHOD_ADD_USERS), JR.lget(f, :e)])
+            throw({:jreturn, true})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-addDatabases(This) ->
-        try
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'METHOD_ADD_DATABASES'})),
-            put({This, userDbInitInfo}, 'UserDbInitInfo':new()),
-            put({This, inventoryDbInitInfo}, 'InventoryDbInitInfo':new()),
-            put({This, historyDbInitInfo}, 'HistoryDbInitInfo':new()),
-            put({This, staticpagesDbInitInfo}, 'StaticPagesDbInitInfo':new()),
-            put({This, logDbInitInfo}, 'LogDbInitInfo':new()),
-            CUSTOMERDB = (get({get({This, userDbInitInfo}), '$class'})):getName(get({This, userDbInitInfo})),
-            case (not (get({This, '$class'})):addDb(This, CUSTOMERDB)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), CUSTOMERDB]), This, get({This, 'METHOD_ADD_DATABASES'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            INVENTORYDB = (get({get({This, inventoryDbInitInfo}), '$class'})):getName(get({This, inventoryDbInitInfo})),
-            case (not (get({This, '$class'})):addDb(This, INVENTORYDB)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), INVENTORYDB]), This, get({This, 'METHOD_ADD_DATABASES'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            HISTORYDB = (get({get({This, historyDbInitInfo}), '$class'})):getName(get({This, historyDbInitInfo})),
-            case (not (get({This, '$class'})):addDb(This, HISTORYDB)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), HISTORYDB]), This, get({This, 'METHOD_ADD_DATABASES'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            STATICPAGESDB = (get({get({This, staticpagesDbInitInfo}), '$class'})):getName(get({This, staticpagesDbInitInfo})),
-            case (not (get({This, '$class'})):addDb(This, STATICPAGESDB)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), STATICPAGESDB]), This, get({This, 'METHOD_ADD_DATABASES'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            LOGDB = (get({get({This, logDbInitInfo}), '$class'})):getName(get({This, logDbInitInfo})),
-            case (not (get({This, '$class'})):addDb(This, LOGDB)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), LOGDB]), This, get({This, 'METHOD_ADD_DATABASES'})),
-                throw({'$return', false});
-                false -> ok
-            end,
-            File = (fun(Target_N70031) -> (get({Target_N70031, '$class'})):getInstance(Target_N70031, get({This, 'SQL_FILE'})) end)('FileFactory':getInstance()),
-            (get({File, '$class'})):createNewFile(File),
-            IdOutData = (fun(Target_N70116) -> (get({Target_N70116, '$class'})):getInstanceForAbFile(Target_N70116, File) end)('DataOutputStreamFactory':getInstance()),
-            (get({IdOutData, '$class'})):writeBytes(IdOutData, (get({get({This, sqlCommandLog}), '$class'})):toString(get({This, sqlCommandLog}))),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'METHOD_ADD_DATABASES'}), E),
-            true
+
+  def jm_addDatabases(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(this, :METHOD_ADD_DATABASES)])
+            JR.rput(this, :userDbInitInfo, UserDbInitInfo.jnew())
+            JR.rput(this, :inventoryDbInitInfo, InventoryDbInitInfo.jnew())
+            JR.rput(this, :historyDbInitInfo, HistoryDbInitInfo.jnew())
+            JR.rput(this, :staticpagesDbInitInfo, StaticPagesDbInitInfo.jnew())
+            JR.rput(this, :logDbInitInfo, LogDbInitInfo.jnew())
+            l_CUSTOMERDB = JR.call(JR.get(this, :userDbInitInfo), :jm_getName, [])
+            if !JR.call(this, :jm_addDb, [l_CUSTOMERDB]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_DATABASE)) <> JR.str(l_CUSTOMERDB), this, JR.get(this, :METHOD_ADD_DATABASES)])
+                throw({:jreturn, false})
+            end
+            l_INVENTORYDB = JR.call(JR.get(this, :inventoryDbInitInfo), :jm_getName, [])
+            if !JR.call(this, :jm_addDb, [l_INVENTORYDB]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_DATABASE)) <> JR.str(l_INVENTORYDB), this, JR.get(this, :METHOD_ADD_DATABASES)])
+                throw({:jreturn, false})
+            end
+            l_HISTORYDB = JR.call(JR.get(this, :historyDbInitInfo), :jm_getName, [])
+            if !JR.call(this, :jm_addDb, [l_HISTORYDB]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_DATABASE)) <> JR.str(l_HISTORYDB), this, JR.get(this, :METHOD_ADD_DATABASES)])
+                throw({:jreturn, false})
+            end
+            l_STATICPAGESDB = JR.call(JR.get(this, :staticpagesDbInitInfo), :jm_getName, [])
+            if !JR.call(this, :jm_addDb, [l_STATICPAGESDB]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_DATABASE)) <> JR.str(l_STATICPAGESDB), this, JR.get(this, :METHOD_ADD_DATABASES)])
+                throw({:jreturn, false})
+            end
+            l_LOGDB = JR.call(JR.get(this, :logDbInitInfo), :jm_getName, [])
+            if !JR.call(this, :jm_addDb, [l_LOGDB]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :UNABLE_TO_CREATE_DATABASE)) <> JR.str(l_LOGDB), this, JR.get(this, :METHOD_ADD_DATABASES)])
+                throw({:jreturn, false})
+            end
+            l_file = JR.call(FileFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :SQL_FILE)])
+            JR.call(l_file, :jm_createNewFile, [])
+            l_idOutData = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [l_file])
+            JR.call(l_idOutData, :jm_writeBytes, [JR.call(JR.get(this, :sqlCommandLog), :jm_toString, [])])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :METHOD_ADD_DATABASES), JR.lget(f, :e)])
+            throw({:jreturn, true})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-addTables(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'METHOD_ADD_TABLES'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70510) -> (get({Target_N70510, '$class'})):createTable(Target_N70510) end)('UserEntityFactory':getInstance())),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70557) -> (get({Target_N70557, '$class'})):createTable(Target_N70557) end)((fun(Target_N70564) -> (get({Target_N70564, '$class'})):getStoreFrontsEntityInstance(Target_N70564) end)('StoreFrontsEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70612) -> (get({Target_N70612, '$class'})):createTable(Target_N70612) end)((fun(Target_N70619) -> (get({Target_N70619, '$class'})):getInstance(Target_N70619, get({get({This, stringUtil}), 'EMPTY_STRING'})) end)('BillingAddressesEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70689) -> (get({Target_N70689, '$class'})):createTable(Target_N70689) end)((fun(Target_N70696) -> (get({Target_N70696, '$class'})):getInstance(Target_N70696, get({get({This, stringUtil}), 'EMPTY_STRING'})) end)('ShippingAddressesEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70766) -> (get({Target_N70766, '$class'})):createTable(Target_N70766) end)((fun(Target_N70773) -> (get({Target_N70773, '$class'})):getPaymentEntityInstance(Target_N70773) end)('PaymentEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70821) -> (get({Target_N70821, '$class'})):createTable(Target_N70821) end)((fun(Target_N70828) -> (get({Target_N70828, '$class'})):getQuoteRequestEntityInstance(Target_N70828) end)('QuoteRequestEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70876) -> (get({Target_N70876, '$class'})):createTable(Target_N70876) end)('OrderHistoryEntityFactory':getInstance())),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70923) -> (get({Target_N70923, '$class'})):createTable(Target_N70923) end)('OrderItemsEntityFactory':getInstance())),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N70970) -> (get({Target_N70970, '$class'})):createTable(Target_N70970) end)((fun(Target_N70977) -> (get({Target_N70977, '$class'})):getTransactionEntityInstance(Target_N70977) end)('TransactionEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71025) -> (get({Target_N71025, '$class'})):createTable(Target_N71025) end)((fun(Target_N71032) -> (get({Target_N71032, '$class'})):getTransactionResultEntityInstance(Target_N71032) end)('TransactionResultEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71080) -> (get({Target_N71080, '$class'})):createTable(Target_N71080) end)('PaymentGatewayEntityFactory':getInstance())),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71127) -> (get({Target_N71127, '$class'})):createTable(Target_N71127) end)((fun(Target_N71134) -> (get({Target_N71134, '$class'})):getInventoryEntityInstance(Target_N71134) end)('InventoryEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71186) -> (get({Target_N71186, '$class'})):createTable(Target_N71186) end)('InitInfoEntity':new())),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71233) -> (get({Target_N71233, '$class'})):createTable(Target_N71233) end)((fun(Target_N71240) -> (get({Target_N71240, '$class'})):getLogTableEntityInstance(Target_N71240) end)('LogTableEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71288) -> (get({Target_N71288, '$class'})):createTable(Target_N71288) end)((fun(Target_N71295) -> (get({Target_N71295, '$class'})):getStaticPagesEntityInstance(Target_N71295) end)('StaticPagesEntityFactory':getInstance()))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N71343) -> (get({Target_N71343, '$class'})):createTable(Target_N71343) end)('TransformInfoEntityBuilder':getInstance())),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'InitDbCrypted', 'ADD_TABLES_RESULTS_LABEL'}), (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, get({This, 'METHOD_ADD_TABLES'})),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({This, 'METHOD_ADD_TABLES'}), E),
-            false
-        end.
+
+  def jm_addTables(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(this, :METHOD_ADD_TABLES)])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(UserEntityFactory.jm_getInstance(), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(BillingAddressesEntityFactory.jm_getInstance(), :jm_getInstance, [JR.get(JR.get(this, :stringUtil), :EMPTY_STRING)]), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(ShippingAddressesEntityFactory.jm_getInstance(), :jm_getInstance, [JR.get(JR.get(this, :stringUtil), :EMPTY_STRING)]), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(PaymentEntityFactory.jm_getInstance(), :jm_getPaymentEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(QuoteRequestEntityFactory.jm_getInstance(), :jm_getQuoteRequestEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(OrderHistoryEntityFactory.jm_getInstance(), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(OrderItemsEntityFactory.jm_getInstance(), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(TransactionEntityFactory.jm_getInstance(), :jm_getTransactionEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(TransactionResultEntityFactory.jm_getInstance(), :jm_getTransactionResultEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(PaymentGatewayEntityFactory.jm_getInstance(), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(InitInfoEntity.jnew(), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(LogTableEntityFactory.jm_getInstance(), :jm_getLogTableEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(StaticPagesEntityFactory.jm_getInstance(), :jm_getStaticPagesEntityInstance, []), :jm_createTable, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(TransformInfoEntityBuilder.jm_getInstance(), :jm_createTable, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :ADD_TABLES_RESULTS_LABEL)) <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, JR.get(this, :METHOD_ADD_TABLES)])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :METHOD_ADD_TABLES), JR.lget(f, :e)])
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

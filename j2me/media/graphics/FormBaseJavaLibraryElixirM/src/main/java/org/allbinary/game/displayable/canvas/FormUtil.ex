@@ -16,14 +16,25 @@
 defmodule FormUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(FormUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,6 +61,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormUtil.
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     FormUtil.jstatic_instance()
   end
 
@@ -60,7 +72,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> FormUtil.
       _ = nil
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         l_pointFactory = PointFactory.jm_getInstance()
-        l_rectangle = GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [30, 10]), (JR.call(l_displayInfo, :jm_getLastWidth, []) - 30), (JR.call(l_displayInfo, :jm_getLastHeight, []) - 35))
+        l_rectangle = GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [30, 10]), JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - 30), JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - 35))
         throw({:jreturn, l_rectangle})
     end)
   end

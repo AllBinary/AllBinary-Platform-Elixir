@@ -1,78 +1,123 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.globals
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
 
--module('FREEBLISKET_PATH_GLOBALS').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule FREEBLISKET_PATH_GLOBALS do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'FREEBLISKET_PATH_GLOBALS':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'INSTALLPATH'}, undefined),
-    put({This, 'XSLPATH'}, undefined),
-    put({This, 'TEMPLATEPATH'}, lists:concat(["template", get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'STYLEPATH'}, lists:concat([lists:concat([get({This, 'TEMPLATEPATH'}), "style"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'THEMEPATH'}, lists:concat([lists:concat([get({This, 'STYLEPATH'}), "theme"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'DBINITPATH'}, lists:concat([lists:concat([get({(get({get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'})), 'INIT_PATH'}), "db"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'LINEDATAPATH'}, lists:concat([lists:concat([get({(get({get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'})), 'INIT_PATH'}), "lineData"]), get({'AbPathData':getInstance(), 'SEPARATOR'})])),
-    put({This, 'CONFIGURATIONPATH'}, undefined),
-    put({This, 'USERCONFIGURATIONPATH'}, undefined),
-    put({This, 'CONTEXTCONFIGURATIONPATH'}, undefined),
-    put({This, 'LICENSEERRORPAGE'}, "LicensingError.jsp"),
-    put({This, 'ERRORPAGE'}, "Error.jsp"),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(FREEBLISKET_PATH_GLOBALS.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :INSTALLPATH, nil)
+    JR.put(this, :XSLPATH, nil)
+    JR.put(this, :TEMPLATEPATH, nil)
+    JR.put(this, :STYLEPATH, nil)
+    JR.put(this, :THEMEPATH, nil)
+    JR.put(this, :DBINITPATH, nil)
+    JR.put(this, :LINEDATAPATH, nil)
+    JR.put(this, :CONFIGURATIONPATH, nil)
+    JR.put(this, :USERCONFIGURATIONPATH, nil)
+    JR.put(this, :CONTEXTCONFIGURATIONPATH, nil)
+    JR.put(this, :LICENSEERRORPAGE, nil)
+    JR.put(this, :ERRORPAGE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        JR.rput(this, :TEMPLATEPATH, "template" <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)))
+        JR.rput(this, :STYLEPATH, JR.str(JR.get(this, :TEMPLATEPATH)) <> "style" <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)))
+        JR.rput(this, :THEMEPATH, JR.str(JR.get(this, :STYLEPATH)) <> "theme" <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)))
+        JR.rput(this, :DBINITPATH, JR.str(JR.get(PATH_GLOBALS.jm_getInstance(), :INIT_PATH)) <> "db" <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)))
+        JR.rput(this, :LINEDATAPATH, JR.str(JR.get(PATH_GLOBALS.jm_getInstance(), :INIT_PATH)) <> "lineData" <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)))
+        
+        
+        
+        JR.rput(this, :LICENSEERRORPAGE, "LicensingError.jsp")
+        JR.rput(this, :ERRORPAGE, "Error.jsp")
+    nil
+  end
 
 
-getInstance() ->
-        get({get({'FREEBLISKET_PATH_GLOBALS', 'FREEBLISKET_PATH_GLOBALS'}), instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    FREEBLISKET_PATH_GLOBALS.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "install"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'INSTALLPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'FREEBLISKET_PATH_GLOBALS', 'PATH_GLOBALS'})), 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "views"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'XSLPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "configuration"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'CONFIGURATIONPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CONFIGURATIONPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "user"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'USERCONFIGURATIONPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'CONFIGURATIONPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "context"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({This, 'CONTEXTCONFIGURATIONPATH'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["install"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.rput(this, :INSTALLPATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :INIT_PATH)])
+        JR.call(l_stringBuffer, :jm_append, ["views"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.rput(this, :XSLPATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :XSLPATH)])
+        JR.call(l_stringBuffer, :jm_append, ["configuration"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.rput(this, :CONFIGURATIONPATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :CONFIGURATIONPATH)])
+        JR.call(l_stringBuffer, :jm_append, ["user"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.rput(this, :USERCONFIGURATIONPATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :CONFIGURATIONPATH)])
+        JR.call(l_stringBuffer, :jm_append, ["context"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.rput(this, :CONTEXTCONFIGURATIONPATH, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+    end)
+  end
+end
+
 

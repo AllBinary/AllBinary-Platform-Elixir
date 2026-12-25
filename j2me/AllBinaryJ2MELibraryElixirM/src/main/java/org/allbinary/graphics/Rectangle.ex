@@ -16,6 +16,7 @@
 defmodule GameRectangle do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -54,7 +55,7 @@ defmodule GameRectangle do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :point, p_point)
+        JR.rput(this, :point, p_point)
         JR.put(this, :width, p_width)
         JR.put(this, :height, p_height)
     end)
@@ -71,20 +72,20 @@ defmodule GameRectangle do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :point, p_point)
+        JR.rput(this, :point, p_point)
     end)
   end
 
 
   def jm_getMaxX(this) do
     _ = this
-    JR.add(JR.call(JR.get(this, :point), :jm_getX, []), JR.get(this, :width))
+    JR.int32(JR.call(JR.get(this, :point), :jm_getX, []) + JR.get(this, :width))
   end
 
 
   def jm_getMaxY(this) do
     _ = this
-    JR.add(JR.call(JR.get(this, :point), :jm_getY, []), JR.get(this, :height))
+    JR.int32(JR.call(JR.get(this, :point), :jm_getY, []) + JR.get(this, :height))
   end
 
 

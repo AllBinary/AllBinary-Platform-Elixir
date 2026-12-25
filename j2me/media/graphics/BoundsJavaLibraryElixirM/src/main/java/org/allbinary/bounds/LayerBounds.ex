@@ -14,16 +14,31 @@
 # package org.allbinary.bounds
 
 defmodule LayerBounds do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [BoundsChangeEventListener]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: BoundsVisitorInterface
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onBoundsChangeEvent), do: BoundsChangeEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :rectangle, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :rectangle, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -39,30 +54,23 @@ defmodule LayerBounds do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rectangle, p_rectangle)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :rectangle, JR.lget(f, :rectangle))
+        JR.rput(this, :rectangle, p_rectangle)
     end)
   end
 
 
   def jm_getRectangleP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rectangle)})
-    end)
+    _ = this
+    JR.get(this, :rectangle)
   end
 
 
   def jm_visit(this, p_boundsVisitorInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :boundsVisitorInterface, p_boundsVisitorInterface)
+      _ = nil
         nil
     end)
   end
@@ -71,9 +79,7 @@ defmodule LayerBounds do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -82,10 +88,8 @@ defmodule LayerBounds do
   def jm_onBoundsChangeEvent(this, p_boundsChangeEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :boundsChangeEvent, p_boundsChangeEvent)
-        JR.put(this, :rectangle, JR.call(JR.lget(f, :boundsChangeEvent), :jm_getRectangle, []))
+      _ = nil
+        JR.rput(this, :rectangle, JR.call(p_boundsChangeEvent, :jm_getRectangle, []))
     end)
   end
 end

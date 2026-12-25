@@ -1,76 +1,102 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.address.billing
-% import org.allbinary.business.user.address.StreetAddressData
-% import org.allbinary.data.tables.user.address.billing.BillingAddressesEntity
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.billing
 
--module('DeleteValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule DeleteValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BillingAddressView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BillingAddressView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, value}, undefined),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :value, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'BillingAddressView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        put({This, value}, (fun(Target_N65972) -> (get({Target_N65972, '$class'})):getParameter(Target_N65972, get({'StreetAddressData', 'ID'})) end)((fun(Target_N65979) -> (get({Target_N65979, '$class'})):getRequest(Target_N65979) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-isValid(This) ->
-        try
-        case ((fun(Target_N66085) -> (get({Target_N66085, '$class'})):getUserName(Target_N66085) end)((get({This, '$class'})):getWeblisketSession(This)) =/= undefined) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        BillingAddressesEntity = 'BillingAddressesEntity':new((fun(Target_N66160) -> (get({Target_N66160, '$class'})):getUserName(Target_N66160) end)((get({This, '$class'})):getWeblisketSession(This))),
-        put({This, streetAddress}, (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity, get({This, value}))),
-        case (get({This, streetAddress}) =:= undefined) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        (get({get({This, streetAddress}), '$class'})):isValid(get({This, streetAddress}))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-validationInfo(This) ->
-        (get({get({This, streetAddress}), '$class'})):validationInfo(get({This, streetAddress})).
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BillingAddressView.jinit(this, p_transformInfoInterface)
+        DeleteValidationView.jinitfields(this)
+        l_httpTransformInfoInterface = JR.call(this, :jm_getTransformInfoInterface, [])
+        JR.rput(this, :value, JR.call(JR.call(JR.call(l_httpTransformInfoInterface, :jm_getPageContext, []), :jm_getRequest, []), :jm_getParameter, [StreetAddressData.jstatic_ID()]))
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'BillingAddressView':getTransformInfoInterface(This).
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getUserName, []) != nil) do
+            throw({:jreturn, false})
+        end
+        l_billingAddressesEntity = BillingAddressesEntity.jnew(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getUserName, []))
+        JR.rput(this, :streetAddress, JR.call(l_billingAddressesEntity, :jm_get, [JR.get(this, :value)]))
+        if (JR.get(this, :streetAddress) == nil) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, JR.call(JR.get(this, :streetAddress), :jm_isValid, [])})
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    JR.call(JR.get(this, :streetAddress), :jm_validationInfo, [])
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(BillingAddressView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

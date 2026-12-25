@@ -16,6 +16,7 @@
 defmodule GameNotificationEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -37,9 +38,9 @@ defmodule GameNotificationEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
         
     nil
   end
@@ -58,9 +59,9 @@ defmodule GameNotificationEvent do
         AllBinaryEventObject.jinit(this, p_anyType)
         GameNotificationEvent.jinitfields(this)
         JR.call(this, :jm_setString, [p_string])
-        JR.put(this, :seconds, p_seconds)
+        JR.rput(this, :seconds, p_seconds)
         JR.call(this, :jm_setBasicColorP, [p_basicColor])
-        JR.put(this, :removeable, p_permanent)
+        JR.rput(this, :removeable, p_permanent)
     end)
   end
 
@@ -93,7 +94,7 @@ defmodule GameNotificationEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :string, p_string)
+        JR.rput(this, :string, p_string)
     end)
   end
 
@@ -104,7 +105,7 @@ defmodule GameNotificationEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 end

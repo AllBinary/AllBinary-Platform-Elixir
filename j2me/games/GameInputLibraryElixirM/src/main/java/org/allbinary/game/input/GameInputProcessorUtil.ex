@@ -16,6 +16,7 @@
 defmodule GameInputProcessorUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_init, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -52,16 +53,16 @@ defmodule GameInputProcessorUtil do
       _ = nil
         l_noInputProcessor = GameInputProcessor.jm_getInstance()
         l_total = JR.get(InputFactory.jm_getInstance(), :MAX)
-        (jloop_n65743 = fn jloop_n65743, l_index ->
+        (jloop_n66656 = fn jloop_n66656, l_index ->
           if (l_index < l_total) do
             l_inputProcessorCanBeNull = JR.aget(p_inputProcessorArray, l_index)
             if (l_inputProcessorCanBeNull == nil) do
                 JR.aset(p_inputProcessorArray, l_index, l_noInputProcessor)
             end
-            jloop_n65743.(jloop_n65743, JR.int32(l_index + 1))
+            jloop_n66656.(jloop_n66656, JR.int32(l_index + 1))
           end
         end
-        jloop_n65743.(jloop_n65743, 0))
+        jloop_n66656.(jloop_n66656, 0))
     end)
   end
 end

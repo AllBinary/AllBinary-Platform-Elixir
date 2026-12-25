@@ -16,6 +16,7 @@
 defmodule NullSpecialAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(:jm_getFactoryInstance, 0), do: true
@@ -25,8 +26,18 @@ defmodule NullSpecialAnimationFactory do
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
-def jstatic_NULL_SPECIAL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_SPECIAL_ANIMATION_FACTORY, fn -> NullSpecialAnimationFactory.jnew() end)
+def jstatic_NULL_SPECIAL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_SPECIAL_ANIMATION_FACTORY, fn -> nil end)
   def jstatic_set_NULL_SPECIAL_ANIMATION_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_SPECIAL_ANIMATION_FACTORY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_SPECIAL_ANIMATION_FACTORY, fn -> jstatic_set_NULL_SPECIAL_ANIMATION_FACTORY(NullSpecialAnimationFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -59,6 +70,7 @@ def jstatic_NULL_SPECIAL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NUL
 
 
   def jm_getFactoryInstance() do
+    JR.class_init(__MODULE__)
     NullSpecialAnimationFactory.jstatic_NULL_SPECIAL_ANIMATION_FACTORY()
   end
 

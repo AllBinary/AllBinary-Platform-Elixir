@@ -1,114 +1,176 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.username
-% import java.util.HashMap
-% import org.allbinary.business.user.UserData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.username
 
--module('UserName').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule UserName do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'UserName':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_getValidationInfo, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userName}, undefined),
-    ok.
+  def jparam_type(:jm_isValid), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(UserName.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :userName, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
 
-getInstance() ->
-        get({'UserName', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    UserName.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, get({'UserData', 'USERNAME'}))).
 
-isValid(This) ->
-        try
-            (get({This, '$class'})):isValid(This, get({This, userName}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, "isUserNameValid()", E);
-                false -> ok
-            end,
-            false
-        end.
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-get(This) ->
-        get({This, userName}).
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userName, JR.call(p_hashMap, :jm_get, [UserData.jstatic_USERNAME()]))
+    end)
+  end
 
-isValid(This, AUserName) when (is_list(AUserName) orelse AUserName =:= undefined) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        try
-            BooleanFactory = 'BooleanFactory':getInstance(),
-            put({local, valid}, get({BooleanFactory, 'TRUE'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATION'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["UserName: ", AUserName]), This, get({CommonStrings, 'IS_VALID'}));
-                false -> ok
-            end,
-            case (not (fun(Target_N66899) -> (get({Target_N66899, '$class'})):isValidRequired(Target_N66899, AUserName, 5, get({'UserData', 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATION'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "UserName is invalid", This, get({CommonStrings, 'IS_VALID'}));
-                    false -> ok
-                end,
-                put({local, valid}, get({BooleanFactory, 'FALSE'}));
-                false -> ok
-            end,
-            get({local, valid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({CommonStrings, 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
 
-getValidationInfo(AUserName) when (is_list(AUserName) orelse AUserName =:= undefined) ->
-        try
-        case (not (fun(Target_N67573) -> (get({Target_N67573, '$class'})):isValidRequired(Target_N67573, AUserName, 5, get({'UserData', 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-            true ->
-            throw({'$return', "Please enter a User Name with more than 5 characters.<br/>"});
-            false -> ok
-        end,
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, JR.call(this, :jm_isValid, [JR.get(this, :userName)])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, "isUserNameValid()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_get(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
+
+
+  def jm_isValid(this, p_aUserName) when (is_binary(p_aUserName) or is_nil(p_aUserName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_commonStrings = CommonStrings.jm_getInstance()
+        try do
+            l_booleanFactory = BooleanFactory.jm_getInstance()
+            JR.lset(f, :valid, JR.get(l_booleanFactory, :TRUE))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VALIDATION)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["UserName: " <> JR.str(p_aUserName), this, JR.get(l_commonStrings, :IS_VALID)])
+            end
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [p_aUserName, 5, UserData.jstatic_MAXLEN()]) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VALIDATION)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["UserName is invalid", this, JR.get(l_commonStrings, :IS_VALID)])
+                end
+                JR.lset(f, :valid, JR.get(l_booleanFactory, :FALSE))
+            end
+            throw({:jreturn, JR.lget(f, :valid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(l_commonStrings, :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getValidationInfo(p_aUserName) when (is_binary(p_aUserName) or is_nil(p_aUserName)) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [p_aUserName, 5, UserData.jstatic_MAXLEN()]) do
+            throw({:jreturn, "Please enter a User Name with more than 5 characters.<br/>"})
+        end
+        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
+    end)
+  end
+end
+
 

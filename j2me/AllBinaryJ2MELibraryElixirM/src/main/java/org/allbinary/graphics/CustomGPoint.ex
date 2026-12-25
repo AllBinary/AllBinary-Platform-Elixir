@@ -16,6 +16,7 @@
 defmodule CustomGPoint do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GPoint
   def jstatic_method?(:jm_getInstance, 1), do: true
   def jstatic_method?(:jm_getInstance3, 2), do: true
@@ -23,8 +24,18 @@ defmodule CustomGPoint do
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POINT, fn -> CustomGPoint.jnew(0, 0, 0) end)
+def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POINT, fn -> nil end)
   def jstatic_set_NULL_CUSTOM_POINT(value), do: JR.static_put(__MODULE__, :NULL_CUSTOM_POINT, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_CUSTOM_POINT, fn -> jstatic_set_NULL_CUSTOM_POINT(CustomGPoint.jnew(0, 0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -46,11 +57,13 @@ def jstatic_NULL_CUSTOM_POINT(), do: JR.static_get(__MODULE__, :NULL_CUSTOM_POIN
 
 
   def jm_getInstance(p_point) do
+    JR.class_init(__MODULE__)
     CustomGPoint.jnew(JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, []), JR.call(p_point, :jm_getZ, []))
   end
 
 
   def jm_getInstance3(p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.class_init(__MODULE__)
     CustomGPoint.jnew(p_x, p_y, 3)
   end
 

@@ -1,86 +1,117 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.order.OrderInterface
-% import org.allbinary.business.user.commerce.shipping.ShippingMethodData
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('ShippingHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ShippingHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TagHelper', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TagHelper
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, storeFrontInterface}, undefined),
-    put({This, propertiesHashMap}, undefined),
-    put({This, pageContext}, undefined),
-    put({This, request}, undefined),
-    put({This, shippingType}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :weblisketSession, nil)
+    JR.put(this, :storeFrontInterface, nil)
+    JR.put(this, :propertiesHashMap, nil)
+    JR.put(this, :pageContext, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :shippingType, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'TagHelper':'$init'(This),
-    init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        StoreName = (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
-        case (StoreName =/= undefined) of
-            true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
-            false -> ok
-        end,
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-getFormData(This) ->
-        put({This, shippingType}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'ShippingMethodData', 'NAME'}))).
 
-setShippingType(This) ->
-        try
-            Success = "Successfully Set Shipping Type",
-            Order = (get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession})),
-            (get({Order, '$class'})):setShippingMethod(Order, get({This, shippingType})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "setShippingType()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to view Shipping Type",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setShippingType()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :pageContext, p_pageContext)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        l_storeName = JR.call(p_hashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])
+        if (l_storeName != nil) do
+            JR.rput(this, :storeFrontInterface, StoreFrontFactory.jm_getInstance(l_storeName))
+        end
+        JR.rput(this, :weblisketSession, WeblisketSession.jnew(p_hashMap, p_pageContext))
+        __MODULE__.jm_getFormData(this)
+    end)
+  end
+
+
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :shippingType, JR.call(JR.get(this, :request), :jm_getParameter, [ShippingMethodData.jstatic_NAME()]))
+    end)
+  end
+
+
+  def jm_setShippingType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Successfully Set Shipping Type"
+            l_order = JR.call(JR.get(this, :weblisketSession), :jm_getOrder, [])
+            JR.call(l_order, :jm_setShippingMethod, [JR.get(this, :shippingType)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "setShippingType()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view Shipping Type"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setShippingType()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

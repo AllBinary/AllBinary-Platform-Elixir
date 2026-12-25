@@ -16,14 +16,25 @@
 defmodule ByteUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ByteUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,6 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     ByteUtil.jstatic_instance()
   end
 
@@ -72,7 +84,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
         JR.jwhile(fn -> (JR.lget(f, :index) < l_size) end, fn ->
             JR.lset(f, :currentByte, JR.aget(p_array, JR.lget(f, :index)))
             JR.aset(l_bytes, JR.lget(f, :index), JR.int8((Bitwise.bxor(JR.lget(f, :currentByte), p_mask))))
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
         throw({:jreturn, l_bytes})
     end)
@@ -89,7 +101,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
         JR.lset(f, :index, 0)
         JR.jwhile(fn -> (JR.lget(f, :index) < l_size) end, fn ->
             JR.aset(l_bytes, JR.lget(f, :index), JR.int8(Bitwise.bnot(JR.aget(p_array, JR.lget(f, :index)))))
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
         throw({:jreturn, l_bytes})
     end)
@@ -141,15 +153,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
             nil
         end
         l_size = JR.alength(p_newByteArray)
-        (jloop_n67035 = fn jloop_n67035, l_index ->
+        (jloop_n67089 = fn jloop_n67089, l_index ->
           if (l_index < l_size) do
             if (JR.aget(p_newByteArray, l_index) != JR.aget(p_oldByteArray, l_index)) do
                 throw({:jreturn, false})
             end
-            jloop_n67035.(jloop_n67035, JR.int32(l_index + 1))
+            jloop_n67089.(jloop_n67089, JR.int32(l_index + 1))
           end
         end
-        jloop_n67035.(jloop_n67035, 0))
+        jloop_n67089.(jloop_n67089, 0))
         throw({:jreturn, true})
     end)
   end
@@ -169,16 +181,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ByteUtil.
         end
         JR.aset(p_stats, 1, 0)
         l_size = p_newSize
-        (jloop_n67523 = fn jloop_n67523, l_index ->
+        (jloop_n67577 = fn jloop_n67577, l_index ->
           if (l_index < l_size) do
             if (JR.aget(p_newByteArray, l_index) != JR.aget(p_oldByteArray, l_index)) do
                 throw({:jreturn, false})
             end
-            JR.apostinc(p_stats, 1, 1)
-            jloop_n67523.(jloop_n67523, JR.int32(l_index + 1))
+            JR.apostinc(p_stats, 1, 1, :int32)
+            jloop_n67577.(jloop_n67577, JR.int32(l_index + 1))
           end
         end
-        jloop_n67523.(jloop_n67523, 0))
+        jloop_n67577.(jloop_n67577, 0))
         throw({:jreturn, true})
     end)
   end

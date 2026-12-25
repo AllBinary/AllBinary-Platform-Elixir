@@ -1,51 +1,80 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.pipeline
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.pipeline
 
--module('GraphicsPipeline').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GraphicsPipeline do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicGraphicsPipeline', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicGraphicsPipeline
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Points) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Points),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Points) ->
-        'BasicGraphicsPipeline':'$init'(This, Points).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-rotateTheta(This, ATheta) when is_number(ATheta) ->
-        NewVector = 'BasicArrayListD':new(),
-        Size = (get({get({This, pointBasicArrayList}), '$class'})):size(get({This, pointBasicArrayList})),
-        lists:foreach(fun(Index) ->
-            SecondPoint = (get({get({This, pointBasicArrayList}), '$class'})):get(get({This, pointBasicArrayList}), Index),
-            SecondX = ((((get({SecondPoint, '$class'})):getX(SecondPoint) * math:cos(ATheta))) - (((get({SecondPoint, '$class'})):getY(SecondPoint) * math:sin(ATheta)))),
-            SecondY = ((((get({SecondPoint, '$class'})):getX(SecondPoint) * math:sin(ATheta))) + (((get({SecondPoint, '$class'})):getY(SecondPoint) * math:cos(ATheta)))),
-            Point = (fun(Target_N66194) -> (get({Target_N66194, '$class'})):createXY(Target_N66194, (trunc(SecondX)), (trunc(SecondY))) end)('PointFactory':getInstance()),
-            (get({NewVector, '$class'})):add(NewVector, Point)
-        end, lists:seq(0, Size - 1)),
-        put({This, pointBasicArrayList}, NewVector).
+
+  def jnew(p_points) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_points)
+    this
+  end
+
+  def jinit(this, p_points) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicGraphicsPipeline.jinit(this, p_points)
+        GraphicsPipeline.jinitfields(this)
+    end)
+  end
+
+
+  def jm_rotateTheta(this, p_aTheta) when is_number(p_aTheta) do
+    p_aTheta = p_aTheta * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_newVector = BasicArrayListD.jnew()
+        l_size = JR.call(JR.get(this, :pointBasicArrayList), :jm_size, [])
+        (jloop_n67027 = fn jloop_n67027, l_index ->
+          if (l_index < l_size) do
+            l_secondPoint = JR.call(JR.get(this, :pointBasicArrayList), :jm_get, [l_index])
+            l_secondX = ((((JR.call(l_secondPoint, :jm_getX, []) * 1.0) * :math.cos(p_aTheta))) - (((JR.call(l_secondPoint, :jm_getY, []) * 1.0) * :math.sin(p_aTheta))))
+            l_secondY = ((((JR.call(l_secondPoint, :jm_getX, []) * 1.0) * :math.sin(p_aTheta))) + (((JR.call(l_secondPoint, :jm_getY, []) * 1.0) * :math.cos(p_aTheta))))
+            l_point = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [(JR.int32(JR.d2i(l_secondX))), (JR.int32(JR.d2i(l_secondY)))])
+            JR.call(l_newVector, :jm_add, [l_point])
+            jloop_n67027.(jloop_n67027, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67027.(jloop_n67027, 0))
+        JR.rput(this, :pointBasicArrayList, l_newVector)
+    end)
+  end
+
+  def jm_rotateTheta(this, a1), do: JR.scall(BasicGraphicsPipeline, :jm_rotateTheta, [this, a1])
+end
+
 

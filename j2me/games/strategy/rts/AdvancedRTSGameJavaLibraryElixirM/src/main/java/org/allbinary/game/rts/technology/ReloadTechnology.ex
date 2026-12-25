@@ -16,6 +16,7 @@
 defmodule ReloadTechnology do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [RTSInterface]
   def jstatic_method?(_, _), do: false
@@ -50,109 +51,74 @@ defmodule ReloadTechnology do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :maxLevel, p_maxLevel)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :maxLevel, JR.lget(f, :maxLevel))
+        JR.put(this, :maxLevel, p_maxLevel)
     end)
   end
 
 
   def jm_isCompleted(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getPercentComplete(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_getLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :level)})
-    end)
+    _ = this
+    JR.get(this, :level)
   end
 
 
   def jm_getMaxLevel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :maxLevel)})
-    end)
+    _ = this
+    JR.get(this, :maxLevel)
   end
 
 
   def jm_getCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_downgrade(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getDowngradeCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
 
   def jm_isDowngradeable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getUpgradeCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.int32((JR.int32(JR.call(this, :jm_getLevel, []) * JR.call(this, :jm_getLevel, []))) * 1000)})
-    end)
+    _ = this
+    JR.int32((JR.int32(JR.call(this, :jm_getLevel, []) * JR.call(this, :jm_getLevel, []))) * 1000)
   end
 
 
   def jm_isUpgradeable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(this, :jm_getLevel, []) < JR.call(this, :jm_getMaxLevel, [])) do
             throw({:jreturn, true})
         else
@@ -165,22 +131,17 @@ defmodule ReloadTechnology do
   def jm_upgrade(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.postinc(this, :level, 1)
-        JR.lset(f, :unitTechnologySingletonFactory, UnitTechnologySingletonFactory.jm_getInstance())
-        JR.call(JR.lget(f, :unitTechnologySingletonFactory), :jm_setReload, [JR.add(JR.call(JR.lget(f, :unitTechnologySingletonFactory), :jm_getReload, []), (JR.int32(JR.call(this, :jm_getLevel, []) * 10)))])
+      _ = nil
+        JR.postinc(this, :level, 1, :int32)
+        l_unitTechnologySingletonFactory = UnitTechnologySingletonFactory.jm_getInstance()
+        JR.call(l_unitTechnologySingletonFactory, :jm_setReload, [JR.int32(JR.call(l_unitTechnologySingletonFactory, :jm_getReload, []) + (JR.int32(JR.call(this, :jm_getLevel, []) * 10)))])
     end)
   end
 
 
   def jm_isSelfUpgradeable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

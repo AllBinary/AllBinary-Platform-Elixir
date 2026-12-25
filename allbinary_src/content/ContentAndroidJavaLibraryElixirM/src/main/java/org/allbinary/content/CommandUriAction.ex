@@ -1,67 +1,119 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.content
-% import javax.microedition.lcdui.Command
-% import android.content.Intent
-% import android.net.Uri
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.content
 
--module('CommandUriAction').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule CommandUriAction do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'CommandUriAction':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashtable}, (fun(Target_N65952) -> (get({Target_N65952, '$class'})):createHashtable(Target_N65952) end)('StdUtil':getInstance())),
-    ok.
+  def jparam_type(:jm_process), do: Command
+  def jparam_type(:jm_getIntent), do: Command
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(CommandUriAction.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :hashtable, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'CommandUriAction', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    CommandUriAction.jstatic_instance()
+  end
 
-add(This, Command, Url) when (is_list(Url) orelse Url =:= undefined) ->
-        (get({get({This, hashtable}), '$class'})):put(get({This, hashtable}), Command, Url).
 
-process(This, Command) ->
-        try
-            Intent = (get({This, '$class'})):getIntent(This, Command),
-            (fun(Target_N66186) -> (get({Target_N66186, '$class'})):startActivity(Target_N66186, Intent) end)((fun(Target_N66193) -> (get({Target_N66193, '$class'})):getContext(Target_N66193) end)('ResourceUtil':getInstance()))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'PROCESS'}), E)
-        end.
+  def jm_add(this, p_command, p_url) when (is_binary(p_url) or is_nil(p_url)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :hashtable), :jm_put, [p_command, p_url])
+    end)
+  end
 
-getIntent(This, Command) ->
-        Url = (get({get({This, hashtable}), '$class'})):get(get({This, hashtable}), Command),
-        Uri = 'Uri':parse(Url),
-        Intent = 'Intent':new(get({'Intent', 'ACTION_VIEW'}), Uri),
-        Intent.
+
+  def jm_process(this, p_command) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_intent = JR.call(this, :jm_getIntent, [p_command])
+            JR.call(JR.call(ResourceUtil.jm_getInstance(), :jm_getContext, []), :jm_startActivity, [l_intent])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :PROCESS), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getIntent(this, p_command) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_url = JR.call(JR.get(this, :hashtable), :jm_get, [p_command])
+        l_uri = Uri.jm_parse(l_url)
+        l_intent = Intent.jnew(Intent.jstatic_ACTION_VIEW(), l_uri)
+        throw({:jreturn, l_intent})
+    end)
+  end
+end
+
 

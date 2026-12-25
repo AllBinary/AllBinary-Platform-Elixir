@@ -16,6 +16,7 @@
 defmodule MultiGeographicMapBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -51,17 +52,14 @@ defmodule MultiGeographicMapBehavior do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
-      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        JR.lset(f, :size, JR.alength(JR.lget(f, :geographicMapInterfaceArray)))
+        l_size = JR.alength(p_geographicMapInterfaceArray)
         JR.lset(f, :cellType, GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE())
-        JR.lset(f, :index, JR.lget(f, :size))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :cellType, JR.call(JR.aget(JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :index)), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
-            JR.aset(JR.lget(f, :geographicMapCellTypeArray), JR.lget(f, :index), JR.lget(f, :cellType))
+        JR.lset(f, :index, l_size)
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :cellType, JR.call(JR.aget(p_geographicMapInterfaceArray, JR.lget(f, :index)), :jm_getCellTypeAt, [p_geographicMapCellPosition]))
+            JR.aset(p_geographicMapCellTypeArray, JR.lget(f, :index), JR.lget(f, :cellType))
         end)
-        throw({:jreturn, JR.lget(f, :geographicMapCellTypeArray)})
+        throw({:jreturn, p_geographicMapCellTypeArray})
     end)
   end
 end

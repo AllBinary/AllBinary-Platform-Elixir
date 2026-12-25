@@ -1,208 +1,430 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import javax.microedition.khronos.opengles.GL
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.animation.AnimationBehavior
-% import org.allbinary.animation.IndexedAnimation
-% import org.allbinary.animation.NullRotationAnimationFactory
-% import org.allbinary.animation.RotationAnimation
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.image.ImageCache
-% import org.allbinary.image.ImageCacheFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.ScaleProperties
-% import org.allbinary.util.CircularIndexUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('LazyImageRotationAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LazyImageRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RotationAnimation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: RotationAnimation
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'SET_REAL_ANIMATION'}, "setRealAnimation"),
-    ok.
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(:jm_changeBasicColor), do: BasicColor
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, layoutIndex}, 0),
-    put({This, instanceId}, 0),
-    put({This, animationInterfaceFactoryInterface}, undefined),
-    put({This, 'NULL_INDEX_ANIMATION'}, undefined),
-    put({This, animation}, undefined),
-    put({This, scaleProperties}, get({'ScaleProperties', instance})),
-    ok.
+def jstatic_SET_REAL_ANIMATION(), do: "setRealAnimation"
+  def jstatic_set_SET_REAL_ANIMATION(value), do: JR.static_put(__MODULE__, :SET_REAL_ANIMATION, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :layoutIndex, 0)
+    JR.put(this, :instanceId, 0)
+    JR.put(this, :animationInterfaceFactoryInterface, nil)
+    JR.put(this, :NULL_INDEX_ANIMATION, nil)
+    JR.put(this, :animation, nil)
+    JR.put(this, :scaleProperties, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        JR.rput(this, :scaleProperties, ScaleProperties.jstatic_instance())
+    nil
+  end
 
 
-new(LayoutIndex, InstanceId, ScaleProperties, AnimationInterfaceFactoryInterface, AnimationBehavior) when is_integer(LayoutIndex), is_integer(InstanceId) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, LayoutIndex, InstanceId, ScaleProperties, AnimationInterfaceFactoryInterface, AnimationBehavior),
-    This.
+  def jnew(p_layoutIndex, p_instanceId, p_scaleProperties, p_animationInterfaceFactoryInterface, p_animationBehavior) when is_integer(p_layoutIndex) and is_integer(p_instanceId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layoutIndex, p_instanceId, p_scaleProperties, p_animationInterfaceFactoryInterface, p_animationBehavior)
+    this
+  end
 
-'$init'(This, LayoutIndex, InstanceId, ScaleProperties, AnimationInterfaceFactoryInterface, AnimationBehavior) when is_integer(LayoutIndex), is_integer(InstanceId) ->
-        'RotationAnimation':'$init'(This, 'AngleInfo':getInstance(get({'AngleFactory':getInstance(), 'QUARTER_TOTAL_ANGLE'})), 'CircularIndexUtil':createInstance(4), AnimationBehavior),
-        init_fields(This),
-        put({This, layoutIndex}, LayoutIndex),
-        put({This, instanceId}, InstanceId),
-        put({This, animationInterfaceFactoryInterface}, AnimationInterfaceFactoryInterface),
-        ImageCache = 'ImageCacheFactory':getInstance(),
-        (get({ImageCache, '$class'})):add(ImageCache, This),
-        put({This, scaleProperties}, ScaleProperties),
-        put({This, 'NULL_INDEX_ANIMATION'}, (fun(Target_N66601) -> (get({Target_N66601, '$class'})):getInstance(Target_N66601, 0) end)('NullRotationAnimationFactory':getFactoryInstance())),
-        ok % Java nested type ActualRotationAnimation: move it to its own module
-,
-        put({This, animation}, 'ActualRotationAnimation':new(This)).
+  def jinit(this, p_layoutIndex, p_instanceId, p_scaleProperties, p_animationInterfaceFactoryInterface, p_animationBehavior) when is_integer(p_layoutIndex) and is_integer(p_instanceId) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.get(AngleFactory.jm_getInstance(), :QUARTER_TOTAL_ANGLE)), CircularIndexUtil.jm_createInstance(4), p_animationBehavior)
+        LazyImageRotationAnimation.jinitfields(this)
+        JR.put(this, :layoutIndex, p_layoutIndex)
+        JR.put(this, :instanceId, p_instanceId)
+        JR.rput(this, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
+        l_imageCache = ImageCacheFactory.jm_getInstance()
+        JR.call(l_imageCache, :jm_add, [this])
+        JR.rput(this, :scaleProperties, p_scaleProperties)
+        JR.rput(this, :NULL_INDEX_ANIMATION, JR.call(NullRotationAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.rput(this, :animation, ActualRotationAnimation.jnew(this, this, p_animationBehavior))
+    end)
+  end
 
-setRealAnimation(This) ->
-        try
-            Animation = get({This, animation}),
-            (get({get({This, animationInterfaceFactoryInterface}), '$class'})):setInitialScale(get({This, animationInterfaceFactoryInterface}), get({This, scaleProperties})),
-            put({This, animation}, (get({get({This, animationInterfaceFactoryInterface}), '$class'})):getInstance(get({This, animationInterfaceFactoryInterface}), get({This, instanceId}))),
-            (get({get({This, animation}), '$class'})):setState(get({This, animation}), Animation)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({'LazyImageRotationAnimation', 'SET_REAL_ANIMATION'}), E)
-        end.
 
-setScale(This, ScaleX, ScaleY) when is_number(ScaleX), is_number(ScaleY) ->
-        (get({get({This, animation}), '$class'})):setScale(get({This, animation}), ScaleX, ScaleY).
+  def jm_setRealAnimation(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_animation = JR.get(this, :animation)
+            JR.call(JR.get(this, :animationInterfaceFactoryInterface), :jm_setInitialScale, [JR.get(this, :scaleProperties)])
+            JR.rput(this, :animation, JR.call(JR.get(this, :animationInterfaceFactoryInterface), :jm_getInstance, [JR.get(this, :instanceId)]))
+            JR.call(JR.get(this, :animation), :jm_setState, [l_animation])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, LazyImageRotationAnimation.jstatic_SET_REAL_ANIMATION(), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getAnimationBehavior(This) ->
-        (get({get({This, animation}), '$class'})):getAnimationBehavior(get({This, animation})).
 
-% throws Exception
-set(This, Gl) ->
-        (get({get({This, animation}), '$class'})):set(get({This, animation}), Gl).
+  def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
+    p_scaleX = JR.f32(p_scaleX)
+    p_scaleY = JR.f32(p_scaleY)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setScale, [p_scaleX, p_scaleY])
+    end)
+  end
 
-setAlpha(This, Alpha) when is_integer(Alpha) ->
-        (get({get({This, animation}), '$class'})):setAlpha(get({This, animation}), Alpha).
+  def jm_setScale(this, a1, a2), do: JR.scall(RotationAnimation, :jm_setScale, [this, a1, a2])
 
-setDx(This, Dx) when is_integer(Dx) ->
-        (get({get({This, animation}), '$class'})):setDx(get({This, animation}), Dx).
 
-setDy(This, Dy) when is_integer(Dy) ->
-        (get({get({This, animation}), '$class'})):setDy(get({This, animation}), Dy).
+  def jm_getAnimationBehavior(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getAnimationBehavior, [])
+  end
 
-setMaxScale(This, MaxScaleX, MaxScaleY) when is_number(MaxScaleX), is_number(MaxScaleY) ->
-        (get({get({This, animation}), '$class'})):setMaxScale(get({This, animation}), MaxScaleX, MaxScaleY).
 
-nextRotation(This) ->
-        RotationAnimation = (get({This, animation})),
-        (get({RotationAnimation, '$class'})):nextRotation(RotationAnimation).
+  def jm_set(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_set, [p_gl])
+    end)
+  end
 
-previousRotation(This) ->
-        RotationAnimation = (get({This, animation})),
-        (get({RotationAnimation, '$class'})):previousRotation(RotationAnimation).
 
-nextRotationX(This) ->
-        RotationAnimation = (get({This, animation})),
-        (get({RotationAnimation, '$class'})):nextRotationX(RotationAnimation).
+  def jm_setAlpha(this, p_alpha) when is_integer(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setAlpha, [p_alpha])
+    end)
+  end
 
-previousRotationX(This) ->
-        RotationAnimation = (get({This, animation})),
-        (get({RotationAnimation, '$class'})):previousRotationX(RotationAnimation).
+  def jm_setAlpha(this, a1), do: JR.scall(RotationAnimation, :jm_setAlpha, [this, a1])
 
-nextRotationZ(This) ->
-        RotationAnimation = (get({This, animation})),
-        (get({RotationAnimation, '$class'})):nextRotationZ(RotationAnimation).
 
-previousRotationZ(This) ->
-        RotationAnimation = (get({This, animation})),
-        (get({RotationAnimation, '$class'})):previousRotationZ(RotationAnimation).
+  def jm_setDx(this, p_dx) when is_integer(p_dx) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setDx, [p_dx])
+    end)
+  end
 
-changeBasicColor(This, BasicColor) ->
-        (get({get({This, animation}), '$class'})):changeBasicColor(get({This, animation}), BasicColor).
+  def jm_setDx(this, a1), do: JR.scall(RotationAnimation, :jm_setDx, [this, a1])
 
-getBasicColorP(This) ->
-        (get({get({This, animation}), '$class'})):getBasicColorP(get({This, animation})).
 
-getChangeBasicColor(This) ->
-        (get({get({This, animation}), '$class'})):getChangeBasicColor(get({This, animation})).
+  def jm_setDy(this, p_dy) when is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setDy, [p_dy])
+    end)
+  end
 
-getChangeColor(This) ->
-        (get({get({This, animation}), '$class'})):getChangeColor(get({This, animation})).
+  def jm_setDy(this, a1), do: JR.scall(RotationAnimation, :jm_setDy, [this, a1])
 
-getColor(This) ->
-        (get({get({This, animation}), '$class'})):getColor(get({This, animation})).
 
-getDx(This) ->
-        (get({get({This, animation}), '$class'})):getDx(get({This, animation})).
+  def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
+    p_maxScaleX = JR.f32(p_maxScaleX)
+    p_maxScaleY = JR.f32(p_maxScaleY)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setMaxScale, [p_maxScaleX, p_maxScaleY])
+    end)
+  end
 
-getDy(This) ->
-        (get({get({This, animation}), '$class'})):getDy(get({This, animation})).
+  def jm_setMaxScale(this, a1, a2), do: JR.scall(RotationAnimation, :jm_setMaxScale, [this, a1, a2])
 
-isThreed(This) ->
-        (get({get({This, animation}), '$class'})):isThreed(get({This, animation})).
 
-% throws Exception
-nextFrame(This) ->
-        (get({get({This, animation}), '$class'})):nextFrame(get({This, animation})).
+  def jm_nextRotation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rotationAnimation = (JR.get(this, :animation))
+        JR.call(l_rotationAnimation, :jm_nextRotation, [])
+    end)
+  end
 
-reset(This) ->
-        (get({get({This, animation}), '$class'})):reset(get({This, animation})).
 
-setFrame(This, Index) when is_integer(Index) ->
-        (get({get({This, animation}), '$class'})):setFrame(get({This, animation}), Index).
+  def jm_previousRotation(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rotationAnimation = (JR.get(this, :animation))
+        JR.call(l_rotationAnimation, :jm_previousRotation, [])
+    end)
+  end
 
-getFrame(This) ->
-        (get({get({This, animation}), '$class'})):getFrame(get({This, animation})).
 
-% throws Exception
-getAnimationSize(This) ->
-        (get({get({This, animation}), '$class'})):getAnimationSize(get({This, animation})).
+  def jm_nextRotationX(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rotationAnimation = (JR.get(this, :animation))
+        JR.call(l_rotationAnimation, :jm_nextRotationX, [])
+    end)
+  end
 
-getSize(This) ->
-        (get({get({This, animation}), '$class'})):getSize(get({This, animation})).
 
-previousFrame(This) ->
-        (get({get({This, animation}), '$class'})):previousFrame(get({This, animation})).
+  def jm_previousRotationX(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rotationAnimation = (JR.get(this, :animation))
+        JR.call(l_rotationAnimation, :jm_previousRotationX, [])
+    end)
+  end
 
-isLastFrame(This) ->
-        (get({get({This, animation}), '$class'})):isLastFrame(get({This, animation})).
 
-setSequence(This, Sequence) when (is_tuple(Sequence) orelse Sequence =:= undefined) ->
-        (get({get({This, animation}), '$class'})):setSequence(get({This, animation}), Sequence).
+  def jm_nextRotationZ(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rotationAnimation = (JR.get(this, :animation))
+        JR.call(l_rotationAnimation, :jm_nextRotationZ, [])
+    end)
+  end
 
-getSequence(This) ->
-        (get({get({This, animation}), '$class'})):getSequence(get({This, animation})).
 
-getWidth(This) ->
-        (get({get({This, animation}), '$class'})):getWidth(get({This, animation})).
+  def jm_previousRotationZ(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rotationAnimation = (JR.get(this, :animation))
+        JR.call(l_rotationAnimation, :jm_previousRotationZ, [])
+    end)
+  end
 
-paintXY(This, Graphics, X, Y) when is_integer(X), is_integer(Y) ->
-        try
-            (get({get({This, animation}), '$class'})):paintXY(get({This, animation}), Graphics, X, Y)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
-        end.
 
-paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        try
-            (get({get({This, animation}), '$class'})):paintThreedXYZ(get({This, animation}), Graphics, X, Y, Z)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
-        end.
+  def jm_changeBasicColor(this, p_basicColor) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_changeBasicColor, [p_basicColor])
+    end)
+  end
 
-toString(This) ->
-        CommonSeps = 'CommonSeps':getInstance(),
-        Image = (get({get({This, animationInterfaceFactoryInterface}), '$class'})):getImage(get({This, animationInterfaceFactoryInterface})),
-        (fun(Target_N71648) -> (get({Target_N71648, '$class'})):toString(Target_N71648) end)((fun(Target_N71655) -> (get({Target_N71655, '$class'})):appendint(Target_N71655, trunc((get({Image, '$class'})):getHeight(Image))) end)((fun(Target_N71662) -> (get({Target_N71662, '$class'})):append(Target_N71662, get({CommonSeps, 'SPACE'})) end)((fun(Target_N71669) -> (get({Target_N71669, '$class'})):appendint(Target_N71669, trunc((get({Image, '$class'})):getWidth(Image))) end)((fun(Target_N71676) -> (get({Target_N71676, '$class'})):append(Target_N71676, get({CommonSeps, 'SPACE'})) end)((fun(Target_N71683) -> (get({Target_N71683, '$class'})):append(Target_N71683, (get({Image, '$class'})):getName(Image)) end)((fun(Target_N71690) -> (get({Target_N71690, '$class'})):append(Target_N71690, get({CommonSeps, 'SPACE'})) end)((fun(Target_N71697) -> (get({Target_N71697, '$class'})):append(Target_N71697, 'RotationAnimation':toString(This)) end)('StringMaker':new())))))))).
+
+  def jm_getBasicColorP(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getBasicColorP, [])
+  end
+
+
+  def jm_getChangeBasicColor(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getChangeBasicColor, [])
+  end
+
+
+  def jm_getChangeColor(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getChangeColor, [])
+  end
+
+
+  def jm_getColor(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getColor, [])
+  end
+
+
+  def jm_getDx(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getDx, [])
+  end
+
+
+  def jm_getDy(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getDy, [])
+  end
+
+
+  def jm_isThreed(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_isThreed, [])
+  end
+
+
+  def jm_nextFrame(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_nextFrame, [])
+    end)
+  end
+
+
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_reset, [])
+    end)
+  end
+
+
+  def jm_setFrame(this, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setFrame, [p_index])
+    end)
+  end
+
+  def jm_setFrame(this, a1), do: JR.scall(RotationAnimation, :jm_setFrame, [this, a1])
+
+
+  def jm_getFrame(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getFrame, [])
+  end
+
+
+  def jm_getAnimationSize(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getAnimationSize, [])
+  end
+
+
+  def jm_getSize(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getSize, [])
+  end
+
+
+  def jm_previousFrame(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_previousFrame, [])
+    end)
+  end
+
+
+  def jm_isLastFrame(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_isLastFrame, [])
+  end
+
+
+  def jm_setSequence(this, p_sequence) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :animation), :jm_setSequence, [p_sequence])
+    end)
+  end
+
+
+  def jm_getSequence(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getSequence, [])
+  end
+
+
+  def jm_getWidth(this) do
+    _ = this
+    JR.call(JR.get(this, :animation), :jm_getWidth, [])
+  end
+
+
+  def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :animation), :jm_paintXY, [p_graphics, p_x, p_y])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_paintXY(this, a1, a2, a3), do: JR.scall(RotationAnimation, :jm_paintXY, [this, a1, a2, a3])
+
+
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :animation), :jm_paintThreedXYZ, [p_graphics, p_x, p_y, p_z])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_paintThreedXYZ(this, a1, a2, a3, a4), do: JR.scall(RotationAnimation, :jm_paintThreedXYZ, [this, a1, a2, a3, a4])
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_image = JR.call(JR.get(this, :animationInterfaceFactoryInterface), :jm_getImage, [])
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(RotationAnimation, :jm_toString, [this])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_append, [JR.call(l_image, :jm_getName, [])]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_appendint, [JR.int32(JR.call(l_image, :jm_getWidth, []))]), :jm_append, [JR.get(l_commonSeps, :SPACE)]), :jm_appendint, [JR.call(l_image, :jm_getHeight, [])]), :jm_toString, [])})
+    end)
+  end
+end
+
 

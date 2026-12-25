@@ -16,6 +16,7 @@
 defmodule PreGameScrollSelectionTouchButtonsBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseTouchInput
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule PreGameScrollSelectionTouchButtonsBuilder do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -55,22 +56,27 @@ defmodule PreGameScrollSelectionTouchButtonsBuilder do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :GET_LIST)])
-            JR.lset(f, :list, BasicArrayListD.jnew())
-            JR.lset(f, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
-            JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
-            JR.lset(f, :basicTouchButtonCellPositionFactory, BasicTouchButtonCellPositionFactory.jnew())
-            JR.lset(f, :LEFT, TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :LEFT), TouchButtonStrafeLeftResource.jm_getInstance(), JR.get(JR.lget(f, :commonButtons), :NORMAL_BUTTON), JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :TOP_LEFT), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, []), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getRowsRemainderHalf, [])))
-            JR.lset(f, :RIGHT, TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :RIGHT), TouchButtonStrafeRightResource.jm_getInstance(), JR.get(JR.lget(f, :commonButtons), :NORMAL_BUTTON), JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :TOP_RIGHT), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, []), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getRowsRemainderHalf, [])))
-            JR.lset(f, :START, TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :SPECIAL_BUTTON_FIVE), TouchButtonStartResource.jm_getInstance(), JR.get(JR.lget(f, :commonButtons), :NORMAL_BUTTON), JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :BOTTOM_RIGHT), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, []), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getRowsRemainderHalf, [])))
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :LEFT)])
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :RIGHT)])
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :START)])
-            throw({:jreturn, JR.lget(f, :list)})
+            l_list = BasicArrayListD.jnew()
+            l_touchButtonLocationHelper = TouchButtonLocationHelper.jnew()
+            l_commonButtons = CommonButtons.jm_getInstance()
+            l_basicTouchButtonCellPositionFactory = BasicTouchButtonCellPositionFactory.jnew()
+            l_LEFT = TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :LEFT), TouchButtonStrafeLeftResource.jm_getInstance(), JR.get(l_commonButtons, :NORMAL_BUTTON), JR.get(l_basicTouchButtonCellPositionFactory, :TOP_LEFT), JR.call(l_touchButtonLocationHelper, :jm_getColumnsRemainderHalf, []), JR.call(l_touchButtonLocationHelper, :jm_getRowsRemainderHalf, []))
+            l_RIGHT = TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :RIGHT), TouchButtonStrafeRightResource.jm_getInstance(), JR.get(l_commonButtons, :NORMAL_BUTTON), JR.get(l_basicTouchButtonCellPositionFactory, :TOP_RIGHT), JR.call(l_touchButtonLocationHelper, :jm_getColumnsRemainderHalf, []), JR.call(l_touchButtonLocationHelper, :jm_getRowsRemainderHalf, []))
+            l_START = TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :SPECIAL_BUTTON_FIVE), TouchButtonStartResource.jm_getInstance(), JR.get(l_commonButtons, :NORMAL_BUTTON), JR.get(l_basicTouchButtonCellPositionFactory, :BOTTOM_RIGHT), JR.call(l_touchButtonLocationHelper, :jm_getColumnsRemainderHalf, []), JR.call(l_touchButtonLocationHelper, :jm_getRowsRemainderHalf, []))
+            JR.call(l_list, :jm_add, [l_LEFT])
+            JR.call(l_list, :jm_add, [l_RIGHT])
+            JR.call(l_list, :jm_add, [l_START])
+            throw({:jreturn, l_list})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :GET_LIST), JR.lget(f, :e)])
             throw({:jreturn, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

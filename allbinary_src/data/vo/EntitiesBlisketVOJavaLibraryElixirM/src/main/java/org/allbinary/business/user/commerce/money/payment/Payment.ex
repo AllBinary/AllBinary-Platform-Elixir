@@ -1,272 +1,504 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment
-% import java.util.HashMap
-% import javax.servlet.ServletRequest
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.control.crypt.SuperCrypt
-% import org.allbinary.logic.string.StringUtil
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment
 
--module('Payment').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements PaymentInterface
-% implements DomNodeInterface
+defmodule Payment do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, expiration}, undefined),
-    put({This, encryption}, undefined),
-    put({This, number}, undefined),
-    put({This, id}, undefined),
-    put({This, type}, undefined),
-    put({This, tenderType}, undefined),
-    put({This, transactionType}, undefined),
-    put({This, aba}, undefined),
-    put({This, account}, undefined),
-    put({This, accountType}, undefined),
-    put({This, authorizationCode}, undefined),
-    put({This, checkNumber}, undefined),
-    put({This, checkType}, undefined),
-    put({This, driversLicense}, undefined),
-    put({This, magneticInkCheckReader}, undefined),
-    put({This, isDefault}, false),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [PaymentInterface, DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTenderType), do: String
+  def jparam_type(:jm_setTransactionType), do: String
+  def jparam_type(:jm_setAuthorizationCode), do: String
+  def jparam_type(:jm_setCheckType), do: String
+  def jparam_type(:jm_setCheckNumber), do: String
+  def jparam_type(:jm_setDriversLicense), do: String
+  def jparam_type(:jm_setMagneticInkCheckReader), do: String
+  def jparam_type(:jm_setAba), do: String
+  def jparam_type(:jm_setAccountType), do: String
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setType), do: String
+  def jparam_type(:jm_setExpiration), do: String
+  def jparam_type(:jm_setNumber), do: String
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Payment) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Payment),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :expiration, nil)
+    JR.put(this, :encryption, nil)
+    JR.put(this, :number, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :type, nil)
+    JR.put(this, :tenderType, nil)
+    JR.put(this, :transactionType, nil)
+    JR.put(this, :aba, nil)
+    JR.put(this, :account, nil)
+    JR.put(this, :accountType, nil)
+    JR.put(this, :authorizationCode, nil)
+    JR.put(this, :checkNumber, nil)
+    JR.put(this, :checkType, nil)
+    JR.put(this, :driversLicense, nil)
+    JR.put(this, :magneticInkCheckReader, nil)
+    JR.put(this, :isDefault, false)
+    nil
+  end
 
-'$init'(This, Payment) ->
-    init_fields(This),
-        put({This, name}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'NAME'}))),
-        put({This, type}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'TYPE'}))),
-        put({This, expiration}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'EXPIRATION'}))),
-        put({This, encryption}, (get({Payment, '$class'})):get(Payment, get({'EntryData':getInstance(), 'ENCRYPTION'}))),
-        put({This, number}, (fun(Target_N66712) -> (get({Target_N66712, '$class'})):decrypt(Target_N66712, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'NUMBER'}))) end)('SuperCrypt':new((get({get({This, encryption}), '$class'})):intValue(get({This, encryption}))))),
-        put({This, id}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ID'}))),
-        Def = (get({Payment, '$class'})):get(Payment, get({'EntryData':getInstance(), 'DEFAULT'})),
-        case ((Def =/= undefined) andalso ((get({Def, '$class'})):compareTo(Def, get({'EntryData':getInstance(), 'DEFAULT'})) =:= 0)) of
-            true ->
-            put({This, isDefault}, true);
-            false ->
-            put({This, isDefault}, false)
-        end,
-        put({This, tenderType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'TENDERTYPE'}))),
-        put({This, transactionType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'TRANSACTIONTYPE'}))),
-        put({This, aba}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ABA'}))),
-        put({This, account}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ACCOUNT'}))),
-        put({This, accountType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'ACCOUNTTYPE'}))),
-        put({This, authorizationCode}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'AUTHORIZATIONCODE'}))),
-        put({This, checkNumber}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'CHECKNUMBER'}))),
-        put({This, checkType}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'CHECKTYPE'}))),
-        put({This, driversLicense}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'DRIVERSLICENSE'}))),
-        put({This, magneticInkCheckReader}, (get({Payment, '$class'})):get(Payment, get({'PaymentData', 'MAGNETICINKCHECKREADER'})))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        JR.put(this, :isDefault, false)
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew(p_payment) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_payment)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this, p_payment) do
+    cond do
+      JR.instance_of(p_payment, J.HashMap) -> jctor_N70963(this, p_payment)
+      true -> jctor_N72378(this, p_payment)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N70963, [J.HashMap]}, {:jctor_N72378, [ServletRequest]}]
 
-isValid(This) ->
-        try
-        StringUtil = 'StringUtil':getInstance(),
-        AFalse = false,
-        case ((get({This, name}) =:= undefined) orelse ((get({get({This, name}), '$class'})):compareTo(get({This, name}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
-            true ->
-            throw({'$return', AFalse});
-            false -> ok
-        end,
-        case ((get({This, type}) =:= undefined) orelse ((get({get({This, type}), '$class'})):compareTo(get({This, type}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
-            true ->
-            throw({'$return', AFalse});
-            false -> ok
-        end,
-        case ((get({This, expiration}) =:= undefined) orelse ((get({get({This, expiration}), '$class'})):compareTo(get({This, expiration}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
-            true ->
-            throw({'$return', AFalse});
-            false -> ok
-        end,
-        case ((get({This, number}) =:= undefined) orelse ((get({get({This, number}), '$class'})):compareTo(get({This, number}), get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
-            true ->
-            throw({'$return', AFalse});
-            false -> ok
-        end,
-        case (string:length(get({This, number})) > get({get({get({get({get({get({get({get({get({'org', allbinary}), business}), user}), commerce}), money}), payment}), types}), 'CreditCardType'}), 'MAXLEN'})) of
-            true ->
-            throw({'$return', AFalse});
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-setTenderType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, tenderType}, Value).
-
-setTransactionType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, transactionType}, Value).
-
-setAuthorizationCode(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, authorizationCode}, Value).
-
-setCheckType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, checkType}, Value).
-
-setCheckNumber(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, checkNumber}, Value).
-
-setDriversLicense(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, driversLicense}, Value).
-
-setMagneticInkCheckReader(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, magneticInkCheckReader}, Value).
-
-setAba(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, aba}, Value).
-
-setAccountType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, accountType}, Value).
-
-setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
-
-setType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, type}, Value).
-
-setExpiration(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, expiration}, Value).
-
-setNumber(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, number}, Value).
-
-getId(This) ->
-        get({This, id}).
-
-getName(This) ->
-        get({This, name}).
-
-getType(This) ->
-        get({This, type}).
-
-getExpiration(This) ->
-        get({This, expiration}).
-
-getEncryption(This) ->
-        get({This, encryption}).
-
-getNumber(This) ->
-        get({This, number}).
-
-getTenderType(This) ->
-        get({This, tenderType}).
-
-getTransactionType(This) ->
-        get({This, transactionType}).
-
-getAba(This) ->
-        get({This, aba}).
-
-getAccount(This) ->
-        get({This, account}).
-
-getAccountType(This) ->
-        get({This, accountType}).
-
-getAuthorizationCode(This) ->
-        get({This, authorizationCode}).
-
-getCheckNumber(This) ->
-        get({This, checkNumber}).
-
-getCheckType(This) ->
-        get({This, checkType}).
-
-getDriversLicense(This) ->
-        get({This, driversLicense}).
-
-getMagneticInkCheckReader(This) ->
-        get({This, magneticInkCheckReader}).
-
-getLastFour(This) ->
-        try
-        case ((string:length(get({This, number})) > get({'PaymentData', 'MIN'})) andalso (string:length(get({This, number})) =< get({'PaymentData', 'MAX'}))) of
-            true ->
-            throw({'$return', string:slice(get({This, number}), (string:length(get({This, number})) - 4))});
-            false ->
-            throw({'$return', "Invalid #"})
+  def jctor_N70963(this, p_payment) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, JR.call(p_payment, :jm_get, [PaymentData.jstatic_NAME()]))
+        JR.rput(this, :type, JR.call(p_payment, :jm_get, [PaymentData.jstatic_TYPE()]))
+        JR.rput(this, :expiration, JR.call(p_payment, :jm_get, [PaymentData.jstatic_EXPIRATION()]))
+        JR.rput(this, :encryption, JR.call(p_payment, :jm_get, [JR.get(EntryData.jm_getInstance(), :ENCRYPTION)]))
+        JR.rput(this, :number, JR.call(SuperCrypt.jnew(JR.call(JR.get(this, :encryption), :jm_intValue, [])), :jm_decrypt, [JR.call(p_payment, :jm_get, [PaymentData.jstatic_NUMBER()])]))
+        JR.rput(this, :id, JR.call(p_payment, :jm_get, [PaymentData.jstatic_ID()]))
+        l_def = JR.call(p_payment, :jm_get, [JR.get(EntryData.jm_getInstance(), :DEFAULT)])
+        if ((l_def != nil) && (JR.call(l_def, :jm_compareTo, [JR.get(EntryData.jm_getInstance(), :DEFAULT)]) == 0)) do
+            JR.put(this, :isDefault, true)
+        else
+            JR.put(this, :isDefault, false)
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.rput(this, :tenderType, JR.call(p_payment, :jm_get, [PaymentData.jstatic_TENDERTYPE()]))
+        JR.rput(this, :transactionType, JR.call(p_payment, :jm_get, [PaymentData.jstatic_TRANSACTIONTYPE()]))
+        JR.rput(this, :aba, JR.call(p_payment, :jm_get, [PaymentData.jstatic_ABA()]))
+        JR.rput(this, :account, JR.call(p_payment, :jm_get, [PaymentData.jstatic_ACCOUNT()]))
+        JR.rput(this, :accountType, JR.call(p_payment, :jm_get, [PaymentData.jstatic_ACCOUNTTYPE()]))
+        JR.rput(this, :authorizationCode, JR.call(p_payment, :jm_get, [PaymentData.jstatic_AUTHORIZATIONCODE()]))
+        JR.rput(this, :checkNumber, JR.call(p_payment, :jm_get, [PaymentData.jstatic_CHECKNUMBER()]))
+        JR.rput(this, :checkType, JR.call(p_payment, :jm_get, [PaymentData.jstatic_CHECKTYPE()]))
+        JR.rput(this, :driversLicense, JR.call(p_payment, :jm_get, [PaymentData.jstatic_DRIVERSLICENSE()]))
+        JR.rput(this, :magneticInkCheckReader, JR.call(p_payment, :jm_get, [PaymentData.jstatic_MAGNETICINKCHECKREADER()]))
+    end)
+  end
 
-isDefault(This) ->
-        get({This, isDefault}).
+  def jctor_N72378(this, p_request) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_NAME()]))
+        JR.rput(this, :type, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_TYPE()]))
+        JR.rput(this, :expiration, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_EXPIRATION()]))
+        JR.rput(this, :number, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_NUMBER()]))
+        JR.rput(this, :tenderType, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_TENDERTYPE()]))
+        JR.rput(this, :transactionType, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_TRANSACTIONTYPE()]))
+        JR.rput(this, :aba, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_ABA()]))
+        JR.rput(this, :account, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_ACCOUNT()]))
+        JR.rput(this, :accountType, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_ACCOUNTTYPE()]))
+        JR.rput(this, :authorizationCode, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_AUTHORIZATIONCODE()]))
+        JR.rput(this, :checkNumber, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_CHECKNUMBER()]))
+        JR.rput(this, :checkType, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_CHECKTYPE()]))
+        JR.rput(this, :driversLicense, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_DRIVERSLICENSE()]))
+        JR.rput(this, :magneticInkCheckReader, JR.call(p_request, :jm_getParameter, [PaymentData.jstatic_MAGNETICINKCHECKREADER()]))
+    end)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N71230) -> (get({Target_N71230, '$class'})):createHashMap(Target_N71230) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'NAME'}), get({This, name})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'TYPE'}), get({This, type})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'EXPIRATION'}), get({This, expiration})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'NUMBER'}), (get({This, '$class'})):getLastFour(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'TENDERTYPE'}), get({This, tenderType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'TRANSACTIONTYPE'}), get({This, transactionType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'ABA'}), get({This, aba})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'ACCOUNT'}), get({This, account})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'ACCOUNTTYPE'}), get({This, accountType})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'AUTHORIZATIONCODE'}), get({This, authorizationCode})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'CHECKNUMBER'}), get({This, checkNumber})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'DRIVERSLICENSE'}), get({This, driversLicense})),
-        (get({HashMap, '$class'})):put(HashMap, get({'PaymentData', 'MAGNETICINKCHECKREADER'}), get({This, magneticInkCheckReader})),
-        case get({This, isDefault}) of
-            true ->
-            (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'DEFAULT'}), get({'EntryData':getInstance(), 'DEFAULT'}));
-            false ->
-            (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'DEFAULT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
-        end,
-        HashMap.
 
-% throws Exception
-toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'PaymentData', 'PAYMENT'}), HashMap),
-        Node.
 
-toXmlDoc(This) ->
-        undefined.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-view(This) ->
-        undefined.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_aFalse = false
+        if ((JR.get(this, :name) == nil) || (JR.call(JR.get(this, :name), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0)) do
+            throw({:jreturn, l_aFalse})
+        end
+        if ((JR.get(this, :type) == nil) || (JR.call(JR.get(this, :type), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0)) do
+            throw({:jreturn, l_aFalse})
+        end
+        if ((JR.get(this, :expiration) == nil) || (JR.call(JR.get(this, :expiration), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0)) do
+            throw({:jreturn, l_aFalse})
+        end
+        if ((JR.get(this, :number) == nil) || (JR.call(JR.get(this, :number), :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0)) do
+            throw({:jreturn, l_aFalse})
+        end
+        if (JR.string_length(JR.get(this, :number)) > CreditCardType.jstatic_MAXLEN()) do
+            throw({:jreturn, l_aFalse})
+        end
+        throw({:jreturn, true})
+    end)
+  end
 
-validationInfo(This) ->
-        undefined.
+
+  def jm_setTenderType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :tenderType, p_value)
+    end)
+  end
+
+
+  def jm_setTransactionType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :transactionType, p_value)
+    end)
+  end
+
+
+  def jm_setAuthorizationCode(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :authorizationCode, p_value)
+    end)
+  end
+
+
+  def jm_setCheckType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :checkType, p_value)
+    end)
+  end
+
+
+  def jm_setCheckNumber(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :checkNumber, p_value)
+    end)
+  end
+
+
+  def jm_setDriversLicense(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :driversLicense, p_value)
+    end)
+  end
+
+
+  def jm_setMagneticInkCheckReader(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :magneticInkCheckReader, p_value)
+    end)
+  end
+
+
+  def jm_setAba(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :aba, p_value)
+    end)
+  end
+
+
+  def jm_setAccountType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :accountType, p_value)
+    end)
+  end
+
+
+  def jm_setName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :name, p_value)
+    end)
+  end
+
+
+  def jm_setType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :type, p_value)
+    end)
+  end
+
+
+  def jm_setExpiration(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :expiration, p_value)
+    end)
+  end
+
+
+  def jm_setNumber(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :number, p_value)
+    end)
+  end
+
+
+  def jm_getId(this) do
+    _ = this
+    JR.get(this, :id)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_getType(this) do
+    _ = this
+    JR.get(this, :type)
+  end
+
+
+  def jm_getExpiration(this) do
+    _ = this
+    JR.get(this, :expiration)
+  end
+
+
+  def jm_getEncryption(this) do
+    _ = this
+    JR.get(this, :encryption)
+  end
+
+
+  def jm_getNumber(this) do
+    _ = this
+    JR.get(this, :number)
+  end
+
+
+  def jm_getTenderType(this) do
+    _ = this
+    JR.get(this, :tenderType)
+  end
+
+
+  def jm_getTransactionType(this) do
+    _ = this
+    JR.get(this, :transactionType)
+  end
+
+
+  def jm_getAba(this) do
+    _ = this
+    JR.get(this, :aba)
+  end
+
+
+  def jm_getAccount(this) do
+    _ = this
+    JR.get(this, :account)
+  end
+
+
+  def jm_getAccountType(this) do
+    _ = this
+    JR.get(this, :accountType)
+  end
+
+
+  def jm_getAuthorizationCode(this) do
+    _ = this
+    JR.get(this, :authorizationCode)
+  end
+
+
+  def jm_getCheckNumber(this) do
+    _ = this
+    JR.get(this, :checkNumber)
+  end
+
+
+  def jm_getCheckType(this) do
+    _ = this
+    JR.get(this, :checkType)
+  end
+
+
+  def jm_getDriversLicense(this) do
+    _ = this
+    JR.get(this, :driversLicense)
+  end
+
+
+  def jm_getMagneticInkCheckReader(this) do
+    _ = this
+    JR.get(this, :magneticInkCheckReader)
+  end
+
+
+  def jm_getLastFour(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if ((JR.string_length(JR.get(this, :number)) > PaymentData.jstatic_MIN()) && (JR.string_length(JR.get(this, :number)) <= PaymentData.jstatic_MAX())) do
+            throw({:jreturn, JR.substring(JR.get(this, :number), JR.int32(JR.string_length(JR.get(this, :number)) - 4))})
+        else
+            throw({:jreturn, "Invalid \#"})
+        end
+    end)
+  end
+
+
+  def jm_isDefault(this) do
+    _ = this
+    JR.get(this, :isDefault)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_NAME(), JR.get(this, :name)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_TYPE(), JR.get(this, :type)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_EXPIRATION(), JR.get(this, :expiration)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_NUMBER(), JR.call(this, :jm_getLastFour, [])])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_TENDERTYPE(), JR.get(this, :tenderType)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_TRANSACTIONTYPE(), JR.get(this, :transactionType)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_ABA(), JR.get(this, :aba)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_ACCOUNT(), JR.get(this, :account)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_ACCOUNTTYPE(), JR.get(this, :accountType)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_AUTHORIZATIONCODE(), JR.get(this, :authorizationCode)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_CHECKNUMBER(), JR.get(this, :checkNumber)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_DRIVERSLICENSE(), JR.get(this, :driversLicense)])
+        JR.call(l_hashMap, :jm_put, [PaymentData.jstatic_MAGNETICINKCHECKREADER(), JR.get(this, :magneticInkCheckReader)])
+        if JR.get(this, :isDefault) do
+            JR.call(l_hashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.get(EntryData.jm_getInstance(), :DEFAULT)])
+        else
+            JR.call(l_hashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+        end
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        l_node = ModDomHelper.jm_createNameValueNodes(p_document, PaymentData.jstatic_PAYMENT(), l_hashMap)
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_view(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    nil
+  end
+end
+
 

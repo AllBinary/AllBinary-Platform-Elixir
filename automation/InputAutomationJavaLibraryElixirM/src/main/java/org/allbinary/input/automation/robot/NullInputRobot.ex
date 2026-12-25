@@ -1,114 +1,242 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.robot
-% import java.awt
-% import java.awt.image.BufferedImage
-% import javax.help.HelpSet
-% import org.allbinary.input.automation.AbstractInputRobot
-% import org.allbinary.input.automation.PointFactory
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot
 
--module('NullInputRobot').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements InputRobotInterface
+defmodule NullInputRobot do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbstractInputRobot', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbstractInputRobot
+  def jinterfaces(), do: [InputRobotInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'LIBRARY_NAME'}, "null"),
-    put({?MODULE, 'NAME'}, "NULL"),
-    ok.
+  def jparam_type(:jm_keyPress), do: J.Integer
+  def jparam_type(:jm_keyRelease), do: J.Integer
+  def jparam_type(:jm_mousePress), do: J.Integer
+  def jparam_type(:jm_mouseRelease), do: J.Integer
+  def jparam_type(:jm_createScreenCapture), do: J.Rectangle
+  def jparam_type(:jm_delay), do: J.Integer
+  def jparam_type(:jm_mouseWheel), do: J.Integer
+  def jparam_type(:jm_setAutoDelay), do: J.Integer
+  def jparam_type(:jm_mouseMove), do: J.Point
+  def jparam_type(:jm_mouseMoveToTarget), do: J.Rectangle
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+def jstatic_LIBRARY_NAME(), do: "null"
+  def jstatic_set_LIBRARY_NAME(value), do: JR.static_put(__MODULE__, :LIBRARY_NAME, value)
+def jstatic_NAME(), do: "NULL"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-        'AbstractInputRobot':'$init'(This, undefined),
-        init_fields(This).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbstractInputRobot.jinit(this, nil)
+        NullInputRobot.jinitfields(this)
+    end)
+  end
 
-getName(This) ->
-        get({'NullInputRobot', 'NAME'}).
 
-getHelpSet(This) ->
-        undefined.
+  def jm_getName(this) do
+    _ = this
+    NullInputRobot.jstatic_NAME()
+  end
 
-getMousePoint(This) ->
-        'PointFactory':getInstance(0, 0).
 
-keyPress(This, Keycode) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["KeyCode: ", Keycode]), This, "keyPress").
+  def jm_getHelpSet(this) do
+    _ = this
+    nil
+  end
 
-keyRelease(This, Keycode) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["KeyCode: ", Keycode]), This, "keyRelease").
 
-mouseMove(This, X, Y) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["X: ", X]), " Y: "]), Y]), This, "mouseMove").
+  def jm_getMousePoint(this) do
+    _ = this
+    PointFactory.jm_getInstance(0, 0)
+  end
 
-mousePress(This, Buttons) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Buttons: ", Buttons]), This, "mousePress").
 
-mouseRelease(This, Buttons) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Buttons: ", Buttons]), This, "mouseRelease").
+  def jm_keyPress(this, p_keycode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["KeyCode: " <> JR.str(p_keycode), this, "keyPress"])
+    end)
+  end
 
-createScreenCapture(This, ScreenRect) ->
-        undefined.
 
-delay(This, Ms) ->
-        ok.
+  def jm_keyRelease(this, p_keycode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["KeyCode: " <> JR.str(p_keycode), this, "keyRelease"])
+    end)
+  end
 
-getAutoDelay(This) ->
-        (-1).
 
-getPixelColor(This, X, Y) ->
-        undefined.
+  def jm_mouseMove(this, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["X: " <> JR.str(p_x) <> " Y: " <> JR.str(p_y), this, "mouseMove"])
+    end)
+  end
 
-isAutoWaitForIdle(This) ->
-        false.
 
-mouseWheel(This, WheelAmt) ->
-        ok.
+  def jm_mousePress(this, p_buttons) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Buttons: " <> JR.str(p_buttons), this, "mousePress"])
+    end)
+  end
 
-setAutoDelay(This, Ms) ->
-        ok.
 
-setAutoWaitForIdle(This, IsOn) when is_boolean(IsOn) ->
-        ok.
+  def jm_mouseRelease(this, p_buttons) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Buttons: " <> JR.str(p_buttons), this, "mouseRelease"])
+    end)
+  end
 
-toString(This) ->
-        "DirectXWindowsInputRobot".
 
-waitForIdle(This) ->
-        ok.
+  def jm_createScreenCapture(this, p_screenRect) do
+    _ = this
+    nil
+  end
 
-mouseMove(This, Point) ->
-        'AbstractInputRobot':mouseMove(This, Point).
 
-% throws Exception
-mouseMoveToTarget(This, Rectangle) ->
-        'AbstractInputRobot':mouseMoveToTarget(This, Rectangle).
+  def jm_delay(this, p_ms) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-% throws Exception
-mouseMoveToTarget(This, Rectangle, X, Y) ->
-        'AbstractInputRobot':mouseMoveToTarget(This, Rectangle, X, Y).
+
+  def jm_getAutoDelay(this) do
+    _ = this
+    -1
+  end
+
+
+  def jm_getPixelColor(this, p_x, p_y) do
+    _ = this
+    nil
+  end
+
+
+  def jm_isAutoWaitForIdle(this) do
+    _ = this
+    false
+  end
+
+
+  def jm_mouseWheel(this, p_wheelAmt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_setAutoDelay(this, p_ms) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_setAutoWaitForIdle(this, p_isOn) when is_boolean(p_isOn) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setAutoWaitForIdle(this, a1), do: JR.scall(AbstractInputRobot, :jm_setAutoWaitForIdle, [this, a1])
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "DirectXWindowsInputRobot"})
+    end)
+  end
+
+
+  def jm_waitForIdle(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseMove(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbstractInputRobot, :jm_mouseMove, [this, p_point])
+    end)
+  end
+
+
+  def jm_mouseMoveToTarget(this, p_rectangle) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbstractInputRobot, :jm_mouseMoveToTarget, [this, p_rectangle])
+    end)
+  end
+
+
+  def jm_mouseMoveToTarget(this, p_rectangle, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbstractInputRobot, :jm_mouseMoveToTarget, [this, p_rectangle, p_x, p_y])
+    end)
+  end
+end
+
 

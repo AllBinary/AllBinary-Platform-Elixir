@@ -16,6 +16,7 @@
 defmodule CustomTextBox do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GameCommandCanvas
   def jinterfaces(), do: [RawKeyEventListener]
   def jstatic_method?(_, _), do: false
@@ -36,7 +37,7 @@ defmodule CustomTextBox do
     _ = f
     _ = this
         
-        JR.put(this, :inputFactory, InputFactory.jm_getInstance())
+        JR.rput(this, :inputFactory, InputFactory.jm_getInstance())
     nil
   end
 
@@ -56,7 +57,7 @@ defmodule CustomTextBox do
         l_stringUtil = StringUtil.jm_getInstance()
         l_textFieldItem = ABTextFieldItem.jnew(this, TextItemVisitor.jnew(), JR.get(l_stringUtil, :EMPTY_STRING), JR.get(l_stringUtil, :EMPTY_STRING), p_maxSize, 0, JR.get(l_stringUtil, :EMPTY_STRING), p_font, p_backgroundBasicColor, p_foregroundBasicColor)
         JR.call(l_textFieldItem, :jm_setString, [p_text])
-        JR.put(this, :textFieldItem, l_textFieldItem)
+        JR.rput(this, :textFieldItem, l_textFieldItem)
         JR.call(this, :jm_setTitle, [p_label])
     end)
   end
@@ -131,9 +132,14 @@ defmodule CustomTextBox do
                 JR.call(JR.get(this, :textFieldItem), :jm_keyPressed, [p_keyCode])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -162,7 +168,7 @@ defmodule CustomTextBox do
         if !J2MEUtil.jm_isJ2ME() do
             JR.call(p_graphics, :jm_drawString, [JR.call(this, :jm_getTitle, []), 8, 1, 0])
         end
-        JR.call(this, :jm_paintXY, [p_graphics, 8, JR.add(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_getHeight, []), 2)])
+        JR.call(this, :jm_paintXY, [p_graphics, 8, JR.int32(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_getHeight, []) + 2)])
         JR.scall(GameCommandCanvas, :jm_paint, [this, p_graphics])
     end)
   end

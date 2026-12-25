@@ -1,46 +1,66 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package taghelpers
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import admin.taghelpers.HelperFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package taghelpers
 
--module('InventoryHelperFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InventoryHelperFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "taghelpers.InventoryHelper"),
-    put({?MODULE, 'FACTORYNAME'}, "taghelpers.InventoryHelperFactory"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_CLASSNAME(), do: "taghelpers.InventoryHelper"
+  def jstatic_set_CLASSNAME(value), do: JR.static_put(__MODULE__, :CLASSNAME, value)
+def jstatic_FACTORYNAME(), do: "taghelpers.InventoryHelperFactory"
+  def jstatic_set_FACTORYNAME(value), do: JR.static_put(__MODULE__, :FACTORYNAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws LicensingException
-getInstance(HashMap, PageContext) ->
-        'HelperFactory':getInstance(get({'InventoryHelperFactory', 'FACTORYNAME'}), get({'InventoryHelperFactory', 'CLASSNAME'}), HashMap, PageContext).
+
+  def jm_getInstance(p_hashMap, p_pageContext) do
+    HelperFactory.jm_getInstance(InventoryHelperFactory.jstatic_FACTORYNAME(), InventoryHelperFactory.jstatic_CLASSNAME(), p_hashMap, p_pageContext)
+  end
+end
+
 

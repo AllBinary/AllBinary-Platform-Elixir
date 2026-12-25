@@ -16,6 +16,7 @@
 defmodule OnlyTouchButtonRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MotionRecognizer
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule OnlyTouchButtonRecognizer do
       _ = f
       MotionRecognizer.jinit(this)
       jinitfields(this)
-        JR.put(this, :touchButtonRecognizer, TouchButtonRecognizer.jnew())
+        JR.rput(this, :touchButtonRecognizer, TouchButtonRecognizer.jnew())
     end)
   end
 

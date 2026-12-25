@@ -1,103 +1,187 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.lang.reflect.Method
-% import java.util.HashMap
-% import javax.servlet.jsp.JspTagException
-% import admin.taghelpers.StoreFrontHelperFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.CustomTagSupport
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('StoreFrontTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule StoreFrontTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CustomTagSupport', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CustomTagSupport
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, command}, undefined),
-    put({This, storeName}, undefined),
-    put({This, propertiesHashMap}, undefined),
-    ok.
+  def jparam_type(:jm_setCommand), do: String
+  def jparam_type(:jm_setStoreName), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :command, nil)
+    JR.put(this, :storeName, nil)
+    JR.put(this, :propertiesHashMap, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'CustomTagSupport':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
 
-setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws LicensingException
-getCurrentLocation(This) ->
-        try
-            AnyType = (fun(Target_N66200) -> (get({Target_N66200, '$class'})):getInstance(Target_N66200, get({This, propertiesHashMap}), get({This, pageContext})) end)('StoreFrontHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "getCurrentLocation", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      CustomTagSupport.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws LicensingException
-getCurrentHomeLocation(This) ->
-        try
-            AnyType = (fun(Target_N66814) -> (get({Target_N66814, '$class'})):getInstance(Target_N66814, get({This, propertiesHashMap}), get({This, pageContext})) end)('StoreFrontHelperFactory':new()),
-            Method = (get({get({AnyType, '$class'}), '$class'})):getMethod(get({AnyType, '$class'}), "getCurrentHomeLocation", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-            case (get({This, command}) =/= undefined) of
-                true ->
-                put({This, propertiesHashMap}, (fun(Target_N67462) -> (get({Target_N67462, '$class'})):createHashMap(Target_N67462) end)('StdUtil':getInstance())),
-                (get({get({This, propertiesHashMap}), '$class'})):put(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-                case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'GETCURRENTLOCATION'})) =:= 0) of
-                    true ->
-                    (fun(Target_N67755) -> (get({Target_N67755, '$class'})):print(Target_N67755, (get({This, '$class'})):getCurrentLocation(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                    false ->
-                    case ((get({get({This, command}), '$class'})):compareTo(get({This, command}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'GETCURRENTHOMELOCATION'})) =:= 0) of
-                    true ->
-                    (fun(Target_N67705) -> (get({Target_N67705, '$class'})):print(Target_N67705, (get({This, '$class'})):getCurrentHomeLocation(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                    false -> ok
+  def jm_setCommand(this, p_command) when (is_binary(p_command) or is_nil(p_command)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :command, p_command)
+    end)
+  end
+
+  def jm_setCommand(this, a1), do: JR.scall(CustomTagSupport, :jm_setCommand, [this, a1])
+
+
+  def jm_setStoreName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :storeName, p_value)
+    end)
+  end
+
+  def jm_setStoreName(this, a1), do: JR.scall(CustomTagSupport, :jm_setStoreName, [this, a1])
+
+
+  def jm_getCurrentLocation(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(StoreFrontHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_method = JR.call(JR.class_name(l_anyType), :jm_getMethod, ["getCurrentLocation", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to retrieve current location"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getCurrentLocation()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
                 end
-                end;
-                false -> ok
-            end,
-            get({'StoreFrontTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'StoreFrontTag', 'SKIP_BODY'})
-        end.
+        end
+    end)
+  end
+
+
+  def jm_getCurrentHomeLocation(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(StoreFrontHelperFactory.jnew(), :jm_getInstance, [JR.get(this, :propertiesHashMap), JR.get(this, :pageContext)])
+            l_method = JR.call(JR.class_name(l_anyType), :jm_getMethod, ["getCurrentHomeLocation", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to retrieve current home location"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getCurrentHomeLocation()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.get(this, :command) != nil) do
+                JR.rput(this, :propertiesHashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+                JR.call(JR.get(this, :propertiesHashMap), :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), JR.get(this, :storeName)])
+                if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_GETCURRENTLOCATION()]) == 0) do
+                    JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [__MODULE__.jm_getCurrentLocation(this)])
+                else
+                    if (JR.call(JR.get(this, :command), :jm_compareTo, [GLOBALS2.jstatic_GETCURRENTHOMELOCATION()]) == 0) do
+                    JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [__MODULE__.jm_getCurrentHomeLocation(this)])
+                end
+                end
+            end
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, CustomTagSupport.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

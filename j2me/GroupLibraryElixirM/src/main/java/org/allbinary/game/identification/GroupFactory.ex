@@ -16,6 +16,7 @@
 defmodule GroupFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule GroupFactory do
   def jparam_type(:jm_getNextGroupByName), do: String
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GroupFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,9 +50,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :NULL_GROUP_ARRAY, JR.anew(0, nil))
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :NULL_GROUP_ARRAY, JR.anew(0, nil))
+        JR.rput(this, :list, BasicArrayListD.jnew())
         JR.put(this, :index, 0)
     nil
   end
@@ -59,6 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     GroupFactory.jstatic_instance()
   end
 
@@ -68,7 +80,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
       _ = this
       _ = nil
         l_group = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.get(this, :index))
-        JR.postinc(this, :index, 1)
+        JR.postinc(this, :index, 1, :int32)
         throw({:jreturn, l_group})
     end)
   end
@@ -106,7 +118,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GroupFact
                 JR.lset(f, :name, JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_TEAM]), :jm_appendint, [JR.lget(f, :size)]), :jm_toString, []))
             end
             JR.call(JR.get(this, :list), :jm_add, [GameGroup.jnew(JR.lget(f, :name), JR.int16((JR.int32(JR.lget(f, :size) + 3))))])
-            JR.lpostinc(f, :size, 1)
+            JR.lpostinc(f, :size, 1, :int32)
         end)
     end)
   end

@@ -1,45 +1,72 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.configuration
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.configuration
 
--module('BlankModuleConfigurationJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BlankModuleConfigurationJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, jLabel1}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :jLabel1, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-initComponents(This) ->
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "No Configuration Available"),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N65863) -> (get({Target_N65863, '$class'})):addGroup(Target_N65863, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N65971) -> (get({Target_N65971, '$class'})):addGap(Target_N65971, 225, 225, 225) end)((fun(Target_N65978) -> (get({Target_N65978, '$class'})):addComponent(Target_N65978, get({This, jLabel1})) end)((fun(Target_N65985) -> (get({Target_N65985, '$class'})):addContainerGap(Target_N65985, 231, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66085) -> (get({Target_N66085, '$class'})):addGroup(Target_N66085, (fun(Target_N66153) -> (get({Target_N66153, '$class'})):addContainerGap(Target_N66153, 362, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N66160) -> (get({Target_N66160, '$class'})):addComponent(Target_N66160, get({This, jLabel1})) end)((fun(Target_N66167) -> (get({Target_N66167, '$class'})):addContainerGap(Target_N66167) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["No Configuration Available"])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addContainerGap, [231, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addGap, [225, 225, 225])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addContainerGap, [362, J.Short.jstatic_MAX_VALUE()])])])
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule BasicTouchInputFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule BasicTouchInputFactory do
   def jparam_type(:jm_updateAll), do: InputToGameKeyMapping
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,20 +61,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :SPECIAL_BUTTON_SIX, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 30), "Button 6"))
-        JR.put(this, :SPECIAL_BUTTON_FIVE, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 31), "Button 5"))
-        JR.put(this, :SPECIAL_BUTTON_FOUR, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 32), "Button 4"))
-        JR.put(this, :SPECIAL_BUTTON_THREE, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 33), "Button 3"))
-        JR.put(this, :SPECIAL_BUTTON_TWO, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 34), "Button 2"))
-        JR.put(this, :SPECIAL_BUTTON_ONE, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 35), "Button 1"))
-        JR.put(this, :UP, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 36), "Up Button"))
-        JR.put(this, :LEFT, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 37), "Left Button"))
-        JR.put(this, :RIGHT, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 38), "Right Button"))
-        JR.put(this, :DOWN, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 39), "Down Button"))
-        JR.put(this, :NONE, TouchButtonInput.jnew((JR.get(InputFactory.jm_getInstance(), :MAX) - 40), "No Button"))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :SPECIAL_BUTTON_SIX, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 30), "Button 6"))
+        JR.rput(this, :SPECIAL_BUTTON_FIVE, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 31), "Button 5"))
+        JR.rput(this, :SPECIAL_BUTTON_FOUR, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 32), "Button 4"))
+        JR.rput(this, :SPECIAL_BUTTON_THREE, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 33), "Button 3"))
+        JR.rput(this, :SPECIAL_BUTTON_TWO, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 34), "Button 2"))
+        JR.rput(this, :SPECIAL_BUTTON_ONE, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 35), "Button 1"))
+        JR.rput(this, :UP, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 36), "Up Button"))
+        JR.rput(this, :LEFT, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 37), "Left Button"))
+        JR.rput(this, :RIGHT, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 38), "Right Button"))
+        JR.rput(this, :DOWN, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 39), "Down Button"))
+        JR.rput(this, :NONE, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 40), "No Button"))
         JR.put(this, :initialized, false)
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 
@@ -81,6 +92,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (BasicTouchInputFactory.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             BasicTouchInputFactory.jstatic_set_instance(BasicTouchInputFactory.jnew())
@@ -126,14 +138,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = this
       _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)]), :jm_appendint, [JR.call(p_list, :jm_size, [])]), :jm_toString, []), this, "updateAll"])
-        (jloop_n67805 = fn jloop_n67805, l_index ->
+        (jloop_n71193 = fn jloop_n71193, l_index ->
           if (l_index >= 0) do
             l_touchButtonInput = JR.call(p_list, :jm_get, [l_index])
             JR.call(l_touchButtonInput, :jm_update, [p_inputToGameKeyMapping])
-            jloop_n67805.(jloop_n67805, JR.int32(l_index - 1))
+            jloop_n71193.(jloop_n71193, JR.int32(l_index - 1))
           end
         end
-        jloop_n67805.(jloop_n67805, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
+        jloop_n71193.(jloop_n71193, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 

@@ -1,62 +1,87 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package tags.admin.payment.gateways
-% import javax.servlet.jsp.JspTagException
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import tags.StoreValidationTransformTag
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags.admin.payment.gateways
 
--module('ViewUnusedTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ViewUnusedTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('StoreValidationTransformTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: StoreValidationTransformTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'StoreValidationTransformTag':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                true ->
-                case ((fun(Target_N65742) -> (get({Target_N65742, '$class'})):compareTo(Target_N65742, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):setName(This, "Validation User View"),
-                    (get({This, '$class'})):setObjectFile(This, "views.admin.payment.gateways.SelectNewValidationView");
-                    false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
-                end,
-                throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
-                false -> ok
-            end,
-            erlang:error({'Exception', "Command Null"})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'ViewUnusedTag', 'SKIP_BODY'})
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      StoreValidationTransformTag.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.call(this, :jm_getCommand, []) != nil) do
+                if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_VIEW()]) == 0) do
+                    JR.call(this, :jm_setName, ["Validation User View"])
+                    JR.call(this, :jm_setObjectFile, ["views.admin.payment.gateways.SelectNewValidationView"])
+                else
+                    throw({:jexception, JR.exception("Exception", "No Such View Command: " <> JR.str(JR.call(this, :jm_getCommand, [])))})
+                end
+                throw({:jreturn, JR.scall(StoreValidationTransformTag, :jm_doStartTag, [this])})
+            end
+            throw({:jexception, JR.exception("Exception", "Command Null")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, StoreValidationTransformTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

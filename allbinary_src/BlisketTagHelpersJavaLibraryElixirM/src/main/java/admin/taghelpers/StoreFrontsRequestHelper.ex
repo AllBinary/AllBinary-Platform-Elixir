@@ -1,190 +1,246 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFront
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.installer.Portion
-% import org.allbinary.data.tables.context.module.storefronts.StoreFrontsEntityFactory
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData
-% import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler
-% import org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.info.AdminEmailInfo
-% import org.allbinary.logic.communication.smtp.info.BasicEmailInfo
-% import org.allbinary.logic.communication.smtp.info.EmailInfo
-% import org.allbinary.logic.communication.smtp.info.StoreEmailInfo
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('StoreFrontsRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule StoreFrontsRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ModifyTable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ModifyTable
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, pageContext}, undefined),
-    put({This, request}, undefined),
-    put({This, weblisketSession}, undefined),
-    put({This, storeName}, undefined),
-    put({This, modifyingStoreFrontInterface}, undefined),
-    put({This, portion}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :pageContext, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :weblisketSession, nil)
+    JR.put(this, :storeName, nil)
+    JR.put(this, :modifyingStoreFrontInterface, nil)
+    JR.put(this, :portion, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'ModifyTable':'$init'(This),
-    init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
-        put({This, portion}, 'Portion':new(HashMap)),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-getFormData(This) ->
-        put({This, storeName}, (get({get({This, weblisketSession}), '$class'})):getStoreName(get({This, weblisketSession}))),
-        put({This, modifyingStoreFrontInterface}, 'StoreFront':new(get({This, request}))).
 
-update(This) ->
-        try
-            Success = "Updated Successfully",
-            HashMapData = (get({get({This, modifyingStoreFrontInterface}), '$class'})):toHashMap(get({This, modifyingStoreFrontInterface})),
-            (fun(Target_N67182) -> (get({Target_N67182, '$class'})):update(Target_N67182, HashMapData) end)((fun(Target_N67189) -> (get({Target_N67189, '$class'})):getStoreFrontsEntityInstance(Target_N67189) end)('StoreFrontsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to update storefronts table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-% throws Exception
-sendStoreCreatedEmails(This) ->
-        StoreManagerEmailSubject = lists:concat(["Store Manager Nofification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
-        AdminEmailSubject = lists:concat(["Admin Notification For Store: ", (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))]),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Store Created: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\n\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Click here for the Admin Interface:\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getCurrentHomeHostName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/admin/login.jsp\n\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Goto Your Store:\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getCurrentHomeHostName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, modifyingStoreFrontInterface}), '$class'})):getName(get({This, modifyingStoreFrontInterface}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "/index.jsp"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\n\n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "UserName: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, weblisketSession}), '$class'})):getUserName(get({This, weblisketSession}))),
-        AdminEmailTextBody = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        AdminBasicEmailInfo = 'AdminEmailInfo':new(AdminEmailSubject, AdminEmailTextBody),
-        StoreAdminBasicEmailInfo = 'StoreEmailInfo':new(get({This, modifyingStoreFrontInterface}), StoreManagerEmailSubject, AdminEmailTextBody),
-        StoreAdminEmailInfo = 'EmailInfo':new(StoreAdminBasicEmailInfo),
-        AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-        AdminUserEmailEventHandler = (fun(Target_N68674) -> (get({Target_N68674, '$class'})):getInstance(Target_N68674, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'STORECREATED'})) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-        StoreAdminUserEmailEventHandler = (fun(Target_N68759) -> (get({Target_N68759, '$class'})):getInstance(Target_N68759, get({'UserEmailEventNameData', 'STORECREATED'}), get({This, abeClientInformation}), get({This, modifyingStoreFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
-        (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get({'UserEmailEventNameData', 'STORECREATED'}), StoreAdminEmailInfo),
-        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get({'UserEmailEventNameData', 'STORECREATED'}), AdminEmailInfo).
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ModifyTable.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :pageContext, p_pageContext)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        JR.rput(this, :weblisketSession, WeblisketSession.jnew(p_hashMap, p_pageContext))
+        JR.rput(this, :portion, Portion.jnew(p_hashMap))
+        __MODULE__.jm_getFormData(this)
+    end)
+  end
 
-install(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Intall StoreFront Successfully: "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69064) -> (get({Target_N69064, '$class'})):intValue(Target_N69064) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, " of "),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((fun(Target_N69141) -> (get({Target_N69141, '$class'})):intValue(Target_N69141) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion}))))),
-            Success = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            (get({get({This, modifyingStoreFrontInterface}), '$class'})):install(get({This, modifyingStoreFrontInterface}), (fun(Target_N69237) -> (get({Target_N69237, '$class'})):intValue(Target_N69237) end)((get({get({This, portion}), '$class'})):getCurrent(get({This, portion}))), (fun(Target_N69264) -> (get({Target_N69264, '$class'})):intValue(Target_N69264) end)((get({get({This, portion}), '$class'})):getTotal(get({This, portion})))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "install()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to Install storefront",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "install()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-insert(This) ->
-        try
-            Success = "Added Successfully",
-            Values = (get({get({This, modifyingStoreFrontInterface}), '$class'})):toVector(get({This, modifyingStoreFrontInterface})),
-            (fun(Target_N69954) -> (get({Target_N69954, '$class'})):insert(Target_N69954, Values) end)((fun(Target_N69961) -> (get({Target_N69961, '$class'})):getStoreFrontsEntityInstance(Target_N69961) end)('StoreFrontsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to add storefront",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :storeName, JR.call(JR.get(this, :weblisketSession), :jm_getStoreName, []))
+        JR.rput(this, :modifyingStoreFrontInterface, StoreFront.jnew(JR.get(this, :request)))
+    end)
+  end
 
-delete(This) ->
-        try
-            Success = "Delete Successfully",
-            (fun(Target_N70612) -> (get({Target_N70612, '$class'})):delete(Target_N70612, get({This, storeName})) end)((fun(Target_N70619) -> (get({Target_N70619, '$class'})):getStoreFrontsEntityInstance(Target_N70619) end)('StoreFrontsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to delete storefronts table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
-                false -> ok
-            end,
-            Error
-        end.
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Updated Successfully"
+            l_hashMapData = JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_toHashMap, [])
+            JR.call(JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, []), :jm_update, [l_hashMapData])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "update()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to update storefronts table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "update()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_sendStoreCreatedEmails(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_storeManagerEmailSubject = "Store Manager Nofification For Store: " <> JR.str(JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_getName, []))
+        l_adminEmailSubject = "Admin Notification For Store: " <> JR.str(JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_getName, []))
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Store Created: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, ["\n\n"])
+        JR.call(l_stringBuffer, :jm_append, ["Click here for the Admin Interface:\n"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_getCurrentHomeHostName, [])])
+        JR.call(l_stringBuffer, :jm_append, ["/admin/login.jsp\n\n"])
+        JR.call(l_stringBuffer, :jm_append, ["Goto Your Store:\n"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_getCurrentHomeHostName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, ["/index.jsp"])
+        JR.call(l_stringBuffer, :jm_append, ["\n\n"])
+        JR.call(l_stringBuffer, :jm_append, ["UserName: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :weblisketSession), :jm_getUserName, [])])
+        l_adminEmailTextBody = JR.call(l_stringBuffer, :jm_toString, [])
+        l_adminBasicEmailInfo = AdminEmailInfo.jnew(l_adminEmailSubject, l_adminEmailTextBody)
+        l_storeAdminBasicEmailInfo = StoreEmailInfo.jnew(JR.get(this, :modifyingStoreFrontInterface), l_storeManagerEmailSubject, l_adminEmailTextBody)
+        l_storeAdminEmailInfo = EmailInfo.jnew(l_storeAdminBasicEmailInfo)
+        l_adminEmailInfo = EmailInfo.jnew(l_adminBasicEmailInfo)
+        l_adminUserEmailEventHandler = JR.call(AdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), UserEmailEventNameData.jstatic_STORECREATED()])
+        l_storeAdminUserEmailEventHandler = JR.call(StoreAdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [UserEmailEventNameData.jstatic_STORECREATED(), JR.get(this, :abeClientInformation), JR.get(this, :modifyingStoreFrontInterface)])
+        JR.call(l_storeAdminUserEmailEventHandler, :jm_receiveEmailInfo, [UserEmailEventNameData.jstatic_STORECREATED(), l_storeAdminEmailInfo])
+        JR.call(l_adminUserEmailEventHandler, :jm_receiveEmailInfo, [UserEmailEventNameData.jstatic_STORECREATED(), l_adminEmailInfo])
+    end)
+  end
+
+
+  def jm_install(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Intall StoreFront Successfully: "])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.call(JR.get(this, :portion), :jm_getCurrent, []), :jm_intValue, [])])
+            JR.call(l_stringBuffer, :jm_append, [" of "])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.call(JR.get(this, :portion), :jm_getTotal, []), :jm_intValue, [])])
+            l_success = JR.call(l_stringBuffer, :jm_toString, [])
+            JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_install, [JR.call(JR.call(JR.get(this, :portion), :jm_getCurrent, []), :jm_intValue, []), JR.call(JR.call(JR.get(this, :portion), :jm_getTotal, []), :jm_intValue, [])])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "install()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to Install storefront"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "install()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_insert(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Added Successfully"
+            l_values = JR.call(JR.get(this, :modifyingStoreFrontInterface), :jm_toVector, [])
+            JR.call(JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, []), :jm_insert, [l_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "insert()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to add storefront"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "insert()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Delete Successfully"
+            JR.call(JR.call(StoreFrontsEntityFactory.jm_getInstance(), :jm_getStoreFrontsEntityInstance, []), :jm_delete, [JR.get(this, :storeName)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "delete()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to delete storefronts table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

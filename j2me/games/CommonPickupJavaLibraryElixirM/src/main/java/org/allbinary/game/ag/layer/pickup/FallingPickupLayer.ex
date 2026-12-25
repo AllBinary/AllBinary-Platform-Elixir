@@ -16,6 +16,7 @@
 defmodule FallingPickupLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PickupLayer
   def jinterfaces(), do: [TickableInterface]
   def jstatic_method?(_, _), do: false
@@ -23,7 +24,7 @@ defmodule FallingPickupLayer do
   def jparam_type(:jm_processTick), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
-def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "FallingPickupLayer" end)
+def jstatic_NAME(), do: "FallingPickupLayer"
   def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
 
   def jdefaults(this) do

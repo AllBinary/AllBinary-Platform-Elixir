@@ -1,40 +1,64 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.request
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
--module('RequestData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RequestData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'REQUEST'}, "REQUESTDATA_REQUEST"),
-    put({?MODULE, 'PARAMETER'}, "REQUESTDATA_PARAMETER"),
-    put({?MODULE, 'VIEWS'}, "REQUESTDATA_VIEWS"),
-    put({?MODULE, 'VISITORS'}, "REQUESTDATA_VISITORS"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_REQUEST(), do: "REQUESTDATA_REQUEST"
+  def jstatic_set_REQUEST(value), do: JR.static_put(__MODULE__, :REQUEST, value)
+def jstatic_PARAMETER(), do: "REQUESTDATA_PARAMETER"
+  def jstatic_set_PARAMETER(value), do: JR.static_put(__MODULE__, :PARAMETER, value)
+def jstatic_VIEWS(), do: "REQUESTDATA_VIEWS"
+  def jstatic_set_VIEWS(value), do: JR.static_put(__MODULE__, :VIEWS, value)
+def jstatic_VISITORS(), do: "REQUESTDATA_VISITORS"
+  def jstatic_set_VISITORS(value), do: JR.static_put(__MODULE__, :VISITORS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+end
+
 

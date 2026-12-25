@@ -16,14 +16,25 @@
 defmodule ComponentFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ComponentFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ComponentFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -47,19 +58,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Component
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :VGA, Component.jnew("VGA"))
-        JR.put(this, :IDE, Component.jnew("IDE"))
-        JR.put(this, :SCSI, Component.jnew("SCSI"))
-        JR.put(this, :BRIDGE, Component.jnew("bridge"))
-        JR.put(this, :ETHERNET, Component.jnew("Ethernet"))
-        JR.put(this, :USB, Component.jnew("USB"))
-        JR.put(this, :MULTIMEDIA, Component.jnew("Multimedia"))
-        JR.put(this, :PCI, Component.jnew("PCI"))
-        JR.put(this, :RAID, Component.jnew("RAID"))
-        JR.put(this, :SMBUS, Component.jnew("SMBus"))
-        JR.put(this, :PIC, Component.jnew("PIC"))
-        JR.put(this, :Class, Component.jnew("Class"))
-        JR.put(this, :UNKNOWN, Component.jnew(JR.get(CommonStrings.jm_getInstance(), :UNKNOWN)))
+        JR.rput(this, :VGA, Component.jnew("VGA"))
+        JR.rput(this, :IDE, Component.jnew("IDE"))
+        JR.rput(this, :SCSI, Component.jnew("SCSI"))
+        JR.rput(this, :BRIDGE, Component.jnew("bridge"))
+        JR.rput(this, :ETHERNET, Component.jnew("Ethernet"))
+        JR.rput(this, :USB, Component.jnew("USB"))
+        JR.rput(this, :MULTIMEDIA, Component.jnew("Multimedia"))
+        JR.rput(this, :PCI, Component.jnew("PCI"))
+        JR.rput(this, :RAID, Component.jnew("RAID"))
+        JR.rput(this, :SMBUS, Component.jnew("SMBus"))
+        JR.rput(this, :PIC, Component.jnew("PIC"))
+        JR.rput(this, :Class, Component.jnew("Class"))
+        JR.rput(this, :UNKNOWN, Component.jnew(JR.get(CommonStrings.jm_getInstance(), :UNKNOWN)))
     nil
   end
 
@@ -76,6 +87,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Component
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     ComponentFactory.jstatic_instance()
   end
 end

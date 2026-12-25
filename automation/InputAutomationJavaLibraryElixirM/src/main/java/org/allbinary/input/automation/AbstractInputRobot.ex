@@ -1,60 +1,117 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation
-% import java.awt
-% import javax.help.HelpSet
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation
 
--module('AbstractInputRobot').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbstractInputRobot do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, helpSet}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_mouseMove), do: J.Point
+  def jparam_type(:jm_mouseMoveToTarget), do: J.Rectangle
+  def jparam_type(:jm_setHelpSet), do: HelpSet
+  def jparam_type(_), do: nil
 
 
-new(HelpSet) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HelpSet),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :helpSet, nil)
+    nil
+  end
 
-'$init'(This, HelpSet) ->
-    init_fields(This),
-        (get({This, '$class'})):setHelpSet(This, HelpSet).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-getHelpSet(This) ->
-        get({This, helpSet}).
 
-mouseMove(This, Point) ->
-        (get({This, '$class'})):mouseMove(This, get({Point, x}), get({Point, y})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), This, "moveMouse").
+  def jnew(p_helpSet) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_helpSet)
+    this
+  end
 
-% throws Exception
-mouseMoveToTarget(This, Rectangle, X, Y) ->
-        Point = 'PointHelper':getCenterPoint(Rectangle),
-        (get({This, '$class'})):mouseMove(This, (get({Point, x}) + X), (get({Point, y}) + Y)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["Moved Mouse To: x: ", get({Point, x})]), " y: "]), get({Point, y})]), " in the middle of: "]), Rectangle]), This, "moveMouseToTarget").
+  def jinit(this, p_helpSet) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_setHelpSet(this, p_helpSet)
+    end)
+  end
 
-% throws Exception
-mouseMoveToTarget(This, Rectangle) ->
-        (get({This, '$class'})):mouseMoveToTarget(This, Rectangle, 0, 0).
 
-mouseMove(This, X, Y) ->
-        erlang:error({'RuntimeException'}).
+  def jm_getHelpSet(this) do
+    _ = this
+    JR.get(this, :helpSet)
+  end
 
-setHelpSet(This, HelpSet) ->
-        put({This, helpSet}, HelpSet).
+
+  def jm_mouseMove(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_mouseMove, [JR.get(p_point, :x), JR.get(p_point, :y)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Moved Mouse To: x: " <> JR.str(JR.get(p_point, :x)) <> " y: " <> JR.str(JR.get(p_point, :y)), this, "moveMouse"])
+    end)
+  end
+
+
+  def jm_mouseMoveToTarget(this, p_rectangle, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_point = PointHelper.jm_getCenterPoint(p_rectangle)
+        JR.call(this, :jm_mouseMove, [JR.add(JR.get(l_point, :x), p_x), JR.add(JR.get(l_point, :y), p_y)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Moved Mouse To: x: " <> JR.str(JR.get(l_point, :x)) <> " y: " <> JR.str(JR.get(l_point, :y)) <> " in the middle of: " <> JR.str(p_rectangle), this, "moveMouseToTarget"])
+    end)
+  end
+
+
+  def jm_mouseMoveToTarget(this, p_rectangle) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_mouseMoveToTarget, [p_rectangle, 0, 0])
+    end)
+  end
+
+
+  def jm_mouseMove(this, p_x, p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_setHelpSet(this, p_helpSet) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :helpSet, p_helpSet)
+    end)
+  end
+end
+
 

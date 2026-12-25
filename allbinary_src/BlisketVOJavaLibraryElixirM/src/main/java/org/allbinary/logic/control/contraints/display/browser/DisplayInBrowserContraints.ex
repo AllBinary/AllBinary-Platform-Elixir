@@ -1,62 +1,126 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.contraints.display.browser
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.contraints.display.browser
 
--module('DisplayInBrowserContraints').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DisplayInBrowserContraintsInterface
+defmodule DisplayInBrowserContraints do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, frameable}, false),
-    put({This, mountable}, false),
-    put({This, quickFrameable}, false),
-    put({This, mountedLink}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DisplayInBrowserContraintsInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setMountedLink), do: String
+  def jparam_type(_), do: nil
 
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :frameable, false)
+    JR.put(this, :mountable, false)
+    JR.put(this, :quickFrameable, false)
+    JR.put(this, :mountedLink, nil)
+    nil
+  end
 
-'$init'(This, Node) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+    nil
+  end
 
-isMountable(This) ->
-        get({This, mountable}).
 
-setMountable(This, Mountable) when is_boolean(Mountable) ->
-        put({This, mountable}, Mountable).
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-isFrameable(This) ->
-        get({This, frameable}).
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-setFrameable(This, Frameable) when is_boolean(Frameable) ->
-        put({This, frameable}, Frameable).
 
-isQuickFrameable(This) ->
-        get({This, quickFrameable}).
+  def jm_isMountable(this) do
+    _ = this
+    JR.get(this, :mountable)
+  end
 
-setQuickFrameable(This, QuickFrameable) when is_boolean(QuickFrameable) ->
-        put({This, quickFrameable}, QuickFrameable).
 
-getMountedLink(This) ->
-        get({This, mountedLink}).
+  def jm_setMountable(this, p_mountable) when is_boolean(p_mountable) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :mountable, p_mountable)
+    end)
+  end
 
-setMountedLink(This, MountedLink) when (is_list(MountedLink) orelse MountedLink =:= undefined) ->
-        put({This, mountedLink}, MountedLink).
+
+  def jm_isFrameable(this) do
+    _ = this
+    JR.get(this, :frameable)
+  end
+
+
+  def jm_setFrameable(this, p_frameable) when is_boolean(p_frameable) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :frameable, p_frameable)
+    end)
+  end
+
+
+  def jm_isQuickFrameable(this) do
+    _ = this
+    JR.get(this, :quickFrameable)
+  end
+
+
+  def jm_setQuickFrameable(this, p_quickFrameable) when is_boolean(p_quickFrameable) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :quickFrameable, p_quickFrameable)
+    end)
+  end
+
+
+  def jm_getMountedLink(this) do
+    _ = this
+    JR.get(this, :mountedLink)
+  end
+
+
+  def jm_setMountedLink(this, p_mountedLink) when (is_binary(p_mountedLink) or is_nil(p_mountedLink)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mountedLink, p_mountedLink)
+    end)
+  end
+end
+
 

@@ -4,6 +4,7 @@
 defmodule TempExplosionWeaponLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SimpleWeaponLayer
   def jstatic_method?(_, _), do: false
 
@@ -22,8 +23,8 @@ defmodule TempExplosionWeaponLayer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :weaponProperties, WeaponProperties.jnew(-1, -1, 0, 1000, JR.int16(0)))
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
+        JR.rput(this, :weaponProperties, WeaponProperties.jnew(-1, -1, 0, 1000, JR.int16(0)))
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
     nil
   end
 
@@ -51,7 +52,7 @@ defmodule TempExplosionWeaponLayer do
       _ = nil
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
             JR.call(JR.call(this, :jm_getCollidableInferface, []), :jm_collide, [this, this])
-            JR.put(this, :totalDamage, JR.add(JR.call(this, :jm_getInitDamage, []), 1))
+            JR.rput(this, :totalDamage, JR.int32(JR.call(this, :jm_getInitDamage, []) + 1))
         end
         JR.scall(SimpleWeaponLayer, :jm_processTick, [this, p_allBinaryLayerManager])
     end)

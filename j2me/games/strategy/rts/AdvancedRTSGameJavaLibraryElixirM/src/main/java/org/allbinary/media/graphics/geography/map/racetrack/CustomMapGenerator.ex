@@ -16,6 +16,7 @@
 defmodule CustomMapGenerator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CustomMapGeneratorBase
   def jstatic_method?(_, _), do: false
 
@@ -38,7 +39,7 @@ defmodule CustomMapGenerator do
         
         
         
-        JR.put(this, :dropCellPositionHistory, DropCellPositionHistory.jm_getInstance())
+        JR.rput(this, :dropCellPositionHistory, DropCellPositionHistory.jm_getInstance())
     nil
   end
 
@@ -53,15 +54,14 @@ defmodule CustomMapGenerator do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :raceTrackGeographicMap, p_raceTrackGeographicMap)
       CustomMapGeneratorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :raceTrackGeographicMap, JR.lget(f, :raceTrackGeographicMap))
-        JR.put(this, :geographicMapCellTypeFactory, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellTypeFactory, []))
-        JR.lset(f, :mapArray, JR.call(JR.call(JR.lget(f, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getMapArray, []))
-        JR.lset(f, :size2, JR.alength(JR.aget(JR.lget(f, :mapArray), 0)))
-        JR.put(this, :customMapArray, JR.anew_of(JR.alength(JR.lget(f, :mapArray)), fn -> JR.anew(JR.lget(f, :size2), 0) end))
-        if ((JR.alength(JR.lget(f, :mapArray)) != JR.alength(JR.get(this, :customMapArray))) || (JR.alength(JR.aget(JR.lget(f, :mapArray), 0)) != JR.alength(JR.aget(JR.get(this, :customMapArray), 0)))) do
+        JR.rput(this, :raceTrackGeographicMap, p_raceTrackGeographicMap)
+        JR.rput(this, :geographicMapCellTypeFactory, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellTypeFactory, []))
+        l_mapArray = JR.call(JR.call(p_raceTrackGeographicMap, :jm_getRaceTrackData, []), :jm_getMapArray, [])
+        l_size2 = JR.alength(JR.aget(l_mapArray, 0))
+        JR.rput(this, :customMapArray, JR.anew_of(JR.alength(l_mapArray), fn -> JR.anew(l_size2, 0) end))
+        if ((JR.alength(l_mapArray) != JR.alength(JR.get(this, :customMapArray))) || (JR.alength(JR.aget(l_mapArray, 0)) != JR.alength(JR.aget(JR.get(this, :customMapArray), 0)))) do
             throw({:jexception, JR.exception("Exception", "Array Incorrect")})
         end
     end)
@@ -71,17 +71,22 @@ defmodule CustomMapGenerator do
   def jm_copyMapIntoCustomMap(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :mapArray, JR.call(JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getMapArray, []))
-        JR.lset(f, :startIndex2, JR.int32(JR.alength(JR.aget(JR.lget(f, :mapArray), 0)) - 1))
-        JR.lset(f, :index, JR.int32(JR.alength(JR.lget(f, :mapArray)) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :index2, JR.lget(f, :startIndex2))
-            JR.jfor(fn -> (JR.lget(f, :index2) >= 0) end, fn -> JR.lpostinc(f, :index2, -1) end, fn ->
-                JR.aset(JR.aget(JR.get(this, :customMapArray), JR.lget(f, :index)), JR.lget(f, :index2), JR.call(this, :jm_getCustomType, [JR.lget(f, :index2), JR.lget(f, :index), JR.aget(JR.aget(JR.lget(f, :mapArray), JR.lget(f, :index)), JR.lget(f, :index2))]))
-            end)
-        end)
+      _ = nil
+        l_mapArray = JR.call(JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getRaceTrackData, []), :jm_getMapArray, [])
+        l_startIndex2 = JR.int32(JR.alength(JR.aget(l_mapArray, 0)) - 1)
+        (jloop_n77590 = fn jloop_n77590, l_index ->
+          if (l_index >= 0) do
+            (jloop_n77598 = fn jloop_n77598, l_index2 ->
+              if (l_index2 >= 0) do
+                JR.aset(JR.aget(JR.get(this, :customMapArray), l_index), l_index2, JR.call(this, :jm_getCustomType, [l_index2, l_index, JR.aget(JR.aget(l_mapArray, l_index), l_index2)]))
+                jloop_n77598.(jloop_n77598, JR.int32(l_index2 - 1))
+              end
+            end
+            jloop_n77598.(jloop_n77598, l_startIndex2))
+            jloop_n77590.(jloop_n77590, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n77590.(jloop_n77590, JR.int32(JR.alength(l_mapArray) - 1)))
     end)
   end
 
@@ -89,25 +94,21 @@ defmodule CustomMapGenerator do
   def jm_getCustomType(this, p_column, p_row, p_currentType) when is_integer(p_column) and is_integer(p_row) and is_integer(p_currentType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :column, p_column)
-      JR.lset(f, :row, p_row)
-      JR.lset(f, :currentType, p_currentType)
-        JR.lset(f, :emptyType, JR.call(JR.get(this, :geographicMapCellTypeFactory), :jm_getEmptyType, []))
-        JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellPositionFactory, []))
-        JR.lset(f, :cellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.lget(f, :column), JR.lget(f, :row)]))
-        if JR.call(JR.get(this, :dropCellPositionHistory), :jm_isCellPositionWithDrop, [JR.lget(f, :cellPosition)]) do
-            JR.lset(f, :layer, JR.call(JR.get(this, :dropCellPositionHistory), :jm_getLayerInterface, [JR.lget(f, :cellPosition)]))
-            if (JR.lget(f, :layer) == AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER()) do
-                throw({:jreturn, JR.lget(f, :emptyType)})
+      _ = nil
+        l_emptyType = JR.call(JR.get(this, :geographicMapCellTypeFactory), :jm_getEmptyType, [])
+        l_geographicMapCellPositionFactory = JR.call(JR.get(this, :raceTrackGeographicMap), :jm_getGeographicMapCellPositionFactory, [])
+        l_cellPosition = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [p_column, p_row])
+        if JR.call(JR.get(this, :dropCellPositionHistory), :jm_isCellPositionWithDrop, [l_cellPosition]) do
+            l_layer = JR.call(JR.get(this, :dropCellPositionHistory), :jm_getLayerInterface, [l_cellPosition])
+            if (l_layer == AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER()) do
+                throw({:jreturn, l_emptyType})
             end
-            JR.lset(f, :rtsLayer, JR.lget(f, :layer))
-            if !((JR.call(JR.lget(f, :rtsLayer), :jm_getType, []) == WaypointLayer.jm_getStaticType())) do
-                throw({:jreturn, JR.lget(f, :emptyType)})
+            l_rtsLayer = l_layer
+            if !((JR.call(l_rtsLayer, :jm_getType, []) == WaypointLayer.jm_getStaticType())) do
+                throw({:jreturn, l_emptyType})
             end
         end
-        throw({:jreturn, JR.lget(f, :currentType)})
+        throw({:jreturn, p_currentType})
     end)
   end
 
@@ -115,12 +116,8 @@ defmodule CustomMapGenerator do
 
 
   def jm_getCustomMapArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :customMapArray)})
-    end)
+    _ = this
+    JR.get(this, :customMapArray)
   end
 end
 

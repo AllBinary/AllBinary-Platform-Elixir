@@ -16,6 +16,7 @@
 defmodule Init do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [InitInterface]
   def jstatic_method?(_, _), do: false
@@ -33,7 +34,7 @@ defmodule Init do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
     nil
   end
 

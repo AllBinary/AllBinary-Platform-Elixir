@@ -1,54 +1,84 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.store.theme
-% import org.allbinary.logic.control.validate.ValidationInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
 
--module('StoreThemeCategoryValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationInterface
+defmodule StoreThemeCategoryValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('StoreThemeCategoryView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: StoreThemeCategoryView
+  def jinterfaces(), do: [ValidationInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(CategoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, CategoryInterface) ->
-        'StoreThemeCategoryView':'$init'(This, CategoryInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-isValid(This) ->
-        true.
 
-% throws Exception
-toValidationInfoDoc(This) ->
-        undefined.
+  def jnew(p_categoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryInterface)
+    this
+  end
 
-% throws Exception
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jinit(this, p_categoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        StoreThemeCategoryView.jinit(this, p_categoryInterface)
+        StoreThemeCategoryValidationView.jinitfields(this)
+    end)
+  end
 
-% throws Exception
-validationInfo(This) ->
-        "Error".
+
+  def jm_isValid(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "Error"})
+    end)
+  end
+end
+
 

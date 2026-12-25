@@ -1,57 +1,78 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
-% import org.allbinary.input.automation.robot.InputRobotInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('MouseInputAutomationProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MouseInputAutomationProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_process, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-process(MouseActionScriptInputInterface) ->
-        LogUtil = 'LogUtil':getInstance(),
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, (fun(Target_N65883) -> (get({Target_N65883, '$class'})):toString(Target_N65883) end)((fun(Target_N65890) -> (get({Target_N65890, '$class'})):appendint(Target_N65890, trunc((get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface))) end)((fun(Target_N65897) -> (get({Target_N65897, '$class'})):append(Target_N65897, " clicks: ") end)((fun(Target_N65904) -> (get({Target_N65904, '$class'})):append(Target_N65904, (fun(Target_N65940) -> (get({Target_N65940, '$class'})):toString(Target_N65940) end)((get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface))) end)((fun(Target_N65911) -> (get({Target_N65911, '$class'})):append(Target_N65911, "Start - Processing Mouse Input at: ") end)('StringMaker':new()))))), "MouseInputAutomationProcessor", get({CommonStrings, 'PROCESS'})),
-        InputRobotInterface = (get({MouseActionScriptInputInterface, '$class'})):getInputRobotInterface(MouseActionScriptInputInterface),
-        case ((get({(get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface), x}) =/= (-1)) andalso (get({(get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface), y}) =/= (-1))) of
-            true ->
-            (get({InputRobotInterface, '$class'})):mouseMove(InputRobotInterface, (get({MouseActionScriptInputInterface, '$class'})):getPoint(MouseActionScriptInputInterface));
-            false -> ok
-        end,
-        timer:sleep((get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)),
-        case ((get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface) =/= 0) of
-            true ->
-            (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, (get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface)),
-            timer:sleep((get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)),
-            (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, (get({MouseActionScriptInputInterface, '$class'})):getButtonClicks(MouseActionScriptInputInterface));
-            false -> ok
-        end,
-        timer:sleep((get({MouseActionScriptInputInterface, '$class'})):getTime(MouseActionScriptInputInterface)).
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_process(p_mouseActionScriptInputInterface) do
+    JR.method(fn ->
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Start - Processing Mouse Input at: "]), :jm_append, [JR.call(JR.call(p_mouseActionScriptInputInterface, :jm_getPoint, []), :jm_toString, [])]), :jm_append, [" clicks: "]), :jm_appendint, [JR.call(p_mouseActionScriptInputInterface, :jm_getButtonClicks, [])]), :jm_toString, []), "MouseInputAutomationProcessor", JR.get(l_commonStrings, :PROCESS)])
+        l_inputRobotInterface = JR.call(p_mouseActionScriptInputInterface, :jm_getInputRobotInterface, [])
+        if ((JR.get(JR.call(p_mouseActionScriptInputInterface, :jm_getPoint, []), :x) != -1) && (JR.get(JR.call(p_mouseActionScriptInputInterface, :jm_getPoint, []), :y) != -1)) do
+            JR.call(l_inputRobotInterface, :jm_mouseMove, [JR.call(p_mouseActionScriptInputInterface, :jm_getPoint, [])])
+        end
+        J.Thread.jm_sleep(JR.call(p_mouseActionScriptInputInterface, :jm_getTime, []))
+        if (JR.call(p_mouseActionScriptInputInterface, :jm_getButtonClicks, []) != 0) do
+            JR.call(l_inputRobotInterface, :jm_mousePress, [JR.call(p_mouseActionScriptInputInterface, :jm_getButtonClicks, [])])
+            J.Thread.jm_sleep(JR.call(p_mouseActionScriptInputInterface, :jm_getTime, []))
+            JR.call(l_inputRobotInterface, :jm_mouseRelease, [JR.call(p_mouseActionScriptInputInterface, :jm_getButtonClicks, [])])
+        end
+        J.Thread.jm_sleep(JR.call(p_mouseActionScriptInputInterface, :jm_getTime, []))
+    end)
+  end
+end
+
 

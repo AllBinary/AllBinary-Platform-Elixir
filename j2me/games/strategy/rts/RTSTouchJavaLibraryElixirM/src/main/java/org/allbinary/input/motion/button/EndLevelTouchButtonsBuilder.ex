@@ -16,6 +16,7 @@
 defmodule EndLevelTouchButtonsBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: TouchButtonsListBuilder
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule EndLevelTouchButtonsBuilder do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -55,17 +56,22 @@ defmodule EndLevelTouchButtonsBuilder do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            JR.lset(f, :list, BasicArrayListD.jnew())
-            JR.call(JR.lget(f, :list), :jm_addAllList, [JR.call(BasicTouchButtonsBuilder.jnew(), :jm_getList, [])])
-            JR.call(JR.lget(f, :list), :jm_addAllList, [JR.call(BuildingScrollTouchButtonsBuilder.jnew(), :jm_getList, [])])
-            JR.call(JR.lget(f, :list), :jm_addAllList, [JR.call(UpgradeDowngradeTouchButtonsBuilder.jnew(), :jm_getList, [])])
-            JR.call(this, :jm_addList, [JR.lget(f, :list)])
-            throw({:jreturn, JR.lget(f, :list)})
+            l_list = BasicArrayListD.jnew()
+            JR.call(l_list, :jm_addAllList, [JR.call(BasicTouchButtonsBuilder.jnew(), :jm_getList, [])])
+            JR.call(l_list, :jm_addAllList, [JR.call(BuildingScrollTouchButtonsBuilder.jnew(), :jm_getList, [])])
+            JR.call(l_list, :jm_addAllList, [JR.call(UpgradeDowngradeTouchButtonsBuilder.jnew(), :jm_getList, [])])
+            JR.call(this, :jm_addList, [l_list])
+            throw({:jreturn, l_list})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
             throw({:jreturn, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

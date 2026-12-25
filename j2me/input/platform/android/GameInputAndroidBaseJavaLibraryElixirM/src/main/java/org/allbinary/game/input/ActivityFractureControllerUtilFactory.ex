@@ -1,36 +1,56 @@
-% Generated Code Do Not Modify
-% package org.allbinary.game.input
-% import org.allbinary.android.AndroidInfoFactory
+# Generated Code Do Not Modify
+# package org.allbinary.game.input
 
--module('ActivityFractureControllerUtilFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ActivityFractureControllerUtilFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-getInstance() ->
-        try
-        SDK_VERSION = (fun(Target_N65630) -> (get({Target_N65630, '$class'})):getVersion(Target_N65630) end)('AndroidInfoFactory':getInstance()),
-        case (SDK_VERSION =< 8) of
-            true ->
-            throw({'$return', 'AndroidAPI1KeyFactory':getInstance()});
-            false ->
-            case (SDK_VERSION =< 11) of
-            true ->
-            throw({'$return', 'AndroidAPI9KeyFactory':getInstance()});
-            false ->
-            throw({'$return', 'AndroidAPI12KeyFactory':getAPI12Instance()})
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      _ = nil
+        l_SDK_VERSION = JR.call(AndroidInfoFactory.jm_getInstance(), :jm_getVersion, [])
+        if (l_SDK_VERSION <= 8) do
+            throw({:jreturn, AndroidAPI1KeyFactory.jm_getInstance()})
+        else
+            if (l_SDK_VERSION <= 11) do
+            throw({:jreturn, AndroidAPI9KeyFactory.jm_getInstance()})
+        else
+            throw({:jreturn, AndroidAPI12KeyFactory.jm_getAPI12Instance()})
         end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

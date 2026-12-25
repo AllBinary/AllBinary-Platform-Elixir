@@ -16,6 +16,7 @@
 defmodule BasicLayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -23,8 +24,18 @@ defmodule BasicLayerProcessor do
   def jparam_type(:jm_process), do: AllBinaryLayerManager
   def jparam_type(_), do: nil
 
-def jstatic_NULL_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :NULL_LAYER_PROCESSOR, fn -> BasicLayerProcessor.jnew() end)
+def jstatic_NULL_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :NULL_LAYER_PROCESSOR, fn -> nil end)
   def jstatic_set_NULL_LAYER_PROCESSOR(value), do: JR.static_put(__MODULE__, :NULL_LAYER_PROCESSOR, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_LAYER_PROCESSOR, fn -> jstatic_set_NULL_LAYER_PROCESSOR(BasicLayerProcessor.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,8 +48,8 @@ def jstatic_NULL_LAYER_PROCESSOR(), do: JR.static_get(__MODULE__, :NULL_LAYER_PR
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 

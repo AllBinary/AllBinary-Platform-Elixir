@@ -15,6 +15,7 @@
 defmodule CapitalEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -46,8 +47,7 @@ defmodule CapitalEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :anyType))
+        AllBinaryEventObject.jinit(this, p_anyType)
         CapitalEvent.jinitfields(this)
     end)
   end
@@ -56,33 +56,26 @@ defmodule CapitalEvent do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["CapitalEvent: Value: \n"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(this, :jm_getValue, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["CapitalEvent: Value: \n"])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getValue, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getValue(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_setValue(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.put(this, :value, JR.lget(f, :value))
+      _ = nil
+        JR.put(this, :value, p_value)
     end)
   end
 

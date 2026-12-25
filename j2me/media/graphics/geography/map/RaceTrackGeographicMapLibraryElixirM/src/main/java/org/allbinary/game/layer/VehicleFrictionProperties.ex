@@ -16,6 +16,7 @@
 defmodule VehicleFrictionProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: FrictionProperties
   def jstatic_method?(_, _), do: false
 
@@ -53,57 +54,37 @@ defmodule VehicleFrictionProperties do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :tireFriction, p_tireFriction)
-      JR.lset(f, :brakeFriction, p_brakeFriction)
-      JR.lset(f, :airFriction, p_airFriction)
-      JR.lset(f, :crashFriction, p_crashFriction)
       FrictionProperties.jinit(this)
       jinitfields(this)
-        JR.put(this, :TIRE_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :tireFriction)))
-        JR.put(this, :BRAKE_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :brakeFriction)))
-        JR.put(this, :AIR_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :airFriction)))
-        JR.put(this, :CRASH_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :crashFriction)))
+        JR.put(this, :TIRE_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_tireFriction))
+        JR.put(this, :BRAKE_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_brakeFriction))
+        JR.put(this, :AIR_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_airFriction))
+        JR.put(this, :CRASH_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_crashFriction))
     end)
   end
 
 
   def jm_getTireFrictionNominator(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :TIRE_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :TIRE_FRICTION_NOMINATOR)
   end
 
 
   def jm_getBrakeFrictionNominator(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :BRAKE_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :BRAKE_FRICTION_NOMINATOR)
   end
 
 
   def jm_getAirFrictionNominator(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :AIR_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :AIR_FRICTION_NOMINATOR)
   end
 
 
   def jm_getCrashFrictionNominator(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :CRASH_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :CRASH_FRICTION_NOMINATOR)
   end
 end
 

@@ -16,6 +16,7 @@
 defmodule MotionGestureConfiguration do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -44,11 +45,11 @@ defmodule MotionGestureConfiguration do
         JR.put(this, :diagonalMotionGestureAllowed, true)
         JR.put(this, :diagonalTolerance, 7)
         JR.put(this, :minimumMotionGesture, 9)
-        JR.put(this, :button, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :color, JR.get(BasicColorFactory.jm_getInstance(), :BLUE))
+        JR.rput(this, :button, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :color, JR.get(BasicColorFactory.jm_getInstance(), :BLUE))
         JR.put(this, :executingActions, true)
         JR.put(this, :mouseButtonMask, 0)
-        JR.put(this, :activeCommands, BasicArrayListD.jnew())
+        JR.rput(this, :activeCommands, BasicArrayListD.jnew())
     nil
   end
 
@@ -164,7 +165,7 @@ defmodule MotionGestureConfiguration do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :button, p_button)
+        JR.rput(this, :button, p_button)
     end)
   end
 
@@ -179,7 +180,7 @@ defmodule MotionGestureConfiguration do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :color, p_color)
+        JR.rput(this, :color, p_color)
     end)
   end
 

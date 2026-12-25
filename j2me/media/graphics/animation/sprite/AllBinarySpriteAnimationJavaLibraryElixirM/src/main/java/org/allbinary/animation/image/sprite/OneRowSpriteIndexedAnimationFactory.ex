@@ -16,6 +16,7 @@
 defmodule OneRowSpriteIndexedAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseImageAnimationFactory
   def jstatic_method?(:jm_createFactoryDX, 3), do: true
   def jstatic_method?(:jm_createFactoryDXY, 4), do: true
@@ -36,7 +37,7 @@ defmodule OneRowSpriteIndexedAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
+        JR.rput(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
     nil
   end
 
@@ -110,7 +111,7 @@ defmodule OneRowSpriteIndexedAnimationFactory do
       _ = this
       _ = nil
         JR.call(this, :jm_init, [p_dx, 0])
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2))))
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.int32(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) + JR.int32(-(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2)))))
     end)
   end
 

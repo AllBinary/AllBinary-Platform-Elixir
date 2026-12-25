@@ -16,6 +16,7 @@
 defmodule BaseGameStatistics do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -46,20 +47,20 @@ defmodule BaseGameStatistics do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(J.Integer.jstatic_MAX_VALUE()))
-        JR.put(this, :updateDelayHelper, TimeDelayHelper.jnew(2000))
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(J.Integer.jstatic_MAX_VALUE()))
+        JR.rput(this, :updateDelayHelper, TimeDelayHelper.jnew(2000))
         
         
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
         JR.put(this, :DEFAULT_SCALE_FACTOR, JR.get(ScaleFactorFactory.jm_getInstance(), :DEFAULT_SCALE_FACTOR))
-        JR.put(this, :NOT, "Not enough Time to Calculate")
-        JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :STRING_ARRAY, JR.afrom([" Total Time: ", JR.get(this, :EMPTY_STRING), " Total Frames: ", JR.get(this, :EMPTY_STRING), " Frames/10 Sec: ", JR.get(this, :EMPTY_STRING), " Total Paints: ", JR.get(this, :EMPTY_STRING), " Paints/10 Sec: ", JR.get(this, :EMPTY_STRING)]))
+        JR.rput(this, :NOT, "Not enough Time to Calculate")
+        JR.rput(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :STRING_ARRAY, JR.afrom([" Total Time: ", JR.get(this, :EMPTY_STRING), " Total Frames: ", JR.get(this, :EMPTY_STRING), " Frames/10 Sec: ", JR.get(this, :EMPTY_STRING), " Total Paints: ", JR.get(this, :EMPTY_STRING), " Paints/10 Sec: ", JR.get(this, :EMPTY_STRING)]))
         JR.put(this, :SPACE_CHAR, ?\s)
         JR.put(this, :PLUS_CHAR, ?+)
         JR.put(this, :X_CHAR, ?X)
-        JR.put(this, :CHAR_ARRAY, JR.afrom([JR.afrom([?F, ?r, ?a, ?m, ?e, ?s, ?/, ?1, ?0, ?\s, ?S, ?e, ?c, ?:]), JR.afrom([?X, ?X]), JR.afrom([?P, ?a, ?i, ?n, ?t, ?s, ?/, ?1, ?0, ?\s, ?S, ?e, ?c, ?:]), JR.afrom([?X, ?X])]))
-        JR.put(this, :primitiveLongSingleton, PrimitiveLongSingleton.jm_getInstance())
+        JR.rput(this, :CHAR_ARRAY, JR.afrom([JR.afrom([?F, ?r, ?a, ?m, ?e, ?s, ?/, ?1, ?0, ?\s, ?S, ?e, ?c, ?:]), JR.afrom([?X, ?X]), JR.afrom([?P, ?a, ?i, ?n, ?t, ?s, ?/, ?1, ?0, ?\s, ?S, ?e, ?c, ?:]), JR.afrom([?X, ?X])]))
+        JR.rput(this, :primitiveLongSingleton, PrimitiveLongSingleton.jm_getInstance())
     nil
   end
 
@@ -114,7 +115,7 @@ defmodule BaseGameStatistics do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :totalFrames, 1)
+        JR.postinc(this, :totalFrames, 1, :int64)
     end)
   end
 
@@ -123,7 +124,7 @@ defmodule BaseGameStatistics do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.postinc(this, :totalRefreshes, 1)
+        JR.postinc(this, :totalRefreshes, 1, :int64)
     end)
   end
 
@@ -134,7 +135,7 @@ defmodule BaseGameStatistics do
       _ = nil
         l_elapsed = JR.call(JR.get(this, :timeDelayHelper), :jm_getElapsed, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)])
         if (l_elapsed > 1) do
-            l_time = JR.int16((div(JR.get(this, :totalRefreshes), (Bitwise.bsr(l_elapsed, JR.get(this, :DEFAULT_SCALE_FACTOR))))))
+            l_time = JR.int16((JR.ldiv(JR.get(this, :totalRefreshes), (Bitwise.bsr(l_elapsed, Bitwise.band(JR.get(this, :DEFAULT_SCALE_FACTOR), 63))))))
             throw({:jreturn, l_time})
         else
             throw({:jreturn, 0})
@@ -155,9 +156,9 @@ defmodule BaseGameStatistics do
       f = JR.frame()
       _ = f
         JR.lset(f, :totalTime, JR.call(JR.get(this, :timeDelayHelper), :jm_getElapsed, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]))
-        JR.lset(f, :totalTime, (Bitwise.bsr(JR.lget(f, :totalTime), JR.get(this, :DEFAULT_SCALE_FACTOR))))
+        JR.lset(f, :totalTime, (Bitwise.bsr(JR.lget(f, :totalTime), Bitwise.band(JR.get(this, :DEFAULT_SCALE_FACTOR), 63))))
         if ((JR.lget(f, :totalTime) > 0) && JR.call(JR.get(this, :updateDelayHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)])) do
-            l_framesPerSec = JR.int32((div(JR.get(this, :totalFrames), JR.lget(f, :totalTime))))
+            l_framesPerSec = JR.int32((JR.ldiv(JR.get(this, :totalFrames), JR.lget(f, :totalTime))))
             if (l_framesPerSec < 10) do
                 JR.aset(JR.aget(JR.get(this, :CHAR_ARRAY), 1), 0, JR.get(this, :SPACE_CHAR))
                 JR.aset(JR.aget(JR.get(this, :CHAR_ARRAY), 1), 1, JR.aget(JR.get(JR.get(this, :primitiveLongSingleton), :NUMBER_CHAR_ARRAY), l_framesPerSec))
@@ -172,7 +173,7 @@ defmodule BaseGameStatistics do
                 JR.aset(JR.aget(JR.get(this, :CHAR_ARRAY), 1), 1, JR.get(this, :PLUS_CHAR))
             end
             end
-            l_refreshesPerSec = JR.int32((div(JR.get(this, :totalRefreshes), JR.lget(f, :totalTime))))
+            l_refreshesPerSec = JR.int32((JR.ldiv(JR.get(this, :totalRefreshes), JR.lget(f, :totalTime))))
             if (l_refreshesPerSec < 10) do
                 JR.aset(JR.aget(JR.get(this, :CHAR_ARRAY), 3), 0, JR.get(this, :X_CHAR))
                 JR.aset(JR.aget(JR.get(this, :CHAR_ARRAY), 3), 1, JR.aget(JR.get(JR.get(this, :primitiveLongSingleton), :NUMBER_CHAR_ARRAY), l_refreshesPerSec))
@@ -203,9 +204,9 @@ defmodule BaseGameStatistics do
         if (JR.lget(f, :totalTime) > 0) do
             JR.aset(JR.get(this, :STRING_ARRAY), 1, JR.str(JR.lget(f, :totalTime)))
             JR.aset(JR.get(this, :STRING_ARRAY), 3, JR.str(JR.get(this, :totalFrames)))
-            JR.aset(JR.get(this, :STRING_ARRAY), 5, JR.str(div(JR.get(this, :totalFrames), JR.lget(f, :totalTime))))
+            JR.aset(JR.get(this, :STRING_ARRAY), 5, JR.str(JR.ldiv(JR.get(this, :totalFrames), JR.lget(f, :totalTime))))
             JR.aset(JR.get(this, :STRING_ARRAY), 7, JR.str(JR.get(this, :totalRefreshes)))
-            JR.aset(JR.get(this, :STRING_ARRAY), 9, JR.str(div(JR.get(this, :totalRefreshes), JR.lget(f, :totalTime))))
+            JR.aset(JR.get(this, :STRING_ARRAY), 9, JR.str(JR.ldiv(JR.get(this, :totalRefreshes), JR.lget(f, :totalTime))))
         else
             l_string = JR.get(this, :EMPTY_STRING)
             JR.aset(JR.get(this, :STRING_ARRAY), 1, l_string)
@@ -229,12 +230,12 @@ defmodule BaseGameStatistics do
         JR.call(l_stringBuffer, :jm_append, [JR.aget(JR.get(this, :STRING_ARRAY), 2)])
         JR.call(l_stringBuffer, :jm_appendlong, [JR.get(this, :totalFrames)])
         JR.call(l_stringBuffer, :jm_append, [JR.aget(JR.get(this, :STRING_ARRAY), 4)])
-        JR.call(l_stringBuffer, :jm_appendlong, [div(JR.get(this, :totalFrames), p_totalTime)])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.ldiv(JR.get(this, :totalFrames), p_totalTime)])
         if (JR.get(this, :totalRefreshes) > 0) do
             JR.call(l_stringBuffer, :jm_append, [JR.aget(JR.get(this, :STRING_ARRAY), 6)])
             JR.call(l_stringBuffer, :jm_appendlong, [JR.get(this, :totalRefreshes)])
             JR.call(l_stringBuffer, :jm_append, [JR.aget(JR.get(this, :STRING_ARRAY), 8)])
-            JR.call(l_stringBuffer, :jm_appendlong, [div(JR.get(this, :totalRefreshes), p_totalTime)])
+            JR.call(l_stringBuffer, :jm_appendlong, [JR.ldiv(JR.get(this, :totalRefreshes), p_totalTime)])
             JR.call(l_stringBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
         end
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})

@@ -14,13 +14,29 @@
 # package org.allbinary.game.ag.ai.scroller
 
 defmodule HorizontalScreenPatrolAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
-def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [433]) end)
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> nil end)
   def jstatic_set_SOUND(value), do: JR.static_put(__MODULE__, :SOUND, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SOUND, fn -> jstatic_set_SOUND(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [433])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :keyDirection, 0)
     JR.put(this, :displayInfoSingleton, nil)
@@ -30,13 +46,20 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
     JR.put(this, :timeDelayHelper, nil)
     JR.put(this, :secondaryPlayerQueue, nil)
     JR.put(this, :sound, nil)
-        JR.put(this, :keyDirection, Canvas.jstatic_LEFT())
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.put(this, :keyDirection, MidpCanvas.jstatic_LEFT())
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         JR.put(this, :firingX, JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []))
         JR.put(this, :firedIndex, 0)
         JR.put(this, :MAX_FIRE, 28)
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(240))
-        JR.put(this, :secondaryPlayerQueue, SecondaryPlayerQueueFactory.jm_getInstance())
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(240))
+        JR.rput(this, :secondaryPlayerQueue, SecondaryPlayerQueueFactory.jm_getInstance())
         
     nil
   end
@@ -52,12 +75,9 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         HorizontalScreenPatrolAI.jinitfields(this)
-        JR.put(this, :sound, JR.call(JR.lget(f, :hashtable), :jm_get, [HorizontalScreenPatrolAI.jstatic_SOUND()]))
+        JR.rput(this, :sound, JR.call(p_hashtable, :jm_get, [HorizontalScreenPatrolAI.jstatic_SOUND()]))
         if (JR.get(this, :sound) == nil) do
             throw({:jexception, JR.exception("Exception", "No Sound Provided!!")})
         end
@@ -70,22 +90,21 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
-        BasicAI.jm_processKeyAI(this, JR.get(this, :keyDirection))
+        JR.scall(BasicAI, :jm_processKeyAI, [this, JR.get(this, :keyDirection)])
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTimeTNT, []) do
-            JR.lset(f, :layerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-            JR.lset(f, :currentOwnerLayerX, JR.call(JR.lget(f, :layerInterface), :jm_getXP, []))
-            if (JR.lget(f, :currentOwnerLayerX) < -JR.call(JR.lget(f, :layerInterface), :jm_getWidth, [])) do
-                JR.lset(f, :y, JR.call(MyRandomFactory.jm_getInstance(), :jm_getAbsoluteNextIntAllowZero, [50]))
-                JR.call(JR.lget(f, :layerInterface), :jm_setPosition, [((JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) + JR.call(JR.lget(f, :layerInterface), :jm_getWidth, [])) + 50), JR.lget(f, :y), JR.call(JR.lget(f, :layerInterface), :jm_getZP, [])])
+            l_layerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+            l_currentOwnerLayerX = JR.call(l_layerInterface, :jm_getXP, [])
+            if (l_currentOwnerLayerX < JR.int32(-JR.call(l_layerInterface, :jm_getWidth, []))) do
+                l_y = JR.call(MyRandomFactory.jm_getInstance(), :jm_getAbsoluteNextIntAllowZero, [50])
+                JR.call(l_layerInterface, :jm_setPosition, [JR.int32(JR.int32(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastWidth, []) + JR.call(l_layerInterface, :jm_getWidth, [])) + 50), l_y, JR.call(l_layerInterface, :jm_getZP, [])])
                 JR.put(this, :firedIndex, 0)
-                JR.put(this, :firingX, (JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []) + JR.call(MyRandomFactory.jm_getInstance(), :jm_getNextInt, [JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, [])])))
+                JR.put(this, :firingX, JR.int32(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []) + JR.call(MyRandomFactory.jm_getInstance(), :jm_getNextInt, [JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, [])])))
                 JR.call(JR.get(this, :secondaryPlayerQueue), :jm_add, [JR.get(this, :sound)])
             end
-            if ((JR.lget(f, :currentOwnerLayerX) < JR.get(this, :firingX)) && (JR.lget(f, :currentOwnerLayerX) > -JR.call(JR.lget(f, :layerInterface), :jm_getWidth, []))) do
-                BasicAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM1())
-                JR.lset(f, :gameLayerManager, JR.lget(f, :allBinaryLayerManager))
-                JR.lset(f, :FIRE, Bitwise.bsr(((JR.call(JR.call(JR.lget(f, :gameLayerManager), :jm_getGameInfo, []), :jm_getCurrentLevel, []) + 12)), 2))
+            if ((l_currentOwnerLayerX < JR.get(this, :firingX)) && (l_currentOwnerLayerX > JR.int32(-JR.call(l_layerInterface, :jm_getWidth, [])))) do
+                JR.scall(BasicAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM1()])
+                l_gameLayerManager = p_allBinaryLayerManager
+                JR.lset(f, :FIRE, Bitwise.bsr((JR.int32(JR.call(JR.call(l_gameLayerManager, :jm_getGameInfo, []), :jm_getCurrentLevel, []) + 12)), 2))
                 if (JR.lget(f, :FIRE) > JR.get(this, :MAX_FIRE)) do
                     JR.lset(f, :FIRE, JR.get(this, :MAX_FIRE))
                 end
@@ -93,7 +112,7 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
                     JR.put(this, :firedIndex, 0)
                     JR.put(this, :firingX, J.Integer.jstatic_MIN_VALUE())
                 end
-                JR.postinc(this, :firedIndex, 1)
+                JR.postinc(this, :firedIndex, 1, :int32)
             end
         end
     end)
@@ -103,8 +122,7 @@ def jstatic_SOUND(), do: JR.static_get(__MODULE__, :SOUND, fn -> JR.call(SmallIn
   def jm_nextDirection(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

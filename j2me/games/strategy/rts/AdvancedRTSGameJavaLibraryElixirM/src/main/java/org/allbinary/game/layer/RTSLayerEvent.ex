@@ -15,6 +15,7 @@
 defmodule RTSLayerEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule RTSLayerEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :rtsLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
+        JR.rput(this, :rtsLayer, NullPathFindingLayer.jstatic_NULL_PATH_FINDING_LAYER())
     nil
   end
 
@@ -47,8 +48,7 @@ defmodule RTSLayerEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rtsLayer, p_rtsLayer)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :rtsLayer))
+        AllBinaryEventObject.jinit(this, p_rtsLayer)
         RTSLayerEvent.jinitfields(this)
     end)
   end
@@ -57,34 +57,27 @@ defmodule RTSLayerEvent do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["RTSLayerEvent: \n"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["RTSLayer: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(this, :jm_getRtsLayer, []), :jm_toString, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["RTSLayerEvent: \n"])
+        JR.call(l_stringBuffer, :jm_append, ["RTSLayer: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getRtsLayer, []), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getRtsLayer(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :rtsLayer)})
-    end)
+    _ = this
+    JR.get(this, :rtsLayer)
   end
 
 
   def jm_setRtsLayer(this, p_rtsLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsLayer, p_rtsLayer)
-        JR.put(this, :rtsLayer, JR.lget(f, :rtsLayer))
+      _ = nil
+        JR.rput(this, :rtsLayer, p_rtsLayer)
     end)
   end
 end

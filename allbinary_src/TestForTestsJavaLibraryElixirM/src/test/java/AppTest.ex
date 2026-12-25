@@ -1,33 +1,67 @@
-% Generated Code Do Not Modify
-% import org.junit.jupiter.api.Assertions
-% import org.junit.jupiter.api.DisplayName
-% import org.junit.jupiter.api.Test
+# Generated Code Do Not Modify
 
--module('AppTest').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AppTest do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-testAddition(This) ->
-        'Assertions':assertEquals(2, (1 + 1)).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-testStringEquality(This) ->
-        Expected = "Hello World!",
-        Actual = "Hello World!",
-        'Assertions':assertEquals(Expected, Actual).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-testBooleanAssertions(This) ->
-        'Assertions':assertTrue(true),
-        'Assertions':assertFalse(false).
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_testAddition(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        Assertions.jm_assertEquals(2, JR.int32(1 + 1))
+    end)
+  end
+
+
+  def jm_testStringEquality(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_expected = "Hello World!"
+        l_actual = "Hello World!"
+        Assertions.jm_assertEquals(l_expected, l_actual)
+    end)
+  end
+
+
+  def jm_testBooleanAssertions(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        Assertions.jm_assertTrue(true)
+        Assertions.jm_assertFalse(false)
+    end)
+  end
+end
+
 

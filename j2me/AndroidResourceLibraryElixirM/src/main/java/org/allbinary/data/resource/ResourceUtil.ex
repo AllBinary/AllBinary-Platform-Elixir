@@ -1,137 +1,198 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.resource
-% import java.io.InputStream
-% import android.app.Activity
-% import android.content.Context
-% import android.content.res.Resources
-% import org.allbinary.debug.DebugFactory
-% import org.allbinary.debug.NoDebug
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.HashtableUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.resource
 
--module('ResourceUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#Android
+defmodule ResourceUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ResourceUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, context}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, resources}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    put({This, hashMap}, (fun(Target_N66288) -> (get({Target_N66288, '$class'})):createHashtable(Target_N66288) end)('StdUtil':getInstance())),
-    ok.
+  def jparam_type(:jm_setContextFromActivity), do: Activity
+  def jparam_type(:jm_setContext), do: Context
+  def jparam_type(:jm_getResourceId), do: String
+  def jparam_type(:jm_setResources), do: Resources
+  def jparam_type(:jm_getResourceAsStream), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ResourceUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :context, nil)
+    JR.put(this, :resources, nil)
+    JR.put(this, :hashMap, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :context, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+        JR.rput(this, :resources, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT))
+        JR.rput(this, :hashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+    nil
+  end
 
 
-getInstance() ->
-        get({'ResourceUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ResourceUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setLoadingPaths(This, Path, Ext) when (is_list(Path) orelse Path =:= undefined), (is_list(Ext) orelse Ext =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'}), This, "setLoadingPaths").
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getContext(This) ->
-        get({This, context}).
 
-setContextFromActivity(This, Activity) ->
-        put({This, context}, Activity).
+  def jm_setLoadingPaths(this, p_path, p_ext) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_ext) or is_nil(p_ext)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED), this, "setLoadingPaths"])
+    end)
+  end
 
-setContext(This, AContext) ->
-        put({This, context}, AContext).
 
-getResourceId(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        Value = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), Resource),
-        case ('DebugFactory':getInstance() =/= 'NoDebug':getInstance()) of
-            true ->
-            'PreLogUtil':put((fun(Target_N66843) -> (get({Target_N66843, '$class'})):toString(Target_N66843) end)((fun(Target_N66850) -> (get({Target_N66850, '$class'})):append(Target_N66850, (get({Value, '$class'})):toString(Value)) end)((fun(Target_N66857) -> (get({Target_N66857, '$class'})):append(Target_N66857, get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N66864) -> (get({Target_N66864, '$class'})):append(Target_N66864, Resource) end)('StringMaker':new())))), This, "getResourceId");
-            false -> ok
-        end,
-        Value.
+  def jm_getContext(this) do
+    _ = this
+    JR.get(this, :context)
+  end
 
-addResource(This, Resource, Value) when (is_list(Resource) orelse Resource =:= undefined) ->
-        case ('DebugFactory':getInstance() =/= 'NoDebug':getInstance()) of
-            true ->
-            'PreLogUtil':put((fun(Target_N67084) -> (get({Target_N67084, '$class'})):toString(Target_N67084) end)((fun(Target_N67091) -> (get({Target_N67091, '$class'})):append(Target_N67091, (get({Value, '$class'})):toString(Value)) end)((fun(Target_N67098) -> (get({Target_N67098, '$class'})):append(Target_N67098, get({'CommonSeps':getInstance(), 'COLON'})) end)((fun(Target_N67105) -> (get({Target_N67105, '$class'})):append(Target_N67105, Resource) end)('StringMaker':new())))), This, "addResource"),
-            case (get({This, '$class'})):containsDuplicate(This, Resource, Value) of
-                true ->
-                'ForcedLogUtil':log((fun(Target_N67253) -> (get({Target_N67253, '$class'})):toString(Target_N67253) end)((fun(Target_N67260) -> (get({Target_N67260, '$class'})):append(Target_N67260, Resource) end)((fun(Target_N67267) -> (get({Target_N67267, '$class'})):append(Target_N67267, "Found Duplicate Resource: ") end)('StringMaker':new()))), This);
-                false -> ok
-            end;
-            false -> ok
-        end,
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), Resource, Value).
 
-containsDuplicate(This, Resource, Value) when (is_list(Resource) orelse Resource =:= undefined) ->
-        try
-        ObjectArray = (fun(Target_N67434) -> (get({Target_N67434, '$class'})):getKeysAsArray(Target_N67434, get({This, hashMap})) end)('HashtableUtil':getInstance()),
-        put({local, index}, array:size(ObjectArray)),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            Integer = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), array:get(get({local, index}), ObjectArray)),
-            case (Resource =/= array:get(get({local, index}), ObjectArray)) of
-                true ->
-                case (Value =/= Integer) of
-                    true ->
-                    case ((get({Value, '$class'})):intValue(Value) =:= (get({Integer, '$class'})):intValue(Integer)) of
-                        true ->
-                        throw({'$return', true});
-                        false -> ok
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            Loop();
-        false -> ok end end)(),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_setContextFromActivity(this, p_activity) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :context, p_activity)
+    end)
+  end
 
-setResources(This, Resources) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67883) -> (get({Target_N67883, '$class'})):toString(Target_N67883) end)((fun(Target_N67890) -> (get({Target_N67890, '$class'})):append(Target_N67890, atom_to_list(get({Resources, '$class'}))) end)((fun(Target_N67897) -> (get({Target_N67897, '$class'})):append(Target_N67897, "Resource Loader: ") end)('StringMaker':new()))), This, "setResources"),
-        put({This, resources}, Resources).
 
-% throws Exception
-getResourceAsStream(This, Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        try
-        Integer = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), Resource),
-        Id = (get({Integer, '$class'})):intValue(Integer),
-        Resources = (get({This, resources})),
-        InputStream = (get({Resources, '$class'})):openRawResource(Resources, Id),
-        case (InputStream =/= undefined) of
-            true ->
-            throw({'$return', InputStream});
-            false -> ok
-        end,
-        InputStream
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_setContext(this, p_aContext) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :context, p_aContext)
+    end)
+  end
+
+
+  def jm_getResourceId(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_value = JR.call(JR.get(this, :hashMap), :jm_get, [p_resource])
+        if (DebugFactory.jm_getInstance() != NoDebug.jm_getInstance()) do
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_resource]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [JR.call(l_value, :jm_toString, [])]), :jm_toString, []), this, "getResourceId")
+        end
+        throw({:jreturn, l_value})
+    end)
+  end
+
+
+  def jm_addResource(this, p_resource, p_value) when (is_binary(p_resource) or is_nil(p_resource)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (DebugFactory.jm_getInstance() != NoDebug.jm_getInstance()) do
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_resource]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [JR.call(p_value, :jm_toString, [])]), :jm_toString, []), this, "addResource")
+            if __MODULE__.jm_containsDuplicate(this, p_resource, p_value) do
+                ForcedLogUtil.jm_log(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Found Duplicate Resource: "]), :jm_append, [p_resource]), :jm_toString, []), this)
+            end
+        end
+        JR.call(JR.get(this, :hashMap), :jm_put, [p_resource, p_value])
+    end)
+  end
+
+
+  def jm_containsDuplicate(this, p_resource, p_value) when (is_binary(p_resource) or is_nil(p_resource)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [JR.get(this, :hashMap)])
+        JR.lset(f, :index, JR.alength(l_objectArray))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            l_integer = JR.call(JR.get(this, :hashMap), :jm_get, [JR.aget(l_objectArray, JR.lget(f, :index))])
+            if (p_resource != JR.aget(l_objectArray, JR.lget(f, :index))) do
+                if (p_value != l_integer) do
+                    if (JR.call(p_value, :jm_intValue, []) == JR.call(l_integer, :jm_intValue, [])) do
+                        throw({:jreturn, true})
+                    end
+                end
+            end
+        end)
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_setResources(this, p_resources) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Resource Loader: "]), :jm_append, [JR.class_name(p_resources)]), :jm_toString, []), this, "setResources"])
+        JR.rput(this, :resources, p_resources)
+    end)
+  end
+
+
+  def jm_getResourceAsStream(this, p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_integer = JR.call(JR.get(this, :hashMap), :jm_get, [p_resource])
+        l_id = JR.call(l_integer, :jm_intValue, [])
+        l_resources = (JR.get(this, :resources))
+        l_inputStream = JR.call(l_resources, :jm_openRawResource, [l_id])
+        if (l_inputStream != nil) do
+            throw({:jreturn, l_inputStream})
+        end
+        throw({:jreturn, l_inputStream})
+    end)
+  end
+end
+
 

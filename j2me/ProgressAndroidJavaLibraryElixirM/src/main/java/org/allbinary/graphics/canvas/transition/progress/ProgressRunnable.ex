@@ -1,47 +1,71 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.canvas.transition.progress
-% import android.app.Activity
-% import org.allbinary.android.activity.MidletActivityBase
-% import org.allbinary.android.activity.SimpleProgressActivityInterface
-% import org.allbinary.thread.ARunnable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.canvas.transition.progress
 
--module('ProgressRunnable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ProgressRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ARunnable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ARunnable
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, midletActivity}, undefined),
-    put({This, progressCanvas}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(MidletActivity, ProgressCanvas) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MidletActivity, ProgressCanvas),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :midletActivity, nil)
+    JR.put(this, :progressCanvas, nil)
+    nil
+  end
 
-'$init'(This, MidletActivity, ProgressCanvas) ->
-    'ARunnable':'$init'(This),
-    init_fields(This),
-        MidletActivity2 = MidletActivity,
-        put({This, midletActivity}, MidletActivity2),
-        put({This, progressCanvas}, ProgressCanvas).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-run(This) ->
-        ok.
+
+  def jnew(p_midletActivity, p_progressCanvas) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_midletActivity, p_progressCanvas)
+    this
+  end
+
+  def jinit(this, p_midletActivity, p_progressCanvas) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ARunnable.jinit(this)
+      jinitfields(this)
+        l_midletActivity2 = p_midletActivity
+        JR.rput(this, :midletActivity, l_midletActivity2)
+        JR.rput(this, :progressCanvas, p_progressCanvas)
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

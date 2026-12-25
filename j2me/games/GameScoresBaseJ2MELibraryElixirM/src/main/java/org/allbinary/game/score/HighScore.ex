@@ -16,6 +16,7 @@
 defmodule HighScore do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -59,10 +60,10 @@ defmodule HighScore do
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :id, p_id)
-        JR.put(this, :name, p_name)
-        JR.put(this, :gameInfo, p_gameInfo)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :gameInfo, p_gameInfo)
         JR.put(this, :score, p_score)
-        JR.put(this, :scoreString, JR.str(JR.get(this, :score)))
+        JR.rput(this, :scoreString, JR.str(JR.get(this, :score)))
     end)
   end
 
@@ -114,7 +115,7 @@ defmodule HighScore do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
     end)
   end
 

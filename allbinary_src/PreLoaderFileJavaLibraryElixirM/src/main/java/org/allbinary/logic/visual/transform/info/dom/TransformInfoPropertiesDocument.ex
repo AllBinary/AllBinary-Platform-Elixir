@@ -1,81 +1,105 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info.dom
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentFileHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import org.allbinary.logic.visual.transform.info.TransformInfoProperties
-% import org.allbinary.logic.visual.transform.info.TransformInfoPropertiesFactory
-% import org.allbinary.logic.visual.transform.info.TransformInfosData
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.dom
 
--module('TransformInfoPropertiesDocument').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TransformInfoPropertiesDocument do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, document}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilePath),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :document, nil)
+    nil
+  end
 
-'$init'(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-    init_fields(This),
-        XmlFile = 'AbFile':createAbFile(FilePath),
-        put({This, document}, 'DomDocumentFileHelper':createDocument(XmlFile)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-toTransformInfoPropertiesHashMap(This) ->
-        try
-            TransformInfoPropertiesHashMap = (fun(Target_N66384) -> (get({Target_N66384, '$class'})):createHashMap(Target_N66384) end)('StdUtil':getInstance()),
-            TransformInfosNode = (fun(Target_N66442) -> (get({Target_N66442, '$class'})):item(Target_N66442, 0) end)((get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'TransformInfosData':getInstance(), 'NAME'}))),
-            TransformInfosChildNodeList = (get({TransformInfosNode, '$class'})):getChildNodes(TransformInfosNode),
-            TransformInfoNodeVector = 'DomSearchHelper':getAllNodes(get({'TransformInfoData':getInstance(), 'NAME'}), TransformInfosChildNodeList),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Size: ", (get({TransformInfoNodeVector, '$class'})):size(TransformInfoNodeVector)]), This, "toTransformInfoPropertiesHashMap()");
-                false -> ok
-            end,
-            Size = (get({TransformInfoNodeVector, '$class'})):size(TransformInfoNodeVector),
-            put({local, node}, undefined),
-            put({local, transformInfoProperties}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, node}, (get({TransformInfoNodeVector, '$class'})):get(TransformInfoNodeVector, Index)),
-                put({local, transformInfoProperties}, (fun(Target_N67069) -> (get({Target_N67069, '$class'})):getInstance(Target_N67069, get({local, node})) end)('TransformInfoPropertiesFactory':getInstance())),
-                (get({TransformInfoPropertiesHashMap, '$class'})):put(TransformInfoPropertiesHashMap, (get({get({local, transformInfoProperties}), '$class'})):getName(get({local, transformInfoProperties})), get({local, transformInfoProperties}))
-            end, lists:seq(0, Size - 1)),
-            TransformInfoPropertiesHashMap
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "toTransformInfoPropertiesHashMap()", E);
-                false -> ok
-            end,
-            undefined
-        end.
+
+  def jnew(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filePath)
+    this
+  end
+
+  def jinit(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_xmlFile = AbFile.jm_createAbFile(p_filePath)
+        JR.rput(this, :document, DomDocumentFileHelper.jm_createDocument(l_xmlFile))
+    end)
+  end
+
+
+  def jm_toTransformInfoPropertiesHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_transformInfoPropertiesHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            l_transformInfosNode = JR.call(JR.call(JR.get(this, :document), :jm_getElementsByTagName, [JR.get(TransformInfosData.jm_getInstance(), :NAME)]), :jm_item, [0])
+            l_transformInfosChildNodeList = JR.call(l_transformInfosNode, :jm_getChildNodes, [])
+            l_transformInfoNodeVector = DomSearchHelper.jm_getAllNodes(JR.get(TransformInfoData.jm_getInstance(), :NAME), l_transformInfosChildNodeList)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Size: " <> JR.str(JR.call(l_transformInfoNodeVector, :jm_size, [])), this, "toTransformInfoPropertiesHashMap()"])
+            end
+            l_size = JR.call(l_transformInfoNodeVector, :jm_size, [])
+            JR.lset(f, :node, nil)
+            JR.lset(f, :transformInfoProperties, nil)
+            (jloop_n73214 = fn jloop_n73214, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :node, JR.call(l_transformInfoNodeVector, :jm_get, [l_index]))
+                JR.lset(f, :transformInfoProperties, JR.call(TransformInfoPropertiesFactory.jm_getInstance(), :jm_getInstance, [JR.lget(f, :node)]))
+                JR.call(l_transformInfoPropertiesHashMap, :jm_put, [JR.call(JR.lget(f, :transformInfoProperties), :jm_getName, []), JR.lget(f, :transformInfoProperties)])
+                jloop_n73214.(jloop_n73214, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n73214.(jloop_n73214, 0))
+            throw({:jreturn, l_transformInfoPropertiesHashMap})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "toTransformInfoPropertiesHashMap()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

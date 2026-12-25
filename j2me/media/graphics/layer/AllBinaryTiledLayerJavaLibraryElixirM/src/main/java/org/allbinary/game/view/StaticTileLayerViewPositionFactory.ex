@@ -16,6 +16,7 @@
 defmodule StaticTileLayerViewPositionFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ViewPositionFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -48,12 +49,8 @@ defmodule StaticTileLayerViewPositionFactory do
 
 
   def jm_getInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, StaticTileLayerIntoPositionViewPosition.jnew()})
-    end)
+    _ = this
+    StaticTileLayerIntoPositionViewPosition.jnew()
   end
 end
 

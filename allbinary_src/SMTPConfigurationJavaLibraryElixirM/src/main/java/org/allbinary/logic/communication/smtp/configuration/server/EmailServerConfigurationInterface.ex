@@ -1,44 +1,110 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.configuration.server
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
--module('EmailServerConfigurationInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule EmailServerConfigurationInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setSmtpServer), do: String
+  def jparam_type(:jm_setAccountName), do: String
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(_), do: nil
 
 
-setSmtpServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSmtpServer}).
 
-getSmtpServer(This) ->
-    erlang:error({abstract_method, getSmtpServer}).
+  def jm_setSmtpServer(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSmtpServer")})
+    end)
+  end
 
-getAccountName(This) ->
-    erlang:error({abstract_method, getAccountName}).
 
-setAccountName(This, AccountName) when (is_list(AccountName) orelse AccountName =:= undefined) ->
-    erlang:error({abstract_method, setAccountName}).
+  def jm_getSmtpServer(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSmtpServer")})
+    end)
+  end
 
-getPassword(This) ->
-    erlang:error({abstract_method, getPassword}).
 
-setPassword(This, Password) when (is_list(Password) orelse Password =:= undefined) ->
-    erlang:error({abstract_method, setPassword}).
+  def jm_getAccountName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAccountName")})
+    end)
+  end
 
-log(This) ->
-    erlang:error({abstract_method, log}).
 
-toString(This) ->
-    erlang:error({abstract_method, toString}).
+  def jm_setAccountName(this, p_accountName) when (is_binary(p_accountName) or is_nil(p_accountName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setAccountName")})
+    end)
+  end
+
+
+  def jm_getPassword(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPassword")})
+    end)
+  end
+
+
+  def jm_setPassword(this, p_password) when (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPassword")})
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "log")})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toString")})
+    end)
+  end
+end
+
 

@@ -16,14 +16,25 @@
 defmodule EventStrings do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> EventStrings.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(EventStrings.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,10 +49,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> EventStri
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :PERFORMANCE_MESSAGE, "Use Custom onEvent Methods for needed optimization")
-        JR.put(this, :TOTAL_LISTENERS, "Total Listeners: ")
-        JR.put(this, :LISTENER_LABEL, " Listener: ")
-        JR.put(this, :FIRE_EVENT, "fireEvent")
+        JR.rput(this, :PERFORMANCE_MESSAGE, "Use Custom onEvent Methods for needed optimization")
+        JR.rput(this, :TOTAL_LISTENERS, "Total Listeners: ")
+        JR.rput(this, :LISTENER_LABEL, " Listener: ")
+        JR.rput(this, :FIRE_EVENT, "fireEvent")
     nil
   end
 
@@ -58,6 +69,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> EventStri
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     EventStrings.jstatic_instance()
   end
 end

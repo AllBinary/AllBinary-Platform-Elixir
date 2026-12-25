@@ -4,6 +4,7 @@
 defmodule FillAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -46,7 +47,7 @@ defmodule FillAnimation do
         FillAnimation.jinitfields(this)
         JR.put(this, :width, 100)
         JR.put(this, :height, 100)
-        JR.put(this, :pixelBuffer, p_pixelBuffer)
+        JR.rput(this, :pixelBuffer, p_pixelBuffer)
     end)
   end
 
@@ -105,6 +106,8 @@ defmodule FillAnimation do
 
 
   def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
+    p_scaleX = JR.f32(p_scaleX)
+    p_scaleY = JR.f32(p_scaleY)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -116,6 +119,8 @@ defmodule FillAnimation do
 
 
   def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
+    p_maxScaleX = JR.f32(p_maxScaleX)
+    p_maxScaleY = JR.f32(p_maxScaleY)
     JR.method(fn ->
       _ = this
       _ = nil

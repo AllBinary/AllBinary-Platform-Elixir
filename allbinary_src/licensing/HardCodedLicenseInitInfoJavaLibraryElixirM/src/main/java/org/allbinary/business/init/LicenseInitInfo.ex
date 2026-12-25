@@ -16,6 +16,7 @@
 defmodule LicenseInitInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -36,8 +37,8 @@ defmodule LicenseInitInfo do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :id, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :serverList, BasicArrayListD.jnew())
+        JR.rput(this, :id, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :serverList, BasicArrayListD.jnew())
     nil
   end
 
@@ -81,7 +82,7 @@ defmodule LicenseInitInfo do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :id, p_value)
+        JR.rput(this, :id, p_value)
     end)
   end
 
@@ -124,7 +125,7 @@ defmodule LicenseInitInfo do
       _ = this
       _ = nil
         if (DebugFactory.jm_getInstance() == NoDebug.jm_getInstance()) do
-            JR.put(this, :serverList, p_servers)
+            JR.rput(this, :serverList, p_servers)
         end
     end)
   end

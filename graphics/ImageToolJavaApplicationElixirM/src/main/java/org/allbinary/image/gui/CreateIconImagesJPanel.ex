@@ -1,93 +1,131 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.image.gui
-% import java.awt.image.BufferedImage
-% import java.awt.image.Raster
-% import java.io.File
-% import org.allbinary.graphics.displayable.CanvasStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.media.image.ImagePersistanceUtil
-% import org.allbinary.media.image.ImageProcessorInput
-% import org.allbinary.media.image.ImageProcessorInputCompositeInterface
-% import org.allbinary.media.image.ImageUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
 
--module('CreateIconImagesJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ImageProcessorInputCompositeInterface
+defmodule CreateIconImagesJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jinterfaces(), do: [ImageProcessorInputCompositeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageProcessorInput}, undefined),
-    put({This, aboveJButton}, undefined),
-    ok.
+  def jparam_type(:jm_setImageProcessorInput), do: ImageProcessorInput
+  def jparam_type(:jm_aboveJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(ImageProcessorInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageProcessorInput),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :imageProcessorInput, nil)
+    JR.put(this, :aboveJButton, nil)
+    nil
+  end
 
-'$init'(This, ImageProcessorInput) ->
-        'JPanel':'$init'(This),
-        init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        put({This, imageProcessorInput}, ImageProcessorInput),
-        NumberStringArray = array:new(101, {default, undefined}),
-        array:set(0, allbinary_java:to_string((-1)), NumberStringArray),
-        lists:foreach(fun(Index) ->
-            array:set(Index, allbinary_java:to_string(Index), NumberStringArray)
-        end, lists:seq(1, 100 - 1)),
-        Araster = (fun(Target_N66454) -> (get({Target_N66454, '$class'})):getAlphaRaster(Target_N66454) end)(array:get(0, (get({get({This, imageProcessorInput}), '$class'})):getBufferedImageArray(get({This, imageProcessorInput})))),
-        case (Araster =:= undefined) of
-            true ->
-            io:format("~ts~n", [allbinary_java:to_string("there is no Alpha channel!!!!!!!!!")]);
-            false ->
-            io:format("~ts~n", [allbinary_java:to_string("Alpha channel found !")])
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
 
-process(This) ->
-        (fun(Target_N66672) -> (get({Target_N66672, '$class'})):start(Target_N66672) end)('Thread':new() % Java anonymous class body: implement it as a module
-%             ok % run
-).
 
-getImageProcessorInput(This) ->
-        get({This, imageProcessorInput}).
+  def jnew(p_imageProcessorInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageProcessorInput)
+    this
+  end
 
-setImageProcessorInput(This, ImageProcessorInput) ->
-        put({This, imageProcessorInput}, ImageProcessorInput).
+  def jinit(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JPanel.jinit(this)
+        CreateIconImagesJPanel.jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+        l_numberStringArray = JR.anew(101, nil)
+        JR.aset(l_numberStringArray, 0, JR.str(-1))
+        (jloop_n71931 = fn jloop_n71931, l_index ->
+          if (l_index < 100) do
+            JR.aset(l_numberStringArray, l_index, JR.str(l_index))
+            jloop_n71931.(jloop_n71931, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71931.(jloop_n71931, 1))
+        l_araster = JR.call(JR.aget(JR.call(JR.get(this, :imageProcessorInput), :jm_getBufferedImageArray, []), 0), :jm_getAlphaRaster, [])
+        if (l_araster == nil) do
+            IO.puts(JR.str("there is no Alpha channel!!!!!!!!!"))
+        else
+            IO.puts(JR.str("Alpha channel found !"))
+        end
+    end)
+  end
 
-initComponents(This) ->
-        put({This, aboveJButton}, 'JButton':new()),
-        (get({get({This, aboveJButton}), '$class'})):setText(get({This, aboveJButton}), "Process"),
-        (get({get({This, aboveJButton}), '$class'})):addActionListener(get({This, aboveJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N69078) -> (get({Target_N69078, '$class'})):addGroup(Target_N69078, (fun(Target_N69146) -> (get({Target_N69146, '$class'})):addGap(Target_N69146, 0, 335, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69153) -> (get({Target_N69153, '$class'})):addComponent(Target_N69153, get({This, aboveJButton})) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69241) -> (get({Target_N69241, '$class'})):addGroup(Target_N69241, (fun(Target_N69309) -> (get({Target_N69309, '$class'})):addContainerGap(Target_N69309, 286, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69316) -> (get({Target_N69316, '$class'})):addComponent(Target_N69316, get({This, aboveJButton})) end)((fun(Target_N69323) -> (get({Target_N69323, '$class'})):addContainerGap(Target_N69323) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
 
-aboveJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):process(This).
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(CreateIconImagesJPanel_Anon_process_1.jnew(this), :jm_start, [])
+    end)
+  end
+
+
+  def jm_getImageProcessorInput(this) do
+    _ = this
+    JR.get(this, :imageProcessorInput)
+  end
+
+
+  def jm_setImageProcessorInput(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :aboveJButton, JButton.jnew())
+        JR.call(JR.get(this, :aboveJButton), :jm_setText, ["Process"])
+        JR.call(JR.get(this, :aboveJButton), :jm_addActionListener, [CreateIconImagesJPanel_Anon_initComponents_1.jnew(this)])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :aboveJButton)]), :jm_addGap, [0, 335, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :aboveJButton)]), :jm_addContainerGap, [286, J.Short.jstatic_MAX_VALUE()])])])
+    end)
+  end
+
+
+  def jm_aboveJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_process, [])
+    end)
+  end
+end
+
 

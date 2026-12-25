@@ -1,47 +1,93 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageUnifierCell').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageUnifierCell do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, width}, undefined),
-    put({This, height}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setWidth), do: J.Integer
+  def jparam_type(:jm_setHeight), do: J.Integer
+  def jparam_type(_), do: nil
 
 
-new(Width, Height) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Width, Height),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :width, nil)
+    JR.put(this, :height, nil)
+    nil
+  end
 
-'$init'(This, Width, Height) ->
-    init_fields(This),
-        (get({This, '$class'})):setWidth(This, Width),
-        (get({This, '$class'})):setHeight(This, Height).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getWidth(This) ->
-        get({This, width}).
 
-setWidth(This, Width) ->
-        put({This, width}, Width).
+  def jnew(p_width, p_height) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height)
+    this
+  end
 
-getHeight(This) ->
-        get({This, height}).
+  def jinit(this, p_width, p_height) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setWidth, [p_width])
+        JR.call(this, :jm_setHeight, [p_height])
+    end)
+  end
 
-setHeight(This, Height) ->
-        put({This, height}, Height).
+
+  def jm_getWidth(this) do
+    _ = this
+    JR.get(this, :width)
+  end
+
+
+  def jm_setWidth(this, p_width) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :width, p_width)
+    end)
+  end
+
+
+  def jm_getHeight(this) do
+    _ = this
+    JR.get(this, :height)
+  end
+
+
+  def jm_setHeight(this, p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :height, p_height)
+    end)
+  end
+end
+
 

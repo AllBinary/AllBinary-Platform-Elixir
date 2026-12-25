@@ -16,6 +16,7 @@
 defmodule GameFeatureItemCommandListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ItemCommandListener]
   def jstatic_method?(_, _), do: false
@@ -34,7 +35,7 @@ defmodule GameFeatureItemCommandListener do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -52,7 +53,7 @@ defmodule GameFeatureItemCommandListener do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameOptionsForm, p_gameOptionsForm)
+        JR.rput(this, :gameOptionsForm, p_gameOptionsForm)
     end)
   end
 
@@ -69,10 +70,15 @@ defmodule GameFeatureItemCommandListener do
                 JR.call(GameConfigurationUtil.jm_getInstance(), :jm_change, [JR.get(this, :gameOptionsForm), p_item])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(MidletStrings.jm_getInstance(), :COMMAND_ACTION), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

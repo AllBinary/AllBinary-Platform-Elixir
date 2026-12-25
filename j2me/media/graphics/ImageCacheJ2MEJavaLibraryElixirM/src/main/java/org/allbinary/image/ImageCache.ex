@@ -16,6 +16,7 @@
 defmodule ImageCache do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ImageCacheBase
   def jstatic_method?(_, _), do: false
 
@@ -24,8 +25,18 @@ defmodule ImageCache do
   def jparam_type(:jm_getWithKey), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE, fn -> ImageCache.jnew() end)
+def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE, fn -> nil end)
   def jstatic_set_NULL_IMAGE_CACHE(value), do: JR.static_put(__MODULE__, :NULL_IMAGE_CACHE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_IMAGE_CACHE, fn -> jstatic_set_NULL_IMAGE_CACHE(ImageCache.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,8 +49,8 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
     nil
   end
 
@@ -77,15 +88,15 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
         l_gdResources = GDResources.jm_getInstance()
         l_resourceStringArray = JR.get(l_gdResources, :resourceStringArray)
         l_size = JR.alength(l_resourceStringArray)
-        (jloop_n66281 = fn jloop_n66281, l_index ->
+        (jloop_n72672 = fn jloop_n72672, l_index ->
           if (l_index < l_size) do
             if (JR.aget(l_resourceStringArray, l_index) == p_key) do
                 throw({:jreturn, l_index})
             end
-            jloop_n66281.(jloop_n66281, JR.int32(l_index + 1))
+            jloop_n72672.(jloop_n72672, JR.int32(l_index + 1))
           end
         end
-        jloop_n66281.(jloop_n66281, 0))
+        jloop_n72672.(jloop_n72672, 0))
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["unable to find key: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_key])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN)])
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
@@ -100,10 +111,10 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
         JR.lset(f, :foundIndex, JR.call(this, :jm_getIndexWH, [p_width, p_height]))
         JR.lset(f, :image, JR.call(this, :jm_getFromAvailable, [JR.lget(f, :foundIndex), p_width, p_height]))
         if (JR.lget(f, :image) == NullImage.jstatic_NULL_IMAGE()) do
-            JR.put(this, :volume, JR.add(JR.get(this, :volume), JR.int32(p_width * p_height)))
+            JR.rput(this, :volume, JR.like(JR.get(this, :volume), JR.add(JR.get(this, :volume), JR.int32(p_width * p_height))))
             if (JR.get(this, :volume) > 32000) do
                 JR.call(JR.get(this, :tsUtil), :jm_gc, [])
-                JR.put(this, :volume, 0)
+                JR.rput(this, :volume, 0)
             end
             JR.lset(f, :image, JR.call(this, :jm_createImage, [p_caller, p_width, p_height]))
             l_widths = JR.get(this, :widths)
@@ -112,7 +123,7 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
                     JR.lset(f, :foundIndex, JR.get(this, :nextIndex))
                     JR.aset(l_widths, JR.get(this, :nextIndex), p_width)
                     JR.aset(JR.get(this, :heights), JR.get(this, :nextIndex), p_height)
-                    JR.postinc(this, :nextIndex, 1)
+                    JR.postinc(this, :nextIndex, 1, :auto)
                 end
                 JR.call(JR.aget(JR.get(this, :listOfList), JR.lget(f, :foundIndex)), :jm_add, [JR.lget(f, :image)])
             end
@@ -139,8 +150,11 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
             try do
                 JR.lset(f, :image, JR.call(this, :jm_createImageFromInputStream, [p_key, l_resourceInputStream]))
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, ["Exception: Trying Again After GC", this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["InputStream: "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [l_resourceInputStream])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :GET)])
                 JR.call(JR.get(this, :tsUtil), :jm_gc, [])
@@ -148,6 +162,8 @@ def jstatic_NULL_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :NULL_IMAGE_CACHE,
                 JR.call(JR.get(this, :logUtil), :jm_putF, [Memory.jm_getInfo(), this, JR.get(JR.get(this, :commonStrings), :GET)])
                 J.Thread.jm_sleep(100)
                 JR.lset(f, :image, JR.call(this, :jm_createImageFromInputStream, [p_key, l_resourceInputStream]))
+                        true -> throw({:jexception, jexception})
+                    end
             end
             if J2MEUtil.jm_isHTML() do
                 nil

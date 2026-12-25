@@ -1,57 +1,71 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import org.allbinary.image.GameFeatureImageCacheFactory
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationBehaviorFactory
-% import org.allbinary.graphics.displayable.ScreenRelationalUtil
-% import org.allbinary.logic.math.PrimitiveIntUtil
-% import org.allbinary.media.image.ImageScaleUtil
-% import org.microemu.android.device.AndroidImageInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('AllBinaryScreenRelationalImageAnimationInterfaceFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AllBinaryScreenRelationalImageAnimationInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseImageAnimationFactory', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BaseImageAnimationFactory
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, lastImage}, get({'NullImage', 'NULL_IMAGE'})),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Image, AnimationBehaviorFactory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, AnimationBehaviorFactory),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :lastImage, nil)
+    nil
+  end
 
-'$init'(This, Image, AnimationBehaviorFactory) ->
-        'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), 0, 0, 0, 0, AnimationBehaviorFactory),
-        init_fields(This),
-        case (get({This, lastImage}) =/= get({'NullImage', 'NULL_IMAGE'})) of
-            true ->
-            AndroidImageInterface = get({This, lastImage}),
-            (fun(Target_N66053) -> (get({Target_N66053, '$class'})):recycle(Target_N66053) end)((get({AndroidImageInterface, '$class'})):getBitmap(AndroidImageInterface));
-            false -> ok
-        end,
-        Scale = (fun(Target_N66096) -> (get({Target_N66096, '$class'})):getScaleImage(Target_N66096, Image) end)('ScreenRelationalUtil':getInstance()),
-        put({This, lastImage}, (fun(Target_N66161) -> (get({Target_N66161, '$class'})):createImage(Target_N66161, 'GameFeatureImageCacheFactory':getInstance(), (get({This, '$class'})):getImage(This), Scale, Scale, false) end)('ImageScaleUtil':getInstance())).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :lastImage, NullImage.jstatic_NULL_IMAGE())
+    nil
+  end
 
-% throws Exception
-getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        'ImageAnimation':new(get({This, lastImage}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory}))).
+
+  def jnew(p_image, p_animationBehaviorFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_animationBehaviorFactory)
+    this
+  end
+
+  def jinit(this, p_image, p_animationBehaviorFactory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BaseImageAnimationFactory.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), 0, 0, 0, 0, p_animationBehaviorFactory)
+        AllBinaryScreenRelationalImageAnimationInterfaceFactory.jinitfields(this)
+        if (JR.get(this, :lastImage) != NullImage.jstatic_NULL_IMAGE()) do
+            l_androidImageInterface = JR.get(this, :lastImage)
+            JR.call(JR.call(l_androidImageInterface, :jm_getBitmap, []), :jm_recycle, [])
+        end
+        l_scale = JR.call(ScreenRelationalUtil.jm_getInstance(), :jm_getScaleImage, [p_image])
+        JR.rput(this, :lastImage, JR.call(ImageScaleUtil.jm_getInstance(), :jm_createImage, [GameFeatureImageCacheFactory.jm_getInstance(), JR.call(this, :jm_getImage, []), l_scale, l_scale, false]))
+    end)
+  end
+
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
+    _ = this
+    ImageAnimation.jnew(JR.get(this, :lastImage), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))
+  end
+
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
+end
+
 

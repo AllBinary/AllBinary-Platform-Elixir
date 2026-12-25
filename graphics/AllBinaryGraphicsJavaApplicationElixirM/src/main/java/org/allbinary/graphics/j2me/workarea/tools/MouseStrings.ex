@@ -1,50 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
--module('MouseStrings').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule MouseStrings do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'MouseStrings':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'MOUSE_PRESSED'}, "mousePressed"),
-    put({This, 'MOUSE_RELEASED'}, "mouseReleased"),
-    put({This, 'MOUSE_CLICKED'}, "mouseClicked"),
-    put({This, 'MOUSE_DRAGGED'}, "mouseDragged"),
-    put({This, 'MOUSE_MOVED'}, "mouseMoved"),
-    put({This, 'MOUSE_PRESSED_LABEL'}, lists:concat(["MousePressed", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_RELEASED_LABEL'}, lists:concat(["MouseReleased", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_CLICKED_LABEL'}, lists:concat(["MouseClicked", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_DRAGGED_LABEL'}, lists:concat(["MouseDragged", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    put({This, 'MOUSE_MOVED_LABEL'}, lists:concat(["MouseMoved", get({'CommonSeps':getInstance(), 'COLON_SEP'})])),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(MouseStrings.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :MOUSE_PRESSED, nil)
+    JR.put(this, :MOUSE_RELEASED, nil)
+    JR.put(this, :MOUSE_CLICKED, nil)
+    JR.put(this, :MOUSE_DRAGGED, nil)
+    JR.put(this, :MOUSE_MOVED, nil)
+    JR.put(this, :MOUSE_PRESSED_LABEL, nil)
+    JR.put(this, :MOUSE_RELEASED_LABEL, nil)
+    JR.put(this, :MOUSE_CLICKED_LABEL, nil)
+    JR.put(this, :MOUSE_DRAGGED_LABEL, nil)
+    JR.put(this, :MOUSE_MOVED_LABEL, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :MOUSE_PRESSED, "mousePressed")
+        JR.rput(this, :MOUSE_RELEASED, "mouseReleased")
+        JR.rput(this, :MOUSE_CLICKED, "mouseClicked")
+        JR.rput(this, :MOUSE_DRAGGED, "mouseDragged")
+        JR.rput(this, :MOUSE_MOVED, "mouseMoved")
+        JR.rput(this, :MOUSE_PRESSED_LABEL, "MousePressed" <> JR.str(JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)))
+        JR.rput(this, :MOUSE_RELEASED_LABEL, "MouseReleased" <> JR.str(JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)))
+        JR.rput(this, :MOUSE_CLICKED_LABEL, "MouseClicked" <> JR.str(JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)))
+        JR.rput(this, :MOUSE_DRAGGED_LABEL, "MouseDragged" <> JR.str(JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)))
+        JR.rput(this, :MOUSE_MOVED_LABEL, "MouseMoved" <> JR.str(JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)))
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'MouseStrings', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    MouseStrings.jstatic_instance()
+  end
+end
+
 

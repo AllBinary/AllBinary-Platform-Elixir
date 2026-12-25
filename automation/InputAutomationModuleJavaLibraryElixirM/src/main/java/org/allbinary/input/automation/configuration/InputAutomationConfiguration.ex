@@ -1,82 +1,109 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.configuration
-% import java.io.File
-% import java.util.List
-% import javax.xml.bind.JAXBContext
-% import javax.xml.bind.Marshaller
-% import javax.xml.bind.annotation.XmlAccessType
-% import javax.xml.bind.annotation.XmlAccessorType
-% import javax.xml.bind.annotation.XmlElement
-% import javax.xml.bind.annotation.XmlRootElement
-% import javax.xml.bind.annotation.XmlType
-% import org.allbinary.data.tree.dom.document.DomDocumentFileHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.FileUtil
-% import org.allbinary.logic.io.file.FileWrapperUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringUtil
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
--module('InputAutomationConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#name="inputAutomationConfiguration", 
+defmodule InputAutomationConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'FILENAME'}, "InputAutomationConfig.xml"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getFile, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, installed}, false),
-    put({This, inputAutomationModuleConfigurationList}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_FILENAME(), do: "InputAutomationConfig.xml"
+  def jstatic_set_FILENAME(value), do: JR.static_put(__MODULE__, :FILENAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :installed, false)
+    JR.put(this, :inputAutomationModuleConfigurationList, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getFile() ->
-        'File':new(get({'InputAutomationConfiguration', 'FILENAME'})).
 
-isInstalled(This) ->
-        get({This, installed}).
+  def jm_getFile() do
+    J.File.jnew(InputAutomationConfiguration.jstatic_FILENAME())
+  end
 
-setInstalled(This, Installed) when is_boolean(Installed) ->
-        put({This, installed}, Installed),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Installed: ", Installed]), This, "setIntalled").
 
-getInputAutomationModuleConfigurationList(This) ->
-        get({This, inputAutomationModuleConfigurationList}).
+  def jm_isInstalled(this) do
+    _ = this
+    JR.get(this, :installed)
+  end
 
-% throws Exception
-save(This) ->
-        Document = 'DomDocumentHelper':create(),
-        File = 'File':new(get({'InputAutomationConfiguration', 'FILENAME'})),
-        (fun(Target_N66779) -> (get({Target_N66779, '$class'})):copy(Target_N66779, 'AbPath':new((get({File, '$class'})):getAbsolutePath(File), get({'StringUtil':getInstance(), 'EMPTY_STRING'})), 'AbPath':new(lists:concat([(get({File, '$class'})):getAbsolutePath(File), ".bak.xml"]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))) end)('FileUtil':getInstance()),
-        JaxbContext = 'JAXBContext':newInstance('InputAutomationConfiguration'),
-        Marshaller = (get({JaxbContext, '$class'})):createMarshaller(JaxbContext),
-        (get({Marshaller, '$class'})):setProperty(Marshaller, get({'Marshaller', 'JAXB_FORMATTED_OUTPUT'}), true),
-        (get({Marshaller, '$class'})):marshal(Marshaller, This, Document),
-        'DomDocumentFileHelper':save('FileWrapperUtil':wrapFile(File), Document).
+
+  def jm_setInstalled(this, p_installed) when is_boolean(p_installed) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :installed, p_installed)
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Installed: " <> JR.str(p_installed), this, "setIntalled"])
+    end)
+  end
+
+
+  def jm_getInputAutomationModuleConfigurationList(this) do
+    _ = this
+    JR.get(this, :inputAutomationModuleConfigurationList)
+  end
+
+
+  def jm_save(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_document = DomDocumentHelper.jm_create()
+        l_file = J.File.jnew(InputAutomationConfiguration.jstatic_FILENAME())
+        JR.call(FileUtil.jm_getInstance(), :jm_copy, [AbPath.jnew(JR.call(l_file, :jm_getAbsolutePath, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), AbPath.jnew(JR.str(JR.call(l_file, :jm_getAbsolutePath, [])) <> ".bak.xml", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))])
+        l_jaxbContext = JAXBContext.jm_newInstance("InputAutomationConfiguration")
+        l_marshaller = JR.call(l_jaxbContext, :jm_createMarshaller, [])
+        JR.call(l_marshaller, :jm_setProperty, [Marshaller.jstatic_JAXB_FORMATTED_OUTPUT(), true])
+        JR.call(l_marshaller, :jm_marshal, [this, l_document])
+        DomDocumentFileHelper.jm_save(FileWrapperUtil.jm_wrapFile(l_file), l_document)
+    end)
+  end
+end
+
 

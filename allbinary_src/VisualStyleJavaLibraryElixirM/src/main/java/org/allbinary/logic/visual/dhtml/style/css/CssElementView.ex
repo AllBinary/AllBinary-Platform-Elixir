@@ -1,143 +1,186 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.dhtml.style.css
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.dhtml.style.css.property.CssPropertiesValidationFactory
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css
 
--module('CssElementView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule CssElementView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'TITLE'}, "title"),
-    put({This, 'DESCRIPTION'}, "description"),
-    put({This, value}, undefined),
-    put({This, title}, undefined),
-    put({This, description}, undefined),
-    put({This, cssElementVector}, undefined),
-    put({This, cssPropertyVector}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :TITLE, nil)
+    JR.put(this, :DESCRIPTION, nil)
+    JR.put(this, :value, nil)
+    JR.put(this, :title, nil)
+    JR.put(this, :description, nil)
+    JR.put(this, :cssElementVector, nil)
+    JR.put(this, :cssPropertyVector, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, cssPropertyVector}, 'BasicArrayListD':new()),
-        StringUtil = 'StringUtil':getInstance(),
-        put({This, title}, get({StringUtil, 'EMPTY_STRING'})),
-        put({This, description}, get({StringUtil, 'EMPTY_STRING'})),
-        put({This, value}, get({StringUtil, 'EMPTY_STRING'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :TITLE, "title")
+        JR.rput(this, :DESCRIPTION, "description")
+        
+        
+        
+        
+        
+    nil
+  end
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
 
-'$init'(This, Node) ->
-    init_fields(This),
-        try
-            ValueNode = 'DomSearchHelper':getNode(get({'DomData', 'VALUE'}), (get({Node, '$class'})):getChildNodes(Node)),
-            put({This, value}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
-            TitleValueNode = 'DomSearchHelper':getNodeNoThrow(get({This, 'TITLE'}), (get({Node, '$class'})):getChildNodes(Node)),
-            case (TitleValueNode =/= undefined) of
-                true ->
-                put({This, title}, 'DomNodeHelper':getTextNodeValue(TitleValueNode));
-                false ->
-                StringUtil = 'StringUtil':getInstance(),
-                put({This, title}, get({StringUtil, 'EMPTY_STRING'}))
-            end,
-            DescriptionValueNode = 'DomSearchHelper':getNodeNoThrow(get({This, 'DESCRIPTION'}), (get({Node, '$class'})):getChildNodes(Node)),
-            case (DescriptionValueNode =/= undefined) of
-                true ->
-                put({This, description}, 'DomNodeHelper':getTextNodeValue(DescriptionValueNode));
-                false ->
-                put({This, description}, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N67456) -> (get({Target_N67456, '$class'})):toString(Target_N67456) end)((fun(Target_N67463) -> (get({Target_N67463, '$class'})):append(Target_N67463, get({This, description})) end)((fun(Target_N67470) -> (get({Target_N67470, '$class'})):append(Target_N67470, "\nDescription: ") end)((fun(Target_N67477) -> (get({Target_N67477, '$class'})):append(Target_N67477, get({This, title})) end)((fun(Target_N67484) -> (get({Target_N67484, '$class'})):append(Target_N67484, "\nTitle: ") end)((fun(Target_N67491) -> (get({Target_N67491, '$class'})):append(Target_N67491, get({This, value})) end)((fun(Target_N67498) -> (get({Target_N67498, '$class'})):append(Target_N67498, "Value: ") end)('StringMaker':new()))))))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                false -> ok
-            end,
-            CssElementStyleNodeVector = 'DomSearchHelper':getAllNodes(get({'CssElementData':getInstance(), 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Child Css Elements: ", (get({CssElementStyleNodeVector, '$class'})):size(CssElementStyleNodeVector)]), This, "CssElementView()");
-                false -> ok
-            end,
-            put({This, cssElementVector}, 'CssElementsValidationFactory':getInstance(CssElementStyleNodeVector)),
-            NodeList = (get({Node, '$class'})):getChildNodes(Node),
-            put({This, cssPropertyVector}, 'CssPropertiesValidationFactory':getInstance(NodeList))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (fun(Target_N68287) -> (get({Target_N68287, '$class'})):toString(Target_N68287) end)((fun(Target_N68294) -> (get({Target_N68294, '$class'})):append(Target_N68294, get({This, description})) end)((fun(Target_N68301) -> (get({Target_N68301, '$class'})):append(Target_N68301, "\nDescription: ") end)((fun(Target_N68308) -> (get({Target_N68308, '$class'})):append(Target_N68308, get({This, title})) end)((fun(Target_N68315) -> (get({Target_N68315, '$class'})):append(Target_N68315, "\nTitle: ") end)((fun(Target_N68322) -> (get({Target_N68322, '$class'})):append(Target_N68322, get({This, value})) end)((fun(Target_N68329) -> (get({Target_N68329, '$class'})):append(Target_N68329, "Value: ") end)('StringMaker':new()))))))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error({'Exception', "CssElementView"})
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getValue(This) ->
-        get({This, value}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :cssPropertyVector, BasicArrayListD.jnew())
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.rput(this, :title, JR.get(l_stringUtil, :EMPTY_STRING))
+        JR.rput(this, :description, JR.get(l_stringUtil, :EMPTY_STRING))
+        JR.rput(this, :value, JR.get(l_stringUtil, :EMPTY_STRING))
+    end)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N68608) -> (get({Target_N68608, '$class'})):createHashMap(Target_N68608) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'DomData', 'VALUE'}), get({This, value})),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'TITLE'}), get({This, title})),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'DESCRIPTION'}), get({This, description})),
-        HashMap.
 
-% throws Exception
-toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["CssView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode");
-            false -> ok
-        end,
-        Node = 'ModDomHelper':createNodeWithValueNodes(Document, get({'CssElementData':getInstance(), 'NAME'}), HashMap),
-        Size = (get({get({This, cssPropertyVector}), '$class'})):size(get({This, cssPropertyVector})),
-        lists:foreach(fun(Index) ->
-            CssPropertyDomNodeInterface = (get({get({This, cssPropertyVector}), '$class'})):get(get({This, cssPropertyVector}), Index),
-            (get({Node, '$class'})):appendChild(Node, (get({CssPropertyDomNodeInterface, '$class'})):toXmlNode(CssPropertyDomNodeInterface, Document))
-        end, lists:seq(0, Size - 1)),
-        Size2 = (get({get({This, cssElementVector}), '$class'})):size(get({This, cssElementVector})),
-        lists:foreach(fun(Index) ->
-            CssElementDomNodeInterface = (get({get({This, cssElementVector}), '$class'})):get(get({This, cssElementVector}), Index),
-            (get({Node, '$class'})):appendChild(Node, (get({CssElementDomNodeInterface, '$class'})):toXmlNode(CssElementDomNodeInterface, Document))
-        end, lists:seq(0, Size2 - 1)),
-        Node.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
+
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            l_valueNode = DomSearchHelper.jm_getNode(DomData.jstatic_VALUE(), JR.call(p_node, :jm_getChildNodes, []))
+            JR.rput(this, :value, DomNodeHelper.jm_getTextNodeValue(l_valueNode))
+            l_titleValueNode = DomSearchHelper.jm_getNodeNoThrow(JR.get(this, :TITLE), JR.call(p_node, :jm_getChildNodes, []))
+            if (l_titleValueNode != nil) do
+                JR.rput(this, :title, DomNodeHelper.jm_getTextNodeValue(l_titleValueNode))
+            else
+                l_stringUtil = StringUtil.jm_getInstance()
+                JR.rput(this, :title, JR.get(l_stringUtil, :EMPTY_STRING))
+            end
+            l_descriptionValueNode = DomSearchHelper.jm_getNodeNoThrow(JR.get(this, :DESCRIPTION), JR.call(p_node, :jm_getChildNodes, []))
+            if (l_descriptionValueNode != nil) do
+                JR.rput(this, :description, DomNodeHelper.jm_getTextNodeValue(l_descriptionValueNode))
+            else
+                JR.rput(this, :description, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Value: "]), :jm_append, [JR.get(this, :value)]), :jm_append, ["\nTitle: "]), :jm_append, [JR.get(this, :title)]), :jm_append, ["\nDescription: "]), :jm_append, [JR.get(this, :description)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            end
+            l_cssElementStyleNodeVector = DomSearchHelper.jm_getAllNodes(JR.get(CssElementData.jm_getInstance(), :NAME), JR.call(p_node, :jm_getChildNodes, []))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Child Css Elements: " <> JR.str(JR.call(l_cssElementStyleNodeVector, :jm_size, [])), this, "CssElementView()"])
+            end
+            JR.rput(this, :cssElementVector, CssElementsValidationFactory.jm_getInstance(l_cssElementStyleNodeVector))
+            l_nodeList = JR.call(p_node, :jm_getChildNodes, [])
+            JR.rput(this, :cssPropertyVector, CssPropertiesValidationFactory.jm_getInstance(l_nodeList))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Value: "]), :jm_append, [JR.get(this, :value)]), :jm_append, ["\nTitle: "]), :jm_append, [JR.get(this, :title)]), :jm_append, ["\nDescription: "]), :jm_append, [JR.get(this, :description)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.exception("Exception", "CssElementView")})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getValue(this) do
+    _ = this
+    JR.get(this, :value)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [DomData.jstatic_VALUE(), JR.get(this, :value)])
+        JR.call(l_hashMap, :jm_put, [JR.get(this, :TITLE), JR.get(this, :title)])
+        JR.call(l_hashMap, :jm_put, [JR.get(this, :DESCRIPTION), JR.get(this, :description)])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["CssView HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toXmlNode"])
+        end
+        l_node = ModDomHelper.jm_createNodeWithValueNodes(p_document, JR.get(CssElementData.jm_getInstance(), :NAME), l_hashMap)
+        l_size = JR.call(JR.get(this, :cssPropertyVector), :jm_size, [])
+        (jloop_n74605 = fn jloop_n74605, l_index ->
+          if (l_index < l_size) do
+            l_cssPropertyDomNodeInterface = JR.call(JR.get(this, :cssPropertyVector), :jm_get, [l_index])
+            JR.call(l_node, :jm_appendChild, [JR.call(l_cssPropertyDomNodeInterface, :jm_toXmlNode, [p_document])])
+            jloop_n74605.(jloop_n74605, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74605.(jloop_n74605, 0))
+        l_size2 = JR.call(JR.get(this, :cssElementVector), :jm_size, [])
+        (jloop_n74847 = fn jloop_n74847, l_index ->
+          if (l_index < l_size2) do
+            l_cssElementDomNodeInterface = JR.call(JR.get(this, :cssElementVector), :jm_get, [l_index])
+            JR.call(l_node, :jm_appendChild, [JR.call(l_cssElementDomNodeInterface, :jm_toXmlNode, [p_document])])
+            jloop_n74847.(jloop_n74847, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74847.(jloop_n74847, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

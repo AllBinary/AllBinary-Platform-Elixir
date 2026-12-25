@@ -1,72 +1,151 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info.objectConfig
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig
 
--module('TransformInfoObjectConfigInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule TransformInfoObjectConfigInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('DomDocumentMappingInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomDocumentMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_containsView), do: TransformInfoInterface
+  def jparam_type(:jm_getTransformsGroup), do: String
+  def jparam_type(:jm_setOutputTypeName), do: String
+  def jparam_type(_), do: nil
 
 
-containsView(This, TransformInfoInterface) ->
-    erlang:error({abstract_method, containsView}).
 
-% throws Exception
-getName(This) ->
-    erlang:error({abstract_method, getName}).
+  def jm_containsView(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "containsView")})
+    end)
+  end
 
-% throws Exception
-getTransformsGroup(This, Group) when (is_list(Group) orelse Group =:= undefined) ->
-    erlang:error({abstract_method, getTransformsGroup}).
 
-% throws Exception
-getTransforms(This) ->
-    erlang:error({abstract_method, getTransforms}).
+  def jm_getName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getName")})
+    end)
+  end
 
-% throws Exception
-getParentTransforms(This) ->
-    erlang:error({abstract_method, getParentTransforms}).
 
-% throws Exception
-getGroupTransforms(This) ->
-    erlang:error({abstract_method, getGroupTransforms}).
+  def jm_getTransformsGroup(this, p_group) when (is_binary(p_group) or is_nil(p_group)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTransformsGroup")})
+    end)
+  end
 
-% throws Exception
-getOutputTypeName(This) ->
-    erlang:error({abstract_method, getOutputTypeName}).
 
-setOutputTypeName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setOutputTypeName}).
+  def jm_getTransforms(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTransforms")})
+    end)
+  end
 
-% throws Exception
-getInputOutputTypeName(This) ->
-    erlang:error({abstract_method, getInputOutputTypeName}).
 
-% throws Exception
-getInputOutputTypeFile(This) ->
-    erlang:error({abstract_method, getInputOutputTypeFile}).
+  def jm_getParentTransforms(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getParentTransforms")})
+    end)
+  end
 
-% throws Exception
-getImportUriPath(This) ->
-    erlang:error({abstract_method, getImportUriPath}).
 
-toString(This) ->
-    erlang:error({abstract_method, toString}).
+  def jm_getGroupTransforms(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGroupTransforms")})
+    end)
+  end
+
+
+  def jm_getOutputTypeName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getOutputTypeName")})
+    end)
+  end
+
+
+  def jm_setOutputTypeName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setOutputTypeName")})
+    end)
+  end
+
+
+  def jm_getInputOutputTypeName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getInputOutputTypeName")})
+    end)
+  end
+
+
+  def jm_getInputOutputTypeFile(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getInputOutputTypeFile")})
+    end)
+  end
+
+
+  def jm_getImportUriPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getImportUriPath")})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toString")})
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule HighScoreUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresResultsListener]
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule HighScoreUtil do
   def jparam_type(:jm_submit), do: MyCanvas
   def jparam_type(_), do: nil
 
-def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXTBOX_COMMAND, fn -> Command.jnew("Submit", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1) end)
+def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXTBOX_COMMAND, fn -> nil end)
   def jstatic_set_SUBMIT_TEXTBOX_COMMAND(value), do: JR.static_put(__MODULE__, :SUBMIT_TEXTBOX_COMMAND, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SUBMIT_TEXTBOX_COMMAND, fn -> jstatic_set_SUBMIT_TEXTBOX_COMMAND(Command.jnew("Submit", JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Command.jstatic_SCREEN(), 1)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -45,8 +56,8 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
@@ -70,12 +81,12 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
-        JR.put(this, :highScoresHelper, p_highScoresHelper)
-        JR.put(this, :highScoresArray, JR.call(JR.get(this, :highScoresHelper), :jm_getHighScoresArray, []))
-        JR.put(this, :highScore, p_highScore)
-        JR.put(this, :abeClientInformation, p_abeClientInformation)
-        JR.put(this, :gameInfo, p_gameInfo)
+        JR.rput(this, :highScoresFactoryInterface, p_highScoresFactoryInterface)
+        JR.rput(this, :highScoresHelper, p_highScoresHelper)
+        JR.rput(this, :highScoresArray, JR.call(JR.get(this, :highScoresHelper), :jm_getHighScoresArray, []))
+        JR.rput(this, :highScore, p_highScore)
+        JR.rput(this, :abeClientInformation, p_abeClientInformation)
+        JR.rput(this, :gameInfo, p_gameInfo)
     end)
   end
 
@@ -84,7 +95,7 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :highScoresArray, p_highScoresArray)
+        JR.rput(this, :highScoresArray, p_highScoresArray)
         JR.put(this, :firstTime, false)
         JR.call(this, :jm_saveHighScore, [])
     end)
@@ -115,16 +126,16 @@ def jstatic_SUBMIT_TEXTBOX_COMMAND(), do: JR.static_get(__MODULE__, :SUBMIT_TEXT
         end
         JR.lset(f, :highScores, nil)
         JR.lset(f, :highScoresAsString, nil)
-        (jloop_n67512 = fn jloop_n67512, l_index ->
+        (jloop_n80263 = fn jloop_n80263, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArray), l_index))
             JR.call(JR.lget(f, :highScores), :jm_addHighScore, [JR.get(this, :highScore)])
             JR.lset(f, :highScoresAsString, JR.call(JR.lget(f, :highScores), :jm_toString, []))
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added/Adding Score: "]), :jm_append, [JR.lget(f, :highScoresAsString)]), :jm_toString, []), this, "saveHighScore"])
-            jloop_n67512.(jloop_n67512, JR.int32(l_index + 1))
+            jloop_n80263.(jloop_n80263, JR.int32(l_index + 1))
           end
         end
-        jloop_n67512.(jloop_n67512, 0))
+        jloop_n80263.(jloop_n80263, 0))
         JR.call(JR.get(this, :highScoresHelper), :jm_setHighScoresArray, [JR.get(this, :highScoresArray)])
     end)
   end

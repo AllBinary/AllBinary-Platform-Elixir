@@ -1,113 +1,177 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
--module('AlwaysActionScriptConditionJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AlwaysActionScriptConditionJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, alwaysActionScriptConditionInterface}, undefined),
-    put({This, alwaysActionJButton}, undefined),
-    put({This, alwaysActionJDialog}, undefined),
-    put({This, alwaysJComboBox}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jLabel2}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, titleJLabel}, undefined),
-    ok.
+  def jparam_type(:jm_setAlwaysActionJDialog), do: JDialog
+  def jparam_type(:jm_okJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_alwaysActionJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(AlwaysActionScriptConditionInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AlwaysActionScriptConditionInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :alwaysActionScriptConditionInterface, nil)
+    JR.put(this, :alwaysActionJButton, nil)
+    JR.put(this, :alwaysActionJDialog, nil)
+    JR.put(this, :alwaysJComboBox, nil)
+    JR.put(this, :jLabel1, nil)
+    JR.put(this, :jLabel2, nil)
+    JR.put(this, :okJButton, nil)
+    JR.put(this, :titleJLabel, nil)
+    nil
+  end
 
-'$init'(This, AlwaysActionScriptConditionInterface) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This),
-        put({This, alwaysActionScriptConditionInterface}, AlwaysActionScriptConditionInterface),
-        (get({This, '$class'})):set(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-set(This) ->
-        case (get({get({This, alwaysActionScriptConditionInterface}), '$class'})):isIsOn(get({This, alwaysActionScriptConditionInterface})) of
-            true ->
-            (get({get({This, alwaysJComboBox}), '$class'})):setSelectedIndex(get({This, alwaysJComboBox}), 0);
-            false ->
-            (get({get({This, alwaysJComboBox}), '$class'})):setSelectedIndex(get({This, alwaysJComboBox}), 1)
-        end,
-        (get({get({This, alwaysActionScriptConditionInterface}), '$class'})):log(get({This, alwaysActionScriptConditionInterface})).
 
-update(This) ->
-        case ((get({get({This, alwaysJComboBox}), '$class'})):getSelectedIndex(get({This, alwaysJComboBox})) =:= 0) of
-            true ->
-            (get({get({This, alwaysActionScriptConditionInterface}), '$class'})):setIsOn(get({This, alwaysActionScriptConditionInterface}), true);
-            false ->
-            (get({get({This, alwaysActionScriptConditionInterface}), '$class'})):setIsOn(get({This, alwaysActionScriptConditionInterface}), false)
-        end,
-        (get({get({This, alwaysActionScriptConditionInterface}), '$class'})):log(get({This, alwaysActionScriptConditionInterface})).
+  def jnew(p_alwaysActionScriptConditionInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_alwaysActionScriptConditionInterface)
+    this
+  end
 
-getAlwaysActionJDialog(This) ->
-        get({This, alwaysActionJDialog}).
+  def jinit(this, p_alwaysActionScriptConditionInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :alwaysActionScriptConditionInterface, p_alwaysActionScriptConditionInterface)
+        __MODULE__.jm_set(this)
+    end)
+  end
 
-setAlwaysActionJDialog(This, AlwaysActionJDialog) ->
-        put({This, alwaysActionJDialog}, AlwaysActionJDialog).
 
-initComponents(This) ->
-        put({This, alwaysActionJDialog}, 'JDialog':new()),
-        put({This, titleJLabel}, 'JLabel':new()),
-        put({This, okJButton}, 'JButton':new()),
-        put({This, jLabel2}, 'JLabel':new()),
-        put({This, alwaysJComboBox}, 'JComboBox':new()),
-        put({This, alwaysActionJButton}, 'JButton':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, alwaysActionJDialog}), '$class'})):setMinimumSize(get({This, alwaysActionJDialog}), 'Dimension':new(250, 150)),
-        (get({get({This, titleJLabel}), '$class'})):setText(get({This, titleJLabel}), "Always Condition Options"),
-        (get({get({This, okJButton}), '$class'})):setText(get({This, okJButton}), "OK"),
-        (get({get({This, okJButton}), '$class'})):addActionListener(get({This, okJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel2}), '$class'})):setText(get({This, jLabel2}), "On:"),
-        (get({get({This, alwaysJComboBox}), '$class'})):setModel(get({This, alwaysJComboBox}), 'DefaultComboBoxModel':new(array:from_list(["true", "false"]))),
-        AlwaysActionJDialogLayout = 'GroupLayout':new((get({get({This, alwaysActionJDialog}), '$class'})):getContentPane(get({This, alwaysActionJDialog}))),
-        (fun(Target_N67281) -> (get({Target_N67281, '$class'})):setLayout(Target_N67281, AlwaysActionJDialogLayout) end)((get({get({This, alwaysActionJDialog}), '$class'})):getContentPane(get({This, alwaysActionJDialog}))),
-        (get({AlwaysActionJDialogLayout, '$class'})):setHorizontalGroup(AlwaysActionJDialogLayout, (fun(Target_N67340) -> (get({Target_N67340, '$class'})):addGroup(Target_N67340, (fun(Target_N67408) -> (get({Target_N67408, '$class'})):addContainerGap(Target_N67408, 45, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N67415) -> (get({Target_N67415, '$class'})):addGroup(Target_N67415, (fun(Target_N67440) -> (get({Target_N67440, '$class'})):addGroup(Target_N67440, (fun(Target_N67951) -> (get({Target_N67951, '$class'})):addComponent(Target_N67951, get({This, okJButton})) end)((fun(Target_N67958) -> (get({Target_N67958, '$class'})):addGap(Target_N67958, 79, 79, 79) end)((get({AlwaysActionJDialogLayout, '$class'})):createSequentialGroup(AlwaysActionJDialogLayout)))) end)((fun(Target_N67447) -> (get({Target_N67447, '$class'})):addGroup(Target_N67447, (fun(Target_N67515) -> (get({Target_N67515, '$class'})):addGroup(Target_N67515, (fun(Target_N67563) -> (get({Target_N67563, '$class'})):addComponent(Target_N67563, get({This, titleJLabel})) end)((fun(Target_N67570) -> (get({Target_N67570, '$class'})):addGroup(Target_N67570, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N67682) -> (get({Target_N67682, '$class'})):addComponent(Target_N67682, get({This, alwaysJComboBox}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N67689) -> (get({Target_N67689, '$class'})):addPreferredGap(Target_N67689, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N67696) -> (get({Target_N67696, '$class'})):addComponent(Target_N67696, get({This, jLabel2})) end)((get({AlwaysActionJDialogLayout, '$class'})):createSequentialGroup(AlwaysActionJDialogLayout))))) end)((get({AlwaysActionJDialogLayout, '$class'})):createParallelGroup(AlwaysActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), false)))) end)((fun(Target_N67522) -> (get({Target_N67522, '$class'})):addGap(Target_N67522, 47, 47, 47) end)((get({AlwaysActionJDialogLayout, '$class'})):createSequentialGroup(AlwaysActionJDialogLayout)))) end)((get({AlwaysActionJDialogLayout, '$class'})):createParallelGroup(AlwaysActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({AlwaysActionJDialogLayout, '$class'})):createSequentialGroup(AlwaysActionJDialogLayout)))) end)((get({AlwaysActionJDialogLayout, '$class'})):createParallelGroup(AlwaysActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({AlwaysActionJDialogLayout, '$class'})):setVerticalGroup(AlwaysActionJDialogLayout, (fun(Target_N68062) -> (get({Target_N68062, '$class'})):addGroup(Target_N68062, (fun(Target_N68130) -> (get({Target_N68130, '$class'})):addContainerGap(Target_N68130) end)((fun(Target_N68137) -> (get({Target_N68137, '$class'})):addComponent(Target_N68137, get({This, okJButton})) end)((fun(Target_N68144) -> (get({Target_N68144, '$class'})):addGap(Target_N68144, 15, 15, 15) end)((fun(Target_N68151) -> (get({Target_N68151, '$class'})):addGroup(Target_N68151, (fun(Target_N68226) -> (get({Target_N68226, '$class'})):addComponent(Target_N68226, get({This, jLabel2})) end)((fun(Target_N68233) -> (get({Target_N68233, '$class'})):addComponent(Target_N68233, get({This, alwaysJComboBox}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AlwaysActionJDialogLayout, '$class'})):createParallelGroup(AlwaysActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N68158) -> (get({Target_N68158, '$class'})):addGap(Target_N68158, 20, 20, 20) end)((fun(Target_N68165) -> (get({Target_N68165, '$class'})):addComponent(Target_N68165, get({This, titleJLabel})) end)((fun(Target_N68172) -> (get({Target_N68172, '$class'})):addContainerGap(Target_N68172) end)((get({AlwaysActionJDialogLayout, '$class'})):createSequentialGroup(AlwaysActionJDialogLayout))))))))) end)((get({AlwaysActionJDialogLayout, '$class'})):createParallelGroup(AlwaysActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
-        (get({get({This, alwaysActionJButton}), '$class'})):setText(get({This, alwaysActionJButton}), "Edit"),
-        (get({get({This, alwaysActionJButton}), '$class'})):addActionListener(get({This, alwaysActionJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Always:"),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N68849) -> (get({Target_N68849, '$class'})):addGroup(Target_N68849, (fun(Target_N68917) -> (get({Target_N68917, '$class'})):addComponent(Target_N68917, get({This, alwaysActionJButton})) end)((fun(Target_N68924) -> (get({Target_N68924, '$class'})):addPreferredGap(Target_N68924, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), 33, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N68931) -> (get({Target_N68931, '$class'})):addComponent(Target_N68931, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69067) -> (get({Target_N69067, '$class'})):addGroup(Target_N69067, (fun(Target_N69135) -> (get({Target_N69135, '$class'})):addComponent(Target_N69135, get({This, alwaysActionJButton})) end)((fun(Target_N69142) -> (get({Target_N69142, '$class'})):addComponent(Target_N69142, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(JR.get(this, :alwaysActionScriptConditionInterface), :jm_isIsOn, []) do
+            JR.call(JR.get(this, :alwaysJComboBox), :jm_setSelectedIndex, [0])
+        else
+            JR.call(JR.get(this, :alwaysJComboBox), :jm_setSelectedIndex, [1])
+        end
+        JR.call(JR.get(this, :alwaysActionScriptConditionInterface), :jm_log, [])
+    end)
+  end
 
-okJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):update(This),
-        (fun(Target_N69288) -> (get({Target_N69288, '$class'})):setVisible(Target_N69288, false) end)((get({This, '$class'})):getAlwaysActionJDialog(This)).
 
-alwaysActionJButtonActionPerformed(This, Evt) ->
-        (fun(Target_N69405) -> (get({Target_N69405, '$class'})):setVisible(Target_N69405, true) end)((get({This, '$class'})):getAlwaysActionJDialog(This)).
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(JR.get(this, :alwaysJComboBox), :jm_getSelectedIndex, []) == 0) do
+            JR.call(JR.get(this, :alwaysActionScriptConditionInterface), :jm_setIsOn, [true])
+        else
+            JR.call(JR.get(this, :alwaysActionScriptConditionInterface), :jm_setIsOn, [false])
+        end
+        JR.call(JR.get(this, :alwaysActionScriptConditionInterface), :jm_log, [])
+    end)
+  end
+
+
+  def jm_getAlwaysActionJDialog(this) do
+    _ = this
+    JR.get(this, :alwaysActionJDialog)
+  end
+
+
+  def jm_setAlwaysActionJDialog(this, p_alwaysActionJDialog) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :alwaysActionJDialog, p_alwaysActionJDialog)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :alwaysActionJDialog, JDialog.jnew())
+        JR.rput(this, :titleJLabel, JLabel.jnew())
+        JR.rput(this, :okJButton, JButton.jnew())
+        JR.rput(this, :jLabel2, JLabel.jnew())
+        JR.rput(this, :alwaysJComboBox, JComboBox.jnew())
+        JR.rput(this, :alwaysActionJButton, JButton.jnew())
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.call(JR.get(this, :alwaysActionJDialog), :jm_setMinimumSize, [Dimension.jnew(250, 150)])
+        JR.call(JR.get(this, :titleJLabel), :jm_setText, ["Always Condition Options"])
+        JR.call(JR.get(this, :okJButton), :jm_setText, ["OK"])
+        JR.call(JR.get(this, :okJButton), :jm_addActionListener, [AlwaysActionScriptConditionJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :jLabel2), :jm_setText, ["On:"])
+        JR.call(JR.get(this, :alwaysJComboBox), :jm_setModel, [DefaultComboBoxModel.jnew(JR.afrom(["true", "false"]))])
+        l_alwaysActionJDialogLayout = GroupLayout.jnew(JR.call(JR.get(this, :alwaysActionJDialog), :jm_getContentPane, []))
+        JR.call(JR.call(JR.get(this, :alwaysActionJDialog), :jm_getContentPane, []), :jm_setLayout, [l_alwaysActionJDialogLayout])
+        JR.call(l_alwaysActionJDialogLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [47, 47, 47]), :jm_addGroup, [JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING), false]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :alwaysJComboBox), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addComponent, [JR.get(this, :titleJLabel)])])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [79, 79, 79]), :jm_addComponent, [JR.get(this, :okJButton)])])]), :jm_addContainerGap, [45, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_alwaysActionJDialogLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :titleJLabel)]), :jm_addGap, [20, 20, 20]), :jm_addGroup, [JR.call(JR.call(JR.call(l_alwaysActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :alwaysJComboBox), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addComponent, [JR.get(this, :jLabel2)])]), :jm_addGap, [15, 15, 15]), :jm_addComponent, [JR.get(this, :okJButton)]), :jm_addContainerGap, [])])])
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(100, 0)])
+        JR.call(JR.get(this, :alwaysActionJButton), :jm_setText, ["Edit"])
+        JR.call(JR.get(this, :alwaysActionJButton), :jm_addActionListener, [AlwaysActionScriptConditionJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["Always:"])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), 33, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :alwaysActionJButton)])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addComponent, [JR.get(this, :alwaysActionJButton)])])])
+    end)
+  end
+
+
+  def jm_okJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_update(this)
+        JR.call(JR.call(this, :jm_getAlwaysActionJDialog, []), :jm_setVisible, [false])
+    end)
+  end
+
+
+  def jm_alwaysActionJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getAlwaysActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
+end
+
 

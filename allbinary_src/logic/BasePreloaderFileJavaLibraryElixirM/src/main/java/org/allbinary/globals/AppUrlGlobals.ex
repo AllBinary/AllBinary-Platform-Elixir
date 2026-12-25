@@ -17,14 +17,25 @@
 defmodule AppUrlGlobals do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: UrlGlobalsInterface
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_setWebappPath), do: String
   def jparam_type(_), do: nil
 
-def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_GLOBALS, fn -> AppUrlGlobals.jnew() end)
+def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_GLOBALS, fn -> nil end)
   def jstatic_set_NULL_APP_URL_GLOBALS(value), do: JR.static_put(__MODULE__, :NULL_APP_URL_GLOBALS, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_APP_URL_GLOBALS, fn -> jstatic_set_NULL_APP_URL_GLOBALS(AppUrlGlobals.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -36,7 +47,7 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :path, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :path, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -68,9 +79,9 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :path, p_path)
+        JR.rput(this, :path, p_path)
         if !((String.ends_with?(JR.get(this, :path), "\\") || String.ends_with?(JR.get(this, :path), "/"))) do
-            JR.put(this, :path, JR.get(this, :path) <> "\\")
+            JR.rput(this, :path, JR.str(JR.get(this, :path)) <> "\\")
         end
     end)
   end

@@ -16,6 +16,7 @@
 defmodule NullGameCanvasRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameCanvasRunnableInterface]
   def jstatic_method?(_, _), do: false
@@ -29,8 +30,18 @@ defmodule NullGameCanvasRunnable do
   def jparam_type(:jm_setThread), do: J.Thread
   def jparam_type(_), do: nil
 
-def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, fn -> NullGameCanvasRunnable.jnew() end)
+def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, fn -> nil end)
   def jstatic_set_NULL_GAME_CANVAS_RUNNABLE(value), do: JR.static_put(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GAME_CANVAS_RUNNABLE, fn -> jstatic_set_NULL_GAME_CANVAS_RUNNABLE(NullGameCanvasRunnable.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -42,7 +53,7 @@ def jstatic_NULL_GAME_CANVAS_RUNNABLE(), do: JR.static_get(__MODULE__, :NULL_GAM
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gameStateFactory, GameStateFactory.jm_getInstance())
+        JR.rput(this, :gameStateFactory, GameStateFactory.jm_getInstance())
     nil
   end
 

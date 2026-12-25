@@ -16,6 +16,7 @@
 defmodule TouchButtonLocationHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -61,11 +62,11 @@ defmodule TouchButtonLocationHelper do
       jinitfields(this)
         l_buttonSize = JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE)
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
-        JR.put(this, :totalColumns, round(((JR.call(l_displayInfo, :jm_getLastWidth, []) * 1.0) / (l_buttonSize * 1.0))))
-        JR.put(this, :totalRows, round(((JR.call(l_displayInfo, :jm_getLastHeight, []) * 1.0) / (l_buttonSize * 1.0))))
-        JR.put(this, :columnsRemainder, JR.jrem(JR.call(l_displayInfo, :jm_getLastWidth, []), l_buttonSize))
+        JR.put(this, :totalColumns, JR.jroundf(JR.fdiv(JR.i2f(JR.call(l_displayInfo, :jm_getLastWidth, [])), JR.i2f(l_buttonSize))))
+        JR.put(this, :totalRows, JR.jroundf(JR.fdiv(JR.i2f(JR.call(l_displayInfo, :jm_getLastHeight, [])), JR.i2f(l_buttonSize))))
+        JR.put(this, :columnsRemainder, rem(JR.call(l_displayInfo, :jm_getLastWidth, []), l_buttonSize))
         JR.put(this, :columnsRemainderHalf, (Bitwise.bsr(JR.get(this, :columnsRemainder), 1)))
-        JR.put(this, :rowsRemainder, JR.jrem(JR.call(l_displayInfo, :jm_getLastHeight, []), l_buttonSize))
+        JR.put(this, :rowsRemainder, rem(JR.call(l_displayInfo, :jm_getLastHeight, []), l_buttonSize))
         JR.put(this, :rowsRemainderHalf, (Bitwise.bsr(JR.get(this, :rowsRemainder), 1)))
     end)
   end

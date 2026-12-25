@@ -16,6 +16,7 @@
 defmodule Intermission do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [IntermissionInterface]
   def jstatic_method?(_, _), do: false
@@ -37,8 +38,8 @@ defmodule Intermission do
     _ = f
     _ = this
         
-        JR.put(this, :timeElapsedHelper, TimeDelayHelper.jnew(0))
-        JR.put(this, :intermissionEnableListener, NullIntermissionEnableListener.jm_getInstance())
+        JR.rput(this, :timeElapsedHelper, TimeDelayHelper.jnew(0))
+        JR.rput(this, :intermissionEnableListener, NullIntermissionEnableListener.jm_getInstance())
     nil
   end
 
@@ -64,7 +65,7 @@ defmodule Intermission do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :intermissionEnableListener, p_enableListener)
+        JR.rput(this, :intermissionEnableListener, p_enableListener)
     end)
   end
 

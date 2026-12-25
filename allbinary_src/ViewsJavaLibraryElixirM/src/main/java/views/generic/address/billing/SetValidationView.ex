@@ -1,56 +1,87 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.address.billing
-% import org.allbinary.globals.MESSAGES
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.billing
 
--module('SetValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule SetValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BillingAddressView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BillingAddressView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'BillingAddressView':'$init'(This, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isValid(This) ->
-        true.
 
-validationInfo(This) ->
-        get({get({'SetValidationView', 'MESSAGES'}), 'CONTACTADMIN'}).
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BillingAddressView.jinit(this, p_transformInfoInterface)
+        SetValidationView.jinitfields(this)
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'BillingAddressView':getTransformInfoInterface(This).
+  def jm_isValid(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    MESSAGES.jstatic_CONTACTADMIN()
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(BillingAddressView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

@@ -1,249 +1,340 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.business.user.CreateUserFactory
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.business.user.modules.User
-% import org.allbinary.business.user.role.UserRole
-% import org.allbinary.business.user.role.UserRoleData
-% import org.allbinary.business.user.role.UserRoleFactory
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.control.crypt.SuperCrypt
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user
 
--module('UserEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UserEntityInterface
+defmodule UserEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [UserEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "user"),
-    put({This, 'COMMAND_SUCCESS_FOR_USER'}, "Command Success for user: "),
-    put({This, 'PASSWORD_LABEL'}, " Password: "),
-    put({This, 'EQUALS'}, "=="),
-    put({This, 'COMMAND_SUCCESS_BUT_LOGIN_FAILED'}, "Command Success but login failed for user: "),
-    put({This, 'INVALID_PASSWORD_LABEL'}, " Password: \n\""),
-    put({This, 'NOT_EQUAL'}, "\"!=\""),
-    put({This, 'END_QUOTES'}, get({'CommonSeps':getInstance(), 'QUOTE'})),
-    ok.
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(:jm_getStoreManagers), do: StoreFrontInterface
+  def jparam_type(:jm_getUsersWithRole), do: UserRole
+  def jparam_type(:jm_getUsers), do: StoreFrontInterface
+  def jparam_type(:jm_getUser), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :tableName, nil)
+    JR.put(this, :COMMAND_SUCCESS_FOR_USER, nil)
+    JR.put(this, :PASSWORD_LABEL, nil)
+    JR.put(this, :EQUALS, nil)
+    JR.put(this, :COMMAND_SUCCESS_BUT_LOGIN_FAILED, nil)
+    JR.put(this, :INVALID_PASSWORD_LABEL, nil)
+    JR.put(this, :NOT_EQUAL, nil)
+    JR.put(this, :END_QUOTES, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tableName, "user")
+        JR.rput(this, :COMMAND_SUCCESS_FOR_USER, "Command Success for user: ")
+        JR.rput(this, :PASSWORD_LABEL, " Password: ")
+        JR.rput(this, :EQUALS, "==")
+        JR.rput(this, :COMMAND_SUCCESS_BUT_LOGIN_FAILED, "Command Success but login failed for user: ")
+        JR.rput(this, :INVALID_PASSWORD_LABEL, " Password: \n\"")
+        JR.rput(this, :NOT_EQUAL, "\"!=\"")
+        JR.rput(this, :END_QUOTES, JR.get(CommonSeps.jm_getInstance(), :QUOTE))
+    nil
+  end
 
-insert(This, Values) ->
-        try
-            'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'UserEntity', 'INSERT'}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        UserEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(this, :INSERT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'UserEntity', 'INSERT'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
-        end.
-
-% throws Exception
-getAdministrators(This) ->
-        (get({This, '$class'})):getUsersWithRole(This, get({'UserRoleFactory':getInstance(), 'ADMINISTRATOR'})).
-
-% throws Exception
-getStoreManagers(This, StoreFrontInterface) ->
-        KeysAndValues = (fun(Target_N67393) -> (get({Target_N67393, '$class'})):createHashMap(Target_N67393) end)('StdUtil':getInstance()),
-        UsersVector = 'BasicArrayListD':new(),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), (fun(Target_N67516) -> (get({Target_N67516, '$class'})):toString(Target_N67516) end)(get({'UserRoleFactory':getInstance(), 'STOREMANAGER'}))),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'UserData', 'PERMISSIONS'}), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        UsersHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
-        Size = (get({UsersHashMapVector, '$class'})):size(UsersHashMapVector),
-        lists:foreach(fun(I) ->
-            UserHashMap = (get({UsersHashMapVector, '$class'})):get(UsersHashMapVector, I),
-            case (UserHashMap =/= undefined) of
-                true ->
-                (get({UsersVector, '$class'})):add(UsersVector, 'User':new(UserHashMap));
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        UsersVector.
-
-% throws Exception
-getCustomers(This) ->
-        (get({This, '$class'})):getUsersWithRole(This, get({'UserRoleFactory':getInstance(), 'CUSTOMER'})).
-
-% throws Exception
-getUsersWithRole(This, UserRole) ->
-        KeysAndValues = (fun(Target_N68067) -> (get({Target_N68067, '$class'})):createHashMap(Target_N68067) end)('StdUtil':getInstance()),
-        UsersVector = 'BasicArrayListD':new(),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), (get({UserRole, '$class'})):toString(UserRole)),
-        UsersHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
-        Size = (get({UsersHashMapVector, '$class'})):size(UsersHashMapVector),
-        lists:foreach(fun(Index) ->
-            UserHashMap = (get({UsersHashMapVector, '$class'})):get(UsersHashMapVector, Index),
-            case (UserHashMap =/= undefined) of
-                true ->
-                (get({UsersVector, '$class'})):add(UsersVector, 'User':new(UserHashMap));
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        UsersVector.
-
-% throws Exception
-getUsers(This, StoreFrontInterface) ->
-        KeysAndValues = (fun(Target_N68594) -> (get({Target_N68594, '$class'})):createHashMap(Target_N68594) end)('StdUtil':getInstance()),
-        UsersVector = 'BasicArrayListD':new(),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'StoreFrontData':getInstance(), 'NAME'}), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        UsersHashMapVector = 'AbSqlBean':getRows(This, KeysAndValues),
-        Size = (get({UsersHashMapVector, '$class'})):size(UsersHashMapVector),
-        lists:foreach(fun(Index) ->
-            UserHashMap = (get({UsersHashMapVector, '$class'})):get(UsersHashMapVector, Index),
-            case (UserHashMap =/= undefined) of
-                true ->
-                (get({UsersVector, '$class'})):add(UsersVector, 'User':new(UserHashMap));
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        UsersVector.
-
-% throws Exception
-getUser(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        try
-        Row = (fun(Target_N69121) -> (get({Target_N69121, '$class'})):createHashMap(Target_N69121) end)('StdUtil':getInstance()),
-        (get({Row, '$class'})):put(Row, get({'UserData', 'USERNAME'}), UserName),
-        UserHashMap = 'AbSqlBean':getRow(This, Row),
-        case (UserHashMap =/= undefined) of
-            true ->
-            throw({'$return', 'CreateUserFactory':getInstance(UserHashMap)});
-            false ->
-            throw({'$return', undefined})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        try
-            'AbSqlBean':deleteWhere(This, Key, Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "deleteWhere");
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "deleteWhere", E);
-                false -> ok
-            end
-        end.
 
-login(This, UserName, Password) when (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
-        try
-        try
-            put({local, isUserNameAndPasswordCorrect}, 0),
-            Result = 'AbSqlBean':getField(This, get({'UserData', 'USERNAME'}), UserName, get({'UserData', 'PASSWORD'})),
-            Encryption = 'AbSqlBean':getField(This, get({'UserData', 'USERNAME'}), UserName, get({'EntryData':getInstance(), 'ENCRYPTION'})),
-            case ((Encryption =/= undefined) andalso ((get({Encryption, '$class'})):compareTo(Encryption, get({get({This, stringUtil}), 'EMPTY_STRING'})) =/= 0)) of
-                true ->
-                put({local, isUserNameAndPasswordCorrect}, (get({Result, '$class'})):compareTo(Result, (fun(Target_N70556) -> (get({Target_N70556, '$class'})):encrypt(Target_N70556, Password) end)('SuperCrypt':new((get({Encryption, '$class'})):intValue(Encryption)))));
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Command Success but login failed for user: ", UserName]), " because user did not exist"]), This, "login");
-                    false -> ok
-                end,
-                throw({'$return', get({get({'UserEntity', 'GLOBALS2'}), 'LOGINFAILED'})})
-            end,
-            case (get({local, isUserNameAndPasswordCorrect}) =:= 0) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'COMMAND_SUCCESS_FOR_USER'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), UserName),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'PASSWORD_LABEL'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Password),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'EQUALS'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Result),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "login");
-                    false -> ok
-                end,
-                throw({'$return', get({get({'UserEntity', 'GLOBALS2'}), 'LOGINSUCCESS'})});
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'COMMAND_SUCCESS_BUT_LOGIN_FAILED'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), UserName),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'INVALID_PASSWORD_LABEL'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (fun(Target_N70980) -> (get({Target_N70980, '$class'})):encrypt(Target_N70980, Password) end)('SuperCrypt':new((get({Encryption, '$class'})):intValue(Encryption)))),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'NOT_EQUAL'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), Result),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, 'END_QUOTES'})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "login");
-                    false -> ok
-                end,
-                throw({'$return', get({get({'UserEntity', 'GLOBALS2'}), 'LOGINFAILED'})})
+  def jm_getAdministrators(this) do
+    _ = this
+    JR.call(this, :jm_getUsersWithRole, [JR.get(UserRoleFactory.jm_getInstance(), :ADMINISTRATOR)])
+  end
+
+
+  def jm_getStoreManagers(this, p_storeFrontInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_usersVector = BasicArrayListD.jnew()
+        JR.call(l_keysAndValues, :jm_put, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, []), JR.call(JR.get(UserRoleFactory.jm_getInstance(), :STOREMANAGER), :jm_toString, [])])
+        JR.call(l_keysAndValues, :jm_put, [UserData.jstatic_PERMISSIONS(), JR.call(p_storeFrontInterface, :jm_getName, [])])
+        l_usersHashMapVector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+        l_size = JR.call(l_usersHashMapVector, :jm_size, [])
+        (jloop_n79441 = fn jloop_n79441, l_i ->
+          if (l_i < l_size) do
+            l_userHashMap = JR.call(l_usersHashMapVector, :jm_get, [l_i])
+            if (l_userHashMap != nil) do
+                JR.call(l_usersVector, :jm_add, [User.jnew(l_userHashMap)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "login", E);
-                false -> ok
-            end,
-            "Error"
+            jloop_n79441.(jloop_n79441, JR.int32(l_i + 1))
+          end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        jloop_n79441.(jloop_n79441, 0))
+        throw({:jreturn, l_usersVector})
+    end)
+  end
 
-update(This, UserName, UpdatedValues) when (is_list(UserName) orelse UserName =:= undefined) ->
-        'AbSqlBean':updateWhere(This, get({'UserData', 'USERNAME'}), UserName, UpdatedValues).
 
-dropTables(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_getCustomers(this) do
+    _ = this
+    JR.call(this, :jm_getUsersWithRole, [JR.get(UserRoleFactory.jm_getInstance(), :CUSTOMER)])
+  end
 
-createTableStatement(This) ->
-        EntryData = 'EntryData':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N72313) -> (get({Target_N72313, '$class'})):append(Target_N72313, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N72320) -> (get({Target_N72320, '$class'})):append(Target_N72320, get({'UserData', 'USERNAME'})) end)((fun(Target_N72327) -> (get({Target_N72327, '$class'})):append(Target_N72327, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N72334) -> (get({Target_N72334, '$class'})):append(Target_N72334, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72341) -> (get({Target_N72341, '$class'})):append(Target_N72341, get({EntryData, 'LASTMODIFIED'})) end)((fun(Target_N72348) -> (get({Target_N72348, '$class'})):append(Target_N72348, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72355) -> (get({Target_N72355, '$class'})):append(Target_N72355, get({EntryData, 'TIMECREATED'})) end)((fun(Target_N72362) -> (get({Target_N72362, '$class'})):append(Target_N72362, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72369) -> (get({Target_N72369, '$class'})):append(Target_N72369, get({EntryData, 'ENABLE'})) end)((fun(Target_N72376) -> (get({Target_N72376, '$class'})):append(Target_N72376, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72383) -> (get({Target_N72383, '$class'})):append(Target_N72383, get({'UserData', 'PASSWORD'})) end)((fun(Target_N72390) -> (get({Target_N72390, '$class'})):append(Target_N72390, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72397) -> (get({Target_N72397, '$class'})):append(Target_N72397, get({'UserData', 'SECRET'})) end)((fun(Target_N72404) -> (get({Target_N72404, '$class'})):append(Target_N72404, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72411) -> (get({Target_N72411, '$class'})):append(Target_N72411, get({EntryData, 'ENCRYPTION'})) end)((fun(Target_N72418) -> (get({Target_N72418, '$class'})):append(Target_N72418, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72425) -> (get({Target_N72425, '$class'})):append(Target_N72425, get({'UserData', 'PERMISSIONS'})) end)((fun(Target_N72432) -> (get({Target_N72432, '$class'})):append(Target_N72432, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N72439) -> (get({Target_N72439, '$class'})):append(Target_N72439, get({'UserData', 'CONFIGURATION'})) end)((fun(Target_N72446) -> (get({Target_N72446, '$class'})):append(Target_N72446, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72453) -> (get({Target_N72453, '$class'})):append(Target_N72453, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))) end)((fun(Target_N72460) -> (get({Target_N72460, '$class'})):append(Target_N72460, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72467) -> (get({Target_N72467, '$class'})):append(Target_N72467, get({'UserData', 'FAX'})) end)((fun(Target_N72474) -> (get({Target_N72474, '$class'})):append(Target_N72474, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72481) -> (get({Target_N72481, '$class'})):append(Target_N72481, get({'UserData', 'ELECTRONICDEVICE'})) end)((fun(Target_N72488) -> (get({Target_N72488, '$class'})):append(Target_N72488, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72495) -> (get({Target_N72495, '$class'})):append(Target_N72495, get({'UserData', 'OTHERCONTACT'})) end)((fun(Target_N72502) -> (get({Target_N72502, '$class'})):append(Target_N72502, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72509) -> (get({Target_N72509, '$class'})):append(Target_N72509, get({'UserData', 'WORKPHONE'})) end)((fun(Target_N72516) -> (get({Target_N72516, '$class'})):append(Target_N72516, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72523) -> (get({Target_N72523, '$class'})):append(Target_N72523, get({'UserData', 'CELLPHONE'})) end)((fun(Target_N72530) -> (get({Target_N72530, '$class'})):append(Target_N72530, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72537) -> (get({Target_N72537, '$class'})):append(Target_N72537, get({'UserData', 'HOMEPHONE'})) end)((fun(Target_N72544) -> (get({Target_N72544, '$class'})):append(Target_N72544, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72551) -> (get({Target_N72551, '$class'})):append(Target_N72551, get({'UserData', 'SECONDARYEMAIL'})) end)((fun(Target_N72558) -> (get({Target_N72558, '$class'})):append(Target_N72558, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72565) -> (get({Target_N72565, '$class'})):append(Target_N72565, get({'UserData', 'MAINEMAIL'})) end)((fun(Target_N72572) -> (get({Target_N72572, '$class'})):append(Target_N72572, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72579) -> (get({Target_N72579, '$class'})):append(Target_N72579, get({'UserData', 'POSITIONATCOMPANY'})) end)((fun(Target_N72586) -> (get({Target_N72586, '$class'})):append(Target_N72586, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72593) -> (get({Target_N72593, '$class'})):append(Target_N72593, get({'UserData', 'COMPANY'})) end)((fun(Target_N72600) -> (get({Target_N72600, '$class'})):append(Target_N72600, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72607) -> (get({Target_N72607, '$class'})):append(Target_N72607, get({'UserData', 'SUFFIXNAME'})) end)((fun(Target_N72614) -> (get({Target_N72614, '$class'})):append(Target_N72614, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72621) -> (get({Target_N72621, '$class'})):append(Target_N72621, get({'UserData', 'MIDDLENAME'})) end)((fun(Target_N72628) -> (get({Target_N72628, '$class'})):append(Target_N72628, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72635) -> (get({Target_N72635, '$class'})):append(Target_N72635, get({'UserData', 'LASTNAME'})) end)((fun(Target_N72642) -> (get({Target_N72642, '$class'})):append(Target_N72642, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72649) -> (get({Target_N72649, '$class'})):append(Target_N72649, get({'UserData', 'FIRSTNAME'})) end)((fun(Target_N72656) -> (get({Target_N72656, '$class'})):append(Target_N72656, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72663) -> (get({Target_N72663, '$class'})):append(Target_N72663, get({'UserData', 'PREFIXNAME'})) end)((fun(Target_N72670) -> (get({Target_N72670, '$class'})):append(Target_N72670, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72677) -> (get({Target_N72677, '$class'})):append(Target_N72677, get({'UserData', 'USERNAME'})) end)((fun(Target_N72684) -> (get({Target_N72684, '$class'})):append(Target_N72684, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N72691) -> (get({Target_N72691, '$class'})):append(Target_N72691, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))))))))))))))))))))))))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
+  def jm_getUsersWithRole(this, p_userRole) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_usersVector = BasicArrayListD.jnew()
+        JR.call(l_keysAndValues, :jm_put, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, []), JR.call(p_userRole, :jm_toString, [])])
+        l_usersHashMapVector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+        l_size = JR.call(l_usersHashMapVector, :jm_size, [])
+        (jloop_n80051 = fn jloop_n80051, l_index ->
+          if (l_index < l_size) do
+            l_userHashMap = JR.call(l_usersHashMapVector, :jm_get, [l_index])
+            if (l_userHashMap != nil) do
+                JR.call(l_usersVector, :jm_add, [User.jnew(l_userHashMap)])
+            end
+            jloop_n80051.(jloop_n80051, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n80051.(jloop_n80051, 0))
+        throw({:jreturn, l_usersVector})
+    end)
+  end
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+
+  def jm_getUsers(this, p_storeFrontInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_usersVector = BasicArrayListD.jnew()
+        JR.call(l_keysAndValues, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), JR.call(p_storeFrontInterface, :jm_getName, [])])
+        l_usersHashMapVector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+        l_size = JR.call(l_usersHashMapVector, :jm_size, [])
+        (jloop_n80578 = fn jloop_n80578, l_index ->
+          if (l_index < l_size) do
+            l_userHashMap = JR.call(l_usersHashMapVector, :jm_get, [l_index])
+            if (l_userHashMap != nil) do
+                JR.call(l_usersVector, :jm_add, [User.jnew(l_userHashMap)])
+            end
+            jloop_n80578.(jloop_n80578, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n80578.(jloop_n80578, 0))
+        throw({:jreturn, l_usersVector})
+    end)
+  end
+
+
+  def jm_getUser(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_row = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_row, :jm_put, [UserData.jstatic_USERNAME(), p_userName])
+        l_userHashMap = JR.scall(AbSqlBean, :jm_getRow, [this, l_row])
+        if (l_userHashMap != nil) do
+            throw({:jreturn, CreateUserFactory.jm_getInstance(l_userHashMap)})
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
+
+  def jm_getUser(this, a1), do: JR.scall(AbSqlBean, :jm_getUser, [this, a1])
+
+
+  def jm_deleteWhere(this, p_key, p_value) when (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, p_key, p_value])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "deleteWhere"])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "deleteWhere", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_deleteWhere(this, a1, a2), do: JR.scall(AbSqlBean, :jm_deleteWhere, [this, a1, a2])
+
+
+  def jm_login(this, p_userName, p_password) when (is_binary(p_userName) or is_nil(p_userName)) and (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :isUserNameAndPasswordCorrect, 0)
+            l_result = JR.scall(AbSqlBean, :jm_getField, [this, UserData.jstatic_USERNAME(), p_userName, UserData.jstatic_PASSWORD()])
+            l_encryption = JR.scall(AbSqlBean, :jm_getField, [this, UserData.jstatic_USERNAME(), p_userName, JR.get(EntryData.jm_getInstance(), :ENCRYPTION)])
+            if ((l_encryption != nil) && (JR.call(l_encryption, :jm_compareTo, [JR.get(JR.get(this, :stringUtil), :EMPTY_STRING)]) != 0)) do
+                JR.lset(f, :isUserNameAndPasswordCorrect, JR.call(l_result, :jm_compareTo, [JR.call(SuperCrypt.jnew(JR.call(l_encryption, :jm_intValue, [])), :jm_encrypt, [p_password])]))
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Command Success but login failed for user: " <> JR.str(p_userName) <> " because user did not exist", this, "login"])
+                end
+                throw({:jreturn, GLOBALS2.jstatic_LOGINFAILED()})
+            end
+            if (JR.lget(f, :isUserNameAndPasswordCorrect) == 0) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :COMMAND_SUCCESS_FOR_USER)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [p_userName])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :PASSWORD_LABEL)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [p_password])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :EQUALS)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_result])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "login"])
+                end
+                throw({:jreturn, GLOBALS2.jstatic_LOGINSUCCESS()})
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :COMMAND_SUCCESS_BUT_LOGIN_FAILED)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [p_userName])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :INVALID_PASSWORD_LABEL)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(SuperCrypt.jnew(JR.call(l_encryption, :jm_intValue, [])), :jm_encrypt, [p_password])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :NOT_EQUAL)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_result])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :END_QUOTES)])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "login"])
+                end
+                throw({:jreturn, GLOBALS2.jstatic_LOGINFAILED()})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "login", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_login(this, a1, a2), do: JR.scall(AbSqlBean, :jm_login, [this, a1, a2])
+
+
+  def jm_update(this, p_userName, p_updatedValues) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_updateWhere, [this, UserData.jstatic_USERNAME(), p_userName, p_updatedValues])
+    end)
+  end
+
+  def jm_update(this, a1, a2), do: JR.scall(AbSqlBean, :jm_update, [this, a1, a2])
+
+
+  def jm_dropTables(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_entryData = EntryData.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.get(this, :tableName)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)]), :jm_append, [UserData.jstatic_USERNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [UserData.jstatic_PREFIXNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_FIRSTNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_LASTNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_MIDDLENAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_SUFFIXNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_COMPANY()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_POSITIONATCOMPANY()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_MAINEMAIL()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [UserData.jstatic_SECONDARYEMAIL()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_HOMEPHONE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_CELLPHONE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_WORKPHONE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_OTHERCONTACT()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_ELECTRONICDEVICE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_FAX()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, [])]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [UserData.jstatic_CONFIGURATION()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)]), :jm_append, [UserData.jstatic_PERMISSIONS()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [JR.get(l_entryData, :ENCRYPTION)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [UserData.jstatic_SECRET()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [UserData.jstatic_PASSWORD()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(l_entryData, :ENABLE)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [JR.get(l_entryData, :TIMECREATED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(l_entryData, :LASTMODIFIED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [UserData.jstatic_USERNAME()]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+end
+
 

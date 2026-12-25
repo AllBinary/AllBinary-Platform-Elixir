@@ -1,73 +1,112 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.modules.storefront.statistics.inventory
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityInterface
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.inventory
 
--module('StoreFrontInventoryStatistics').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements StoreFrontInventoryStatisticsInterface
+defmodule StoreFrontInventoryStatistics do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, totalNumberOfItems}, 0),
-    put({This, totalInventorySaleValueMoney}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [StoreFrontInventoryStatisticsInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(StoreFrontInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreFrontInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :totalNumberOfItems, 0)
+    JR.put(this, :totalInventorySaleValueMoney, nil)
+    nil
+  end
 
-'$init'(This, StoreFrontInterface) ->
-    init_fields(This),
-        put({This, totalInventorySaleValueMoney}, 'Money':new()),
-        InventoryEntityInterface = (fun(Target_N66041) -> (get({Target_N66041, '$class'})):getInventoryEntityInstance(Target_N66041) end)('InventoryEntityFactory':getInstance()),
-        ItemVector = (get({InventoryEntityInterface, '$class'})):getItems(InventoryEntityInterface, StoreFrontInterface),
-        Size = (get({ItemVector, '$class'})):size(ItemVector),
-        lists:foreach(fun(Index) ->
-            ItemInterface = (get({ItemVector, '$class'})):get(ItemVector, Index),
-            NumberInStock = (fun(Target_N66266) -> (get({Target_N66266, '$class'})):intValue(Target_N66266) end)(allbinary_java:to_string((get({ItemInterface, '$class'})):getNumber(ItemInterface))),
-            put({This, totalNumberOfItems}, (get({This, totalNumberOfItems}) + NumberInStock)),
-            ItemPriceMoney = (get({ItemInterface, '$class'})):getPrice(ItemInterface),
-            (get({ItemPriceMoney, '$class'})):multiply(ItemPriceMoney, NumberInStock),
-            (get({get({This, totalInventorySaleValueMoney}), '$class'})):add(get({This, totalInventorySaleValueMoney}), (get({ItemPriceMoney, '$class'})):toString(ItemPriceMoney))
-        end, lists:seq(0, Size - 1)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getNumber(This) ->
-        get({This, totalNumberOfItems}).
 
-getTotal(This) ->
-        get({This, totalInventorySaleValueMoney}).
+  def jnew(p_storeFrontInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeFrontInterface)
+    this
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N66716) -> (get({Target_N66716, '$class'})):createHashMap(Target_N66716) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'StoreFrontInventoryStatisticsData':getInstance(), 'NUMBEROFITEMS'}), (fun(Target_N66800) -> (get({Target_N66800, '$class'})):toString(Target_N66800) end)((get({This, '$class'})):getNumber(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({'StoreFrontInventoryStatisticsData':getInstance(), 'TOTALVALUE'}), (fun(Target_N66866) -> (get({Target_N66866, '$class'})):toString(Target_N66866) end)((get({This, '$class'})):getTotal(This))),
-        HashMap.
+  def jinit(this, p_storeFrontInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :totalInventorySaleValueMoney, Money.jnew())
+        l_inventoryEntityInterface = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+        l_itemVector = JR.call(l_inventoryEntityInterface, :jm_getItems, [p_storeFrontInterface])
+        l_size = JR.call(l_itemVector, :jm_size, [])
+        (jloop_n69968 = fn jloop_n69968, l_index ->
+          if (l_index < l_size) do
+            l_itemInterface = JR.call(l_itemVector, :jm_get, [l_index])
+            l_numberInStock = JR.call(JR.box_integer(JR.call(l_itemInterface, :jm_getNumber, []), 32), :jm_intValue, [])
+            JR.put(this, :totalNumberOfItems, JR.int64(JR.get(this, :totalNumberOfItems) + l_numberInStock))
+            l_itemPriceMoney = JR.call(l_itemInterface, :jm_getPrice, [])
+            JR.call(l_itemPriceMoney, :jm_multiply, [l_numberInStock])
+            JR.call(JR.get(this, :totalInventorySaleValueMoney), :jm_add, [JR.call(l_itemPriceMoney, :jm_toString, [])])
+            jloop_n69968.(jloop_n69968, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69968.(jloop_n69968, 0))
+    end)
+  end
 
-toVector(This) ->
-        undefined.
 
-getKey(This) ->
-        undefined.
+  def jm_getNumber(this) do
+    _ = this
+    JR.get(this, :totalNumberOfItems)
+  end
+
+
+  def jm_getTotal(this) do
+    _ = this
+    JR.get(this, :totalInventorySaleValueMoney)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(StoreFrontInventoryStatisticsData.jm_getInstance(), :NUMBEROFITEMS), JR.call(JR.call(this, :jm_getNumber, []), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(StoreFrontInventoryStatisticsData.jm_getInstance(), :TOTALVALUE), JR.call(JR.call(this, :jm_getTotal, []), :jm_toString, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    nil
+  end
+end
+
 

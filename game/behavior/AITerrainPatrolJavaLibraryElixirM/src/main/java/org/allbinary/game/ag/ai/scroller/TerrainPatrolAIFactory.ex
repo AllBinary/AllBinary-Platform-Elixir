@@ -14,8 +14,20 @@
 # package org.allbinary.game.ag.ai.scroller
 
 defmodule TerrainPatrolAIFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,13 +51,9 @@ defmodule TerrainPatrolAIFactory do
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.call(JR.lget(f, :hashtable), :jm_put, [BasePatrolAI.jstatic_MAX_DISTANCE(), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [220])])
-        throw({:jreturn, TerrainPatrolAI.jnew(JR.lget(f, :hashtable), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))})
+      _ = nil
+        JR.call(p_hashtable, :jm_put, [BasePatrolAI.jstatic_MAX_DISTANCE(), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [220])])
+        throw({:jreturn, TerrainPatrolAI.jnew(p_hashtable, p_ownerLayerInterface, p_gameInput)})
     end)
   end
 end

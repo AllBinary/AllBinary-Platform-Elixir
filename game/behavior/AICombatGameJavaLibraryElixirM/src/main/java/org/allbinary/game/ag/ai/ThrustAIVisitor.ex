@@ -16,6 +16,7 @@
 defmodule ThrustAIVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Visitor
   def jstatic_method?(_, _), do: false
 
@@ -34,8 +35,8 @@ defmodule ThrustAIVisitor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :TRUE, JR.get(BooleanFactory.jm_getInstance(), :TRUE))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :TRUE, JR.get(BooleanFactory.jm_getInstance(), :TRUE))
     nil
   end
 
@@ -66,10 +67,15 @@ defmodule ThrustAIVisitor do
             l_basicAI = p_anyType
             JR.call(l_basicAI, :jm_processKeyAI, [MidpCanvas.jstatic_UP()])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :VISIT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
         throw({:jreturn, JR.get(this, :TRUE)})
     end)

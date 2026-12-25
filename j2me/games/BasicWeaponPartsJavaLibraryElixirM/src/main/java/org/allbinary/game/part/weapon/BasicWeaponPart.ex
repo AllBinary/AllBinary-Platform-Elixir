@@ -16,6 +16,7 @@
 defmodule BasicWeaponPart do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PartInterface, SalvoInterface]
   def jstatic_method?(:jm_createBasicWeaponPart, 1), do: true
@@ -28,8 +29,18 @@ defmodule BasicWeaponPart do
   def jparam_type(:jm_setWeaponProperties), do: WeaponProperties
   def jparam_type(_), do: nil
 
-def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART, fn -> BasicWeaponPart.jm_createBasicWeaponPart(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])) end)
+def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART, fn -> nil end)
   def jstatic_set_NULL_BASIC_WEAPON_PART(value), do: JR.static_put(__MODULE__, :NULL_BASIC_WEAPON_PART, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_BASIC_WEAPON_PART, fn -> jstatic_set_NULL_BASIC_WEAPON_PART(BasicWeaponPart.jm_createBasicWeaponPart(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -45,16 +56,17 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
-        JR.put(this, :ownerLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
-        JR.put(this, :weaponProperties, WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES())
-        JR.put(this, :scoreableInterface, NoScoreable.jm_getInstance())
-        JR.put(this, :relativeRelationship, RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP())
+        JR.rput(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.rput(this, :ownerLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :weaponProperties, WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES())
+        JR.rput(this, :scoreableInterface, NoScoreable.jm_getInstance())
+        JR.rput(this, :relativeRelationship, RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP())
     nil
   end
 
 
   def jm_createBasicWeaponPart(p_animationInterface) do
+    JR.class_init(__MODULE__)
     BasicWeaponPart.jnew(p_animationInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER(), WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES(), NoScoreable.jm_getInstance(), RelativeRelationship.jstatic_NULL_RELATIVE_RELATIONSHIP())
   end
 
@@ -83,8 +95,8 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
       _ = nil
         JR.call(this, :jm_setOwnerLayerInterface, [p_sourceLayerInterface])
         JR.call(this, :jm_setWeaponProperties, [p_weaponProperties])
-        JR.put(this, :scoreableInterface, p_scoreableInterface)
-        JR.put(this, :relativeRelationship, p_relativeRelationship)
+        JR.rput(this, :scoreableInterface, p_scoreableInterface)
+        JR.rput(this, :relativeRelationship, p_relativeRelationship)
     end)
   end
 
@@ -117,7 +129,7 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :ownerLayerInterface, p_ownerLayerInterface)
+        JR.rput(this, :ownerLayerInterface, p_ownerLayerInterface)
     end)
   end
 
@@ -132,7 +144,7 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
     end)
   end
 
@@ -168,7 +180,7 @@ def jstatic_NULL_BASIC_WEAPON_PART(), do: JR.static_get(__MODULE__, :NULL_BASIC_
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :weaponProperties, p_weaponProperties)
+        JR.rput(this, :weaponProperties, p_weaponProperties)
     end)
   end
 end

@@ -16,6 +16,7 @@
 defmodule LapWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jstatic_method?(_, _), do: false
 
@@ -36,9 +37,9 @@ defmodule LapWidget do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :LAP_STR, "Lap ")
-        JR.put(this, :OF_STR, " of ")
-        JR.put(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :LAP_STR, "Lap ")
+        JR.rput(this, :OF_STR, " of ")
+        JR.rput(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -53,13 +54,10 @@ defmodule LapWidget do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :location, p_location)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :basicColor, p_basicColor)
-        BasicHud.jinit(this, JR.lget(f, :location), JR.lget(f, :direction), 2, JR.lget(f, :basicColor))
+        BasicHud.jinit(this, p_location, p_direction, 2, p_basicColor)
         LapWidget.jinitfields(this)
-        JR.put(this, :updateMaxHeight, 15)
-        JR.put(this, :updateMaxWidth, 40)
+        JR.rput(this, :updateMaxHeight, 15)
+        JR.rput(this, :updateMaxWidth, 40)
     end)
   end
 
@@ -67,16 +65,14 @@ defmodule LapWidget do
   def jm_update(this, p_lapInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :lapInfo, p_lapInfo)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :LAP_STR)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :lapInfo), :jm_getCurrentLap, []))])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :OF_STR)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :lapInfo), :jm_getTotalLaps, []))])
-        JR.put(this, :string, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :LAP_STR)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(p_lapInfo, :jm_getCurrentLap, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :OF_STR)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(p_lapInfo, :jm_getTotalLaps, [])])
+        JR.rput(this, :string, JR.call(l_stringBuffer, :jm_toString, []))
     end)
   end
 
@@ -84,10 +80,8 @@ defmodule LapWidget do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(BasicHud, :jm_paintString, [this, JR.lget(f, :graphics), JR.get(this, :string)])
+      _ = nil
+        JR.scall(BasicHud, :jm_paintString, [this, p_graphics, JR.get(this, :string)])
     end)
   end
 end

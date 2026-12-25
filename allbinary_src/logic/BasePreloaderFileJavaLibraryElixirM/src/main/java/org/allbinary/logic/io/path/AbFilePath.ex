@@ -16,6 +16,7 @@
 defmodule AbFilePath do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AbPath
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule AbFilePath do
         AbFilePath.jinitfields(this)
         l_pathData = AbPathData.jm_getInstance()
         l_abPathUtil = PathUtil.jm_getInstance()
-        JR.put(this, :schema, JR.call(this, :jm_getSchema, [p_aPath]))
+        JR.rput(this, :schema, JR.call(this, :jm_getSchema, [p_aPath]))
         JR.call(this, :jm_setName, [JR.call(l_pathData, :jm_getNameFromPath, [p_aPath])])
         JR.call(this, :jm_setPath, [JR.call(l_abPathUtil, :jm_adjust, [JR.call(this, :jm_getPathFromPath, [JR.call(JR.call(l_abPathUtil, :jm_removeNameFromPath, [p_aPath]), :jm_toString, [])])])])
     end)

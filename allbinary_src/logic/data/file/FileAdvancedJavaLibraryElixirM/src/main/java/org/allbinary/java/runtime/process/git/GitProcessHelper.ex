@@ -1,98 +1,148 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2026 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.java.runtime.process.git
-% import java.io.File
-% import java.io.IOException
-% import java.nio.charset.StandardCharsets
-% import java.util.ArrayList
-% import java.util.List
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.AbFileNativeUtil
-% import org.allbinary.logic.io.file.directory.TrackedStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.java.runtime.process.git
 
--module('GitProcessHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#Do not use this instead just skip target, build, Application paths.
+defmodule GitProcessHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'GitProcessHelper':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, trackedStrings}, 'TrackedStrings':getInstance()),
-    ok.
+  def jparam_type(:jm_isTracked), do: AbFile
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GitProcessHelper.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :trackedStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :trackedStrings, TrackedStrings.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'GitProcessHelper', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    GitProcessHelper.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        LogUtil = 'LogUtil':getInstance(),
-        CommonStrings = 'CommonStrings':getInstance(),
-        THIS_IS_SLOW = "This is slow consider path exclusion instead",
-        (get({LogUtil, '$class'})):putF(LogUtil, THIS_IS_SLOW, This, get({CommonStrings, 'CONSTRUCTOR'})).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws IOException, InterruptedException
-trackedFiles(This, RootAsString, Pathspec) when (is_list(RootAsString) orelse RootAsString =:= undefined), (is_list(Pathspec) orelse Pathspec =:= undefined) ->
-        (get({This, '$class'})):trackedFiles(This, RootAsString, Pathspec, ".java").
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_THIS_IS_SLOW = "This is slow consider path exclusion instead"
+        JR.call(l_logUtil, :jm_putF, [l_THIS_IS_SLOW, this, JR.get(l_commonStrings, :CONSTRUCTOR)])
+    end)
+  end
 
-% throws IOException, InterruptedException
-trackedFiles(This, RootAsString, Pathspec, Suffix) when (is_list(RootAsString) orelse RootAsString =:= undefined), (is_list(Pathspec) orelse Pathspec =:= undefined), (is_list(Suffix) orelse Suffix =:= undefined) ->
-        Process = (fun(Target_N66445) -> (get({Target_N66445, '$class'})):start(Target_N66445) end)((fun(Target_N66452) -> (get({Target_N66452, '$class'})):redirectError(Target_N66452, get({get({'ProcessBuilder', 'Redirect'}), 'INHERIT'})) end)('ProcessBuilder':new(get({get({This, trackedStrings}), 'GIT_COMMAND'}), get({get({This, trackedStrings}), 'CHANGE_DIRECTORY_OPTION'}), RootAsString, get({get({This, trackedStrings}), 'LIST_FILES_COMMAND'}), get({get({This, trackedStrings}), 'SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE'}), get({get({This, trackedStrings}), 'PATHSPEC_SEPARATOR'}), Pathspec))),
-        Output = (fun(Target_N66648) -> (get({Target_N66648, '$class'})):readAllBytes(Target_N66648) end)((get({Process, '$class'})):getInputStream(Process)),
-        ExitCode = (get({Process, '$class'})):waitFor(Process),
-        case (ExitCode =/= 0) of
-            true ->
-            erlang:error({'IllegalStateException', (fun(Target_N66776) -> (get({Target_N66776, '$class'})):toString(Target_N66776) end)((fun(Target_N66783) -> (get({Target_N66783, '$class'})):appendint(Target_N66783, ExitCode) end)((fun(Target_N66790) -> (get({Target_N66790, '$class'})):append(Target_N66790, " with exit code ") end)((fun(Target_N66797) -> (get({Target_N66797, '$class'})):append(Target_N66797, RootAsString) end)((fun(Target_N66804) -> (get({Target_N66804, '$class'})):append(Target_N66804, "git ls-files failed for ") end)('StringMaker':new())))))});
-            false -> ok
-        end,
-        Files = 'ArrayList':new(),
-        put({local, start}, 0),
-        put({local, relativePath}, undefined),
-        lists:foreach(fun(Index) ->
-            case (array:get(Index, Output) =:= 0) of
-                true ->
-                put({local, relativePath}, allbinary_java:to_string(Output, get({local, start}), (Index - get({local, start})), get({'StandardCharsets', 'UTF_8'}))),
-                case lists:suffix(Suffix, get({local, relativePath})) of
-                    true ->
-                    (get({Files, '$class'})):add(Files, get({local, relativePath}));
-                    false -> ok
-                end,
-                put({local, start}, (Index + 1));
-                false -> ok
+
+  def jm_trackedFiles(this, p_rootAsString, p_pathspec) when (is_binary(p_rootAsString) or is_nil(p_rootAsString)) and (is_binary(p_pathspec) or is_nil(p_pathspec)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, JR.call(this, :jm_trackedFiles, [p_rootAsString, p_pathspec, ".java"])})
+    end)
+  end
+
+
+  def jm_trackedFiles(this, p_rootAsString, p_pathspec, p_suffix) when (is_binary(p_rootAsString) or is_nil(p_rootAsString)) and (is_binary(p_pathspec) or is_nil(p_pathspec)) and (is_binary(p_suffix) or is_nil(p_suffix)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_process = JR.call(JR.call(ProcessBuilder.jnew(JR.get(JR.get(this, :trackedStrings), :GIT_COMMAND), JR.get(JR.get(this, :trackedStrings), :CHANGE_DIRECTORY_OPTION), p_rootAsString, JR.get(JR.get(this, :trackedStrings), :LIST_FILES_COMMAND), JR.get(JR.get(this, :trackedStrings), :SEP_BY_NULL_CHAR_INSTEAD_OF_NEW_LINE), JR.get(JR.get(this, :trackedStrings), :PATHSPEC_SEPARATOR), p_pathspec), :jm_redirectError, [JR.get(ProcessBuilder.jstatic_Redirect(), :INHERIT)]), :jm_start, [])
+        l_output = JR.call(JR.call(l_process, :jm_getInputStream, []), :jm_readAllBytes, [])
+        l_exitCode = JR.call(l_process, :jm_waitFor, [])
+        if (l_exitCode != 0) do
+            throw({:jexception, JR.exception("IllegalStateException", JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["git ls-files failed for "]), :jm_append, [p_rootAsString]), :jm_append, [" with exit code "]), :jm_appendint, [l_exitCode]), :jm_toString, []))})
+        end
+        l_files = J.ArrayList.jnew()
+        JR.lset(f, :start, 0)
+        JR.lset(f, :relativePath, nil)
+        (jloop_n71074 = fn jloop_n71074, l_index ->
+          if (l_index < JR.alength(l_output)) do
+            if (JR.int32(JR.aget(l_output, l_index)) == 0) do
+                JR.lset(f, :relativePath, JR.from_chars(l_output, JR.lget(f, :start), JR.int32(l_index - JR.lget(f, :start)), StandardCharsets.jstatic_UTF_8()))
+                if String.ends_with?(JR.lget(f, :relativePath), p_suffix) do
+                    JR.call(l_files, :jm_add, [JR.lget(f, :relativePath)])
+                end
+                JR.lset(f, :start, JR.int32(l_index + 1))
             end
-        end, lists:seq(0, array:size(Output) - 1)),
-        Files.
+            jloop_n71074.(jloop_n71074, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71074.(jloop_n71074, 0))
+        throw({:jreturn, l_files})
+    end)
+  end
 
-isTracked(This, File) ->
-        try
-            NativeFile = 'AbFileNativeUtil':get(File),
-            ParentFile = (get({NativeFile, '$class'})):getParentFile(NativeFile),
-            Process = (fun(Target_N67577) -> (get({Target_N67577, '$class'})):start(Target_N67577) end)((fun(Target_N67584) -> (get({Target_N67584, '$class'})):redirectErrorStream(Target_N67584, true) end)('ProcessBuilder':new(get({get({This, trackedStrings}), 'GIT_COMMAND'}), get({get({This, trackedStrings}), 'CHANGE_DIRECTORY_OPTION'}), (get({ParentFile, '$class'})):getPath(ParentFile), get({get({This, trackedStrings}), 'LIST_FILES_COMMAND'}), get({get({This, trackedStrings}), 'ERROR_UNMATCH_OPTION'}), get({get({This, trackedStrings}), 'PATHSPEC_SEPARATOR'}), (get({NativeFile, '$class'})):getName(NativeFile)))),
-            (fun(Target_N67761) -> (get({Target_N67761, '$class'})):readAllBytes(Target_N67761) end)((get({Process, '$class'})):getInputStream(Process)),
-            ((get({Process, '$class'})):waitFor(Process) =:= 0)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+
+  def jm_isTracked(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_nativeFile = AbFileNativeUtil.jm_get(p_file)
+            l_parentFile = JR.call(l_nativeFile, :jm_getParentFile, [])
+            l_process = JR.call(JR.call(ProcessBuilder.jnew(JR.get(JR.get(this, :trackedStrings), :GIT_COMMAND), JR.get(JR.get(this, :trackedStrings), :CHANGE_DIRECTORY_OPTION), JR.call(l_parentFile, :jm_getPath, []), JR.get(JR.get(this, :trackedStrings), :LIST_FILES_COMMAND), JR.get(JR.get(this, :trackedStrings), :ERROR_UNMATCH_OPTION), JR.get(JR.get(this, :trackedStrings), :PATHSPEC_SEPARATOR), JR.call(l_nativeFile, :jm_getName, [])), :jm_redirectErrorStream, [true]), :jm_start, [])
+            JR.call(JR.call(l_process, :jm_getInputStream, []), :jm_readAllBytes, [])
+            throw({:jreturn, (JR.call(l_process, :jm_waitFor, []) == 0)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

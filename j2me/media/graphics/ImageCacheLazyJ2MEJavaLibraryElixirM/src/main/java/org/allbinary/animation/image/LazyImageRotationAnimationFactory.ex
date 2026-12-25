@@ -1,64 +1,92 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationBehaviorFactory
-% import org.allbinary.animation.AnimationInterfaceFactoryInterface
-% import org.allbinary.image.ImageCacheFactory
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.media.ScaleProperties
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('LazyImageRotationAnimationFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AnimationInterfaceFactoryInterface
+defmodule LazyImageRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, layoutIndex}, 0),
-    put({This, animationInterfaceFactoryInterface}, undefined),
-    put({This, scaleProperties}, get({'ScaleProperties', instance})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
 
-new(LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface) when is_integer(LayoutIndex), is_integer(AssociatedLazyAnimationId) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :layoutIndex, 0)
+    JR.put(this, :animationInterfaceFactoryInterface, nil)
+    JR.put(this, :scaleProperties, nil)
+    nil
+  end
 
-'$init'(This, LayoutIndex, AssociatedLazyAnimationId, AnimationInterfaceFactoryInterface) when is_integer(LayoutIndex), is_integer(AssociatedLazyAnimationId) ->
-    init_fields(This),
-        put({This, layoutIndex}, LayoutIndex),
-        put({This, animationInterfaceFactoryInterface}, AnimationInterfaceFactoryInterface),
-        put({'ImageCacheFactory':getInstance(), hasAnyLazyAnimationFactories}, true),
-        case (get({get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory}) =:= 'AnimationBehaviorFactory':getInstance()) of
-            true ->
-            'ForcedLogUtil':log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", This);
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        JR.rput(this, :scaleProperties, ScaleProperties.jstatic_instance())
+    nil
+  end
 
-% throws Exception
-getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        try
-        case (fun(Target_N66146) -> (get({Target_N66146, '$class'})):isReady(Target_N66146) end)((get({get({This, animationInterfaceFactoryInterface}), '$class'})):getImage(get({This, animationInterfaceFactoryInterface}))) of
-            true ->
-            (get({get({This, animationInterfaceFactoryInterface}), '$class'})):setInitialScale(get({This, animationInterfaceFactoryInterface}), get({This, scaleProperties})),
-            throw({'$return', (get({get({This, animationInterfaceFactoryInterface}), '$class'})):getInstance(get({This, animationInterfaceFactoryInterface}), InstanceId)});
-            false ->
-            throw({'$return', 'LazyImageRotationAnimation':new(get({This, layoutIndex}), InstanceId, get({This, scaleProperties}), get({This, animationInterfaceFactoryInterface}), (get({get({get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({get({This, animationInterfaceFactoryInterface}), animationBehaviorFactory})))})
+
+  def jnew(p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface) when is_integer(p_layoutIndex) and is_integer(p_associatedLazyAnimationId) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface)
+    this
+  end
+
+  def jinit(this, p_layoutIndex, p_associatedLazyAnimationId, p_animationInterfaceFactoryInterface) when is_integer(p_layoutIndex) and is_integer(p_associatedLazyAnimationId) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :layoutIndex, p_layoutIndex)
+        JR.rput(this, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
+        JR.put(ImageCacheFactory.jm_getInstance(), :hasAnyLazyAnimationFactories, true)
+        if (JR.get(JR.get(this, :animationInterfaceFactoryInterface), :animationBehaviorFactory) == AnimationBehaviorFactory.jm_getInstance()) do
+            ForcedLogUtil.jm_log("Using default AnimationBehaviorFactory with IndexedAnimationFactory", this)
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-setInitialScale(This, ScaleProperties) ->
-        put({This, scaleProperties}, ScaleProperties).
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(JR.call(JR.get(this, :animationInterfaceFactoryInterface), :jm_getImage, []), :jm_isReady, []) do
+            JR.call(JR.get(this, :animationInterfaceFactoryInterface), :jm_setInitialScale, [JR.get(this, :scaleProperties)])
+            throw({:jreturn, JR.call(JR.get(this, :animationInterfaceFactoryInterface), :jm_getInstance, [p_instanceId])})
+        else
+            throw({:jreturn, LazyImageRotationAnimation.jnew(JR.get(this, :layoutIndex), p_instanceId, JR.get(this, :scaleProperties), JR.get(this, :animationInterfaceFactoryInterface), JR.call(JR.get(JR.get(this, :animationInterfaceFactoryInterface), :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+        end
+    end)
+  end
+
+
+  def jm_setInitialScale(this, p_scaleProperties) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :scaleProperties, p_scaleProperties)
+    end)
+  end
+end
+
 

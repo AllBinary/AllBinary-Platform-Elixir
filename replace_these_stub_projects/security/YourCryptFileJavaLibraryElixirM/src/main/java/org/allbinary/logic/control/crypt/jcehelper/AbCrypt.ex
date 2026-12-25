@@ -1,41 +1,74 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.crypt.jcehelper
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.crypt.jcehelper
 
--module('AbCrypt').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbCrypt do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Algorithm, Key) when (is_list(Algorithm) orelse Algorithm =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Algorithm, Key),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Algorithm, Key) when (is_list(Algorithm) orelse Algorithm =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        undefined.
 
-decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        undefined.
+  def jnew(p_algorithm, p_key) when (is_binary(p_algorithm) or is_nil(p_algorithm)) and (is_binary(p_key) or is_nil(p_key)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_algorithm, p_key)
+    this
+  end
 
-mutilate(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        undefined.
+  def jinit(this, p_algorithm, p_key) when (is_binary(p_algorithm) or is_nil(p_algorithm)) and (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_encrypt(this, p_array) do
+    _ = this
+    nil
+  end
+
+
+  def jm_decrypt(this, p_array) do
+    _ = this
+    nil
+  end
+
+
+  def jm_mutilate(this, p_array) do
+    _ = this
+    nil
+  end
+end
+
 

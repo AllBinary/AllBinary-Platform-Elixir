@@ -16,6 +16,7 @@
 defmodule TimeHudWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jstatic_method?(:jm_getInstance, 4), do: true
   def jstatic_method?(_, _), do: false
@@ -40,10 +41,10 @@ defmodule TimeHudWidget do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :TIME_STRING, "Time ")
-        JR.put(this, :TIME_CHAR_ARRAY, JR.afrom([?T, ?i, ?m, ?e, ?\s]))
+        JR.rput(this, :TIME_STRING, "Time ")
+        JR.rput(this, :TIME_CHAR_ARRAY, JR.afrom([?T, ?i, ?m, ?e, ?\s]))
         
-        JR.put(this, :string, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
+        JR.rput(this, :string, JR.get(PrimitiveLongSingleton.jm_getInstance(), :ZERO))
         JR.put(this, :totalDigits, 1)
         
     nil
@@ -69,9 +70,9 @@ defmodule TimeHudWidget do
       _ = f
         BasicHud.jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
         TimeHudWidget.jinitfields(this)
-        JR.put(this, :timer, p_timer)
+        JR.rput(this, :timer, p_timer)
         __MODULE__.jm_set(this)
-        JR.put(this, :updateMaxHeight, 14)
+        JR.rput(this, :updateMaxHeight, 14)
     end)
   end
 
@@ -81,8 +82,8 @@ defmodule TimeHudWidget do
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.put(this, :updateMaxWidth, (JR.call(l_font, :jm_getSize, []) * 5))
-        JR.put(this, :offset, JR.add(JR.call(l_font, :jm_stringWidth, [JR.get(this, :TIME_STRING)]), MyFontProcessor.jm_defaultStringWidth(l_font, 3)))
+        JR.rput(this, :updateMaxWidth, JR.int32(JR.call(l_font, :jm_getSize, []) * 5))
+        JR.put(this, :offset, JR.int32(JR.call(l_font, :jm_stringWidth, [JR.get(this, :TIME_STRING)]) + MyFontProcessor.jm_defaultStringWidth(l_font, 3)))
         JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end
@@ -102,7 +103,7 @@ defmodule TimeHudWidget do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :string, JR.call(JR.get(this, :timer), :jm_getTimeChars, []))
+        JR.rput(this, :string, JR.call(JR.get(this, :timer), :jm_getTimeChars, []))
         JR.put(this, :totalDigits, JR.call(JR.get(this, :timer), :jm_getCurrentTotalDigits, []))
     end)
   end

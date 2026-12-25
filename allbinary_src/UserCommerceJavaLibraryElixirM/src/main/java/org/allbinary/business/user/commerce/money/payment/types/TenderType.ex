@@ -1,46 +1,78 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.types
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.types
 
--module('TenderType').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TenderType do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isEqual), do: TenderType
+  def jparam_type(_), do: nil
 
 
-new(Name) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    nil
+  end
 
-'$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-    init_fields(This),
-        put({This, name}, Name).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-isEqual(This, TenderType) ->
-        try
-        case ((fun(Target_N65715) -> (get({Target_N65715, '$class'})):compareTo(Target_N65715, (get({TenderType, '$class'})):toString(TenderType)) end)((get({This, '$class'})):toString(This)) =:= 0) of
-            true ->
-            throw({'$return', true});
-            false ->
-            throw({'$return', false})
+
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+    end)
+  end
+
+
+  def jm_isEqual(this, p_tenderType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(JR.call(this, :jm_toString, []), :jm_compareTo, [JR.call(p_tenderType, :jm_toString, [])]) == 0) do
+            throw({:jreturn, true})
+        else
+            throw({:jreturn, false})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-toString(This) ->
-        get({This, name}).
+
+  def jm_toString(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+end
+
 

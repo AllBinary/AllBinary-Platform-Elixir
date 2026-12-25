@@ -16,6 +16,7 @@
 defmodule SpriteIndexedAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseImageAnimationFactory
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(:jm_createCWHDXY, 7), do: true
@@ -38,8 +39,8 @@ defmodule SpriteIndexedAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
-        JR.put(this, :basicColorArray, JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY))
+        JR.rput(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
+        JR.rput(this, :basicColorArray, JR.get(BasicColorUtil.jm_getInstance(), :ZERO_ARRAY))
     nil
   end
 
@@ -82,7 +83,7 @@ defmodule SpriteIndexedAnimationFactory do
       _ = f
         BaseImageAnimationFactory.jinit(this, p_image, p_sequenceArray, p_width, p_height, p_dx, p_dy, p_animationBehaviorFactory)
         SpriteIndexedAnimationFactory.jinitfields(this)
-        JR.put(this, :basicColorArray, p_basicColorArray)
+        JR.rput(this, :basicColorArray, p_basicColorArray)
     end)
   end
 
@@ -91,10 +92,10 @@ defmodule SpriteIndexedAnimationFactory do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2)))
-        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, -(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), 2)))
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.int32(-(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), 2))))
+        JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dy, JR.int32(-(Bitwise.bsr(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), 2))))
         if AndroidUtil.jm_isAndroid() do
-            JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.add(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), 3))
+            JR.put(JR.get(this, :animationFactoryInitializationVisitor), :dx, JR.int32(JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) + 3))
         end
     end)
   end

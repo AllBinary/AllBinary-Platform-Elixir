@@ -16,6 +16,7 @@
 defmodule Animation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterface, OpenGLSurfaceChangedInterface]
   def jstatic_method?(_, _), do: false
@@ -42,10 +43,10 @@ defmodule Animation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        JR.rput(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         
-        JR.put(this, :changeBasicColorP, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
+        JR.rput(this, :changeBasicColorP, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
         
         
     nil
@@ -121,7 +122,7 @@ defmodule Animation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
         JR.put(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
     end)
   end
@@ -146,7 +147,7 @@ defmodule Animation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :changeBasicColorP, p_basicColor)
+        JR.rput(this, :changeBasicColorP, p_basicColor)
         JR.put(this, :changeColorP, JR.call(JR.get(this, :changeBasicColorP), :jm_intValue, []))
     end)
   end
@@ -165,6 +166,8 @@ defmodule Animation do
 
 
   def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
+    p_scaleX = JR.f32(p_scaleX)
+    p_scaleY = JR.f32(p_scaleY)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -174,6 +177,8 @@ defmodule Animation do
 
 
   def jm_setMaxScale(this, p_maxScaleX, p_maxScaleY) when is_number(p_maxScaleX) and is_number(p_maxScaleY) do
+    p_maxScaleX = JR.f32(p_maxScaleX)
+    p_maxScaleY = JR.f32(p_maxScaleY)
     JR.method(fn ->
       _ = this
       _ = nil

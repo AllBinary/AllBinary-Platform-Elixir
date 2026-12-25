@@ -16,6 +16,7 @@
 defmodule StoreAppClientInformation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AbeClientInformation
   def jinterfaces(), do: [LongArrayIdentifierInterface]
   def jstatic_method?(_, _), do: false
@@ -50,7 +51,7 @@ defmodule StoreAppClientInformation do
       _ = f
         AbeClientInformation.jinit(this, p_name, p_version, p_specialName, p_shortName)
         StoreAppClientInformation.jinitfields(this)
-        JR.put(this, :longArrayIdentifier, p_longArrayIdentifier)
+        JR.rput(this, :longArrayIdentifier, p_longArrayIdentifier)
     end)
   end
 

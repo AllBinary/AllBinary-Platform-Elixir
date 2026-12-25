@@ -16,6 +16,7 @@
 defmodule LayerProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerProcessorInterface]
   def jstatic_method?(_, _), do: false
@@ -36,7 +37,7 @@ defmodule LayerProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
     nil
   end
@@ -54,7 +55,7 @@ defmodule LayerProcessor do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :layerManager, p_layerManager)
+        JR.rput(this, :layerManager, p_layerManager)
     end)
   end
 
@@ -89,13 +90,13 @@ defmodule LayerProcessor do
       _ = nil
         l_layerManager = JR.call(this, :jm_getLayerManager, [])
         l_size = JR.call(l_layerManager, :jm_getSize, [])
-        (jloop_n66245 = fn jloop_n66245, l_index ->
+        (jloop_n70067 = fn jloop_n70067, l_index ->
           if (l_index < l_size) do
             JR.call(this, :jm_processAt, [p_allBinaryLayerManager, JR.call(l_layerManager, :jm_getLayerAt, [l_index]), l_index])
-            jloop_n66245.(jloop_n66245, JR.int32(l_index + 1))
+            jloop_n70067.(jloop_n70067, JR.int32(l_index + 1))
           end
         end
-        jloop_n66245.(jloop_n66245, 0))
+        jloop_n70067.(jloop_n70067, 0))
     end)
   end
 end

@@ -16,13 +16,24 @@
 defmodule NullRecordStore do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RecordStore
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_RECORD_STORE(), do: JR.static_get(__MODULE__, :NULL_RECORD_STORE, fn -> NullRecordStore.jnew() end)
+def jstatic_NULL_RECORD_STORE(), do: JR.static_get(__MODULE__, :NULL_RECORD_STORE, fn -> nil end)
   def jstatic_set_NULL_RECORD_STORE(value), do: JR.static_put(__MODULE__, :NULL_RECORD_STORE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_RECORD_STORE, fn -> jstatic_set_NULL_RECORD_STORE(NullRecordStore.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this

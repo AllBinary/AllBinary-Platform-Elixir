@@ -16,6 +16,7 @@
 defmodule WaypointBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -28,8 +29,18 @@ defmodule WaypointBase do
   def jparam_type(:jm_visit), do: PathFindingLayerInterface
   def jparam_type(_), do: nil
 
-def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_BASE, fn -> WaypointBase.jnew(NoSound.jm_getInstance()) end)
+def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_BASE, fn -> nil end)
   def jstatic_set_NULL_WAYPOINT_BASE(value), do: JR.static_put(__MODULE__, :NULL_WAYPOINT_BASE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_WAYPOINT_BASE, fn -> jstatic_set_NULL_WAYPOINT_BASE(WaypointBase.jnew(NoSound.jm_getInstance())) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -43,9 +54,9 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :connectedWaypointList, BasicArrayListD.jnew())
+        JR.rput(this, :connectedWaypointList, BasicArrayListD.jnew())
         
-        JR.put(this, :allBinaryGameLayerManagerP, AllBinaryGameLayerManager.jm_getNullInstance())
+        JR.rput(this, :allBinaryGameLayerManagerP, AllBinaryGameLayerManager.jm_getNullInstance())
     nil
   end
 
@@ -60,51 +71,38 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :sound, p_sound)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :sound, JR.lget(f, :sound))
+        JR.rput(this, :sound, p_sound)
     end)
   end
 
 
   def jm_getSound(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :sound)})
-    end)
+    _ = this
+    JR.get(this, :sound)
   end
 
 
   def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        JR.put(this, :allBinaryGameLayerManagerP, JR.lget(f, :allBinaryGameLayerManager))
+      _ = nil
+        JR.rput(this, :allBinaryGameLayerManagerP, p_allBinaryGameLayerManager)
     end)
   end
 
 
   def jm_getConnectedWaypointList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :connectedWaypointList)})
-    end)
+    _ = this
+    JR.get(this, :connectedWaypointList)
   end
 
 
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -113,9 +111,7 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
   def jm_getPathFindingInfo(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -124,11 +120,7 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
   def jm_getPathsList(this, p_geographicMapCellPosition, p_pathFindingInfo, p_multipassState) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :multipassState, p_multipassState)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -137,9 +129,7 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
   def jm_getPathsListRunnable(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -148,9 +138,7 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
   def jm_getPathsListFromCacheOnly(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -159,9 +147,7 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
   def jm_visit(this, p_unitLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :unitLayer, p_unitLayer)
+      _ = nil
         nil
     end)
   end
@@ -170,20 +156,15 @@ def jstatic_NULL_WAYPOINT_BASE(), do: JR.static_get(__MODULE__, :NULL_WAYPOINT_B
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 end
 

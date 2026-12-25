@@ -16,6 +16,7 @@
 defmodule TiledLayerFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -51,11 +52,9 @@ defmodule TiledLayerFactory do
   def jm_getInstance(this, p_raceTrackData) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :raceTrackData, p_raceTrackData)
-        JR.lset(f, :mapArray, JR.call(JR.lget(f, :raceTrackData), :jm_getMapArray, []))
-        throw({:jreturn, TiledLayer.jnew(JR.alength(JR.aget(JR.lget(f, :mapArray), 0)), JR.alength(JR.lget(f, :mapArray)), JR.call(JR.lget(f, :raceTrackData), :jm_getTileSetImage, []), JR.call(JR.lget(f, :raceTrackData), :jm_getCellWidth, []), JR.call(JR.lget(f, :raceTrackData), :jm_getCellHeight, []))})
+      _ = nil
+        l_mapArray = JR.call(p_raceTrackData, :jm_getMapArray, [])
+        throw({:jreturn, TiledLayer.jnew(JR.alength(JR.aget(l_mapArray, 0)), JR.alength(l_mapArray), JR.call(p_raceTrackData, :jm_getTileSetImage, []), JR.call(p_raceTrackData, :jm_getCellWidth, []), JR.call(p_raceTrackData, :jm_getCellHeight, []))})
     end)
   end
 
@@ -63,11 +62,9 @@ defmodule TiledLayerFactory do
   def jm_getMiniInstance(this, p_raceTrackData) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :raceTrackData, p_raceTrackData)
-        JR.lset(f, :mapArray, JR.call(JR.lget(f, :raceTrackData), :jm_getMapArray, []))
-        throw({:jreturn, TiledLayer.jnew(JR.alength(JR.aget(JR.lget(f, :mapArray), 0)), JR.alength(JR.lget(f, :mapArray)), JR.call(JR.lget(f, :raceTrackData), :jm_getMiniTileSetImage, []), JR.call(JR.lget(f, :raceTrackData), :jm_getMiniCellWidth, []), JR.call(JR.lget(f, :raceTrackData), :jm_getMiniCellHeight, []))})
+      _ = nil
+        l_mapArray = JR.call(p_raceTrackData, :jm_getMapArray, [])
+        throw({:jreturn, TiledLayer.jnew(JR.alength(JR.aget(l_mapArray, 0)), JR.alength(l_mapArray), JR.call(p_raceTrackData, :jm_getMiniTileSetImage, []), JR.call(p_raceTrackData, :jm_getMiniCellWidth, []), JR.call(p_raceTrackData, :jm_getMiniCellHeight, []))})
     end)
   end
 end

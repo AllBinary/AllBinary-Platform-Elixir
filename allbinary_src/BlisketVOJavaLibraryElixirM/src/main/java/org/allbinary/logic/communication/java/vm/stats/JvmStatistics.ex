@@ -1,126 +1,247 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.java.vm.stats
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.java.vm.stats
 
--module('JvmStatistics').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule JvmStatistics do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, runtime}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :runtime, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, runtime}, 'Runtime':getRuntime()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getFreeMemoryBytes(This) ->
-        (get({get({This, runtime}), '$class'})):freeMemory(get({This, runtime})).
 
-getFreeMemoryKilobytes(This) ->
-        ((get({This, '$class'})):getFreeMemoryBytes(This) div 1024).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getFreeMemoryMegabytes(This) ->
-        ((get({This, '$class'})):getFreeMemoryKilobytes(This) div 1024).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :runtime, J.Runtime.jm_getRuntime())
+    end)
+  end
 
-getMaxMemoryBytes(This) ->
-        (get({get({This, runtime}), '$class'})):maxMemory(get({This, runtime})).
 
-getMaxMemoryKilobytes(This) ->
-        ((get({This, '$class'})):getMaxMemoryBytes(This) div 1024).
+  def jm_getFreeMemoryBytes(this) do
+    _ = this
+    JR.call(JR.get(this, :runtime), :jm_freeMemory, [])
+  end
 
-getMaxMemoryMegabytes(This) ->
-        ((get({This, '$class'})):getMaxMemoryKilobytes(This) div 1024).
 
-getTotalMemoryBytes(This) ->
-        (get({get({This, runtime}), '$class'})):totalMemory(get({This, runtime})).
+  def jm_getFreeMemoryKilobytes(this) do
+    _ = this
+    div(JR.call(this, :jm_getFreeMemoryBytes, []), 1024)
+  end
 
-getTotalMemoryKilobytes(This) ->
-        ((get({This, '$class'})):getTotalMemoryBytes(This) div 1024).
 
-getTotalMemoryMegabytes(This) ->
-        ((get({This, '$class'})):getTotalMemoryKilobytes(This) div 1024).
+  def jm_getFreeMemoryMegabytes(this) do
+    _ = this
+    div(JR.call(this, :jm_getFreeMemoryKilobytes, []), 1024)
+  end
 
-getFreeMemoryBytesLong(This) ->
-        (get({This, '$class'})):getFreeMemoryBytes(This).
 
-getFreeMemoryKilobytesLong(This) ->
-        (get({This, '$class'})):getFreeMemoryKilobytes(This).
+  def jm_getMaxMemoryBytes(this) do
+    _ = this
+    JR.call(JR.get(this, :runtime), :jm_maxMemory, [])
+  end
 
-getFreeMemoryMegabytesLong(This) ->
-        (get({This, '$class'})):getFreeMemoryMegabytes(This).
 
-getMaxMemoryBytesLong(This) ->
-        (get({This, '$class'})):getMaxMemoryBytes(This).
+  def jm_getMaxMemoryKilobytes(this) do
+    _ = this
+    div(JR.call(this, :jm_getMaxMemoryBytes, []), 1024)
+  end
 
-getMaxMemoryKilobytesLong(This) ->
-        (get({This, '$class'})):getMaxMemoryKilobytes(This).
 
-getMaxMemoryMegabytesLong(This) ->
-        (get({This, '$class'})):getMaxMemoryMegabytes(This).
+  def jm_getMaxMemoryMegabytes(this) do
+    _ = this
+    div(JR.call(this, :jm_getMaxMemoryKilobytes, []), 1024)
+  end
 
-getTotalMemoryBytesLong(This) ->
-        (get({This, '$class'})):getTotalMemoryBytes(This).
 
-getTotalMemoryKilobytesLong(This) ->
-        (get({This, '$class'})):getTotalMemoryKilobytes(This).
+  def jm_getTotalMemoryBytes(this) do
+    _ = this
+    JR.call(JR.get(this, :runtime), :jm_totalMemory, [])
+  end
 
-getTotalMemoryMegabytesLong(This) ->
-        (get({This, '$class'})):getTotalMemoryMegabytes(This).
 
-getFreeMemoryBytesString(This) ->
-        (fun(Target_N66681) -> (get({Target_N66681, '$class'})):toString(Target_N66681) end)((get({This, '$class'})):getFreeMemoryBytesLong(This)).
+  def jm_getTotalMemoryKilobytes(this) do
+    _ = this
+    div(JR.call(this, :jm_getTotalMemoryBytes, []), 1024)
+  end
 
-getFreeMemoryKilobytesString(This) ->
-        (fun(Target_N66734) -> (get({Target_N66734, '$class'})):toString(Target_N66734) end)((get({This, '$class'})):getFreeMemoryKilobytesLong(This)).
 
-getFreeMemoryMegabytesString(This) ->
-        (fun(Target_N66787) -> (get({Target_N66787, '$class'})):toString(Target_N66787) end)((get({This, '$class'})):getFreeMemoryMegabytesLong(This)).
+  def jm_getTotalMemoryMegabytes(this) do
+    _ = this
+    div(JR.call(this, :jm_getTotalMemoryKilobytes, []), 1024)
+  end
 
-getMaxMemoryBytesString(This) ->
-        (fun(Target_N66840) -> (get({Target_N66840, '$class'})):toString(Target_N66840) end)((get({This, '$class'})):getMaxMemoryBytesLong(This)).
 
-getMaxMemoryKilobytesString(This) ->
-        (fun(Target_N66893) -> (get({Target_N66893, '$class'})):toString(Target_N66893) end)((get({This, '$class'})):getMaxMemoryKilobytesLong(This)).
+  def jm_getFreeMemoryBytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getFreeMemoryBytes, [])
+  end
 
-getMaxMemoryMegabytesString(This) ->
-        (fun(Target_N66946) -> (get({Target_N66946, '$class'})):toString(Target_N66946) end)((get({This, '$class'})):getMaxMemoryMegabytesLong(This)).
 
-getTotalMemoryBytesString(This) ->
-        (fun(Target_N66999) -> (get({Target_N66999, '$class'})):toString(Target_N66999) end)((get({This, '$class'})):getTotalMemoryBytesLong(This)).
+  def jm_getFreeMemoryKilobytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getFreeMemoryKilobytes, [])
+  end
 
-getTotalMemoryKilobytesString(This) ->
-        (fun(Target_N67052) -> (get({Target_N67052, '$class'})):toString(Target_N67052) end)((get({This, '$class'})):getTotalMemoryKilobytesLong(This)).
 
-getTotalMemoryMegabytesString(This) ->
-        (fun(Target_N67105) -> (get({Target_N67105, '$class'})):toString(Target_N67105) end)((get({This, '$class'})):getTotalMemoryMegabytesLong(This)).
+  def jm_getFreeMemoryMegabytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getFreeMemoryMegabytes, [])
+  end
 
-getNumberOfThreads(This) ->
-        'Thread':activeCount().
 
-getNumberOfThreadsLong(This) ->
-        (get({This, '$class'})):getNumberOfThreads(This).
+  def jm_getMaxMemoryBytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getMaxMemoryBytes, [])
+  end
 
-getNumberOfThreadsString(This) ->
-        (fun(Target_N67264) -> (get({Target_N67264, '$class'})):toString(Target_N67264) end)((get({This, '$class'})):getNumberOfThreadsLong(This)).
 
-collectGarbage(This) ->
-        (get({get({This, runtime}), '$class'})):gc(get({This, runtime})).
+  def jm_getMaxMemoryKilobytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getMaxMemoryKilobytes, [])
+  end
+
+
+  def jm_getMaxMemoryMegabytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getMaxMemoryMegabytes, [])
+  end
+
+
+  def jm_getTotalMemoryBytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getTotalMemoryBytes, [])
+  end
+
+
+  def jm_getTotalMemoryKilobytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getTotalMemoryKilobytes, [])
+  end
+
+
+  def jm_getTotalMemoryMegabytesLong(this) do
+    _ = this
+    JR.call(this, :jm_getTotalMemoryMegabytes, [])
+  end
+
+
+  def jm_getFreeMemoryBytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getFreeMemoryBytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getFreeMemoryKilobytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getFreeMemoryKilobytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getFreeMemoryMegabytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getFreeMemoryMegabytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getMaxMemoryBytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getMaxMemoryBytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getMaxMemoryKilobytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getMaxMemoryKilobytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getMaxMemoryMegabytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getMaxMemoryMegabytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getTotalMemoryBytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getTotalMemoryBytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getTotalMemoryKilobytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getTotalMemoryKilobytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getTotalMemoryMegabytesString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getTotalMemoryMegabytesLong, []), :jm_toString, [])
+  end
+
+
+  def jm_getNumberOfThreads(this) do
+    _ = this
+    J.Thread.jm_activeCount()
+  end
+
+
+  def jm_getNumberOfThreadsLong(this) do
+    _ = this
+    JR.call(this, :jm_getNumberOfThreads, [])
+  end
+
+
+  def jm_getNumberOfThreadsString(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getNumberOfThreadsLong, []), :jm_toString, [])
+  end
+
+
+  def jm_collectGarbage(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :runtime), :jm_gc, [])
+    end)
+  end
+end
+
 

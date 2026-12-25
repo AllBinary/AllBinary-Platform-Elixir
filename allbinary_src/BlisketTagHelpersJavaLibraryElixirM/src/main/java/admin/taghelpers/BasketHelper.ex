@@ -1,78 +1,103 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.basket.BasketInterface
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('BasketHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasketHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TagHelper', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TagHelper
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, storeFrontInterface}, undefined),
-    put({This, propertiesHashMap}, undefined),
-    put({This, pageContext}, undefined),
-    put({This, 'MAX'}, 200),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :weblisketSession, nil)
+    JR.put(this, :storeFrontInterface, nil)
+    JR.put(this, :propertiesHashMap, nil)
+    JR.put(this, :pageContext, nil)
+    JR.put(this, :MAX, 0)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'TagHelper':'$init'(This),
-    init_fields(This),
-        put({This, propertiesHashMap}, HashMap),
-        put({This, pageContext}, PageContext),
-        StoreName = (get({get({This, propertiesHashMap}), '$class'})):get(get({This, propertiesHashMap}), get({'StoreFrontData':getInstance(), 'NAME'})),
-        case (StoreName =/= undefined) of
-            true ->
-            put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName));
-            false -> ok
-        end,
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        JR.put(this, :MAX, 200)
+    nil
+  end
 
-isBasketEmpty(This) ->
-        try
-        try
-            Basket = (fun(Target_N66430) -> (get({Target_N66430, '$class'})):getBasket(Target_N66430) end)((get({get({This, weblisketSession}), '$class'})):getOrder(get({This, weblisketSession}))),
-            case ((fun(Target_N66480) -> (get({Target_N66480, '$class'})):intValue(Target_N66480) end)((get({Basket, '$class'})):getNumberOfItems(Basket)) =< 0) of
-                true ->
-                throw({'$return', true});
-                false ->
-                throw({'$return', false})
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "isBasketEmpty()", E);
-                false -> ok
-            end,
-            true
+
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :propertiesHashMap, p_hashMap)
+        JR.rput(this, :pageContext, p_pageContext)
+        l_storeName = JR.call(JR.get(this, :propertiesHashMap), :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])
+        if (l_storeName != nil) do
+            JR.rput(this, :storeFrontInterface, StoreFrontFactory.jm_getInstance(l_storeName))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.rput(this, :weblisketSession, WeblisketSession.jnew(p_hashMap, p_pageContext))
+    end)
+  end
+
+
+  def jm_isBasketEmpty(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_basket = JR.call(JR.call(JR.get(this, :weblisketSession), :jm_getOrder, []), :jm_getBasket, [])
+            if (JR.call(JR.call(l_basket, :jm_getNumberOfItems, []), :jm_intValue, []) <= 0) do
+                throw({:jreturn, true})
+            else
+                throw({:jreturn, false})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "isBasketEmpty()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, true})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

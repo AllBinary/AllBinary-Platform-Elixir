@@ -16,6 +16,7 @@
 defmodule CaptionAnimationHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CaptionAnimationHelperBase
   def jstatic_method?(_, _), do: false
 
@@ -35,10 +36,10 @@ defmodule CaptionAnimationHelper do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :timeHelper, TimeDelayHelper.jnew(620))
-        JR.put(this, :textAnimation, TextAnimation.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), AnimationBehavior.jm_getInstance()))
+        JR.rput(this, :timeHelper, TimeDelayHelper.jnew(620))
+        JR.rput(this, :textAnimation, TextAnimation.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), AnimationBehavior.jm_getInstance()))
         
-        JR.put(this, :animation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.rput(this, :animation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
     nil
   end
 
@@ -55,7 +56,7 @@ defmodule CaptionAnimationHelper do
       _ = f
       CaptionAnimationHelperBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :captionAnimation, CaptionAnimation.jnew(p_captionAnimation, JR.get(this, :textAnimation), p_captionDx, p_captionDy, p_dx, p_dy))
+        JR.rput(this, :captionAnimation, CaptionAnimation.jnew(p_captionAnimation, JR.get(this, :textAnimation), p_captionDx, p_captionDy, p_dx, p_dy))
     end)
   end
 
@@ -78,7 +79,7 @@ defmodule CaptionAnimationHelper do
       _ = this
       _ = nil
         if JR.call(JR.get(this, :timeHelper), :jm_isTime, [JR.get(GameTickTimeDelayHelperFactory.jm_getInstance(), :startTime)]) do
-            JR.put(this, :animation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+            JR.rput(this, :animation, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
         end
     end)
   end
@@ -90,7 +91,7 @@ defmodule CaptionAnimationHelper do
       _ = nil
         JR.call(JR.get(this, :textAnimation), :jm_setBasicColorP, [p_basicColor])
         JR.call(JR.get(this, :textAnimation), :jm_setText, [p_message])
-        JR.put(this, :animation, JR.get(this, :captionAnimation))
+        JR.rput(this, :animation, JR.get(this, :captionAnimation))
         JR.call(JR.get(this, :timeHelper), :jm_setStartTimeTNT, [])
     end)
   end

@@ -16,6 +16,7 @@
 defmodule AdConfiguration do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -54,9 +55,9 @@ defmodule AdConfiguration do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :INNERACTIVE, JR.aget(p_advertIdArray, 0))
-        JR.put(this, :ADMOB, JR.aget(p_advertIdArray, 1))
-        JR.put(this, :LEADBOLT, JR.aget(p_advertIdArray, 2))
+        JR.rput(this, :INNERACTIVE, JR.aget(p_advertIdArray, 0))
+        JR.rput(this, :ADMOB, JR.aget(p_advertIdArray, 1))
+        JR.rput(this, :LEADBOLT, JR.aget(p_advertIdArray, 2))
     end)
   end
 

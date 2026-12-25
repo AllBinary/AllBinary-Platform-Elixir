@@ -16,13 +16,14 @@
 defmodule AngleInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 1), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
+def jstatic_ANGLE(), do: "Angle: "
   def jstatic_set_ANGLE(value), do: JR.static_put(__MODULE__, :ANGLE, value)
 
   def jdefaults(this) do
@@ -39,7 +40,7 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
     _ = this
         
         JR.put(this, :angle, 0)
-        JR.put(this, :frameUtil, FrameUtil.jm_getInstance())
+        JR.rput(this, :frameUtil, FrameUtil.jm_getInstance())
     nil
   end
 
@@ -61,7 +62,7 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :angleIncrementInfo, p_angleIncrementInfo)
+        JR.rput(this, :angleIncrementInfo, p_angleIncrementInfo)
     end)
   end
 
@@ -70,7 +71,7 @@ def jstatic_ANGLE(), do: JR.static_get(__MODULE__, :ANGLE, fn -> "Angle: " end)
     JR.method(fn ->
       _ = this
       _ = nil
-        l_newAngle = ((JR.call(JR.get(this, :angleIncrementInfo), :jm_getAngleIncrement, []) * p_frame) - 90)
+        l_newAngle = JR.int32(JR.int32(JR.int32(JR.call(JR.get(this, :angleIncrementInfo), :jm_getAngleIncrement, [])) * p_frame) - 90)
         JR.call(this, :jm_setAngle, [JR.int16(JR.call(JR.get(this, :frameUtil), :jm_adjustAngleToFrameAngle, [l_newAngle]))])
     end)
   end

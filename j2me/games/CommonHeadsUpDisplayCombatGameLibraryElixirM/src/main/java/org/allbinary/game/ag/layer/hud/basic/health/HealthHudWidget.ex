@@ -16,6 +16,7 @@
 defmodule HealthHudWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface, HealthListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -49,11 +50,11 @@ defmodule HealthHudWidget do
         
         
         
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
-        JR.put(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
-        JR.put(this, :slowBeatTimeDelayHelper, TimeDelayHelper.jnew(1280))
-        JR.put(this, :mediumBeatTimeDelayHelper, TimeDelayHelper.jnew(640))
-        JR.put(this, :fastBeatTimeDelayHelper, TimeDelayHelper.jnew(320))
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
+        JR.rput(this, :slowBeatTimeDelayHelper, TimeDelayHelper.jnew(1280))
+        JR.rput(this, :mediumBeatTimeDelayHelper, TimeDelayHelper.jnew(640))
+        JR.rput(this, :fastBeatTimeDelayHelper, TimeDelayHelper.jnew(320))
     nil
   end
 
@@ -70,14 +71,14 @@ defmodule HealthHudWidget do
       _ = f
         BasicHud.jinit(this, p_location, p_direction, 2, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         HealthHudWidget.jinitfields(this)
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :healthInterface, p_healthInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :healthInterface, p_healthInterface)
         JR.call(JR.get(this, :healthInterface), :jm_addListener, [this])
-        JR.put(this, :healthScale, JR.add((JR.divide(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), 6)), 1))
+        JR.put(this, :healthScale, JR.int32((div(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), 6)) + 1))
         JR.call(this, :jm_onHealthChange, [])
-        JR.put(this, :updateMaxWidth, (JR.call(p_healthInterface, :jm_getMaxHealth, []) * 16))
-        JR.put(this, :updateMaxHeight, 16)
-        JR.put(this, :xArray, JR.anew(30, 0, "I"))
+        JR.rput(this, :updateMaxWidth, JR.int32(JR.call(p_healthInterface, :jm_getMaxHealth, []) * 16))
+        JR.rput(this, :updateMaxHeight, 16)
+        JR.rput(this, :xArray, JR.anew(30, 0, "I"))
         __MODULE__.jm_update(this)
     end)
   end
@@ -88,13 +89,13 @@ defmodule HealthHudWidget do
       _ = this
       _ = nil
         if (JR.get(this, :xArray) != nil) do
-            (jloop_n66599 = fn jloop_n66599, l_index ->
+            (jloop_n70215 = fn jloop_n70215, l_index ->
               if (l_index < JR.alength(JR.get(this, :xArray))) do
-                JR.aset(JR.get(this, :xArray), l_index, JR.add(JR.call(this, :jm_getX, []), (JR.int32(l_index * 16))))
-                jloop_n66599.(jloop_n66599, JR.int32(l_index + 1))
+                JR.aset(JR.get(this, :xArray), l_index, JR.int32(JR.call(this, :jm_getX, []) + (JR.int32(l_index * 16))))
+                jloop_n70215.(jloop_n70215, JR.int32(l_index + 1))
               end
             end
-            jloop_n66599.(jloop_n66599, 0))
+            jloop_n70215.(jloop_n70215, 0))
         end
     end)
   end
@@ -116,17 +117,17 @@ defmodule HealthHudWidget do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :max, (JR.divide(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []), JR.get(this, :healthScale))))
-        JR.put(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
+        JR.put(this, :max, (JR.idiv(JR.call(JR.get(this, :healthInterface), :jm_getHealth, []), JR.get(this, :healthScale))))
+        JR.rput(this, :timeDelayHelper, NoTimeDelayHelper.jstatic_SINGLETON())
         if ((JR.get(this, :max) <= 1) && JR.call(JR.get(this, :healthInterface), :jm_isAlive, [])) do
             JR.put(this, :max, 1)
-            if ((JR.get(this, :healthScale) - JR.call(JR.get(this, :healthInterface), :jm_getHealth, [])) > div((JR.int32(JR.get(this, :healthScale) * 2)), 3)) do
-                JR.put(this, :timeDelayHelper, JR.get(this, :slowBeatTimeDelayHelper))
+            if (JR.int32(JR.get(this, :healthScale) - JR.call(JR.get(this, :healthInterface), :jm_getHealth, [])) > div((JR.int32(JR.get(this, :healthScale) * 2)), 3)) do
+                JR.rput(this, :timeDelayHelper, JR.get(this, :slowBeatTimeDelayHelper))
             else
-                if ((JR.get(this, :healthScale) - JR.call(JR.get(this, :healthInterface), :jm_getHealth, [])) > div(JR.get(this, :healthScale), 3)) do
-                JR.put(this, :timeDelayHelper, JR.get(this, :mediumBeatTimeDelayHelper))
+                if (JR.int32(JR.get(this, :healthScale) - JR.call(JR.get(this, :healthInterface), :jm_getHealth, [])) > div(JR.get(this, :healthScale), 3)) do
+                JR.rput(this, :timeDelayHelper, JR.get(this, :mediumBeatTimeDelayHelper))
             else
-                JR.put(this, :timeDelayHelper, JR.get(this, :fastBeatTimeDelayHelper))
+                JR.rput(this, :timeDelayHelper, JR.get(this, :fastBeatTimeDelayHelper))
             end
             end
         end
@@ -139,15 +140,15 @@ defmodule HealthHudWidget do
       _ = this
       _ = nil
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
-        (jloop_n67590 = fn jloop_n67590, l_index ->
+        (jloop_n71206 = fn jloop_n71206, l_index ->
           if (l_index < JR.get(this, :max)) do
             if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
                 JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.aget(JR.get(this, :xArray), l_index), JR.call(this, :jm_getY, [])])
             end
-            jloop_n67590.(jloop_n67590, JR.int32(l_index + 1))
+            jloop_n71206.(jloop_n71206, JR.int32(l_index + 1))
           end
         end
-        jloop_n67590.(jloop_n67590, 0))
+        jloop_n71206.(jloop_n71206, 0))
     end)
   end
 

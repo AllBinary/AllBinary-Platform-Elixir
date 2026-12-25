@@ -16,14 +16,25 @@
 defmodule J2SEMath do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(J2SEMath.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,44 +61,29 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> J2SEMath.
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, J2SEMath.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    J2SEMath.jstatic_instance()
   end
 
 
   def jm_round(this, p_value) when is_number(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, round(JR.lget(f, :value))})
-    end)
+    p_value = JR.f32(p_value)
+    _ = this
+    JR.jroundf(p_value)
   end
 
 
   def jm_abs(this, p_value) when is_number(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, (if ((JR.lget(f, :value) < 0.0)), do: -JR.lget(f, :value), else: JR.lget(f, :value))})
-    end)
+    p_value = JR.f32(p_value)
+    _ = this
+    JR.f32((if ((p_value < 0.0)), do: -p_value, else: p_value))
   end
 
 
   def jm_absdouble(this, p_value) when is_number(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, (if ((JR.lget(f, :value) < 0.0)), do: -JR.lget(f, :value), else: JR.lget(f, :value))})
-    end)
+    p_value = p_value * 1.0
+    _ = this
+    (if ((p_value < 0.0)), do: -p_value, else: p_value)
   end
 end
 

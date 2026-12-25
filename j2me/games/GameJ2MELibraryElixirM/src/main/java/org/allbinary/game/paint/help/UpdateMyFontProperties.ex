@@ -16,6 +16,7 @@
 defmodule UpdateMyFontProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -38,12 +39,12 @@ defmodule UpdateMyFontProperties do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :actionStringArray, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []))
-        JR.put(this, :keymappingBeginWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
-        JR.put(this, :actionStringDeltaXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
-        JR.put(this, :inputDeltaXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
-        JR.put(this, :sepArray, JR.get(StringUtil.jm_getInstance(), :ONE_EMPTY_STRING_ARRAY_OF_ARRAYS))
-        JR.put(this, :sepWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
+        JR.rput(this, :actionStringArray, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []))
+        JR.rput(this, :keymappingBeginWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
+        JR.rput(this, :actionStringDeltaXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY))
+        JR.rput(this, :inputDeltaXArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
+        JR.rput(this, :sepArray, JR.get(StringUtil.jm_getInstance(), :ONE_EMPTY_STRING_ARRAY_OF_ARRAYS))
+        JR.rput(this, :sepWidthArray, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
         
     nil
   end

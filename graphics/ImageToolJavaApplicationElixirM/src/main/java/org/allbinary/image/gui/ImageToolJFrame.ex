@@ -1,436 +1,720 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.gui
-% import java.awt.image.BufferedImage
-% import java.io.File
-% import java.util.Arrays
-% import java.util.Comparator
-% import javax.imageio.ImageIO
-% import org.allbinary.gui.dialog.FileJDialog
-% import org.allbinary.gui.dialog.FileJDialogListenerInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.media.image.ImageProcessorInput
-% import org.allbinary.media.image.ImageProcessorInputCompositeInterface
-% import org.allbinary.media.image.analysis.ColorRange
-% import org.allbinary.media.image.analysis.ColorRangeInterface
-% import org.allbinary.media.image.analysis.ImageAnalysis
-% import org.allbinary.media.image.analysis.ImageAnalysisResults
-% import org.allbinary.string.CommonPhoneStrings
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
 
--module('ImageToolJFrame').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements FileJDialogListenerInterface
+defmodule ImageToolJFrame do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JFrame', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JFrame
+  def jinterfaces(), do: [FileJDialogListenerInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, imageProcessorInputCompositeInterface}, undefined),
-    ok.
+  def jparam_type(:jm_createStripImageJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_okJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_processingJMenuActionPerformed), do: ActionEvent
+  def jparam_type(:jm_openImageJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_fileJMenuActionPerformed), do: ActionEvent
+  def jparam_type(:jm_analyzeJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_generateRotationSpriteJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_generateSpriteSplitterMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_generateRotationMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_scaleImagesJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_createIconsJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_canvasImagesJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_generateMirrorSpriteMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_mirrorJMenuItemActionPerformed), do: ActionEvent
+  def jparam_type(:jm_setMaxBlueJTextField), do: JTextField
+  def jparam_type(:jm_setMaxGreenJTextField), do: JTextField
+  def jparam_type(:jm_setMaxRedJTextField), do: JTextField
+  def jparam_type(:jm_setMinBlueJTextField), do: JTextField
+  def jparam_type(:jm_setMinGreenJTextField), do: JTextField
+  def jparam_type(:jm_setMinRedJTextField), do: JTextField
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, fileJDialog}, undefined),
-    put({This, imageProcessorInput}, undefined),
-    put({This, analysisActionJDialog}, undefined),
-    put({This, analyzeJMenuItem}, undefined),
-    put({This, blueJLabel}, undefined),
-    put({This, colorRangeJLabel}, undefined),
-    put({This, createStripImageJMenuItem}, undefined),
-    put({This, fileJMenu}, undefined),
-    put({This, generateSpriteSplitterMenuItem}, undefined),
-    put({This, generateRotationMenuItem}, undefined),
-    put({This, generateMirrorSpriteMenuItem}, undefined),
-    put({This, generateRotationSpriteJMenuItem}, undefined),
-    put({This, greenJLabel}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, mainJMenuBar}, undefined),
-    put({This, maxBlueJTextField}, undefined),
-    put({This, maxGreenJTextField}, undefined),
-    put({This, maxJLabel}, undefined),
-    put({This, maxRedJTextField}, undefined),
-    put({This, minBlueJTextField}, undefined),
-    put({This, minGreenJTextField}, undefined),
-    put({This, minJLabel}, undefined),
-    put({This, minRedJTextField}, undefined),
-    put({This, mirrorJMenuItem}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, openImageJMenuItem}, undefined),
-    put({This, processingJMenu}, undefined),
-    put({This, redJLabel}, undefined),
-    put({This, scaleImagesJMenuItem}, undefined),
-    put({This, canvasImagesJMenuItem}, undefined),
-    put({This, createIconImagesJMenuItem}, undefined),
-    put({This, titleJLabel}, undefined),
-    ok.
+def jstatic_imageProcessorInputCompositeInterface(), do: JR.static_get(__MODULE__, :imageProcessorInputCompositeInterface, fn -> nil end)
+  def jstatic_set_imageProcessorInputCompositeInterface(value), do: JR.static_put(__MODULE__, :imageProcessorInputCompositeInterface, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :fileJDialog, nil)
+    JR.put(this, :imageProcessorInput, nil)
+    JR.put(this, :analysisActionJDialog, nil)
+    JR.put(this, :analyzeJMenuItem, nil)
+    JR.put(this, :blueJLabel, nil)
+    JR.put(this, :colorRangeJLabel, nil)
+    JR.put(this, :createStripImageJMenuItem, nil)
+    JR.put(this, :fileJMenu, nil)
+    JR.put(this, :generateSpriteSplitterMenuItem, nil)
+    JR.put(this, :generateRotationMenuItem, nil)
+    JR.put(this, :generateMirrorSpriteMenuItem, nil)
+    JR.put(this, :generateRotationSpriteJMenuItem, nil)
+    JR.put(this, :greenJLabel, nil)
+    JR.put(this, :jPanel1, nil)
+    JR.put(this, :mainJMenuBar, nil)
+    JR.put(this, :maxBlueJTextField, nil)
+    JR.put(this, :maxGreenJTextField, nil)
+    JR.put(this, :maxJLabel, nil)
+    JR.put(this, :maxRedJTextField, nil)
+    JR.put(this, :minBlueJTextField, nil)
+    JR.put(this, :minGreenJTextField, nil)
+    JR.put(this, :minJLabel, nil)
+    JR.put(this, :minRedJTextField, nil)
+    JR.put(this, :mirrorJMenuItem, nil)
+    JR.put(this, :okJButton, nil)
+    JR.put(this, :openImageJMenuItem, nil)
+    JR.put(this, :processingJMenu, nil)
+    JR.put(this, :redJLabel, nil)
+    JR.put(this, :scaleImagesJMenuItem, nil)
+    JR.put(this, :canvasImagesJMenuItem, nil)
+    JR.put(this, :createIconImagesJMenuItem, nil)
+    JR.put(this, :titleJLabel, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    'JFrame':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-        (get({This, '$class'})):setSize(This, 640, 480),
-        (fun(Target_N66371) -> (get({Target_N66371, '$class'})):setText(Target_N66371, "255") end)((get({This, '$class'})):getMaxRedJTextField(This)),
-        (fun(Target_N66401) -> (get({Target_N66401, '$class'})):setText(Target_N66401, "255") end)((get({This, '$class'})):getMaxGreenJTextField(This)),
-        (fun(Target_N66431) -> (get({Target_N66431, '$class'})):setText(Target_N66431, "255") end)((get({This, '$class'})):getMaxBlueJTextField(This)),
-        (fun(Target_N66461) -> (get({Target_N66461, '$class'})):setText(Target_N66461, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinRedJTextField(This)),
-        (fun(Target_N66503) -> (get({Target_N66503, '$class'})):setText(Target_N66503, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinGreenJTextField(This)),
-        (fun(Target_N66545) -> (get({Target_N66545, '$class'})):setText(Target_N66545, get({CommonPhoneStrings, 'ZERO'})) end)((get({This, '$class'})):getMinBlueJTextField(This)),
-        put({This, fileJDialog}, 'FileJDialog':new()),
-        (get({get({This, fileJDialog}), '$class'})):addFinishedListener(get({This, fileJDialog}), This).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JFrame.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        l_commonPhoneStrings = CommonPhoneStrings.jm_getInstance()
+        JR.call(this, :jm_setSize, [640, 480])
+        JR.call(JR.call(this, :jm_getMaxRedJTextField, []), :jm_setText, ["255"])
+        JR.call(JR.call(this, :jm_getMaxGreenJTextField, []), :jm_setText, ["255"])
+        JR.call(JR.call(this, :jm_getMaxBlueJTextField, []), :jm_setText, ["255"])
+        JR.call(JR.call(this, :jm_getMinRedJTextField, []), :jm_setText, [JR.get(l_commonPhoneStrings, :ZERO)])
+        JR.call(JR.call(this, :jm_getMinGreenJTextField, []), :jm_setText, [JR.get(l_commonPhoneStrings, :ZERO)])
+        JR.call(JR.call(this, :jm_getMinBlueJTextField, []), :jm_setText, [JR.get(l_commonPhoneStrings, :ZERO)])
+        JR.rput(this, :fileJDialog, FileJDialog.jnew())
+        JR.call(JR.get(this, :fileJDialog), :jm_addFinishedListener, [this])
+    end)
+  end
 
-initComponents(This) ->
-        put({This, analysisActionJDialog}, 'JDialog':new()),
-        put({This, titleJLabel}, 'JLabel':new()),
-        put({This, colorRangeJLabel}, 'JLabel':new()),
-        put({This, redJLabel}, 'JLabel':new()),
-        put({This, minJLabel}, 'JLabel':new()),
-        put({This, maxJLabel}, 'JLabel':new()),
-        put({This, greenJLabel}, 'JLabel':new()),
-        put({This, blueJLabel}, 'JLabel':new()),
-        put({This, minRedJTextField}, 'JTextField':new()),
-        put({This, maxRedJTextField}, 'JTextField':new()),
-        put({This, maxGreenJTextField}, 'JTextField':new()),
-        put({This, minBlueJTextField}, 'JTextField':new()),
-        put({This, maxBlueJTextField}, 'JTextField':new()),
-        put({This, okJButton}, 'JButton':new()),
-        put({This, minGreenJTextField}, 'JTextField':new()),
-        put({This, jPanel1}, 'JPanel':new()),
-        put({This, mainJMenuBar}, 'JMenuBar':new()),
-        put({This, fileJMenu}, 'JMenu':new()),
-        put({This, openImageJMenuItem}, 'JMenuItem':new()),
-        put({This, processingJMenu}, 'JMenu':new()),
-        put({This, analyzeJMenuItem}, 'JMenuItem':new()),
-        put({This, generateSpriteSplitterMenuItem}, 'JMenuItem':new()),
-        put({This, generateRotationMenuItem}, 'JMenuItem':new()),
-        put({This, generateMirrorSpriteMenuItem}, 'JMenuItem':new()),
-        put({This, generateRotationSpriteJMenuItem}, 'JMenuItem':new()),
-        put({This, createStripImageJMenuItem}, 'JMenuItem':new()),
-        put({This, mirrorJMenuItem}, 'JMenuItem':new()),
-        put({This, scaleImagesJMenuItem}, 'JMenuItem':new()),
-        put({This, canvasImagesJMenuItem}, 'JMenuItem':new()),
-        put({This, createIconImagesJMenuItem}, 'JMenuItem':new()),
-        (get({get({This, analysisActionJDialog}), '$class'})):setMinimumSize(get({This, analysisActionJDialog}), 'Dimension':new(350, 250)),
-        (get({get({This, titleJLabel}), '$class'})):setText(get({This, titleJLabel}), "              Color At Action Options            "),
-        (get({get({This, colorRangeJLabel}), '$class'})):setText(get({This, colorRangeJLabel}), "Color Range"),
-        (get({get({This, redJLabel}), '$class'})):setText(get({This, redJLabel}), "Red:"),
-        (get({get({This, minJLabel}), '$class'})):setText(get({This, minJLabel}), "Minimum"),
-        (get({get({This, maxJLabel}), '$class'})):setText(get({This, maxJLabel}), "Maximum"),
-        (get({get({This, greenJLabel}), '$class'})):setText(get({This, greenJLabel}), "Green:"),
-        (get({get({This, blueJLabel}), '$class'})):setText(get({This, blueJLabel}), "Blue:"),
-        (get({get({This, okJButton}), '$class'})):setText(get({This, okJButton}), "OK"),
-        (get({get({This, okJButton}), '$class'})):addActionListener(get({This, okJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        AnalysisActionJDialogLayout = 'GroupLayout':new((get({get({This, analysisActionJDialog}), '$class'})):getContentPane(get({This, analysisActionJDialog}))),
-        (fun(Target_N68689) -> (get({Target_N68689, '$class'})):setLayout(Target_N68689, AnalysisActionJDialogLayout) end)((get({get({This, analysisActionJDialog}), '$class'})):getContentPane(get({This, analysisActionJDialog}))),
-        (get({AnalysisActionJDialogLayout, '$class'})):setHorizontalGroup(AnalysisActionJDialogLayout, (fun(Target_N68748) -> (get({Target_N68748, '$class'})):add(Target_N68748, (fun(Target_N68816) -> (get({Target_N68816, '$class'})):add(Target_N68816, (fun(Target_N68849) -> (get({Target_N68849, '$class'})):add(Target_N68849, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), (fun(Target_N70513) -> (get({Target_N70513, '$class'})):add(Target_N70513, 25, 25, 25) end)((fun(Target_N70520) -> (get({Target_N70520, '$class'})):add(Target_N70520, get({This, titleJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((fun(Target_N68856) -> (get({Target_N68856, '$class'})):add(Target_N68856, (fun(Target_N68924) -> (get({Target_N68924, '$class'})):addContainerGap(Target_N68924) end)((fun(Target_N68931) -> (get({Target_N68931, '$class'})):add(Target_N68931, (fun(Target_N69735) -> (get({Target_N69735, '$class'})):add(Target_N69735, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, maxJLabel}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 61, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69742) -> (get({Target_N69742, '$class'})):add(Target_N69742, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), (fun(Target_N69850) -> (get({Target_N69850, '$class'})):addPreferredGap(Target_N69850, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'}), 17, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69857) -> (get({Target_N69857, '$class'})):add(Target_N69857, (fun(Target_N69882) -> (get({Target_N69882, '$class'})):add(Target_N69882, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), (fun(Target_N70053) -> (get({Target_N70053, '$class'})):add(Target_N70053, (fun(Target_N70101) -> (get({Target_N70101, '$class'})):add(Target_N70101, get({This, maxGreenJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 43, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N70108) -> (get({Target_N70108, '$class'})):add(Target_N70108, get({This, maxBlueJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N70060) -> (get({Target_N70060, '$class'})):add(Target_N70060, 1, 1, 1) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((fun(Target_N69889) -> (get({Target_N69889, '$class'})):add(Target_N69889, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, maxRedJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), false)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N68938) -> (get({Target_N68938, '$class'})):addPreferredGap(Target_N68938, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N68945) -> (get({Target_N68945, '$class'})):add(Target_N68945, (fun(Target_N69139) -> (get({Target_N69139, '$class'})):add(Target_N69139, (fun(Target_N69326) -> (get({Target_N69326, '$class'})):add(Target_N69326, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, okJButton})) end)((fun(Target_N69333) -> (get({Target_N69333, '$class'})):add(Target_N69333, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minRedJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 42, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69340) -> (get({Target_N69340, '$class'})):add(Target_N69340, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minGreenJTextField})) end)((fun(Target_N69347) -> (get({Target_N69347, '$class'})):add(Target_N69347, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}), get({This, minBlueJTextField})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), false)))))) end)((fun(Target_N69146) -> (get({Target_N69146, '$class'})):add(Target_N69146, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}), get({This, minJLabel}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 58, get({'Short', 'MAX_VALUE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N68952) -> (get({Target_N68952, '$class'})):add(Target_N68952, 29, 29, 29) end)((fun(Target_N68959) -> (get({Target_N68959, '$class'})):add(Target_N68959, (fun(Target_N68984) -> (get({Target_N68984, '$class'})):add(Target_N68984, get({This, colorRangeJLabel})) end)((fun(Target_N68991) -> (get({Target_N68991, '$class'})):add(Target_N68991, get({This, redJLabel})) end)((fun(Target_N68998) -> (get({Target_N68998, '$class'})):add(Target_N68998, get({This, greenJLabel})) end)((fun(Target_N69005) -> (get({Target_N69005, '$class'})):add(Target_N69005, get({This, blueJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'}))))) end)((fun(Target_N68823) -> (get({Target_N68823, '$class'})):addContainerGap(Target_N68823) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({AnalysisActionJDialogLayout, '$class'})):setVerticalGroup(AnalysisActionJDialogLayout, (fun(Target_N70600) -> (get({Target_N70600, '$class'})):add(Target_N70600, (fun(Target_N70668) -> (get({Target_N70668, '$class'})):addContainerGap(Target_N70668, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70675) -> (get({Target_N70675, '$class'})):add(Target_N70675, get({This, okJButton})) end)((fun(Target_N70682) -> (get({Target_N70682, '$class'})):add(Target_N70682, 16, 16, 16) end)((fun(Target_N70689) -> (get({Target_N70689, '$class'})):add(Target_N70689, (fun(Target_N71938) -> (get({Target_N71938, '$class'})):add(Target_N71938, (fun(Target_N72025) -> (get({Target_N72025, '$class'})):add(Target_N72025, get({This, maxBlueJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N72032) -> (get({Target_N72032, '$class'})):add(Target_N72032, get({This, minBlueJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N71945) -> (get({Target_N71945, '$class'})):add(Target_N71945, get({This, blueJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70696) -> (get({Target_N70696, '$class'})):addPreferredGap(Target_N70696, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70703) -> (get({Target_N70703, '$class'})):add(Target_N70703, (fun(Target_N71464) -> (get({Target_N71464, '$class'})):add(Target_N71464, (fun(Target_N71551) -> (get({Target_N71551, '$class'})):add(Target_N71551, get({This, maxGreenJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71558) -> (get({Target_N71558, '$class'})):add(Target_N71558, get({This, minGreenJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N71471) -> (get({Target_N71471, '$class'})):add(Target_N71471, get({This, greenJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70710) -> (get({Target_N70710, '$class'})):addPreferredGap(Target_N70710, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70717) -> (get({Target_N70717, '$class'})):add(Target_N70717, (fun(Target_N70990) -> (get({Target_N70990, '$class'})):add(Target_N70990, (fun(Target_N71077) -> (get({Target_N71077, '$class'})):add(Target_N71077, get({This, maxRedJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N71084) -> (get({Target_N71084, '$class'})):add(Target_N71084, get({This, minRedJTextField}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'}))))) end)((fun(Target_N70997) -> (get({Target_N70997, '$class'})):add(Target_N70997, get({This, redJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'TRAILING'}))))) end)((fun(Target_N70724) -> (get({Target_N70724, '$class'})):addPreferredGap(Target_N70724, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70731) -> (get({Target_N70731, '$class'})):add(Target_N70731, (fun(Target_N70826) -> (get({Target_N70826, '$class'})):add(Target_N70826, get({This, maxJLabel})) end)((fun(Target_N70833) -> (get({Target_N70833, '$class'})):add(Target_N70833, get({This, colorRangeJLabel})) end)((fun(Target_N70840) -> (get({Target_N70840, '$class'})):add(Target_N70840, get({This, minJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'BASELINE'})))))) end)((fun(Target_N70738) -> (get({Target_N70738, '$class'})):addPreferredGap(Target_N70738, get({get({get({get({'org', jdesktop}), layout}), 'LayoutStyle'}), 'RELATED'})) end)((fun(Target_N70745) -> (get({Target_N70745, '$class'})):add(Target_N70745, get({This, titleJLabel})) end)((get({AnalysisActionJDialogLayout, '$class'})):createSequentialGroup(AnalysisActionJDialogLayout)))))))))))))) end)((get({AnalysisActionJDialogLayout, '$class'})):createParallelGroup(AnalysisActionJDialogLayout, get({get({get({get({'org', jdesktop}), layout}), 'GroupLayout'}), 'LEADING'})))),
-        (get({This, '$class'})):setDefaultCloseOperation(This, get({get({get({'javax', swing}), 'WindowConstants'}), 'EXIT_ON_CLOSE'})),
-        (fun(Target_N72509) -> (get({Target_N72509, '$class'})):setLayout(Target_N72509, 'GridLayout':new(1, 0)) end)((get({This, '$class'})):getContentPane(This)),
-        (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), 'GridLayout':new(1, 0)),
-        (fun(Target_N72636) -> (get({Target_N72636, '$class'})):add(Target_N72636, get({This, jPanel1})) end)((get({This, '$class'})):getContentPane(This)),
-        (get({get({This, fileJMenu}), '$class'})):setText(get({This, fileJMenu}), "File"),
-        (get({get({This, fileJMenu}), '$class'})):addActionListener(get({This, fileJMenu}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, openImageJMenuItem}), '$class'})):setText(get({This, openImageJMenuItem}), "Open"),
-        (get({get({This, openImageJMenuItem}), '$class'})):addActionListener(get({This, openImageJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, fileJMenu}), '$class'})):add(get({This, fileJMenu}), get({This, openImageJMenuItem})),
-        (get({get({This, mainJMenuBar}), '$class'})):add(get({This, mainJMenuBar}), get({This, fileJMenu})),
-        (get({get({This, processingJMenu}), '$class'})):setText(get({This, processingJMenu}), "Processing"),
-        (get({get({This, processingJMenu}), '$class'})):addActionListener(get({This, processingJMenu}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, analyzeJMenuItem}), '$class'})):setText(get({This, analyzeJMenuItem}), "Image Analyze"),
-        (get({get({This, analyzeJMenuItem}), '$class'})):addActionListener(get({This, analyzeJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, analyzeJMenuItem})),
-        (get({get({This, generateMirrorSpriteMenuItem}), '$class'})):setText(get({This, generateMirrorSpriteMenuItem}), "Mirror Sprite Generator"),
-        (get({get({This, generateMirrorSpriteMenuItem}), '$class'})):addActionListener(get({This, generateMirrorSpriteMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, generateMirrorSpriteMenuItem})),
-        (get({get({This, generateRotationSpriteJMenuItem}), '$class'})):setText(get({This, generateRotationSpriteJMenuItem}), "Rotation Sprite Generator"),
-        (get({get({This, generateRotationSpriteJMenuItem}), '$class'})):addActionListener(get({This, generateRotationSpriteJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, generateRotationSpriteJMenuItem})),
-        (get({get({This, generateSpriteSplitterMenuItem}), '$class'})):setText(get({This, generateSpriteSplitterMenuItem}), "Sprite Splitter Generator"),
-        (get({get({This, generateSpriteSplitterMenuItem}), '$class'})):addActionListener(get({This, generateSpriteSplitterMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, generateSpriteSplitterMenuItem})),
-        (get({get({This, generateRotationMenuItem}), '$class'})):setText(get({This, generateRotationMenuItem}), "Rotate Image Generator"),
-        (get({get({This, generateRotationMenuItem}), '$class'})):addActionListener(get({This, generateRotationMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, generateRotationMenuItem})),
-        (get({get({This, createStripImageJMenuItem}), '$class'})):setText(get({This, createStripImageJMenuItem}), "Multi Image Unifier"),
-        (get({get({This, createStripImageJMenuItem}), '$class'})):addActionListener(get({This, createStripImageJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, createStripImageJMenuItem})),
-        (get({get({This, mirrorJMenuItem}), '$class'})):setText(get({This, mirrorJMenuItem}), "Mirror Image(s)"),
-        (get({get({This, mirrorJMenuItem}), '$class'})):addActionListener(get({This, mirrorJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, mirrorJMenuItem})),
-        (get({get({This, scaleImagesJMenuItem}), '$class'})):setText(get({This, scaleImagesJMenuItem}), "Scale Image(s)"),
-        (get({get({This, scaleImagesJMenuItem}), '$class'})):addActionListener(get({This, scaleImagesJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, scaleImagesJMenuItem})),
-        (get({get({This, canvasImagesJMenuItem}), '$class'})):setText(get({This, canvasImagesJMenuItem}), "Canvas Image(s)"),
-        (get({get({This, canvasImagesJMenuItem}), '$class'})):addActionListener(get({This, canvasImagesJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, canvasImagesJMenuItem})),
-        (get({get({This, createIconImagesJMenuItem}), '$class'})):setText(get({This, createIconImagesJMenuItem}), "Create Icon Image(s)"),
-        (get({get({This, createIconImagesJMenuItem}), '$class'})):addActionListener(get({This, createIconImagesJMenuItem}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, processingJMenu}), '$class'})):add(get({This, processingJMenu}), get({This, createIconImagesJMenuItem})),
-        (get({get({This, mainJMenuBar}), '$class'})):add(get({This, mainJMenuBar}), get({This, processingJMenu})),
-        (get({This, '$class'})):setJMenuBar(This, get({This, mainJMenuBar})),
-        (get({This, '$class'})):pack(This).
 
-createStripImageJMenuItemActionPerformed(This, Evt) ->
-        try
-            ImageUnifierJPanel = 'ImageUnifierJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ImageUnifierJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ImageUnifierJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "createStripImageJMenuItemActionPerformed", E)
-        end.
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :analysisActionJDialog, JDialog.jnew())
+        JR.rput(this, :titleJLabel, JLabel.jnew())
+        JR.rput(this, :colorRangeJLabel, JLabel.jnew())
+        JR.rput(this, :redJLabel, JLabel.jnew())
+        JR.rput(this, :minJLabel, JLabel.jnew())
+        JR.rput(this, :maxJLabel, JLabel.jnew())
+        JR.rput(this, :greenJLabel, JLabel.jnew())
+        JR.rput(this, :blueJLabel, JLabel.jnew())
+        JR.rput(this, :minRedJTextField, JTextField.jnew())
+        JR.rput(this, :maxRedJTextField, JTextField.jnew())
+        JR.rput(this, :maxGreenJTextField, JTextField.jnew())
+        JR.rput(this, :minBlueJTextField, JTextField.jnew())
+        JR.rput(this, :maxBlueJTextField, JTextField.jnew())
+        JR.rput(this, :okJButton, JButton.jnew())
+        JR.rput(this, :minGreenJTextField, JTextField.jnew())
+        JR.rput(this, :jPanel1, JPanel.jnew())
+        JR.rput(this, :mainJMenuBar, JMenuBar.jnew())
+        JR.rput(this, :fileJMenu, JMenu.jnew())
+        JR.rput(this, :openImageJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :processingJMenu, JMenu.jnew())
+        JR.rput(this, :analyzeJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :generateSpriteSplitterMenuItem, JMenuItem.jnew())
+        JR.rput(this, :generateRotationMenuItem, JMenuItem.jnew())
+        JR.rput(this, :generateMirrorSpriteMenuItem, JMenuItem.jnew())
+        JR.rput(this, :generateRotationSpriteJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :createStripImageJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :mirrorJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :scaleImagesJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :canvasImagesJMenuItem, JMenuItem.jnew())
+        JR.rput(this, :createIconImagesJMenuItem, JMenuItem.jnew())
+        JR.call(JR.get(this, :analysisActionJDialog), :jm_setMinimumSize, [Dimension.jnew(350, 250)])
+        JR.call(JR.get(this, :titleJLabel), :jm_setText, ["              Color At Action Options            "])
+        JR.call(JR.get(this, :colorRangeJLabel), :jm_setText, ["Color Range"])
+        JR.call(JR.get(this, :redJLabel), :jm_setText, ["Red:"])
+        JR.call(JR.get(this, :minJLabel), :jm_setText, ["Minimum"])
+        JR.call(JR.get(this, :maxJLabel), :jm_setText, ["Maximum"])
+        JR.call(JR.get(this, :greenJLabel), :jm_setText, ["Green:"])
+        JR.call(JR.get(this, :blueJLabel), :jm_setText, ["Blue:"])
+        JR.call(JR.get(this, :okJButton), :jm_setText, ["OK"])
+        JR.call(JR.get(this, :okJButton), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_1.jnew(this)])
+        l_analysisActionJDialogLayout = GroupLayout.jnew(JR.call(JR.get(this, :analysisActionJDialog), :jm_getContentPane, []))
+        JR.call(JR.call(JR.get(this, :analysisActionJDialog), :jm_getContentPane, []), :jm_setLayout, [l_analysisActionJDialogLayout])
+        JR.call(l_analysisActionJDialogLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createSequentialGroup, []), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.get(this, :blueJLabel)]), :jm_add, [JR.get(this, :greenJLabel)]), :jm_add, [JR.get(this, :redJLabel)]), :jm_add, [JR.get(this, :colorRangeJLabel)])]), :jm_add, [29, 29, 29]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [GroupLayout.jstatic_TRAILING(), JR.get(this, :minJLabel), GroupLayout.jstatic_DEFAULT_SIZE(), 58, J.Short.jstatic_MAX_VALUE()]), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_TRAILING(), false]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.get(this, :minBlueJTextField)]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.get(this, :minGreenJTextField)]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.get(this, :minRedJTextField), GroupLayout.jstatic_DEFAULT_SIZE(), 42, J.Short.jstatic_MAX_VALUE()]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.get(this, :okJButton)])])]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_TRAILING()]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createSequentialGroup, []), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_TRAILING(), false]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.get(this, :maxRedJTextField)]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createSequentialGroup, []), :jm_add, [1, 1, 1]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.get(this, :maxBlueJTextField)]), :jm_add, [JR.get(this, :maxGreenJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), 43, GroupLayout.jstatic_PREFERRED_SIZE()])])])]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED(), 17, J.Short.jstatic_MAX_VALUE()])]), :jm_add, [GroupLayout.jstatic_LEADING(), JR.get(this, :maxJLabel), GroupLayout.jstatic_DEFAULT_SIZE(), 61, J.Short.jstatic_MAX_VALUE()])]), :jm_addContainerGap, [])]), :jm_add, [GroupLayout.jstatic_TRAILING(), JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createSequentialGroup, []), :jm_add, [JR.get(this, :titleJLabel)]), :jm_add, [25, 25, 25])])])])])
+        JR.call(l_analysisActionJDialogLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_LEADING()]), :jm_add, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createSequentialGroup, []), :jm_add, [JR.get(this, :titleJLabel)]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.call(JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_BASELINE()]), :jm_add, [JR.get(this, :minJLabel)]), :jm_add, [JR.get(this, :colorRangeJLabel)]), :jm_add, [JR.get(this, :maxJLabel)])]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_TRAILING()]), :jm_add, [JR.get(this, :redJLabel)]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_BASELINE()]), :jm_add, [JR.get(this, :minRedJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_add, [JR.get(this, :maxRedJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_TRAILING()]), :jm_add, [JR.get(this, :greenJLabel)]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_BASELINE()]), :jm_add, [JR.get(this, :minGreenJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_add, [JR.get(this, :maxGreenJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])]), :jm_addPreferredGap, [LayoutStyle.jstatic_RELATED()]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_TRAILING()]), :jm_add, [JR.get(this, :blueJLabel)]), :jm_add, [JR.call(JR.call(JR.call(l_analysisActionJDialogLayout, :jm_createParallelGroup, [GroupLayout.jstatic_BASELINE()]), :jm_add, [JR.get(this, :minBlueJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_add, [JR.get(this, :maxBlueJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])]), :jm_add, [16, 16, 16]), :jm_add, [JR.get(this, :okJButton)]), :jm_addContainerGap, [GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()])])])
+        JR.implicit(this, __MODULE__, :jm_setDefaultCloseOperation, [WindowConstants.jstatic_EXIT_ON_CLOSE()])
+        JR.call(JR.implicit(this, __MODULE__, :jm_getContentPane, []), :jm_setLayout, [J.GridLayout.jnew(1, 0)])
+        JR.call(JR.get(this, :jPanel1), :jm_setLayout, [J.GridLayout.jnew(1, 0)])
+        JR.call(JR.implicit(this, __MODULE__, :jm_getContentPane, []), :jm_add, [JR.get(this, :jPanel1)])
+        JR.call(JR.get(this, :fileJMenu), :jm_setText, ["File"])
+        JR.call(JR.get(this, :fileJMenu), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :openImageJMenuItem), :jm_setText, ["Open"])
+        JR.call(JR.get(this, :openImageJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_3.jnew(this)])
+        JR.call(JR.get(this, :fileJMenu), :jm_add, [JR.get(this, :openImageJMenuItem)])
+        JR.call(JR.get(this, :mainJMenuBar), :jm_add, [JR.get(this, :fileJMenu)])
+        JR.call(JR.get(this, :processingJMenu), :jm_setText, ["Processing"])
+        JR.call(JR.get(this, :processingJMenu), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_4.jnew(this)])
+        JR.call(JR.get(this, :analyzeJMenuItem), :jm_setText, ["Image Analyze"])
+        JR.call(JR.get(this, :analyzeJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_5.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :analyzeJMenuItem)])
+        JR.call(JR.get(this, :generateMirrorSpriteMenuItem), :jm_setText, ["Mirror Sprite Generator"])
+        JR.call(JR.get(this, :generateMirrorSpriteMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_6.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :generateMirrorSpriteMenuItem)])
+        JR.call(JR.get(this, :generateRotationSpriteJMenuItem), :jm_setText, ["Rotation Sprite Generator"])
+        JR.call(JR.get(this, :generateRotationSpriteJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_7.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :generateRotationSpriteJMenuItem)])
+        JR.call(JR.get(this, :generateSpriteSplitterMenuItem), :jm_setText, ["Sprite Splitter Generator"])
+        JR.call(JR.get(this, :generateSpriteSplitterMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_8.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :generateSpriteSplitterMenuItem)])
+        JR.call(JR.get(this, :generateRotationMenuItem), :jm_setText, ["Rotate Image Generator"])
+        JR.call(JR.get(this, :generateRotationMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_9.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :generateRotationMenuItem)])
+        JR.call(JR.get(this, :createStripImageJMenuItem), :jm_setText, ["Multi Image Unifier"])
+        JR.call(JR.get(this, :createStripImageJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_10.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :createStripImageJMenuItem)])
+        JR.call(JR.get(this, :mirrorJMenuItem), :jm_setText, ["Mirror Image(s)"])
+        JR.call(JR.get(this, :mirrorJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_11.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :mirrorJMenuItem)])
+        JR.call(JR.get(this, :scaleImagesJMenuItem), :jm_setText, ["Scale Image(s)"])
+        JR.call(JR.get(this, :scaleImagesJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_12.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :scaleImagesJMenuItem)])
+        JR.call(JR.get(this, :canvasImagesJMenuItem), :jm_setText, ["Canvas Image(s)"])
+        JR.call(JR.get(this, :canvasImagesJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_13.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :canvasImagesJMenuItem)])
+        JR.call(JR.get(this, :createIconImagesJMenuItem), :jm_setText, ["Create Icon Image(s)"])
+        JR.call(JR.get(this, :createIconImagesJMenuItem), :jm_addActionListener, [ImageToolJFrame_Anon_initComponents_14.jnew(this)])
+        JR.call(JR.get(this, :processingJMenu), :jm_add, [JR.get(this, :createIconImagesJMenuItem)])
+        JR.call(JR.get(this, :mainJMenuBar), :jm_add, [JR.get(this, :processingJMenu)])
+        JR.implicit(this, __MODULE__, :jm_setJMenuBar, [JR.get(this, :mainJMenuBar)])
+        JR.implicit(this, __MODULE__, :jm_pack, [])
+    end)
+  end
 
-okJButtonActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "okJButtonActionPerformed"),
-            ImageAnalysisResultsArray = (fun(Target_N76068) -> (get({Target_N76068, '$class'})):process(Target_N76068, (get({get({This, imageProcessorInput}), '$class'})):getBufferedImageArray(get({This, imageProcessorInput})), (get({This, '$class'})):getColorRangeInterface(This)) end)('ImageAnalysis':getInstance()),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), 'ImageAnalysisResultsJPanel':new(ImageAnalysisResultsArray)),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            (get({get({This, analysisActionJDialog}), '$class'})):setVisible(get({This, analysisActionJDialog}), false),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, undefined)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "okJButtonActionPerformed", E)
-        end.
 
-processingJMenuActionPerformed(This, Evt) ->
-        ok.
-
-openImageJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "openImageJMenuItemActionPerformed"),
-            (get({get({This, fileJDialog}), '$class'})):setVisible(get({This, fileJDialog}), true)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "openImageJMenuItemActionPerformed", E)
-        end.
-
-onFiles(This, Files) when (is_tuple(Files) orelse Files =:= undefined) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Reading ", array:size(Files)]), " files."]), This, "onFiles"),
-            'Arrays':sort(Files, 'Comparator':new() % Java anonymous class body: implement it as a module
-%                 ok % compare
-%                 ok % extractIndexNumberIfAnyFromFileName
-),
-            BufferedImageArray = array:new(array:size(Files), {default, undefined}),
-            lists:foreach(fun(Index) ->
-                array:set(Index, 'ImageIO':read(array:get(Index, Files)), BufferedImageArray),
-                case (array:get(Index, BufferedImageArray) =:= undefined) of
-                    true ->
-                    erlang:error({'Exception', lists:concat(["Unable to read file: ", (fun(Target_N77779) -> (get({Target_N77779, '$class'})):getPath(Target_N77779) end)(array:get(Index, Files))])});
-                    false -> ok
+  def jm_createStripImageJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_imageUnifierJPanel = ImageUnifierJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_imageUnifierJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_imageUnifierJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "createStripImageJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, array:size(Files) - 1)),
-            put({This, imageProcessorInput}, 'ImageProcessorInput':new(Files, BufferedImageArray)),
-            (get({get({This, fileJDialog}), '$class'})):setVisible(get({This, fileJDialog}), false),
-            case (get({'ImageToolJFrame', imageProcessorInputCompositeInterface}) =/= undefined) of
-                true ->
-                (get({get({'ImageToolJFrame', imageProcessorInputCompositeInterface}), '$class'})):setImageProcessorInput(get({'ImageToolJFrame', imageProcessorInputCompositeInterface}), get({This, imageProcessorInput}));
-                false -> ok
+        end
+    end)
+  end
+
+
+  def jm_okJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "okJButtonActionPerformed"])
+            l_imageAnalysisResultsArray = JR.call(ImageAnalysis.jm_getInstance(), :jm_process, [JR.call(JR.get(this, :imageProcessorInput), :jm_getBufferedImageArray, []), __MODULE__.jm_getColorRangeInterface(this)])
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [ImageAnalysisResultsJPanel.jnew(l_imageAnalysisResultsArray)])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            JR.call(JR.get(this, :analysisActionJDialog), :jm_setVisible, [false])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(nil)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "okJButtonActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_processingJMenuActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_openImageJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "openImageJMenuItemActionPerformed"])
+            JR.call(JR.get(this, :fileJDialog), :jm_setVisible, [true])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "openImageJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_onFiles(this, p_files) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Reading " <> JR.str(JR.alength(p_files)) <> " files.", this, "onFiles"])
+            Arrays.jm_sort(p_files, ImageToolJFrame_Anon_onFiles_1.jnew())
+            l_bufferedImageArray = JR.anew(JR.alength(p_files), nil)
+            (jloop_n79765 = fn jloop_n79765, l_index ->
+              if (l_index < JR.alength(p_files)) do
+                JR.aset(l_bufferedImageArray, l_index, ImageIO.jm_read(JR.aget(p_files, l_index)))
+                if (JR.aget(l_bufferedImageArray, l_index) == nil) do
+                    throw({:jexception, JR.exception("Exception", "Unable to read file: " <> JR.str(JR.call(JR.aget(p_files, l_index), :jm_getPath, [])))})
+                end
+                jloop_n79765.(jloop_n79765, JR.int32(l_index + 1))
+              end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "onFiles", E)
-        end.
+            jloop_n79765.(jloop_n79765, 0))
+            JR.rput(this, :imageProcessorInput, ImageProcessorInput.jnew(p_files, l_bufferedImageArray))
+            JR.call(JR.get(this, :fileJDialog), :jm_setVisible, [false])
+            if (ImageToolJFrame.jstatic_imageProcessorInputCompositeInterface() != nil) do
+                JR.call(ImageToolJFrame.jstatic_imageProcessorInputCompositeInterface(), :jm_setImageProcessorInput, [JR.get(this, :imageProcessorInput)])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "onFiles", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-fileJMenuActionPerformed(This, Evt) ->
-        ok.
 
-analyzeJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "analyzeJMenuItemActionPerformed"),
-            (get({get({This, analysisActionJDialog}), '$class'})):setVisible(get({This, analysisActionJDialog}), true)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "analyzeJMenuItemActionPerformed", E)
-        end.
+  def jm_fileJMenuActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-generateRotationSpriteJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "generateRotationSpriteJMenuItemActionPerformed"),
-            SpriteImageJPanel = 'RotationSpriteImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), SpriteImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, SpriteImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateRotationSpriteJMenuItemActionPerformed", E)
-        end.
 
-generateSpriteSplitterMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "generateRotationSpriteJMenuItemActionPerformed"),
-            ImageJPanel = 'SpriteSplitterImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateRotationMenuItemActionPerformed", E)
-        end.
+  def jm_analyzeJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "analyzeJMenuItemActionPerformed"])
+            JR.call(JR.get(this, :analysisActionJDialog), :jm_setVisible, [true])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "analyzeJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-generateRotationMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "generateRotationSpriteJMenuItemActionPerformed"),
-            RotationImageJPanel = 'RotationImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), RotationImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, RotationImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateRotationMenuItemActionPerformed", E)
-        end.
 
-scaleImagesJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "scaleImagesJMenuItemActionPerformed"),
-            ResizeImageJPanel = 'ResizeImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ResizeImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ResizeImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "scaleImagesJMenuItemActionPerformed", E)
-        end.
+  def jm_generateRotationSpriteJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "generateRotationSpriteJMenuItemActionPerformed"])
+            l_spriteImageJPanel = RotationSpriteImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_spriteImageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_spriteImageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateRotationSpriteJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-createIconsJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "createIconsJMenuItemActionPerformed"),
-            CreateIconImagesJPanel = 'CreateIconImagesJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), CreateIconImagesJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, CreateIconImagesJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "scaleImagesJMenuItemActionPerformed", E)
-        end.
 
-canvasImagesJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "canvasImagesJMenuItemActionPerformed"),
-            ResizeImageJPanel = 'CanvasImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), ResizeImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, ResizeImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "scaleImagesJMenuItemActionPerformed", E)
-        end.
+  def jm_generateSpriteSplitterMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "generateRotationSpriteJMenuItemActionPerformed"])
+            l_imageJPanel = SpriteSplitterImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_imageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_imageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateRotationMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-generateMirrorSpriteMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "generateMirrorSpriteJMenuItemActionPerformed"),
-            SpriteImageJPanel = 'MirrorSpriteImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), SpriteImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, SpriteImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateMirrorSpriteJMenuItemActionPerformed", E)
-        end.
 
-mirrorJMenuItemActionPerformed(This, Evt) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Starting", This, "generateMirrorJMenuItemActionPerformed"),
-            MirrorImageJPanel = 'MirrorImageJPanel':new(get({This, imageProcessorInput})),
-            (get({get({This, jPanel1}), '$class'})):removeAll(get({This, jPanel1})),
-            (get({get({This, jPanel1}), '$class'})):add(get({This, jPanel1}), MirrorImageJPanel),
-            (get({get({This, jPanel1}), '$class'})):updateUI(get({This, jPanel1})),
-            put({'ImageToolJFrame', imageProcessorInputCompositeInterface}, MirrorImageJPanel)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateMirrorJMenuItemActionPerformed", E)
-        end.
+  def jm_generateRotationMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "generateRotationSpriteJMenuItemActionPerformed"])
+            l_rotationImageJPanel = RotationImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_rotationImageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_rotationImageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateRotationMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getColorRangeInterface(This) ->
-        ColorRangeInterface = 'ColorRange':new(),
-        (get({ColorRangeInterface, '$class'})):setMinRed(ColorRangeInterface, (fun(Target_N81764) -> (get({Target_N81764, '$class'})):intValue(Target_N81764) end)((fun(Target_N81784) -> (get({Target_N81784, '$class'})):getText(Target_N81784) end)((get({This, '$class'})):getMinRedJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMaxRed(ColorRangeInterface, (fun(Target_N81829) -> (get({Target_N81829, '$class'})):intValue(Target_N81829) end)((fun(Target_N81849) -> (get({Target_N81849, '$class'})):getText(Target_N81849) end)((get({This, '$class'})):getMaxRedJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMinGreen(ColorRangeInterface, (fun(Target_N81894) -> (get({Target_N81894, '$class'})):intValue(Target_N81894) end)((fun(Target_N81914) -> (get({Target_N81914, '$class'})):getText(Target_N81914) end)((get({This, '$class'})):getMinGreenJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMaxGreen(ColorRangeInterface, (fun(Target_N81959) -> (get({Target_N81959, '$class'})):intValue(Target_N81959) end)((fun(Target_N81979) -> (get({Target_N81979, '$class'})):getText(Target_N81979) end)((get({This, '$class'})):getMaxGreenJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMinBlue(ColorRangeInterface, (fun(Target_N82024) -> (get({Target_N82024, '$class'})):intValue(Target_N82024) end)((fun(Target_N82044) -> (get({Target_N82044, '$class'})):getText(Target_N82044) end)((get({This, '$class'})):getMinBlueJTextField(This)))),
-        (get({ColorRangeInterface, '$class'})):setMaxBlue(ColorRangeInterface, (fun(Target_N82089) -> (get({Target_N82089, '$class'})):intValue(Target_N82089) end)((fun(Target_N82109) -> (get({Target_N82109, '$class'})):getText(Target_N82109) end)((get({This, '$class'})):getMaxBlueJTextField(This)))),
-        ColorRangeInterface.
 
-getMaxBlueJTextField(This) ->
-        get({This, maxBlueJTextField}).
+  def jm_scaleImagesJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "scaleImagesJMenuItemActionPerformed"])
+            l_resizeImageJPanel = ResizeImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_resizeImageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_resizeImageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "scaleImagesJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setMaxBlueJTextField(This, MaxBlueJTextField) ->
-        put({This, maxBlueJTextField}, get({This, maxBlueJTextField})).
 
-getMaxGreenJTextField(This) ->
-        get({This, maxGreenJTextField}).
+  def jm_createIconsJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "createIconsJMenuItemActionPerformed"])
+            l_createIconImagesJPanel = CreateIconImagesJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_createIconImagesJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_createIconImagesJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "scaleImagesJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setMaxGreenJTextField(This, MaxGreenJTextField) ->
-        put({This, maxGreenJTextField}, get({This, maxGreenJTextField})).
 
-getMaxRedJTextField(This) ->
-        get({This, maxRedJTextField}).
+  def jm_canvasImagesJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "canvasImagesJMenuItemActionPerformed"])
+            l_resizeImageJPanel = CanvasImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_resizeImageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_resizeImageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "scaleImagesJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setMaxRedJTextField(This, MaxRedJTextField) ->
-        put({This, maxRedJTextField}, get({This, maxRedJTextField})).
 
-getMinBlueJTextField(This) ->
-        get({This, minBlueJTextField}).
+  def jm_generateMirrorSpriteMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "generateMirrorSpriteJMenuItemActionPerformed"])
+            l_spriteImageJPanel = MirrorSpriteImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_spriteImageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_spriteImageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateMirrorSpriteJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setMinBlueJTextField(This, MinBlueJTextField) ->
-        put({This, minBlueJTextField}, get({This, minBlueJTextField})).
 
-getMinGreenJTextField(This) ->
-        get({This, minGreenJTextField}).
+  def jm_mirrorJMenuItemActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting", this, "generateMirrorJMenuItemActionPerformed"])
+            l_mirrorImageJPanel = MirrorImageJPanel.jnew(JR.get(this, :imageProcessorInput))
+            JR.call(JR.get(this, :jPanel1), :jm_removeAll, [])
+            JR.call(JR.get(this, :jPanel1), :jm_add, [l_mirrorImageJPanel])
+            JR.call(JR.get(this, :jPanel1), :jm_updateUI, [])
+            ImageToolJFrame.jstatic_set_imageProcessorInputCompositeInterface(l_mirrorImageJPanel)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateMirrorJMenuItemActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setMinGreenJTextField(This, MinGreenJTextField) ->
-        put({This, minGreenJTextField}, get({This, minGreenJTextField})).
 
-getMinRedJTextField(This) ->
-        get({This, minRedJTextField}).
+  def jm_getColorRangeInterface(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_colorRangeInterface = ColorRange.jnew()
+        JR.call(l_colorRangeInterface, :jm_setMinRed, [JR.call(JR.call(JR.call(this, :jm_getMinRedJTextField, []), :jm_getText, []), :jm_intValue, [])])
+        JR.call(l_colorRangeInterface, :jm_setMaxRed, [JR.call(JR.call(JR.call(this, :jm_getMaxRedJTextField, []), :jm_getText, []), :jm_intValue, [])])
+        JR.call(l_colorRangeInterface, :jm_setMinGreen, [JR.call(JR.call(JR.call(this, :jm_getMinGreenJTextField, []), :jm_getText, []), :jm_intValue, [])])
+        JR.call(l_colorRangeInterface, :jm_setMaxGreen, [JR.call(JR.call(JR.call(this, :jm_getMaxGreenJTextField, []), :jm_getText, []), :jm_intValue, [])])
+        JR.call(l_colorRangeInterface, :jm_setMinBlue, [JR.call(JR.call(JR.call(this, :jm_getMinBlueJTextField, []), :jm_getText, []), :jm_intValue, [])])
+        JR.call(l_colorRangeInterface, :jm_setMaxBlue, [JR.call(JR.call(JR.call(this, :jm_getMaxBlueJTextField, []), :jm_getText, []), :jm_intValue, [])])
+        throw({:jreturn, l_colorRangeInterface})
+    end)
+  end
 
-setMinRedJTextField(This, MinRedJTextField) ->
-        put({This, minRedJTextField}, get({This, minRedJTextField})).
+
+  def jm_getMaxBlueJTextField(this) do
+    _ = this
+    JR.get(this, :maxBlueJTextField)
+  end
+
+
+  def jm_setMaxBlueJTextField(this, p_maxBlueJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :maxBlueJTextField, JR.get(this, :maxBlueJTextField))
+    end)
+  end
+
+
+  def jm_getMaxGreenJTextField(this) do
+    _ = this
+    JR.get(this, :maxGreenJTextField)
+  end
+
+
+  def jm_setMaxGreenJTextField(this, p_maxGreenJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :maxGreenJTextField, JR.get(this, :maxGreenJTextField))
+    end)
+  end
+
+
+  def jm_getMaxRedJTextField(this) do
+    _ = this
+    JR.get(this, :maxRedJTextField)
+  end
+
+
+  def jm_setMaxRedJTextField(this, p_maxRedJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :maxRedJTextField, JR.get(this, :maxRedJTextField))
+    end)
+  end
+
+
+  def jm_getMinBlueJTextField(this) do
+    _ = this
+    JR.get(this, :minBlueJTextField)
+  end
+
+
+  def jm_setMinBlueJTextField(this, p_minBlueJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :minBlueJTextField, JR.get(this, :minBlueJTextField))
+    end)
+  end
+
+
+  def jm_getMinGreenJTextField(this) do
+    _ = this
+    JR.get(this, :minGreenJTextField)
+  end
+
+
+  def jm_setMinGreenJTextField(this, p_minGreenJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :minGreenJTextField, JR.get(this, :minGreenJTextField))
+    end)
+  end
+
+
+  def jm_getMinRedJTextField(this) do
+    _ = this
+    JR.get(this, :minRedJTextField)
+  end
+
+
+  def jm_setMinRedJTextField(this, p_minRedJTextField) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :minRedJTextField, JR.get(this, :minRedJTextField))
+    end)
+  end
+end
+
 

@@ -1,143 +1,173 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.address.shipping
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.address.ShippingAddressData
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.business.user.commerce.money.tax.TaxFactory
-% import org.allbinary.business.user.commerce.money.tax.modules.TaxModuleInterface
-% import org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.shipping
 
--module('AddTaxValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule AddTaxValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ShippingAddressView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ShippingAddressView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'ShippingAddressView':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws Exception
-isValid(This) ->
-        try
-        try
-            put({This, streetAddress}, 'StreetAddress':new((get({This, '$class'})):getRequest(This))),
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N66344) -> (get({Target_N66344, '$class'})):getStoreName(Target_N66344) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-            TaxInterface = (fun(Target_N66392) -> (get({Target_N66392, '$class'})):getInstance(Target_N66392, get({This, abeClientInformation}), StoreFrontInterface) end)('TaxFactory':getInstance()),
-            case (TaxInterface =:= undefined) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((get({TaxInterface, '$class'})):isValid(TaxInterface, get({This, streetAddress}), StoreFrontInterface) =:= false) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N66615) -> (get({Target_N66615, '$class'})):getUserName(Target_N66615) end)((get({This, '$class'})):getWeblisketSession(This))),
-            StreetAddressList = (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity),
-            case (StreetAddressList =:= undefined) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            Size = (get({StreetAddressList, '$class'})):size(StreetAddressList),
-            lists:foreach(fun(Index) ->
-                AStreetAddress = (get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
-                case ((fun(Target_N66873) -> (get({Target_N66873, '$class'})):compareTo(Target_N66873, get({'ShippingAddressData', 'TAX'})) end)((get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
-                    true ->
-                    throw({'$return', false});
-                    false -> ok
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ShippingAddressView.jinit(this, p_transformInfoInterface)
+        AddTaxValidationView.jinitfields(this)
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.rput(this, :streetAddress, StreetAddress.jnew(JR.call(this, :jm_getRequest, [])))
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, []))
+            l_taxInterface = JR.call(TaxFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_storeFrontInterface])
+            if (l_taxInterface == nil) do
+                throw({:jreturn, false})
+            end
+            if (JR.call(l_taxInterface, :jm_isValid, [JR.get(this, :streetAddress), l_storeFrontInterface]) == false) do
+                throw({:jreturn, false})
+            end
+            l_billingAddressesEntity = ShippingAddressesEntity.jnew(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getUserName, []))
+            l_streetAddressList = JR.call(l_billingAddressesEntity, :jm_get, [])
+            if (l_streetAddressList == nil) do
+                throw({:jreturn, false})
+            end
+            l_size = JR.call(l_streetAddressList, :jm_size, [])
+            (jloop_n76924 = fn jloop_n76924, l_index ->
+              if (l_index < l_size) do
+                l_aStreetAddress = JR.call(l_streetAddressList, :jm_get, [l_index])
+                if (JR.call(JR.call(l_aStreetAddress, :jm_getName, []), :jm_compareTo, [ShippingAddressData.jstatic_TAX()]) == 0) do
+                    throw({:jreturn, false})
                 end
-            end, lists:seq(0, Size - 1)),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
+                jloop_n76924.(jloop_n76924, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76924.(jloop_n76924, 0))
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N67439) -> (get({Target_N67439, '$class'})):getStoreName(Target_N67439) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-            TaxInterface = (fun(Target_N67487) -> (get({Target_N67487, '$class'})):getInstance(Target_N67487, get({This, abeClientInformation}), StoreFrontInterface) end)('TaxFactory':getInstance()),
-            case (TaxInterface =:= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Unable to Load Tax Component<br/>");
-                false ->
-                case ((get({TaxInterface, '$class'})):isValid(TaxInterface, get({This, streetAddress}), StoreFrontInterface) =:= false) of
-                    true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Unable to validate address with Tax Component<br/>");
-                    false -> ok
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, []))
+            l_taxInterface = JR.call(TaxFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_storeFrontInterface])
+            if (l_taxInterface == nil) do
+                JR.call(l_stringBuffer, :jm_append, ["Unable to Load Tax Component<br/>"])
+            else
+                if (JR.call(l_taxInterface, :jm_isValid, [JR.get(this, :streetAddress), l_storeFrontInterface]) == false) do
+                    JR.call(l_stringBuffer, :jm_append, ["Unable to validate address with Tax Component<br/>"])
                 end
-            end,
-            BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N67731) -> (get({Target_N67731, '$class'})):getUserName(Target_N67731) end)((get({This, '$class'})):getWeblisketSession(This))),
-            StreetAddressList = (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity),
-            Size = (get({StreetAddressList, '$class'})):size(StreetAddressList),
-            lists:foreach(fun(Index) ->
-                AStreetAddress = (get({StreetAddressList, '$class'})):get(StreetAddressList, Index),
-                case ((fun(Target_N67942) -> (get({Target_N67942, '$class'})):compareTo(Target_N67942, get({'ShippingAddressData', 'TAX'})) end)((get({AStreetAddress, '$class'})):getName(AStreetAddress)) =:= 0) of
-                    true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Not a valid tax location<br/>");
-                    false -> ok
+            end
+            l_billingAddressesEntity = ShippingAddressesEntity.jnew(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getUserName, []))
+            l_streetAddressList = JR.call(l_billingAddressesEntity, :jm_get, [])
+            l_size = JR.call(l_streetAddressList, :jm_size, [])
+            (jloop_n77881 = fn jloop_n77881, l_index ->
+              if (l_index < l_size) do
+                l_aStreetAddress = JR.call(l_streetAddressList, :jm_get, [l_index])
+                if (JR.call(JR.call(l_aStreetAddress, :jm_getName, []), :jm_compareTo, [ShippingAddressData.jstatic_TAX()]) == 0) do
+                    JR.call(l_stringBuffer, :jm_append, ["Not a valid tax location<br/>"])
                 end
-            end, lists:seq(0, Size - 1)),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to create validateInfo", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Creating ValidationInfo"
-        end.
+                jloop_n77881.(jloop_n77881, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n77881.(jloop_n77881, 0))
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to create validateInfo", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Creating ValidationInfo"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'ShippingAddressView':getTransformInfoInterface(This).
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(ShippingAddressView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

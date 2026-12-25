@@ -16,6 +16,7 @@
 defmodule WaypointLayerInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -32,8 +33,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
       throw({:jexception, JR.exception("AbstractMethodError", "init")})
     end)
   end
@@ -44,7 +43,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "getMoveOutOfBuildAreaPath")})
     end)
   end
@@ -55,7 +53,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :pathsList, p_pathsList)
       throw({:jexception, JR.exception("AbstractMethodError", "setClosestGeographicMapCellHistory")})
     end)
   end
@@ -66,7 +63,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "teleportTo")})
     end)
   end
@@ -77,7 +73,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :resource, p_resource)
       throw({:jexception, JR.exception("AbstractMethodError", "setLoad")})
     end)
   end
@@ -128,7 +123,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :reason, p_reason)
       throw({:jexception, JR.exception("AbstractMethodError", "trackTo")})
     end)
   end
@@ -139,8 +133,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
       throw({:jexception, JR.exception("AbstractMethodError", "trackToDXY")})
     end)
   end
@@ -151,8 +143,6 @@ defmodule WaypointLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
-      JR.lset(f, :cellPosition, p_cellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "buildingChase")})
     end)
   end

@@ -15,42 +15,45 @@
 
 #TWB - Adjustments should be done in the resource creation and not at the animation level
 defmodule AdjustedImageArrayRotationAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: ImageArrayRotationAnimation
+  def jstatic_method?(:jm_createAdjustedImageArrayRotationAnimationInfo, 2), do: true
+  def jstatic_method?(:jm_createAnimation, 4), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :dx, 0)
+    JR.put(this, :dy, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :dx, 0)
-    JR.put(this, :dy, 0)
-        JR.put(this, :dx, 0)
-        JR.put(this, :dy, 0)
+        
+        
     nil
   end
 
 
   def jm_createAdjustedImageArrayRotationAnimationInfo(p_anyType, p_animationBehavior) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        JR.lset(f, :imageRotationAnimationInfo, JR.lget(f, :anyType))
-        throw({:jreturn, AdjustedImageArrayRotationAnimation.jnew(JR.call(JR.lget(f, :imageRotationAnimationInfo), :jm_getImageArray, []), JR.call(JR.lget(f, :imageRotationAnimationInfo), :jm_getAngleInfoP, []), JR.call(JR.lget(f, :imageRotationAnimationInfo), :jm_getTotalAngle, []), JR.call(JR.lget(f, :imageRotationAnimationInfo), :jm_getDx, []), JR.call(JR.lget(f, :imageRotationAnimationInfo), :jm_getDy, []), JR.lget(f, :animationBehavior))})
+      _ = nil
+        l_imageRotationAnimationInfo = p_anyType
+        throw({:jreturn, AdjustedImageArrayRotationAnimation.jnew(JR.call(l_imageRotationAnimationInfo, :jm_getImageArray, []), JR.call(l_imageRotationAnimationInfo, :jm_getAngleInfoP, []), JR.call(l_imageRotationAnimationInfo, :jm_getTotalAngle, []), JR.call(l_imageRotationAnimationInfo, :jm_getDx, []), JR.call(l_imageRotationAnimationInfo, :jm_getDy, []), p_animationBehavior)})
     end)
   end
 
 
   def jm_createAnimation(p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :imageArray, p_imageArray)
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :totalAngle, p_totalAngle)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        throw({:jreturn, AdjustedImageArrayRotationAnimation.jnew(JR.lget(f, :imageArray), JR.lget(f, :angleInfo), JR.lget(f, :totalAngle), -(Bitwise.bsr(JR.call(JR.aget(JR.lget(f, :imageArray), 0), :jm_getWidth, []), 2)), -(Bitwise.bsr(JR.call(JR.aget(JR.lget(f, :imageArray), 0), :jm_getHeight, []), 2)), JR.lget(f, :animationBehavior))})
-    end)
+    AdjustedImageArrayRotationAnimation.jnew(p_imageArray, p_angleInfo, p_totalAngle, JR.int32(-(Bitwise.bsr(JR.call(JR.aget(p_imageArray, 0), :jm_getWidth, []), 2))), JR.int32(-(Bitwise.bsr(JR.call(JR.aget(p_imageArray, 0), :jm_getHeight, []), 2))), p_animationBehavior)
   end
 
   def jm_createAnimation(a1, a2, a3, a4), do: JR.scall(ImageArrayRotationAnimation, :jm_createAnimation, [a1, a2, a3, a4])
@@ -66,15 +69,9 @@ defmodule AdjustedImageArrayRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :imageArray, p_imageArray)
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :totalAngle, p_totalAngle)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        ImageArrayRotationAnimation.jinit(this, JR.lget(f, :imageArray), JR.lget(f, :angleInfo), JR.lget(f, :totalAngle), JR.lget(f, :animationBehavior))
+        ImageArrayRotationAnimation.jinit(this, p_imageArray, p_angleInfo, p_totalAngle, p_animationBehavior)
         AdjustedImageArrayRotationAnimation.jinitfields(this)
-        JR.call(this, :jm_init, [JR.lget(f, :dx), JR.lget(f, :dy)])
+        JR.call(this, :jm_init, [p_dx, p_dy])
     end)
   end
 
@@ -82,12 +79,9 @@ defmodule AdjustedImageArrayRotationAnimation do
   def jm_init(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.call(this, :jm_setDx, [JR.lget(f, :dx)])
-        JR.call(this, :jm_setDy, [JR.lget(f, :dy)])
+      _ = nil
+        JR.call(this, :jm_setDx, [p_dx])
+        JR.call(this, :jm_setDy, [p_dy])
     end)
   end
 
@@ -97,12 +91,8 @@ defmodule AdjustedImageArrayRotationAnimation do
   def jm_paintXY(this, p_graphics, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        ImageArrayRotationAnimation.jm_paintXY(this, JR.lget(f, :graphics), JR.int32(JR.lget(f, :x) + JR.get(this, :dx)), JR.int32(JR.lget(f, :y) + JR.get(this, :dy)))
+      _ = nil
+        JR.scall(ImageArrayRotationAnimation, :jm_paintXY, [this, p_graphics, JR.int32(p_x + JR.get(this, :dx)), JR.int32(p_y + JR.get(this, :dy))])
     end)
   end
 
@@ -112,10 +102,8 @@ defmodule AdjustedImageArrayRotationAnimation do
   def jm_setDx(this, p_dx) when is_integer(p_dx) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-        JR.put(this, :dx, JR.lget(f, :dx))
+      _ = nil
+        JR.put(this, :dx, p_dx)
     end)
   end
 
@@ -123,22 +111,16 @@ defmodule AdjustedImageArrayRotationAnimation do
 
 
   def jm_getDx(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :dx)})
-    end)
+    _ = this
+    JR.get(this, :dx)
   end
 
 
   def jm_setDy(this, p_dy) when is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dy, p_dy)
-        JR.put(this, :dy, JR.lget(f, :dy))
+      _ = nil
+        JR.put(this, :dy, p_dy)
     end)
   end
 
@@ -146,12 +128,8 @@ defmodule AdjustedImageArrayRotationAnimation do
 
 
   def jm_getDy(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :dy)})
-    end)
+    _ = this
+    JR.get(this, :dy)
   end
 end
 

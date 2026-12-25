@@ -14,30 +14,67 @@
 # package org.allbinary.game.ag.ai.scroller
 
 defmodule BasePatrolAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
-def jstatic_MAX_DISTANCE(), do: JR.static_get(__MODULE__, :MAX_DISTANCE, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]) end)
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_MAX_DISTANCE(), do: JR.static_get(__MODULE__, :MAX_DISTANCE, fn -> nil end)
   def jstatic_set_MAX_DISTANCE(value), do: JR.static_put(__MODULE__, :MAX_DISTANCE, value)
-def jstatic_DIRECTION_ARRAY(), do: JR.static_get(__MODULE__, :DIRECTION_ARRAY, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [3]) end)
+def jstatic_DIRECTION_ARRAY(), do: JR.static_get(__MODULE__, :DIRECTION_ARRAY, fn -> nil end)
   def jstatic_set_DIRECTION_ARRAY(value), do: JR.static_put(__MODULE__, :DIRECTION_ARRAY, value)
-def jstatic_FIRING_DISTANCE(), do: JR.static_get(__MODULE__, :FIRING_DISTANCE, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [4]) end)
+def jstatic_FIRING_DISTANCE(), do: JR.static_get(__MODULE__, :FIRING_DISTANCE, fn -> nil end)
   def jstatic_set_FIRING_DISTANCE(value), do: JR.static_put(__MODULE__, :FIRING_DISTANCE, value)
-def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [5]) end)
+def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> nil end)
   def jstatic_set_SPEED(value), do: JR.static_put(__MODULE__, :SPEED, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :MAX_DISTANCE, fn -> jstatic_set_MAX_DISTANCE(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2])) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :DIRECTION_ARRAY, fn -> jstatic_set_DIRECTION_ARRAY(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [3])) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :FIRING_DISTANCE, fn -> jstatic_set_FIRING_DISTANCE(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [4])) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SPEED, fn -> jstatic_set_SPEED(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [5])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :maxDistance, nil)
     JR.put(this, :currentDistance, 0)
     JR.put(this, :xTotalDistance, 0)
     JR.put(this, :lastKeyDirection, 0)
     JR.put(this, :keyDirection, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
         
         
-        JR.put(this, :xTotalDistance, 0)
-        JR.put(this, :lastKeyDirection, Canvas.jstatic_RIGHT())
-        JR.put(this, :keyDirection, Canvas.jstatic_RIGHT())
+        
+        JR.put(this, :lastKeyDirection, MidpCanvas.jstatic_RIGHT())
+        JR.put(this, :keyDirection, MidpCanvas.jstatic_RIGHT())
     nil
   end
 
@@ -52,12 +89,9 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         BasePatrolAI.jinitfields(this)
-        JR.put(this, :maxDistance, JR.call(JR.lget(f, :hashtable), :jm_get, [BasePatrolAI.jstatic_MAX_DISTANCE()]))
+        JR.rput(this, :maxDistance, JR.call(p_hashtable, :jm_get, [BasePatrolAI.jstatic_MAX_DISTANCE()]))
         JR.put(this, :currentDistance, JR.call(JR.get(this, :maxDistance), :jm_intValue, []))
     end)
   end
@@ -66,10 +100,9 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
   def jm_update(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.call(this, :jm_updateTotalDistance, [])
-        JR.call(this, :jm_changeDirectionIfReachedPacingAreaMax, [])
+      _ = nil
+        __MODULE__.jm_updateTotalDistance(this)
+        __MODULE__.jm_changeDirectionIfReachedPacingAreaMax(this)
     end)
   end
 
@@ -77,11 +110,10 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
   def jm_updateTotalDistance(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :velocityInterfaceCompositeInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :velocityProperties, JR.call(JR.lget(f, :velocityInterfaceCompositeInterface), :jm_getVelocityProperties, []))
-        JR.put(this, :xTotalDistance, JR.int32(JR.get(this, :xTotalDistance) + JR.call(JR.call(JR.lget(f, :velocityProperties), :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])))
+      _ = nil
+        l_velocityInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        l_velocityProperties = JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, [])
+        JR.put(this, :xTotalDistance, JR.int32(JR.get(this, :xTotalDistance) + JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])))
     end)
   end
 
@@ -89,11 +121,10 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
   def jm_changeDirectionIfReachedPacingAreaMax(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :mathUtil, MathUtil.jm_getInstance())
-        JR.lset(f, :totalDistance, JR.call(JR.lget(f, :mathUtil), :jm_abs, [JR.get(this, :xTotalDistance)]))
-        if (JR.lget(f, :totalDistance) > JR.get(this, :currentDistance)) do
+      _ = nil
+        l_mathUtil = MathUtil.jm_getInstance()
+        l_totalDistance = JR.call(l_mathUtil, :jm_abs, [JR.get(this, :xTotalDistance)])
+        if (l_totalDistance > JR.get(this, :currentDistance)) do
             JR.call(this, :jm_nextDirection, [])
         end
     end)
@@ -103,15 +134,14 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
   def jm_nextDirection(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        if (JR.get(this, :lastKeyDirection) == Canvas.jstatic_LEFT()) do
-            JR.put(this, :keyDirection, Canvas.jstatic_RIGHT())
+      _ = nil
+        if (JR.get(this, :lastKeyDirection) == MidpCanvas.jstatic_LEFT()) do
+            JR.put(this, :keyDirection, MidpCanvas.jstatic_RIGHT())
             JR.put(this, :lastKeyDirection, JR.get(this, :keyDirection))
             JR.put(this, :xTotalDistance, 0)
         else
-            if (JR.get(this, :lastKeyDirection) == Canvas.jstatic_RIGHT()) do
-            JR.put(this, :keyDirection, Canvas.jstatic_LEFT())
+            if (JR.get(this, :lastKeyDirection) == MidpCanvas.jstatic_RIGHT()) do
+            JR.put(this, :keyDirection, MidpCanvas.jstatic_LEFT())
             JR.put(this, :lastKeyDirection, JR.get(this, :keyDirection))
             JR.put(this, :xTotalDistance, 0)
         end
@@ -123,8 +153,7 @@ def jstatic_SPEED(), do: JR.static_get(__MODULE__, :SPEED, fn -> JR.call(SmallIn
   def jm_disable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

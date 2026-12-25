@@ -1,85 +1,129 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.generator
-% import java.io.IOException
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.generator.IdGeneratorEntity
-% import org.allbinary.data.tables.generator.IdGeneratorEntityFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.generator
 
--module('UniqueIdGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements IdGeneratorInterface
+defmodule UniqueIdGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'EXT'}, ".unq"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [IdGeneratorInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, idGeneratorEntity}, undefined),
-    put({This, name}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_EXT(), do: ".unq"
+  def jstatic_set_EXT(value), do: JR.static_put(__MODULE__, :EXT, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :idGeneratorEntity, nil)
+    JR.put(this, :name, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, idGeneratorEntity}, 'IdGeneratorEntityFactory':getInstance()).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :idGeneratorEntity, IdGeneratorEntityFactory.jm_getInstance())
+    end)
+  end
 
-initialize(This, Value) when is_integer(Value) ->
-        try
-            Vector = 'BasicArrayListD':new(),
-            (get({Vector, '$class'})):add(Vector, get({This, name})),
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N66154) -> (get({Target_N66154, '$class'})):toString(Target_N66154) end)(allbinary_java:to_string(Value))),
-            (get({get({This, idGeneratorEntity}), '$class'})):insert(get({This, idGeneratorEntity}), Vector)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'IDLOGGING'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "initialize", E);
-                false -> ok
+
+  def jm_initialize(this, p_value) when is_integer(p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_vector = BasicArrayListD.jnew()
+            JR.call(l_vector, :jm_add, [JR.get(this, :name)])
+            JR.call(l_vector, :jm_add, [JR.call(p_value, :jm_toString, [])])
+            JR.call(JR.get(this, :idGeneratorEntity), :jm_insert, [l_vector])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :IDLOGGING)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "initialize", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-setFile(This, FilePathName, Name) when (is_list(FilePathName) orelse FilePathName =:= undefined), (is_list(Name) orelse Name =:= undefined) ->
-        put({This, name}, Name).
 
-% throws IOException
-getNext(This) ->
-        try
-            IdLong = (get({get({This, idGeneratorEntity}), '$class'})):get(get({This, idGeneratorEntity}), get({This, name})),
-            NewValue = allbinary_java:to_string(((get({IdLong, '$class'})):longValue(IdLong) + 1)),
-            (get({get({This, idGeneratorEntity}), '$class'})):update(get({This, idGeneratorEntity}), get({This, name}), NewValue),
-            (get({IdLong, '$class'})):toString(IdLong)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'IDLOGGING'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "getNext", E);
-                false -> ok
-            end,
-            "Error"
-        end.
+  def jm_setFile(this, p_filePathName, p_name) when (is_binary(p_filePathName) or is_nil(p_filePathName)) and (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :name, p_name)
+    end)
+  end
+
+
+  def jm_getNext(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_idLong = JR.call(JR.get(this, :idGeneratorEntity), :jm_get, [JR.get(this, :name)])
+            l_newValue = JR.int64(JR.call(l_idLong, :jm_longValue, []) + 1)
+            JR.call(JR.get(this, :idGeneratorEntity), :jm_update, [JR.get(this, :name), l_newValue])
+            throw({:jreturn, JR.call(l_idLong, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :IDLOGGING)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "getNext", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

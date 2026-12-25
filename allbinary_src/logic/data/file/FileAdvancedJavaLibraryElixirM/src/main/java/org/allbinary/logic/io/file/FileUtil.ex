@@ -1,468 +1,721 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file
-% import java.io.InputStream
-% import java.io.OutputStream
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
-% import org.allbinary.logic.io.AbDataOutputStream
-% import org.allbinary.logic.io.AbFileInputStream
-% import org.allbinary.logic.io.AbFileLocalInputStream
-% import org.allbinary.logic.io.AbIOSystem
-% import org.allbinary.logic.io.DataOutputStreamFactory
-% import org.allbinary.logic.io.FileStreamFactory
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.directory.Directory
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
--module('FileUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#data/init/views/TestStore/template/type/genericTemplateObjectConfig.xml
+defmodule FileUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'FileUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_getNewDirectory, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
-    put({This, logConfigTypeFactory}, 'LogConfigTypeFactory':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, streamUtil}, 'StreamUtil':getInstance()),
-    put({This, 'WRITE_LABEL'}, "Write file: "),
-    put({This, 'DATA_LABEL'}, " data: "),
-    put({This, 'WRITE_METHOD'}, "write"),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(FileUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :directory, nil)
+    JR.put(this, :logConfigTypeFactory, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :streamUtil, nil)
+    JR.put(this, :WRITE_LABEL, nil)
+    JR.put(this, :DATA_LABEL, nil)
+    JR.put(this, :WRITE_METHOD, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :directory, Directory.jm_getInstance())
+        JR.rput(this, :logConfigTypeFactory, LogConfigTypeFactory.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :streamUtil, StreamUtil.jm_getInstance())
+        JR.rput(this, :WRITE_LABEL, "Write file: ")
+        JR.rput(this, :DATA_LABEL, " data: ")
+        JR.rput(this, :WRITE_METHOD, "write")
+    nil
+  end
 
 
-getInstance() ->
-        get({'FileUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    FileUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-write(This, FilePath, String) when (is_list(FilePath) orelse FilePath =:= undefined), (is_list(String) orelse String =:= undefined) ->
-        put({local, dataOutputStream}, undefined),
-        try
-            'PreLogUtil':put((fun(Target_N81789) -> (get({Target_N81789, '$class'})):toString(Target_N81789) end)((fun(Target_N81796) -> (get({Target_N81796, '$class'})):append(Target_N81796, String) end)((fun(Target_N81803) -> (get({Target_N81803, '$class'})):append(Target_N81803, get({This, 'DATA_LABEL'})) end)((fun(Target_N81810) -> (get({Target_N81810, '$class'})):append(Target_N81810, FilePath) end)((fun(Target_N81817) -> (get({Target_N81817, '$class'})):append(Target_N81817, get({This, 'WRITE_LABEL'})) end)('StringMaker':new()))))), This, get({This, 'WRITE_METHOD'})),
-            FileInputStreamFactory = 'FileStreamFactory':getInstance(),
-            FileOutputStream = (get({FileInputStreamFactory, '$class'})):getFileOutputStreamInstance(FileInputStreamFactory, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), FilePath),
-            put({local, dataOutputStream}, 'AbDataOutputStream':new(FileOutputStream)),
-            (get({get({local, dataOutputStream}), '$class'})):write(get({local, dataOutputStream}), (get({String, '$class'})):getBytes(String), 0, string:length(String)),
-            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_write(this, p_filePath, p_string) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_string) or is_nil(p_string)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :dataOutputStream, nil)
+        try do
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :WRITE_LABEL)]), :jm_append, [p_filePath]), :jm_append, [JR.get(this, :DATA_LABEL)]), :jm_append, [p_string]), :jm_toString, []), this, JR.get(this, :WRITE_METHOD))
+            l_fileInputStreamFactory = FileStreamFactory.jm_getInstance()
+            l_fileOutputStream = JR.call(l_fileInputStreamFactory, :jm_getFileOutputStreamInstance, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), p_filePath])
+            JR.lset(f, :dataOutputStream, AbDataOutputStream.jnew(l_fileOutputStream))
+            JR.call(JR.lget(f, :dataOutputStream), :jm_write, [JR.call(p_string, :jm_getBytes, []), 0, JR.string_length(p_string)])
+            JR.call(JR.lget(f, :dataOutputStream), :jm_flush, [])
         after
-            (fun(Target_N81726) -> (get({Target_N81726, '$class'})):close(Target_N81726, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
-        end;
-% throws Exception
-write(This, InputStream, File) ->
-        DataOutputStream = (fun(Target_N66622) -> (get({Target_N66622, '$class'})):getInstanceForAbFile(Target_N66622, File) end)('DataOutputStreamFactory':getInstance()),
-        (get({This, '$class'})):write(This, InputStream, DataOutputStream)
-% unreachable Java overload write(InputStream inputStream, AbDataOutputStream dataOutputStream) has the same guards as an earlier clause
-.
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :dataOutputStream)])
+        end
+    end)
+  end
 
+  def jm_write(this, p_inputStream, p_file) do
+    cond do
+      JR.instance_of(p_file, AbFile) -> jm_write__LInputStream_2LAbFile_2(this, p_inputStream, p_file)
+      true -> jm_write__LInputStream_2LAbDataOutputStream_2(this, p_inputStream, p_file)
+    end
+  end
 
-% throws Exception
-write(This, InputStream, DataOutputStream, Buffer) when (is_tuple(Buffer) orelse Buffer =:= undefined) ->
-        put({local, dataOutputStream}, DataOutputStream),
-        try
-            put({local, dataOutputStream}, (fun(Target_N67097) -> (get({Target_N67097, '$class'})):get(Target_N67097, InputStream, get({local, dataOutputStream}), Buffer) end)('StreamUtil':getInstance())),
-            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+  # Java overload write(InputStream inputStream, AbDataOutputStream dataOutputStream) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_write__LInputStream_2LAbFile_2(this, p_inputStream, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_dataOutputStream = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [p_file])
+        JR.call(this, :jm_write, [p_inputStream, l_dataOutputStream])
+    end)
+  end
+
+  def jm_write__LInputStream_2LAbDataOutputStream_2(this, p_inputStream, p_dataOutputStream) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dataOutputStream, p_dataOutputStream)
+        try do
+            JR.lset(f, :dataOutputStream, JR.call(StreamUtil.jm_getInstance(), :jm_get, [p_inputStream, JR.lget(f, :dataOutputStream), JR.anew(16384, 0, "B")]))
+            JR.call(JR.lget(f, :dataOutputStream), :jm_flush, [])
         after
-            (fun(Target_N67036) -> (get({Target_N67036, '$class'})):close(Target_N67036, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
-        end.
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :dataOutputStream)])
+        end
+    end)
+  end
 
-% throws Exception
-copy(This, DataInputStream, DataOutputStream) ->
-        put({local, dataOutputStream}, DataOutputStream),
-        try
-            put({local, dataOutputStream}, (fun(Target_N67384) -> (get({Target_N67384, '$class'})):get(Target_N67384, DataInputStream, get({local, dataOutputStream}), array:new(16384, {default, 0})) end)('StreamUtil':getInstance())),
-            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
+  def jm_write__LString_2LString_2(this, p_filePath, p_string) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_string) or is_nil(p_string)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :dataOutputStream, nil)
+        try do
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :WRITE_LABEL)]), :jm_append, [p_filePath]), :jm_append, [JR.get(this, :DATA_LABEL)]), :jm_append, [p_string]), :jm_toString, []), this, JR.get(this, :WRITE_METHOD))
+            l_fileInputStreamFactory = FileStreamFactory.jm_getInstance()
+            l_fileOutputStream = JR.call(l_fileInputStreamFactory, :jm_getFileOutputStreamInstance, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), p_filePath])
+            JR.lset(f, :dataOutputStream, AbDataOutputStream.jnew(l_fileOutputStream))
+            JR.call(JR.lget(f, :dataOutputStream), :jm_write, [JR.call(p_string, :jm_getBytes, []), 0, JR.string_length(p_string)])
+            JR.call(JR.lget(f, :dataOutputStream), :jm_flush, [])
         after
-            (fun(Target_N67284) -> (get({Target_N67284, '$class'})):close(Target_N67284, get({local, dataOutputStream})) end)('StreamUtil':getInstance()),
-            (fun(Target_N67323) -> (get({Target_N67323, '$class'})):close(Target_N67323, DataInputStream) end)('StreamUtil':getInstance())
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :dataOutputStream)])
         end
-% unreachable Java overload copy(AbPath fromAbPath, AbPath to) has the same guards as an earlier clause
-.
+    end)
+  end
 
-% throws Exception
-fixPath(This, File, Path, RealPath, Cloud) when (is_list(Cloud) orelse Cloud =:= undefined) ->
-        BeginIndex = ((fun(Target_N67568) -> (get({Target_N67568, '$class'})):indexOf(Target_N67568, Cloud) end)((get({File, '$class'})):getPath(File)) + string:length(Cloud)),
-        EndIndex = (fun(Target_N67643) -> (get({Target_N67643, '$class'})):indexOf(Target_N67643, (get({File, '$class'})):getName(File)) end)((get({File, '$class'})):getPath(File)),
-        FixedPathString = lists:concat([(get({RealPath, '$class'})):toFileSystemString(RealPath), (fun(Target_N67733) -> (get({Target_N67733, '$class'})):substring(Target_N67733, BeginIndex, EndIndex) end)((get({File, '$class'})):getPath(File))]),
-        FixedPath = 'AbPath':new(FixedPathString, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        (get({get({This, directory}), '$class'})):create(get({This, directory}), FixedPath),
-        String = (get({FixedPath, '$class'})):toFileSystemString(FixedPath),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), String, This, "fixPath");
-            false -> ok
-        end,
-        OutPath = 'AbPath':new(String, (get({File, '$class'})):getName(File)),
-        OutPath.
 
-% throws Exception
-copyToCloud(This, File, OutFile, OverwriteNewer, OverwriteAll) when is_boolean(OverwriteNewer), is_boolean(OverwriteAll) ->
-        try
-        try
-            put({local, stringBuffer}, 'StringMaker':new()),
-            case (not (get({This, '$class'})):copyPrepare(This, File, OutFile, OverwriteNewer, OverwriteAll)) of
-                true ->
-                throw({'$return', ok});
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                    true ->
-                    (get({get({local, stringBuffer}), '$class'})):delete(get({local, stringBuffer}), 0, (get({get({local, stringBuffer}), '$class'})):length(get({local, stringBuffer}))),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Out File: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({OutFile, '$class'})):getPath(OutFile)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " In File: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({File, '$class'})):getPath(File)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to cloud."),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyToCloud");
-                    false -> ok
-                end
-            end,
-            DataOutputStream = (fun(Target_N70294) -> (get({Target_N70294, '$class'})):getInstanceForAbFile(Target_N70294, OutFile) end)('DataOutputStreamFactory':getInstance()),
-            FileInputStream = 'AbFileLocalInputStream':new(File),
-            (get({This, '$class'})):copy(This, FileInputStream, DataOutputStream)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying File File: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({File, '$class'})):toString(File)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to cloud."),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyToCloud", E);
-                false -> ok
-            end,
-            erlang:error(E)
+
+  def jm_write(this, p_inputStream, p_dataOutputStream, p_buffer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dataOutputStream, p_dataOutputStream)
+        try do
+            JR.lset(f, :dataOutputStream, JR.call(StreamUtil.jm_getInstance(), :jm_get, [p_inputStream, JR.lget(f, :dataOutputStream), p_buffer]))
+            JR.call(JR.lget(f, :dataOutputStream), :jm_flush, [])
+        after
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :dataOutputStream)])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end;
-% throws Exception
-copyToCloud(This, File, Path, RealPath, Cloud) when (is_list(Cloud) orelse Cloud =:= undefined) ->
-        (get({This, '$class'})):copyToCloud(This, File, Path, RealPath, Cloud, false, false).
+    end)
+  end
 
-% throws Exception
-copyToCloud(This, File, Path, RealPath, Cloud, OverwriteNewer, OverwriteAll) when (is_list(Cloud) orelse Cloud =:= undefined), is_boolean(OverwriteNewer), is_boolean(OverwriteAll) ->
-        try
-        try
-            OutPath = (get({This, '$class'})):fixPath(This, File, Path, RealPath, Cloud),
-            OutFile = 'AbFile':createAbFileFromAbPath(OutPath),
-            case (not (get({This, '$class'})):copyPrepare(This, File, OutFile, OverwriteNewer, OverwriteAll)) of
-                true ->
-                throw({'$return', ok});
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Out File: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({OutFile, '$class'})):getPath(OutFile)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " In File: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({File, '$class'})):getPath(File)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to cloud."),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyToCloud");
-                    false -> ok
-                end
-            end,
-            DataOutputStream = (fun(Target_N69051) -> (get({Target_N69051, '$class'})):getInstanceForAbFile(Target_N69051, OutFile) end)('DataOutputStreamFactory':getInstance()),
-            FileInputStream = 'AbFileLocalInputStream':new(File),
-            (get({This, '$class'})):copy(This, FileInputStream, DataOutputStream)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying File File: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({File, '$class'})):toString(File)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to cloud."),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyToCloud", E);
-                false -> ok
-            end,
-            erlang:error(E)
+
+  def jm_copy(this, p_dataInputStream, p_dataOutputStream) do
+    cond do
+      JR.instance_of(p_dataInputStream, AbFileInputStream) and JR.instance_of(p_dataOutputStream, AbDataOutputStream) -> jm_copy__LAbFileInputStream_2LAbDataOutputStream_2(this, p_dataInputStream, p_dataOutputStream)
+      true -> jm_copy__LAbPath_2LAbPath_2(this, p_dataInputStream, p_dataOutputStream)
+    end
+  end
+
+  # Java overload copy(AbPath fromAbPath, AbPath to) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_copy__LAbFileInputStream_2LAbDataOutputStream_2(this, p_dataInputStream, p_dataOutputStream) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :dataOutputStream, p_dataOutputStream)
+        try do
+            JR.lset(f, :dataOutputStream, JR.call(StreamUtil.jm_getInstance(), :jm_get, [p_dataInputStream, JR.lget(f, :dataOutputStream), JR.anew(16384, 0, "B")]))
+            JR.call(JR.lget(f, :dataOutputStream), :jm_flush, [])
+        after
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :dataOutputStream)])
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [p_dataInputStream])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-copyToCloud(This, File, OutFile) ->
-        (get({This, '$class'})):copyToCloud(This, File, OutFile, false, false).
-
-
-% throws Exception
-copyPrepare(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolean(OverwriteNewer), is_boolean(OverwriteAll) ->
-        try
-        case (get({ToFile, '$class'})):exists(ToFile) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            case OverwriteAll of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                    true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Overwriting File: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({ToFile, '$class'})):getPath(ToFile)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "copyFile");
-                    false -> ok
-                end,
-                (get({ToFile, '$class'})):delete(ToFile),
-                (get({ToFile, '$class'})):createNewFile(ToFile);
-                false ->
-                case (((get({ToFile, '$class'})):lastModified(ToFile) < (get({FromFile, '$class'})):lastModified(FromFile)) andalso OverwriteNewer) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                    true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Newer by: "),
-                    (get({StringBuffer, '$class'})):appendlong(StringBuffer, trunc(((get({FromFile, '$class'})):lastModified(FromFile) - (get({ToFile, '$class'})):lastModified(ToFile)))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "ms "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Copying File: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({ToFile, '$class'})):getPath(ToFile)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "copyFile");
-                    false -> ok
-                end,
-                (get({ToFile, '$class'})):delete(ToFile),
-                (get({ToFile, '$class'})):createNewFile(ToFile);
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                    true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "File Already Exists"),
-                    case OverwriteNewer of
-                        true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, " And Is Not Older");
-                        false ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, " And Not A In Overwrite Mode")
-                    end,
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({'CommonLabels':getInstance(), 'COLON_SEP'})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({ToFile, '$class'})):getPath(ToFile)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "copyFile");
-                    false -> ok
-                end,
-                throw({'$return', false})
+  def jm_copy__LAbPath_2LAbPath_2(this, p_fromAbPath, p_to) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_COPY = "copy"
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Copying AbPaths from: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromAbPath, :jm_toString, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_to, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), l_COPY])
             end
-            end;
-            false ->
-            (get({ToFile, '$class'})):createNewFile(ToFile)
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-copyFile(This, FromFile, ToFile) ->
-        (get({This, '$class'})):copyFile(This, FromFile, ToFile, false, false).
-
-% throws Exception
-copyFile(This, FromFile, ToFile, OverwriteNewer, OverwriteAll) when is_boolean(OverwriteNewer), is_boolean(OverwriteAll) ->
-        try
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying "),
-                (get({get({local, stringBuffer}), '$class'})):appendlong(get({local, stringBuffer}), (get({FromFile, '$class'})):length(FromFile)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " bytes from File: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromFile, '$class'})):getPath(FromFile)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({ToFile, '$class'})):getPath(ToFile)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyFile");
-                false -> ok
-            end,
-            case (not (get({This, '$class'})):copyPrepare(This, FromFile, ToFile, OverwriteNewer, OverwriteAll)) of
-                true ->
-                throw({'$return', ok});
-                false -> ok
-            end,
-            DataOutputStream = (fun(Target_N72945) -> (get({Target_N72945, '$class'})):getInstanceForAbFile(Target_N72945, ToFile) end)('DataOutputStreamFactory':getInstance()),
-            FileInputStream = 'AbFileInputStream':createFromAbFile(FromFile),
-            (get({This, '$class'})):copy(This, FileInputStream, DataOutputStream)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying File fromFile: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromFile, '$class'})):toString(FromFile)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({ToFile, '$class'})):toString(ToFile)),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyFile", E);
-                false -> ok
-            end,
-            erlang:error(E)
+            if (p_fromAbPath == nil) do
+                throw({:jexception, JR.exception("Exception", "Cannot Copy From A Null Location")})
+            end
+            if (p_to == nil) do
+                throw({:jexception, JR.exception("Exception", "Cannot Copy To A Null Location")})
+            end
+            l_fromLocationFile = AbFile.jm_createAbFileFromAbPath(p_fromAbPath)
+            l_toLocationFile = AbFile.jm_createAbFileFromAbPath(p_to)
+            if JR.call(l_fromLocationFile, :jm_isFile, []) do
+                if JR.call(l_toLocationFile, :jm_isDirectory, []) do
+                    JR.lset(f, :file, AbFile.jm_createAbFileWithChild(l_toLocationFile, JR.call(l_fromLocationFile, :jm_getName, [])))
+                    __MODULE__.jm_copyFile(this, l_fromLocationFile, JR.lget(f, :file))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                        JR.lset(f, :stringBuffer, StringMaker.jnew())
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Copied file="])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_fromLocationFile, :jm_getName, [])])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" from: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_fromLocationFile, :jm_getPath, [])])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_toLocationFile, :jm_getPath, [])])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), l_COPY])
+                    end
+                else
+                    __MODULE__.jm_copyFile(this, l_fromLocationFile, l_toLocationFile)
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                        JR.lset(f, :stringBuffer, StringMaker.jnew())
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Copied file with new name "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" from: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_fromLocationFile, :jm_getPath, [])])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_toLocationFile, :jm_getPath, [])])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), l_COPY])
+                    end
+                end
+            else
+                if (JR.call(l_fromLocationFile, :jm_isDirectory, []) && JR.call(l_toLocationFile, :jm_isDirectory, [])) do
+                if (JR.call(JR.call(p_fromAbPath, :jm_toFileSystemString, []), :jm_charAt, [JR.int32(JR.call(JR.call(p_fromAbPath, :jm_toFileSystemString, []), :jm_length, []) - 1)]) == J.File.jstatic_separatorChar()) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Copying subdirectories", FileUtil.jm_getInstance(), l_COPY])
+                    end
+                    l_fileArray = FileWrapperUtil.jm_wrapFiles(JR.call(l_fromLocationFile, :jm_listFiles, []))
+                    (jloop_n84921 = fn jloop_n84921, l_index ->
+                      if (l_index < JR.alength(l_fileArray)) do
+                        JR.lset(f, :file, JR.aget(l_fileArray, l_index))
+                        if JR.call(JR.lget(f, :file), :jm_isFile, []) do
+                            l_aFile = AbFile.jm_createAbFileWithChild(l_toLocationFile, JR.call(JR.lget(f, :file), :jm_getName, []))
+                            __MODULE__.jm_copyFile(this, JR.lget(f, :file), l_aFile)
+                        else
+                            if JR.call(JR.lget(f, :file), :jm_isDirectory, []) do
+                            __MODULE__.jm_copyDirectory(this, JR.lget(f, :file), l_toLocationFile)
+                        else
+                            throw({:jexception, JR.exception("Exception", "File Copy Error")})
+                        end
+                        end
+                        jloop_n84921.(jloop_n84921, JR.int32(l_index + 1))
+                      end
+                    end
+                    jloop_n84921.(jloop_n84921, 0))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Copied subdirectories", FileUtil.jm_getInstance(), l_COPY])
+                    end
+                else
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Copyinhg directory", FileUtil.jm_getInstance(), l_COPY])
+                    end
+                    __MODULE__.jm_copyDirectory(this, l_fromLocationFile, l_toLocationFile)
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Copied directory", FileUtil.jm_getInstance(), l_COPY])
+                    end
+                end
+            end
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILEERROR)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Error Copying fromAbPath: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromAbPath, :jm_toString, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_to, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), l_COPY, JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getNewDirectory(FromFile) ->
-        put({local, newDirectory}, (get({FromFile, '$class'})):getPath(FromFile)),
-        put({local, separatorChar}, get({'FilePathData':getInstance(), 'PATH_START'})),
-        case (fun(Target_N73676) -> (get({Target_N73676, '$class'})):isType(Target_N73676, "com.vobject.appengine.java.io") end)('AbIOSystem':getInstance()) of
-            true ->
-            put({local, separatorChar}, get({'AbPathData':getInstance(), 'SEPARATOR'}));
-            false -> ok
-        end,
-        put({local, lastIndex}, (get({get({local, newDirectory}), '$class'})):lastIndexOf(get({local, newDirectory}), get({local, separatorChar}))),
-        case (get({local, lastIndex}) >= string:length(get({local, newDirectory}))) of
-            true ->
-            put({local, newDirectory}, string:slice(get({local, newDirectory}), 0, ((string:length(get({local, newDirectory})) - 1)) - (0))),
-            put({local, lastIndex}, (get({get({local, newDirectory}), '$class'})):lastIndexOf(get({local, newDirectory}), get({local, separatorChar})));
-            false -> ok
-        end,
-        string:slice(get({local, newDirectory}), get({local, lastIndex}), (string:length(get({local, newDirectory}))) - (get({local, lastIndex}))).
 
-% throws Exception
-copyDirectoryPortion(This, FromDirectoryAbPath, ToDirectoryAbPath, OverwriteNewer, OverwriteAll, Current, Total) when is_boolean(OverwriteNewer), is_boolean(OverwriteAll), is_integer(Current), is_integer(Total) ->
-        File = 'AbFile':createAbFileFromAbPath(FromDirectoryAbPath),
-        case (not (get({File, '$class'})):isDirectory(File)) of
-            true ->
-            erlang:error({'Exception', lists:concat(["Not a directory: ", (get({File, '$class'})):getPath(File)])});
-            false -> ok
-        end,
-        FileList = (get({get({This, directory}), '$class'})):search(get({This, directory}), File, true),
-        Size = (get({FileList, '$class'})):size(FileList),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Searched: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getPath(File)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Total: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
-        Portion = ((Size div Total) + 1),
-        Start = (Portion * Current),
-        put({local, 'end'}, (Start + Portion)),
-        case (get({local, 'end'}) > Size) of
-            true ->
-            put({local, 'end'}, Size);
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Section: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, Start),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " - "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, get({local, 'end'})),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "copySomeFilesToDirectory()");
-            false -> ok
-        end,
-        put({local, nextFile}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, nextFile}, (get({FileList, '$class'})):get(FileList, Index)),
-            case (get({get({local, nextFile}), '$class'})):isDirectory(get({local, nextFile})) of
-                true ->
-                ok;
-                false ->
-                Path = (fun(Target_N75113) -> (get({Target_N75113, '$class'})):getPath(Target_N75113) end)('AbPath':new((get({get({local, nextFile}), '$class'})):getPath(get({local, nextFile})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-                put({local, beginIndex}, (fun(Target_N75203) -> (get({Target_N75203, '$class'})):length(Target_N75203) end)((get({FromDirectoryAbPath, '$class'})):getPath(FromDirectoryAbPath))),
-                case ((get({Path, '$class'})):indexOf(Path, (get({get({'FileUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'FileUtil', 'URLGLOBALS'}))) < 0) of
-                    true ->
-                    put({local, beginIndex}, (get({local, beginIndex}) - (fun(Target_N75310) -> (get({Target_N75310, '$class'})):length(Target_N75310) end)((fun(Target_N75317) -> (get({Target_N75317, '$class'})):getPath(Target_N75317) end)('AbPath':new((get({get({'FileUtil', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'FileUtil', 'URLGLOBALS'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))));
-                    false -> ok
-                end,
-                NewPath = lists:concat([(get({ToDirectoryAbPath, '$class'})):toFileSystemString(ToDirectoryAbPath), (get({Path, '$class'})):substring(Path, get({local, beginIndex}))]),
-                ToFile = 'AbFile':createAbFileFromAbPath('AbPath':new(NewPath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-                (get({This, '$class'})):copyFile(This, get({local, nextFile}), ToFile, OverwriteNewer, OverwriteAll)
+  def jm_fixPath(this, p_file, p_path, p_realPath, p_cloud) when (is_binary(p_cloud) or is_nil(p_cloud)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_beginIndex = JR.int32(JR.call(JR.call(p_file, :jm_getPath, []), :jm_indexOf, [p_cloud]) + JR.string_length(p_cloud))
+        l_endIndex = JR.call(JR.call(p_file, :jm_getPath, []), :jm_indexOf, [JR.call(p_file, :jm_getName, [])])
+        l_fixedPathString = JR.str(JR.call(p_realPath, :jm_toFileSystemString, [])) <> JR.str(JR.call(JR.call(p_file, :jm_getPath, []), :jm_substring, [l_beginIndex, l_endIndex]))
+        l_fixedPath = AbPath.jnew(l_fixedPathString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.call(JR.get(this, :directory), :jm_create, [l_fixedPath])
+        l_string = JR.call(l_fixedPath, :jm_toFileSystemString, [])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [l_string, this, "fixPath"])
+        end
+        l_outPath = AbPath.jnew(l_string, JR.call(p_file, :jm_getName, []))
+        throw({:jreturn, l_outPath})
+    end)
+  end
+
+
+  def jm_copyToCloud(this, p_file, p_outFile, p_overwriteNewer, p_overwriteAll) when is_boolean(p_overwriteNewer) and is_boolean(p_overwriteAll) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :stringBuffer, StringMaker.jnew())
+            if !__MODULE__.jm_copyPrepare(this, p_file, p_outFile, p_overwriteNewer, p_overwriteAll) do
+                throw({:jreturn, nil})
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                    JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Out File: "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_outFile, :jm_getPath, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" In File: "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_file, :jm_getPath, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to cloud."])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyToCloud"])
+                end
             end
-        end, lists:seq(Start, get({local, 'end'}) - 1)).
+            l_dataOutputStream = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [p_outFile])
+            l_fileInputStream = AbFileLocalInputStream.jnew(p_file)
+            __MODULE__.jm_copy(this, l_fileInputStream, l_dataOutputStream)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILEERROR)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Error Copying File File: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_file, :jm_toString, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to cloud."])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyToCloud", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-copyDirectory(This, FromFile, To) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying Directory from: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromFile, '$class'})):getPath(FromFile)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({To, '$class'})):getPath(To)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyDirectory");
-                false -> ok
-            end,
-            NewDirectory = 'FileUtil':getNewDirectory(FromFile),
-            NewDirectoryAbPath = 'AbPath':new(lists:concat([((get({To, '$class'})):getPath(To) + get({'AbPathData':getInstance(), 'SEPARATOR'})), NewDirectory]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            case (not (get({get({This, directory}), '$class'})):create(get({This, directory}), NewDirectoryAbPath)) of
-                true ->
-                erlang:error({'Exception', lists:concat(["Failed to create directory: ", NewDirectoryAbPath])});
-                false -> ok
-            end,
-            FileArray = 'FileWrapperUtil':wrapFiles((get({FromFile, '$class'})):listFiles(FromFile)),
-            Size = array:size(FileArray),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILE'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Copying "),
-                (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), Size),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " files from: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromFile, '$class'})):getPath(FromFile)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({To, '$class'})):getPath(To)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyDirectory");
-                false -> ok
-            end,
-            put({local, file}, undefined),
-            lists:foreach(fun(Index) ->
-                put({local, file}, array:get(Index, FileArray)),
-                case (get({get({local, file}), '$class'})):isFile(get({local, file})) of
-                    true ->
-                    (get({This, '$class'})):copyFile(This, get({local, file}), 'AbFile':createAbFilePathAndName((get({NewDirectoryAbPath, '$class'})):toString(NewDirectoryAbPath), (get({get({local, file}), '$class'})):getName(get({local, file}))));
-                    false ->
-                    case (get({get({local, file}), '$class'})):isDirectory(get({local, file})) of
-                    true ->
-                    (get({This, '$class'})):copyDirectory(This, get({local, file}), 'AbFile':createAbFileFromAbPath(NewDirectoryAbPath));
-                    false ->
-                    erlang:error({'Exception', "File Copy Error"})
+  def jm_copyToCloud(this, p_file, p_path, p_realPath, p_cloud) when (is_binary(p_cloud) or is_nil(p_cloud)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_copyToCloud, [p_file, p_path, p_realPath, p_cloud, false, false])
+    end)
+  end
+
+
+  def jm_copyToCloud(this, p_file, p_path, p_realPath, p_cloud, p_overwriteNewer, p_overwriteAll) when (is_binary(p_cloud) or is_nil(p_cloud)) and is_boolean(p_overwriteNewer) and is_boolean(p_overwriteAll) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_outPath = __MODULE__.jm_fixPath(this, p_file, p_path, p_realPath, p_cloud)
+            l_outFile = AbFile.jm_createAbFileFromAbPath(l_outPath)
+            if !__MODULE__.jm_copyPrepare(this, p_file, l_outFile, p_overwriteNewer, p_overwriteAll) do
+                throw({:jreturn, nil})
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Out File: "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_outFile, :jm_getPath, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" In File: "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_file, :jm_getPath, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to cloud."])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyToCloud"])
+                end
+            end
+            l_dataOutputStream = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [l_outFile])
+            l_fileInputStream = AbFileLocalInputStream.jnew(p_file)
+            __MODULE__.jm_copy(this, l_fileInputStream, l_dataOutputStream)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILEERROR)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Error Copying File File: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_file, :jm_toString, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to cloud."])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyToCloud", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_copyToCloud(this, p_file, p_outFile) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_copyToCloud, [p_file, p_outFile, false, false])
+    end)
+  end
+
+
+
+  def jm_copyPrepare(this, p_fromFile, p_toFile, p_overwriteNewer, p_overwriteAll) when is_boolean(p_overwriteNewer) and is_boolean(p_overwriteAll) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(p_toFile, :jm_exists, []) do
+            l_stringBuffer = StringMaker.jnew()
+            if p_overwriteAll do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                    JR.call(l_stringBuffer, :jm_append, ["Overwriting File: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(p_toFile, :jm_getPath, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), FileUtil.jm_getInstance(), "copyFile"])
+                end
+                JR.call(p_toFile, :jm_delete, [])
+                JR.call(p_toFile, :jm_createNewFile, [])
+            else
+                if ((JR.call(p_toFile, :jm_lastModified, []) < JR.call(p_fromFile, :jm_lastModified, [])) && p_overwriteNewer) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                    JR.call(l_stringBuffer, :jm_append, ["Newer by: "])
+                    JR.call(l_stringBuffer, :jm_appendlong, [JR.int64(JR.call(p_fromFile, :jm_lastModified, []) - JR.call(p_toFile, :jm_lastModified, []))])
+                    JR.call(l_stringBuffer, :jm_append, ["ms "])
+                    JR.call(l_stringBuffer, :jm_append, ["Copying File: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(p_toFile, :jm_getPath, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), FileUtil.jm_getInstance(), "copyFile"])
+                end
+                JR.call(p_toFile, :jm_delete, [])
+                JR.call(p_toFile, :jm_createNewFile, [])
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                    JR.call(l_stringBuffer, :jm_append, ["File Already Exists"])
+                    if p_overwriteNewer do
+                        JR.call(l_stringBuffer, :jm_append, [" And Is Not Older"])
+                    else
+                        JR.call(l_stringBuffer, :jm_append, [" And Not A In Overwrite Mode"])
+                    end
+                    JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(p_toFile, :jm_getPath, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), FileUtil.jm_getInstance(), "copyFile"])
+                end
+                throw({:jreturn, false})
+            end
+            end
+        else
+            JR.call(p_toFile, :jm_createNewFile, [])
+        end
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_copyFile(this, p_fromFile, p_toFile) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_copyFile(this, p_fromFile, p_toFile, false, false)
+    end)
+  end
+
+
+  def jm_copyFile(this, p_fromFile, p_toFile, p_overwriteNewer, p_overwriteAll) when is_boolean(p_overwriteNewer) and is_boolean(p_overwriteAll) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Copying "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.call(p_fromFile, :jm_length, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" bytes from File: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromFile, :jm_getPath, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_toFile, :jm_getPath, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyFile"])
+            end
+            if !__MODULE__.jm_copyPrepare(this, p_fromFile, p_toFile, p_overwriteNewer, p_overwriteAll) do
+                throw({:jreturn, nil})
+            end
+            l_dataOutputStream = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [p_toFile])
+            l_fileInputStream = AbFileInputStream.jm_createFromAbFile(p_fromFile)
+            __MODULE__.jm_copy(this, l_fileInputStream, l_dataOutputStream)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILEERROR)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Error Copying File fromFile: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromFile, :jm_toString, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_toFile, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyFile", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getNewDirectory(p_fromFile) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :newDirectory, JR.call(p_fromFile, :jm_getPath, []))
+        JR.lset(f, :separatorChar, JR.get(FilePathData.jm_getInstance(), :PATH_START))
+        if JR.call(AbIOSystem.jm_getInstance(), :jm_isType, ["com.vobject.appengine.java.io"]) do
+            JR.lset(f, :separatorChar, JR.get(AbPathData.jm_getInstance(), :SEPARATOR))
+        end
+        JR.lset(f, :lastIndex, JR.call(JR.lget(f, :newDirectory), :jm_lastIndexOf, [JR.lget(f, :separatorChar)]))
+        if (JR.lget(f, :lastIndex) >= JR.string_length(JR.lget(f, :newDirectory))) do
+            JR.lset(f, :newDirectory, JR.substring(JR.lget(f, :newDirectory), 0, JR.int32(JR.string_length(JR.lget(f, :newDirectory)) - 1)))
+            JR.lset(f, :lastIndex, JR.call(JR.lget(f, :newDirectory), :jm_lastIndexOf, [JR.lget(f, :separatorChar)]))
+        end
+        throw({:jreturn, JR.substring(JR.lget(f, :newDirectory), JR.lget(f, :lastIndex), JR.string_length(JR.lget(f, :newDirectory)))})
+    end)
+  end
+
+
+  def jm_copyDirectoryPortion(this, p_fromDirectoryAbPath, p_toDirectoryAbPath, p_overwriteNewer, p_overwriteAll, p_current, p_total) when is_boolean(p_overwriteNewer) and is_boolean(p_overwriteAll) and is_integer(p_current) and is_integer(p_total) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_file = AbFile.jm_createAbFileFromAbPath(p_fromDirectoryAbPath)
+        if !JR.call(l_file, :jm_isDirectory, []) do
+            throw({:jexception, JR.exception("Exception", "Not a directory: " <> JR.str(JR.call(l_file, :jm_getPath, [])))})
+        end
+        l_fileList = JR.call(JR.get(this, :directory), :jm_search, [l_file, true])
+        l_size = JR.call(l_fileList, :jm_size, [])
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["Searched: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_file, :jm_getPath, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Total: "])
+        JR.call(l_stringBuffer, :jm_appendint, [l_size])
+        l_portion = JR.int32(JR.idiv(l_size, p_total) + 1)
+        l_start = JR.int32(l_portion * p_current)
+        JR.lset(f, :end, JR.int32(l_start + l_portion))
+        if (JR.lget(f, :end) > l_size) do
+            JR.lset(f, :end, l_size)
+        end
+        JR.call(l_stringBuffer, :jm_append, [" Section: "])
+        JR.call(l_stringBuffer, :jm_appendint, [l_start])
+        JR.call(l_stringBuffer, :jm_append, [" - "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :end)])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), FileUtil.jm_getInstance(), "copySomeFilesToDirectory()"])
+        end
+        JR.lset(f, :nextFile, nil)
+        (jloop_n81113 = fn jloop_n81113, l_index ->
+          if (l_index < JR.lget(f, :end)) do
+            JR.lset(f, :nextFile, JR.call(l_fileList, :jm_get, [l_index]))
+            if JR.call(JR.lget(f, :nextFile), :jm_isDirectory, []) do
+                nil
+            else
+                l_path = JR.call(AbPath.jnew(JR.call(JR.lget(f, :nextFile), :jm_getPath, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_getPath, [])
+                JR.lset(f, :beginIndex, JR.call(JR.call(p_fromDirectoryAbPath, :jm_getPath, []), :jm_length, []))
+                if (JR.index_of(l_path, URLGLOBALS.jm_getWebappPath()) < 0) do
+                    JR.lset(f, :beginIndex, JR.int32(JR.lget(f, :beginIndex) - JR.call(JR.call(AbPath.jnew(URLGLOBALS.jm_getWebappPath(), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_getPath, []), :jm_length, [])))
+                end
+                l_newPath = JR.str(JR.call(p_toDirectoryAbPath, :jm_toFileSystemString, [])) <> JR.str(JR.substring(l_path, JR.lget(f, :beginIndex)))
+                l_toFile = AbFile.jm_createAbFileFromAbPath(AbPath.jnew(l_newPath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+                __MODULE__.jm_copyFile(this, JR.lget(f, :nextFile), l_toFile, p_overwriteNewer, p_overwriteAll)
+            end
+            jloop_n81113.(jloop_n81113, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n81113.(jloop_n81113, l_start))
+    end)
+  end
+
+
+  def jm_copyDirectory(this, p_fromFile, p_to) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Copying Directory from: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromFile, :jm_getPath, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_to, :jm_getPath, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyDirectory"])
+            end
+            l_newDirectory = FileUtil.jm_getNewDirectory(p_fromFile)
+            l_newDirectoryAbPath = AbPath.jnew(JR.str(JR.call(p_to, :jm_getPath, [])) <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)) <> JR.str(l_newDirectory), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            if !JR.call(JR.get(this, :directory), :jm_create, [l_newDirectoryAbPath]) do
+                throw({:jexception, JR.exception("Exception", "Failed to create directory: " <> JR.str(l_newDirectoryAbPath))})
+            end
+            l_fileArray = FileWrapperUtil.jm_wrapFiles(JR.call(p_fromFile, :jm_listFiles, []))
+            l_size = JR.alength(l_fileArray)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILE)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Copying "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [l_size])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" files from: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromFile, :jm_getPath, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_to, :jm_getPath, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyDirectory"])
+            end
+            JR.lset(f, :file, nil)
+            (jloop_n83031 = fn jloop_n83031, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :file, JR.aget(l_fileArray, l_index))
+                if JR.call(JR.lget(f, :file), :jm_isFile, []) do
+                    __MODULE__.jm_copyFile(this, JR.lget(f, :file), AbFile.jm_createAbFilePathAndName(JR.call(l_newDirectoryAbPath, :jm_toString, []), JR.call(JR.lget(f, :file), :jm_getName, [])))
+                else
+                    if JR.call(JR.lget(f, :file), :jm_isDirectory, []) do
+                    __MODULE__.jm_copyDirectory(this, JR.lget(f, :file), AbFile.jm_createAbFileFromAbPath(l_newDirectoryAbPath))
+                else
+                    throw({:jexception, JR.exception("Exception", "File Copy Error")})
                 end
                 end
-            end, lists:seq(0, Size - 1))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({get({This, logConfigTypeFactory}), 'FILEERROR'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Error Copying Directory fromFile: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({FromFile, '$class'})):toString(FromFile)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " to: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({To, '$class'})):toString(To)),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), getInstance(), "copyDirectory", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
-
-
-shouldSkip(This, File, SkipFiles) when (is_tuple(SkipFiles) orelse SkipFiles =:= undefined) ->
-        try
-        Size = array:size(SkipFiles),
-        put({local, skipFile}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, skipFile}, array:get(Index, SkipFiles)),
-            case ((fun(Target_N81355) -> (get({Target_N81355, '$class'})):compareTo(Target_N81355, get({local, skipFile})) end)((get({File, '$class'})):getPath(File)) =:= 0) of
-                true ->
-                throw({'$return', true});
-                false -> ok
+                jloop_n83031.(jloop_n83031, JR.int32(l_index + 1))
+              end
             end
-        end, lists:seq(0, Size - 1)),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n83031.(jloop_n83031, 0))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(JR.get(this, :logConfigTypeFactory), :FILEERROR)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Error Copying Directory fromFile: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_fromFile, :jm_toString, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [" to: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(p_to, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), FileUtil.jm_getInstance(), "copyDirectory", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
 
-loadFileAsList(This, File, Max, ByteArray1) when is_integer(Max), (is_tuple(ByteArray1) orelse ByteArray1 =:= undefined) ->
-        (fun(Target_N82259) -> (get({Target_N82259, '$class'})):loadFileAsList(Target_N82259, File, Max, ByteArray1) end)('FileUtil2':getInstance()).
+
+  def jm_shouldSkip(this, p_file, p_skipFiles) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_size = JR.alength(p_skipFiles)
+        JR.lset(f, :skipFile, nil)
+        (jloop_n86770 = fn jloop_n86770, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :skipFile, JR.aget(p_skipFiles, l_index))
+            if (JR.call(JR.call(p_file, :jm_getPath, []), :jm_compareTo, [JR.lget(f, :skipFile)]) == 0) do
+                throw({:jreturn, true})
+            end
+            jloop_n86770.(jloop_n86770, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n86770.(jloop_n86770, 0))
+        throw({:jreturn, false})
+    end)
+  end
+
+
+
+  def jm_loadFileAsList(this, p_file, p_max, p_byteArray1) when is_integer(p_max) do
+    _ = this
+    JR.call(FileUtil2.jm_getInstance(), :jm_loadFileAsList, [p_file, p_max, p_byteArray1])
+  end
+end
+
 

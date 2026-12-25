@@ -1,53 +1,78 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic
-% import org.allbinary.input.automation.module.AbstractInputAutomationFactory
-% import org.allbinary.input.automation.module.InputAutomationActionInterface
-% import org.allbinary.input.automation.module.InputAutomationModuleData
-% import org.allbinary.input.automation.module.generic.configuration.GenericModuleConfigurationJPanel
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile
-% import org.allbinary.input.automation.module.generic.constraints.NoImageComparatorConstraints
-% import org.allbinary.input.automation.module.generic.constraints.NoMotionRectangleConstraints
-% import org.allbinary.thread.RunnableInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
--module('GenericModuleFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GenericModuleFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbstractInputAutomationFactory', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbstractInputAutomationFactory
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, lists:concat(["Generic", get({'InputAutomationModuleData', 'MODULE_NAME_END'})])),
-    ok.
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    ok.
+def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> nil end)
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NAME, fn -> jstatic_set_NAME("Generic" <> JR.str(InputAutomationModuleData.jstatic_MODULE_NAME_END())) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-        'AbstractInputAutomationFactory':'$init'(This, get({'GenericModuleFactory', 'NAME'}), 'GenericModuleConfigurationJPanel':new()).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbstractInputAutomationFactory.jinit(this, GenericModuleFactory.jstatic_NAME(), GenericModuleConfigurationJPanel.jnew())
+        GenericModuleFactory.jinitfields(this)
+    end)
+  end
 
-% throws Exception
-getInstance(This) ->
-        GenericProfile = (fun(Target_N66062) -> (get({Target_N66062, '$class'})):getSelectedGenericProfile(Target_N66062) end)(((get({This, '$class'})):getConfigurationJPanel(This))),
-        InputAutomationActionInterface = 'GenericInputAutomationAction':new(),
-        'GenericInputAutomationWorker':new(InputAutomationActionInterface, GenericProfile, 'NoMotionRectangleConstraints':new(), 'NoImageComparatorConstraints':new()).
+
+  def jm_getInstance(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_genericProfile = JR.call((JR.call(this, :jm_getConfigurationJPanel, [])), :jm_getSelectedGenericProfile, [])
+        l_inputAutomationActionInterface = GenericInputAutomationAction.jnew()
+        throw({:jreturn, GenericInputAutomationWorker.jnew(l_inputAutomationActionInterface, l_genericProfile, NoMotionRectangleConstraints.jnew(), NoImageComparatorConstraints.jnew())})
+    end)
+  end
+end
+
 

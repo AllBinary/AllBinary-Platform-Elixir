@@ -16,6 +16,7 @@
 defmodule GameKeyFromMotionGestureEventListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CompleteMotionGestureInputEventListener
   def jstatic_method?(_, _), do: false
 
@@ -35,8 +36,8 @@ defmodule GameKeyFromMotionGestureEventListener do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :previousGameKeyEvent, GameKeyEvent.jstatic_NONE())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :previousGameKeyEvent, GameKeyEvent.jstatic_NONE())
     nil
   end
 
@@ -73,16 +74,21 @@ defmodule GameKeyFromMotionGestureEventListener do
                 if (JR.get(this, :previousGameKeyEvent) != GameKeyEvent.jstatic_NONE()) do
                     JR.call(UpGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :previousGameKeyEvent)])
                 end
-                JR.put(this, :previousGameKeyEvent, l_gameKeyEvent)
+                JR.rput(this, :previousGameKeyEvent, l_gameKeyEvent)
                 if ((l_gameKeyEvent != nil) && (l_gameKeyEvent != GameKeyEvent.jstatic_NONE())) do
                     JR.call(DownGameKeyEventHandler.jm_getInstance(), :jm_fireEvent, [l_gameKeyEvent])
                 end
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "onCompleteMotionGestureInputEvent", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

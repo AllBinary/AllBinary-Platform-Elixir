@@ -1,58 +1,72 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2009 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.motion
-% import org.allbinary.android.ActivityFractureUtil
-% import org.allbinary.android.AndroidInfoFactory
-% import org.allbinary.android.api1.ActivityFractureUtilAPI1
-% import org.allbinary.android.api16.ActivityFractureUtilAPI16
-% import org.allbinary.android.api19.ActivityFractureUtilAPI19
-% import org.allbinary.android.api5.ActivityFractureUtilAPI5
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2009 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
--module('ActivityFractureInputUtilFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ActivityFractureInputUtilFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-getInstance() ->
-        try
-        SDK_VERSION = (fun(Target_N65784) -> (get({Target_N65784, '$class'})):getVersion(Target_N65784) end)('AndroidInfoFactory':getInstance()),
-        case (SDK_VERSION =< 4) of
-            true ->
-            throw({'$return', 'ActivityFractureUtilAPI1':getInstance()});
-            false ->
-            case (SDK_VERSION =< 15) of
-            true ->
-            throw({'$return', 'ActivityFractureUtilAPI5':getInstance()});
-            false ->
-            case (SDK_VERSION =< 16) of
-            true ->
-            throw({'$return', 'ActivityFractureUtilAPI16':getInstance()});
-            false ->
-            throw({'$return', 'ActivityFractureUtilAPI19':getInstance()})
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      _ = nil
+        l_SDK_VERSION = JR.call(AndroidInfoFactory.jm_getInstance(), :jm_getVersion, [])
+        if (l_SDK_VERSION <= 4) do
+            throw({:jreturn, ActivityFractureUtilAPI1.jm_getInstance()})
+        else
+            if (l_SDK_VERSION <= 15) do
+            throw({:jreturn, ActivityFractureUtilAPI5.jm_getInstance()})
+        else
+            if (l_SDK_VERSION <= 16) do
+            throw({:jreturn, ActivityFractureUtilAPI16.jm_getInstance()})
+        else
+            throw({:jreturn, ActivityFractureUtilAPI19.jm_getInstance()})
         end
         end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

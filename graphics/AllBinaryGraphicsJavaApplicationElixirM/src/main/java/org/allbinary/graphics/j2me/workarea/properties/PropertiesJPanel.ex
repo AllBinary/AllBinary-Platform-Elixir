@@ -1,103 +1,148 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.properties
-% import javax.swing
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.properties
 
--module('PropertiesJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PropertiesJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, rotateJButton}, undefined),
-    put({This, copyVerticalJButton}, undefined),
-    put({This, leftJButton}, undefined),
-    put({This, rotateJPanel}, undefined),
-    put({This, angleJTextField}, undefined),
-    put({This, workAreaPropertiesJPanel}, undefined),
-    put({This, modifierJPanel}, undefined),
-    put({This, upJButton}, undefined),
-    put({This, jPanel8}, undefined),
-    put({This, downJButton}, undefined),
-    put({This, jPanel7}, undefined),
-    put({This, rightJButton}, undefined),
-    put({This, copyHorizontalJButton}, undefined),
-    ok.
+  def jparam_type(:jm_set), do: JPanel
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rotateJButton, nil)
+    JR.put(this, :copyVerticalJButton, nil)
+    JR.put(this, :leftJButton, nil)
+    JR.put(this, :rotateJPanel, nil)
+    JR.put(this, :angleJTextField, nil)
+    JR.put(this, :workAreaPropertiesJPanel, nil)
+    JR.put(this, :modifierJPanel, nil)
+    JR.put(this, :upJButton, nil)
+    JR.put(this, :jPanel8, nil)
+    JR.put(this, :downJButton, nil)
+    JR.put(this, :jPanel7, nil)
+    JR.put(this, :rightJButton, nil)
+    JR.put(this, :copyHorizontalJButton, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-set(This, Panel) ->
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):add(get({This, workAreaPropertiesJPanel}), Panel),
-        (get({This, '$class'})):repaint(This).
 
-initComponents(This) ->
-        put({This, workAreaPropertiesJPanel}, 'JPanel':new()),
-        put({This, modifierJPanel}, 'JPanel':new()),
-        put({This, copyVerticalJButton}, 'JButton':new()),
-        put({This, copyHorizontalJButton}, 'JButton':new()),
-        put({This, rotateJPanel}, 'JPanel':new()),
-        put({This, rotateJButton}, 'JButton':new()),
-        put({This, angleJTextField}, 'JTextField':new()),
-        put({This, jPanel7}, 'JPanel':new()),
-        put({This, upJButton}, 'JButton':new()),
-        put({This, downJButton}, 'JButton':new()),
-        put({This, jPanel8}, 'JPanel':new()),
-        put({This, leftJButton}, 'JButton':new()),
-        put({This, rightJButton}, 'JButton':new()),
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new(2, 1)),
-        (get({get({This, workAreaPropertiesJPanel}), '$class'})):setLayout(get({This, workAreaPropertiesJPanel}), 'GridLayout':new()),
-        (get({This, '$class'})):add(This, get({This, workAreaPropertiesJPanel})),
-        (get({get({This, modifierJPanel}), '$class'})):setLayout(get({This, modifierJPanel}), 'GridLayout':new(6, 0)),
-        (get({get({This, copyVerticalJButton}), '$class'})):setFont(get({This, copyVerticalJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, copyVerticalJButton}), '$class'})):setText(get({This, copyVerticalJButton}), "Copy Vertical"),
-        (get({get({This, modifierJPanel}), '$class'})):add(get({This, modifierJPanel}), get({This, copyVerticalJButton})),
-        (get({get({This, copyHorizontalJButton}), '$class'})):setFont(get({This, copyHorizontalJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, copyHorizontalJButton}), '$class'})):setText(get({This, copyHorizontalJButton}), "Copy Horizontal"),
-        (get({get({This, modifierJPanel}), '$class'})):add(get({This, modifierJPanel}), get({This, copyHorizontalJButton})),
-        (get({get({This, rotateJPanel}), '$class'})):setLayout(get({This, rotateJPanel}), 'GridLayout':new(1, 2)),
-        (get({get({This, rotateJButton}), '$class'})):setFont(get({This, rotateJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, rotateJButton}), '$class'})):setText(get({This, rotateJButton}), "Rotate"),
-        (get({get({This, rotateJPanel}), '$class'})):add(get({This, rotateJPanel}), get({This, rotateJButton})),
-        (get({get({This, angleJTextField}), '$class'})):setText(get({This, angleJTextField}), "Angle"),
-        (get({get({This, rotateJPanel}), '$class'})):add(get({This, rotateJPanel}), get({This, angleJTextField})),
-        (get({get({This, modifierJPanel}), '$class'})):add(get({This, modifierJPanel}), get({This, rotateJPanel})),
-        (get({get({This, jPanel7}), '$class'})):setLayout(get({This, jPanel7}), 'GridLayout':new(1, 2)),
-        (get({get({This, upJButton}), '$class'})):setFont(get({This, upJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, upJButton}), '$class'})):setText(get({This, upJButton}), "Up"),
-        (get({get({This, jPanel7}), '$class'})):add(get({This, jPanel7}), get({This, upJButton})),
-        (get({get({This, downJButton}), '$class'})):setFont(get({This, downJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, downJButton}), '$class'})):setText(get({This, downJButton}), "Down"),
-        (get({get({This, jPanel7}), '$class'})):add(get({This, jPanel7}), get({This, downJButton})),
-        (get({get({This, modifierJPanel}), '$class'})):add(get({This, modifierJPanel}), get({This, jPanel7})),
-        (get({get({This, jPanel8}), '$class'})):setLayout(get({This, jPanel8}), 'GridLayout':new(1, 2)),
-        (get({get({This, leftJButton}), '$class'})):setFont(get({This, leftJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, leftJButton}), '$class'})):setText(get({This, leftJButton}), "Left"),
-        (get({get({This, jPanel8}), '$class'})):add(get({This, jPanel8}), get({This, leftJButton})),
-        (get({get({This, rightJButton}), '$class'})):setFont(get({This, rightJButton}), 'Font':new("Dialog", 0, 10)),
-        (get({get({This, rightJButton}), '$class'})):setText(get({This, rightJButton}), "Right"),
-        (get({get({This, jPanel8}), '$class'})):add(get({This, jPanel8}), get({This, rightJButton})),
-        (get({get({This, modifierJPanel}), '$class'})):add(get({This, modifierJPanel}), get({This, jPanel8})),
-        (get({This, '$class'})):add(This, get({This, modifierJPanel})).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+    end)
+  end
+
+
+  def jm_set(this, p_panel) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :workAreaPropertiesJPanel), :jm_add, [p_panel])
+        JR.call(this, :jm_repaint, [])
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :workAreaPropertiesJPanel, JPanel.jnew())
+        JR.rput(this, :modifierJPanel, JPanel.jnew())
+        JR.rput(this, :copyVerticalJButton, JButton.jnew())
+        JR.rput(this, :copyHorizontalJButton, JButton.jnew())
+        JR.rput(this, :rotateJPanel, JPanel.jnew())
+        JR.rput(this, :rotateJButton, JButton.jnew())
+        JR.rput(this, :angleJTextField, JTextField.jnew())
+        JR.rput(this, :jPanel7, JPanel.jnew())
+        JR.rput(this, :upJButton, JButton.jnew())
+        JR.rput(this, :downJButton, JButton.jnew())
+        JR.rput(this, :jPanel8, JPanel.jnew())
+        JR.rput(this, :leftJButton, JButton.jnew())
+        JR.rput(this, :rightJButton, JButton.jnew())
+        JR.implicit(this, __MODULE__, :jm_setLayout, [J.GridLayout.jnew(2, 1)])
+        JR.call(JR.get(this, :workAreaPropertiesJPanel), :jm_setLayout, [J.GridLayout.jnew()])
+        JR.implicit(this, __MODULE__, :jm_add, [JR.get(this, :workAreaPropertiesJPanel)])
+        JR.call(JR.get(this, :modifierJPanel), :jm_setLayout, [J.GridLayout.jnew(6, 0)])
+        JR.call(JR.get(this, :copyVerticalJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :copyVerticalJButton), :jm_setText, ["Copy Vertical"])
+        JR.call(JR.get(this, :modifierJPanel), :jm_add, [JR.get(this, :copyVerticalJButton)])
+        JR.call(JR.get(this, :copyHorizontalJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :copyHorizontalJButton), :jm_setText, ["Copy Horizontal"])
+        JR.call(JR.get(this, :modifierJPanel), :jm_add, [JR.get(this, :copyHorizontalJButton)])
+        JR.call(JR.get(this, :rotateJPanel), :jm_setLayout, [J.GridLayout.jnew(1, 2)])
+        JR.call(JR.get(this, :rotateJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :rotateJButton), :jm_setText, ["Rotate"])
+        JR.call(JR.get(this, :rotateJPanel), :jm_add, [JR.get(this, :rotateJButton)])
+        JR.call(JR.get(this, :angleJTextField), :jm_setText, ["Angle"])
+        JR.call(JR.get(this, :rotateJPanel), :jm_add, [JR.get(this, :angleJTextField)])
+        JR.call(JR.get(this, :modifierJPanel), :jm_add, [JR.get(this, :rotateJPanel)])
+        JR.call(JR.get(this, :jPanel7), :jm_setLayout, [J.GridLayout.jnew(1, 2)])
+        JR.call(JR.get(this, :upJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :upJButton), :jm_setText, ["Up"])
+        JR.call(JR.get(this, :jPanel7), :jm_add, [JR.get(this, :upJButton)])
+        JR.call(JR.get(this, :downJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :downJButton), :jm_setText, ["Down"])
+        JR.call(JR.get(this, :jPanel7), :jm_add, [JR.get(this, :downJButton)])
+        JR.call(JR.get(this, :modifierJPanel), :jm_add, [JR.get(this, :jPanel7)])
+        JR.call(JR.get(this, :jPanel8), :jm_setLayout, [J.GridLayout.jnew(1, 2)])
+        JR.call(JR.get(this, :leftJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :leftJButton), :jm_setText, ["Left"])
+        JR.call(JR.get(this, :jPanel8), :jm_add, [JR.get(this, :leftJButton)])
+        JR.call(JR.get(this, :rightJButton), :jm_setFont, [J.Font.jnew("Dialog", 0, 10)])
+        JR.call(JR.get(this, :rightJButton), :jm_setText, ["Right"])
+        JR.call(JR.get(this, :jPanel8), :jm_add, [JR.get(this, :rightJButton)])
+        JR.call(JR.get(this, :modifierJPanel), :jm_add, [JR.get(this, :jPanel8)])
+        JR.implicit(this, __MODULE__, :jm_add, [JR.get(this, :modifierJPanel)])
+    end)
+  end
+end
+
 

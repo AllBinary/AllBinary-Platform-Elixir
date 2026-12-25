@@ -16,6 +16,7 @@
 defmodule LeftToRightImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ImageSegmentAnimation
   def jstatic_method?(_, _), do: false
 
@@ -53,7 +54,7 @@ defmodule LeftToRightImageAnimation do
         LeftToRightImageAnimation.jinitfields(this)
         JR.put(this, :currentWidth, 0)
         if (JR.aget(JR.call(this, :jm_getSequence, []), 0) == -1) do
-            JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
+            JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
         end
     end)
   end
@@ -103,7 +104,7 @@ defmodule LeftToRightImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentWidth, JR.divide((JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentWidth, JR.idiv(JR.int32(JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
     end)
   end
 

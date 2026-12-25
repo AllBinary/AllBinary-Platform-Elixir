@@ -16,6 +16,7 @@
 defmodule FeaturedResourceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -44,18 +45,18 @@ defmodule FeaturedResourceFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :list, BasicArrayListD.jnew())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :ANIMATION_FEATURES, "Animation Features: Vector: ")
-        JR.put(this, :IMAGE_LABEL, " Image: ")
-        JR.put(this, :IMAGE_GRAPHICS_ARRAY, "Image Array: ")
-        JR.put(this, :IMAGE_GRAPHICS_ROTATION, "Image Rotate: ")
-        JR.put(this, :SPRITE_QUARTER, " Sprite Quarter: ")
-        JR.put(this, :SPRITE_FULL, " Sprite Full: ")
-        JR.put(this, :IS_LOADING_LEVEL_LABEL, " isLoadingLevel ")
-        JR.put(this, :IS_FEATURE, " isFeature: ")
-        JR.put(this, :GAME_FEATURE_CONTROLLED, "GameFeatureControlledInterface: ")
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :ANIMATION_FEATURES, "Animation Features: Vector: ")
+        JR.rput(this, :IMAGE_LABEL, " Image: ")
+        JR.rput(this, :IMAGE_GRAPHICS_ARRAY, "Image Array: ")
+        JR.rput(this, :IMAGE_GRAPHICS_ROTATION, "Image Rotate: ")
+        JR.rput(this, :SPRITE_QUARTER, " Sprite Quarter: ")
+        JR.rput(this, :SPRITE_FULL, " Sprite Full: ")
+        JR.rput(this, :IS_LOADING_LEVEL_LABEL, " isLoadingLevel ")
+        JR.rput(this, :IS_FEATURE, " isFeature: ")
+        JR.rput(this, :GAME_FEATURE_CONTROLLED, "GameFeatureControlledInterface: ")
     nil
   end
 
@@ -82,7 +83,7 @@ defmodule FeaturedResourceFactory do
       _ = this
       _ = nil
         l_size = JR.call(JR.get(this, :list), :jm_size, [])
-        (jloop_n66468 = fn jloop_n66468, l_index ->
+        (jloop_n69013 = fn jloop_n69013, l_index ->
           if (l_index < l_size) do
             l_featureInterface = JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index)
             l_isLoadingLevel = JR.call(l_featureInterface, :jm_isLoadingLevel, [p_level])
@@ -91,10 +92,10 @@ defmodule FeaturedResourceFactory do
             if (l_isLoadingLevel && l_isFeature) do
                 JR.call(l_featureInterface, :jm_init, [p_level])
             end
-            jloop_n66468.(jloop_n66468, JR.int32(l_index + 1))
+            jloop_n69013.(jloop_n69013, JR.int32(l_index + 1))
           end
         end
-        jloop_n66468.(jloop_n66468, 0))
+        jloop_n69013.(jloop_n69013, 0))
         l_features = Features.jm_getInstance()
         l_graphicsFeatureFactory = GraphicsFeatureFactory.jm_getInstance()
         l_stringBuffer = StringMaker.jnew()

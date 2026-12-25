@@ -16,6 +16,7 @@
 defmodule BufferedLineReader do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule BufferedLineReader do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :tmpIn, BufferedReader.jnew(FileReader.jnew(AbFileNativeUtil.jm_get(p_file))))
+        JR.rput(this, :tmpIn, BufferedReader.jnew(FileReader.jnew(AbFileNativeUtil.jm_get(p_file))))
     end)
   end
 

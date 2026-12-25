@@ -16,6 +16,7 @@
 defmodule StringLocationPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: LocationPaintable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule StringLocationPaintable do
       _ = f
       LocationPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :value, p_value)
+        JR.rput(this, :value, p_value)
     end)
   end
 

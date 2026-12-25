@@ -1,54 +1,86 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.health
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationInterfaceFactoryInterface
-% import org.allbinary.animation.ProceduralAnimationInterfaceFactoryInterface
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.media.ScaleProperties
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.health
 
--module('HealthBarAnimationInterfaceFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AnimationInterfaceFactoryInterface
-% implements ProceduralAnimationInterfaceFactoryInterface
+defmodule HealthBarAnimationInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInstanceAnimation), do: Animation
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-getInstanceByLocation(This, LayerInterface, Location) when is_integer(Location) ->
-        'HealthBarThreedAnimation':new(LayerInterface, Location).
 
-% throws Exception
-getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        undefined.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getInstanceAnimation(This, AnimationInterface) ->
-        undefined.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-setInitialScale(This, ScaleProperties) ->
-        ok.
+
+  def jm_getInstanceByLocation(this, p_layerInterface, p_location) when is_integer(p_location) do
+    _ = this
+    HealthBarThreedAnimation.jnew(p_layerInterface, p_location)
+  end
+
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getInstanceAnimation(this, p_animationInterface) do
+    _ = this
+    nil
+  end
+
+
+  def jm_setInitialScale(this, p_scaleProperties) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

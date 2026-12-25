@@ -1,99 +1,134 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.graphics.Anchor
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.color.BasicColorSetUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageCopyUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageCopyUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageCopyUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, imageCreationUtil}, 'ImageCreationUtil':getInstance()),
-    put({This, anchor}, get({'Anchor', 'TOP_LEFT'})),
-    ok.
+  def jparam_type(:jm_createImageForRotation), do: MidpImage
+  def jparam_type(:jm_createImage), do: MidpImage
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageCopyUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :imageCreationUtil, nil)
+    JR.put(this, :anchor, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :imageCreationUtil, ImageCreationUtil.jm_getInstance())
+        JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageCopyUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImageCopyUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-createImageForRotation(This, OriginalImage) ->
-        (get({This, '$class'})):createImage(This, OriginalImage).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-createImage(This, OriginalImage) ->
-        try
-        Image = (get({get({This, imageCreationUtil}), '$class'})):getInstance(get({This, imageCreationUtil}), (get({OriginalImage, '$class'})):getWidth(OriginalImage), (get({OriginalImage, '$class'})):getHeight(OriginalImage)),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            (fun(Target_N66293) -> (get({Target_N66293, '$class'})):drawImage(Target_N66293, OriginalImage, 0, 0, get({This, anchor})) end)((get({Image, '$class'})):getGraphics(Image)),
-            throw({'$return', Image});
-            false ->
-            erlang:error({'Exception', "Not Mutable"})
+
+  def jm_createImageForRotation(this, p_originalImage) do
+    _ = this
+    JR.call(this, :jm_createImage, [p_originalImage])
+  end
+
+
+  def jm_createImage(this, p_originalImage) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_image = JR.call(JR.get(this, :imageCreationUtil), :jm_getInstance, [JR.call(p_originalImage, :jm_getWidth, []), JR.call(p_originalImage, :jm_getHeight, [])])
+        if JR.call(l_image, :jm_isMutable, []) do
+            JR.call(JR.call(l_image, :jm_getGraphics, []), :jm_drawImage, [p_originalImage, 0, 0, JR.get(this, :anchor)])
+            throw({:jreturn, l_image})
+        else
+            throw({:jexception, JR.exception("Exception", "Not Mutable")})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-createImageScale(This, OriginalImage, CanvasScale, Resize) when is_number(CanvasScale), is_boolean(Resize) ->
-        try
-        put({local, newWidth}, trunc((((get({OriginalImage, '$class'})):getWidth(OriginalImage) * CanvasScale)))),
-        put({local, newHeight}, trunc((((get({OriginalImage, '$class'})):getHeight(OriginalImage) * CanvasScale)))),
-        case Resize of
-            true ->
-            case (get({local, newWidth}) < get({local, newHeight})) of
-                true ->
-                put({local, newWidth}, get({local, newHeight}));
-                false -> ok
-            end,
-            case (get({local, newHeight}) < get({local, newWidth})) of
-                true ->
-                put({local, newHeight}, get({local, newWidth}));
-                false -> ok
-            end;
-            false -> ok
-        end,
-        Image = (get({get({This, imageCreationUtil}), '$class'})):getInstance(get({This, imageCreationUtil}), get({local, newWidth}), get({local, newHeight})),
-        case (get({Image, '$class'})):isMutable(Image) of
-            true ->
-            HalfWidthDelta = (((get({local, newWidth}) - (get({OriginalImage, '$class'})):getWidth(OriginalImage))) / 2),
-            HalfHeightDelta = (((get({local, newHeight}) - (get({OriginalImage, '$class'})):getHeight(OriginalImage))) / 2),
-            Graphics = (get({Image, '$class'})):getGraphics(Image),
-            (get({Graphics, '$class'})):drawImage(Graphics, OriginalImage, HalfWidthDelta, HalfHeightDelta, get({This, anchor})),
-            throw({'$return', Image});
-            false ->
-            erlang:error({'Exception', "Not Mutable"})
+
+  def jm_createImageScale(this, p_originalImage, p_canvasScale, p_resize) when is_number(p_canvasScale) and is_boolean(p_resize) do
+    p_canvasScale = JR.f32(p_canvasScale)
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :newWidth, JR.int32(JR.d2i(((JR.i2f(JR.call(p_originalImage, :jm_getWidth, [])) * p_canvasScale)))))
+        JR.lset(f, :newHeight, JR.int32(JR.d2i(((JR.i2f(JR.call(p_originalImage, :jm_getHeight, [])) * p_canvasScale)))))
+        if p_resize do
+            if (JR.lget(f, :newWidth) < JR.lget(f, :newHeight)) do
+                JR.lset(f, :newWidth, JR.lget(f, :newHeight))
+            end
+            if (JR.lget(f, :newHeight) < JR.lget(f, :newWidth)) do
+                JR.lset(f, :newHeight, JR.lget(f, :newWidth))
+            end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        l_image = JR.call(JR.get(this, :imageCreationUtil), :jm_getInstance, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)])
+        if JR.call(l_image, :jm_isMutable, []) do
+            l_halfWidthDelta = div((JR.int32(JR.lget(f, :newWidth) - JR.call(p_originalImage, :jm_getWidth, []))), 2)
+            l_halfHeightDelta = div((JR.int32(JR.lget(f, :newHeight) - JR.call(p_originalImage, :jm_getHeight, []))), 2)
+            l_graphics = JR.call(l_image, :jm_getGraphics, [])
+            JR.call(l_graphics, :jm_drawImage, [p_originalImage, l_halfWidthDelta, l_halfHeightDelta, JR.get(this, :anchor)])
+            throw({:jreturn, l_image})
+        else
+            throw({:jexception, JR.exception("Exception", "Not Mutable")})
+        end
+    end)
+  end
+end
+
 

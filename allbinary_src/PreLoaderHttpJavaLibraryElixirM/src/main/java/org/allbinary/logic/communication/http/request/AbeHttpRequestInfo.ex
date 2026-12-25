@@ -1,82 +1,152 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.request
-% import java.util.Enumeration
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
--module('AbeHttpRequestInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbeHttpRequestInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, 'NAME'}, "AbeHttpRequestInfo"),
-    put({This, abeHttpRequestInfoData}, 'AbeHttpRequestInfoData':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, httpUserAgent}, undefined),
-    put({This, remoteAddress}, undefined),
-    put({This, remoteHost}, undefined),
-    put({This, remoteHostByAddr}, undefined),
-    put({This, remotePort}, undefined),
-    put({This, requestedFilePath}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NAME, nil)
+    JR.put(this, :abeHttpRequestInfoData, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :httpUserAgent, nil)
+    JR.put(this, :remoteAddress, nil)
+    JR.put(this, :remoteHost, nil)
+    JR.put(this, :remoteHostByAddr, nil)
+    JR.put(this, :remotePort, nil)
+    JR.put(this, :requestedFilePath, nil)
+    nil
+  end
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        StringUtil = 'StringUtil':getInstance(),
-        put({This, httpUserAgent}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, get({get({This, abeHttpRequestInfoData}), 'HTTP_USER_AGENT'})))),
-        put({This, remoteAddress}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_ADDRESS'})))),
-        put({This, remoteHost}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_HOST'})))),
-        put({This, remoteHostByAddr}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_HOST_BY_ADDRESS'})))),
-        put({This, remotePort}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_PORT'})))),
-        put({This, requestedFilePath}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, get({get({This, abeHttpRequestInfoData}), 'REQUEST_FILE_PATH'}))))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :NAME, "AbeHttpRequestInfo")
+        JR.rput(this, :abeHttpRequestInfoData, AbeHttpRequestInfoData.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N67383) -> (get({Target_N67383, '$class'})):createHashMap(Target_N67383) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, abeHttpRequestInfoData}), 'HTTP_USER_AGENT'}), get({This, httpUserAgent})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_ADDRESS'}), get({This, remoteAddress})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_HOST'}), get({This, remoteHost})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_HOST_BY_ADDRESS'}), get({This, remoteHostByAddr})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, abeHttpRequestInfoData}), 'REMOTE_PORT'}), get({This, remotePort})),
-        (get({HashMap, '$class'})):put(HashMap, get({get({This, abeHttpRequestInfoData}), 'REQUEST_FILE_PATH'}), get({This, requestedFilePath})),
-        HashMap.
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-toVector(This) ->
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, get({This, httpUserAgent})),
-        (get({Vector, '$class'})):add(Vector, get({This, remoteAddress})),
-        (get({Vector, '$class'})):add(Vector, get({This, remoteHost})),
-        (get({Vector, '$class'})):add(Vector, get({This, remoteHostByAddr})),
-        (get({Vector, '$class'})):add(Vector, get({This, remotePort})),
-        (get({Vector, '$class'})):add(Vector, get({This, requestedFilePath})),
-        Vector.
+  def jinit(this, p_hashMap) do
+    cond do
+      JR.instance_of(p_hashMap, J.HashMap) -> jctor_N68362(this, p_hashMap)
+      true -> jctor_N68981(this, p_hashMap)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N68362, [J.HashMap]}, {:jctor_N68981, [HttpServletRequest]}]
 
-toString(This) ->
-        (fun(Target_N68053) -> (get({Target_N68053, '$class'})):toString(Target_N68053) end)((fun(Target_N68060) -> (get({Target_N68060, '$class'})):append(Target_N68060, get({This, requestedFilePath})) end)((fun(Target_N68067) -> (get({Target_N68067, '$class'})):append(Target_N68067, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68074) -> (get({Target_N68074, '$class'})):append(Target_N68074, get({get({This, abeHttpRequestInfoData}), 'REQUEST_FILE_PATH'})) end)((fun(Target_N68081) -> (get({Target_N68081, '$class'})):append(Target_N68081, get({get({This, commonSeps}), 'SPACE'})) end)((fun(Target_N68088) -> (get({Target_N68088, '$class'})):append(Target_N68088, get({This, remotePort})) end)((fun(Target_N68095) -> (get({Target_N68095, '$class'})):append(Target_N68095, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68102) -> (get({Target_N68102, '$class'})):append(Target_N68102, get({get({This, abeHttpRequestInfoData}), 'REMOTE_PORT'})) end)((fun(Target_N68109) -> (get({Target_N68109, '$class'})):append(Target_N68109, get({get({This, commonSeps}), 'SPACE'})) end)((fun(Target_N68116) -> (get({Target_N68116, '$class'})):append(Target_N68116, get({This, remoteHostByAddr})) end)((fun(Target_N68123) -> (get({Target_N68123, '$class'})):append(Target_N68123, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68130) -> (get({Target_N68130, '$class'})):append(Target_N68130, get({get({This, abeHttpRequestInfoData}), 'REMOTE_HOST_BY_ADDRESS'})) end)((fun(Target_N68137) -> (get({Target_N68137, '$class'})):append(Target_N68137, get({get({This, commonSeps}), 'SPACE'})) end)((fun(Target_N68144) -> (get({Target_N68144, '$class'})):append(Target_N68144, get({This, remoteHost})) end)((fun(Target_N68151) -> (get({Target_N68151, '$class'})):append(Target_N68151, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68158) -> (get({Target_N68158, '$class'})):append(Target_N68158, get({get({This, abeHttpRequestInfoData}), 'REMOTE_HOST'})) end)((fun(Target_N68165) -> (get({Target_N68165, '$class'})):append(Target_N68165, get({get({This, commonSeps}), 'SPACE'})) end)((fun(Target_N68172) -> (get({Target_N68172, '$class'})):append(Target_N68172, get({This, remoteAddress})) end)((fun(Target_N68179) -> (get({Target_N68179, '$class'})):append(Target_N68179, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68186) -> (get({Target_N68186, '$class'})):append(Target_N68186, get({get({This, abeHttpRequestInfoData}), 'REMOTE_ADDRESS'})) end)((fun(Target_N68193) -> (get({Target_N68193, '$class'})):append(Target_N68193, get({get({This, commonSeps}), 'SPACE'})) end)((fun(Target_N68200) -> (get({Target_N68200, '$class'})):append(Target_N68200, get({This, httpUserAgent})) end)((fun(Target_N68207) -> (get({Target_N68207, '$class'})):append(Target_N68207, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68214) -> (get({Target_N68214, '$class'})):append(Target_N68214, get({get({This, abeHttpRequestInfoData}), 'HTTP_USER_AGENT'})) end)((fun(Target_N68221) -> (get({Target_N68221, '$class'})):append(Target_N68221, get({get({This, commonSeps}), 'COLON_SEP'})) end)((fun(Target_N68228) -> (get({Target_N68228, '$class'})):append(Target_N68228, get({This, 'NAME'})) end)('StringMaker':new())))))))))))))))))))))))))).
+
+  def jctor_N68362(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.rput(this, :httpUserAgent, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.get(JR.get(this, :abeHttpRequestInfoData), :HTTP_USER_AGENT)])]))
+        JR.rput(this, :remoteAddress, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_ADDRESS)])]))
+        JR.rput(this, :remoteHost, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_HOST)])]))
+        JR.rput(this, :remoteHostByAddr, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_HOST_BY_ADDRESS)])]))
+        JR.rput(this, :remotePort, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_PORT)])]))
+        JR.rput(this, :requestedFilePath, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REQUEST_FILE_PATH)])]))
+    end)
+  end
+
+  def jctor_N68981(this, p_httpServletRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.rput(this, :httpUserAgent, JR.get(l_stringUtil, :EMPTY_STRING))
+        l_enumuration = JR.call(p_httpServletRequest, :jm_getHeaderNames, [])
+        JR.jwhile(fn -> JR.call(l_enumuration, :jm_hasMoreElements, []) end, fn ->
+            l_key = JR.call(l_enumuration, :jm_nextElement, [])
+            l_value = JR.call(p_httpServletRequest, :jm_getHeader, [l_key])
+            if (JR.index_of(l_key, "user") >= 0) do
+                JR.rput(this, :httpUserAgent, "key: " <> JR.str(l_key) <> " value: " <> JR.str(l_value))
+            end
+        end)
+        JR.rput(this, :remoteHostByAddr, JR.get(l_stringUtil, :EMPTY_STRING))
+        JR.rput(this, :remoteAddress, JR.call(p_httpServletRequest, :jm_getRemoteAddr, []))
+        JR.rput(this, :remoteHost, JR.call(p_httpServletRequest, :jm_getRemoteHost, []))
+        JR.rput(this, :requestedFilePath, JR.call(p_httpServletRequest, :jm_getServletPath, []))
+        JR.rput(this, :remotePort, JR.str(JR.call(p_httpServletRequest, :jm_getRemotePort, [])))
+    end)
+  end
+
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :abeHttpRequestInfoData), :HTTP_USER_AGENT), JR.get(this, :httpUserAgent)])
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_ADDRESS), JR.get(this, :remoteAddress)])
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_HOST), JR.get(this, :remoteHost)])
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_HOST_BY_ADDRESS), JR.get(this, :remoteHostByAddr)])
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_PORT), JR.get(this, :remotePort)])
+        JR.call(l_hashMap, :jm_put, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REQUEST_FILE_PATH), JR.get(this, :requestedFilePath)])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_add, [JR.get(this, :httpUserAgent)])
+        JR.call(l_vector, :jm_add, [JR.get(this, :remoteAddress)])
+        JR.call(l_vector, :jm_add, [JR.get(this, :remoteHost)])
+        JR.call(l_vector, :jm_add, [JR.get(this, :remoteHostByAddr)])
+        JR.call(l_vector, :jm_add, [JR.get(this, :remotePort)])
+        JR.call(l_vector, :jm_add, [JR.get(this, :requestedFilePath)])
+        throw({:jreturn, l_vector})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :NAME)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(JR.get(this, :abeHttpRequestInfoData), :HTTP_USER_AGENT)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(this, :httpUserAgent)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_append, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_ADDRESS)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(this, :remoteAddress)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_append, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_HOST)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(this, :remoteHost)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_append, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_HOST_BY_ADDRESS)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(this, :remoteHostByAddr)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_append, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REMOTE_PORT)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(this, :remotePort)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)]), :jm_append, [JR.get(JR.get(this, :abeHttpRequestInfoData), :REQUEST_FILE_PATH)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :COLON_SEP)]), :jm_append, [JR.get(this, :requestedFilePath)]), :jm_toString, [])
+  end
+end
+
 

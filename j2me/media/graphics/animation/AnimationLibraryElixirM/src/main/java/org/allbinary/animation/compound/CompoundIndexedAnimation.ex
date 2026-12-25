@@ -16,6 +16,7 @@
 defmodule CompoundIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [CompoundAnimationInterface]
   def jstatic_method?(_, _), do: false
@@ -53,8 +54,8 @@ defmodule CompoundIndexedAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         CompoundIndexedAnimation.jinitfields(this)
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :animationInterfaceArray))))
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :animationInterfaceArray))))
     end)
   end
 
@@ -198,7 +199,7 @@ defmodule CompoundIndexedAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 
@@ -209,7 +210,7 @@ defmodule CompoundIndexedAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_set, [p_gl])
         end)
     end)

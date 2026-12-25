@@ -1,113 +1,159 @@
-% 
-% To change this license header, choose License Headers in Project Properties. 
-% To change this template file, choose Tools | Templates 
-% and open the template in the editor.  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt.image.BufferedImage
-% import java.io.File
-% import java.io.IOException
-% import java.util.Iterator
-% import javax.imageio.IIOImage
-% import javax.imageio.ImageIO
-% import javax.imageio.ImageWriteParam
-% import javax.imageio.ImageWriter
-% import javax.imageio.stream.ImageOutputStream
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.AbFileOutputStream
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.string.CommonStrings
-% import org.apache.batik.ext.awt.image.codec.png.PNGImageWriter
+# 
+# To change this license header, choose License Headers in Project Properties. 
+# To change this template file, choose Tools | Templates 
+# and open the template in the editor.  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImagePersistanceUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImagePersistanceUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImagePersistanceUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImagePersistanceUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ImagePersistanceUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImagePersistanceUtil.jstatic_instance()
+  end
 
-% throws Exception
-saveWithBatik(This, File, BufferedImage) ->
-        BatikPNGImageWriter = 'PNGImageWriter':new(),
-        FileOutputStream = 'AbFileOutputStream':createFromAbFile(File),
-        try
-            (get({BatikPNGImageWriter, '$class'})):writeImage(BatikPNGImageWriter, BufferedImage, FileOutputStream)
+
+  def jm_saveWithBatik(this, p_file, p_bufferedImage) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_batikPNGImageWriter = PNGImageWriter.jnew()
+        l_fileOutputStream = AbFileOutputStream.jm_createFromAbFile(p_file)
+        try do
+            JR.call(l_batikPNGImageWriter, :jm_writeImage, [p_bufferedImage, l_fileOutputStream])
         after
-            (get({FileOutputStream, '$class'})):flush(FileOutputStream),
-            (fun(Target_N66332) -> (get({Target_N66332, '$class'})):close(Target_N66332, FileOutputStream) end)('StreamUtil':getInstance())
-        end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Wrote Image: ", (get({File, '$class'})):getAbsolutePath(File)]), This, get({get({This, commonStrings}), 'SAVE'})).
+            JR.call(l_fileOutputStream, :jm_flush, [])
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [l_fileOutputStream])
+        end
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Wrote Image: " <> JR.str(JR.call(p_file, :jm_getAbsolutePath, [])), this, JR.get(JR.get(this, :commonStrings), :SAVE)])
+    end)
+  end
 
-saveWithImageIO(This, FilePath, BufferedImage) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        (get({This, '$class'})):saveWithImageIO(This, 'File':new(FilePath), BufferedImage);
-saveWithImageIO(This, File, BufferedImage) ->
-        try
-        put({local, writer}, undefined),
-        put({local, ios}, undefined),
-        try
-            Iter = 'ImageIO':getImageWritersByFormatName("jpeg"),
-            case (not (get({Iter, '$class'})):hasNext(Iter)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Unable to save image to jpeg file type.", This, get({get({This, commonStrings}), 'SAVE'})),
-                throw({'$return', ok});
-                false -> ok
-            end,
-            put({local, writer}, (get({Iter, '$class'})):next(Iter)),
-            put({local, ios}, 'ImageIO':createImageOutputStream(File)),
-            (get({get({local, writer}), '$class'})):setOutput(get({local, writer}), get({local, ios})),
-            Iwp = (get({get({local, writer}), '$class'})):getDefaultWriteParam(get({local, writer})),
-            (get({Iwp, '$class'})):setCompressionMode(Iwp, get({'ImageWriteParam', 'MODE_EXPLICIT'})),
-            (get({Iwp, '$class'})):setCompressionQuality(Iwp, 0.95),
-            (get({get({local, writer}), '$class'})):write(get({local, writer}), undefined, 'IIOImage':new(BufferedImage, undefined, undefined), Iwp),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Wrote Image: ", (get({File, '$class'})):getAbsolutePath(File)]), This, get({get({This, commonStrings}), 'SAVE'}))
-        catch _:E_N67776 when E_N67776 =/= '$break', E_N67776 =/= '$continue', (not is_tuple(E_N67776) orelse element(1, E_N67776) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'SAVE'}), E_N67776)
-        after
-            try
-                case (get({local, ios}) =/= undefined) of
-                    true ->
-                    (get({get({local, ios}), '$class'})):flush(get({local, ios})),
-                    try
-                        case (get({local, ios}) =/= undefined) of
-                            true ->
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, ios}), '$class'})):toString(get({local, ios})), get({local, ios}), get({get({This, commonStrings}), 'CLOSE'})),
-                            (get({get({local, ios}), '$class'})):close(get({local, ios}));
-                            false -> ok
-                        end
-                    catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                        (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), get({local, ios}), get({get({This, commonStrings}), 'CLOSE'}), E)
-                    end;
-                    false -> ok
-                end,
-                case (get({local, writer}) =/= undefined) of
-                    true ->
-                    (get({get({local, writer}), '$class'})):dispose(get({local, writer}));
-                    false -> ok
+
+  def jm_saveWithImageIO(this, p_filePath, p_bufferedImage) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_saveWithImageIO, [J.File.jnew(p_filePath), p_bufferedImage])
+    end)
+  end
+
+  def jm_saveWithImageIO(this, p_file, p_bufferedImage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :writer, nil)
+        JR.lset(f, :ios, nil)
+        try do
+            l_iter = ImageIO.jm_getImageWritersByFormatName("jpeg")
+            if !JR.call(l_iter, :jm_hasNext, []) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Unable to save image to jpeg file type.", this, JR.get(JR.get(this, :commonStrings), :SAVE)])
+                throw({:jreturn, nil})
+            end
+            JR.lset(f, :writer, JR.call(l_iter, :jm_next, []))
+            JR.lset(f, :ios, ImageIO.jm_createImageOutputStream(p_file))
+            JR.call(JR.lget(f, :writer), :jm_setOutput, [JR.lget(f, :ios)])
+            l_iwp = JR.call(JR.lget(f, :writer), :jm_getDefaultWriteParam, [])
+            JR.call(l_iwp, :jm_setCompressionMode, [ImageWriteParam.jstatic_MODE_EXPLICIT()])
+            JR.call(l_iwp, :jm_setCompressionQuality, [JR.f32(0.95)])
+            JR.call(JR.lget(f, :writer), :jm_write, [nil, IIOImage.jnew(p_bufferedImage, nil, nil), l_iwp])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Wrote Image: " <> JR.str(JR.call(p_file, :jm_getAbsolutePath, [])), this, JR.get(JR.get(this, :commonStrings), :SAVE)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :SAVE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
                 end
-            catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'SAVE'}), E2)
+        after
+            try do
+                if (JR.lget(f, :ios) != nil) do
+                    JR.call(JR.lget(f, :ios), :jm_flush, [])
+                    try do
+                        if (JR.lget(f, :ios) != nil) do
+                            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :ios), :jm_toString, []), JR.lget(f, :ios), JR.get(JR.get(this, :commonStrings), :CLOSE)])
+                            JR.call(JR.lget(f, :ios), :jm_close, [])
+                        end
+                    catch
+                        jkind, jreason ->
+                            jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                            cond do
+                                JR.exception_is(jexception, "Exception", J.Exception) ->
+                                    JR.lset(f, :e, jexception)
+                        JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.lget(f, :ios), JR.get(JR.get(this, :commonStrings), :CLOSE), JR.lget(f, :e)])
+                                true -> throw({:jexception, jexception})
+                            end
+                    end
+                end
+                if (JR.lget(f, :writer) != nil) do
+                    JR.call(JR.lget(f, :writer), :jm_dispose, [])
+                end
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "IOException", J.IOException) ->
+                            JR.lset(f, :e2, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :SAVE), JR.lget(f, :e2)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+end
 
 

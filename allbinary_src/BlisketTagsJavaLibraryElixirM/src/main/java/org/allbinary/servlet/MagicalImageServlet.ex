@@ -1,88 +1,117 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.servlet
-% import java.io.ByteArrayOutputStream
-% import java.io.IOException
-% import java.io.InputStream
-% import javax.servlet.ServletException
-% import javax.servlet.http.HttpServlet
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.http.HttpServletResponse
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.CloudStreamUtil
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.servlet
 
--module('MagicalImageServlet').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MagicalImageServlet do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpServlet', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpServlet
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'HttpServlet':'$init'(This),
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-% throws ServletException, IOException
-processRequest(This, Request, Response) ->
-        put({local, inputStream}, undefined),
-        try
-            (fun(Target_N66221) -> (get({Target_N66221, '$class'})):init(Target_N66221, Request) end)('BlisketServletUtil':getInstance()),
-            RequestURI = (get({Request, '$class'})):getRequestURI(Request),
-            File = 'AbFile':createAbFile(lists:concat([(get({get({'MagicalImageServlet', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'MagicalImageServlet', 'URLGLOBALS'})), RequestURI])),
-            put({local, inputStream}, (fun(Target_N66408) -> (get({Target_N66408, '$class'})):getFileAnyWhere(Target_N66408, File) end)('CloudStreamUtil':getInstance())),
-            OutputStream = 'ByteArrayOutputStream':new(8000),
-            ByteArray = (fun(Target_N66516) -> (get({Target_N66516, '$class'})):getByteArray(Target_N66516, get({local, inputStream}), OutputStream, array:new(16384, {default, 0})) end)('StreamUtil':getInstance()),
-            (get({Response, '$class'})):setContentType(Response, "image/jpeg;charset=utf-8"),
-            (fun(Target_N66625) -> (get({Target_N66625, '$class'})):write(Target_N66625, ByteArray) end)((get({Response, '$class'})):getOutputStream(Response))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "processRequest()", E);
-                false -> ok
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    HttpServlet.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_processRequest(this, p_request, p_response) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :inputStream, nil)
+        try do
+            JR.call(BlisketServletUtil.jm_getInstance(), :jm_init, [p_request])
+            l_requestURI = JR.call(p_request, :jm_getRequestURI, [])
+            l_file = AbFile.jm_createAbFile(JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(l_requestURI))
+            JR.lset(f, :inputStream, JR.call(CloudStreamUtil.jm_getInstance(), :jm_getFileAnyWhere, [l_file]))
+            l_outputStream = J.ByteArrayOutputStream.jnew(8000)
+            l_byteArray = JR.call(StreamUtil.jm_getInstance(), :jm_getByteArray, [JR.lget(f, :inputStream), l_outputStream, JR.anew(16384, 0, "B")])
+            JR.call(p_response, :jm_setContentType, ["image/jpeg;charset=utf-8"])
+            JR.call(JR.call(p_response, :jm_getOutputStream, []), :jm_write, [l_byteArray])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "processRequest()", JR.lget(f, :e)])
             end
+                    true -> throw({:jexception, jexception})
+                end
         after
-            (fun(Target_N66077) -> (get({Target_N66077, '$class'})):close(Target_N66077, (get({Response, '$class'})):getOutputStream(Response)) end)('StreamUtil':getInstance()),
-            case (not (fun(Target_N66128) -> (get({Target_N66128, '$class'})):close(Target_N66128, get({local, inputStream})) end)('StreamUtil':getInstance())) of
-                true ->
-                (get({Response, '$class'})):sendError(Response, get({'HttpServletResponse', 'SC_NOT_FOUND'}));
-                false -> ok
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.call(p_response, :jm_getOutputStream, [])])
+            if !JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :inputStream)]) do
+                JR.call(p_response, :jm_sendError, [HttpServletResponse.jstatic_SC_NOT_FOUND()])
             end
-        end.
+        end
+    end)
+  end
 
-% throws ServletException, IOException
-doGet(This, Request, Response) ->
-        (get({This, '$class'})):processRequest(This, Request, Response).
 
-% throws ServletException, IOException
-doPost(This, Request, Response) ->
-        (get({This, '$class'})):processRequest(This, Request, Response).
+  def jm_doGet(this, p_request, p_response) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_processRequest, [p_request, p_response])
+    end)
+  end
 
-getServletInfo(This) ->
-        "Serves Up Image From Local or Cloud".
+
+  def jm_doPost(this, p_request, p_response) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_processRequest, [p_request, p_response])
+    end)
+  end
+
+
+  def jm_getServletInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "Serves Up Image From Local or Cloud"})
+    end)
+  end
+end
+
 

@@ -1,102 +1,134 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.category
-% import org.allbinary.business.category.CategoryFactoryInterface
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.directory.Directory
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
--module('CategoryModifierTree').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CategoryModifierTreeInterface
+defmodule CategoryModifierTree do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CategoryPrivateTree', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CategoryPrivateTree
+  def jinterfaces(), do: [CategoryModifierTreeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, directory}, 'Directory':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(CategoryFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryFactoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :directory, nil)
+    nil
+  end
 
-'$init'(This, CategoryFactoryInterface) ->
-        'CategoryPrivateTree':'$init'(This, CategoryFactoryInterface),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)");
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :directory, Directory.jm_getInstance())
+    nil
+  end
 
-insert(This, ParentCategoryInterface, NewChildCategoryInterface) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Inserting", This, "insert()");
-                false -> ok
-            end,
-            case (fun(Target_N66499) -> (get({Target_N66499, '$class'})):booleanValue(Target_N66499) end)((get({ParentCategoryInterface, '$class'})):isValid(ParentCategoryInterface)) of
-                true ->
-                (get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, NewChildCategoryInterface),
-                DirectoryToBeCreatedAbPath = 'AbPath':new(lists:concat([(fun(Target_N66614) -> (get({Target_N66614, '$class'})):toString(Target_N66614) end)((get({NewChildCategoryInterface, '$class'})):getRootFilePath(NewChildCategoryInterface)), (fun(Target_N66638) -> (get({Target_N66638, '$class'})):toString(Target_N66638) end)((get({NewChildCategoryInterface, '$class'})):getPath(NewChildCategoryInterface))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                (get({get({This, directory}), '$class'})):create(get({This, directory}), DirectoryToBeCreatedAbPath),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Saving", This, "insert()");
-                    false -> ok
-                end,
-                (get({This, '$class'})):save(This, ParentCategoryInterface),
-                (get({This, '$class'})):save(This, NewChildCategoryInterface);
-                false ->
-                erlang:error({'Exception', "Will Not Add Null Category"})
+
+  def jnew(p_categoryFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryFactoryInterface)
+    this
+  end
+
+  def jinit(this, p_categoryFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CategoryPrivateTree.jinit(this, p_categoryFactoryInterface)
+        CategoryModifierTree.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "CategoryModifierTree(CategoryFactoryInterface categoryFactoryInterface)"])
+        end
+    end)
+  end
+
+
+  def jm_insert(this, p_parentCategoryInterface, p_newChildCategoryInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Inserting", this, "insert()"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "insert", E);
-                false -> ok
+            if JR.call(JR.call(p_parentCategoryInterface, :jm_isValid, []), :jm_booleanValue, []) do
+                JR.call(p_parentCategoryInterface, :jm_addChild, [p_newChildCategoryInterface])
+                l_directoryToBeCreatedAbPath = AbPath.jnew(JR.str(JR.call(JR.call(p_newChildCategoryInterface, :jm_getRootFilePath, []), :jm_toString, [])) <> JR.str(JR.call(JR.call(p_newChildCategoryInterface, :jm_getPath, []), :jm_toString, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+                JR.call(JR.get(this, :directory), :jm_create, [l_directoryToBeCreatedAbPath])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Saving", this, "insert()"])
+                end
+                JR.call(this, :jm_save, [p_parentCategoryInterface])
+                JR.call(this, :jm_save, [p_newChildCategoryInterface])
+            else
+                throw({:jexception, JR.exception("Exception", "Will Not Add Null Category")})
             end
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "insert", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-delete(This, ParentCategoryInterface, ExistingChildCategoryInterface) ->
-        try
-            case (fun(Target_N67354) -> (get({Target_N67354, '$class'})):booleanValue(Target_N67354) end)((get({ParentCategoryInterface, '$class'})):isValid(ParentCategoryInterface)) of
-                true ->
-                (get({ParentCategoryInterface, '$class'})):addChild(ParentCategoryInterface, ExistingChildCategoryInterface),
-                DirectoryToBeDeletedAbPath = 'AbPath':new(lists:concat([(fun(Target_N67465) -> (get({Target_N67465, '$class'})):toString(Target_N67465) end)((get({ExistingChildCategoryInterface, '$class'})):getRootFilePath(ExistingChildCategoryInterface)), (fun(Target_N67489) -> (get({Target_N67489, '$class'})):toString(Target_N67489) end)((get({ExistingChildCategoryInterface, '$class'})):getPath(ExistingChildCategoryInterface))]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                (get({This, '$class'})):delete(This, ExistingChildCategoryInterface),
-                (get({ParentCategoryInterface, '$class'})):removeChild(ParentCategoryInterface, ExistingChildCategoryInterface),
-                (get({This, '$class'})):save(This, ParentCategoryInterface),
-                (get({get({This, directory}), '$class'})):remove(get({This, directory}), DirectoryToBeDeletedAbPath);
-                false ->
-                erlang:error({'Exception', "Will Not Add Null Category"})
+
+  def jm_delete(this, p_parentCategoryInterface, p_existingChildCategoryInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(JR.call(p_parentCategoryInterface, :jm_isValid, []), :jm_booleanValue, []) do
+                JR.call(p_parentCategoryInterface, :jm_addChild, [p_existingChildCategoryInterface])
+                l_directoryToBeDeletedAbPath = AbPath.jnew(JR.str(JR.call(JR.call(p_existingChildCategoryInterface, :jm_getRootFilePath, []), :jm_toString, [])) <> JR.str(JR.call(JR.call(p_existingChildCategoryInterface, :jm_getPath, []), :jm_toString, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+                JR.call(this, :jm_delete, [p_existingChildCategoryInterface])
+                JR.call(p_parentCategoryInterface, :jm_removeChild, [p_existingChildCategoryInterface])
+                JR.call(this, :jm_save, [p_parentCategoryInterface])
+                JR.call(JR.get(this, :directory), :jm_remove, [l_directoryToBeDeletedAbPath])
+            else
+                throw({:jexception, JR.exception("Exception", "Will Not Add Null Category")})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :delete), JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

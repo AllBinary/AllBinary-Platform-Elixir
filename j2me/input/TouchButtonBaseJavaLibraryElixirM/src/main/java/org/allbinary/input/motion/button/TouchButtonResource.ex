@@ -8,6 +8,7 @@
 defmodule TouchButtonResource do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -43,8 +44,8 @@ defmodule TouchButtonResource do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :RESOURCE, p_resource)
-        JR.put(this, :HINT, p_hint)
+        JR.rput(this, :RESOURCE, p_resource)
+        JR.rput(this, :HINT, p_hint)
     end)
   end
 end

@@ -16,6 +16,7 @@
 defmodule SpinnerAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -52,7 +53,7 @@ defmodule SpinnerAI do
       _ = f
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         SpinnerAI.jinitfields(this)
-        JR.put(this, :direction, p_direction)
+        JR.rput(this, :direction, p_direction)
     end)
   end
 

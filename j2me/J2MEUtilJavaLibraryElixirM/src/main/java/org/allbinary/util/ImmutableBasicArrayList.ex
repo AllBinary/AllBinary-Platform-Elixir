@@ -16,6 +16,7 @@
 defmodule ImmutableBasicArrayList do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicArrayListS
   def jstatic_method?(_, _), do: false
 
@@ -50,7 +51,7 @@ defmodule ImmutableBasicArrayList do
       _ = f
         BasicArrayListS.jinit(this, p_size)
         ImmutableBasicArrayList.jinitfields(this)
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
     end)
   end
 

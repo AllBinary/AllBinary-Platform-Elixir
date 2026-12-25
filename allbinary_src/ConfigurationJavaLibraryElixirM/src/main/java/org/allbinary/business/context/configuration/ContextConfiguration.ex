@@ -1,59 +1,98 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.configuration
-% import java.util.HashMap
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfiguration
-% import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
--module('ContextConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ContextConfigurationInterface
+defmodule ContextConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, emailServerConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ContextConfigurationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setEmailServerConfigurationInterface), do: EmailServerConfigurationInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :emailServerConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "ContextConfiguration"),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "ContextConfiguration(HashMap)"),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, 'EmailServerConfiguration':new(HashMap)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getEmailServerConfigurationInterface(This) ->
-        get({This, emailServerConfigurationInterface}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "ContextConfiguration"])
+        JR.call(this, :jm_setEmailServerConfigurationInterface, [EmailServerConfiguration.jnew()])
+    end)
+  end
 
-setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface) ->
-        put({This, emailServerConfigurationInterface}, EmailServerConfigurationInterface).
+
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
+
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "ContextConfiguration(HashMap)"])
+        JR.call(this, :jm_setEmailServerConfigurationInterface, [EmailServerConfiguration.jnew(p_hashMap)])
+    end)
+  end
+
+
+  def jm_getEmailServerConfigurationInterface(this) do
+    _ = this
+    JR.get(this, :emailServerConfigurationInterface)
+  end
+
+
+  def jm_setEmailServerConfigurationInterface(this, p_emailServerConfigurationInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :emailServerConfigurationInterface, p_emailServerConfigurationInterface)
+    end)
+  end
+end
+
 

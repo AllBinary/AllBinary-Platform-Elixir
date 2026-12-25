@@ -1,124 +1,184 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition
-% import java.util.HashMap
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.time.TimeDelayHelper
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
--module('TimeIntervalActionScriptCondition').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements TimeIntervalActionScriptConditionInterface
+defmodule TimeIntervalActionScriptCondition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicProfileActionScriptCondition', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicProfileActionScriptCondition
+  def jinterfaces(), do: [TimeIntervalActionScriptConditionInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "Time Interval"),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_setTimeDelayHelper), do: TimeDelayHelper
+  def jparam_type(:jm_shouldProcess), do: J.Long
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, timeIntervalActionScriptConditionJPanel}, undefined),
-    put({This, timeHelper}, undefined),
-    ok.
+def jstatic_NAME(), do: "Time Interval"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :timeIntervalActionScriptConditionJPanel, nil)
+    JR.put(this, :timeHelper, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-'$init'(This, Node) ->
-        'BasicProfileActionScriptCondition':'$init'(This, get({'TimeIntervalActionScriptCondition', 'NAME'}), Node),
-        init_fields(This),
-        ActionNode = 'DomSearchHelper':getNode(get({'TimeIntervalActionScriptConditionData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (ActionNode =/= undefined) of
-            true ->
-            NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
-            lists:foreach(fun(Index) ->
-                ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((fun(Target_N66341) -> (get({Target_N66341, '$class'})):compareTo(Target_N66341, get({'TimeIntervalActionScriptConditionData', 'TIME'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                    true ->
-                    Interval = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                    (get({This, '$class'})):setTimeDelayHelper(This, 'TimeDelayHelper':new(allbinary_java:to_string(Interval)));
-                    false ->
-                    erlang:error({'Exception', "Time Interval Action Script Condition Unknown Node"})
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptCondition.jinit(this, TimeIntervalActionScriptCondition.jstatic_NAME(), p_node)
+        TimeIntervalActionScriptCondition.jinitfields(this)
+        l_actionNode = DomSearchHelper.jm_getNode(TimeIntervalActionScriptConditionData.jstatic_NAME(), JR.call(p_node, :jm_getChildNodes, []))
+        if (l_actionNode != nil) do
+            l_nodeList = JR.call(l_actionNode, :jm_getChildNodes, [])
+            (jloop_n71874 = fn jloop_n71874, l_index ->
+              if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+                l_childNode = JR.call(l_nodeList, :jm_item, [l_index])
+                if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [TimeIntervalActionScriptConditionData.jstatic_TIME()]) == 0) do
+                    l_interval = DomNodeHelper.jm_getTextNodeValue(l_childNode)
+                    JR.call(this, :jm_setTimeDelayHelper, [TimeDelayHelper.jnew(l_interval)])
+                else
+                    throw({:jexception, JR.exception("Exception", "Time Interval Action Script Condition Unknown Node")})
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
-            false ->
-            erlang:error({'Exception', "Time Interval Action Script Condition Node Null"})
-        end,
-        (get({This, '$class'})):init(This).
+                jloop_n71874.(jloop_n71874, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n71874.(jloop_n71874, 0))
+        else
+            throw({:jexception, JR.exception("Exception", "Time Interval Action Script Condition Node Null")})
+        end
+        __MODULE__.jm_init(this)
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-        'BasicProfileActionScriptCondition':'$init'(This, get({'TimeIntervalActionScriptCondition', 'NAME'})),
-        init_fields(This),
-        (get({This, '$class'})):setTimeDelayHelper(This, 'TimeDelayHelper':new(0)),
-        (get({This, '$class'})):init(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-init(This) ->
-        put({This, timeIntervalActionScriptConditionJPanel}, 'TimeIntervalActionScriptConditionJPanel':new(This)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptCondition.jinit(this, TimeIntervalActionScriptCondition.jstatic_NAME())
+        TimeIntervalActionScriptCondition.jinitfields(this)
+        JR.call(this, :jm_setTimeDelayHelper, [TimeDelayHelper.jnew(0)])
+        __MODULE__.jm_init(this)
+    end)
+  end
 
-showDialog(This) ->
-        (fun(Target_N66850) -> (get({Target_N66850, '$class'})):setVisible(Target_N66850, true) end)((get({get({This, timeIntervalActionScriptConditionJPanel}), '$class'})):getTimeIntervalActionJDialog(get({This, timeIntervalActionScriptConditionJPanel}))).
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N66921) -> (get({Target_N66921, '$class'})):createHashMap(Target_N66921) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'TimeIntervalActionScriptConditionData', 'TIME'}), allbinary_java:to_string(get({get({This, timeHelper}), delay}))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
-        HashMap.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeIntervalActionScriptConditionJPanel, TimeIntervalActionScriptConditionJPanel.jnew(this))
+    end)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = 'BasicProfileActionScriptCondition':toXmlNode(This, Document),
-        (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNodeWithValueNodes(Document, get({'TimeIntervalActionScriptConditionData', 'NAME'}), (get({This, '$class'})):toHashMap(This))),
-        Node.
 
-log(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Time Interval: ", get({get({This, timeHelper}), delay})]), This, "log").
+  def jm_showDialog(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(JR.get(this, :timeIntervalActionScriptConditionJPanel), :jm_getTimeIntervalActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
 
-getTimeDelayHelper(This) ->
-        get({This, timeHelper}).
 
-setTimeDelayHelper(This, TimeHelper) ->
-        put({This, timeHelper}, TimeHelper).
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [TimeIntervalActionScriptConditionData.jstatic_TIME(), JR.str(JR.get(JR.get(this, :timeHelper), :delay))])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toHashMap()"])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
 
-% throws Exception
-shouldProcess(This, Frame) ->
-        try
-        TimeHelper = (get({This, '$class'})):getTimeDelayHelper(This),
-        case (get({TimeHelper, '$class'})):isTimeTNT(TimeHelper) of
-            true ->
-            (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-            throw({'$return', 'BasicProfileActionScriptCondition':shouldProcess(This, Frame)});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.scall(BasicProfileActionScriptCondition, :jm_toXmlNode, [this, p_document])
+        JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNodeWithValueNodes(p_document, TimeIntervalActionScriptConditionData.jstatic_NAME(), JR.call(this, :jm_toHashMap, []))])
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Time Interval: " <> JR.str(JR.get(JR.get(this, :timeHelper), :delay)), this, "log"])
+    end)
+  end
+
+
+  def jm_getTimeDelayHelper(this) do
+    _ = this
+    JR.get(this, :timeHelper)
+  end
+
+
+  def jm_setTimeDelayHelper(this, p_timeHelper) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeHelper, p_timeHelper)
+    end)
+  end
+
+
+  def jm_shouldProcess(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_timeHelper = JR.call(this, :jm_getTimeDelayHelper, [])
+        if JR.call(l_timeHelper, :jm_isTimeTNT, []) do
+            JR.call(l_timeHelper, :jm_setStartTimeTNT, [])
+            throw({:jreturn, JR.scall(BasicProfileActionScriptCondition, :jm_shouldProcess, [this, p_frame])})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

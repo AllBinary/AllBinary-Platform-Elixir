@@ -16,6 +16,7 @@
 defmodule PaintableComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule PaintableComposite do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :paintableArray, p_paintableArray)
+        JR.rput(this, :paintableArray, p_paintableArray)
     end)
   end
 
@@ -60,13 +61,13 @@ defmodule PaintableComposite do
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n65798 = fn jloop_n65798, l_index ->
+        (jloop_n66575 = fn jloop_n66575, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(JR.get(this, :paintableArray), l_index), :jm_paint, [p_graphics])
-            jloop_n65798.(jloop_n65798, JR.int32(l_index - 1))
+            jloop_n66575.(jloop_n66575, JR.int32(l_index - 1))
           end
         end
-        jloop_n65798.(jloop_n65798, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
+        jloop_n66575.(jloop_n66575, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
     end)
   end
 
@@ -75,13 +76,13 @@ defmodule PaintableComposite do
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n66001 = fn jloop_n66001, l_index ->
+        (jloop_n66778 = fn jloop_n66778, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(JR.get(this, :paintableArray), l_index), :jm_paintThreed, [p_graphics])
-            jloop_n66001.(jloop_n66001, JR.int32(l_index - 1))
+            jloop_n66778.(jloop_n66778, JR.int32(l_index - 1))
           end
         end
-        jloop_n66001.(jloop_n66001, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
+        jloop_n66778.(jloop_n66778, JR.int32(JR.alength(JR.get(this, :paintableArray)) - 1)))
     end)
   end
 end

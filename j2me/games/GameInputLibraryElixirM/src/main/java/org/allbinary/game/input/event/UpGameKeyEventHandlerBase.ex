@@ -16,6 +16,7 @@
 defmodule UpGameKeyEventHandlerBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicEventHandler
   def jstatic_method?(_, _), do: false
 
@@ -25,9 +26,9 @@ defmodule UpGameKeyEventHandlerBase do
   def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
   def jparam_type(_), do: nil
 
-def jstatic_TOTAL_LISTENERS(), do: JR.static_get(__MODULE__, :TOTAL_LISTENERS, fn -> " Total PlayerGameInput Listeners: " end)
+def jstatic_TOTAL_LISTENERS(), do: " Total PlayerGameInput Listeners: "
   def jstatic_set_TOTAL_LISTENERS(value), do: JR.static_put(__MODULE__, :TOTAL_LISTENERS, value)
-def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn -> " PlayerGameInput Listener: " end)
+def jstatic_LISTENER_LABEL(), do: " PlayerGameInput Listener: "
   def jstatic_set_LISTENER_LABEL(value), do: JR.static_put(__MODULE__, :LISTENER_LABEL, value)
 
   def jdefaults(this) do
@@ -40,7 +41,7 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 
@@ -109,14 +110,19 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             try do
                 l_playerGameInput = JR.aget(JR.get(JR.get(this, :list), :objectArray), JR.lget(f, :index))
                 JR.call(l_playerGameInput, :jm_onUpGameKeyEvent, [p_eventObject])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(EventStrings.jm_getInstance(), :FIRE_EVENT), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end)
         JR.scall(BasicEventHandler, :jm_fireEvent, [this, p_eventObject])
@@ -144,21 +150,26 @@ def jstatic_LISTENER_LABEL(), do: JR.static_get(__MODULE__, :LISTENER_LABEL, fn 
         JR.call(l_stringBuffer, :jm_append, [JR.scall(BasicEventHandler, :jm_toString, [this])])
         JR.call(l_stringBuffer, :jm_append, [UpGameKeyEventHandlerBase.jstatic_TOTAL_LISTENERS()])
         JR.call(l_stringBuffer, :jm_appendint, [l_size])
-        (jloop_n67319 = fn jloop_n67319, l_index ->
+        (jloop_n69241 = fn jloop_n69241, l_index ->
           if (l_index < l_size) do
             try do
                 l_eventListenerInterface = JR.call(JR.get(this, :list), :jm_get, [l_index])
                 JR.call(l_stringBuffer, :jm_append, [UpGameKeyEventHandlerBase.jstatic_LISTENER_LABEL()])
                 JR.call(l_stringBuffer, :jm_append, [JR.call(l_eventListenerInterface, :jm_toString, [])])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :TOSTRING), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
-            jloop_n67319.(jloop_n67319, JR.int32(l_index + 1))
+            jloop_n69241.(jloop_n69241, JR.int32(l_index + 1))
           end
         end
-        jloop_n67319.(jloop_n67319, 0))
+        jloop_n69241.(jloop_n69241, 0))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

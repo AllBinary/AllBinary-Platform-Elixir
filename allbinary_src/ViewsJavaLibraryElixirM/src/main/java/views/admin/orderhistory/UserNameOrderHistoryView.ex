@@ -1,161 +1,212 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.orderhistory
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.commerce.inventory.order.OrderData
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistory
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData
-% import org.allbinary.business.user.username.UserName
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntity
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.orderhistory
 
--module('UserNameOrderHistoryView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
-% implements DomNodeInterface
+defmodule UserNameOrderHistoryView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [ValidationComponentInterface, DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, request}, undefined),
-    put({This, userName}, undefined),
-    put({This, shipped}, undefined),
-    put({This, partiallyShipped}, undefined),
-    put({This, processing}, undefined),
-    put({This, preprocessing}, undefined),
-    put({This, cancelled}, undefined),
-    put({This, 'ON'}, "on"),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :shipped, nil)
+    JR.put(this, :partiallyShipped, nil)
+    JR.put(this, :processing, nil)
+    JR.put(this, :preprocessing, nil)
+    JR.put(this, :cancelled, nil)
+    JR.put(this, :ON, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        put({This, request}, (fun(Target_N66566) -> (get({Target_N66566, '$class'})):getRequest(Target_N66566) end)((get({This, '$class'})):getPageContext(This))),
-        put({This, userName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'UserData', 'USERNAME'}))),
-        put({This, preprocessing}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderHistoryData', 'PREPROCESSINGNAME'}))),
-        put({This, shipped}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderHistoryData', 'SHIPPEDNAME'}))),
-        put({This, partiallyShipped}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderHistoryData', 'PARTIALLYSHIPPEDNAME'}))),
-        put({This, processing}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderHistoryData', 'PROCESSINGNAME'}))),
-        put({This, cancelled}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderHistoryData', 'CANCELLEDNAME'}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        JR.rput(this, :ON, "on")
+    nil
+  end
 
-addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
 
-% throws Exception
-view(This) ->
-        try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-toXmlNode(This, Document) ->
-        try
-            Node = (get({Document, '$class'})):createElement(Document, get({'OrderData', 'ORDERS'})),
-            OrderHistoryEntity = 'OrderHistoryEntity':new(),
-            OrderReviewVector = (get({OrderHistoryEntity, '$class'})):getOrders(OrderHistoryEntity, get({This, userName})),
-            Size = (get({OrderReviewVector, '$class'})):size(OrderReviewVector),
-            lists:foreach(fun(Index) ->
-                OrderHistory = (get({OrderReviewVector, '$class'})):get(OrderReviewVector, Index),
-                OrderHistoryNode = (get({OrderHistory, '$class'})):toXmlNode(OrderHistory, Document),
-                OrderNode = (get({Document, '$class'})):createElement(Document, (get({OrderHistory, '$class'})):getPaymentMethod(OrderHistory)),
-                (get({Node, '$class'})):appendChild(Node, (get({OrderHistory, '$class'})):toXmlNode(OrderHistory, Document))
-            end, lists:seq(0, Size - 1)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Attempt to View a users order history", This, "view");
-                false -> ok
-            end,
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'OrderHistoryData', 'PREPROCESSINGNAME'}), get({'OrderHistoryData', 'PREPROCESSING'}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'OrderHistoryData', 'PROCESSINGNAME'}), get({'OrderHistoryData', 'PROCESSING'}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'OrderHistoryData', 'CANCELLEDNAME'}), get({'OrderHistoryData', 'CANCELLED'}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'OrderHistoryData', 'PARTIALLYSHIPPEDNAME'}), get({'OrderHistoryData', 'PARTIALLYSHIPPED'}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'OrderHistoryData', 'SHIPPEDNAME'}), get({'OrderHistoryData', 'SHIPPED'}))),
-            (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({get({'UserNameOrderHistoryView', 'GLOBALS2'}), 'VIEWNAME'}), get({get({'UserNameOrderHistoryView', 'GLOBALS2'}), 'VIEW'}))),
-            Node
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        UserNameOrderHistoryView.jinitfields(this)
+        JR.rput(this, :request, JR.call(JR.call(this, :jm_getPageContext, []), :jm_getRequest, []))
+        JR.rput(this, :userName, JR.call(JR.get(this, :request), :jm_getParameter, [UserData.jstatic_USERNAME()]))
+        JR.rput(this, :preprocessing, JR.call(JR.get(this, :request), :jm_getParameter, [OrderHistoryData.jstatic_PREPROCESSINGNAME()]))
+        JR.rput(this, :shipped, JR.call(JR.get(this, :request), :jm_getParameter, [OrderHistoryData.jstatic_SHIPPEDNAME()]))
+        JR.rput(this, :partiallyShipped, JR.call(JR.get(this, :request), :jm_getParameter, [OrderHistoryData.jstatic_PARTIALLYSHIPPEDNAME()]))
+        JR.rput(this, :processing, JR.call(JR.get(this, :request), :jm_getParameter, [OrderHistoryData.jstatic_PROCESSINGNAME()]))
+        JR.rput(this, :cancelled, JR.call(JR.get(this, :request), :jm_getParameter, [OrderHistoryData.jstatic_CANCELLEDNAME()]))
+    end)
+  end
 
-isValid(This) ->
-        try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Started", This, get({get({This, commonStrings}), 'IS_VALID'}));
-            false -> ok
-        end,
-        case ((fun(Target_N69202) -> (get({Target_N69202, '$class'})):isValid(Target_N69202, get({This, userName})) end)('UserName':getInstance()) =:= true) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_addDomNodeInterfaces(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_addDomNodeInterface, [this])
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-validationInfo(This) ->
-        try
-        case (get({This, userName}) =:= undefined) of
-            true ->
-            "No User Name Specified<br />";
-            false -> ok
-        end,
-        case ((fun(Target_N69467) -> (get({Target_N69467, '$class'})):isValid(Target_N69467, get({This, userName})) end)('UserName':getInstance()) =:= false) of
-            true ->
-            throw({'$return', "Invalid User Name<br />"});
-            false -> ok
-        end,
-        "Unknown Error<br />"
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_addDomNodeInterfaces, [])
+            throw({:jreturn, JR.scall(HttpStoreComponentView, :jm_view, [this])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'HttpStoreComponentView':getTransformInfoInterface(This).
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_node = JR.call(p_document, :jm_createElement, [OrderData.jstatic_ORDERS()])
+            l_orderHistoryEntity = OrderHistoryEntity.jnew()
+            l_orderReviewVector = JR.call(l_orderHistoryEntity, :jm_getOrders, [JR.get(this, :userName)])
+            l_size = JR.call(l_orderReviewVector, :jm_size, [])
+            (jloop_n78402 = fn jloop_n78402, l_index ->
+              if (l_index < l_size) do
+                l_orderHistory = JR.call(l_orderReviewVector, :jm_get, [l_index])
+                l_orderHistoryNode = JR.call(l_orderHistory, :jm_toXmlNode, [p_document])
+                l_orderNode = JR.call(p_document, :jm_createElement, [JR.call(l_orderHistory, :jm_getPaymentMethod, [])])
+                JR.call(l_node, :jm_appendChild, [JR.call(l_orderHistory, :jm_toXmlNode, [p_document])])
+                jloop_n78402.(jloop_n78402, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n78402.(jloop_n78402, 0))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Attempt to View a users order history", this, "view"])
+            end
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, OrderHistoryData.jstatic_PREPROCESSINGNAME(), OrderHistoryData.jstatic_PREPROCESSING())])
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, OrderHistoryData.jstatic_PROCESSINGNAME(), OrderHistoryData.jstatic_PROCESSING())])
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, OrderHistoryData.jstatic_CANCELLEDNAME(), OrderHistoryData.jstatic_CANCELLED())])
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, OrderHistoryData.jstatic_PARTIALLYSHIPPEDNAME(), OrderHistoryData.jstatic_PARTIALLYSHIPPED())])
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, OrderHistoryData.jstatic_SHIPPEDNAME(), OrderHistoryData.jstatic_SHIPPED())])
+            JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, GLOBALS2.jstatic_VIEWNAME(), GLOBALS2.jstatic_VIEW())])
+            throw({:jreturn, l_node})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XSLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "toXmlNode", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Started", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+        end
+        if (JR.call(UserName.jm_getInstance(), :jm_isValid, [JR.get(this, :userName)]) == true) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :userName) == nil) do
+            throw({:jreturn, "No User Name Specified<br />"})
+        end
+        if (JR.call(UserName.jm_getInstance(), :jm_isValid, [JR.get(this, :userName)]) == false) do
+            throw({:jreturn, "Invalid User Name<br />"})
+        end
+        throw({:jreturn, "Unknown Error<br />"})
+    end)
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(HttpStoreComponentView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

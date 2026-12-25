@@ -16,6 +16,7 @@
 defmodule MotionGestureToMotionGestureActionAssociation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -54,8 +55,8 @@ defmodule MotionGestureToMotionGestureActionAssociation do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :list, p_list)
-        JR.put(this, :motionGestureAction, p_commandAction)
+        JR.rput(this, :list, p_list)
+        JR.rput(this, :motionGestureAction, p_commandAction)
     end)
   end
 
@@ -70,7 +71,7 @@ defmodule MotionGestureToMotionGestureActionAssociation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :list, p_list)
+        JR.rput(this, :list, p_list)
     end)
   end
 
@@ -85,7 +86,7 @@ defmodule MotionGestureToMotionGestureActionAssociation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :motionGestureAction, p_commandAction)
+        JR.rput(this, :motionGestureAction, p_commandAction)
     end)
   end
 
@@ -98,15 +99,15 @@ defmodule MotionGestureToMotionGestureActionAssociation do
         if (JR.call(JR.get(this, :list), :jm_size, []) != l_size) do
             throw({:jreturn, false})
         end
-        (jloop_n66160 = fn jloop_n66160, l_i ->
+        (jloop_n67112 = fn jloop_n67112, l_i ->
           if (l_i >= 0) do
             if (JR.aget(JR.get(p_aList, :objectArray), l_i) != JR.aget(JR.get(JR.get(this, :list), :objectArray), l_i)) do
                 throw({:jreturn, false})
             end
-            jloop_n66160.(jloop_n66160, JR.int32(l_i - 1))
+            jloop_n67112.(jloop_n67112, JR.int32(l_i - 1))
           end
         end
-        jloop_n66160.(jloop_n66160, JR.int32(l_size - 1)))
+        jloop_n67112.(jloop_n67112, JR.int32(l_size - 1)))
         throw({:jreturn, true})
     end)
   end

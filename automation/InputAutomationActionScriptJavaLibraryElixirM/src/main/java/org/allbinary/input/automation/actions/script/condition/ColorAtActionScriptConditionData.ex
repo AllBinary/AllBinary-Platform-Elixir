@@ -1,45 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
--module('ColorAtActionScriptConditionData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ColorAtActionScriptConditionData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "COLOR_AT_ACTION_CONDITION_NAME"),
-    put({?MODULE, 'LOCATION_X'}, "COLOR_AT_ACTION_CONDITION_LOCATION_X"),
-    put({?MODULE, 'LOCATION_Y'}, "COLOR_AT_ACTION_CONDITION_LOCATION_Y"),
-    put({?MODULE, 'MIN_RED'}, "COLOR_AT_ACTION_CONDITION_MIN_RED"),
-    put({?MODULE, 'MAX_RED'}, "COLOR_AT_ACTION_CONDITION_MAX_RED"),
-    put({?MODULE, 'MIN_GREEN'}, "COLOR_AT_ACTION_CONDITION_MIN_GREEN"),
-    put({?MODULE, 'MAX_GREEN'}, "COLOR_AT_ACTION_CONDITION_MAX_GREEN"),
-    put({?MODULE, 'MIN_BLUE'}, "COLOR_AT_ACTION_CONDITION_MIN_BLUE"),
-    put({?MODULE, 'MAX_BLUE'}, "COLOR_AT_ACTION_CONDITION_MAX_BLUE"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_NAME(), do: JR.static_get(__MODULE__, :NAME, fn -> "COLOR_AT_ACTION_CONDITION_NAME" end)
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+def jstatic_LOCATION_X(), do: JR.static_get(__MODULE__, :LOCATION_X, fn -> "COLOR_AT_ACTION_CONDITION_LOCATION_X" end)
+  def jstatic_set_LOCATION_X(value), do: JR.static_put(__MODULE__, :LOCATION_X, value)
+def jstatic_LOCATION_Y(), do: JR.static_get(__MODULE__, :LOCATION_Y, fn -> "COLOR_AT_ACTION_CONDITION_LOCATION_Y" end)
+  def jstatic_set_LOCATION_Y(value), do: JR.static_put(__MODULE__, :LOCATION_Y, value)
+def jstatic_MIN_RED(), do: JR.static_get(__MODULE__, :MIN_RED, fn -> "COLOR_AT_ACTION_CONDITION_MIN_RED" end)
+  def jstatic_set_MIN_RED(value), do: JR.static_put(__MODULE__, :MIN_RED, value)
+def jstatic_MAX_RED(), do: JR.static_get(__MODULE__, :MAX_RED, fn -> "COLOR_AT_ACTION_CONDITION_MAX_RED" end)
+  def jstatic_set_MAX_RED(value), do: JR.static_put(__MODULE__, :MAX_RED, value)
+def jstatic_MIN_GREEN(), do: JR.static_get(__MODULE__, :MIN_GREEN, fn -> "COLOR_AT_ACTION_CONDITION_MIN_GREEN" end)
+  def jstatic_set_MIN_GREEN(value), do: JR.static_put(__MODULE__, :MIN_GREEN, value)
+def jstatic_MAX_GREEN(), do: JR.static_get(__MODULE__, :MAX_GREEN, fn -> "COLOR_AT_ACTION_CONDITION_MAX_GREEN" end)
+  def jstatic_set_MAX_GREEN(value), do: JR.static_put(__MODULE__, :MAX_GREEN, value)
+def jstatic_MIN_BLUE(), do: JR.static_get(__MODULE__, :MIN_BLUE, fn -> "COLOR_AT_ACTION_CONDITION_MIN_BLUE" end)
+  def jstatic_set_MIN_BLUE(value), do: JR.static_put(__MODULE__, :MIN_BLUE, value)
+def jstatic_MAX_BLUE(), do: JR.static_get(__MODULE__, :MAX_BLUE, fn -> "COLOR_AT_ACTION_CONDITION_MAX_BLUE" end)
+  def jstatic_set_MAX_BLUE(value), do: JR.static_put(__MODULE__, :MAX_BLUE, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+end
+
 

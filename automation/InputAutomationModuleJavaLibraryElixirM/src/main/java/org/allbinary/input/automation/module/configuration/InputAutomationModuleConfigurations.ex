@@ -1,104 +1,189 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.configuration
-% import java.io.File
-% import java.io.FileInputStream
-% import java.util.HashMap
-% import java.util.List
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.input.automation.module.InputAutomationModuleData
-% import org.allbinary.input.automation.module.NewInputAutomationModulesData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.configuration
 
--module('InputAutomationModuleConfigurations').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationModuleConfigurations do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashMap}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: InputAutomationModuleConfiguration
+  def jparam_type(:jm_remove), do: InputAutomationModuleConfiguration
+  def jparam_type(:jm_setHashMap), do: J.HashMap
+  def jparam_type(_), do: nil
 
 
-new(AbeClientInformation, File) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, File),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :hashMap, nil)
+    nil
+  end
 
-'$init'(This, AbeClientInformation, File) ->
-    init_fields(This),
-        (get({This, '$class'})):setHashMap(This, 'HashMap':new()),
-        Bytes = array:new(100000, {default, 0}),
-        IdFile = 'FileInputStream':new(File),
-        Length = (get({IdFile, '$class'})):read(IdFile, Bytes),
-        Data = allbinary_java:to_string(Bytes),
-        EndIndex = (get({Data, '$class'})):lastIndexOf(Data, $>),
-        Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
-        NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'NewInputAutomationModulesData', 'NAME'})),
-        case ((get({NodeList, '$class'})):getLength(NodeList) > 0) of
-            true ->
-            NameNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'InputAutomationModuleData', 'NAME'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Module(s) Specified: ", (get({NameNodeList, '$class'})):getLength(NameNodeList)]), This, "Contructor"),
-            lists:foreach(fun(Index) ->
-                Node = (get({NameNodeList, '$class'})):item(NameNodeList, Index),
-                (get({This, '$class'})):add(This, 'InputAutomationModuleConfiguration':new(AbeClientInformation, Node))
-            end, lists:seq(0, (get({NameNodeList, '$class'})):getLength(NameNodeList) - 1));
-            false -> ok
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
+
+
+  def jnew(p_abeClientInformation, p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_file)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation, p_file) do
+    cond do
+      JR.instance_of(p_file, J.File) -> jctor_N70611(this, p_abeClientInformation, p_file)
+      true -> jctor_N71520(this, p_abeClientInformation, p_file)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N70611, [AbeClientInformationInterface, J.File]}, {:jctor_N71520, [AbeClientInformationInterface, Document]}]
+
+
+  def jctor_N70611(this, p_abeClientInformation, p_file) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setHashMap, [J.HashMap.jnew()])
+        l_bytes = JR.anew(100000, 0, "B")
+        l_idFile = FileInputStream.jnew(p_file)
+        l_length = JR.call(l_idFile, :jm_read, [l_bytes])
+        l_data = JR.new_string(l_bytes)
+        l_endIndex = JR.call(l_data, :jm_lastIndexOf, [?>])
+        l_document = DomDocumentHelper.jm_create(JR.substring(l_data, 0, JR.int32(l_endIndex + 1)))
+        l_nodeList = JR.call(l_document, :jm_getElementsByTagName, [NewInputAutomationModulesData.jstatic_NAME()])
+        if (JR.call(l_nodeList, :jm_getLength, []) > 0) do
+            l_nameNodeList = JR.call(l_document, :jm_getElementsByTagName, [InputAutomationModuleData.jstatic_NAME()])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Module(s) Specified: " <> JR.str(JR.call(l_nameNodeList, :jm_getLength, [])), this, "Contructor"])
+            (jloop_n71249 = fn jloop_n71249, l_index ->
+              if (l_index < JR.call(l_nameNodeList, :jm_getLength, [])) do
+                l_node = JR.call(l_nameNodeList, :jm_item, [l_index])
+                JR.call(this, :jm_add, [InputAutomationModuleConfiguration.jnew(p_abeClientInformation, l_node)])
+                jloop_n71249.(jloop_n71249, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n71249.(jloop_n71249, 0))
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+    end)
+  end
+
+  def jctor_N71520(this, p_abeClientInformation, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setHashMap, [J.HashMap.jnew()])
+        l_nameNodeList = JR.call(p_document, :jm_getElementsByTagName, [InputAutomationModuleData.jstatic_NAME()])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Module(s) Specified: " <> JR.str(JR.call(l_nameNodeList, :jm_getLength, [])), this, "Contructor"])
+        (jloop_n71685 = fn jloop_n71685, l_index ->
+          if (l_index < JR.call(l_nameNodeList, :jm_getLength, [])) do
+            l_node = JR.call(l_nameNodeList, :jm_item, [l_index])
+            JR.call(this, :jm_add, [InputAutomationModuleConfiguration.jnew(p_abeClientInformation, l_node)])
+            jloop_n71685.(jloop_n71685, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71685.(jloop_n71685, 0))
+    end)
+  end
 
 
-new(InputAutomationModuleConfigurationList) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationModuleConfigurationList),
-    This.
 
-'$init'(This, InputAutomationModuleConfigurationList) ->
-    init_fields(This),
-        (get({This, '$class'})):setHashMap(This, 'HashMap':new()),
-        Size = (get({InputAutomationModuleConfigurationList, '$class'})):size(InputAutomationModuleConfigurationList),
-        put({local, inputAutomationModuleConfiguration}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, inputAutomationModuleConfiguration}, (get({InputAutomationModuleConfigurationList, '$class'})):get(InputAutomationModuleConfigurationList, Index)),
-            (get({This, '$class'})):add(This, get({local, inputAutomationModuleConfiguration}))
-        end, lists:seq(0, Size - 1)).
+  def jnew(p_inputAutomationModuleConfigurationList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationModuleConfigurationList)
+    this
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jinit(this, p_inputAutomationModuleConfigurationList) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setHashMap, [J.HashMap.jnew()])
+        l_size = JR.call(p_inputAutomationModuleConfigurationList, :jm_size, [])
+        JR.lset(f, :inputAutomationModuleConfiguration, nil)
+        (jloop_n72057 = fn jloop_n72057, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :inputAutomationModuleConfiguration, JR.call(p_inputAutomationModuleConfigurationList, :jm_get, [l_index]))
+            JR.call(this, :jm_add, [JR.lget(f, :inputAutomationModuleConfiguration)])
+            jloop_n72057.(jloop_n72057, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72057.(jloop_n72057, 0))
+    end)
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({This, '$class'})):setHashMap(This, 'HashMap':new()).
 
-add(This, InputAutomationModuleConfiguration) ->
-        (fun(Target_N67718) -> (get({Target_N67718, '$class'})):put(Target_N67718, (get({InputAutomationModuleConfiguration, '$class'})):getClassName(InputAutomationModuleConfiguration), InputAutomationModuleConfiguration) end)((get({This, '$class'})):getHashMap(This)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-remove(This, InputAutomationModuleConfiguration) ->
-        (fun(Target_N67820) -> (get({Target_N67820, '$class'})):remove(Target_N67820, (get({InputAutomationModuleConfiguration, '$class'})):getClassName(InputAutomationModuleConfiguration)) end)((get({This, '$class'})):getHashMap(This)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setHashMap, [J.HashMap.jnew()])
+    end)
+  end
 
-getHashMap(This) ->
-        get({This, hashMap}).
 
-setHashMap(This, HashMap) ->
-        put({This, hashMap}, HashMap).
+  def jm_add(this, p_inputAutomationModuleConfiguration) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getHashMap, []), :jm_put, [JR.call(p_inputAutomationModuleConfiguration, :jm_getClassName, []), p_inputAutomationModuleConfiguration])
+    end)
+  end
+
+
+  def jm_remove(this, p_inputAutomationModuleConfiguration) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getHashMap, []), :jm_remove, [JR.call(p_inputAutomationModuleConfiguration, :jm_getClassName, [])])
+    end)
+  end
+
+
+  def jm_getHashMap(this) do
+    _ = this
+    JR.get(this, :hashMap)
+  end
+
+
+  def jm_setHashMap(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :hashMap, p_hashMap)
+    end)
+  end
+end
+
 

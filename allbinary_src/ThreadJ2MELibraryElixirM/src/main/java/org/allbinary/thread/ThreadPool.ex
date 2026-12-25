@@ -16,6 +16,7 @@
 defmodule ThreadPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -25,10 +26,20 @@ defmodule ThreadPool do
   def jparam_type(:jm_completedTask), do: J.Runnable
   def jparam_type(_), do: nil
 
-def jstatic_ROOT_NAME(), do: JR.static_get(__MODULE__, :ROOT_NAME, fn -> "-PooledThread-" end)
+def jstatic_ROOT_NAME(), do: "-PooledThread-"
   def jstatic_set_ROOT_NAME(value), do: JR.static_put(__MODULE__, :ROOT_NAME, value)
-def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, fn -> J.Thread.jstatic_NORM_PRIORITY() end)
+def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, fn -> 0 end)
   def jstatic_set_NORMAL_PRIORITY(value), do: JR.static_put(__MODULE__, :NORMAL_PRIORITY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NORMAL_PRIORITY, fn -> jstatic_set_NORMAL_PRIORITY(J.Thread.jstatic_NORM_PRIORITY()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -51,15 +62,15 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :NULL_RUNNABLE, NullRunnable.jm_getInstance())
-        JR.put(this, :threadPoolStrings, ThreadPoolStrings.jm_getInstance())
-        JR.put(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :NULL_RUNNABLE, NullRunnable.jm_getInstance())
+        JR.rput(this, :threadPoolStrings, ThreadPoolStrings.jm_getInstance())
+        JR.rput(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
         
         
         JR.put(this, :isAlive, false)
-        JR.put(this, :taskQueue, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
+        JR.rput(this, :taskQueue, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         
         
         
@@ -79,7 +90,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :poolName, p_poolName)
+        JR.rput(this, :poolName, p_poolName)
         JR.put(this, :priority, p_priority)
         JR.put(this, :numThreads, p_numThreads)
     end)
@@ -93,17 +104,17 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
       _ = f
         if !JR.get(this, :isAlive) do
             JR.put(this, :isAlive, true)
-            JR.put(this, :taskQueue, BasicArrayListD.jnew())
+            JR.rput(this, :taskQueue, BasicArrayListD.jnew())
             JR.lset(f, :pooledThread, nil)
-            (jloop_n66687 = fn jloop_n66687, l_i ->
+            (jloop_n70840 = fn jloop_n70840, l_i ->
               if (l_i < JR.get(this, :numThreads)) do
                 JR.lset(f, :pooledThread, PooledThread.jnew(this))
                 JR.call(JR.lget(f, :pooledThread), :jm_setPriority, [JR.get(this, :priority)])
                 JR.call(JR.lget(f, :pooledThread), :jm_start, [])
-                jloop_n66687.(jloop_n66687, JR.int32(l_i + 1))
+                jloop_n70840.(jloop_n70840, JR.int32(l_i + 1))
               end
             end
-            jloop_n66687.(jloop_n66687, 0))
+            jloop_n70840.(jloop_n70840, 0))
         end
     end)
   end
@@ -132,7 +143,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
                 JR.lset(f, :runnable, nil)
                 JR.lset(f, :lowerPriorityRunnable, JR.get(JR.get(this, :threadObjectUtil), :NULL_PRIORITY_RUNNABLE))
                 JR.lset(f, :index, 0)
-                JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
                     JR.lset(f, :runnable, JR.call(JR.get(this, :taskQueue), :jm_get, [JR.lget(f, :index)]))
                     if (JR.call(JR.lget(f, :runnable), :jm_getPriority, []) > JR.call(p_task, :jm_getPriority, [])) do
                         JR.lset(f, :lowerPriorityRunnable, JR.lget(f, :runnable))
@@ -286,7 +297,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
 
   def jm_createName(this) do
     _ = this
-    JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :poolName)]), :jm_append, [ThreadPool.jstatic_ROOT_NAME()]), :jm_appendint, [JR.postinc(this, :threadID, 1)]), :jm_toString, [])
+    JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :poolName)]), :jm_append, [ThreadPool.jstatic_ROOT_NAME()]), :jm_appendint, [JR.postinc(this, :threadID, 1, :int32)]), :jm_toString, [])
   end
 end
 

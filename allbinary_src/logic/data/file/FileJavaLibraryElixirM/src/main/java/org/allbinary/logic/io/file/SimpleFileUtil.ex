@@ -16,6 +16,7 @@
 defmodule SimpleFileUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(:jm_nullOutputStream, 0), do: true
@@ -25,8 +26,18 @@ defmodule SimpleFileUtil do
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFileUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(SimpleFileUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -43,12 +54,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :NULL_WRITER, SimpleFileUtil.jm_nullWriter())
-        JR.put(this, :NULL_READER, SimpleFileUtil.jm_nullReader())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :nullUtil, NullUtil.jm_getInstance())
-        JR.put(this, :streamUtil, StreamUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :NULL_WRITER, SimpleFileUtil.jm_nullWriter())
+        JR.rput(this, :NULL_READER, SimpleFileUtil.jm_nullReader())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :nullUtil, NullUtil.jm_getInstance())
+        JR.rput(this, :streamUtil, StreamUtil.jm_getInstance())
     nil
   end
 
@@ -65,21 +76,25 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     SimpleFileUtil.jstatic_instance()
   end
 
 
   def jm_nullOutputStream() do
+    JR.class_init(__MODULE__)
     NullOutputStream.jstatic_NULL_OUTPUT_STREAM()
   end
 
 
   def jm_nullWriter() do
+    JR.class_init(__MODULE__)
     NullWriter.jstatic_NULL_WRITER()
   end
 
 
   def jm_nullReader() do
+    JR.class_init(__MODULE__)
     NullReader.jstatic_NULL_READER()
   end
 
@@ -105,10 +120,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
             JR.lset(f, :byteArray, JR.call(JR.get(this, :streamUtil), :jm_getByteArray, [p_inputStream, l_outputStream2, p_byteArray1]))
             JR.call(JR.get(this, :streamUtil), :jm_close, [p_inputStream])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :streamUtil), :jm_close, [p_inputStream])
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :ADD), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
         if (JR.lget(f, :byteArray) == nil) do
             throw({:jreturn, l_stringList})
@@ -120,7 +140,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
         JR.jwhile(fn -> (JR.lget(f, :index) < l_size) end, fn ->
             JR.lset(f, :startIndex, JR.lget(f, :index))
             JR.jwhile(fn -> ((JR.lget(f, :index) < JR.int32(l_size - 1)) && (JR.aget(JR.lget(f, :byteArray), JR.lget(f, :index)) != JR.int8(?\n))) end, fn ->
-                JR.lpostinc(f, :index, 1)
+                JR.lpostinc(f, :index, 1, :int32)
             end)
             if (p_includeReturnLine == 0) do
                 if ((JR.lget(f, :index) > 0) && (JR.aget(JR.lget(f, :byteArray), JR.int32(JR.lget(f, :index) - 1)) == JR.int8(?\r))) do
@@ -131,7 +151,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
             end
             l_s = JR.from_chars(JR.lget(f, :byteArray), JR.lget(f, :startIndex), (JR.int32(JR.int32(JR.int32(JR.lget(f, :index) + p_includeReturnLine) - JR.lget(f, :returnLine)) - JR.lget(f, :startIndex))))
             JR.call(l_stringList, :jm_add, [l_s])
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
         throw({:jreturn, l_stringList})
     end)
@@ -144,13 +164,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SimpleFil
       _ = nil
         l_stringMaker = StringMaker.jnew()
         l_size = JR.alength(p_stringArray)
-        (jloop_n68025 = fn jloop_n68025, l_index ->
+        (jloop_n73454 = fn jloop_n73454, l_index ->
           if (l_index < l_size) do
             JR.call(l_stringMaker, :jm_append, [JR.aget(p_stringArray, l_index)])
-            jloop_n68025.(jloop_n68025, JR.int32(l_index + 1))
+            jloop_n73454.(jloop_n73454, JR.int32(l_index + 1))
           end
         end
-        jloop_n68025.(jloop_n68025, 0))
+        jloop_n73454.(jloop_n73454, 0))
         throw({:jreturn, JR.call(l_stringMaker, :jm_toString, [])})
     end)
   end

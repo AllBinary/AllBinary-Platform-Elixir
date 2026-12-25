@@ -1,83 +1,109 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.inventory
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemView
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchRequest
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.visual.transform.StoreTransformer
-% import org.allbinary.logic.visual.transform.data.TransformDocumentInterface
-% import org.allbinary.logic.visual.transform.data.TransformStoreDocumentFactory
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpSearch
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.inventory
 
--module('InventorySearchProductUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InventorySearchProductUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'InventorySearchProductUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'ITEM_NOT_FOUND'}, "Item Not Found."),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(InventorySearchProductUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :ITEM_NOT_FOUND, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :ITEM_NOT_FOUND, "Item Not Found.")
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'InventorySearchProductUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    InventorySearchProductUtil.jstatic_instance()
+  end
 
-% throws Exception
-getProduct(This, AbeClientInformation, SearchRequest, Product) when (is_list(Product) orelse Product =:= undefined) ->
-        try
-        try
-            InventoryEntityInterface = (fun(Target_N66436) -> (get({Target_N66436, '$class'})):getInventoryEntityInstance(Target_N66436) end)('InventoryEntityFactory':getInstance()),
-            ItemInterface = (get({InventoryEntityInterface, '$class'})):getItem(InventoryEntityInterface, Product),
-            case (ItemInterface =/= undefined) of
-                true ->
-                ViewDocumentInterface = 'TransformStoreDocumentFactory':getInstance(SearchRequest),
-                (fun(Target_N66633) -> (get({Target_N66633, '$class'})):appendChild(Target_N66633, (fun(Target_N66658) -> (get({Target_N66658, '$class'})):toXmlNode(Target_N66658, (get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface)) end)('BasicItemView':new(ItemInterface, 'BasicArrayListD':new()))) end)((get({ViewDocumentInterface, '$class'})):getBaseNode(ViewDocumentInterface)),
-                Success = 'XmlDocumentHelper':toString((get({ViewDocumentInterface, '$class'})):getDoc(ViewDocumentInterface)),
-                OutputStr = (fun(Target_N66796) -> (get({Target_N66796, '$class'})):translate(Target_N66796, Success) end)('StoreTransformer':new(AbeClientInformation, 'TransformInfoHttpSearch':new(SearchRequest))),
-                throw({'$return', OutputStr});
-                false ->
-                throw({'$return', get({This, 'ITEM_NOT_FOUND'})})
+
+  def jm_getProduct(this, p_abeClientInformation, p_searchRequest, p_product) when (is_binary(p_product) or is_nil(p_product)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_inventoryEntityInterface = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+            l_itemInterface = JR.call(l_inventoryEntityInterface, :jm_getItem, [p_product])
+            if (l_itemInterface != nil) do
+                l_viewDocumentInterface = TransformStoreDocumentFactory.jm_getInstance(p_searchRequest)
+                JR.call(JR.call(l_viewDocumentInterface, :jm_getBaseNode, []), :jm_appendChild, [JR.call(BasicItemView.jnew(l_itemInterface, BasicArrayListD.jnew()), :jm_toXmlNode, [JR.call(l_viewDocumentInterface, :jm_getDoc, [])])])
+                l_success = XmlDocumentHelper.jm_toString(JR.call(l_viewDocumentInterface, :jm_getDoc, []))
+                l_outputStr = JR.call(StoreTransformer.jnew(p_abeClientInformation, TransformInfoHttpSearch.jnew(p_searchRequest)), :jm_translate, [l_success])
+                throw({:jreturn, l_outputStr})
+            else
+                throw({:jreturn, JR.get(this, :ITEM_NOT_FOUND)})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "getProduct", E);
-                false -> ok
-            end,
-            erlang:error({'Exception', "Failed to getProduct"})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRODUCTSEARCHLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "getProduct", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.exception("Exception", "Failed to getProduct")})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

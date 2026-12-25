@@ -1,19 +1,45 @@
-% Generated Code Do Not Modify
-% package org.osgi.framework
+# Generated Code Do Not Modify
+# package org.osgi.framework
 
--module('Bundle').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule Bundle do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-getSymbolicName(This) ->
-    erlang:error({abstract_method, getSymbolicName}).
 
-% throws BundleException
-start(This) ->
-    erlang:error({abstract_method, start}).
+  def jm_getSymbolicName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSymbolicName")})
+    end)
+  end
 
-% throws BundleException
-start(This, Options) when is_integer(Options) ->
-    erlang:error({abstract_method, start}).
+
+  def jm_start(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "start")})
+    end)
+  end
+
+
+  def jm_start(this, p_options) when is_integer(p_options) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "start")})
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule HighScoreNamePersistanceSingleton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule HighScoreNamePersistanceSingleton do
   def jparam_type(:jm_getRecordId), do: AbeClientInformationInterface
   def jparam_type(_), do: nil
 
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighScoreNamePersistanceSingleton.jnew() end)
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(HighScoreNamePersistanceSingleton.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -42,13 +53,13 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
-        JR.put(this, :RECORD_ID, "_SN")
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :nameBasicArrayList, BasicArrayListD.jnew())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
+        JR.rput(this, :RECORD_ID, "_SN")
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :nameBasicArrayList, BasicArrayListD.jnew())
     nil
   end
 
@@ -65,6 +76,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     HighScoreNamePersistanceSingleton.jstatic_SINGLETON()
   end
 
@@ -73,7 +85,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     end)
   end
 
@@ -83,14 +95,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
       _ = this
       _ = nil
         l_size = JR.call(JR.get(this, :nameBasicArrayList), :jm_size, [])
-        (jloop_n66784 = fn jloop_n66784, l_index ->
+        (jloop_n72852 = fn jloop_n72852, l_index ->
           if (l_index < l_size) do
             l_integer = JR.aget(JR.get(JR.get(this, :nameBasicArrayList), :objectArray), l_index)
             JR.call(this, :jm_delete, [p_abeClientInformation, p_gameInfo, JR.call(l_integer, :jm_intValue, [])])
-            jloop_n66784.(jloop_n66784, JR.int32(l_index + 1))
+            jloop_n72852.(jloop_n72852, JR.int32(l_index + 1))
           end
         end
-        jloop_n66784.(jloop_n66784, 0))
+        jloop_n72852.(jloop_n72852, 0))
         JR.call(this, :jm_clear, [])
     end)
   end
@@ -113,9 +125,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
             JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(__MODULE__.jm_getRecordId(this, p_abeClientInformation), true))
             JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [p_deleteId])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             if (JR.lget(f, :recordStore) != nil) do
                 PreLogUtil.jm_put("Closing RecordStore", this, JR.get(JR.get(this, :commonStrings), :delete))
@@ -154,16 +171,21 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
                     JR.lset(f, :byteArrayInputStream, ByteArrayInputStream.jnew(JR.lget(f, :recordAsBytes)))
                     JR.lset(f, :inputStream, DataInputStream.jnew(JR.lget(f, :byteArrayInputStream)))
                     JR.jwhile(fn -> (JR.call(JR.lget(f, :inputStream), :jm_available, []) > 0) end, fn ->
-                        JR.put(this, :name, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
+                        JR.rput(this, :name, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
                     end)
                     JR.call(JR.get(this, :nameBasicArrayList), :jm_add, [JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [l_id])])
                 end)
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(this, :jm_save, [p_abeClientInformation, p_gameInfo, JR.get(this, :name)])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(ExceptionUtil.jm_getInstance(), :jm_getStackTrace, [JR.lget(f, :e)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :LOAD)])
+                    true -> throw({:jexception, jexception})
+                end
         after
             try do
                 if (JR.lget(f, :recordStore) != nil) do
@@ -171,9 +193,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
                     JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :LOAD), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
         throw({:jreturn, JR.get(this, :name)})
@@ -195,11 +222,16 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
             JR.call(l_outputStream, :jm_writeUTF, [p_name])
             l_savedGameBytes = JR.call(l_byteArrayOutputStream, :jm_toByteArray, [])
             JR.call(JR.lget(f, :recordStore), :jm_addRecord, [l_savedGameBytes, 0, JR.alength(l_savedGameBytes)])
-            JR.put(this, :name, p_name)
+            JR.rput(this, :name, p_name)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :SAVE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         after
             try do
                 if (JR.lget(f, :recordStore) != nil) do
@@ -207,9 +239,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> HighSco
                     JR.call(JR.lget(f, :recordStore), :jm_closeRecordStore, [])
                 end
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "RecordStoreException", RecordStoreException) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :SAVE), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
     end)

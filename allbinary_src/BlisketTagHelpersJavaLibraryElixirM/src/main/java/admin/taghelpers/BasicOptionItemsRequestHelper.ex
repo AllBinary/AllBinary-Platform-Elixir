@@ -1,188 +1,251 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.Calendar
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.business.user.commerce.inventory.item.option.BasicOptionItemData
-% import org.allbinary.data.tables.user.commerce.inventory.item.options.BasicOptionItemsEntityFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('BasicOptionItemsRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicOptionItemsRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ModifyTable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ModifyTable
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, request}, undefined),
-    put({This, id}, undefined),
-    put({This, optionOneTitle}, undefined),
-    put({This, defaultOptionItem}, undefined),
-    put({This, defaultOptionValue}, undefined),
-    put({This, optionItem}, undefined),
-    put({This, optionValue}, undefined),
-    put({This, timeEntered}, undefined),
-    put({This, lastModified}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :optionOneTitle, nil)
+    JR.put(this, :defaultOptionItem, nil)
+    JR.put(this, :defaultOptionValue, nil)
+    JR.put(this, :optionItem, nil)
+    JR.put(this, :optionValue, nil)
+    JR.put(this, :timeEntered, nil)
+    JR.put(this, :lastModified, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'ModifyTable':'$init'(This),
-    init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-getFormData(This) ->
-        put({This, optionItem}, 'BasicArrayListD':new()),
-        put({This, optionValue}, 'BasicArrayListD':new()),
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))),
-        put({This, optionOneTitle}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_TITLE'}))),
-        put({This, defaultOptionItem}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'DEFAULT_OPTION_ITEM'}))),
-        put({This, defaultOptionValue}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'DEFAULT_OPTION_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_ONE_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_ONE_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_TWO_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_TWO_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_THREE_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_THREE_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_FOUR_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_FOUR_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_FIVE_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_FIVE_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_SIX_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_SIX_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_SEVEN_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_SEVEN_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_EIGHT_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_EIGHT_VALUE'}))),
-        (get({get({This, optionItem}), '$class'})):add(get({This, optionItem}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_NINE_ITEM'}))),
-        (get({get({This, optionValue}), '$class'})):add(get({This, optionValue}), (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'BasicOptionItemData', 'OPTION_ONE_NINE_VALUE'}))),
-        put({This, timeEntered}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
 
-getHashMap(This) ->
-        Values = (fun(Target_N68142) -> (get({Target_N68142, '$class'})):createHashMap(Target_N68142) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({get({This, basicItemData}), 'ID'}), get({This, id})),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_ONE_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 0)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_ONE_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 0)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_TWO_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 1)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_TWO_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 1)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_THREE_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 2)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_THREE_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 2)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_FOUR_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 3)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_FOUR_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 3)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_FIVE_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 4)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_FIVE_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 4)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_SIX_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 5)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_SIX_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 5)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_SEVEN_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 6)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_SEVEN_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 6)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_EIGHT_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 7)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_EIGHT_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 7)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_NINE_ITEM'}), (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), 8)),
-        (get({Values, '$class'})):put(Values, get({'BasicOptionItemData', 'OPTION_ONE_NINE_VALUE'}), (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), 8)),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N69480) -> (get({Target_N69480, '$class'})):toString(Target_N69480) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        Values.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-insert(This) ->
-        try
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N69723) -> (get({Target_N69723, '$class'})):toString(Target_N69723) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-            Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, get({This, id})),
-            Size = (get({get({This, optionValue}), '$class'})):size(get({This, optionValue})),
-            lists:foreach(fun(Index) ->
-                (get({Values, '$class'})):add(Values, (get({get({This, optionValue}), '$class'})):get(get({This, optionValue}), Index)),
-                (get({Values, '$class'})):add(Values, (get({get({This, optionItem}), '$class'})):get(get({This, optionItem}), Index))
-            end, lists:seq(0, Size - 1)),
-            (get({Values, '$class'})):add(Values, Time),
-            (get({Values, '$class'})):add(Values, Time),
-            (fun(Target_N70154) -> (get({Target_N70154, '$class'})):insert(Target_N70154, Values) end)((fun(Target_N70161) -> (get({Target_N70161, '$class'})):getBasicOptionItemsEntityInstance(Target_N70161) end)('BasicOptionItemsEntityFactory':getInstance())),
-            Success = lists:concat([lists:concat(["Successfully inserted ", get({This, id})]), " into items table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat([lists:concat(["Failed to insert ", get({This, id})]), " into items table"]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "inserts()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ModifyTable.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        JR.call(this, :jm_getFormData, [])
+    end)
+  end
 
-delete(This) ->
-        try
-            (fun(Target_N70865) -> (get({Target_N70865, '$class'})):delete(Target_N70865, get({This, id})) end)((fun(Target_N70872) -> (get({Target_N70872, '$class'})):getBasicOptionItemsEntityInstance(Target_N70872) end)('BasicOptionItemsEntityFactory':getInstance())),
-            Success = "Successfully deleted",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to delete",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-update(This) ->
-        try
-            Success = "Update Pricing Successful",
-            Values = (get({This, '$class'})):getHashMap(This),
-            (fun(Target_N71591) -> (get({Target_N71591, '$class'})):update(Target_N71591, Values) end)((fun(Target_N71598) -> (get({Target_N71598, '$class'})):getBasicOptionItemsEntityInstance(Target_N71598) end)('BasicOptionItemsEntityFactory':getInstance())),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71829) -> (get({Target_N71829, '$class'})):toString(Target_N71829) end)((fun(Target_N71836) -> (get({Target_N71836, '$class'})):append(Target_N71836, Success) end)((fun(Target_N71843) -> (get({Target_N71843, '$class'})):append(Target_N71843, get({'CommonSeps':getInstance(), 'SPACE'})) end)((fun(Target_N71850) -> (get({Target_N71850, '$class'})):append(Target_N71850, get({This, id})) end)('StringMaker':new())))), This, "update()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = lists:concat(["Failed to update: ", get({This, id})]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :optionItem, BasicArrayListD.jnew())
+        JR.rput(this, :optionValue, BasicArrayListD.jnew())
+        JR.rput(this, :id, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(JR.get(this, :basicItemData), :ID)]))
+        JR.rput(this, :optionOneTitle, JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_TITLE()]))
+        JR.rput(this, :defaultOptionItem, JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_DEFAULT_OPTION_ITEM()]))
+        JR.rput(this, :defaultOptionValue, JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_DEFAULT_OPTION_VALUE()]))
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_ONE_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_ONE_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_TWO_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_TWO_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_THREE_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_THREE_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_FOUR_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_FOUR_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_FIVE_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_FIVE_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_SIX_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_SIX_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_SEVEN_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_SEVEN_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_EIGHT_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_EIGHT_VALUE()])])
+        JR.call(JR.get(this, :optionItem), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_NINE_ITEM()])])
+        JR.call(JR.get(this, :optionValue), :jm_add, [JR.call(JR.get(this, :request), :jm_getParameter, [BasicOptionItemData.jstatic_OPTION_ONE_NINE_VALUE()])])
+        JR.rput(this, :timeEntered, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]))
+        JR.rput(this, :lastModified, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)]))
+    end)
+  end
+
+
+  def jm_getHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_values, :jm_put, [JR.get(JR.get(this, :basicItemData), :ID), JR.get(this, :id)])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_ONE_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [0])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_ONE_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [0])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_TWO_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [1])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_TWO_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [1])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_THREE_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [2])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_THREE_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [2])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_FOUR_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [3])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_FOUR_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [3])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_FIVE_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [4])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_FIVE_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [4])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_SIX_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [5])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_SIX_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [5])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_SEVEN_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [6])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_SEVEN_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [6])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_EIGHT_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [7])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_EIGHT_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [7])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_NINE_ITEM(), JR.call(JR.get(this, :optionItem), :jm_get, [8])])
+        JR.call(l_values, :jm_put, [BasicOptionItemData.jstatic_OPTION_ONE_NINE_VALUE(), JR.call(JR.get(this, :optionValue), :jm_get, [8])])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
+
+
+  def jm_insert(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_calendar = J.Calendar.jm_getInstance()
+            l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+            l_values = BasicArrayListD.jnew()
+            JR.call(l_values, :jm_add, [JR.get(this, :id)])
+            l_size = JR.call(JR.get(this, :optionValue), :jm_size, [])
+            (jloop_n75256 = fn jloop_n75256, l_index ->
+              if (l_index < l_size) do
+                JR.call(l_values, :jm_add, [JR.call(JR.get(this, :optionValue), :jm_get, [l_index])])
+                JR.call(l_values, :jm_add, [JR.call(JR.get(this, :optionItem), :jm_get, [l_index])])
+                jloop_n75256.(jloop_n75256, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n75256.(jloop_n75256, 0))
+            JR.call(l_values, :jm_add, [l_time])
+            JR.call(l_values, :jm_add, [l_time])
+            JR.call(JR.call(BasicOptionItemsEntityFactory.jm_getInstance(), :jm_getBasicOptionItemsEntityInstance, []), :jm_insert, [l_values])
+            l_success = "Successfully inserted " <> JR.str(JR.get(this, :id)) <> " into items table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "insert()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to insert " <> JR.str(JR.get(this, :id)) <> " into items table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "inserts()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.call(BasicOptionItemsEntityFactory.jm_getInstance(), :jm_getBasicOptionItemsEntityInstance, []), :jm_delete, [JR.get(this, :id)])
+            l_success = "Successfully deleted"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "delete()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to delete"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Update Pricing Successful"
+            l_values = __MODULE__.jm_getHashMap(this)
+            JR.call(JR.call(BasicOptionItemsEntityFactory.jm_getInstance(), :jm_getBasicOptionItemsEntityInstance, []), :jm_update, [l_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :id)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [l_success]), :jm_toString, []), this, "update()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to update: " <> JR.str(JR.get(this, :id))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "update()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

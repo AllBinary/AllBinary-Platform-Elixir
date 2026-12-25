@@ -16,6 +16,7 @@
 defmodule GLUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule GLUtil do
   def jparam_type(:jm_makeFloatBuffer), do: ByteBuffer
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GLUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,7 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
     _ = f
     _ = this
         JR.put(this, :BYTES_PER_FLOAT, 4)
-        JR.put(this, :NULL_FLOAT_BUFFER, JR.call(ByteBuffer.jm_allocateDirect(0), :jm_asFloatBuffer, []))
+        JR.rput(this, :NULL_FLOAT_BUFFER, JR.call(ByteBuffer.jm_allocateDirect(0), :jm_asFloatBuffer, []))
     nil
   end
 
@@ -55,11 +66,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     GLUtil.jstatic_instance()
   end
 
 
   def jm_makeFloatBuffer3(this, p_p_a, p_p_b, p_p_c) when is_number(p_p_a) and is_number(p_p_b) and is_number(p_p_c) do
+    p_p_a = JR.f32(p_p_a)
+    p_p_b = JR.f32(p_p_b)
+    p_p_c = JR.f32(p_p_c)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -76,6 +91,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
 
 
   def jm_makeFloatBuffer4(this, p_p_a, p_p_b, p_p_c, p_p_d) when is_number(p_p_a) and is_number(p_p_b) and is_number(p_p_c) and is_number(p_p_d) do
+    p_p_a = JR.f32(p_p_a)
+    p_p_b = JR.f32(p_p_b)
+    p_p_c = JR.f32(p_p_c)
+    p_p_d = JR.f32(p_p_d)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -104,7 +123,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
         JR.lset(f, :v, 0.0)
         JR.jwhile(fn -> JR.call(p_byteBuffer, :jm_hasRemaining, []) end, fn ->
             JR.lset(f, :unsigned, Bitwise.band((JR.int32(JR.call(p_byteBuffer, :jm_get, []))), JR.int32(0xFF)))
-            JR.lset(f, :v, (((JR.lget(f, :unsigned) * 1.0)) / 255.0))
+            JR.lset(f, :v, JR.f32(((JR.i2f(JR.lget(f, :unsigned))) / 255.0)))
             JR.call(l_buffer, :jm_put, [JR.lget(f, :v)])
         end)
         JR.call(this, :jm_position, [l_buffer, 0])
@@ -120,6 +139,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
 
 
   def jm_rotateUVs(this, p_uvs, p_angleDegrees, p_pivotU, p_pivotV) when is_number(p_angleDegrees) and is_number(p_pivotU) and is_number(p_pivotV) do
+    p_angleDegrees = JR.f32(p_angleDegrees)
+    p_pivotU = JR.f32(p_pivotU)
+    p_pivotV = JR.f32(p_pivotV)
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -131,10 +153,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GLUtil.jn
         JR.jfor(fn -> (JR.lget(f, :i) < JR.alength(p_uvs)) end, fn -> JR.lset(f, :i, JR.int32(JR.lget(f, :i) + 2)) end, fn ->
             l_u = JR.aget(p_uvs, JR.lget(f, :i))
             l_v = JR.aget(p_uvs, JR.int32(JR.lget(f, :i) + 1))
-            l_du = (l_u - p_pivotU)
-            l_dv = (l_v - p_pivotV)
-            l_ru = JR.add((((((l_du * 1.0) * l_cosA) - ((l_dv * 1.0) * l_sinA))) * 1.0), p_pivotU)
-            l_rv = JR.add(((JR.add(((l_du * 1.0) * l_sinA), ((l_dv * 1.0) * l_cosA))) * 1.0), p_pivotV)
+            l_du = JR.f32((l_u - p_pivotU))
+            l_dv = JR.f32((l_v - p_pivotV))
+            l_ru = JR.f32((JR.f32(((((l_du * 1.0) * l_cosA) - ((l_dv * 1.0) * l_sinA)))) + p_pivotU))
+            l_rv = JR.f32((JR.f32(((((l_du * 1.0) * l_sinA) + ((l_dv * 1.0) * l_cosA)))) + p_pivotV))
             JR.aset(p_uvs, JR.lget(f, :i), l_ru)
             JR.aset(p_uvs, JR.int32(JR.lget(f, :i) + 1), l_rv)
         end)

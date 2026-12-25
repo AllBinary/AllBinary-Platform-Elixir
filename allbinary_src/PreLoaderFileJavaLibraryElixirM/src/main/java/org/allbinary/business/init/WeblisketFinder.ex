@@ -1,94 +1,152 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.init
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.directory.SubDirectory
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init
 
--module('WeblisketFinder').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule WeblisketFinder do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'WeblisketFinder':new()),
-    put({?MODULE, 'KEY'}, "installerdata.dat"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, subDirectory}, 'SubDirectory':getInstance()),
-    ok.
+  def jparam_type(:jm_findAll), do: String
+  def jparam_type(:jm_getInstallationPath), do: AbFile
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+def jstatic_KEY(), do: "installerdata.dat"
+  def jstatic_set_KEY(value), do: JR.static_put(__MODULE__, :KEY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(WeblisketFinder.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :subDirectory, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :subDirectory, SubDirectory.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'WeblisketFinder', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    WeblisketFinder.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-findAll(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "findAll"),
-            (get({get({This, subDirectory}), '$class'})):search(get({This, subDirectory}), get({'WeblisketFinder', 'KEY'}), 'AbFile':createAbFile(Path))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "findAll", E),
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "findAll", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getInstallationPath(This, File) ->
-        try
-        try
-            FilePath = (get({File, '$class'})):getPath(File),
-            End = allbinary_java:index_of(FilePath, get({'WeblisketFinder', 'KEY'})),
-            case (End < 0) of
-                true ->
-                throw({'$return', undefined});
-                false -> ok
-            end,
-            string:slice(FilePath, 0, (End) - (0))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRELOADERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstallationPath", E);
-                false -> ok
-            end,
-            undefined
+
+  def jm_findAll(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "findAll"])
+            throw({:jreturn, JR.call(JR.get(this, :subDirectory), :jm_search, [WeblisketFinder.jstatic_KEY(), AbFile.jm_createAbFile(p_path)])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "findAll", JR.lget(f, :e)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "findAll", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        StringUtil = 'StringUtil':getInstance(),
-        Vector = (fun(Target_N67192) -> (get({Target_N67192, '$class'})):findAll(Target_N67192, get({StringUtil, 'EMPTY_STRING'})) end)('WeblisketFinder':getInstance()),
-        io:format("~ts~n", [allbinary_java:to_string((get({Vector, '$class'})):size(Vector))]).
+
+  def jm_getInstallationPath(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_filePath = JR.call(p_file, :jm_getPath, [])
+            l_end = JR.index_of(l_filePath, WeblisketFinder.jstatic_KEY())
+            if (l_end < 0) do
+                throw({:jreturn, nil})
+            end
+            throw({:jreturn, JR.substring(l_filePath, 0, l_end)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstallationPath", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_vector = JR.call(WeblisketFinder.jm_getInstance(), :jm_findAll, [JR.get(l_stringUtil, :EMPTY_STRING)])
+        IO.puts(JR.str(JR.call(l_vector, :jm_size, [])))
+    end)
+  end
+end
+
 

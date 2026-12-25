@@ -17,6 +17,7 @@
 defmodule AllBinaryMediaManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_isMuted, 0), do: true
   def jstatic_method?(:jm_setMuted, 1), do: true
@@ -31,9 +32,9 @@ defmodule AllBinaryMediaManager do
 
   def jparam_type(_), do: nil
 
-def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaManagerPC" end)
+def jstatic_THIS(), do: "AllBinaryMediaManagerPC"
   def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
-def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn -> "createPlayer" end)
+def jstatic_CREATE_PLAYER(), do: "createPlayer"
   def jstatic_set_CREATE_PLAYER(value), do: JR.static_put(__MODULE__, :CREATE_PLAYER, value)
 
   def jdefaults(this) do
@@ -119,12 +120,17 @@ def jstatic_CREATE_PLAYER(), do: JR.static_get(__MODULE__, :CREATE_PLAYER, fn ->
                 l_bufferedInputStream = BufferedInputStream.jnew(l_inputStream)
                 throw({:jreturn, PCClipWavPlayer.jnew(l_bufferedInputStream)})
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 l_logUtil = LogUtil.jm_getInstance()
                 l_commonString = CommonStrings.jm_getInstance()
                 JR.call(l_logUtil, :jm_put, [JR.get(l_commonString, :EXCEPTION), AllBinaryMediaManager.jstatic_THIS(), AllBinaryMediaManager.jstatic_CREATE_PLAYER(), JR.lget(f, :e)])
                 throw({:jreturn, NoPlayer.jstatic_NO_PLAYER()})
+                        true -> throw({:jexception, jexception})
+                    end
             end
         else
             throw({:jreturn, NoPlayer.jstatic_NO_PLAYER()})

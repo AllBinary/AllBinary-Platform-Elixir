@@ -1,95 +1,140 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.address.shipping
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.user.address.ShippingAddressData
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.business.user.address.StreetAddressData
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.shipping
 
--module('ShippingAddressesView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule ShippingAddressesView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, request}, undefined),
-    put({This, streetAddressList}, undefined),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :streetAddressList, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        HttpTransformInfoInterface = (get({This, '$class'})):getTransformInfoInterface(This),
-        put({This, request}, (fun(Target_N66260) -> (get({Target_N66260, '$class'})):getRequest(Target_N66260) end)((get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
-getRequest(This) ->
-        get({This, request}).
 
-% throws Exception
-toXmlNode(This, Document) ->
-        try
-            BillingAddressesNode = (get({Document, '$class'})):createElement(Document, get({'ShippingAddressData', 'MULTIPLE'})),
-            Size = (get({get({This, streetAddressList}), '$class'})):size(get({This, streetAddressList})),
-            lists:foreach(fun(Index) ->
-                StreetAddress = (get({get({This, streetAddressList}), '$class'})):get(get({This, streetAddressList}), Index),
-                (get({BillingAddressesNode, '$class'})):appendChild(BillingAddressesNode, (get({StreetAddress, '$class'})):toXmlNode(StreetAddress, Document))
-            end, lists:seq(0, Size - 1)),
-            (get({BillingAddressesNode, '$class'})):appendChild(BillingAddressesNode, 'ModDomHelper':createNameValueNodes(Document, get({'StreetAddressData', 'NUMBEROFADDRESSES'}), (fun(Target_N66759) -> (get({Target_N66759, '$class'})):toString(Target_N66759) end)((get({get({This, streetAddressList}), '$class'})):size(get({This, streetAddressList}))))),
-            BillingAddressesNode
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        ShippingAddressesView.jinitfields(this)
+        l_httpTransformInfoInterface = JR.call(this, :jm_getTransformInfoInterface, [])
+        JR.rput(this, :request, JR.call(JR.call(l_httpTransformInfoInterface, :jm_getPageContext, []), :jm_getRequest, []))
+    end)
+  end
 
-% throws Exception
-view(This) ->
-        try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+
+  def jm_getRequest(this) do
+    _ = this
+    JR.get(this, :request)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_billingAddressesNode = JR.call(p_document, :jm_createElement, [ShippingAddressData.jstatic_MULTIPLE()])
+            l_size = JR.call(JR.get(this, :streetAddressList), :jm_size, [])
+            (jloop_n72540 = fn jloop_n72540, l_index ->
+              if (l_index < l_size) do
+                l_streetAddress = JR.call(JR.get(this, :streetAddressList), :jm_get, [l_index])
+                JR.call(l_billingAddressesNode, :jm_appendChild, [JR.call(l_streetAddress, :jm_toXmlNode, [p_document])])
+                jloop_n72540.(jloop_n72540, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n72540.(jloop_n72540, 0))
+            JR.call(l_billingAddressesNode, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, StreetAddressData.jstatic_NUMBEROFADDRESSES(), JR.call(JR.call(JR.get(this, :streetAddressList), :jm_size, []), :jm_toString, []))])
+            throw({:jreturn, l_billingAddressesNode})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XSLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "toXmlNode", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addDomNodeInterfaces(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_addDomNodeInterface, [this])
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_addDomNodeInterfaces, [])
+            throw({:jreturn, JR.scall(HttpStoreComponentView, :jm_view, [this])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

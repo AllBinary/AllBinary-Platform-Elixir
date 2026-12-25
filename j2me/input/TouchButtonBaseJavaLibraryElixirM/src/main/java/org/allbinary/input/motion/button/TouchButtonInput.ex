@@ -16,6 +16,7 @@
 defmodule TouchButtonInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JavaInput
   def jinterfaces(), do: [GameKeyEventSourceInterface]
   def jstatic_method?(_, _), do: false
@@ -37,10 +38,10 @@ defmodule TouchButtonInput do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
         JR.put(this, :TOUCH_BUTTON_SOURCE_ID, JR.get(JR.get(this, :gameKeyEventFactory), :TOUCH_BUTTON_SOURCE_ID))
-        JR.put(this, :gameKeyEvent, GameKeyEvent.jstatic_NONE())
+        JR.rput(this, :gameKeyEvent, GameKeyEvent.jstatic_NONE())
     nil
   end
 
@@ -70,12 +71,17 @@ defmodule TouchButtonInput do
       _ = f
         try do
             l_gameKey = JR.call(p_inputToGameKeyMapping, :jm_getInstance, [JR.call(this, :jm_getId, [])])
-            JR.put(this, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, l_gameKey]))
+            JR.rput(this, :gameKeyEvent, JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [this, l_gameKey]))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :UPDATE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

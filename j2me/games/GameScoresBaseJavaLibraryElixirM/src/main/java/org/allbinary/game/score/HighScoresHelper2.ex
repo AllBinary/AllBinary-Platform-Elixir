@@ -16,6 +16,7 @@
 defmodule HighScoresHelper2 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HighScoresHelperBase
   def jstatic_method?(_, _), do: false
 
@@ -34,8 +35,8 @@ defmodule HighScoresHelper2 do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(0, 0))
-        JR.put(this, :selectedHighScores, NullHighScoresSingletonFactory.jm_getInstance())
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(0, 0))
+        JR.rput(this, :selectedHighScores, NullHighScoresSingletonFactory.jm_getInstance())
     nil
   end
 
@@ -55,7 +56,7 @@ defmodule HighScoresHelper2 do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :selectedHighScores, p_selectedHighScores)
+        JR.rput(this, :selectedHighScores, p_selectedHighScores)
     end)
   end
 
@@ -91,7 +92,7 @@ defmodule HighScoresHelper2 do
         JR.lset(f, :index, 0)
         JR.jwhile(fn -> ((JR.call(JR.lget(f, :highScores), :jm_getTotal, []) < 1) && (JR.lget(f, :index) < JR.alength(JR.get(this, :highScoresArrayP)))) end, fn ->
             JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArrayP), JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])))
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
         JR.call(this, :jm_setSelectedHighScores, [JR.lget(f, :highScores)])
     end)

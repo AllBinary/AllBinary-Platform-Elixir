@@ -16,6 +16,7 @@
 defmodule CompositeRTSFormInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RTSFormInput
   def jstatic_method?(_, _), do: false
 
@@ -53,15 +54,12 @@ defmodule CompositeRTSFormInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :groupInterface, p_groupInterface)
-      JR.lset(f, :isPrimaryWaypointCreator, p_isPrimaryWaypointCreator)
-      JR.lset(f, :itemIndex, p_itemIndex)
-        RTSFormInput.jinit(this, JR.lget(f, :groupInterface))
+        RTSFormInput.jinit(this, p_groupInterface)
         CompositeRTSFormInput.jinitfields(this)
-        JR.put(this, :itemIndex, JR.lget(f, :itemIndex))
-        JR.put(this, :isPrimaryWaypointCreator, JR.lget(f, :isPrimaryWaypointCreator))
-        JR.put(this, :rtsFormInputArray, JR.anew(2, nil))
-        JR.aset(JR.get(this, :rtsFormInputArray), 0, WaypointRTSFormInput.jnew(JR.get(this, :groupInterfaceArray), JR.lget(f, :isPrimaryWaypointCreator)))
+        JR.rput(this, :itemIndex, p_itemIndex)
+        JR.put(this, :isPrimaryWaypointCreator, p_isPrimaryWaypointCreator)
+        JR.rput(this, :rtsFormInputArray, JR.anew(2, nil))
+        JR.aset(JR.get(this, :rtsFormInputArray), 0, WaypointRTSFormInput.jnew(JR.get(this, :groupInterfaceArray), p_isPrimaryWaypointCreator))
         JR.aset(JR.get(this, :rtsFormInputArray), 1, UnitRTSFormInput.jnew(JR.get(this, :groupInterfaceArray)))
     end)
   end
@@ -70,17 +68,18 @@ defmodule CompositeRTSFormInput do
   def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        JR.scall(RTSFormInput, :jm_setAllBinaryGameLayerManager, [this, JR.lget(f, :allBinaryGameLayerManager)])
-        JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
-        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-        JR.lset(f, :size, JR.alength(JR.get(this, :rtsFormInputArray)))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), JR.lget(f, :index)), :jm_setAllBinaryGameLayerManager, [JR.lget(f, :allBinaryGameLayerManager)])
-        end)
+      _ = nil
+        JR.scall(RTSFormInput, :jm_setAllBinaryGameLayerManager, [this, p_allBinaryGameLayerManager])
+        l_geographicMapCompositeInterface = p_allBinaryGameLayerManager
+        l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
+        l_size = JR.alength(JR.get(this, :rtsFormInputArray))
+        (jloop_n81041 = fn jloop_n81041, l_index ->
+          if (l_index < l_size) do
+            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), l_index), :jm_setAllBinaryGameLayerManager, [p_allBinaryGameLayerManager])
+            jloop_n81041.(jloop_n81041, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n81041.(jloop_n81041, 0))
     end)
   end
 
@@ -88,21 +87,16 @@ defmodule CompositeRTSFormInput do
   def jm_processAtPoint(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :point, p_point)
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsPlayerLayerInterface), :jm_getCurrentScrollSelectionForm, []))
-        JR.lset(f, :index, JR.call(JR.lget(f, :scrollSelectionForm), :jm_getSelectedIndexForPoint, [JR.lget(f, :point)]))
-        if (JR.call(this, :jm_isStickyItemSelected, []) && (JR.lget(f, :associatedRtsLayer) == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
+      _ = nil
+        l_scrollSelectionForm = JR.call(p_rtsPlayerLayerInterface, :jm_getCurrentScrollSelectionForm, [])
+        l_index = JR.call(l_scrollSelectionForm, :jm_getSelectedIndexForPoint, [p_point])
+        if (JR.call(this, :jm_isStickyItemSelected, []) && (p_associatedRtsLayer == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
             if (JR.call(this, :jm_getSelectedStickyItemIndex, []) <= JR.aget(JR.get(this, :itemIndex), 0)) do
-                JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processAtPoint, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :point)])
+                JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processAtPoint, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point])
             end
         else
-            if (JR.lget(f, :index) > JR.aget(JR.get(this, :itemIndex), 0)) do
-            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 1), :jm_processAtPoint, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :point)])
+            if (l_index > JR.aget(JR.get(this, :itemIndex), 0)) do
+            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 1), :jm_processAtPoint, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point])
         end
         end
     end)
@@ -112,22 +106,16 @@ defmodule CompositeRTSFormInput do
   def jm_processGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.add(JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL), JR.lget(f, :index))) <> " > " <> JR.str(JR.aget(JR.get(this, :itemIndex), 0)), this, JR.get(JR.lget(f, :commonStrings), :PROCESS)])
-        if (JR.call(this, :jm_isStickyItemSelected, []) && (JR.lget(f, :associatedRtsLayer) == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :INDEX_LABEL)) <> JR.str(p_index) <> " > " <> JR.str(JR.aget(JR.get(this, :itemIndex), 0)), this, JR.get(l_commonStrings, :PROCESS)])
+        if (JR.call(this, :jm_isStickyItemSelected, []) && (p_associatedRtsLayer == CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
             if (JR.call(this, :jm_getSelectedStickyItemIndex, []) <= JR.aget(JR.get(this, :itemIndex), 0)) do
-                JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+                JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processGameSpecific, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index])
             end
         else
-            if (JR.lget(f, :index) > JR.aget(JR.get(this, :itemIndex), 0)) do
-            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 1), :jm_processGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+            if (p_index > JR.aget(JR.get(this, :itemIndex), 0)) do
+            JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 1), :jm_processGameSpecific, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index])
         end
         end
     end)
@@ -137,30 +125,16 @@ defmodule CompositeRTSFormInput do
 
 
   def jm_processSticky(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :point, p_point)
-        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processSticky, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :point)])})
-    end)
+    _ = this
+    JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processSticky, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_point])
   end
 
 
   def jm_processStickyGameSpecific(this, p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index) when is_integer(p_index) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedRtsLayer, p_associatedRtsLayer)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerManager, p_layerManager)
-      JR.lset(f, :item, p_item)
-      JR.lset(f, :index, p_index)
-        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processStickyGameSpecific, [JR.lget(f, :associatedRtsLayer), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerManager), JR.lget(f, :item), JR.lget(f, :index)])
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_processStickyGameSpecific, [p_associatedRtsLayer, p_rtsPlayerLayerInterface, p_layerManager, p_item, p_index])
     end)
   end
 
@@ -168,32 +142,22 @@ defmodule CompositeRTSFormInput do
 
 
   def jm_getSelectedStickyItemIndex(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_getSelectedStickyItemIndex, [])})
-    end)
+    _ = this
+    JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_getSelectedStickyItemIndex, [])
   end
 
 
   def jm_isStickyItemSelected(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_isStickyItemSelected, [])})
-    end)
+    _ = this
+    JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_isStickyItemSelected, [])
   end
 
 
   def jm_setStickyItemSelected(this, p_stickyItemSelected) when is_boolean(p_stickyItemSelected) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :stickyItemSelected, p_stickyItemSelected)
-        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_setStickyItemSelected, [JR.lget(f, :stickyItemSelected)])
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_setStickyItemSelected, [p_stickyItemSelected])
     end)
   end
 
@@ -201,22 +165,16 @@ defmodule CompositeRTSFormInput do
 
 
   def jm_getSelectedStickyItem(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_getSelectedStickyItem, [])})
-    end)
+    _ = this
+    JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_getSelectedStickyItem, [])
   end
 
 
   def jm_setSelectedStickyItem(this, p_selectedStickyItem) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedStickyItem, p_selectedStickyItem)
-        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_setSelectedStickyItem, [JR.lget(f, :selectedStickyItem)])
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :rtsFormInputArray), 0), :jm_setSelectedStickyItem, [p_selectedStickyItem])
     end)
   end
 end

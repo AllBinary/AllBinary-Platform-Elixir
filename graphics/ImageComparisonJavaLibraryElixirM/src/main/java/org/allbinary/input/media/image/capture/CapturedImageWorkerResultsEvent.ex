@@ -1,50 +1,83 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.media.image.capture
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.util.event.AllBinaryEventObject
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
--module('CapturedImageWorkerResultsEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CapturedImageWorkerResultsEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryEventObject', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, bufferedImage}, undefined),
-    ok.
+  def jparam_type(:jm_setBufferedImage), do: BufferedImage
+  def jparam_type(_), do: nil
 
 
-new(AnyType, Frame, BufferedImage) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AnyType, Frame, BufferedImage),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :frame, nil)
+    JR.put(this, :bufferedImage, nil)
+    nil
+  end
 
-'$init'(This, AnyType, Frame, BufferedImage) ->
-        'AllBinaryEventObject':'$init'(This, AnyType),
-        init_fields(This),
-        put({This, frame}, Frame),
-        (get({This, '$class'})):setBufferedImage(This, BufferedImage).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getBufferedImage(This) ->
-        get({This, bufferedImage}).
 
-setBufferedImage(This, BufferedImage) ->
-        put({This, bufferedImage}, BufferedImage).
+  def jnew(p_anyType, p_frame, p_bufferedImage) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_frame, p_bufferedImage)
+    this
+  end
 
-getFrame(This) ->
-        get({This, frame}).
+  def jinit(this, p_anyType, p_frame, p_bufferedImage) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AllBinaryEventObject.jinit(this, p_anyType)
+        CapturedImageWorkerResultsEvent.jinitfields(this)
+        JR.rput(this, :frame, p_frame)
+        __MODULE__.jm_setBufferedImage(this, p_bufferedImage)
+    end)
+  end
+
+
+  def jm_getBufferedImage(this) do
+    _ = this
+    JR.get(this, :bufferedImage)
+  end
+
+
+  def jm_setBufferedImage(this, p_bufferedImage) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :bufferedImage, p_bufferedImage)
+    end)
+  end
+
+
+  def jm_getFrame(this) do
+    _ = this
+    JR.get(this, :frame)
+  end
+end
+
 

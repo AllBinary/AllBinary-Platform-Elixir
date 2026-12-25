@@ -16,6 +16,7 @@
 defmodule PooledThread do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: J.Thread
   def jstatic_method?(_, _), do: false
 
@@ -36,11 +37,11 @@ defmodule PooledThread do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
         
-        JR.put(this, :INTERRUPT_EXCEPTION, "Exit InterruptedException")
+        JR.rput(this, :INTERRUPT_EXCEPTION, "Exit InterruptedException")
     nil
   end
 
@@ -58,7 +59,7 @@ defmodule PooledThread do
         J.Thread.jinit(this, JR.call(p_threadPool, :jm_createName, []))
         PooledThread.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :threadPool, p_threadPool)
+        JR.rput(this, :threadPool, p_threadPool)
     end)
   end
 
@@ -76,11 +77,16 @@ defmodule PooledThread do
                 JR.put(JR.get(this, :threadPool), :runningTask, true)
                 JR.call(JR.get(this, :threadPool), :jm_startTask, [JR.lget(f, :task2)])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :ex, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "InterruptedException", J.InterruptedException) ->
+                            JR.lset(f, :ex, jexception)
                 JR.lset(f, :logUtil, LogUtil.jm_getInstance())
                 JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(this, :INTERRUPT_EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN)])
                 throw(:jbreak)
+                        true -> throw({:jexception, jexception})
+                    end
             end
             if (JR.lget(f, :task2) == JR.get(JR.get(this, :threadObjectUtil), :NULL_PRIORITY_RUNNABLE)) do
                 throw(:jbreak)
@@ -90,10 +96,15 @@ defmodule PooledThread do
                 JR.call(JR.get(this, :threadPool), :jm_completedTask, [JR.lget(f, :task2)])
                 JR.put(JR.get(this, :threadPool), :runningTask, false)
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.lset(f, :logUtil, LogUtil.jm_getInstance())
                 JR.call(JR.lget(f, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :task2)])]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end)
         JR.call(JR.get(this, :threadPool), :jm_threadStopped, [])

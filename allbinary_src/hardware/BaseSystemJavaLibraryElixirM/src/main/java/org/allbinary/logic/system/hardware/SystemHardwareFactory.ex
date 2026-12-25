@@ -16,6 +16,7 @@
 defmodule SystemHardwareFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(:jm_static_toString, 0), do: true
@@ -24,8 +25,18 @@ defmodule SystemHardwareFactory do
   def jparam_type(:jm_getInstance), do: GenericOperatingSystem
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHardwareFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(SystemHardwareFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,14 +50,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHar
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :hardwareInterface, NoHardware.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :hardwareInterface, NoHardware.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     SystemHardwareFactory.jstatic_instance()
   end
 
@@ -75,13 +87,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHar
       _ = f
         try do
             if (JR.get(this, :hardwareInterface) == NoHardware.jm_getInstance()) do
-                JR.put(this, :hardwareInterface, JR.call(HardwareFactory.jm_getInstance(), :jm_getInstance, [p_operatingSystemInterface]))
+                JR.rput(this, :hardwareInterface, JR.call(HardwareFactory.jm_getInstance(), :jm_getInstance, [p_operatingSystemInterface]))
             end
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Found Hardware", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
         throw({:jreturn, JR.get(this, :hardwareInterface)})
     end)
@@ -90,6 +107,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SystemHar
 
   def jm_static_toString() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_systemHardwareFactory = SystemHardwareFactory.jm_getInstance()
         l_osBuffer = StringMaker.jnew()

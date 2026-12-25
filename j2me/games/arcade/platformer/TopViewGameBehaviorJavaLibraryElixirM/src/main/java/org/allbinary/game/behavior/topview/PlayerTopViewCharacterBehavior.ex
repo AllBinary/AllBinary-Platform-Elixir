@@ -16,6 +16,7 @@
 defmodule PlayerTopViewCharacterBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: TopViewCharacterBehavior
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule PlayerTopViewCharacterBehavior do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -51,15 +52,8 @@ defmodule PlayerTopViewCharacterBehavior do
   def jm_terrainEvent(this, p_layer, p_direction, p_x, p_y, p_geographicMapInterfaceArray, p_geographicMapCellPosition) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :direction, p_direction)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        JR.call(TrackingEventHandler.jm_getInstance(), :jm_fireEvent, [JR.call(TrackingEventCircularStaticPool.jm_getInstance(), :jm_getNextInstance, [JR.lget(f, :layer)])])
+      _ = nil
+        JR.call(TrackingEventHandler.jm_getInstance(), :jm_fireEvent, [JR.call(TrackingEventCircularStaticPool.jm_getInstance(), :jm_getNextInstance, [p_layer])])
     end)
   end
 
@@ -69,14 +63,9 @@ defmodule PlayerTopViewCharacterBehavior do
   def jm_terrainMove(this, p_layer, p_geographicMapInterfaceArray, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.lset(f, :basicGeographicMapUtil, BasicGeographicMapUtil.jm_getInstance())
-        JR.call(JR.lget(f, :basicGeographicMapUtil), :jm_setPosition, [JR.lget(f, :geographicMapInterfaceArray), JR.lget(f, :x), JR.lget(f, :y)])
+      _ = nil
+        l_basicGeographicMapUtil = BasicGeographicMapUtil.jm_getInstance()
+        JR.call(l_basicGeographicMapUtil, :jm_setPosition, [p_geographicMapInterfaceArray, p_x, p_y])
     end)
   end
 
@@ -86,11 +75,7 @@ defmodule PlayerTopViewCharacterBehavior do
   def jm_moveIfOnScreen(this, p_layer, p_ax, p_ay) when is_integer(p_ax) and is_integer(p_ay) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layer, p_layer)
-      JR.lset(f, :ax, p_ax)
-      JR.lset(f, :ay, p_ay)
+      _ = nil
         nil
     end)
   end
@@ -99,15 +84,8 @@ defmodule PlayerTopViewCharacterBehavior do
 
 
   def jm_isTiledLayerMoveable(this, p_terrainTiledLayer, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :terrainTiledLayer, p_terrainTiledLayer)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        throw({:jreturn, ((((JR.add(JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []), JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) < JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])) || (JR.lget(f, :x) < 0))) && (((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []) > 0) || (JR.lget(f, :x) > 0))))})
-    end)
+    _ = this
+    ((((JR.int32(JR.call(p_terrainTiledLayer, :jm_getXP, []) + JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastWidth, [])) < JR.call(p_terrainTiledLayer, :jm_getWidth, [])) || (p_x < 0))) && (((JR.call(p_terrainTiledLayer, :jm_getXP, []) > 0) || (p_x > 0))))
   end
 
   def jm_isTiledLayerMoveable(this, a1, a2, a3), do: JR.scall(TopViewCharacterBehavior, :jm_isTiledLayerMoveable, [this, a1, a2, a3])

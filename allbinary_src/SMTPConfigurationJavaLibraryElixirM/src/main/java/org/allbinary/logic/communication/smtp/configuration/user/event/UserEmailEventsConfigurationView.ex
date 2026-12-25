@@ -1,82 +1,130 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.configuration.user.event
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
--module('UserEmailEventsConfigurationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule UserEmailEventsConfigurationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, userEmailEventsConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :userEmailEventsConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This, Node) ->
-    init_fields(This),
-        put({This, userEmailEventsConfigurationInterface}, 'UserEmailEventsConfiguration':new()),
-        ChildNodeList = (get({Node, '$class'})):getChildNodes(Node),
-        EmailEventConfigurationNodeVector = 'DomSearchHelper':getAllNodesNoThrow(get({'UserEmailEventConfigurationData', 'NAME'}), ChildNodeList),
-        Size = (get({EmailEventConfigurationNodeVector, '$class'})):size(EmailEventConfigurationNodeVector),
-        lists:foreach(fun(Index) ->
-            UserEmailConfigurationNode = (get({EmailEventConfigurationNodeVector, '$class'})):get(EmailEventConfigurationNodeVector, Index),
-            UserEmailEventConfigurationView = 'UserEmailEventConfigurationView':new(UserEmailConfigurationNode),
-            (get({get({This, userEmailEventsConfigurationInterface}), '$class'})):addUserEmailEventConfiguration(get({This, userEmailEventsConfigurationInterface}), (get({UserEmailEventConfigurationView, '$class'})):getUserEmailEventConfigurationInterface(UserEmailEventConfigurationView))
-        end, lists:seq(0, Size - 1))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
 
-getUserEmailEventsConfigurationInterface(This) ->
-        get({This, userEmailEventsConfigurationInterface}).
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        UserEmailConfigurationMapping = 'UserEmailEventsConfigurationMapping':new(get({This, userEmailEventsConfigurationInterface})),
-        Node = (get({Document, '$class'})):createElement(Document, get({'UserEmailEventsConfigurationData', 'NAME'})),
-        EmailEventHashMap = (fun(Target_N66780) -> (get({Target_N66780, '$class'})):getEventConfigurationHashMap(Target_N66780) end)((get({This, '$class'})):getUserEmailEventsConfigurationInterface(This)),
-        Set = (get({EmailEventHashMap, '$class'})):keySet(EmailEventHashMap),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Email Events Specified in file: ", (get({Set, '$class'})):size(Set)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        EventNameArray = (get({Set, '$class'})):toArray(Set),
-        Size = array:size(EventNameArray),
-        lists:foreach(fun(Index) ->
-            EventName = array:get(Index, EventNameArray),
-            UserEmailEventsConfigurationInterface = (get({EmailEventHashMap, '$class'})):get(EmailEventHashMap, EventName),
-            UserEmailEventConfigurationView = 'UserEmailEventConfigurationView':new(UserEmailEventsConfigurationInterface),
-            (get({Node, '$class'})):appendChild(Node, (get({UserEmailEventConfigurationView, '$class'})):toXmlNode(UserEmailEventConfigurationView, Document))
-        end, lists:seq(0, Size - 1)),
-        Node.
+  def jinit(this, p_node) do
+    cond do
+      JR.instance_of(p_node, Node) -> jctor_N71071(this, p_node)
+      true -> jctor_N71559(this, p_node)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N71071, [Node]}, {:jctor_N71559, [UserEmailEventsConfigurationInterface]}]
+
+
+  def jctor_N71071(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userEmailEventsConfigurationInterface, UserEmailEventsConfiguration.jnew())
+        l_childNodeList = JR.call(p_node, :jm_getChildNodes, [])
+        l_emailEventConfigurationNodeVector = DomSearchHelper.jm_getAllNodesNoThrow(UserEmailEventConfigurationData.jstatic_NAME(), l_childNodeList)
+        l_size = JR.call(l_emailEventConfigurationNodeVector, :jm_size, [])
+        (jloop_n71282 = fn jloop_n71282, l_index ->
+          if (l_index < l_size) do
+            l_userEmailConfigurationNode = JR.call(l_emailEventConfigurationNodeVector, :jm_get, [l_index])
+            l_userEmailEventConfigurationView = UserEmailEventConfigurationView.jnew(l_userEmailConfigurationNode)
+            JR.call(JR.get(this, :userEmailEventsConfigurationInterface), :jm_addUserEmailEventConfiguration, [JR.call(l_userEmailEventConfigurationView, :jm_getUserEmailEventConfigurationInterface, [])])
+            jloop_n71282.(jloop_n71282, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71282.(jloop_n71282, 0))
+    end)
+  end
+
+  def jctor_N71559(this, p_userEmailEventsConfigurationInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userEmailEventsConfigurationInterface, p_userEmailEventsConfigurationInterface)
+    end)
+  end
+
+
+
+  def jm_getUserEmailEventsConfigurationInterface(this) do
+    _ = this
+    JR.get(this, :userEmailEventsConfigurationInterface)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_userEmailConfigurationMapping = UserEmailEventsConfigurationMapping.jnew(JR.get(this, :userEmailEventsConfigurationInterface))
+        l_node = JR.call(p_document, :jm_createElement, [UserEmailEventsConfigurationData.jstatic_NAME()])
+        l_emailEventHashMap = JR.call(JR.call(this, :jm_getUserEmailEventsConfigurationInterface, []), :jm_getEventConfigurationHashMap, [])
+        l_set = JR.call(l_emailEventHashMap, :jm_keySet, [])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Email Events Specified in file: " <> JR.str(JR.call(l_set, :jm_size, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        l_eventNameArray = JR.call(l_set, :jm_toArray, [])
+        l_size = JR.alength(l_eventNameArray)
+        (jloop_n72126 = fn jloop_n72126, l_index ->
+          if (l_index < l_size) do
+            l_eventName = JR.aget(l_eventNameArray, l_index)
+            l_userEmailEventsConfigurationInterface = JR.call(l_emailEventHashMap, :jm_get, [l_eventName])
+            l_userEmailEventConfigurationView = UserEmailEventConfigurationView.jnew(l_userEmailEventsConfigurationInterface)
+            JR.call(l_node, :jm_appendChild, [JR.call(l_userEmailEventConfigurationView, :jm_toXmlNode, [p_document])])
+            jloop_n72126.(jloop_n72126, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72126.(jloop_n72126, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

@@ -1,87 +1,113 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.business.context.modules.storefront.customizer.bodies.generic.title
-% import org.allbinary.business.page.PageData
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.StoreTransformer
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.template.customizer.bodies.title.TitleBodyValidation
-% import org.allbinary.logic.visual.transform.template.util.TransformTemplateCustomizerUtil
-% import org.apache.commons.lang3.StringEscapeUtils
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.bodies.generic.title
 
--module('TitleBodyCustomizerView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements DomNodeInterface
+defmodule TitleBodyCustomizerView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "None"),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, titleBody}, undefined),
-    ok.
+def jstatic_NAME(), do: "None"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :titleBody, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        TitleBodyCustomizerView.jinitfields(this)
+    end)
+  end
 
-% throws Exception
-addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, get({This, titleBody})),
-        (get({This, '$class'})):addDomNodeInterface(This, This).
 
-% throws Exception
-toXmlNode(This, Document) ->
-        put({local, pageName}, (fun(Target_N66445) -> (get({Target_N66445, '$class'})):getPageNameHack(Target_N66445, (fun(Target_N66470) -> (get({Target_N66470, '$class'})):getName(Target_N66470) end)((get({This, '$class'})):getTransformInfoInterface(This)), (fun(Target_N66489) -> (get({Target_N66489, '$class'})):getStoreName(Target_N66489) end)((get({This, '$class'})):getWeblisketSession(This))) end)('TransformTemplateCustomizerUtil':getInstance())),
-        case (fun(Target_N66529) -> (get({Target_N66529, '$class'})):isEmpty(Target_N66529, get({local, pageName})) end)('StringValidationUtil':getInstance()) of
-            true ->
-            put({local, pageName}, get({'TitleBodyCustomizerView', 'NAME'}));
-            false -> ok
-        end,
-        'ModDomHelper':createNameValueNodes(Document, get({'PageData':getInstance(), 'NAME'}), get({local, pageName})).
+  def jm_addDomNodeInterfaces(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_addDomNodeInterface, [JR.get(this, :titleBody)])
+        JR.call(this, :jm_addDomNodeInterface, [this])
+    end)
+  end
 
-% throws Exception
-view(This) ->
-        try
-            Success = 'XmlDocumentHelper':toString((get({This, '$class'})):getDoc(This)),
-            Result = (fun(Target_N66805) -> (get({Target_N66805, '$class'})):translate(Target_N66805, Success) end)('StoreTransformer':new(get({This, abeClientInformation}), (get({This, '$class'})):getTransformInfoInterface(This))),
-            'StringEscapeUtils':unescapeHtml3(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :pageName, JR.call(TransformTemplateCustomizerUtil.jm_getInstance(), :jm_getPageNameHack, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getName, []), JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getStoreName, [])]))
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.lget(f, :pageName)]) do
+            JR.lset(f, :pageName, TitleBodyCustomizerView.jstatic_NAME())
+        end
+        throw({:jreturn, ModDomHelper.jm_createNameValueNodes(p_document, JR.get(PageData.jm_getInstance(), :NAME), JR.lget(f, :pageName))})
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = XmlDocumentHelper.jm_toString(JR.call(this, :jm_getDoc, []))
+            l_result = JR.call(StoreTransformer.jnew(JR.get(this, :abeClientInformation), JR.call(this, :jm_getTransformInfoInterface, [])), :jm_translate, [l_success])
+            throw({:jreturn, StringEscapeUtils.jm_unescapeHtml3(l_result)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

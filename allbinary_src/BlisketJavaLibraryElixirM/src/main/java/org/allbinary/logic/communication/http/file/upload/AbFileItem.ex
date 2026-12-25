@@ -1,128 +1,241 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.file.upload
-% import java.io.File
-% import java.io.IOException
-% import java.io.InputStream
-% import java.io.OutputStream
-% import java.io.UnsupportedEncodingException
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
-% import org.apache.commons.fileupload.FileItem
-% import org.apache.commons.fileupload.FileItemHeaders
-% import org.apache.commons.fileupload.FileItemUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
--module('AbFileItem').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements FileItem
+defmodule AbFileItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, name}, undefined),
-    put({This, fieldName}, undefined),
-    put({This, byteArray}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [FileItem]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getString), do: String
+  def jparam_type(:jm_setFieldName), do: String
+  def jparam_type(:jm_setHeaders), do: FileItemHeaders
+  def jparam_type(_), do: nil
 
 
-new(Name, FieldName, ByteArray) when (is_list(Name) orelse Name =:= undefined), (is_list(FieldName) orelse FieldName =:= undefined), (is_tuple(ByteArray) orelse ByteArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, FieldName, ByteArray),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :fieldName, nil)
+    JR.put(this, :byteArray, nil)
+    nil
+  end
 
-'$init'(This, Name, FieldName, ByteArray) when (is_list(Name) orelse Name =:= undefined), (is_list(FieldName) orelse FieldName =:= undefined), (is_tuple(ByteArray) orelse ByteArray =:= undefined) ->
-    init_fields(This),
-        put({This, name}, Name),
-        put({This, fieldName}, FieldName),
-        put({This, byteArray}, ByteArray).
-
-% throws IOException
-getInputStream(This) ->
-        erlang:error({'IOException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
-
-getContentType(This) ->
-        undefined.
-
-getName(This) ->
-        get({This, name}).
-
-isInMemory(This) ->
-        true.
-
-getSize(This) ->
-        array:size(get({This, byteArray})).
-
-get(This) ->
-        get({This, byteArray}).
-
-% throws UnsupportedEncodingException
-getString(This, Encoding) when (is_list(Encoding) orelse Encoding =:= undefined) ->
-        allbinary_java:to_string(get({This, byteArray}), Encoding).
-
-getString(This) ->
-        try
-            (fun(Target_N66761) -> (get({Target_N66761, '$class'})):getString(Target_N66761, get({This, byteArray})) end)('FileItemUtil':getInstance())
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getString", E);
-                false -> ok
-            end,
-            get({'StringUtil':getInstance(), 'EMPTY_STRING'})
-        end.
-
-% throws Exception
-write(This, File) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})})
-% unreachable Java overload write(AbFile file) has the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
 
-delete(This) ->
-        'ForcedLogUtil':log(get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}), "delete()").
+  def jnew(p_name, p_fieldName, p_byteArray) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_fieldName) or is_nil(p_fieldName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_fieldName, p_byteArray)
+    this
+  end
 
-getFieldName(This) ->
-        get({This, fieldName}).
+  def jinit(this, p_name, p_fieldName, p_byteArray) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_fieldName) or is_nil(p_fieldName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :fieldName, p_fieldName)
+        JR.rput(this, :byteArray, p_byteArray)
+    end)
+  end
 
-setFieldName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({This, fieldName}, Name).
 
-isFormField(This) ->
-        try
-        case (fun(Target_N67506) -> (get({Target_N67506, '$class'})):isEmpty(Target_N67506, get({This, fieldName})) end)('StringValidationUtil':getInstance()) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+  def jm_getInputStream(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("IOException", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+
+  def jm_getContentType(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_isInMemory(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_getSize(this) do
+    _ = this
+    JR.alength(JR.get(this, :byteArray))
+  end
+
+
+  def jm_get(this) do
+    _ = this
+    JR.get(this, :byteArray)
+  end
+
+
+  def jm_getString(this, p_encoding) when (is_binary(p_encoding) or is_nil(p_encoding)) do
+    _ = this
+    JR.from_chars(JR.get(this, :byteArray), p_encoding)
+  end
+
+
+  def jm_getString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, JR.call(FileItemUtil.jm_getInstance(), :jm_getString, [JR.get(this, :byteArray)])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getString", JR.lget(f, :e)])
+            end
+            throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-setFormField(This, State) when is_boolean(State) ->
-        ok.
 
-% throws IOException
-getOutputStream(This) ->
-        erlang:error({'IOException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+  def jm_write(this, p_file) do
+    cond do
+      JR.instance_of(p_file, J.File) -> jm_write__LFile_2(this, p_file)
+      true -> jm_write__LAbFile_2(this, p_file)
+    end
+  end
 
-getHeaders(This) ->
-        erlang:error({'RuntimeException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+  # Java overload write(AbFile file) has the guards of an earlier clause: that clause picks it by the argument classes
 
-setHeaders(This, Fih) ->
-        erlang:error({'RuntimeException', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
+  def jm_write__LFile_2(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+  def jm_write__LAbFile_2(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+
+
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        ForcedLogUtil.jm_log(JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED), "delete()")
+    end)
+  end
+
+
+  def jm_getFieldName(this) do
+    _ = this
+    JR.get(this, :fieldName)
+  end
+
+
+  def jm_setFieldName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :fieldName, p_name)
+    end)
+  end
+
+
+  def jm_isFormField(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :fieldName)]) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
+        end
+    end)
+  end
+
+
+  def jm_setFormField(this, p_state) when is_boolean(p_state) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_getOutputStream(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("IOException", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+
+  def jm_getHeaders(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+
+  def jm_setHeaders(this, p_fih) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
+end
+
 

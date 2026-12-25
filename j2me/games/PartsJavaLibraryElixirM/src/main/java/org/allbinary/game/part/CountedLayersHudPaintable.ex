@@ -16,6 +16,7 @@
 defmodule CountedLayersHudPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PaintableInterface, UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -45,13 +46,13 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
         
         
         
         
         
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         
     nil
   end
@@ -69,7 +70,7 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :partInterfaceArray, p_partInterfaceArray)
+        JR.rput(this, :partInterfaceArray, p_partInterfaceArray)
         JR.put(this, :startIndex, p_startIndex)
         JR.put(this, :countedTotalStringColor, p_countedTotalStringColor)
         JR.put(this, :countedPartsBorder, p_countedPartsBorder)
@@ -91,7 +92,7 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
             l_XXString = "XX"
             CountedLayersHudPaintable.jstatic_set_XXStringWidth(JR.call(l_font, :jm_stringWidth, [l_XXString]))
         end
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -111,7 +112,7 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
         JR.lset(f, :pickedUpLayerInterfaceFactoryInterface, nil)
         JR.lset(f, :layerInterface, nil)
         JR.lset(f, :charArray, nil)
-        (jloop_n67212 = fn jloop_n67212, l_index ->
+        (jloop_n72330 = fn jloop_n72330, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :countedLayerInterfaceFactory, JR.aget(JR.get(this, :partInterfaceArray), l_index))
             if (JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_getTotal, []) > 0) do
@@ -123,13 +124,13 @@ def jstatic_XXStringWidth(), do: JR.static_get(__MODULE__, :XXStringWidth, fn ->
                 JR.call(p_graphics, :jm_setColor, [JR.get(this, :countedTotalStringColor)])
                 JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_paint, [p_graphics])
                 JR.lset(f, :charArray, JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_getTotalString, []))
-                JR.call(p_graphics, :jm_drawChars, [JR.lget(f, :charArray), 0, JR.alength(JR.lget(f, :charArray)), (l_widthEdge - JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_getXOffset, [])), JR.lget(f, :y), 0])
-                JR.lpostinc(f, :count, 1)
+                JR.call(p_graphics, :jm_drawChars, [JR.lget(f, :charArray), 0, JR.alength(JR.lget(f, :charArray)), JR.int32(l_widthEdge - JR.call(JR.lget(f, :countedLayerInterfaceFactory), :jm_getXOffset, [])), JR.lget(f, :y), 0])
+                JR.lpostinc(f, :count, 1, :int32)
             end
-            jloop_n67212.(jloop_n67212, JR.int32(l_index + 1))
+            jloop_n72330.(jloop_n72330, JR.int32(l_index + 1))
           end
         end
-        jloop_n67212.(jloop_n67212, JR.get(this, :startIndex)))
+        jloop_n72330.(jloop_n72330, JR.get(this, :startIndex)))
         if (JR.lget(f, :count) > 0) do
             JR.call(p_graphics, :jm_setColor, [JR.get(this, :countedPartsBorder)])
             JR.call(p_graphics, :jm_drawRect, [JR.int32(l_lastWidth - (JR.int32(CountedLayersHudPaintable.jstatic_XXStringWidth() + JR.get(this, :dropSize)))), 40, JR.int32(CountedLayersHudPaintable.jstatic_XXStringWidth() + JR.get(this, :dropSize)), JR.int32((JR.int32(JR.lget(f, :count) * JR.get(this, :height))) + 3)])

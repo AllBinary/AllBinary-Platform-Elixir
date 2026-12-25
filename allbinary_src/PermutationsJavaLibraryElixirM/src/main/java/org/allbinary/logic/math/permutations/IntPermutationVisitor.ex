@@ -2,16 +2,29 @@
 # package org.allbinary.logic.math.permutations
 
 defmodule IntPermutationVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: Visitor
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :data, nil)
+    JR.put(this, :stringBuilder, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :data, nil)
-    JR.put(this, :stringBuilder, nil)
         
-        JR.put(this, :stringBuilder, StringMaker.jnew())
+        JR.rput(this, :stringBuilder, StringMaker.jnew())
     nil
   end
 
@@ -26,10 +39,9 @@ defmodule IntPermutationVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :data, p_data)
       Visitor.jinit(this)
       jinitfields(this)
-        JR.put(this, :data, JR.lget(f, :data))
+        JR.rput(this, :data, p_data)
     end)
   end
 
@@ -37,9 +49,7 @@ defmodule IntPermutationVisitor do
   def jm_visit(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
+      _ = nil
         JR.call(JR.get(this, :stringBuilder), :jm_delete, [0, JR.call(JR.get(this, :stringBuilder), :jm_length, [])])
         JR.call(this, :jm_print, [JR.get(this, :data), JR.get(this, :stringBuilder)])
         throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
@@ -50,11 +60,9 @@ defmodule IntPermutationVisitor do
   def jm_print(this, p_data) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :data, p_data)
-        JR.lset(f, :stringBuilder, StringMaker.jnew())
-        JR.call(this, :jm_print, [JR.lget(f, :data), JR.lget(f, :stringBuilder)])
+      _ = nil
+        l_stringBuilder = StringMaker.jnew()
+        JR.call(this, :jm_print, [p_data, l_stringBuilder])
     end)
   end
 
@@ -62,18 +70,18 @@ defmodule IntPermutationVisitor do
   def jm_print(this, p_data, p_stringBuilder) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :data, p_data)
-      JR.lset(f, :stringBuilder, p_stringBuilder)
-        JR.lset(f, :commonSeps, CommonSeps.jm_getInstance())
-        JR.lset(f, :size, JR.alength(JR.lget(f, :data)))
-        JR.lset(f, :i, 0)
-        JR.jfor(fn -> (JR.lget(f, :i) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :i, 1) end, fn ->
-            JR.call(JR.lget(f, :stringBuilder), :jm_appendint, [JR.aget(JR.lget(f, :data), JR.lget(f, :i))])
-            JR.call(JR.lget(f, :stringBuilder), :jm_append, [JR.get(JR.lget(f, :commonSeps), :SPACE)])
-        end)
-        IO.puts(JR.str(JR.call(JR.lget(f, :stringBuilder), :jm_toString, [])))
+      _ = nil
+        l_commonSeps = CommonSeps.jm_getInstance()
+        l_size = JR.alength(p_data)
+        (jloop_n67435 = fn jloop_n67435, l_i ->
+          if (l_i < l_size) do
+            JR.call(p_stringBuilder, :jm_appendint, [JR.aget(p_data, l_i)])
+            JR.call(p_stringBuilder, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+            jloop_n67435.(jloop_n67435, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n67435.(jloop_n67435, 0))
+        IO.puts(JR.str(JR.call(p_stringBuilder, :jm_toString, [])))
     end)
   end
 end

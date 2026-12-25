@@ -16,15 +16,26 @@
 defmodule GameInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameInfo.jnew(JR.get(GameTypeFactory.jm_getInstance(), :NONE), GameMode.jstatic_NONE(), JR.get(PlayerTypesFactory.jm_getInstance(), :PLAYER_TYPE_ONE), -1, -1) end)
+def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> nil end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
-def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVEL" end)
+def jstatic_LEVEL_NAME(), do: "LEVEL"
   def jstatic_set_LEVEL_NAME(value), do: JR.static_put(__MODULE__, :LEVEL_NAME, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NONE, fn -> jstatic_set_NONE(GameInfo.jnew(JR.get(GameTypeFactory.jm_getInstance(), :NONE), GameMode.jstatic_NONE(), JR.get(PlayerTypesFactory.jm_getInstance(), :PLAYER_TYPE_ONE), -1, -1)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -45,16 +56,16 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :gameInfoData, GameInfoData.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :gameInfoData, GameInfoData.jm_getInstance())
         
         
         
         
         
-        JR.put(this, :NEW_LEVEL, "New Level: ")
-        JR.put(this, :SET_CURRENT_LEVEL, "setCurrentLevel")
-        JR.put(this, :NEXT_GAME_LEVEL, "nextGameLevel")
+        JR.rput(this, :NEW_LEVEL, "New Level: ")
+        JR.rput(this, :SET_CURRENT_LEVEL, "setCurrentLevel")
+        JR.rput(this, :NEXT_GAME_LEVEL, "nextGameLevel")
     nil
   end
 
@@ -71,11 +82,11 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :gameType, p_gameType)
-        JR.put(this, :gameMode, p_gameMode)
+        JR.rput(this, :gameType, p_gameType)
+        JR.rput(this, :gameMode, p_gameMode)
         JR.call(this, :jm_setHighestLevel, [p_highestLevel])
         JR.put(this, :currentLevel, p_currentLevel)
-        JR.put(this, :playerType, p_playerType)
+        JR.rput(this, :playerType, p_playerType)
     end)
   end
 
@@ -134,7 +145,7 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
       _ = this
       _ = nil
         if (JR.call(this, :jm_getCurrentLevel, []) < JR.call(this, :jm_getHighestLevel, [])) do
-            JR.postinc(this, :currentLevel, 1)
+            JR.postinc(this, :currentLevel, 1, :int32)
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :NEXT)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.get(this, :NEW_LEVEL)]), :jm_appendint, [JR.call(this, :jm_getCurrentLevel, [])]), :jm_toString, []), this, JR.get(this, :NEXT_GAME_LEVEL)])
     end)
@@ -146,7 +157,7 @@ def jstatic_LEVEL_NAME(), do: JR.static_get(__MODULE__, :LEVEL_NAME, fn -> "LEVE
       _ = this
       _ = nil
         if (JR.call(this, :jm_getCurrentLevel, []) > 1) do
-            JR.postinc(this, :currentLevel, -1)
+            JR.postinc(this, :currentLevel, -1, :int32)
         end
     end)
   end

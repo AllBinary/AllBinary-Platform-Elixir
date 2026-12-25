@@ -16,6 +16,7 @@
 defmodule CurrentDisplayableFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -27,8 +28,18 @@ defmodule CurrentDisplayableFactory do
   def jparam_type(:jm_setUsedRunnable), do: GameRunnable
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDisplayableFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(CurrentDisplayableFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -53,25 +64,26 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
-        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
-        JR.put(this, :SET_DISPLAYABLE, "setDisplayable")
-        JR.put(this, :SET_RUNNABLE, "setRunnable")
-        JR.put(this, :CLEAR_RUNNABLE, "clearRunnable")
-        JR.put(this, :SET_USED_RUNNABLE, "setUsedRunnable")
-        JR.put(this, :RUNNABLE, "Runnable: ")
-        JR.put(this, :RUNNABLE_WAS_ALREADY_IN_USE, "Runnable was already in use: ")
-        JR.put(this, :DEFAULT_CHILD_NAME_LIST, BasicArrayListD.jnew())
-        JR.put(this, :displayable, NullDisplayable.jm_getInstance())
-        JR.put(this, :openGlReadydisplayable, NullDisplayable.jm_getInstance())
-        JR.put(this, :runnable, NullWaitGameRunnable.jm_getInstance())
-        JR.put(this, :usedRunnable, NullWaitGameRunnable.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :canvasStrings, CanvasStrings.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :SET_DISPLAYABLE, "setDisplayable")
+        JR.rput(this, :SET_RUNNABLE, "setRunnable")
+        JR.rput(this, :CLEAR_RUNNABLE, "clearRunnable")
+        JR.rput(this, :SET_USED_RUNNABLE, "setUsedRunnable")
+        JR.rput(this, :RUNNABLE, "Runnable: ")
+        JR.rput(this, :RUNNABLE_WAS_ALREADY_IN_USE, "Runnable was already in use: ")
+        JR.rput(this, :DEFAULT_CHILD_NAME_LIST, BasicArrayListD.jnew())
+        JR.rput(this, :displayable, NullDisplayable.jm_getInstance())
+        JR.rput(this, :openGlReadydisplayable, NullDisplayable.jm_getInstance())
+        JR.rput(this, :runnable, NullWaitGameRunnable.jm_getInstance())
+        JR.rput(this, :usedRunnable, NullWaitGameRunnable.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     CurrentDisplayableFactory.jstatic_instance()
   end
 
@@ -116,7 +128,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :displayable, p_displayable)
+        JR.rput(this, :displayable, p_displayable)
         JR.call(this, :jm_setOpenGlReadydisplayable, [p_displayable])
     end)
   end
@@ -126,7 +138,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :openGlReadydisplayable, p_openGlReadydisplayable)
+        JR.rput(this, :openGlReadydisplayable, p_openGlReadydisplayable)
         __MODULE__.jm_update(this)
     end)
   end
@@ -143,7 +155,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
       _ = this
       _ = nil
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_runnable])]), :jm_toString, []), this, JR.get(this, :SET_RUNNABLE))
-        JR.put(this, :runnable, p_runnable)
+        JR.rput(this, :runnable, p_runnable)
         if (JR.get(this, :usedRunnable) != JR.get(this, :runnable)) do
             __MODULE__.jm_update(this)
         else
@@ -211,7 +223,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CurrentDi
       _ = this
       _ = nil
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :RUNNABLE)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [JR.get(this, :runnable)])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON_SEP)]), :jm_append, [JR.call(JR.get(this, :stringUtil), :jm_toString, [p_usedRunnable])]), :jm_toString, []), this, JR.get(this, :SET_USED_RUNNABLE))
-        JR.put(this, :usedRunnable, p_usedRunnable)
+        JR.rput(this, :usedRunnable, p_usedRunnable)
     end)
   end
 end

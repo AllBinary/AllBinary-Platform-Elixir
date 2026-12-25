@@ -16,6 +16,7 @@
 defmodule ImageArrayAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -35,9 +36,9 @@ defmodule ImageArrayAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
+        JR.rput(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
         
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL())
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL())
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
   end
@@ -140,9 +141,9 @@ defmodule ImageArrayAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :imageArray, p_imageArray)
+        JR.rput(this, :imageArray, p_imageArray)
         JR.put(this, :totalFrames, JR.alength(p_imageArray))
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
     end)
   end
 

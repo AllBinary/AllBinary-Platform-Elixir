@@ -16,6 +16,7 @@
 defmodule RTSPlayerLayerInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameNotificationHudCompositeInterface, BuildMenuCompositeInterface, PlayerGameInputCompositeInterface, DestroyedEventListenerInterface, TickableInterface, PathFindingLayerInterface]
   def jstatic_method?(_, _), do: false
@@ -50,7 +51,6 @@ defmodule RTSPlayerLayerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :sound, p_sound)
       throw({:jexception, JR.exception("AbstractMethodError", "add")})
     end)
   end

@@ -16,6 +16,7 @@
 defmodule CustomTextAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: TextAnimation
   def jinterfaces(), do: [TextInterface]
   def jstatic_method?(_, _), do: false
@@ -39,10 +40,10 @@ defmodule CustomTextAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :fontDebugFactory, FontDebugFactory.jm_getInstance())
+        JR.rput(this, :fontDebugFactory, FontDebugFactory.jm_getInstance())
         
         
-        JR.put(this, :lastText, JR.get(StringUtil.jm_getInstance(), :INIT_STRING))
+        JR.rput(this, :lastText, JR.get(StringUtil.jm_getInstance(), :INIT_STRING))
         JR.put(this, :hasChanged, true)
         
     nil
@@ -62,7 +63,7 @@ defmodule CustomTextAnimation do
         TextAnimation.jinit(this, p_text, p_animationBehavior)
         CustomTextAnimation.jinitfields(this)
         JR.put(this, :fontSize, p_fontSize)
-        JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), p_fontSize))
+        JR.rput(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), p_fontSize))
     end)
   end
 
@@ -83,6 +84,8 @@ defmodule CustomTextAnimation do
 
 
   def jm_setScale(this, p_scaleX, p_scaleY) when is_number(p_scaleX) and is_number(p_scaleY) do
+    p_scaleX = JR.f32(p_scaleX)
+    p_scaleY = JR.f32(p_scaleY)
     JR.method(fn ->
       _ = this
       _ = nil
@@ -90,7 +93,7 @@ defmodule CustomTextAnimation do
             throw({:jexception, JR.exception("RuntimeException", "")})
         end
         JR.put(this, :hasChanged, true)
-        JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.int32(JR.d2i((((JR.get(this, :fontSize) * 1.0) * p_scaleX))))))
+        JR.rput(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.int32(JR.d2i(((JR.i2f(JR.get(this, :fontSize)) * p_scaleX))))))
     end)
   end
 
@@ -114,7 +117,7 @@ defmodule CustomTextAnimation do
       _ = nil
         if (JR.get(this, :lastText) != p_text) do
             JR.put(this, :hasChanged, true)
-            JR.put(this, :lastText, p_text)
+            JR.rput(this, :lastText, p_text)
             JR.scall(TextAnimation, :jm_setText, [this, p_text])
         end
     end)

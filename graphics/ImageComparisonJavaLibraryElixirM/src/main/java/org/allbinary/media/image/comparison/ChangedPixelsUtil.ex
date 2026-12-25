@@ -1,77 +1,116 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison
-% import java.awt.image.BufferedImage
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.util.cache.PoolInterface
-% import org.allbinary.media.image.cache.BufferedImageCacheable
-% import org.allbinary.media.image.cache.BufferedImageInfo
-% import org.allbinary.media.image.cache.BufferedImageInfoFactory
-% import org.allbinary.media.image.cache.BufferedImagePoolSingleton
-% import org.allbinary.media.image.comparison.pixel.PixelDelta
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
--module('ChangedPixelsUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ChangedPixelsUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'START_X'}, 0),
-    put({?MODULE, 'START_Y'}, 0),
-    put({?MODULE, 'OFFSET'}, 0),
-    put({?MODULE, 'SCAN_SIZE'}, 0),
-    put({?MODULE, 'CLEAR_INT_ARRAY'}, array:new((1800 * 1600), {default, 0})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_generateBufferedImageChacheables, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_START_X(), do: 0
+  def jstatic_set_START_X(value), do: JR.static_put(__MODULE__, :START_X, value)
+def jstatic_START_Y(), do: 0
+  def jstatic_set_START_Y(value), do: JR.static_put(__MODULE__, :START_Y, value)
+def jstatic_OFFSET(), do: 0
+  def jstatic_set_OFFSET(value), do: JR.static_put(__MODULE__, :OFFSET, value)
+def jstatic_SCAN_SIZE(), do: 0
+  def jstatic_set_SCAN_SIZE(value), do: JR.static_put(__MODULE__, :SCAN_SIZE, value)
+def jstatic_CLEAR_INT_ARRAY(), do: JR.static_get(__MODULE__, :CLEAR_INT_ARRAY, fn -> nil end)
+  def jstatic_set_CLEAR_INT_ARRAY(value), do: JR.static_put(__MODULE__, :CLEAR_INT_ARRAY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLEAR_INT_ARRAY, fn -> jstatic_set_CLEAR_INT_ARRAY(JR.anew(JR.int32(1800 * 1600), 0, "I")) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-generateBufferedImageChacheables(ImageComparisonInfo) ->
-        put({local, bufferedImageCacheables}, undefined),
-        OriginalBufferedImage = array:get(0, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo)),
-        put({local, bufferedImageCacheables}, array:new(2, {default, undefined})),
-        BufferedImageInfo = 'BufferedImageInfoFactory':getInstance(get({ImageComparisonInfo, imageWidth}), get({ImageComparisonInfo, imageHeight}), (get({OriginalBufferedImage, '$class'})):getType(OriginalBufferedImage)),
-        PoolInterface = 'BufferedImagePoolSingleton':getInstance(),
-        lists:foreach(fun(Index) ->
-            BufferedImageCacheable = (get({PoolInterface, '$class'})):remove(PoolInterface, BufferedImageInfo),
-            put({local, bufferedImageCacheables}, array:set(Index, BufferedImageCacheable, get({local, bufferedImageCacheables}))),
-            (fun(Target_N66501) -> (get({Target_N66501, '$class'})):setRGB(Target_N66501, get({'ChangedPixelsUtil', 'START_X'}), get({'ChangedPixelsUtil', 'START_Y'}), (get({BufferedImageInfo, '$class'})):getWidth(BufferedImageInfo), (get({BufferedImageInfo, '$class'})):getHeight(BufferedImageInfo), get({'ChangedPixelsUtil', 'CLEAR_INT_ARRAY'}), get({'ChangedPixelsUtil', 'OFFSET'}), get({'ChangedPixelsUtil', 'SCAN_SIZE'})) end)((fun(Target_N66508) -> (get({Target_N66508, '$class'})):getBufferedImage(Target_N66508) end)(array:get(Index, get({local, bufferedImageCacheables}))))
-        end, lists:seq(0, array:size(get({local, bufferedImageCacheables})) - 1)),
-        Vector = (get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            PixelDelta = (get({Vector, '$class'})):get(Vector, Index),
-            case ((get({PixelDelta, '$class'})):getColorDelta(PixelDelta) =:= undefined) of
-                true ->
-                io:format("~ts", [allbinary_java:to_string("ColorDelta")]),
-                erlang:halt(0);
-                false -> ok
-            end,
-            (fun(Target_N67001) -> (get({Target_N67001, '$class'})):setRGB(Target_N67001, (fun(Target_N67034) -> (get({Target_N67034, '$class'})):getX(Target_N67034) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67058) -> (get({Target_N67058, '$class'})):getY(Target_N67058) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67082) -> (get({Target_N67082, '$class'})):getRgb1(Target_N67082) end)((get({PixelDelta, '$class'})):getColorDelta(PixelDelta))) end)((fun(Target_N67008) -> (get({Target_N67008, '$class'})):getBufferedImage(Target_N67008) end)(array:get(0, get({local, bufferedImageCacheables})))),
-            (fun(Target_N67112) -> (get({Target_N67112, '$class'})):setRGB(Target_N67112, (fun(Target_N67145) -> (get({Target_N67145, '$class'})):getX(Target_N67145) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67169) -> (get({Target_N67169, '$class'})):getY(Target_N67169) end)((get({PixelDelta, '$class'})):getPoint(PixelDelta)), (fun(Target_N67193) -> (get({Target_N67193, '$class'})):getRgb2(Target_N67193) end)((get({PixelDelta, '$class'})):getColorDelta(PixelDelta))) end)((fun(Target_N67119) -> (get({Target_N67119, '$class'})):getBufferedImage(Target_N67119) end)(array:get(1, get({local, bufferedImageCacheables}))))
-        end, lists:seq(0, Size - 1)),
-        get({local, bufferedImageCacheables}).
+
+  def jm_generateBufferedImageChacheables(p_imageComparisonInfo) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :bufferedImageCacheables, nil)
+        l_originalBufferedImage = JR.aget(JR.call(p_imageComparisonInfo, :jm_getBufferedImages, []), 0)
+        JR.lset(f, :bufferedImageCacheables, JR.anew(2, nil))
+        l_bufferedImageInfo = BufferedImageInfoFactory.jm_getInstance(JR.get(p_imageComparisonInfo, :imageWidth), JR.get(p_imageComparisonInfo, :imageHeight), JR.call(l_originalBufferedImage, :jm_getType, []))
+        l_poolInterface = BufferedImagePoolSingleton.jm_getInstance()
+        (jloop_n68528 = fn jloop_n68528, l_index ->
+          if (l_index < JR.alength(JR.lget(f, :bufferedImageCacheables))) do
+            l_bufferedImageCacheable = JR.call(l_poolInterface, :jm_remove, [l_bufferedImageInfo])
+            JR.aset(JR.lget(f, :bufferedImageCacheables), l_index, l_bufferedImageCacheable)
+            JR.call(JR.call(JR.aget(JR.lget(f, :bufferedImageCacheables), l_index), :jm_getBufferedImage, []), :jm_setRGB, [ChangedPixelsUtil.jstatic_START_X(), ChangedPixelsUtil.jstatic_START_Y(), JR.call(l_bufferedImageInfo, :jm_getWidth, []), JR.call(l_bufferedImageInfo, :jm_getHeight, []), ChangedPixelsUtil.jstatic_CLEAR_INT_ARRAY(), ChangedPixelsUtil.jstatic_OFFSET(), ChangedPixelsUtil.jstatic_SCAN_SIZE()])
+            jloop_n68528.(jloop_n68528, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68528.(jloop_n68528, 0))
+        l_vector = JR.call(p_imageComparisonInfo, :jm_getNonMatchingPixelVector, [])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n68968 = fn jloop_n68968, l_index ->
+          if (l_index < l_size) do
+            l_pixelDelta = JR.call(l_vector, :jm_get, [l_index])
+            if (JR.call(l_pixelDelta, :jm_getColorDelta, []) == nil) do
+                IO.write(JR.str("ColorDelta"))
+                J.System.jm_exit(0)
+            end
+            JR.call(JR.call(JR.aget(JR.lget(f, :bufferedImageCacheables), 0), :jm_getBufferedImage, []), :jm_setRGB, [JR.call(JR.call(l_pixelDelta, :jm_getPoint, []), :jm_getX, []), JR.call(JR.call(l_pixelDelta, :jm_getPoint, []), :jm_getY, []), JR.call(JR.call(l_pixelDelta, :jm_getColorDelta, []), :jm_getRgb1, [])])
+            JR.call(JR.call(JR.aget(JR.lget(f, :bufferedImageCacheables), 1), :jm_getBufferedImage, []), :jm_setRGB, [JR.call(JR.call(l_pixelDelta, :jm_getPoint, []), :jm_getX, []), JR.call(JR.call(l_pixelDelta, :jm_getPoint, []), :jm_getY, []), JR.call(JR.call(l_pixelDelta, :jm_getColorDelta, []), :jm_getRgb2, [])])
+            jloop_n68968.(jloop_n68968, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68968.(jloop_n68968, 0))
+        throw({:jreturn, JR.lget(f, :bufferedImageCacheables)})
+    end)
+  end
+end
+
 

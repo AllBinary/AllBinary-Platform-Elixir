@@ -1,154 +1,219 @@
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio.music
-% import android.app.Activity
-% import android.content.Context
-% import android.content.Intent
-% import org.allbinary.android.AndroidServicesUtil
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.media.audio.NoSound
-% import org.allbinary.media.audio.Sound
-% import org.allbinary.string.CommonStateStrings
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.time.GameTickTimeDelayHelper
-% import org.allbinary.time.GameTickTimeDelayHelperFactory
-% import org.allbinary.time.TimeDelayHelper
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListUtil
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio.music
 
--module('MusicManager').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MusicManager do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, 'PLAY'}, "Play "),
-    put({This, 'FOR'}, " for: "),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, musicStrings}, 'MusicStrings':getInstance()),
-    put({This, commonStateStrings}, 'CommonStateStrings':getInstance()),
-    put({This, basicArrayListUtil}, 'BasicArrayListUtil':getInstance()),
-    put({This, resourceUtil}, 'ResourceUtil':getInstance()),
-    put({This, androidServicesUtil}, 'AndroidServicesUtil':getInstance()),
-    put({This, gameTickTimeDelayHelper}, 'GameTickTimeDelayHelperFactory':getInstance()),
-    put({This, timeDelayHelper}, 'TimeDelayHelper':new(0)),
-    put({This, timeDelayHelper2}, 'TimeDelayHelper':new(1200)),
-    put({This, songList}, undefined),
-    put({This, currentSongSound}, 'NoSound':getInstance()),
-    put({This, nextSongSound}, 'NoSound':getInstance()),
-    put({This, leftVolume}, 100),
-    put({This, rightVolume}, 100),
-    put({This, musicServiceClass}, undefined),
-    put({This, currentIntent}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_pause, 2), do: true
+  def jstatic_method?(:jm_resume, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(MusicServiceClass, SongList) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MusicServiceClass, SongList),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :PLAY, nil)
+    JR.put(this, :FOR, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :musicStrings, nil)
+    JR.put(this, :commonStateStrings, nil)
+    JR.put(this, :basicArrayListUtil, nil)
+    JR.put(this, :resourceUtil, nil)
+    JR.put(this, :androidServicesUtil, nil)
+    JR.put(this, :gameTickTimeDelayHelper, nil)
+    JR.put(this, :timeDelayHelper, nil)
+    JR.put(this, :timeDelayHelper2, nil)
+    JR.put(this, :songList, nil)
+    JR.put(this, :currentSongSound, nil)
+    JR.put(this, :nextSongSound, nil)
+    JR.put(this, :leftVolume, 0)
+    JR.put(this, :rightVolume, 0)
+    JR.put(this, :musicServiceClass, nil)
+    JR.put(this, :currentIntent, nil)
+    nil
+  end
 
-'$init'(This, MusicServiceClass, SongList) ->
-    init_fields(This),
-        'PreLogUtil':put((get({get({This, commonStateStrings}), 'CONTEXT'}) + (get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, musicServiceClass}, MusicServiceClass),
-        put({This, currentIntent}, 'Intent':new((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil})), MusicServiceClass)),
-        put({This, songList}, SongList).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :PLAY, "Play ")
+        JR.rput(this, :FOR, " for: ")
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :musicStrings, MusicStrings.jm_getInstance())
+        JR.rput(this, :commonStateStrings, CommonStateStrings.jm_getInstance())
+        JR.rput(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.rput(this, :resourceUtil, ResourceUtil.jm_getInstance())
+        JR.rput(this, :androidServicesUtil, AndroidServicesUtil.jm_getInstance())
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
+        JR.rput(this, :timeDelayHelper2, TimeDelayHelper.jnew(1200))
+        
+        JR.rput(this, :currentSongSound, NoSound.jm_getInstance())
+        JR.rput(this, :nextSongSound, NoSound.jm_getInstance())
+        JR.put(this, :leftVolume, 100)
+        JR.put(this, :rightVolume, 100)
+        
+        
+    nil
+  end
 
-nextSong(This, NextSongSound, LeftVolume, RightVolume) when is_integer(LeftVolume), is_integer(RightVolume) ->
-        put({local, nextSongSound}, NextSongSound),
-        case (get({local, nextSongSound}) =:= undefined) of
-            true ->
-            put({local, nextSongSound}, 'NoSound':getInstance());
-            false -> ok
-        end,
-        put({This, nextSongSound}, get({local, nextSongSound})),
-        put({This, leftVolume}, LeftVolume),
-        put({This, rightVolume}, RightVolume),
-        (get({This, '$class'})):reset(This).
 
-reset(This) ->
-        put({get({This, timeDelayHelper}), delay}, 0).
+  def jnew(p_musicServiceClass, p_songList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_musicServiceClass, p_songList)
+    this
+  end
 
-process(This) ->
-        try
-        case ((get({get({This, songList}), '$class'})):size(get({This, songList})) =:= 0) of
-            true ->
-            throw({'$return', ok});
-            false -> ok
-        end,
-        case (get({get({This, timeDelayHelper}), '$class'})):isTime(get({This, timeDelayHelper}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
-            true ->
-            (get({This, '$class'})):startNewSong(This),
-            throw({'$return', ok});
-            false -> ok
-        end,
-        case (get({get({This, timeDelayHelper2}), '$class'})):isTime(get({This, timeDelayHelper2}), get({get({This, gameTickTimeDelayHelper}), startTime})) of
-            true ->
-            case (get({get({This, androidServicesUtil}), '$class'})):isServiceRunning(get({This, androidServicesUtil}), (get({get({This, musicServiceClass}), '$class'})):getName(get({This, musicServiceClass}))) of
-                true ->
-                ok;
-                false ->
-                (get({This, '$class'})):startNewSong(This)
-            end;
-            false -> ok
+  def jinit(this, p_musicServiceClass, p_songList) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        PreLogUtil.jm_put(JR.str(JR.get(JR.get(this, :commonStateStrings), :CONTEXT)) <> JR.str(JR.call(JR.get(this, :resourceUtil), :jm_getContext, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR))
+        JR.rput(this, :musicServiceClass, p_musicServiceClass)
+        JR.rput(this, :currentIntent, Intent.jnew(JR.call(JR.get(this, :resourceUtil), :jm_getContext, []), p_musicServiceClass))
+        JR.rput(this, :songList, p_songList)
+    end)
+  end
+
+
+  def jm_nextSong(this, p_nextSongSound, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :nextSongSound, p_nextSongSound)
+        if (JR.lget(f, :nextSongSound) == nil) do
+            JR.lset(f, :nextSongSound, NoSound.jm_getInstance())
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.rput(this, :nextSongSound, JR.lget(f, :nextSongSound))
+        JR.put(this, :leftVolume, p_leftVolume)
+        JR.put(this, :rightVolume, p_rightVolume)
+        JR.call(this, :jm_reset, [])
+    end)
+  end
 
-show(This) ->
-        put({local, index}, (get({get({This, songList}), '$class'})):size(get({This, songList}))),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            Sound = (get({get({This, songList}), '$class'})):get(get({This, songList}), get({local, index})),
-            Duration = trunc((get({Sound, '$class'})):getDuration(Sound)),
-            'PreLogUtil':put((fun(Target_N67836) -> (get({Target_N67836, '$class'})):toString(Target_N67836) end)((fun(Target_N67843) -> (get({Target_N67843, '$class'})):appendlong(Target_N67843, Duration) end)((fun(Target_N67850) -> (get({Target_N67850, '$class'})):append(Target_N67850, get({This, 'FOR'})) end)((fun(Target_N67857) -> (get({Target_N67857, '$class'})):append(Target_N67857, (get({Sound, '$class'})):getResource(Sound)) end)((fun(Target_N67864) -> (get({Target_N67864, '$class'})):append(Target_N67864, get({This, 'PLAY'})) end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'PROCESS'})),
-            Loop();
-        false -> ok end end)().
 
-startNewSong(This) ->
-        try
-            (fun(Target_N68073) -> (get({Target_N68073, '$class'})):stopService(Target_N68073, get({This, currentIntent})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))),
-            case (get({This, nextSongSound}) =:= 'NoSound':getInstance()) of
-                true ->
-                put({This, currentSongSound}, (get({get({This, basicArrayListUtil}), '$class'})):getRandom(get({This, basicArrayListUtil}), get({This, songList})));
-                false ->
-                put({This, currentSongSound}, get({This, nextSongSound})),
-                put({This, nextSongSound}, 'NoSound':getInstance())
-            end,
-            Duration = trunc((get({get({This, currentSongSound}), '$class'})):getDuration(get({This, currentSongSound}))),
-            'PreLogUtil':put((fun(Target_N68378) -> (get({Target_N68378, '$class'})):toString(Target_N68378) end)((fun(Target_N68385) -> (get({Target_N68385, '$class'})):appendlong(Target_N68385, Duration) end)((fun(Target_N68392) -> (get({Target_N68392, '$class'})):append(Target_N68392, get({This, 'FOR'})) end)((fun(Target_N68399) -> (get({Target_N68399, '$class'})):append(Target_N68399, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound}))) end)((fun(Target_N68406) -> (get({Target_N68406, '$class'})):append(Target_N68406, get({This, 'PLAY'})) end)('StringMaker':new()))))), This, get({get({This, commonStrings}), 'PROCESS'})),
-            put({get({This, timeDelayHelper}), delay}, Duration),
-            (get({get({This, currentIntent}), '$class'})):putExtra(get({This, currentIntent}), get({get({This, musicStrings}), 'SONG_EXTRA'}), (fun(Target_N68606) -> (get({Target_N68606, '$class'})):intValue(Target_N68606) end)((get({get({This, resourceUtil}), '$class'})):getResourceId(get({This, resourceUtil}), (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound}))))),
-            (get({get({This, currentIntent}), '$class'})):putExtra(get({This, currentIntent}), get({get({This, musicStrings}), 'LEFT_VOLUME'}), get({This, leftVolume})),
-            (get({get({This, currentIntent}), '$class'})):putExtra(get({This, currentIntent}), get({get({This, musicStrings}), 'RIGHT_VOLUME'}), get({This, rightVolume})),
-            (fun(Target_N68773) -> (get({Target_N68773, '$class'})):startService(Target_N68773, get({This, currentIntent})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil})))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, resource}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            case (get({This, currentSongSound}) =/= undefined) of
-                true ->
-                put({local, resource}, (get({get({This, currentSongSound}), '$class'})):getResource(get({This, currentSongSound})));
-                false -> ok
-            end,
-            'PreLogUtil':putOE(lists:concat([get({get({This, commonStrings}), 'EXCEPTION_LABEL'}), get({local, resource})]), This, get({get({This, commonStrings}), 'PROCESS'}), E)
-        end.
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(JR.get(this, :timeDelayHelper), :delay, 0)
+    end)
+  end
 
-% throws Exception
-stop(This) ->
-        (fun(Target_N69083) -> (get({Target_N69083, '$class'})):stopService(Target_N69083, get({This, currentIntent})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))).
 
-pause(Activity, MusicServiceClass) ->
-        CommonStateStrings = 'CommonStateStrings':getInstance(),
-        MusicPauseIntent = 'Intent':new(Activity, MusicServiceClass),
-        (get({MusicPauseIntent, '$class'})):putExtra(MusicPauseIntent, get({CommonStateStrings, 'ON_START_COMMAND'}), 1),
-        (get({Activity, '$class'})):startService(Activity, MusicPauseIntent).
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(JR.get(this, :songList), :jm_size, []) == 0) do
+            throw({:jreturn, nil})
+        end
+        if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
+            JR.call(this, :jm_startNewSong, [])
+            throw({:jreturn, nil})
+        end
+        if JR.call(JR.get(this, :timeDelayHelper2), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
+            if JR.call(JR.get(this, :androidServicesUtil), :jm_isServiceRunning, [JR.call(JR.get(this, :musicServiceClass), :jm_getName, [])]) do
+                nil
+            else
+                JR.call(this, :jm_startNewSong, [])
+            end
+        end
+    end)
+  end
 
-resume(Activity, MusicServiceClass) ->
-        case (fun(Target_N69442) -> (get({Target_N69442, '$class'})):isServiceRunning(Target_N69442, (get({MusicServiceClass, '$class'})):getName(MusicServiceClass)) end)('AndroidServicesUtil':getInstance()) of
-            true ->
-            CommonStateStrings = 'CommonStateStrings':getInstance(),
-            MusicResumeIntent = 'Intent':new(Activity, MusicServiceClass),
-            (get({MusicResumeIntent, '$class'})):putExtra(MusicResumeIntent, get({CommonStateStrings, 'ON_START_COMMAND'}), 2),
-            (get({Activity, '$class'})):startService(Activity, MusicResumeIntent);
-            false -> ok
-        end.
+
+  def jm_show(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :index, JR.call(JR.get(this, :songList), :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            l_sound = JR.call(JR.get(this, :songList), :jm_get, [JR.lget(f, :index)])
+            l_duration = JR.call(l_sound, :jm_getDuration, [])
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :PLAY)]), :jm_append, [JR.call(l_sound, :jm_getResource, [])]), :jm_append, [JR.get(this, :FOR)]), :jm_appendlong, [l_duration]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS))
+        end)
+    end)
+  end
+
+
+  def jm_startNewSong(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.call(JR.get(this, :resourceUtil), :jm_getContext, []), :jm_stopService, [JR.get(this, :currentIntent)])
+            if (JR.get(this, :nextSongSound) == NoSound.jm_getInstance()) do
+                JR.rput(this, :currentSongSound, JR.call(JR.get(this, :basicArrayListUtil), :jm_getRandom, [JR.get(this, :songList)]))
+            else
+                JR.rput(this, :currentSongSound, JR.get(this, :nextSongSound))
+                JR.rput(this, :nextSongSound, NoSound.jm_getInstance())
+            end
+            l_duration = JR.call(JR.get(this, :currentSongSound), :jm_getDuration, [])
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :PLAY)]), :jm_append, [JR.call(JR.get(this, :currentSongSound), :jm_getResource, [])]), :jm_append, [JR.get(this, :FOR)]), :jm_appendlong, [l_duration]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS))
+            JR.put(JR.get(this, :timeDelayHelper), :delay, JR.int32(l_duration))
+            JR.call(JR.get(this, :currentIntent), :jm_putExtra, [JR.get(JR.get(this, :musicStrings), :SONG_EXTRA), JR.call(JR.call(JR.get(this, :resourceUtil), :jm_getResourceId, [JR.call(JR.get(this, :currentSongSound), :jm_getResource, [])]), :jm_intValue, [])])
+            JR.call(JR.get(this, :currentIntent), :jm_putExtra, [JR.get(JR.get(this, :musicStrings), :LEFT_VOLUME), JR.get(this, :leftVolume)])
+            JR.call(JR.get(this, :currentIntent), :jm_putExtra, [JR.get(JR.get(this, :musicStrings), :RIGHT_VOLUME), JR.get(this, :rightVolume)])
+            JR.call(JR.call(JR.get(this, :resourceUtil), :jm_getContext, []), :jm_startService, [JR.get(this, :currentIntent)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.lset(f, :resource, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            if (JR.get(this, :currentSongSound) != nil) do
+                JR.lset(f, :resource, JR.call(JR.get(this, :currentSongSound), :jm_getResource, []))
+            end
+            PreLogUtil.jm_putOE(JR.str(JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)) <> JR.str(JR.lget(f, :resource)), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_stop(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(JR.get(this, :resourceUtil), :jm_getContext, []), :jm_stopService, [JR.get(this, :currentIntent)])
+    end)
+  end
+
+
+  def jm_pause(p_activity, p_musicServiceClass) do
+    JR.method(fn ->
+      _ = nil
+        l_commonStateStrings = CommonStateStrings.jm_getInstance()
+        l_musicPauseIntent = Intent.jnew(p_activity, p_musicServiceClass)
+        JR.call(l_musicPauseIntent, :jm_putExtra, [JR.get(l_commonStateStrings, :ON_START_COMMAND), 1])
+        JR.call(p_activity, :jm_startService, [l_musicPauseIntent])
+    end)
+  end
+
+
+  def jm_resume(p_activity, p_musicServiceClass) do
+    JR.method(fn ->
+      _ = nil
+        if JR.call(AndroidServicesUtil.jm_getInstance(), :jm_isServiceRunning, [JR.call(p_musicServiceClass, :jm_getName, [])]) do
+            l_commonStateStrings = CommonStateStrings.jm_getInstance()
+            l_musicResumeIntent = Intent.jnew(p_activity, p_musicServiceClass)
+            JR.call(l_musicResumeIntent, :jm_putExtra, [JR.get(l_commonStateStrings, :ON_START_COMMAND), 2])
+            JR.call(p_activity, :jm_startService, [l_musicResumeIntent])
+        end
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule GeographicMapCellPathHistoryInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -41,11 +42,11 @@ defmodule GeographicMapCellPathHistoryInfo do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
-        JR.put(this, :previousOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
-        JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
-        JR.put(this, :nextOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
-        JR.put(this, :nextChosenOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.rput(this, :previousGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.rput(this, :previousOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.rput(this, :nextUnvisitedOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.rput(this, :nextOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
+        JR.rput(this, :nextChosenOnPathGeographicMapCellPosition, SimpleGeographicMapCellPositionFactory.jstatic_NULL_GEOGRAPHIC_MAP_CELL_POSITION())
     nil
   end
 
@@ -62,106 +63,76 @@ defmodule GeographicMapCellPathHistoryInfo do
 
 
   def jm_getPreviousGeographicMapCellPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :previousGeographicMapCellPosition)})
-    end)
+    _ = this
+    JR.get(this, :previousGeographicMapCellPosition)
   end
 
 
   def jm_setPreviousGeographicMapCellPosition(this, p_previousGeographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :previousGeographicMapCellPosition, p_previousGeographicMapCellPosition)
-        JR.put(this, :previousGeographicMapCellPosition, JR.lget(f, :previousGeographicMapCellPosition))
+      _ = nil
+        JR.rput(this, :previousGeographicMapCellPosition, p_previousGeographicMapCellPosition)
     end)
   end
 
 
   def jm_getPreviousOnPathGeographicMapCellPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :previousOnPathGeographicMapCellPosition)})
-    end)
+    _ = this
+    JR.get(this, :previousOnPathGeographicMapCellPosition)
   end
 
 
   def jm_setPreviousOnPathGeographicMapCellPosition(this, p_previousOnPathGeographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :previousOnPathGeographicMapCellPosition, p_previousOnPathGeographicMapCellPosition)
-        JR.put(this, :previousOnPathGeographicMapCellPosition, JR.lget(f, :previousOnPathGeographicMapCellPosition))
+      _ = nil
+        JR.rput(this, :previousOnPathGeographicMapCellPosition, p_previousOnPathGeographicMapCellPosition)
     end)
   end
 
 
   def jm_getNextUnvisitedOnPathGeographicMapCellPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :nextUnvisitedOnPathGeographicMapCellPosition)})
-    end)
+    _ = this
+    JR.get(this, :nextUnvisitedOnPathGeographicMapCellPosition)
   end
 
 
   def jm_setNextUnvisitedOnPathGeographicMapCellPosition(this, p_nextUnvisitedOnPathGeographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :nextUnvisitedOnPathGeographicMapCellPosition, p_nextUnvisitedOnPathGeographicMapCellPosition)
-        JR.put(this, :nextUnvisitedOnPathGeographicMapCellPosition, JR.lget(f, :nextUnvisitedOnPathGeographicMapCellPosition))
+      _ = nil
+        JR.rput(this, :nextUnvisitedOnPathGeographicMapCellPosition, p_nextUnvisitedOnPathGeographicMapCellPosition)
     end)
   end
 
 
   def jm_getNextOnPathGeographicMapCellPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :nextOnPathGeographicMapCellPosition)})
-    end)
+    _ = this
+    JR.get(this, :nextOnPathGeographicMapCellPosition)
   end
 
 
   def jm_setNextOnPathGeographicMapCellPosition(this, p_nextOnPathGeographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :nextOnPathGeographicMapCellPosition, p_nextOnPathGeographicMapCellPosition)
-        JR.put(this, :nextOnPathGeographicMapCellPosition, JR.lget(f, :nextOnPathGeographicMapCellPosition))
+      _ = nil
+        JR.rput(this, :nextOnPathGeographicMapCellPosition, p_nextOnPathGeographicMapCellPosition)
     end)
   end
 
 
   def jm_getNextChosenOnPathGeographicMapCellPosition(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :nextChosenOnPathGeographicMapCellPosition)})
-    end)
+    _ = this
+    JR.get(this, :nextChosenOnPathGeographicMapCellPosition)
   end
 
 
   def jm_setNextChosenOnPathGeographicMapCellPosition(this, p_nextChosenOnPathGeographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :nextChosenOnPathGeographicMapCellPosition, p_nextChosenOnPathGeographicMapCellPosition)
-        JR.put(this, :nextChosenOnPathGeographicMapCellPosition, JR.lget(f, :nextChosenOnPathGeographicMapCellPosition))
+      _ = nil
+        JR.rput(this, :nextChosenOnPathGeographicMapCellPosition, p_nextChosenOnPathGeographicMapCellPosition)
     end)
   end
 end

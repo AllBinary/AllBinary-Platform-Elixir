@@ -16,6 +16,7 @@
 defmodule Tokenizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -38,7 +39,7 @@ defmodule Tokenizer do
     _ = f
     _ = this
         
-        JR.put(this, :endSep, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :endSep, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -58,7 +59,7 @@ defmodule Tokenizer do
         if (JR.call(TsUtil.jm_getInstance(), :jm_compareTo, [p_sep, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]) == 0) do
             throw({:jexception, JR.exception("Exception", "Sep provided is not valid")})
         end
-        JR.put(this, :sep, p_sep)
+        JR.rput(this, :sep, p_sep)
     end)
   end
 
@@ -67,7 +68,7 @@ defmodule Tokenizer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :sep, p_sep)
+        JR.rput(this, :sep, p_sep)
     end)
   end
 
@@ -76,7 +77,7 @@ defmodule Tokenizer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :endSep, p_endSep)
+        JR.rput(this, :endSep, p_endSep)
     end)
   end
 
@@ -139,17 +140,17 @@ defmodule Tokenizer do
         JR.lset(f, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.lset(f, :end, 0)
         l_size = JR.call(p_stringVector, :jm_size, [])
-        (jloop_n67404 = fn jloop_n67404, l_index ->
+        (jloop_n70928 = fn jloop_n70928, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :string, JR.aget(JR.get(p_stringVector, :objectArray), l_index))
             JR.lset(f, :end, JR.index_of(JR.lget(f, :string), JR.get(this, :sep)))
             if (JR.lget(f, :end) >= 0) do
                 JR.call(l_tokenHashtable, :jm_put, [JR.substring(JR.lget(f, :string), 0, JR.lget(f, :end)), JR.substring(JR.lget(f, :string), JR.int32(JR.lget(f, :end) + 1), JR.string_length(JR.lget(f, :string)))])
             end
-            jloop_n67404.(jloop_n67404, JR.int32(l_index + 1))
+            jloop_n70928.(jloop_n70928, JR.int32(l_index + 1))
           end
         end
-        jloop_n67404.(jloop_n67404, 0))
+        jloop_n70928.(jloop_n70928, 0))
         throw({:jreturn, l_tokenHashtable})
     end)
   end

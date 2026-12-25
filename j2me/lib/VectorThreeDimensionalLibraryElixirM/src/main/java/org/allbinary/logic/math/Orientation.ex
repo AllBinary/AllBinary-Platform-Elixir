@@ -16,16 +16,32 @@
 defmodule Orientation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 3), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> Orientation.jnew(0, 0, 0) end)
+def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> nil end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Orientation.jnew(0, 0, 0) end)
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NONE, fn -> jstatic_set_NONE(Orientation.jnew(0, 0, 0)) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(Orientation.jnew(0, 0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,15 +55,16 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> Orienta
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :yaw, BasicDecimal.jnew(0))
-        JR.put(this, :pitch, BasicDecimal.jnew(0))
-        JR.put(this, :roll, BasicDecimal.jnew(0))
+        JR.rput(this, :yaw, BasicDecimal.jnew(0))
+        JR.rput(this, :pitch, BasicDecimal.jnew(0))
+        JR.rput(this, :roll, BasicDecimal.jnew(0))
     nil
   end
 
 
   def jm_getInstance(p_yaw, p_pitch, p_roll) when is_integer(p_yaw) and is_integer(p_pitch) and is_integer(p_roll) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         JR.call(JR.get(Orientation.jstatic_SINGLETON(), :yaw), :jm_setint, [p_yaw])
         JR.call(JR.get(Orientation.jstatic_SINGLETON(), :pitch), :jm_setint, [p_pitch])

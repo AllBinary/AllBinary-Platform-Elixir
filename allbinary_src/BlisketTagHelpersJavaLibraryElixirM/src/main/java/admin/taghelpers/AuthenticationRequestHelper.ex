@@ -1,243 +1,268 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.business.user.password.Password
-% import org.allbinary.business.user.role.BasicUserRole
-% import org.allbinary.data.tables.user.UserEntityFactory
-% import org.allbinary.data.tables.user.UserEntityInterface
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionData
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.email.NewPasswordEmail
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('AuthenticationRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AuthenticationRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TagHelper', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TagHelper
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, request}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :weblisketSession, nil)
+    JR.put(this, :request, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'TagHelper':'$init'(This),
-    init_fields(This),
-        put({This, weblisketSession}, 'WeblisketSession':new(HashMap, PageContext)),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-% throws Exception
-generateNewPassword(This) ->
-        try
-        case ((get({This, weblisketSession}) =/= undefined) andalso ((get({get({This, weblisketSession}), '$class'})):getId(get({This, weblisketSession})) =/= undefined)) of
-            true ->
-            StartIndex = (fun(Target_N66813) -> (get({Target_N66813, '$class'})):length(Target_N66813) end)((get({get({This, weblisketSession}), '$class'})):getId(get({This, weblisketSession}))),
-            case (StartIndex >= 8) of
-                true ->
-                throw({'$return', (fun(Target_N66910) -> (get({Target_N66910, '$class'})):substring(Target_N66910, (StartIndex - 8)) end)((get({get({This, weblisketSession}), '$class'})):getId(get({This, weblisketSession})))});
-                false ->
-                erlang:error({'Exception', "Error Generating New Password"})
-            end;
-            false ->
-            erlang:error({'Exception', "No Session Available For Generating New Password"})
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_hashMap, p_pageContext) do
+    cond do
+      JR.instance_of(p_pageContext, PageContext) -> jctor_N72772(this, p_hashMap, p_pageContext)
+      true -> jctor_N72930(this, p_hashMap, p_pageContext)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N72772, [J.HashMap, PageContext]}, {:jctor_N72930, [J.HashMap, HttpServletRequest]}]
+
+
+  def jctor_N72772(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :weblisketSession, WeblisketSession.jnew(p_hashMap, p_pageContext))
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+    end)
+  end
+
+  def jctor_N72930(this, p_hashMap, p_httpServletRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :weblisketSession, WeblisketSession.jnew(p_hashMap, p_httpServletRequest))
+        JR.rput(this, :request, p_httpServletRequest)
+    end)
+  end
+
+
+
+  def jm_generateNewPassword(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if ((JR.get(this, :weblisketSession) != nil) && (JR.call(JR.get(this, :weblisketSession), :jm_getId, []) != nil)) do
+            l_startIndex = JR.call(JR.call(JR.get(this, :weblisketSession), :jm_getId, []), :jm_length, [])
+            if (l_startIndex >= 8) do
+                throw({:jreturn, JR.call(JR.call(JR.get(this, :weblisketSession), :jm_getId, []), :jm_substring, [JR.int32(l_startIndex - 8)])})
+            else
+                throw({:jexception, JR.exception("Exception", "Error Generating New Password")})
+            end
+        else
+            throw({:jexception, JR.exception("Exception", "No Session Available For Generating New Password")})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-newPassword(This) ->
-        try
-        try
-            UserName = (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEUSERNAME'})),
-            Email = (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'UserData', 'MAINEMAIL'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Generating New Password For: ", UserName]), This, "newPassword()");
-                false -> ok
-            end,
-            UserEntityInterface = 'UserEntityFactory':getInstance(),
-            UserInterface = (get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, UserName),
-            case ((fun(Target_N67479) -> (get({Target_N67479, '$class'})):compareTo(Target_N67479, Email) end)((get({UserInterface, '$class'})):getMainEmail(UserInterface)) =/= 0) of
-                true ->
-                case (((get({UserInterface, '$class'})):getSecondaryEmail(UserInterface) =/= undefined) andalso ((fun(Target_N67559) -> (get({Target_N67559, '$class'})):compareTo(Target_N67559, Email) end)((get({UserInterface, '$class'})):getSecondaryEmail(UserInterface)) =/= 0)) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Requested Email Is Not In User Profile", This, "newPassword()");
-                        false -> ok
-                    end,
-                    throw({'$return', false});
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            NewPassword = (get({This, '$class'})):generateNewPassword(This),
-            (get({UserInterface, '$class'})):setPassword(UserInterface, NewPassword),
-            NewPasswordHashMap = (get({UserInterface, '$class'})):toPasswordHashMap(UserInterface),
-            (fun(Target_N67961) -> (get({Target_N67961, '$class'})):update(Target_N67961, UserName, NewPasswordHashMap) end)('UserEntityFactory':getInstance()),
-            (fun(Target_N68008) -> (get({Target_N68008, '$class'})):process(Target_N68008) end)('NewPasswordEmail':new(get({This, abeClientInformation}), UserInterface, NewPassword)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Generated New Password For: ", UserName]), This, "newPassword()");
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "newPassword()", E);
-                false -> ok
-            end,
-            false
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-changePassword(This) ->
-        try
-        try
-            UserName = (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEUSERNAME'})),
-            PasswordString = (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEPASSWORD'})),
-            NewPassword = (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'WeblisketSessionData', 'REMOVABLENEWPASSWORD'})),
-            NewReenteredPassword = (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEREENTERNEWPASSWORD'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Changing Password For User: ", UserName]), This, "changePassword()");
-                false -> ok
-            end,
-            Password = 'Password':new(NewPassword),
-            case (not (fun(Target_N69178) -> (get({Target_N69178, '$class'})):booleanValue(Target_N69178) end)((get({Password, '$class'})):isValid(Password))) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New Password Is Not Valid", This, "changePassword()");
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((get({NewPassword, '$class'})):compareTo(NewPassword, NewReenteredPassword) =/= 0) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New Password Fields Do Not Match", This, "changePassword()");
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            SessionPassword = (get({get({This, weblisketSession}), '$class'})):getPassword(get({This, weblisketSession})),
-            UserEntityInterface = 'UserEntityFactory':getInstance(),
-            UserInterface = (get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, UserName),
-            Login = (get({UserEntityInterface, '$class'})):login(UserEntityInterface, UserName, PasswordString),
-            case ((get({Login, '$class'})):compareTo(Login, get({get({'AuthenticationRequestHelper', 'GLOBALS2'}), 'LOGINSUCCESS'})) =:= 0) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Authentication Successful", This, "changePassword()");
-                    false -> ok
-                end,
-                NewPasswordHashMap = (get({Password, '$class'})):toHashMap(Password, undefined),
-                (fun(Target_N70240) -> (get({Target_N70240, '$class'})):update(Target_N70240, UserName, NewPasswordHashMap) end)('UserEntityFactory':getInstance()),
-                (fun(Target_N70287) -> (get({Target_N70287, '$class'})):process(Target_N70287) end)('NewPasswordEmail':new(get({This, abeClientInformation}), UserInterface, NewPassword)),
-                throw({'$return', true});
-                false -> ok
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Authentication Failed", This, "changePassword()");
-                false -> ok
-            end,
-            false
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Authentication Failed", This, "changePassword()", E);
-                false -> ok
-            end,
-            false
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-isRoleValid(This, UserName, Password, Roles) when (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
-        try
-        try
-            UserEntityInterface = 'UserEntityFactory':getInstance(),
-            UserInterface = (get({UserEntityInterface, '$class'})):getUser(UserEntityInterface, UserName),
-            case ((get({UserInterface, '$class'})):getRole(UserInterface) =:= undefined) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Role is null: ", (get({UserInterface, '$class'})):getRole(UserInterface)]), " Valid Roles: "]), (get({Roles, '$class'})):toString(Roles)]), This, "isRoleValid()");
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            BasicUserRoleArray = (get({Roles, '$class'})):toArray(Roles),
-            Size = array:size(BasicUserRoleArray),
-            lists:foreach(fun(Index) ->
-                NextRole = array:get(Index, BasicUserRoleArray),
-                case (fun(Target_N71492) -> (get({Target_N71492, '$class'})):equals(Target_N71492, NextRole) end)((fun(Target_N71499) -> (get({Target_N71499, '$class'})):getBasicUserRole(Target_N71499) end)((get({UserInterface, '$class'})):getRole(UserInterface))) of
-                    true ->
-                    (get({UserInterface, '$class'})):validateSession(UserInterface, get({This, weblisketSession})),
-                    (get({get({This, request}), '$class'})):removeAttribute(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEUSERNAME'})),
-                    (get({get({This, request}), '$class'})):removeAttribute(get({This, request}), get({'WeblisketSessionData', 'REMOVABLEPASSWORD'})),
-                    throw({'$return', true});
-                    false -> ok
+  def jm_newPassword(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_userName = JR.call(JR.get(this, :request), :jm_getParameter, [WeblisketSessionData.jstatic_REMOVABLEUSERNAME()])
+            l_email = JR.call(JR.get(this, :request), :jm_getParameter, [UserData.jstatic_MAINEMAIL()])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Generating New Password For: " <> JR.str(l_userName), this, "newPassword()"])
+            end
+            l_userEntityInterface = UserEntityFactory.jm_getInstance()
+            l_userInterface = JR.call(l_userEntityInterface, :jm_getUser, [l_userName])
+            if (JR.call(JR.call(l_userInterface, :jm_getMainEmail, []), :jm_compareTo, [l_email]) != 0) do
+                if ((JR.call(l_userInterface, :jm_getSecondaryEmail, []) != nil) && (JR.call(JR.call(l_userInterface, :jm_getSecondaryEmail, []), :jm_compareTo, [l_email]) != 0)) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Requested Email Is Not In User Profile", this, "newPassword()"])
+                    end
+                    throw({:jreturn, false})
                 end
-            end, lists:seq(0, Size - 1)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                true ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Role is not valid: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N72020) -> (get({Target_N72020, '$class'})):toString(Target_N72020) end)((get({UserInterface, '$class'})):getRole(UserInterface))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Valid Roles: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({Roles, '$class'})):toString(Roles)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "isRoleValid()");
-                false -> ok
-            end,
-            false
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "isRoleValid()", E);
-                false -> ok
-            end,
-            false
+            end
+            l_newPassword = __MODULE__.jm_generateNewPassword(this)
+            JR.call(l_userInterface, :jm_setPassword, [l_newPassword])
+            l_newPasswordHashMap = JR.call(l_userInterface, :jm_toPasswordHashMap, [])
+            JR.call(UserEntityFactory.jm_getInstance(), :jm_update, [l_userName, l_newPasswordHashMap])
+            JR.call(NewPasswordEmail.jnew(JR.get(this, :abeClientInformation), l_userInterface, l_newPassword), :jm_process, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Generated New Password For: " <> JR.str(l_userName), this, "newPassword()"])
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "newPassword()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_changePassword(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_userName = JR.call(JR.get(this, :request), :jm_getParameter, [WeblisketSessionData.jstatic_REMOVABLEUSERNAME()])
+            l_passwordString = JR.call(JR.get(this, :request), :jm_getParameter, [WeblisketSessionData.jstatic_REMOVABLEPASSWORD()])
+            l_newPassword = JR.call(JR.get(this, :request), :jm_getParameter, [WeblisketSessionData.jstatic_REMOVABLENEWPASSWORD()])
+            l_newReenteredPassword = JR.call(JR.get(this, :request), :jm_getParameter, [WeblisketSessionData.jstatic_REMOVABLEREENTERNEWPASSWORD()])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Changing Password For User: " <> JR.str(l_userName), this, "changePassword()"])
+            end
+            l_password = Password.jnew(l_newPassword)
+            if !JR.call(JR.call(l_password, :jm_isValid, []), :jm_booleanValue, []) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["New Password Is Not Valid", this, "changePassword()"])
+                end
+                throw({:jreturn, false})
+            end
+            if (JR.call(l_newPassword, :jm_compareTo, [l_newReenteredPassword]) != 0) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["New Password Fields Do Not Match", this, "changePassword()"])
+                end
+                throw({:jreturn, false})
+            end
+            l_sessionPassword = JR.call(JR.get(this, :weblisketSession), :jm_getPassword, [])
+            l_userEntityInterface = UserEntityFactory.jm_getInstance()
+            l_userInterface = JR.call(l_userEntityInterface, :jm_getUser, [l_userName])
+            l_login = JR.call(l_userEntityInterface, :jm_login, [l_userName, l_passwordString])
+            if (JR.call(l_login, :jm_compareTo, [GLOBALS2.jstatic_LOGINSUCCESS()]) == 0) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Authentication Successful", this, "changePassword()"])
+                end
+                l_newPasswordHashMap = JR.call(l_password, :jm_toHashMap, [nil])
+                JR.call(UserEntityFactory.jm_getInstance(), :jm_update, [l_userName, l_newPasswordHashMap])
+                JR.call(NewPasswordEmail.jnew(JR.get(this, :abeClientInformation), l_userInterface, l_newPassword), :jm_process, [])
+                throw({:jreturn, true})
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Authentication Failed", this, "changePassword()"])
+            end
+            throw({:jreturn, false})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Authentication Failed", this, "changePassword()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isRoleValid(this, p_userName, p_password, p_roles) when (is_binary(p_userName) or is_nil(p_userName)) and (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_userEntityInterface = UserEntityFactory.jm_getInstance()
+            l_userInterface = JR.call(l_userEntityInterface, :jm_getUser, [p_userName])
+            if (JR.call(l_userInterface, :jm_getRole, []) == nil) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Role is null: " <> JR.str(JR.call(l_userInterface, :jm_getRole, [])) <> " Valid Roles: " <> JR.str(JR.call(p_roles, :jm_toString, [])), this, "isRoleValid()"])
+                end
+                throw({:jreturn, false})
+            end
+            l_basicUserRoleArray = JR.call(p_roles, :jm_toArray, [])
+            l_size = JR.alength(l_basicUserRoleArray)
+            (jloop_n76553 = fn jloop_n76553, l_index ->
+              if (l_index < l_size) do
+                l_nextRole = JR.aget(l_basicUserRoleArray, l_index)
+                if JR.call(JR.call(JR.call(l_userInterface, :jm_getRole, []), :jm_getBasicUserRole, []), :jm_equals, [l_nextRole]) do
+                    JR.call(l_userInterface, :jm_validateSession, [JR.get(this, :weblisketSession)])
+                    JR.call(JR.get(this, :request), :jm_removeAttribute, [WeblisketSessionData.jstatic_REMOVABLEUSERNAME()])
+                    JR.call(JR.get(this, :request), :jm_removeAttribute, [WeblisketSessionData.jstatic_REMOVABLEPASSWORD()])
+                    throw({:jreturn, true})
+                end
+                jloop_n76553.(jloop_n76553, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76553.(jloop_n76553, 0))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, ["Role is not valid: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(l_userInterface, :jm_getRole, []), :jm_toString, [])])
+                JR.call(l_stringBuffer, :jm_append, [" Valid Roles: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_roles, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "isRoleValid()"])
+            end
+            throw({:jreturn, false})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "isRoleValid()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_isRoleValid(this, a1, a2, a3), do: JR.scall(TagHelper, :jm_isRoleValid, [this, a1, a2, a3])
+end
+
 

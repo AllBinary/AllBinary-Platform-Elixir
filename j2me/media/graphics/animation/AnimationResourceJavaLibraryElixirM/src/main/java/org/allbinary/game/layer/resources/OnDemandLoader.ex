@@ -16,6 +16,7 @@
 defmodule OnDemandLoader do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -53,9 +54,9 @@ defmodule OnDemandLoader do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :onDemandResourcesFactory, p_onDemandResourcesFactory)
-        JR.put(this, :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
-        JR.put(this, :resourceAnimationInterfaceFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory)
+        JR.rput(this, :onDemandResourcesFactory, p_onDemandResourcesFactory)
+        JR.rput(this, :gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory, p_gameLayerPlacementInterfaceBasicArrayListFactoryInterfaceFactory)
+        JR.rput(this, :resourceAnimationInterfaceFactoryInterfaceFactory, p_resourceAnimationInterfaceFactoryInterfaceFactory)
     end)
   end
 
@@ -89,7 +90,7 @@ defmodule OnDemandLoader do
         l_portion = 120
         JR.lset(f, :onDemandResources, nil)
         JR.lset(f, :onDemandIndex, JR.call(JR.get(this, :onDemandResourcesFactory), :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :onDemandIndex, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :onDemandIndex, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :onDemandResources, JR.call(JR.get(this, :onDemandResourcesFactory), :jm_remove, [JR.lget(f, :onDemandIndex)]))
             if (JR.lget(f, :onDemandResources) != OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES()) do
                 JR.lset(f, :index, JR.call(JR.lget(f, :onDemandResources), :jm_initAt, [p_imageCache, JR.get(this, :resourceAnimationInterfaceFactoryInterfaceFactory), l_portion, p_loadingString, JR.lget(f, :index)]))
@@ -111,7 +112,7 @@ defmodule OnDemandLoader do
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(l_commonStrings, :START)]), :jm_appendint, [JR.alength(l_onDemandArray)]), :jm_toString, []), this, "initLevel")
         JR.lset(f, :onDemandResources, nil)
         JR.lset(f, :onDemandIndex, JR.alength(l_onDemandArray))
-        JR.jfor(fn -> (JR.lpreinc(f, :onDemandIndex, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :onDemandIndex, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :onDemandResources, JR.call(JR.get(this, :onDemandResourcesFactory), :jm_remove, [JR.aget(l_onDemandArray, JR.lget(f, :onDemandIndex))]))
             if (JR.lget(f, :onDemandResources) != OnDemandResources.jstatic_NULL_ON_DEMAND_RESOURCES()) do
                 JR.lset(f, :index, JR.call(JR.lget(f, :onDemandResources), :jm_initAt, [p_imageCache, JR.get(this, :resourceAnimationInterfaceFactoryInterfaceFactory), l_portion, p_loadingString, JR.lget(f, :index)]))

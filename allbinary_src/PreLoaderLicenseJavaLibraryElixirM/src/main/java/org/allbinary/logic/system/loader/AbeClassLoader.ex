@@ -1,189 +1,283 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.loader
-% import java.io.FileInputStream
-% import java.io.IOException
-% import java.util.Map
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogBuffer
-% import org.allbinary.logic.communication.log.LogFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.system.security.AbCryptUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
 
--module('AbeClassLoader').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AbeClassLoader do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ClassLoader', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ClassLoader
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, classes}, (fun(Target_N66080) -> (get({Target_N66080, '$class'})):createHashMap(Target_N66080) end)('StdUtil':getInstance())),
-    put({?MODULE, 'PATH'}, undefined),
-    ok.
+  def jparam_type(:jm_findLoadedClass1), do: String
+  def jparam_type(:jm_loadClass), do: String
+  def jparam_type(:jm_loadClassBytesFromFile), do: String
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abCryptUtil}, 'AbCryptUtil':getInstance()),
-    put({This, 'LOAD_CLASS'}, "loadClass"),
-    put({This, 'ENCRYPTED_EXTENSION'}, lists:concat([get({'AbPathData':getInstance(), 'EXTENSION_SEP'}), "abc"])),
-    put({This, key}, undefined),
-    ok.
+def jstatic_classes(), do: JR.static_get(__MODULE__, :classes, fn -> nil end)
+  def jstatic_set_classes(value), do: JR.static_put(__MODULE__, :classes, value)
+def jstatic_PATH(), do: JR.static_get(__MODULE__, :PATH, fn -> nil end)
+  def jstatic_set_PATH(value), do: JR.static_put(__MODULE__, :PATH, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :classes, fn -> jstatic_set_classes(JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abCryptUtil, nil)
+    JR.put(this, :LOAD_CLASS, nil)
+    JR.put(this, :ENCRYPTED_EXTENSION, nil)
+    JR.put(this, :key, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abCryptUtil, AbCryptUtil.jm_getInstance())
+        JR.rput(this, :LOAD_CLASS, "loadClass")
+        JR.rput(this, :ENCRYPTED_EXTENSION, JR.str(JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)) <> "abc")
+        
+    nil
+  end
 
 
-new(Parent, Key) when (is_list(Key) orelse Key =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Parent, Key),
-    This.
+  def jnew(p_parent, p_key) when (is_binary(p_key) or is_nil(p_key)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parent, p_key)
+    this
+  end
 
-'$init'(This, Parent, Key) when (is_list(Key) orelse Key =:= undefined) ->
-        'ClassLoader':'$init'(This, Parent),
-        init_fields(This),
-        put({This, key}, Key),
-        put({'AbeClassLoader', 'PATH'}, lists:concat([(get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getWebappPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})), "WEB-INF/classes/"])).
+  def jinit(this, p_parent, p_key) when (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ClassLoader.jinit(this, p_parent)
+        AbeClassLoader.jinitfields(this)
+        JR.rput(this, :key, p_key)
+        AbeClassLoader.jstatic_set_PATH(JR.str(URLGLOBALS.jm_getWebappPath()) <> "WEB-INF/classes/")
+    end)
+  end
 
-findLoadedClass1(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({'AbeClassLoader', classes}), '$class'})):get(get({'AbeClassLoader', classes}), Name).
 
-% throws ClassNotFoundException
-loadClass(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({This, '$class'})):loadClass(This, Name, false).
+  def jm_findLoadedClass1(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    _ = this
+    JR.call(AbeClassLoader.jstatic_classes(), :jm_get, [p_name])
+  end
 
-% throws ClassNotFoundException
-loadClass(This, Name, Resolve) when (is_list(Name) orelse Name =:= undefined), is_boolean(Resolve) ->
-        try
-        put({local, loadedWith}, "findLoadedClass1"),
-        LogBuffer = 'LogBuffer':new(),
-        try
-            put({local, myClass}, (get({This, '$class'})):findLoadedClass1(This, Name)),
-            case (get({local, myClass}) =:= undefined) of
-                true ->
-                try
-                    put({local, loadedWith}, "super.loadClass"),
-                    NormalClass = 'ClassLoader':loadClass(This, Name, Resolve),
-                    case (NormalClass =/= undefined) of
-                        true ->
-                        throw({'$return', NormalClass});
-                        false -> ok
+  def jm_findLoadedClass1(this, a1), do: JR.scall(ClassLoader, :jm_findLoadedClass1, [this, a1])
+
+
+  def jm_loadClass(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    _ = this
+    JR.call(this, :jm_loadClass, [p_name, false])
+  end
+
+  def jm_loadClass(this, a1), do: JR.scall(ClassLoader, :jm_loadClass, [this, a1])
+
+
+  def jm_loadClass(this, p_name, p_resolve) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_resolve) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :loadedWith, "findLoadedClass1")
+        l_logBuffer = LogBuffer.jnew()
+        try do
+            JR.lset(f, :myClass, JR.call(this, :jm_findLoadedClass1, [p_name]))
+            if (JR.lget(f, :myClass) == nil) do
+                try do
+                    JR.lset(f, :loadedWith, "super.loadClass")
+                    l_normalClass = JR.scall(ClassLoader, :jm_loadClass, [this, p_name, p_resolve])
+                    if (l_normalClass != nil) do
+                        throw({:jreturn, l_normalClass})
                     end
-                catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                    (get({LogBuffer, '$class'})):add(LogBuffer, 'LogFactory':getInstance(lists:concat([lists:concat([lists:concat(["Failed to Load Class: ", Name]), "\nwith: "]), get({local, loadedWith})]), This, get({This, 'LOAD_CLASS'}), E))
-                end,
-                ClassBytes = (get({This, '$class'})):loadClassBytesFromFile(This, Name),
-                case (ClassBytes =:= undefined) of
-                    true ->
-                    erlang:error({'ClassNotFoundException', lists:concat([lists:concat([lists:concat(["My Bytes not loaded for: ", Name]), "\nwith: "]), "loadClassBytes"])});
-                    false -> ok
-                end,
-                put({local, myClass}, (get({This, '$class'})):defineClass(This, Name, ClassBytes, 0, array:size(ClassBytes))),
-                case (get({local, myClass}) =:= undefined) of
-                    true ->
-                    erlang:error({'ClassNotFoundException', lists:concat([lists:concat([lists:concat(["My Class Not Defineable for: ", Name]), "\nwith: "]), "loadClassBytes"])});
-                    false -> ok
-                end,
-                (get({get({'AbeClassLoader', classes}), '$class'})):put(get({'AbeClassLoader', classes}), Name, get({local, myClass}));
-                false ->
-                (get({LogBuffer, '$class'})):add(LogBuffer, 'LogFactory':getInstanceF(lists:concat([lists:concat([lists:concat(["Already Loaded: ", Name]), "\nwith: "]), get({local, loadedWith})]), This, get({This, 'LOAD_CLASS'})))
-            end,
-            (get({This, '$class'})):resolveClass(This, get({local, myClass})),
-            get({local, myClass})
-        catch _:E_N67797 when E_N67797 =/= '$break', E_N67797 =/= '$continue', (not is_tuple(E_N67797) orelse element(1, E_N67797) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'LOADERERROR'})) of
-                true ->
-                (get({LogBuffer, '$class'})):logAll(LogBuffer),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Failure loading: ", Name]), "\nwith: "]), get({local, loadedWith})]), This, get({This, 'LOAD_CLASS'}), E_N67797);
-                false -> ok
-            end,
-            undefined
-        end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-loadClassBytesFromFile(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        put({local, in}, undefined),
-        put({local, cname}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        try
-            put({local, cname}, lists:concat([lists:concat([get({'AbeClassLoader', 'PATH'}), (get({Name, '$class'})):replace(Name, $., get({'AbPathData':getInstance(), 'SEPARATORCHAR'}))]), get({This, 'ENCRYPTED_EXTENSION'})])),
-            put({local, in}, 'FileInputStream':new(get({local, cname}))),
-            Decrypted = (get({get({This, abCryptUtil}), '$class'})):decrypt(get({This, abCryptUtil}), get({local, in}), get({This, key})),
-            Decrypted
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'LOADERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["(Before LogBuffer Output) Failure loading Encrypted: ", Name]), " File: "]), get({local, cname})]), "AbeClassLoader", "loadClassBytes", E);
-                false -> ok
-            end,
-            (fun(Target_N68793) -> (get({Target_N68793, '$class'})):close(Target_N68793, get({local, in})) end)('StreamUtil':getInstance())
-        end,
-        undefined.
-
-% throws ClassNotFoundException
-oldLoadClass(This, Name, Resolve) when (is_list(Name) orelse Name =:= undefined), is_boolean(Resolve) ->
-        try
-        put({local, loadedWith}, "findLoadedClass1"),
-        try
-            put({local, myClass}, (get({This, '$class'})):findLoadedClass1(This, Name)),
-            case (get({local, myClass}) =:= undefined) of
-                true ->
-                try
-                    put({local, loadedWith}, "super.loadClass"),
-                    NormalClass = 'ClassLoader':loadClass(This, Name, Resolve),
-                    case (NormalClass =/= undefined) of
-                        true ->
-                        throw({'$return', NormalClass});
-                        false -> ok
-                    end
-                catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'LOADER'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Failed Loaded Class: ", Name]), " with: "]), get({local, loadedWith})]), This, get({This, 'LOAD_CLASS'}));
-                        false -> ok
-                    end
-                end,
-                put({local, loadedWith}, "loadClassBytes"),
-                ClassBytes = (get({This, '$class'})):loadClassBytesFromFile(This, Name),
-                case (ClassBytes =:= undefined) of
-                    true ->
-                    erlang:error({'ClassNotFoundException', lists:concat(["Bytes not loaded for: ", Name])});
-                    false -> ok
-                end,
-                put({local, myClass}, (get({This, '$class'})):defineClass(This, Name, ClassBytes, 0, array:size(ClassBytes))),
-                case (get({local, myClass}) =:= undefined) of
-                    true ->
-                    erlang:error({'ClassNotFoundException', lists:concat(["Class Not Defineable for: ", Name])});
-                    false -> ok
-                end,
-                (get({get({'AbeClassLoader', classes}), '$class'})):put(get({'AbeClassLoader', classes}), Name, get({local, myClass}));
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'LOADER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Already Loaded: ", Name]), " with: "]), get({local, loadedWith})]), This, get({This, 'LOAD_CLASS'}));
-                    false -> ok
+                catch
+                    jkind, jreason ->
+                        jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                        cond do
+                            JR.exception_is(jexception, "ClassNotFoundException", J.ClassNotFoundException) ->
+                                JR.lset(f, :e, jexception)
+                    JR.call(l_logBuffer, :jm_add, [LogFactory.jm_getInstance("Failed to Load Class: " <> JR.str(p_name) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS), JR.lget(f, :e))])
+                            JR.exception_is(jexception, "Exception", J.Exception) ->
+                                JR.lset(f, :e, jexception)
+                    JR.call(l_logBuffer, :jm_add, [LogFactory.jm_getInstance("Failed to Load Class: " <> JR.str(p_name) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS), JR.lget(f, :e))])
+                            JR.exception_is(jexception, "NoClassDefFoundError", J.NoClassDefFoundError) ->
+                                JR.lset(f, :e, jexception)
+                    JR.call(l_logBuffer, :jm_add, [LogFactory.jm_getInstanceF("NoClassDefFoundError Failed Loaded Class: " <> JR.str(p_name) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS))])
+                            true -> throw({:jexception, jexception})
+                        end
                 end
-            end,
-            (get({This, '$class'})):resolveClass(This, get({local, myClass})),
-            get({local, myClass})
-        catch _:E_N71309 when E_N71309 =/= '$break', E_N71309 =/= '$continue', (not is_tuple(E_N71309) orelse element(1, E_N71309) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'LOADERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Failure loading: ", Name]), "AbeClassLoader", get({This, 'LOAD_CLASS'}), E_N71309);
-                false -> ok
-            end,
-            undefined
+                l_classBytes = __MODULE__.jm_loadClassBytesFromFile(this, p_name)
+                if (l_classBytes == nil) do
+                    throw({:jexception, J.ClassNotFoundException.jnew("My Bytes not loaded for: " <> JR.str(p_name) <> "\nwith: " <> "loadClassBytes")})
+                end
+                JR.lset(f, :myClass, JR.implicit(this, __MODULE__, :jm_defineClass, [p_name, l_classBytes, 0, JR.alength(l_classBytes)]))
+                if (JR.lget(f, :myClass) == nil) do
+                    throw({:jexception, J.ClassNotFoundException.jnew("My Class Not Defineable for: " <> JR.str(p_name) <> "\nwith: " <> "loadClassBytes")})
+                end
+                JR.call(AbeClassLoader.jstatic_classes(), :jm_put, [p_name, JR.lget(f, :myClass)])
+            else
+                JR.call(l_logBuffer, :jm_add, [LogFactory.jm_getInstanceF("Already Loaded: " <> JR.str(p_name) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS))])
+            end
+            JR.implicit(this, __MODULE__, :jm_resolveClass, [JR.lget(f, :myClass)])
+            throw({:jreturn, JR.lget(f, :myClass)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADERERROR)]) do
+                JR.call(l_logBuffer, :jm_logAll, [])
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failure loading: " <> JR.str(p_name) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS), JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+  def jm_loadClass(this, a1, a2), do: JR.scall(ClassLoader, :jm_loadClass, [this, a1, a2])
+
+
+  def jm_loadClassBytesFromFile(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :in, nil)
+        JR.lset(f, :cname, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        try do
+            JR.lset(f, :cname, JR.str(AbeClassLoader.jstatic_PATH()) <> JR.str(JR.call(p_name, :jm_replace, [?., JR.get(AbPathData.jm_getInstance(), :SEPARATORCHAR)])) <> JR.str(JR.get(this, :ENCRYPTED_EXTENSION)))
+            JR.lset(f, :in, FileInputStream.jnew(JR.lget(f, :cname)))
+            l_decrypted = JR.call(JR.get(this, :abCryptUtil), :jm_decrypt, [JR.lget(f, :in), JR.get(this, :key)])
+            throw({:jreturn, l_decrypted})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "IOException", J.IOException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["(Before LogBuffer Output) Failure loading Encrypted: " <> JR.str(p_name) <> " File: " <> JR.str(JR.lget(f, :cname)), "AbeClassLoader", "loadClassBytes", JR.lget(f, :e)])
+            end
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :in)])
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.lset(f, :loadedWith, "loadClassBytes")
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["(Before LogBuffer Output) Failed to Loaded Class: " <> JR.str(p_name) <> " File: " <> JR.str(JR.lget(f, :cname)) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, "loadClassBytes", JR.lget(f, :e)])
+            end
+                    JR.exception_is(jexception, "NoClassDefFoundError", J.NoClassDefFoundError) ->
+                        JR.lset(f, :e, jexception)
+            JR.lset(f, :loadedWith, "loadClassBytes")
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: " <> JR.str(p_name) <> " File: " <> JR.str(JR.lget(f, :cname)) <> "\nwith: " <> JR.str(JR.lget(f, :loadedWith)), this, "loadClassBytes"])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+        throw({:jreturn, nil})
+    end)
+  end
+
+  def jm_loadClassBytesFromFile(this, a1), do: JR.scall(ClassLoader, :jm_loadClassBytesFromFile, [this, a1])
+
+
+  def jm_oldLoadClass(this, p_name, p_resolve) when (is_binary(p_name) or is_nil(p_name)) and is_boolean(p_resolve) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :loadedWith, "findLoadedClass1")
+        try do
+            JR.lset(f, :myClass, JR.call(this, :jm_findLoadedClass1, [p_name]))
+            if (JR.lget(f, :myClass) == nil) do
+                try do
+                    JR.lset(f, :loadedWith, "super.loadClass")
+                    l_normalClass = JR.scall(ClassLoader, :jm_loadClass, [this, p_name, p_resolve])
+                    if (l_normalClass != nil) do
+                        throw({:jreturn, l_normalClass})
+                    end
+                catch
+                    jkind, jreason ->
+                        jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                        cond do
+                            JR.exception_is(jexception, "ClassNotFoundException", J.ClassNotFoundException) ->
+                                JR.lset(f, :e, jexception)
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADER)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Failed Loaded Class: " <> JR.str(p_name) <> " with: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS)])
+                    end
+                            JR.exception_is(jexception, "Exception", J.Exception) ->
+                                JR.lset(f, :e, jexception)
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADER)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Failed Loaded Class: " <> JR.str(p_name) <> " with: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS)])
+                    end
+                            JR.exception_is(jexception, "NoClassDefFoundError", J.NoClassDefFoundError) ->
+                                JR.lset(f, :e, jexception)
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADER)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Failed Loaded Class: " <> JR.str(p_name) <> " with: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS)])
+                    end
+                            true -> throw({:jexception, jexception})
+                        end
+                end
+                JR.lset(f, :loadedWith, "loadClassBytes")
+                l_classBytes = __MODULE__.jm_loadClassBytesFromFile(this, p_name)
+                if (l_classBytes == nil) do
+                    throw({:jexception, J.ClassNotFoundException.jnew("Bytes not loaded for: " <> JR.str(p_name))})
+                end
+                JR.lset(f, :myClass, JR.implicit(this, __MODULE__, :jm_defineClass, [p_name, l_classBytes, 0, JR.alength(l_classBytes)]))
+                if (JR.lget(f, :myClass) == nil) do
+                    throw({:jexception, J.ClassNotFoundException.jnew("Class Not Defineable for: " <> JR.str(p_name))})
+                end
+                JR.call(AbeClassLoader.jstatic_classes(), :jm_put, [p_name, JR.lget(f, :myClass)])
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Already Loaded: " <> JR.str(p_name) <> " with: " <> JR.str(JR.lget(f, :loadedWith)), this, JR.get(this, :LOAD_CLASS)])
+                end
+            end
+            JR.implicit(this, __MODULE__, :jm_resolveClass, [JR.lget(f, :myClass)])
+            throw({:jreturn, JR.lget(f, :myClass)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :LOADERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failure loading: " <> JR.str(p_name), "AbeClassLoader", JR.get(this, :LOAD_CLASS), JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_oldLoadClass(this, a1, a2), do: JR.scall(ClassLoader, :jm_oldLoadClass, [this, a1, a2])
+end
+
 

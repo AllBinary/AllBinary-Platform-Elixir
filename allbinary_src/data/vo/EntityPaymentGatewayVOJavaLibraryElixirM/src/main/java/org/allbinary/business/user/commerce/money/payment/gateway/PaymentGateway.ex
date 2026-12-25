@@ -1,575 +1,934 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.commerce.money.payment.PaymentData
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.control.crypt.SuperCrypt
-% import org.allbinary.logic.string.StringUtil
-
--module('PaymentGateway').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements PaymentGatewayInterface
-
-init_fields(This) ->
-    put({This, storeName}, undefined),
-    put({This, name}, undefined),
-    put({This, enable}, undefined),
-    put({This, paymentMethod}, undefined),
-    put({This, mode}, undefined),
-    put({This, testProtocol}, undefined),
-    put({This, testServer}, undefined),
-    put({This, testPort}, undefined),
-    put({This, testPath}, undefined),
-    put({This, serverProtocol}, undefined),
-    put({This, server}, undefined),
-    put({This, serverPort}, undefined),
-    put({This, serverPath}, undefined),
-    put({This, timeout}, undefined),
-    put({This, userName}, undefined),
-    put({This, password}, undefined),
-    put({This, proxyProtocol}, undefined),
-    put({This, proxyServer}, undefined),
-    put({This, proxyPort}, undefined),
-    put({This, proxyPath}, undefined),
-    put({This, proxyUserName}, undefined),
-    put({This, proxyPassword}, undefined),
-    put({This, proxyTimeout}, undefined),
-    put({This, special1}, undefined),
-    put({This, special2}, undefined),
-    put({This, special3}, undefined),
-    put({This, special4}, undefined),
-    put({This, special5}, undefined),
-    put({This, special6}, undefined),
-    put({This, special7}, undefined),
-    put({This, special8}, undefined),
-    put({This, special9}, undefined),
-    put({This, lastModified}, undefined),
-    put({This, timeEntered}, undefined),
-    ok.
-
-
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
-
-'$init'(This, HashMap) ->
-    init_fields(This),
-        (get({This, '$class'})):getFormData(This, HashMap).
-
-getFormData(This, HashMap) ->
-        StringUtil = 'StringUtil':getInstance(),
-        Empty = get({StringUtil, 'EMPTY_STRING'}),
-        put({This, storeName}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67150) -> (get({Target_N67150, '$class'})):toString(Target_N67150) end)(get({'StoreFrontData':getInstance(), 'NAME'})))),
-        put({This, name}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})))),
-        put({This, enable}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N67333) -> (get({Target_N67333, '$class'})):toString(Target_N67333) end)(get({'EntryData':getInstance(), 'ENABLE'}))))),
-        put({This, paymentMethod}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentData', 'METHOD'}), '$class'})):toString(get({'PaymentData', 'METHOD'}))))),
-        put({This, mode}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'MODE'}), '$class'})):toString(get({'PaymentGatewayData', 'MODE'}))))),
-        put({This, testProtocol}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPROTOCOL'}))))),
-        put({This, testServer}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTSERVER'}))))),
-        put({This, testPort}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPORT'}))))),
-        put({This, testPath}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TESTPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPATH'})))),
-        case (get({This, testPath}) =:= undefined) of
-            true ->
-            put({This, testPath}, Empty);
-            false -> ok
-        end,
-        put({This, serverProtocol}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVERPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPROTOCOL'})))),
-        case (get({This, serverProtocol}) =:= undefined) of
-            true ->
-            put({This, serverProtocol}, Empty);
-            false -> ok
-        end,
-        put({This, server}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVER'})))),
-        case (get({This, server}) =:= undefined) of
-            true ->
-            put({This, server}, Empty);
-            false -> ok
-        end,
-        put({This, serverPort}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVERPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPORT'})))),
-        case (get({This, serverPort}) =:= undefined) of
-            true ->
-            put({This, serverPort}, Empty);
-            false -> ok
-        end,
-        put({This, serverPath}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SERVERPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPATH'})))),
-        case (get({This, serverPath}) =:= undefined) of
-            true ->
-            put({This, serverPath}, Empty);
-            false -> ok
-        end,
-        put({This, userName}, (get({HashMap, '$class'})):get(HashMap, (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})))),
-        case (get({This, userName}) =:= undefined) of
-            true ->
-            put({This, userName}, Empty);
-            false -> ok
-        end,
-        put({This, password}, (get({HashMap, '$class'})):get(HashMap, (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})))),
-        case (get({This, password}) =:= undefined) of
-            true ->
-            put({This, password}, Empty);
-            false -> ok
-        end,
-        put({This, timeout}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'TIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'TIMEOUT'})))),
-        case (get({This, timeout}) =:= undefined) of
-            true ->
-            put({This, timeout}, Empty);
-            false -> ok
-        end,
-        put({This, proxyProtocol}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPROTOCOL'})))),
-        case (get({This, proxyProtocol}) =:= undefined) of
-            true ->
-            put({This, proxyProtocol}, Empty);
-            false -> ok
-        end,
-        put({This, proxyServer}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYSERVER'})))),
-        case (get({This, proxyServer}) =:= undefined) of
-            true ->
-            put({This, proxyServer}, Empty);
-            false -> ok
-        end,
-        put({This, proxyPort}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPORT'})))),
-        case (get({This, proxyPort}) =:= undefined) of
-            true ->
-            put({This, proxyPort}, Empty);
-            false -> ok
-        end,
-        put({This, proxyPath}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPATH'})))),
-        case (get({This, proxyPath}) =:= undefined) of
-            true ->
-            put({This, proxyPath}, Empty);
-            false -> ok
-        end,
-        put({This, proxyUserName}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYUSERNAME'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYUSERNAME'})))),
-        case (get({This, proxyUserName}) =:= undefined) of
-            true ->
-            put({This, proxyUserName}, Empty);
-            false -> ok
-        end,
-        put({This, proxyPassword}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYPASSWORD'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPASSWORD'})))),
-        case (get({This, proxyPassword}) =:= undefined) of
-            true ->
-            put({This, proxyPassword}, Empty);
-            false -> ok
-        end,
-        put({This, proxyTimeout}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'PROXYTIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYTIMEOUT'})))),
-        case (get({This, proxyTimeout}) =:= undefined) of
-            true ->
-            put({This, proxyTimeout}, Empty);
-            false -> ok
-        end,
-        put({This, special1}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})))),
-        case (get({This, special1}) =:= undefined) of
-            true ->
-            put({This, special1}, Empty);
-            false -> ok
-        end,
-        put({This, special2}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})))),
-        case (get({This, special2}) =:= undefined) of
-            true ->
-            put({This, special2}, Empty);
-            false -> ok
-        end,
-        put({This, special3}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})))),
-        case (get({This, special3}) =:= undefined) of
-            true ->
-            put({This, special3}, Empty);
-            false -> ok
-        end,
-        put({This, special4}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})))),
-        case (get({This, special4}) =:= undefined) of
-            true ->
-            put({This, special4}, Empty);
-            false -> ok
-        end,
-        put({This, special5}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})))),
-        case (get({This, special5}) =:= undefined) of
-            true ->
-            put({This, special5}, Empty);
-            false -> ok
-        end,
-        put({This, special6}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})))),
-        case (get({This, special6}) =:= undefined) of
-            true ->
-            put({This, special6}, Empty);
-            false -> ok
-        end,
-        put({This, special7}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})))),
-        case (get({This, special7}) =:= undefined) of
-            true ->
-            put({This, special7}, Empty);
-            false -> ok
-        end,
-        put({This, special8}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})))),
-        case (get({This, special8}) =:= undefined) of
-            true ->
-            put({This, special8}, Empty);
-            false -> ok
-        end,
-        put({This, special9}, (get({HashMap, '$class'})):get(HashMap, (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'})))),
-        case (get({This, special9}) =:= undefined) of
-            true ->
-            put({This, special9}, Empty);
-            false -> ok
-        end,
-        put({This, lastModified}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N70916) -> (get({Target_N70916, '$class'})):toString(Target_N70916) end)(get({'EntryData':getInstance(), 'LASTMODIFIED'})))),
-        case (get({This, lastModified}) =:= undefined) of
-            true ->
-            put({This, lastModified}, Empty);
-            false -> ok
-        end,
-        put({This, timeEntered}, (get({HashMap, '$class'})):get(HashMap, (fun(Target_N71050) -> (get({Target_N71050, '$class'})):toString(Target_N71050) end)(get({'EntryData':getInstance(), 'TIMECREATED'})))),
-        case (get({This, timeEntered}) =:= undefined) of
-            true ->
-            put({This, timeEntered}, Empty);
-            false -> ok
-        end.
-
-getStoreName(This) ->
-        get({This, storeName}).
-
-getName(This) ->
-        get({This, name}).
-
-getEnable(This) ->
-        get({This, enable}).
-
-getPaymentMethod(This) ->
-        get({This, paymentMethod}).
-
-getMode(This) ->
-        get({This, mode}).
-
-getTestProtocol(This) ->
-        get({This, testProtocol}).
-
-getTestServer(This) ->
-        get({This, testServer}).
-
-getTestPort(This) ->
-        get({This, testPort}).
-
-getTestPath(This) ->
-        get({This, testPath}).
-
-getServerProtocol(This) ->
-        get({This, serverProtocol}).
-
-getServer(This) ->
-        get({This, server}).
-
-getServerPort(This) ->
-        get({This, serverPort}).
-
-getServerPath(This) ->
-        get({This, serverPath}).
-
-getUserName(This) ->
-        get({This, userName}).
-
-getPassword(This) ->
-        get({This, password}).
-
-getProxyProtocol(This) ->
-        get({This, proxyProtocol}).
-
-getProxyServer(This) ->
-        get({This, proxyServer}).
-
-getProxyPath(This) ->
-        get({This, proxyPath}).
-
-getProxyPort(This) ->
-        get({This, proxyPort}).
-
-getProxyUserName(This) ->
-        get({This, proxyUserName}).
-
-getProxyPassword(This) ->
-        get({This, proxyPassword}).
-
-getTimeout(This) ->
-        get({This, timeout}).
-
-getProxyTimeout(This) ->
-        get({This, proxyTimeout}).
-
-getSpecial1(This) ->
-        get({This, special1}).
-
-getSpecial2(This) ->
-        get({This, special2}).
-
-getSpecial3(This) ->
-        get({This, special3}).
-
-getSpecial4(This) ->
-        get({This, special4}).
-
-getSpecial5(This) ->
-        get({This, special5}).
-
-getSpecial6(This) ->
-        get({This, special6}).
-
-getSpecial7(This) ->
-        get({This, special7}).
-
-getSpecial8(This) ->
-        get({This, special8}).
-
-getSpecial9(This) ->
-        get({This, special9}).
-
-getLastModified(This) ->
-        get({This, lastModified}).
-
-getTimeEntered(This) ->
-        get({This, timeEntered}).
-
-setEnable(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, enable}, Value).
-
-setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, storeName}, Value).
-
-setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
-
-setPaymentMethod(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, paymentMethod}, Value).
-
-setMode(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, mode}, Value).
-
-setTestProtocol(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testProtocol}, Value).
-
-setTestServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testServer}, Value).
-
-setTestPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testPort}, Value).
-
-setTestPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testPath}, Value).
-
-setServerProtocol(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, serverProtocol}, Value).
-
-setServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, server}, Value).
-
-setServerPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, serverPort}, Value).
-
-setServerPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, serverPath}, Value).
-
-setTimeout(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeout}, Value).
-
-setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
-
-setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, password}, Value).
-
-setProxyProtocol(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyProtocol}, Value).
-
-setProxyServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyServer}, Value).
-
-setProxyPort(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyPort}, Value).
-
-setProxyPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyPath}, Value).
-
-setProxyUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyUserName}, Value).
-
-setProxyPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyPassword}, Value).
-
-setProxyTimeout(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, proxyTimeout}, Value).
-
-setSpecial1(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special1}, Value).
-
-setSpecial2(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special2}, Value).
-
-setSpecial3(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special3}, Value).
-
-setSpecial4(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special4}, Value).
-
-setSpecial5(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special5}, Value).
-
-setSpecial6(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special6}, Value).
-
-setSpecial7(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special7}, Value).
-
-setSpecial8(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special8}, Value).
-
-setSpecial9(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, special9}, Value).
-
-setLastModified(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, lastModified}, Value).
-
-setTimeEntered(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, timeEntered}, Value).
-
-% throws Exception
-toHashMap(This) ->
-        (get({This, '$class'})):toHashMap(This, true).
-
-% throws Exception
-toHashMap(This, IsEncrypted) when is_boolean(IsEncrypted) ->
-        PaymentGatewayHashMap = (fun(Target_N75285) -> (get({Target_N75285, '$class'})):createHashMap(Target_N75285) end)('StdUtil':getInstance()),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N75403) -> (get({Target_N75403, '$class'})):toString(Target_N75403) end)(get({'StoreFrontData':getInstance(), 'NAME'})), get({This, storeName})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), (get({This, '$class'})):getName(This)),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentData', 'METHOD'}), '$class'})):toString(get({'PaymentData', 'METHOD'})), get({This, paymentMethod})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'MODE'}), '$class'})):toString(get({'PaymentGatewayData', 'MODE'})), get({This, mode})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPROTOCOL'})), get({This, testProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTSERVER'})), get({This, testServer})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPORT'})), get({This, testPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TESTPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'TESTPATH'})), get({This, testPath})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVERPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPROTOCOL'})), get({This, serverProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVER'})), get({This, server})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVERPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPORT'})), get({This, serverPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SERVERPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'SERVERPATH'})), get({This, serverPath})),
-        case IsEncrypted of
-            true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
-            false ->
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'USERNAME'}), '$class'})):toString(get({'UserData', 'USERNAME'})), get({This, userName})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'UserData', 'PASSWORD'}), '$class'})):toString(get({'UserData', 'PASSWORD'})), get({This, password}))
-        end,
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'TIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'TIMEOUT'})), get({This, timeout})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPROTOCOL'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPROTOCOL'})), get({This, proxyProtocol})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYSERVER'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYSERVER'})), get({This, proxyServer})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPORT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPORT'})), get({This, proxyPort})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPATH'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPATH'})), get({This, proxyPath})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYUSERNAME'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYUSERNAME'})), get({This, proxyUserName})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYPASSWORD'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYPASSWORD'})), get({This, proxyPassword})),
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'PROXYTIMEOUT'}), '$class'})):toString(get({'PaymentGatewayData', 'PROXYTIMEOUT'})), get({This, proxyTimeout})),
-        case IsEncrypted of
-            true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special4}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special5}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special6}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special7}))),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})), (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special8})));
-            false ->
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL1'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL1'})), get({This, special1})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL2'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL2'})), get({This, special2})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL3'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL3'})), get({This, special3})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL4'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL4'})), get({This, special4})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL5'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL5'})), get({This, special5})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL6'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL6'})), get({This, special6})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL7'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL7'})), get({This, special7})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL8'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL8'})), get({This, special8})),
-            (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (get({get({'PaymentGatewayData', 'SPECIAL9'}), '$class'})):toString(get({'PaymentGatewayData', 'SPECIAL9'})), get({This, special9}))
-        end,
-        (get({PaymentGatewayHashMap, '$class'})):put(PaymentGatewayHashMap, (fun(Target_N78151) -> (get({Target_N78151, '$class'})):toString(Target_N78151) end)(get({'EntryData':getInstance(), 'LASTMODIFIED'})), get({This, lastModified})),
-        PaymentGatewayHashMap.
-
-toVector(This) ->
-        (get({This, '$class'})):toVector(This, true).
-
-toVector(This, IsEncrypted) when is_boolean(IsEncrypted) ->
-        UpdateVector = 'BasicArrayListD':new(),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, enable})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, storeName})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, (get({This, '$class'})):getName(This)),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, paymentMethod})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, mode})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testProtocol})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testServer})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testPort})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, testPath})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverProtocol})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, server})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverPort})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, serverPath})),
-        case IsEncrypted of
-            true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, userName}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, password})));
-            false ->
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, userName})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, password}))
-        end,
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, timeout})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyProtocol})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyServer})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyPort})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyPath})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyUserName})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyPassword})),
-        (get({UpdateVector, '$class'})):add(UpdateVector, get({This, proxyTimeout})),
-        case IsEncrypted of
-            true ->
-            put({local, superCrypt}, 'SuperCrypt':new(get({'PaymentGatewayData', 'CRYPTNUM'}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special1}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special2}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special3}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special4}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special5}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special6}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special7}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special8}))),
-            (get({UpdateVector, '$class'})):add(UpdateVector, (get({get({local, superCrypt}), '$class'})):encrypt(get({local, superCrypt}), get({This, special9})));
-            false ->
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special1})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special2})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special3})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special4})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special5})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special6})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special7})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special8})),
-            (get({UpdateVector, '$class'})):add(UpdateVector, get({This, special9}))
-        end,
-        UpdateVector.
-
-% throws Exception
-getKey(This) ->
-        'PaymentGatewayPrimaryKey':new((get({This, '$class'})):getStoreName(This), (get({This, '$class'})):getName(This)).
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
+
+defmodule PaymentGateway do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [PaymentGatewayInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_setEnable), do: String
+  def jparam_type(:jm_setStoreName), do: String
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setPaymentMethod), do: String
+  def jparam_type(:jm_setMode), do: String
+  def jparam_type(:jm_setTestProtocol), do: String
+  def jparam_type(:jm_setTestServer), do: String
+  def jparam_type(:jm_setTestPort), do: String
+  def jparam_type(:jm_setTestPath), do: String
+  def jparam_type(:jm_setServerProtocol), do: String
+  def jparam_type(:jm_setServer), do: String
+  def jparam_type(:jm_setServerPort), do: String
+  def jparam_type(:jm_setServerPath), do: String
+  def jparam_type(:jm_setTimeout), do: String
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(:jm_setProxyProtocol), do: String
+  def jparam_type(:jm_setProxyServer), do: String
+  def jparam_type(:jm_setProxyPort), do: String
+  def jparam_type(:jm_setProxyPath), do: String
+  def jparam_type(:jm_setProxyUserName), do: String
+  def jparam_type(:jm_setProxyPassword), do: String
+  def jparam_type(:jm_setProxyTimeout), do: String
+  def jparam_type(:jm_setSpecial1), do: String
+  def jparam_type(:jm_setSpecial2), do: String
+  def jparam_type(:jm_setSpecial3), do: String
+  def jparam_type(:jm_setSpecial4), do: String
+  def jparam_type(:jm_setSpecial5), do: String
+  def jparam_type(:jm_setSpecial6), do: String
+  def jparam_type(:jm_setSpecial7), do: String
+  def jparam_type(:jm_setSpecial8), do: String
+  def jparam_type(:jm_setSpecial9), do: String
+  def jparam_type(:jm_setLastModified), do: String
+  def jparam_type(:jm_setTimeEntered), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :storeName, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :enable, nil)
+    JR.put(this, :paymentMethod, nil)
+    JR.put(this, :mode, nil)
+    JR.put(this, :testProtocol, nil)
+    JR.put(this, :testServer, nil)
+    JR.put(this, :testPort, nil)
+    JR.put(this, :testPath, nil)
+    JR.put(this, :serverProtocol, nil)
+    JR.put(this, :server, nil)
+    JR.put(this, :serverPort, nil)
+    JR.put(this, :serverPath, nil)
+    JR.put(this, :timeout, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :password, nil)
+    JR.put(this, :proxyProtocol, nil)
+    JR.put(this, :proxyServer, nil)
+    JR.put(this, :proxyPort, nil)
+    JR.put(this, :proxyPath, nil)
+    JR.put(this, :proxyUserName, nil)
+    JR.put(this, :proxyPassword, nil)
+    JR.put(this, :proxyTimeout, nil)
+    JR.put(this, :special1, nil)
+    JR.put(this, :special2, nil)
+    JR.put(this, :special3, nil)
+    JR.put(this, :special4, nil)
+    JR.put(this, :special5, nil)
+    JR.put(this, :special6, nil)
+    JR.put(this, :special7, nil)
+    JR.put(this, :special8, nil)
+    JR.put(this, :special9, nil)
+    JR.put(this, :lastModified, nil)
+    JR.put(this, :timeEntered, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
+
+
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
+
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_getFormData, [p_hashMap])
+    end)
+  end
+
+
+  def jm_getFormData(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_empty = JR.get(l_stringUtil, :EMPTY_STRING)
+        JR.rput(this, :storeName, JR.call(p_hashMap, :jm_get, [JR.call(JR.get(StoreFrontData.jm_getInstance(), :NAME), :jm_toString, [])]))
+        JR.rput(this, :name, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_NAME(), :jm_toString, [])]))
+        JR.rput(this, :enable, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.call(JR.get(EntryData.jm_getInstance(), :ENABLE), :jm_toString, [])])]))
+        JR.rput(this, :paymentMethod, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.call(PaymentData.jstatic_METHOD(), :jm_toString, [])])]))
+        JR.rput(this, :mode, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_MODE(), :jm_toString, [])])]))
+        JR.rput(this, :testProtocol, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_TESTPROTOCOL(), :jm_toString, [])])]))
+        JR.rput(this, :testServer, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_TESTSERVER(), :jm_toString, [])])]))
+        JR.rput(this, :testPort, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_TESTPORT(), :jm_toString, [])])]))
+        JR.rput(this, :testPath, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_TESTPATH(), :jm_toString, [])]))
+        if (JR.get(this, :testPath) == nil) do
+            JR.rput(this, :testPath, l_empty)
+        end
+        JR.rput(this, :serverProtocol, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SERVERPROTOCOL(), :jm_toString, [])]))
+        if (JR.get(this, :serverProtocol) == nil) do
+            JR.rput(this, :serverProtocol, l_empty)
+        end
+        JR.rput(this, :server, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SERVER(), :jm_toString, [])]))
+        if (JR.get(this, :server) == nil) do
+            JR.rput(this, :server, l_empty)
+        end
+        JR.rput(this, :serverPort, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SERVERPORT(), :jm_toString, [])]))
+        if (JR.get(this, :serverPort) == nil) do
+            JR.rput(this, :serverPort, l_empty)
+        end
+        JR.rput(this, :serverPath, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SERVERPATH(), :jm_toString, [])]))
+        if (JR.get(this, :serverPath) == nil) do
+            JR.rput(this, :serverPath, l_empty)
+        end
+        JR.rput(this, :userName, JR.call(p_hashMap, :jm_get, [JR.call(UserData.jstatic_USERNAME(), :jm_toString, [])]))
+        if (JR.get(this, :userName) == nil) do
+            JR.rput(this, :userName, l_empty)
+        end
+        JR.rput(this, :password, JR.call(p_hashMap, :jm_get, [JR.call(UserData.jstatic_PASSWORD(), :jm_toString, [])]))
+        if (JR.get(this, :password) == nil) do
+            JR.rput(this, :password, l_empty)
+        end
+        JR.rput(this, :timeout, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_TIMEOUT(), :jm_toString, [])]))
+        if (JR.get(this, :timeout) == nil) do
+            JR.rput(this, :timeout, l_empty)
+        end
+        JR.rput(this, :proxyProtocol, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYPROTOCOL(), :jm_toString, [])]))
+        if (JR.get(this, :proxyProtocol) == nil) do
+            JR.rput(this, :proxyProtocol, l_empty)
+        end
+        JR.rput(this, :proxyServer, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYSERVER(), :jm_toString, [])]))
+        if (JR.get(this, :proxyServer) == nil) do
+            JR.rput(this, :proxyServer, l_empty)
+        end
+        JR.rput(this, :proxyPort, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYPORT(), :jm_toString, [])]))
+        if (JR.get(this, :proxyPort) == nil) do
+            JR.rput(this, :proxyPort, l_empty)
+        end
+        JR.rput(this, :proxyPath, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYPATH(), :jm_toString, [])]))
+        if (JR.get(this, :proxyPath) == nil) do
+            JR.rput(this, :proxyPath, l_empty)
+        end
+        JR.rput(this, :proxyUserName, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYUSERNAME(), :jm_toString, [])]))
+        if (JR.get(this, :proxyUserName) == nil) do
+            JR.rput(this, :proxyUserName, l_empty)
+        end
+        JR.rput(this, :proxyPassword, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYPASSWORD(), :jm_toString, [])]))
+        if (JR.get(this, :proxyPassword) == nil) do
+            JR.rput(this, :proxyPassword, l_empty)
+        end
+        JR.rput(this, :proxyTimeout, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_PROXYTIMEOUT(), :jm_toString, [])]))
+        if (JR.get(this, :proxyTimeout) == nil) do
+            JR.rput(this, :proxyTimeout, l_empty)
+        end
+        JR.rput(this, :special1, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL1(), :jm_toString, [])]))
+        if (JR.get(this, :special1) == nil) do
+            JR.rput(this, :special1, l_empty)
+        end
+        JR.rput(this, :special2, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL2(), :jm_toString, [])]))
+        if (JR.get(this, :special2) == nil) do
+            JR.rput(this, :special2, l_empty)
+        end
+        JR.rput(this, :special3, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL3(), :jm_toString, [])]))
+        if (JR.get(this, :special3) == nil) do
+            JR.rput(this, :special3, l_empty)
+        end
+        JR.rput(this, :special4, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL4(), :jm_toString, [])]))
+        if (JR.get(this, :special4) == nil) do
+            JR.rput(this, :special4, l_empty)
+        end
+        JR.rput(this, :special5, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL5(), :jm_toString, [])]))
+        if (JR.get(this, :special5) == nil) do
+            JR.rput(this, :special5, l_empty)
+        end
+        JR.rput(this, :special6, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL6(), :jm_toString, [])]))
+        if (JR.get(this, :special6) == nil) do
+            JR.rput(this, :special6, l_empty)
+        end
+        JR.rput(this, :special7, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL7(), :jm_toString, [])]))
+        if (JR.get(this, :special7) == nil) do
+            JR.rput(this, :special7, l_empty)
+        end
+        JR.rput(this, :special8, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL8(), :jm_toString, [])]))
+        if (JR.get(this, :special8) == nil) do
+            JR.rput(this, :special8, l_empty)
+        end
+        JR.rput(this, :special9, JR.call(p_hashMap, :jm_get, [JR.call(PaymentGatewayData.jstatic_SPECIAL9(), :jm_toString, [])]))
+        if (JR.get(this, :special9) == nil) do
+            JR.rput(this, :special9, l_empty)
+        end
+        JR.rput(this, :lastModified, JR.call(p_hashMap, :jm_get, [JR.call(JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), :jm_toString, [])]))
+        if (JR.get(this, :lastModified) == nil) do
+            JR.rput(this, :lastModified, l_empty)
+        end
+        JR.rput(this, :timeEntered, JR.call(p_hashMap, :jm_get, [JR.call(JR.get(EntryData.jm_getInstance(), :TIMECREATED), :jm_toString, [])]))
+        if (JR.get(this, :timeEntered) == nil) do
+            JR.rput(this, :timeEntered, l_empty)
+        end
+    end)
+  end
+
+
+  def jm_getStoreName(this) do
+    _ = this
+    JR.get(this, :storeName)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_getEnable(this) do
+    _ = this
+    JR.get(this, :enable)
+  end
+
+
+  def jm_getPaymentMethod(this) do
+    _ = this
+    JR.get(this, :paymentMethod)
+  end
+
+
+  def jm_getMode(this) do
+    _ = this
+    JR.get(this, :mode)
+  end
+
+
+  def jm_getTestProtocol(this) do
+    _ = this
+    JR.get(this, :testProtocol)
+  end
+
+
+  def jm_getTestServer(this) do
+    _ = this
+    JR.get(this, :testServer)
+  end
+
+
+  def jm_getTestPort(this) do
+    _ = this
+    JR.get(this, :testPort)
+  end
+
+
+  def jm_getTestPath(this) do
+    _ = this
+    JR.get(this, :testPath)
+  end
+
+
+  def jm_getServerProtocol(this) do
+    _ = this
+    JR.get(this, :serverProtocol)
+  end
+
+
+  def jm_getServer(this) do
+    _ = this
+    JR.get(this, :server)
+  end
+
+
+  def jm_getServerPort(this) do
+    _ = this
+    JR.get(this, :serverPort)
+  end
+
+
+  def jm_getServerPath(this) do
+    _ = this
+    JR.get(this, :serverPath)
+  end
+
+
+  def jm_getUserName(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
+
+
+  def jm_getPassword(this) do
+    _ = this
+    JR.get(this, :password)
+  end
+
+
+  def jm_getProxyProtocol(this) do
+    _ = this
+    JR.get(this, :proxyProtocol)
+  end
+
+
+  def jm_getProxyServer(this) do
+    _ = this
+    JR.get(this, :proxyServer)
+  end
+
+
+  def jm_getProxyPath(this) do
+    _ = this
+    JR.get(this, :proxyPath)
+  end
+
+
+  def jm_getProxyPort(this) do
+    _ = this
+    JR.get(this, :proxyPort)
+  end
+
+
+  def jm_getProxyUserName(this) do
+    _ = this
+    JR.get(this, :proxyUserName)
+  end
+
+
+  def jm_getProxyPassword(this) do
+    _ = this
+    JR.get(this, :proxyPassword)
+  end
+
+
+  def jm_getTimeout(this) do
+    _ = this
+    JR.get(this, :timeout)
+  end
+
+
+  def jm_getProxyTimeout(this) do
+    _ = this
+    JR.get(this, :proxyTimeout)
+  end
+
+
+  def jm_getSpecial1(this) do
+    _ = this
+    JR.get(this, :special1)
+  end
+
+
+  def jm_getSpecial2(this) do
+    _ = this
+    JR.get(this, :special2)
+  end
+
+
+  def jm_getSpecial3(this) do
+    _ = this
+    JR.get(this, :special3)
+  end
+
+
+  def jm_getSpecial4(this) do
+    _ = this
+    JR.get(this, :special4)
+  end
+
+
+  def jm_getSpecial5(this) do
+    _ = this
+    JR.get(this, :special5)
+  end
+
+
+  def jm_getSpecial6(this) do
+    _ = this
+    JR.get(this, :special6)
+  end
+
+
+  def jm_getSpecial7(this) do
+    _ = this
+    JR.get(this, :special7)
+  end
+
+
+  def jm_getSpecial8(this) do
+    _ = this
+    JR.get(this, :special8)
+  end
+
+
+  def jm_getSpecial9(this) do
+    _ = this
+    JR.get(this, :special9)
+  end
+
+
+  def jm_getLastModified(this) do
+    _ = this
+    JR.get(this, :lastModified)
+  end
+
+
+  def jm_getTimeEntered(this) do
+    _ = this
+    JR.get(this, :timeEntered)
+  end
+
+
+  def jm_setEnable(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :enable, p_value)
+    end)
+  end
+
+
+  def jm_setStoreName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :storeName, p_value)
+    end)
+  end
+
+
+  def jm_setName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :name, p_value)
+    end)
+  end
+
+
+  def jm_setPaymentMethod(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :paymentMethod, p_value)
+    end)
+  end
+
+
+  def jm_setMode(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mode, p_value)
+    end)
+  end
+
+
+  def jm_setTestProtocol(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :testProtocol, p_value)
+    end)
+  end
+
+
+  def jm_setTestServer(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :testServer, p_value)
+    end)
+  end
+
+
+  def jm_setTestPort(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :testPort, p_value)
+    end)
+  end
+
+
+  def jm_setTestPath(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :testPath, p_value)
+    end)
+  end
+
+
+  def jm_setServerProtocol(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :serverProtocol, p_value)
+    end)
+  end
+
+
+  def jm_setServer(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :server, p_value)
+    end)
+  end
+
+
+  def jm_setServerPort(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :serverPort, p_value)
+    end)
+  end
+
+
+  def jm_setServerPath(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :serverPath, p_value)
+    end)
+  end
+
+
+  def jm_setTimeout(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeout, p_value)
+    end)
+  end
+
+
+  def jm_setUserName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userName, p_value)
+    end)
+  end
+
+
+  def jm_setPassword(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :password, p_value)
+    end)
+  end
+
+
+  def jm_setProxyProtocol(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyProtocol, p_value)
+    end)
+  end
+
+
+  def jm_setProxyServer(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyServer, p_value)
+    end)
+  end
+
+
+  def jm_setProxyPort(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyPort, p_value)
+    end)
+  end
+
+
+  def jm_setProxyPath(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyPath, p_value)
+    end)
+  end
+
+
+  def jm_setProxyUserName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyUserName, p_value)
+    end)
+  end
+
+
+  def jm_setProxyPassword(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyPassword, p_value)
+    end)
+  end
+
+
+  def jm_setProxyTimeout(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :proxyTimeout, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial1(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special1, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial2(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special2, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial3(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special3, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial4(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special4, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial5(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special5, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial6(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special6, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial7(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special7, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial8(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special8, p_value)
+    end)
+  end
+
+
+  def jm_setSpecial9(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :special9, p_value)
+    end)
+  end
+
+
+  def jm_setLastModified(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :lastModified, p_value)
+    end)
+  end
+
+
+  def jm_setTimeEntered(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :timeEntered, p_value)
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    _ = this
+    JR.call(this, :jm_toHashMap, [true])
+  end
+
+
+  def jm_toHashMap(this, p_isEncrypted) when is_boolean(p_isEncrypted) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_paymentGatewayHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :ENABLE), JR.get(this, :enable)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(JR.get(StoreFrontData.jm_getInstance(), :NAME), :jm_toString, []), JR.get(this, :storeName)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_NAME(), :jm_toString, []), JR.call(this, :jm_getName, [])])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentData.jstatic_METHOD(), :jm_toString, []), JR.get(this, :paymentMethod)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_MODE(), :jm_toString, []), JR.get(this, :mode)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_TESTPROTOCOL(), :jm_toString, []), JR.get(this, :testProtocol)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_TESTSERVER(), :jm_toString, []), JR.get(this, :testServer)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_TESTPORT(), :jm_toString, []), JR.get(this, :testPort)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_TESTPATH(), :jm_toString, []), JR.get(this, :testPath)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SERVERPROTOCOL(), :jm_toString, []), JR.get(this, :serverProtocol)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SERVER(), :jm_toString, []), JR.get(this, :server)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SERVERPORT(), :jm_toString, []), JR.get(this, :serverPort)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SERVERPATH(), :jm_toString, []), JR.get(this, :serverPath)])
+        if p_isEncrypted do
+            JR.lset(f, :superCrypt, SuperCrypt.jnew(PaymentGatewayData.jstatic_CRYPTNUM()))
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(UserData.jstatic_USERNAME(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :userName)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(UserData.jstatic_PASSWORD(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :password)])])
+        else
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(UserData.jstatic_USERNAME(), :jm_toString, []), JR.get(this, :userName)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(UserData.jstatic_PASSWORD(), :jm_toString, []), JR.get(this, :password)])
+        end
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_TIMEOUT(), :jm_toString, []), JR.get(this, :timeout)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYPROTOCOL(), :jm_toString, []), JR.get(this, :proxyProtocol)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYSERVER(), :jm_toString, []), JR.get(this, :proxyServer)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYPORT(), :jm_toString, []), JR.get(this, :proxyPort)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYPATH(), :jm_toString, []), JR.get(this, :proxyPath)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYUSERNAME(), :jm_toString, []), JR.get(this, :proxyUserName)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYPASSWORD(), :jm_toString, []), JR.get(this, :proxyPassword)])
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_PROXYTIMEOUT(), :jm_toString, []), JR.get(this, :proxyTimeout)])
+        if p_isEncrypted do
+            JR.lset(f, :superCrypt, SuperCrypt.jnew(PaymentGatewayData.jstatic_CRYPTNUM()))
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL1(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special1)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL2(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special2)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL3(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special3)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL4(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special4)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL5(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special5)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL6(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special6)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL7(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special7)])])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL8(), :jm_toString, []), JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special8)])])
+        else
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL1(), :jm_toString, []), JR.get(this, :special1)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL2(), :jm_toString, []), JR.get(this, :special2)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL3(), :jm_toString, []), JR.get(this, :special3)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL4(), :jm_toString, []), JR.get(this, :special4)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL5(), :jm_toString, []), JR.get(this, :special5)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL6(), :jm_toString, []), JR.get(this, :special6)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL7(), :jm_toString, []), JR.get(this, :special7)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL8(), :jm_toString, []), JR.get(this, :special8)])
+            JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(PaymentGatewayData.jstatic_SPECIAL9(), :jm_toString, []), JR.get(this, :special9)])
+        end
+        JR.call(l_paymentGatewayHashMap, :jm_put, [JR.call(JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), :jm_toString, []), JR.get(this, :lastModified)])
+        throw({:jreturn, l_paymentGatewayHashMap})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    _ = this
+    JR.call(this, :jm_toVector, [true])
+  end
+
+
+  def jm_toVector(this, p_isEncrypted) when is_boolean(p_isEncrypted) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_updateVector = BasicArrayListD.jnew()
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :enable)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :storeName)])
+        JR.call(l_updateVector, :jm_add, [JR.call(this, :jm_getName, [])])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :paymentMethod)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :mode)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :testProtocol)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :testServer)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :testPort)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :testPath)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :serverProtocol)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :server)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :serverPort)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :serverPath)])
+        if p_isEncrypted do
+            JR.lset(f, :superCrypt, SuperCrypt.jnew(PaymentGatewayData.jstatic_CRYPTNUM()))
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :userName)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :password)])])
+        else
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :userName)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :password)])
+        end
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :timeout)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyProtocol)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyServer)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyPort)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyPath)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyUserName)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyPassword)])
+        JR.call(l_updateVector, :jm_add, [JR.get(this, :proxyTimeout)])
+        if p_isEncrypted do
+            JR.lset(f, :superCrypt, SuperCrypt.jnew(PaymentGatewayData.jstatic_CRYPTNUM()))
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special1)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special2)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special3)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special4)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special5)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special6)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special7)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special8)])])
+            JR.call(l_updateVector, :jm_add, [JR.call(JR.lget(f, :superCrypt), :jm_encrypt, [JR.get(this, :special9)])])
+        else
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special1)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special2)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special3)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special4)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special5)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special6)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special7)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special8)])
+            JR.call(l_updateVector, :jm_add, [JR.get(this, :special9)])
+        end
+        throw({:jreturn, l_updateVector})
+    end)
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    PaymentGatewayPrimaryKey.jnew(JR.call(this, :jm_getStoreName, []), JR.call(this, :jm_getName, []))
+  end
+end
+
 

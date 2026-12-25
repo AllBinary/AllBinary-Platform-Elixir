@@ -16,6 +16,7 @@
 defmodule LayerPlacer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -37,7 +38,7 @@ defmodule LayerPlacer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
+        JR.rput(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
         
         
     nil
@@ -56,8 +57,8 @@ defmodule LayerPlacer do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :layerInterfaceVisitor, p_layerInterfaceVisitor)
-        JR.put(this, :dimension, p_dimension)
+        JR.rput(this, :layerInterfaceVisitor, p_layerInterfaceVisitor)
+        JR.rput(this, :dimension, p_dimension)
     end)
   end
 
@@ -69,14 +70,14 @@ defmodule LayerPlacer do
       _ = f
         l_size = JR.call(p_list, :jm_size, [])
         JR.lset(f, :layerPlacementInterface, nil)
-        (jloop_n66206 = fn jloop_n66206, l_index ->
+        (jloop_n70193 = fn jloop_n70193, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :layerPlacementInterface, JR.aget(JR.get(p_list, :objectArray), l_index))
             JR.call(this, :jm_process, [JR.lget(f, :layerPlacementInterface)])
-            jloop_n66206.(jloop_n66206, JR.int32(l_index + 1))
+            jloop_n70193.(jloop_n70193, JR.int32(l_index + 1))
           end
         end
-        jloop_n66206.(jloop_n66206, 0))
+        jloop_n70193.(jloop_n70193, 0))
     end)
   end
 
@@ -99,9 +100,9 @@ defmodule LayerPlacer do
         JR.jwhile(fn -> JR.call(JR.get(this, :enumerationUtil), :jm_hasMoreElements, [l_enumeration]) end, fn ->
             JR.lset(f, :point, JR.call(JR.get(this, :enumerationUtil), :jm_nextElement, [l_enumeration]))
             JR.lset(f, :layerHashtable, JR.call(l_hashtable, :jm_get, [JR.lget(f, :point)]))
-            JR.lset(f, :x, JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(l_relativePoint, :jm_getX, [])))
-            JR.lset(f, :y, JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(l_relativePoint, :jm_getY, [])))
-            JR.lset(f, :z, JR.add(JR.call(JR.lget(f, :point), :jm_getZ, []), JR.call(l_relativePoint, :jm_getZ, [])))
+            JR.lset(f, :x, JR.int32(JR.call(JR.lget(f, :point), :jm_getX, []) + JR.call(l_relativePoint, :jm_getX, [])))
+            JR.lset(f, :y, JR.int32(JR.call(JR.lget(f, :point), :jm_getY, []) + JR.call(l_relativePoint, :jm_getY, [])))
+            JR.lset(f, :z, JR.int32(JR.call(JR.lget(f, :point), :jm_getZ, []) + JR.call(l_relativePoint, :jm_getZ, [])))
             JR.lset(f, :layerInterface, JR.call(l_layerInterfaceFactory, :jm_getNexInstance, [JR.lget(f, :layerHashtable), JR.lget(f, :x), JR.lget(f, :y), JR.lget(f, :z)]))
             JR.call(JR.get(this, :layerInterfaceVisitor), :jm_visit, [JR.lget(f, :layerInterface)])
         end)
@@ -119,15 +120,15 @@ defmodule LayerPlacer do
         if (l_layerPlacementType == JR.get(LayerPlacementTypeFactory.jm_getInstance(), :MAP)) do
             JR.lset(f, :width, JR.call(p_layerPlacementInterface, :jm_getWidth, []))
             JR.lset(f, :height, JR.call(p_layerPlacementInterface, :jm_getHeight, []))
-            JR.lset(f, :x, (JR.divide(((JR.call(JR.get(this, :dimension), :jm_getX, []) - JR.lget(f, :width))), 2)))
-            JR.lset(f, :y, (JR.divide(((JR.call(JR.get(this, :dimension), :jm_getY, []) - JR.lget(f, :height))), 2)))
+            JR.lset(f, :x, (div((JR.int32(JR.call(JR.get(this, :dimension), :jm_getX, []) - JR.lget(f, :width))), 2)))
+            JR.lset(f, :y, (div((JR.int32(JR.call(JR.get(this, :dimension), :jm_getY, []) - JR.lget(f, :height))), 2)))
             throw({:jreturn, JR.call(l_pointFactory, :jm_createXY, [JR.lget(f, :x), JR.lget(f, :y)])})
         else
             if (l_layerPlacementType == JR.get(LayerPlacementTypeFactory.jm_getInstance(), :UP)) do
             JR.lset(f, :width, JR.call(p_layerPlacementInterface, :jm_getWidth, []))
             JR.lset(f, :height, JR.call(p_layerPlacementInterface, :jm_getHeight, []))
-            JR.lset(f, :x, (JR.divide(((JR.call(JR.get(this, :dimension), :jm_getX, []) - JR.lget(f, :width))), 2)))
-            JR.lset(f, :y, -JR.lget(f, :height))
+            JR.lset(f, :x, (div((JR.int32(JR.call(JR.get(this, :dimension), :jm_getX, []) - JR.lget(f, :width))), 2)))
+            JR.lset(f, :y, JR.int32(-JR.lget(f, :height)))
             throw({:jreturn, JR.call(l_pointFactory, :jm_createXY, [JR.lget(f, :x), JR.lget(f, :y)])})
         else
             throw({:jexception, JR.exception("Exception", "PlacementType Not Recognized")})

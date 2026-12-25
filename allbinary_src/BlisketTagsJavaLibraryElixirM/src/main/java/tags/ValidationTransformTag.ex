@@ -1,158 +1,222 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package tags
-% import java.lang.reflect.Method
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.JspTagException
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import taghelpers.ValidatedViewHelperFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags
 
--module('ValidationTransformTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ValidationTransformTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, xslFile}, undefined),
-    put({This, logic}, false),
-    ok.
+  def jparam_type(:jm_setXsl), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :xslFile, nil)
+    JR.put(this, :logic, false)
+    nil
+  end
 
-'$init'(This) ->
-        'TransformTag':'$init'(This, 'ValidatedViewHelperFactory':new()),
-        init_fields(This),
-        put({This, logic}, true).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
-setXsl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value),
-        (get({This, '$class'})):setTemplateFile(This, get({This, xslFile})).
 
-setLogic(This, Logic) when is_boolean(Logic) ->
-        put({This, logic}, Logic).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-isValid(This) ->
-        try
-            HelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, get({get({This, commonStrings}), 'IS_VALID'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformTag.jinit(this, ValidatedViewHelperFactory.jnew())
+        ValidationTransformTag.jinitfields(this)
+        JR.put(this, :logic, true)
+    end)
+  end
 
-% throws Exception
-validationInfo(This) ->
-        try
-            AddressHelperClass = get({(get({This, '$class'})):getHelper(This), '$class'}),
-            Method = (get({AddressHelperClass, '$class'})):getMethod(AddressHelperClass, "validationInfo", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, (get({This, '$class'})):getHelper(This), undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "validationInfo()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                true ->
-                put({local, stringBuffer}, 'StringMaker':new()),
-                Request = (get({get({This, pageContext}), '$class'})):getRequest(get({This, pageContext})),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "ValidationViewTag Start For: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({This, '$class'})):getName(This)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\nView FIle: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({This, '$class'})):getObjectFile(This)),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\nRequest URI: "),
-                (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({Request, '$class'})):getRequestURI(Request)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                false -> ok
-            end,
-            (get({This, '$class'})):setHelper(This),
-            case (get({This, '$class'})):isValid(This) of
-                true ->
-                'TransformTag':doStartTag(This),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "View File: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({This, '$class'})):getObjectFile(This)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\nLogic includes body if true="),
-                    (get({get({local, stringBuffer}), '$class'})):appendboolean(get({local, stringBuffer}), get({This, logic})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                    false -> ok
-                end,
-                case get({This, logic}) of
-                    true ->
-                    throw({'$return', get({'ValidationTransformTag', 'EVAL_BODY_INCLUDE'})});
-                    false ->
-                    throw({'$return', get({'ValidationTransformTag', 'SKIP_BODY'})})
-                end;
-                false ->
-                (fun(Target_N67785) -> (get({Target_N67785, '$class'})):print(Target_N67785, (get({This, '$class'})):validationInfo(This)) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext}))),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "View File: "),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({This, '$class'})):getObjectFile(This)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\nisValid()=false"),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\nLogic skips body if true="),
-                    (get({get({local, stringBuffer}), '$class'})):appendboolean(get({local, stringBuffer}), get({This, logic})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, tagStrings}), 'DO_START_TAG'}));
-                    false -> ok
-                end,
-                case get({This, logic}) of
-                    true ->
-                    throw({'$return', get({'ValidationTransformTag', 'SKIP_BODY'})});
-                    false ->
-                    throw({'$return', get({'ValidationTransformTag', 'EVAL_BODY_INCLUDE'})})
+  def jm_setXsl(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :xslFile, p_value)
+        JR.call(this, :jm_setTemplateFile, [JR.get(this, :xslFile)])
+    end)
+  end
+
+  def jm_setXsl(this, a1), do: JR.scall(TransformTag, :jm_setXsl, [this, a1])
+
+
+  def jm_setLogic(this, p_logic) when is_boolean(p_logic) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :logic, p_logic)
+    end)
+  end
+
+  def jm_setLogic(this, a1), do: JR.scall(TransformTag, :jm_setLogic, [this, a1])
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_helperClass = JR.class_name(JR.call(this, :jm_getHelper, []))
+            l_method = JR.call(l_helperClass, :jm_getMethod, [JR.get(JR.get(this, :commonStrings), :IS_VALID), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.call(this, :jm_getHelper, []), nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_addressHelperClass = JR.class_name(JR.call(this, :jm_getHelper, []))
+            l_method = JR.call(l_addressHelperClass, :jm_getMethod, ["validationInfo", nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.call(this, :jm_getHelper, []), nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                JR.lset(f, :stringBuffer, StringMaker.jnew())
+                l_request = JR.call(JR.get(this, :pageContext), :jm_getRequest, [])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["ValidationViewTag Start For: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getName, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nView FIle: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getObjectFile, [])])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nRequest URI: "])
+                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_request, :jm_getRequestURI, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+            end
+            JR.call(this, :jm_setHelper, [])
+            if __MODULE__.jm_isValid(this) do
+                JR.scall(TransformTag, :jm_doStartTag, [this])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["View File: "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getObjectFile, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nLogic includes body if true="])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.get(this, :logic)])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                end
+                if JR.get(this, :logic) do
+                    throw({:jreturn, TransformTag.jstatic_EVAL_BODY_INCLUDE()})
+                else
+                    throw({:jreturn, TransformTag.jstatic_SKIP_BODY()})
+                end
+            else
+                JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [__MODULE__.jm_validationInfo(this)])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["View File: "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getObjectFile, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nisValid()=false"])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nLogic skips body if true="])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.get(this, :logic)])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :tagStrings), :DO_START_TAG)])
+                end
+                if JR.get(this, :logic) do
+                    throw({:jreturn, TransformTag.jstatic_SKIP_BODY()})
+                else
+                    throw({:jreturn, TransformTag.jstatic_EVAL_BODY_INCLUDE()})
                 end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'ValidationTransformTag', 'SKIP_BODY'})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TransformTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TransformTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-doEndTag(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAG'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Tag Ended", This, "doEndTag");
-            false -> ok
-        end,
-        put({This, logic}, true),
-        'TransformTag':doEndTag(This).
+
+  def jm_doEndTag(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAG)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Tag Ended", this, "doEndTag"])
+        end
+        JR.put(this, :logic, true)
+        throw({:jreturn, JR.scall(TransformTag, :jm_doEndTag, [this])})
+    end)
+  end
+end
+
 

@@ -1,46 +1,70 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.log
-% import org.allbinary.globals.Globals
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
--module('TestRemoteLogUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule TestRemoteLogUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'PATH'}, "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_PATH(), do: "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"
+  def jstatic_set_PATH(value), do: JR.static_put(__MODULE__, :PATH, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (fun(Target_N65699) -> (get({Target_N65699, '$class'})):init(Target_N65699, (get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})), get({'TestRemoteLogUtil', 'PATH'})) end)('Globals':getInstance()),
-        LogUtil = 'LogUtil':getInstance(),
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):put(LogUtil, get({CommonStrings, 'EXCEPTION'}), "Test", "TestClass", {'Exception', "Pretend Exception"}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(Globals.jm_getInstance(), :jm_init, [JR.call(JR.class_name(this), :jm_getClassLoader, []), TestRemoteLogUtil.jstatic_PATH()])
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), "Test", "TestClass", JR.exception("Exception", "Pretend Exception")])
+    end)
+  end
 
-% throws Exception
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        'TestRemoteLogUtil':new().
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      _ = nil
+        TestRemoteLogUtil.jnew()
+    end)
+  end
+end
+
 

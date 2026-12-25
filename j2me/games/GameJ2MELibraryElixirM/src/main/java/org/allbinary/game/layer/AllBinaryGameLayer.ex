@@ -16,6 +16,7 @@
 defmodule AllBinaryGameLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [ViewPositionEventListenerInterface, OpenGLSurfaceChangedInterface]
   def jstatic_method?(:jm_createPaintable, 0), do: true
@@ -45,11 +46,11 @@ defmodule AllBinaryGameLayer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
-        JR.put(this, :RED, JR.get(BasicColorFactory.jm_getInstance(), :RED))
-        JR.put(this, :paintable, AllBinaryGameLayer.jm_createPaintable())
-        JR.put(this, :gameKeyEventList, BasicArrayListD.jnew())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
+        JR.rput(this, :RED, JR.get(BasicColorFactory.jm_getInstance(), :RED))
+        JR.rput(this, :paintable, AllBinaryGameLayer.jm_createPaintable())
+        JR.rput(this, :gameKeyEventList, BasicArrayListD.jnew())
     nil
   end
 

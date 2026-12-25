@@ -16,14 +16,25 @@
 defmodule ViewPositionBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GPoint
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_setAllbinaryLayer), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_NULL_VIEW_POSITION(), do: JR.static_get(__MODULE__, :NULL_VIEW_POSITION, fn -> ViewPositionBase.jnew(0, 0, 0) end)
+def jstatic_NULL_VIEW_POSITION(), do: JR.static_get(__MODULE__, :NULL_VIEW_POSITION, fn -> nil end)
   def jstatic_set_NULL_VIEW_POSITION(value), do: JR.static_put(__MODULE__, :NULL_VIEW_POSITION, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_VIEW_POSITION, fn -> jstatic_set_NULL_VIEW_POSITION(ViewPositionBase.jnew(0, 0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this

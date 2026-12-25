@@ -16,6 +16,7 @@
 defmodule LockablePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ItemPaintable
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule LockablePaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animation, JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getInstance, [0]))
+        JR.rput(this, :animation, JR.call(JR.call(FeaturedAnimationInterfaceFactoryInterfaceFactory.jm_getInstance(), :jm_get, [JR.get(LockedResources.jm_getInstance(), :LOCKED_DEMO_GAME_FEATURE_RESOURCE)]), :jm_getInstance, [0]))
         
     nil
   end

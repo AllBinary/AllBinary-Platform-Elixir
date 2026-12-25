@@ -1,94 +1,266 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.advertisement
-% import org.allbinary.business.advertisement.image.AdvertisementImageInterface
-% import org.allbinary.business.advertisement.product.AdvertisementProductInterface
-% import org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
 
--module('AdvertisementInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule AdvertisementInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setArtist), do: String
+  def jparam_type(:jm_setArtistLink), do: String
+  def jparam_type(:jm_setTitle), do: String
+  def jparam_type(:jm_setDateAdded), do: String
+  def jparam_type(:jm_setDirectory), do: String
+  def jparam_type(:jm_setFramedLink), do: String
+  def jparam_type(:jm_setImage), do: AdvertisementImageInterface
+  def jparam_type(:jm_setProduct), do: AdvertisementProductInterface
+  def jparam_type(:jm_setThumbnail), do: AdvertisementThumbnailInterface
+  def jparam_type(_), do: nil
 
 
-getArtist(This) ->
-    erlang:error({abstract_method, getArtist}).
 
-getArtistLink(This) ->
-    erlang:error({abstract_method, getArtistLink}).
+  def jm_getArtist(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getArtist")})
+    end)
+  end
 
-getTitle(This) ->
-    erlang:error({abstract_method, getTitle}).
 
-getDateAdded(This) ->
-    erlang:error({abstract_method, getDateAdded}).
+  def jm_getArtistLink(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getArtistLink")})
+    end)
+  end
 
-getDirectory(This) ->
-    erlang:error({abstract_method, getDirectory}).
 
-getFramedLink(This) ->
-    erlang:error({abstract_method, getFramedLink}).
+  def jm_getTitle(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTitle")})
+    end)
+  end
 
-getListPrice(This) ->
-    erlang:error({abstract_method, getListPrice}).
 
-getOurPrice(This) ->
-    erlang:error({abstract_method, getOurPrice}).
+  def jm_getDateAdded(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDateAdded")})
+    end)
+  end
 
-getRank(This) ->
-    erlang:error({abstract_method, getRank}).
 
-getImage(This) ->
-    erlang:error({abstract_method, getImage}).
+  def jm_getDirectory(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDirectory")})
+    end)
+  end
 
-getProduct(This) ->
-    erlang:error({abstract_method, getProduct}).
 
-getThumbnail(This) ->
-    erlang:error({abstract_method, getThumbnail}).
+  def jm_getFramedLink(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFramedLink")})
+    end)
+  end
 
-getDisplayInBrowserContraintsInterface(This) ->
-    erlang:error({abstract_method, getDisplayInBrowserContraintsInterface}).
 
-setArtist(This, Artist) when (is_list(Artist) orelse Artist =:= undefined) ->
-    erlang:error({abstract_method, setArtist}).
+  def jm_getListPrice(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getListPrice")})
+    end)
+  end
 
-setArtistLink(This, ArtistLink) when (is_list(ArtistLink) orelse ArtistLink =:= undefined) ->
-    erlang:error({abstract_method, setArtistLink}).
 
-setTitle(This, Title) when (is_list(Title) orelse Title =:= undefined) ->
-    erlang:error({abstract_method, setTitle}).
+  def jm_getOurPrice(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getOurPrice")})
+    end)
+  end
 
-setDateAdded(This, DateAdded) when (is_list(DateAdded) orelse DateAdded =:= undefined) ->
-    erlang:error({abstract_method, setDateAdded}).
 
-setDirectory(This, Directory) when (is_list(Directory) orelse Directory =:= undefined) ->
-    erlang:error({abstract_method, setDirectory}).
+  def jm_getRank(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getRank")})
+    end)
+  end
 
-setFramedLink(This, FramedLink) when (is_list(FramedLink) orelse FramedLink =:= undefined) ->
-    erlang:error({abstract_method, setFramedLink}).
 
-setRank(This, Rank) when is_integer(Rank) ->
-    erlang:error({abstract_method, setRank}).
+  def jm_getImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getImage")})
+    end)
+  end
 
-setImage(This, AdvertisementImageInterface) ->
-    erlang:error({abstract_method, setImage}).
 
-setProduct(This, AdvertisementProductInterface) ->
-    erlang:error({abstract_method, setProduct}).
+  def jm_getProduct(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getProduct")})
+    end)
+  end
 
-setThumbnail(This, AdvertisementThumbnailInterface) ->
-    erlang:error({abstract_method, setThumbnail}).
+
+  def jm_getThumbnail(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getThumbnail")})
+    end)
+  end
+
+
+  def jm_getDisplayInBrowserContraintsInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDisplayInBrowserContraintsInterface")})
+    end)
+  end
+
+
+  def jm_setArtist(this, p_artist) when (is_binary(p_artist) or is_nil(p_artist)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setArtist")})
+    end)
+  end
+
+
+  def jm_setArtistLink(this, p_artistLink) when (is_binary(p_artistLink) or is_nil(p_artistLink)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setArtistLink")})
+    end)
+  end
+
+
+  def jm_setTitle(this, p_title) when (is_binary(p_title) or is_nil(p_title)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setTitle")})
+    end)
+  end
+
+
+  def jm_setDateAdded(this, p_dateAdded) when (is_binary(p_dateAdded) or is_nil(p_dateAdded)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setDateAdded")})
+    end)
+  end
+
+
+  def jm_setDirectory(this, p_directory) when (is_binary(p_directory) or is_nil(p_directory)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setDirectory")})
+    end)
+  end
+
+
+  def jm_setFramedLink(this, p_framedLink) when (is_binary(p_framedLink) or is_nil(p_framedLink)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setFramedLink")})
+    end)
+  end
+
+
+  def jm_setRank(this, p_rank) when is_integer(p_rank) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setRank")})
+    end)
+  end
+
+
+  def jm_setImage(this, p_AdvertisementImageInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setImage")})
+    end)
+  end
+
+
+  def jm_setProduct(this, p_AdvertisementProductInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setProduct")})
+    end)
+  end
+
+
+  def jm_setThumbnail(this, p_AdvertisementThumbnailInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setThumbnail")})
+    end)
+  end
+end
+
 

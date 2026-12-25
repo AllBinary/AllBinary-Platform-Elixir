@@ -1,125 +1,194 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.configuration.profile.actions
-% import org.allbinary.input.automation.actions.script.JTreeInterfaceFactory
-% import org.allbinary.input.automation.actions.script.condition.AlwaysActionScriptCondition
-% import org.allbinary.input.automation.actions.script.condition.ColorAtActionScriptCondition
-% import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface
-% import org.allbinary.input.automation.actions.script.condition.TimeIntervalActionScriptCondition
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScriptJPanel
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions
 
--module('GenericProfileActionJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GenericProfileActionJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, genericProfileAction}, undefined),
-    put({This, genericProfileActionScriptJPanel}, undefined),
-    put({This, blankProfileActionScriptJPanel}, undefined),
-    put({This, genericProfileActionScriptJScrollPane}, undefined),
-    put({This, ifJLabel}, undefined),
-    put({This, newAlwaysJButton}, undefined),
-    put({This, newColorAtJButton}, undefined),
-    put({This, newTimeIntervalJButton}, undefined),
-    ok.
+  def jparam_type(:jm_setGenericProfileAction), do: GenericProfileAction
+  def jparam_type(:jm_setGenericProfileActionScriptJPanel), do: GenericProfileActionScriptJPanel
+  def jparam_type(:jm_newTimeIntervalJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_newAlwaysJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_newColorAtJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :genericProfileAction, nil)
+    JR.put(this, :genericProfileActionScriptJPanel, nil)
+    JR.put(this, :blankProfileActionScriptJPanel, nil)
+    JR.put(this, :genericProfileActionScriptJScrollPane, nil)
+    JR.put(this, :ifJLabel, nil)
+    JR.put(this, :newAlwaysJButton, nil)
+    JR.put(this, :newColorAtJButton, nil)
+    JR.put(this, :newTimeIntervalJButton, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-updateProfileActionUI(This) ->
-        (get({get({This, blankProfileActionScriptJPanel}), '$class'})):removeAll(get({This, blankProfileActionScriptJPanel})),
-        GenericProfileActionScriptJPanel = 'GenericProfileActionScriptJPanel':new(),
-        (fun(Target_N66185) -> (get({Target_N66185, '$class'})):set(Target_N66185, GenericProfileActionScriptJPanel) end)('JTreeInterfaceFactory':getInstance()),
-        (get({This, '$class'})):setGenericProfileActionScriptJPanel(This, GenericProfileActionScriptJPanel),
-        (fun(Target_N66250) -> (get({Target_N66250, '$class'})):setGenericProfileActionScript(Target_N66250, (fun(Target_N66270) -> (get({Target_N66270, '$class'})):getGenericProfileActionScript(Target_N66270) end)((get({This, '$class'})):getGenericProfileAction(This))) end)((get({This, '$class'})):getGenericProfileActionScriptJPanel(This)),
-        (fun(Target_N66295) -> (get({Target_N66295, '$class'})):updateJTree(Target_N66295) end)((get({This, '$class'})):getGenericProfileActionScriptJPanel(This)),
-        Layout = (get({get({This, blankProfileActionScriptJPanel}), '$class'})):getLayout(get({This, blankProfileActionScriptJPanel})),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66425) -> (get({Target_N66425, '$class'})):addComponent(Target_N66425, (get({This, '$class'})):getGenericProfileActionScriptJPanel(This), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N66432) -> (get({Target_N66432, '$class'})):addGap(Target_N66432, 0, 395, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66660) -> (get({Target_N66660, '$class'})):addComponent(Target_N66660, (get({This, '$class'})):getGenericProfileActionScriptJPanel(This), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N66667) -> (get({Target_N66667, '$class'})):addGap(Target_N66667, 0, 256, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Updated UI", This, "updateUI").
 
-getGenericProfileAction(This) ->
-        get({This, genericProfileAction}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setGenericProfileAction(This, GenericProfileAction) ->
-        put({This, genericProfileAction}, GenericProfileAction).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+    end)
+  end
 
-getGenericProfileActionScriptJPanel(This) ->
-        get({This, genericProfileActionScriptJPanel}).
 
-setGenericProfileActionScriptJPanel(This, GenericProfileActionScriptJPanel) ->
-        put({This, genericProfileActionScriptJPanel}, GenericProfileActionScriptJPanel).
+  def jm_updateProfileActionUI(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :blankProfileActionScriptJPanel), :jm_removeAll, [])
+        l_genericProfileActionScriptJPanel = GenericProfileActionScriptJPanel.jnew()
+        JR.call(JTreeInterfaceFactory.jm_getInstance(), :jm_set, [l_genericProfileActionScriptJPanel])
+        JR.call(this, :jm_setGenericProfileActionScriptJPanel, [l_genericProfileActionScriptJPanel])
+        JR.call(JR.call(this, :jm_getGenericProfileActionScriptJPanel, []), :jm_setGenericProfileActionScript, [JR.call(JR.call(this, :jm_getGenericProfileAction, []), :jm_getGenericProfileActionScript, [])])
+        JR.call(JR.call(this, :jm_getGenericProfileActionScriptJPanel, []), :jm_updateJTree, [])
+        l_layout = JR.call(JR.get(this, :blankProfileActionScriptJPanel), :jm_getLayout, [])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 395, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.call(this, :jm_getGenericProfileActionScriptJPanel, []), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 256, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.call(this, :jm_getGenericProfileActionScriptJPanel, []), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Updated UI", this, "updateUI"])
+    end)
+  end
 
-initComponents(This) ->
-        put({This, genericProfileActionScriptJScrollPane}, 'JScrollPane':new()),
-        put({This, blankProfileActionScriptJPanel}, 'JPanel':new()),
-        put({This, ifJLabel}, 'JLabel':new()),
-        put({This, newColorAtJButton}, 'JButton':new()),
-        put({This, newTimeIntervalJButton}, 'JButton':new()),
-        put({This, newAlwaysJButton}, 'JButton':new()),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(440, 275)),
-        (get({This, '$class'})):setPreferredSize(This, 'Dimension':new(440, 275)),
-        (get({get({This, genericProfileActionScriptJScrollPane}), '$class'})):setPreferredSize(get({This, genericProfileActionScriptJScrollPane}), 'Dimension':new(474, 270)),
-        (get({get({This, blankProfileActionScriptJPanel}), '$class'})):setMinimumSize(get({This, blankProfileActionScriptJPanel}), 'Dimension':new(400, 200)),
-        BlankProfileActionScriptJPanelLayout = 'GroupLayout':new(get({This, blankProfileActionScriptJPanel})),
-        (get({get({This, blankProfileActionScriptJPanel}), '$class'})):setLayout(get({This, blankProfileActionScriptJPanel}), BlankProfileActionScriptJPanelLayout),
-        (get({BlankProfileActionScriptJPanelLayout, '$class'})):setHorizontalGroup(BlankProfileActionScriptJPanelLayout, (fun(Target_N67838) -> (get({Target_N67838, '$class'})):addGap(Target_N67838, 0, 9996, get({'Short', 'MAX_VALUE'})) end)((get({BlankProfileActionScriptJPanelLayout, '$class'})):createParallelGroup(BlankProfileActionScriptJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({BlankProfileActionScriptJPanelLayout, '$class'})):setVerticalGroup(BlankProfileActionScriptJPanelLayout, (fun(Target_N67955) -> (get({Target_N67955, '$class'})):addGap(Target_N67955, 0, 9967, get({'Short', 'MAX_VALUE'})) end)((get({BlankProfileActionScriptJPanelLayout, '$class'})):createParallelGroup(BlankProfileActionScriptJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({get({This, genericProfileActionScriptJScrollPane}), '$class'})):setViewportView(get({This, genericProfileActionScriptJScrollPane}), get({This, blankProfileActionScriptJPanel})),
-        (get({get({This, ifJLabel}), '$class'})):setText(get({This, ifJLabel}), "Conditions:"),
-        (get({get({This, newColorAtJButton}), '$class'})):setText(get({This, newColorAtJButton}), "Color Range At"),
-        (get({get({This, newColorAtJButton}), '$class'})):addActionListener(get({This, newColorAtJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, newTimeIntervalJButton}), '$class'})):setText(get({This, newTimeIntervalJButton}), "Time Interval"),
-        (get({get({This, newTimeIntervalJButton}), '$class'})):addActionListener(get({This, newTimeIntervalJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, newAlwaysJButton}), '$class'})):setText(get({This, newAlwaysJButton}), "Always On/Off"),
-        (get({get({This, newAlwaysJButton}), '$class'})):addActionListener(get({This, newAlwaysJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N68803) -> (get({Target_N68803, '$class'})):addComponent(Target_N68803, get({This, genericProfileActionScriptJScrollPane}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 440, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N68810) -> (get({Target_N68810, '$class'})):addGroup(Target_N68810, (fun(Target_N68878) -> (get({Target_N68878, '$class'})):addContainerGap(Target_N68878, 61, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N68885) -> (get({Target_N68885, '$class'})):addComponent(Target_N68885, get({This, newAlwaysJButton})) end)((fun(Target_N68892) -> (get({Target_N68892, '$class'})):addPreferredGap(Target_N68892, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N68899) -> (get({Target_N68899, '$class'})):addComponent(Target_N68899, get({This, newTimeIntervalJButton})) end)((fun(Target_N68906) -> (get({Target_N68906, '$class'})):addPreferredGap(Target_N68906, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N68913) -> (get({Target_N68913, '$class'})):addComponent(Target_N68913, get({This, newColorAtJButton})) end)((fun(Target_N68920) -> (get({Target_N68920, '$class'})):addPreferredGap(Target_N68920, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N68927) -> (get({Target_N68927, '$class'})):addComponent(Target_N68927, get({This, ifJLabel})) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))))))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N69243) -> (get({Target_N69243, '$class'})):addGroup(Target_N69243, (fun(Target_N69311) -> (get({Target_N69311, '$class'})):addComponent(Target_N69311, get({This, genericProfileActionScriptJScrollPane}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 246, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69318) -> (get({Target_N69318, '$class'})):addPreferredGap(Target_N69318, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N69325) -> (get({Target_N69325, '$class'})):addGroup(Target_N69325, (fun(Target_N69350) -> (get({Target_N69350, '$class'})):addComponent(Target_N69350, get({This, newAlwaysJButton})) end)((fun(Target_N69357) -> (get({Target_N69357, '$class'})):addComponent(Target_N69357, get({This, newTimeIntervalJButton})) end)((fun(Target_N69364) -> (get({Target_N69364, '$class'})):addComponent(Target_N69364, get({This, newColorAtJButton})) end)((fun(Target_N69371) -> (get({Target_N69371, '$class'})):addComponent(Target_N69371, get({This, ifJLabel}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 14, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))))) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
 
-newTimeIntervalJButtonActionPerformed(This, Evt) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New Time Interval Action Condition", This, "newTimeIntervalJButtonActionPerformed"),
-        (fun(Target_N69741) -> (get({Target_N69741, '$class'})):addCondition(Target_N69741, 'TimeIntervalActionScriptCondition':new()) end)((fun(Target_N69748) -> (get({Target_N69748, '$class'})):getGenericProfileActionScript(Target_N69748) end)((get({This, '$class'})):getGenericProfileAction(This))),
-        (get({This, '$class'})):updateProfileActionUI(This).
+  def jm_getGenericProfileAction(this) do
+    _ = this
+    JR.get(this, :genericProfileAction)
+  end
 
-newAlwaysJButtonActionPerformed(This, Evt) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New EveryTime Action Condition", This, "newEveryTimeJButtonActionPerformed"),
-        (fun(Target_N69942) -> (get({Target_N69942, '$class'})):addCondition(Target_N69942, 'AlwaysActionScriptCondition':new()) end)((fun(Target_N69949) -> (get({Target_N69949, '$class'})):getGenericProfileActionScript(Target_N69949) end)((get({This, '$class'})):getGenericProfileAction(This))),
-        (get({This, '$class'})):updateProfileActionUI(This).
 
-newColorAtJButtonActionPerformed(This, Evt) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New Color At Action Condition", This, "newColorAtJButtonActionPerformed"),
-        (fun(Target_N70143) -> (get({Target_N70143, '$class'})):addCondition(Target_N70143, 'ColorAtActionScriptCondition':new()) end)((fun(Target_N70150) -> (get({Target_N70150, '$class'})):getGenericProfileActionScript(Target_N70150) end)((get({This, '$class'})):getGenericProfileAction(This))),
-        (get({This, '$class'})):updateProfileActionUI(This).
+  def jm_setGenericProfileAction(this, p_genericProfileAction) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfileAction, p_genericProfileAction)
+    end)
+  end
+
+
+  def jm_getGenericProfileActionScriptJPanel(this) do
+    _ = this
+    JR.get(this, :genericProfileActionScriptJPanel)
+  end
+
+
+  def jm_setGenericProfileActionScriptJPanel(this, p_genericProfileActionScriptJPanel) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfileActionScriptJPanel, p_genericProfileActionScriptJPanel)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfileActionScriptJScrollPane, JScrollPane.jnew())
+        JR.rput(this, :blankProfileActionScriptJPanel, JPanel.jnew())
+        JR.rput(this, :ifJLabel, JLabel.jnew())
+        JR.rput(this, :newColorAtJButton, JButton.jnew())
+        JR.rput(this, :newTimeIntervalJButton, JButton.jnew())
+        JR.rput(this, :newAlwaysJButton, JButton.jnew())
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(440, 275)])
+        JR.implicit(this, __MODULE__, :jm_setPreferredSize, [Dimension.jnew(440, 275)])
+        JR.call(JR.get(this, :genericProfileActionScriptJScrollPane), :jm_setPreferredSize, [Dimension.jnew(474, 270)])
+        JR.call(JR.get(this, :blankProfileActionScriptJPanel), :jm_setMinimumSize, [Dimension.jnew(400, 200)])
+        l_blankProfileActionScriptJPanelLayout = GroupLayout.jnew(JR.get(this, :blankProfileActionScriptJPanel))
+        JR.call(JR.get(this, :blankProfileActionScriptJPanel), :jm_setLayout, [l_blankProfileActionScriptJPanelLayout])
+        JR.call(l_blankProfileActionScriptJPanelLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_blankProfileActionScriptJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 9996, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(l_blankProfileActionScriptJPanelLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_blankProfileActionScriptJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 9967, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(JR.get(this, :genericProfileActionScriptJScrollPane), :jm_setViewportView, [JR.get(this, :blankProfileActionScriptJPanel)])
+        JR.call(JR.get(this, :ifJLabel), :jm_setText, ["Conditions:"])
+        JR.call(JR.get(this, :newColorAtJButton), :jm_setText, ["Color Range At"])
+        JR.call(JR.get(this, :newColorAtJButton), :jm_addActionListener, [GenericProfileActionJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :newTimeIntervalJButton), :jm_setText, ["Time Interval"])
+        JR.call(JR.get(this, :newTimeIntervalJButton), :jm_addActionListener, [GenericProfileActionJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :newAlwaysJButton), :jm_setText, ["Always On/Off"])
+        JR.call(JR.get(this, :newAlwaysJButton), :jm_addActionListener, [GenericProfileActionJPanel_Anon_initComponents_3.jnew(this)])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :ifJLabel)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :newColorAtJButton)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :newTimeIntervalJButton)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :newAlwaysJButton)]), :jm_addContainerGap, [61, J.Short.jstatic_MAX_VALUE()])]), :jm_addComponent, [JR.get(this, :genericProfileActionScriptJScrollPane), GroupLayout.jstatic_DEFAULT_SIZE(), 440, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :ifJLabel), GroupLayout.jstatic_PREFERRED_SIZE(), 14, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addComponent, [JR.get(this, :newColorAtJButton)]), :jm_addComponent, [JR.get(this, :newTimeIntervalJButton)]), :jm_addComponent, [JR.get(this, :newAlwaysJButton)])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :genericProfileActionScriptJScrollPane), GroupLayout.jstatic_DEFAULT_SIZE(), 246, J.Short.jstatic_MAX_VALUE()])])])
+    end)
+  end
+
+
+  def jm_newTimeIntervalJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["New Time Interval Action Condition", this, "newTimeIntervalJButtonActionPerformed"])
+        JR.call(JR.call(JR.call(this, :jm_getGenericProfileAction, []), :jm_getGenericProfileActionScript, []), :jm_addCondition, [TimeIntervalActionScriptCondition.jnew()])
+        JR.call(this, :jm_updateProfileActionUI, [])
+    end)
+  end
+
+
+  def jm_newAlwaysJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["New EveryTime Action Condition", this, "newEveryTimeJButtonActionPerformed"])
+        JR.call(JR.call(JR.call(this, :jm_getGenericProfileAction, []), :jm_getGenericProfileActionScript, []), :jm_addCondition, [AlwaysActionScriptCondition.jnew()])
+        JR.call(this, :jm_updateProfileActionUI, [])
+    end)
+  end
+
+
+  def jm_newColorAtJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["New Color At Action Condition", this, "newColorAtJButtonActionPerformed"])
+        JR.call(JR.call(JR.call(this, :jm_getGenericProfileAction, []), :jm_getGenericProfileActionScript, []), :jm_addCondition, [ColorAtActionScriptCondition.jnew()])
+        JR.call(this, :jm_updateProfileActionUI, [])
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule CountedLayerInterfaceFactoryPart do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PartInterface, UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -27,8 +28,18 @@ defmodule CountedLayerInterfaceFactoryPart do
   def jparam_type(:jm_setCountedPickedUpLayerInterfaceFactory), do: CountedPickedUpLayerInterfaceFactory
   def jparam_type(_), do: nil
 
-def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_COUNTED_LAYER_INTERFACE_FACTORY, fn -> CountedLayerInterfaceFactoryPart.jnew(0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()) end)
+def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__, :NULL_COUNTED_LAYER_INTERFACE_FACTORY, fn -> nil end)
   def jstatic_set_NULL_COUNTED_LAYER_INTERFACE_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_COUNTED_LAYER_INTERFACE_FACTORY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_COUNTED_LAYER_INTERFACE_FACTORY, fn -> jstatic_set_NULL_COUNTED_LAYER_INTERFACE_FACTORY(CountedLayerInterfaceFactoryPart.jnew(0, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -47,13 +58,13 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
-        JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.rput(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
         
-        JR.put(this, :totalString, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
+        JR.rput(this, :totalString, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
         
-        JR.put(this, :countedPickedUpLayerInterfaceFactory, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())
+        JR.rput(this, :countedPickedUpLayerInterfaceFactory, CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY())
         
     nil
   end
@@ -71,7 +82,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
+        JR.rput(this, :primitiveLongUtil, PrimitiveLongUtil.jm_createPowerOfTen(1000))
         __MODULE__.jm_init(this, p_total, p_countedPickedUpLayerInterfaceFactory)
     end)
   end
@@ -82,8 +93,8 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        __MODULE__.jm_setXOffset(this, JR.add(JR.call(l_font, :jm_charsWidth, [JR.get(this, :totalString), 0, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, [])]), (Bitwise.bsr(JR.call(l_font, :jm_getSize, []), 1))))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        __MODULE__.jm_setXOffset(this, JR.int32(JR.call(l_font, :jm_charsWidth, [JR.get(this, :totalString), 0, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCurrentTotalDigits, [])]) + (Bitwise.bsr(JR.call(l_font, :jm_getSize, []), 1))))
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -123,8 +134,8 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
       _ = this
       _ = nil
         JR.put(this, :total, p_total)
-        JR.put(this, :totalString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [p_total]))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :totalString, JR.call(JR.get(this, :primitiveLongUtil), :jm_getCharArray, [p_total]))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -157,7 +168,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
     end)
   end
 
@@ -193,7 +204,7 @@ def jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY(), do: JR.static_get(__MODULE__
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :countedPickedUpLayerInterfaceFactory, p_countedPickedUpLayerInterfaceFactory)
+        JR.rput(this, :countedPickedUpLayerInterfaceFactory, p_countedPickedUpLayerInterfaceFactory)
     end)
   end
 end

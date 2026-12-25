@@ -16,6 +16,7 @@
 defmodule KeyPressesAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -52,16 +53,16 @@ defmodule KeyPressesAI do
       _ = f
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         KeyPressesAI.jinitfields(this)
-        JR.put(this, :keys, JR.anew(JR.call(p_hashtable, :jm_size, []), nil))
+        JR.rput(this, :keys, JR.anew(JR.call(p_hashtable, :jm_size, []), nil))
         l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [p_hashtable])
         l_size = JR.alength(l_objectArray)
-        (jloop_n66017 = fn jloop_n66017, l_index ->
+        (jloop_n71258 = fn jloop_n71258, l_index ->
           if (l_index < l_size) do
             JR.aset(JR.get(this, :keys), l_index, JR.call(p_hashtable, :jm_get, [JR.aget(l_objectArray, l_index)]))
-            jloop_n66017.(jloop_n66017, JR.int32(l_index + 1))
+            jloop_n71258.(jloop_n71258, JR.int32(l_index + 1))
           end
         end
-        jloop_n66017.(jloop_n66017, 0))
+        jloop_n71258.(jloop_n71258, 0))
     end)
   end
 
@@ -71,13 +72,13 @@ defmodule KeyPressesAI do
       _ = this
       _ = nil
         if JR.get(this, :on) do
-            (jloop_n66300 = fn jloop_n66300, l_index ->
+            (jloop_n71541 = fn jloop_n71541, l_index ->
               if (l_index < JR.alength(JR.get(this, :keys))) do
                 JR.scall(BasicAI, :jm_processKeyAI, [this, JR.call(JR.aget(JR.get(this, :keys), l_index), :jm_intValue, [])])
-                jloop_n66300.(jloop_n66300, JR.int32(l_index + 1))
+                jloop_n71541.(jloop_n71541, JR.int32(l_index + 1))
               end
             end
-            jloop_n66300.(jloop_n66300, 0))
+            jloop_n71541.(jloop_n71541, 0))
         end
     end)
   end

@@ -16,6 +16,7 @@
 defmodule HighScoresPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [ColorChangeListener, UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -43,10 +44,10 @@ defmodule HighScoresPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
-        JR.put(this, :highScores, NullHighScoresSingletonFactory.jm_getInstance())
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        JR.rput(this, :highScores, NullHighScoresSingletonFactory.jm_getInstance())
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         
     nil
@@ -76,7 +77,7 @@ defmodule HighScoresPaintable do
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :charHeight, JR.call(l_font, :jm_getHeight, []))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -86,7 +87,7 @@ defmodule HighScoresPaintable do
       _ = this
       _ = nil
         l_colorChangeEvent = p_eventObject
-        JR.put(this, :basicColor, JR.call(l_colorChangeEvent, :jm_getBasicColorP, []))
+        JR.rput(this, :basicColor, JR.call(l_colorChangeEvent, :jm_getBasicColorP, []))
     end)
   end
 
@@ -120,15 +121,15 @@ defmodule HighScoresPaintable do
             if (l_nextScoreWidth > JR.lget(f, :largestSecondColumnWidth)) do
                 JR.lset(f, :largestSecondColumnWidth, l_nextScoreWidth)
             end
-            JR.lpostinc(f, :vectorIndex, 1)
+            JR.lpostinc(f, :vectorIndex, 1, :int32)
         end)
         JR.lset(f, :vectorIndex, 0)
         JR.jwhile(fn -> ((JR.lget(f, :vectorIndex) < l_size) && (JR.int32(l_charHeight * JR.lget(f, :index)) < JR.int32(l_height - (JR.int32(l_charHeight * 2))))) end, fn ->
             JR.lset(f, :highScore, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :vectorIndex)))
             JR.call(p_graphics, :jm_drawString, [JR.call(JR.lget(f, :highScore), :jm_getName, []), 10, JR.int32(l_charHeight * JR.lget(f, :index)), JR.get(this, :anchor)])
             JR.call(p_graphics, :jm_drawString, [JR.call(JR.lget(f, :highScore), :jm_getScoreString, []), JR.int32(JR.int32(l_width - 10) - JR.lget(f, :largestSecondColumnWidth)), JR.int32(l_charHeight * JR.lget(f, :index)), JR.get(this, :anchor)])
-            JR.lpostinc(f, :index, 1)
-            JR.lpostinc(f, :vectorIndex, 1)
+            JR.lpostinc(f, :index, 1, :int32)
+            JR.lpostinc(f, :vectorIndex, 1, :int32)
         end)
     end)
   end
@@ -138,7 +139,7 @@ defmodule HighScoresPaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 
@@ -153,7 +154,7 @@ defmodule HighScoresPaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :highScores, p_highScores)
+        JR.rput(this, :highScores, p_highScores)
     end)
   end
 end

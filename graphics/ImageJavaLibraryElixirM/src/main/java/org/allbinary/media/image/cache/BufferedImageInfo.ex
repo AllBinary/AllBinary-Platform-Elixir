@@ -1,69 +1,127 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.cache
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonLabels
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
--module('BufferedImageInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BufferedImageInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, width}, 0),
-    put({This, height}, 0),
-    put({This, type}, 0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Width, Height, Type) when is_integer(Width), is_integer(Height), is_integer(Type) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Width, Height, Type),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :width, 0)
+    JR.put(this, :height, 0)
+    JR.put(this, :type, 0)
+    nil
+  end
 
-'$init'(This, Width, Height, Type) when is_integer(Width), is_integer(Height), is_integer(Type) ->
-    init_fields(This),
-        put({This, width}, Width),
-        put({This, height}, Height),
-        put({This, type}, Type).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-getWidth(This) ->
-        get({This, width}).
 
-setWidth(This, Width) when is_integer(Width) ->
-        put({This, width}, Width).
+  def jnew(p_width, p_height, p_type) when is_integer(p_width) and is_integer(p_height) and is_integer(p_type) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_width, p_height, p_type)
+    this
+  end
 
-getHeight(This) ->
-        get({This, height}).
+  def jinit(this, p_width, p_height, p_type) when is_integer(p_width) and is_integer(p_height) and is_integer(p_type) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :width, p_width)
+        JR.put(this, :height, p_height)
+        JR.put(this, :type, p_type)
+    end)
+  end
 
-setHeight(This, Height) when is_integer(Height) ->
-        put({This, height}, Height).
 
-getType(This) ->
-        get({This, type}).
+  def jm_getWidth(this) do
+    _ = this
+    JR.get(this, :width)
+  end
 
-setType(This, Type) when is_integer(Type) ->
-        put({This, type}, Type).
 
-toString(This) ->
-        CommonLabels = 'CommonLabels':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "BufferedImageInfo -"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'WIDTH_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getWidth(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonLabels, 'HEIGHT_LABEL'})),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getHeight(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getType(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setWidth(this, p_width) when is_integer(p_width) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :width, p_width)
+    end)
+  end
+
+
+  def jm_getHeight(this) do
+    _ = this
+    JR.get(this, :height)
+  end
+
+
+  def jm_setHeight(this, p_height) when is_integer(p_height) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :height, p_height)
+    end)
+  end
+
+
+  def jm_getType(this) do
+    _ = this
+    JR.get(this, :type)
+  end
+
+
+  def jm_setType(this, p_type) when is_integer(p_type) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :type, p_type)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonLabels = CommonLabels.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["BufferedImageInfo -"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonLabels, :WIDTH_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getWidth, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonLabels, :HEIGHT_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getHeight, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Type: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getType, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

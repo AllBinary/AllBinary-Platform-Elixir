@@ -1,56 +1,104 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.motion
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.media.image.comparison.ImageComparisonResult
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
--module('MotionRectangles').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MotionRectangles do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, rectangleVector}, undefined),
-    put({This, imageComparisonResult}, undefined),
-    put({This, 'MAX_PIXEL_DISTANCE_THRESHOLD'}, 2),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setVector), do: BasicArrayList
+  def jparam_type(:jm_setImageComparisonResult), do: ImageComparisonResult
+  def jparam_type(_), do: nil
 
 
-new(Name, ImageComparisonResult) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, ImageComparisonResult),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :rectangleVector, nil)
+    JR.put(this, :imageComparisonResult, nil)
+    JR.put(this, :MAX_PIXEL_DISTANCE_THRESHOLD, 0)
+    nil
+  end
 
-'$init'(This, Name, ImageComparisonResult) when (is_list(Name) orelse Name =:= undefined) ->
-    init_fields(This),
-        put({This, name}, Name),
-        (get({This, '$class'})):setImageComparisonResult(This, ImageComparisonResult),
-        (get({This, '$class'})):setVector(This, 'BasicArrayListD':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        JR.put(this, :MAX_PIXEL_DISTANCE_THRESHOLD, 2)
+    nil
+  end
 
-getVector(This) ->
-        get({This, rectangleVector}).
 
-setVector(This, RectangleVector) ->
-        put({This, rectangleVector}, RectangleVector).
+  def jnew(p_name, p_imageComparisonResult) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_imageComparisonResult)
+    this
+  end
 
-getName(This) ->
-        get({This, name}).
+  def jinit(this, p_name, p_imageComparisonResult) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+        JR.call(this, :jm_setImageComparisonResult, [p_imageComparisonResult])
+        JR.call(this, :jm_setVector, [BasicArrayListD.jnew()])
+    end)
+  end
 
-getImageComparisonResult(This) ->
-        get({This, imageComparisonResult}).
 
-setImageComparisonResult(This, ImageComparisonResult) ->
-        put({This, imageComparisonResult}, ImageComparisonResult).
+  def jm_getVector(this) do
+    _ = this
+    JR.get(this, :rectangleVector)
+  end
+
+
+  def jm_setVector(this, p_rectangleVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :rectangleVector, p_rectangleVector)
+    end)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_getImageComparisonResult(this) do
+    _ = this
+    JR.get(this, :imageComparisonResult)
+  end
+
+
+  def jm_setImageComparisonResult(this, p_imageComparisonResult) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageComparisonResult, p_imageComparisonResult)
+    end)
+  end
+end
+
 

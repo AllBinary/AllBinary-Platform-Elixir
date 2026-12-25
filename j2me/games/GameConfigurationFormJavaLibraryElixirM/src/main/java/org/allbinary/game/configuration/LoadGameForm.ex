@@ -16,6 +16,7 @@
 defmodule LoadGameForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CommandForm
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule LoadGameForm do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
+        JR.rput(this, :meUtil, MIDPUtil.jm_getInstance())
         
     nil
   end
@@ -114,15 +115,15 @@ defmodule LoadGameForm do
         l_ADDING_CHOICE = "Adding Choice: "
         l_choiceGroup = ChoiceGroup.jnew(p_name, p_option, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), NullImage.jstatic_NULL_IMAGE_ARRAY())
         l_size = JR.call(p_list, :jm_size, [])
-        (jloop_n67453 = fn jloop_n67453, l_index ->
+        (jloop_n80981 = fn jloop_n80981, l_index ->
           if (l_index < l_size) do
             l_anyType = JR.aget(JR.get(p_list, :objectArray), l_index)
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_ADDING_CHOICE]), :jm_append, [JR.call(l_anyType, :jm_toString, [])]), :jm_toString, []), this, l_METHOD_NAME])
             JR.call(l_choiceGroup, :jm_append, [JR.call(l_anyType, :jm_toString, []), NullImage.jstatic_NULL_IMAGE()])
-            jloop_n67453.(jloop_n67453, JR.int32(l_index + 1))
+            jloop_n80981.(jloop_n80981, JR.int32(l_index + 1))
           end
         end
-        jloop_n67453.(jloop_n67453, 0))
+        jloop_n80981.(jloop_n80981, 0))
         throw({:jreturn, l_choiceGroup})
     end)
   end
@@ -150,7 +151,7 @@ defmodule LoadGameForm do
       _ = nil
         if JR.get(this, :areChoices) do
             l_choiceGroup = JR.call(this, :jm_get, [0])
-            l_value = JR.call(JR.str(JR.call(l_choiceGroup, :jm_getString, [JR.call(l_choiceGroup, :jm_getSelectedIndex, [])])), :jm_intValue, [])
+            l_value = JR.call(JR.box_integer(JR.call(l_choiceGroup, :jm_getString, [JR.call(l_choiceGroup, :jm_getSelectedIndex, [])]), 32), :jm_intValue, [])
             throw({:jreturn, l_value})
         else
             throw({:jreturn, -1})

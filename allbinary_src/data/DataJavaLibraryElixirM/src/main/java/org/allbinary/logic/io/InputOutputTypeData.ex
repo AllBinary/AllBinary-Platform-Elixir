@@ -1,51 +1,97 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
--module('InputOutputTypeData').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InputOutputTypeData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'InputOutputTypeData':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'NAME'}, "INPUT_OUTPUT_TYPE_NAME"),
-    put({This, 'FILE'}, "INPUT_OUTPUT_TYPE_FILE"),
-    put({This, 'RESPONSE'}, "INPUT_OUTPUT_TYPE_RESPONSE"),
-    put({This, 'DB'}, "INPUT_OUTPUT_TYPE_DB"),
-    put({This, 'JSP'}, "jsp"),
-    put({This, 'JSP_FRAGMENT'}, "jspf"),
-    put({This, 'PHP'}, "php"),
-    put({This, 'ASP'}, "asp"),
-    put({This, 'PL'}, "pl"),
-    put({This, 'DEFAULT'}, get({This, 'JSP'})),
-    put({This, 'DEFAULT_FRAGMENT'}, get({This, 'JSP_FRAGMENT'})),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(InputOutputTypeData.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NAME, nil)
+    JR.put(this, :FILE, nil)
+    JR.put(this, :RESPONSE, nil)
+    JR.put(this, :DB, nil)
+    JR.put(this, :JSP, nil)
+    JR.put(this, :JSP_FRAGMENT, nil)
+    JR.put(this, :PHP, nil)
+    JR.put(this, :ASP, nil)
+    JR.put(this, :PL, nil)
+    JR.put(this, :DEFAULT, nil)
+    JR.put(this, :DEFAULT_FRAGMENT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :NAME, "INPUT_OUTPUT_TYPE_NAME")
+        JR.rput(this, :FILE, "INPUT_OUTPUT_TYPE_FILE")
+        JR.rput(this, :RESPONSE, "INPUT_OUTPUT_TYPE_RESPONSE")
+        JR.rput(this, :DB, "INPUT_OUTPUT_TYPE_DB")
+        JR.rput(this, :JSP, "jsp")
+        JR.rput(this, :JSP_FRAGMENT, "jspf")
+        JR.rput(this, :PHP, "php")
+        JR.rput(this, :ASP, "asp")
+        JR.rput(this, :PL, "pl")
+        JR.rput(this, :DEFAULT, JR.get(this, :JSP))
+        JR.rput(this, :DEFAULT_FRAGMENT, JR.get(this, :JSP_FRAGMENT))
+    nil
+  end
 
 
-getInstance() ->
-        get({'InputOutputTypeData', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    InputOutputTypeData.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+end
+
 

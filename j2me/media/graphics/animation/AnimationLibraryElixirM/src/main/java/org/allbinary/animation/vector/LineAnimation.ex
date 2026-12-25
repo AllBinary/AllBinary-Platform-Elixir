@@ -16,6 +16,7 @@
 defmodule LineAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Animation
   def jinterfaces(), do: [ColorCompositeInterface, PositionInterface]
   def jstatic_method?(_, _), do: false
@@ -36,9 +37,9 @@ defmodule LineAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :newLine, JR.anew_of(2, fn -> JR.anew(2, 0) end))
-        JR.put(this, :tempLine, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
-        JR.put(this, :line, JR.anew_of(2, fn -> JR.anew(2, 0) end))
+        JR.rput(this, :newLine, JR.anew_of(2, fn -> JR.anew(2, 0) end))
+        JR.rput(this, :tempLine, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY))
+        JR.rput(this, :line, JR.anew_of(2, fn -> JR.anew(2, 0) end))
     nil
   end
 
@@ -68,9 +69,9 @@ defmodule LineAnimation do
         JR.aset(JR.aget(JR.get(this, :newLine), 0), 1, p_y)
         JR.aset(JR.aget(JR.get(this, :newLine), 1), 0, p_x)
         JR.aset(JR.aget(JR.get(this, :newLine), 1), 1, p_y)
-        JR.put(this, :tempLine, JR.get(this, :line))
-        JR.put(this, :line, JR.get(this, :newLine))
-        JR.put(this, :newLine, JR.get(this, :tempLine))
+        JR.rput(this, :tempLine, JR.get(this, :line))
+        JR.rput(this, :line, JR.get(this, :newLine))
+        JR.rput(this, :newLine, JR.get(this, :tempLine))
     end)
   end
 
@@ -85,9 +86,9 @@ defmodule LineAnimation do
         JR.aset(JR.aget(JR.get(this, :newLine), 0), 1, JR.aget(JR.aget(JR.get(this, :line), 1), 1))
         JR.aset(JR.aget(JR.get(this, :newLine), 1), 0, p_x)
         JR.aset(JR.aget(JR.get(this, :newLine), 1), 1, p_y)
-        JR.put(this, :tempLine, JR.get(this, :line))
-        JR.put(this, :line, JR.get(this, :newLine))
-        JR.put(this, :newLine, JR.get(this, :tempLine))
+        JR.rput(this, :tempLine, JR.get(this, :line))
+        JR.rput(this, :line, JR.get(this, :newLine))
+        JR.rput(this, :newLine, JR.get(this, :tempLine))
     end)
   end
 

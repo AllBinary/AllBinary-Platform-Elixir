@@ -1,42 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.installer
-% import java.util.HashMap
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
--module('Portion').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule Portion do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, current}, undefined),
-    put({This, total}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :current, nil)
+    JR.put(this, :total, nil)
+    nil
+  end
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        put({This, current}, (get({HashMap, '$class'})):get(HashMap, "current")),
-        put({This, total}, (get({HashMap, '$class'})):get(HashMap, "total")).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getCurrent(This) ->
-        get({This, current}).
 
-getTotal(This) ->
-        get({This, total}).
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
+
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :current, JR.call(p_hashMap, :jm_get, ["current"]))
+        JR.rput(this, :total, JR.call(p_hashMap, :jm_get, ["total"]))
+    end)
+  end
+
+
+  def jm_getCurrent(this) do
+    _ = this
+    JR.get(this, :current)
+  end
+
+
+  def jm_getTotal(this) do
+    _ = this
+    JR.get(this, :total)
+  end
+end
+
 

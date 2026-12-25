@@ -1,124 +1,163 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.data
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.communication.http.AcceptableResponseGenerator
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchRequest
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
--module('TransformHttpRequestDocument').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements TransformDocumentInterface
+defmodule TransformHttpRequestDocument do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, language}, "en"),
-    put({?MODULE, local}, "US"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TransformDocumentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, baseNode}, undefined),
-    put({This, document}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_language(), do: "en"
+  def jstatic_set_language(value), do: JR.static_put(__MODULE__, :language, value)
+def jstatic_local(), do: "US"
+  def jstatic_set_local(value), do: JR.static_put(__MODULE__, :local, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :baseNode, nil)
+    JR.put(this, :document, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new(PageContext, WeblisketSession) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PageContext, WeblisketSession),
-    This.
+  def jnew(p_pageContext, p_weblisketSession) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_pageContext, p_weblisketSession)
+    this
+  end
 
-'$init'(This, PageContext, WeblisketSession) ->
-    init_fields(This),
-        try
-            ContentType = (fun(Target_N66264) -> (get({Target_N66264, '$class'})):get(Target_N66264, (get({PageContext, '$class'})):getRequest(PageContext)) end)('AcceptableResponseGenerator':getInstance()),
-            put({This, document}, 'DomDocumentHelper':create()),
-            ContentTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), ContentType),
-            LanguageTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', language})),
-            LocalTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', local})),
-            put({This, baseNode}, LocalTypeNode),
-            (get({LanguageTypeNode, '$class'})):appendChild(LanguageTypeNode, LocalTypeNode),
-            (get({ContentTypeNode, '$class'})):appendChild(ContentTypeNode, LanguageTypeNode),
-            (get({get({This, document}), '$class'})):appendChild(get({This, document}), ContentTypeNode),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                false -> ok
+  def jinit(this, p_pageContext, p_weblisketSession) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            l_contentType = JR.call(AcceptableResponseGenerator.jm_getInstance(), :jm_get, [JR.call(p_pageContext, :jm_getRequest, [])])
+            JR.rput(this, :document, DomDocumentHelper.jm_create())
+            l_contentTypeNode = JR.call(JR.get(this, :document), :jm_createElement, [l_contentType])
+            l_languageTypeNode = JR.call(JR.get(this, :document), :jm_createElement, [TransformHttpRequestDocument.jstatic_language()])
+            l_localTypeNode = JR.call(JR.get(this, :document), :jm_createElement, [TransformHttpRequestDocument.jstatic_local()])
+            JR.rput(this, :baseNode, l_localTypeNode)
+            JR.call(l_languageTypeNode, :jm_appendChild, [l_localTypeNode])
+            JR.call(l_contentTypeNode, :jm_appendChild, [l_languageTypeNode])
+            JR.call(JR.get(this, :document), :jm_appendChild, [l_contentTypeNode])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(this, :jm_log, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-new(SearchRequest) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, SearchRequest),
-    This.
 
-'$init'(This, SearchRequest) ->
-    init_fields(This),
-        try
-            ContentType = (get({SearchRequest, '$class'})):getContentType(SearchRequest),
-            put({This, document}, 'DomDocumentHelper':create()),
-            ContentTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), ContentType),
-            LanguageTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', language})),
-            LocalTypeNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), get({'TransformHttpRequestDocument', local})),
-            put({This, baseNode}, LocalTypeNode),
-            (get({LanguageTypeNode, '$class'})):appendChild(LanguageTypeNode, LocalTypeNode),
-            (get({ContentTypeNode, '$class'})):appendChild(ContentTypeNode, LanguageTypeNode),
-            (get({get({This, document}), '$class'})):appendChild(get({This, document}), ContentTypeNode)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jnew(p_searchRequest) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_searchRequest)
+    this
+  end
 
-getBaseNode(This) ->
-        get({This, baseNode}).
+  def jinit(this, p_searchRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            l_contentType = JR.call(p_searchRequest, :jm_getContentType, [])
+            JR.rput(this, :document, DomDocumentHelper.jm_create())
+            l_contentTypeNode = JR.call(JR.get(this, :document), :jm_createElement, [l_contentType])
+            l_languageTypeNode = JR.call(JR.get(this, :document), :jm_createElement, [TransformHttpRequestDocument.jstatic_language()])
+            l_localTypeNode = JR.call(JR.get(this, :document), :jm_createElement, [TransformHttpRequestDocument.jstatic_local()])
+            JR.rput(this, :baseNode, l_localTypeNode)
+            JR.call(l_languageTypeNode, :jm_appendChild, [l_localTypeNode])
+            JR.call(l_contentTypeNode, :jm_appendChild, [l_languageTypeNode])
+            JR.call(JR.get(this, :document), :jm_appendChild, [l_contentTypeNode])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getDoc(This) ->
-        get({This, document}).
 
-% throws Exception
-log(This) ->
-        StringBuffer = 'StringMaker':new(),
-        case (get({This, baseNode}) =/= undefined) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "BaseNode: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, baseNode}), '$class'})):getNodeName(get({This, baseNode})));
-            false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Log-Error: BaseNode is Null")
-        end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nDocument: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'XmlDocumentHelper':toString(get({This, document}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getBaseNode(this) do
+    _ = this
+    JR.get(this, :baseNode)
+  end
+
+
+  def jm_getDoc(this) do
+    _ = this
+    JR.get(this, :document)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        if (JR.get(this, :baseNode) != nil) do
+            JR.call(l_stringBuffer, :jm_append, ["BaseNode: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :baseNode), :jm_getNodeName, [])])
+        else
+            JR.call(l_stringBuffer, :jm_append, ["Log-Error: BaseNode is Null"])
+        end
+        JR.call(l_stringBuffer, :jm_append, ["\nDocument: "])
+        JR.call(l_stringBuffer, :jm_append, [XmlDocumentHelper.jm_toString(JR.get(this, :document))])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

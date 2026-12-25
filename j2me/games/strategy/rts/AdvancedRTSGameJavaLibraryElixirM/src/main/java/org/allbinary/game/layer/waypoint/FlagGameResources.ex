@@ -16,19 +16,30 @@
 defmodule FlagGameResources do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicGameResources
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_ICON(), do: JR.static_get(__MODULE__, :ICON, fn -> "_icon" end)
+def jstatic_ICON(), do: "_icon"
   def jstatic_set_ICON(value), do: JR.static_put(__MODULE__, :ICON, value)
-def jstatic_BUILD(), do: JR.static_get(__MODULE__, :BUILD, fn -> "_build" end)
+def jstatic_BUILD(), do: "_build"
   def jstatic_set_BUILD(value), do: JR.static_put(__MODULE__, :BUILD, value)
-def jstatic_DESTROY(), do: JR.static_get(__MODULE__, :DESTROY, fn -> "_destroy" end)
+def jstatic_DESTROY(), do: "_destroy"
   def jstatic_set_DESTROY(value), do: JR.static_put(__MODULE__, :DESTROY, value)
-def jstatic_ICON_BUILD(), do: JR.static_get(__MODULE__, :ICON_BUILD, fn -> "_icon" <> JR.str(FlagGameResources.jstatic_BUILD()) end)
+def jstatic_ICON_BUILD(), do: JR.static_get(__MODULE__, :ICON_BUILD, fn -> nil end)
   def jstatic_set_ICON_BUILD(value), do: JR.static_put(__MODULE__, :ICON_BUILD, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ICON_BUILD, fn -> jstatic_set_ICON_BUILD("_icon" <> JR.str(FlagGameResources.jstatic_BUILD())) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -44,11 +55,11 @@ def jstatic_ICON_BUILD(), do: JR.static_get(__MODULE__, :ICON_BUILD, fn -> "_ico
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :NAME, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :RESOURCE_ICON_ANIMATION, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :RESOURCE_ICON_BUILD, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :RESOURCE_ICON, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :ICON_SIZE, "_64_by_64.png")
+        JR.rput(this, :NAME, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :RESOURCE_ICON_ANIMATION, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :RESOURCE_ICON_BUILD, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :RESOURCE_ICON, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :ICON_SIZE, "_64_by_64.png")
     nil
   end
 
@@ -73,34 +84,31 @@ def jstatic_ICON_BUILD(), do: JR.static_get(__MODULE__, :ICON_BUILD, fn -> "_ico
   def jm_append(this, p_ROOT, p_sizeString) when (is_binary(p_ROOT) or is_nil(p_ROOT)) and (is_binary(p_sizeString) or is_nil(p_sizeString)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ROOT, p_ROOT)
-      JR.lset(f, :sizeString, p_sizeString)
-        JR.scall(BasicGameResources, :jm_append, [this, JR.lget(f, :ROOT), JR.lget(f, :sizeString)])
-        JR.lset(f, :string, JR.call(GameGraphicsResourceUtil.jm_getInstance(), :jm_getName, []))
+      _ = nil
+        JR.scall(BasicGameResources, :jm_append, [this, p_ROOT, p_sizeString])
+        l_string = JR.call(GameGraphicsResourceUtil.jm_getInstance(), :jm_getName, [])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_delete, [0, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_length, [])])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :ROOT)])
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_ROOT])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [FlagGameResources.jstatic_DESTROY()])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :string)])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :sizeString)])
-        JR.put(this, :RESOURCE_DESTROY, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [l_string])
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_sizeString])
+        JR.rput(this, :RESOURCE_DESTROY, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_delete, [0, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_length, [])])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [FlagGameResources.jstatic_ICON()])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :ROOT)])
-        JR.put(this, :RESOURCE_ICON_ANIMATION, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_ROOT])
+        JR.rput(this, :RESOURCE_ICON_ANIMATION, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_delete, [0, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_length, [])])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :ROOT)])
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_ROOT])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [FlagGameResources.jstatic_ICON()])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :string)])
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [l_string])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.get(this, :ICON_SIZE)])
-        JR.put(this, :RESOURCE_ICON, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
+        JR.rput(this, :RESOURCE_ICON, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_delete, [0, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_length, [])])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :ROOT)])
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_ROOT])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [FlagGameResources.jstatic_ICON_BUILD()])
-        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.lget(f, :string)])
+        JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [l_string])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [JR.get(this, :ICON_SIZE)])
-        JR.put(this, :RESOURCE_ICON_BUILD, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
+        JR.rput(this, :RESOURCE_ICON_BUILD, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
     end)
   end
 

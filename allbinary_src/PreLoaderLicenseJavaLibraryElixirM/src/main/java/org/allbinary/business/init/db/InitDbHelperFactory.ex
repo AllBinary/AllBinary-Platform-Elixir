@@ -1,54 +1,82 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.init.db
-% import org.allbinary.logic.system.loader.AbeFactory
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.LicensingException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init.db
 
--module('InitDbHelperFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InitDbHelperFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'CLASSNAME'}, "org.allbinary.business.installer.InitDbCrypted"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 2), do: true
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_CLASSNAME(), do: "org.allbinary.business.installer.InitDbCrypted"
+  def jstatic_set_CLASSNAME(value), do: JR.static_put(__MODULE__, :CLASSNAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws LicensingException
-getInstance(AbeClientInformation, DatabaseConnectionInfoInterface) ->
-        Params = array:new(1, {default, undefined}),
-        Classes = array:new(1, {default, undefined}),
-        array:set(0, 'DatabaseConnectionInfoInterface', Classes),
-        array:set(0, DatabaseConnectionInfoInterface, Params),
-        AnyType = (fun(Target_N65986) -> (get({Target_N65986, '$class'})):getInstance(Target_N65986, AbeClientInformation, get({'InitDbHelperFactory', 'CLASSNAME'}), Classes, Params) end)('AbeFactory':getInstance()),
-        AnyType.
 
-% throws LicensingException
-getInstance(AbeClientInformation) ->
-        AnyType = (fun(Target_N66177) -> (get({Target_N66177, '$class'})):getInstance(Target_N66177, AbeClientInformation, get({'InitDbHelperFactory', 'CLASSNAME'}), undefined, undefined) end)('AbeFactory':getInstance()),
-        AnyType.
+  def jm_getInstance(p_abeClientInformation, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      _ = nil
+        l_params = JR.anew(1, nil)
+        l_classes = JR.anew(1, nil)
+        JR.aset(l_classes, 0, "DatabaseConnectionInfoInterface")
+        JR.aset(l_params, 0, p_databaseConnectionInfoInterface)
+        l_anyType = JR.call(AbeFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, InitDbHelperFactory.jstatic_CLASSNAME(), l_classes, l_params])
+        throw({:jreturn, l_anyType})
+    end)
+  end
+
+
+  def jm_getInstance(p_abeClientInformation) do
+    JR.method(fn ->
+      _ = nil
+        l_anyType = JR.call(AbeFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, InitDbHelperFactory.jstatic_CLASSNAME(), nil, nil])
+        throw({:jreturn, l_anyType})
+    end)
+  end
+end
+
 

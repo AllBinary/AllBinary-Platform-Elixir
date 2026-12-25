@@ -1,77 +1,127 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.info
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.info
 
--module('EmailInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule EmailInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicEmailInfo}, undefined),
-    put({This, htmlAttachment}, undefined),
-    put({This, contentBase}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(BasicEmailInfo) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BasicEmailInfo),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicEmailInfo, nil)
+    JR.put(this, :htmlAttachment, nil)
+    JR.put(this, :contentBase, nil)
+    nil
+  end
 
-'$init'(This, BasicEmailInfo) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-new(BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BasicEmailInfo, HtmlAttachment, ContentBase),
-    This.
 
-'$init'(This, BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):init(This, BasicEmailInfo, undefined, undefined).
+  def jnew(p_basicEmailInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicEmailInfo)
+    this
+  end
 
-init(This, BasicEmailInfo, HtmlAttachment, ContentBase) when (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
-        put({This, basicEmailInfo}, BasicEmailInfo),
-        put({This, htmlAttachment}, HtmlAttachment),
-        put({This, contentBase}, ContentBase).
+  def jinit(this, p_basicEmailInfo) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, JR.get(l_commonStrings, :CONSTRUCTOR)])
+        end
+        __MODULE__.jm_init(this, p_basicEmailInfo, nil, nil)
+    end)
+  end
 
-getBasicEmailInfo(This) ->
-        get({This, basicEmailInfo}).
 
-getHtmlAttachment(This) ->
-        get({This, htmlAttachment}).
+  def jnew(p_basicEmailInfo, p_htmlAttachment, p_contentBase) when (is_binary(p_htmlAttachment) or is_nil(p_htmlAttachment)) and (is_binary(p_contentBase) or is_nil(p_contentBase)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_basicEmailInfo, p_htmlAttachment, p_contentBase)
+    this
+  end
 
-getContentBase(This) ->
-        get({This, contentBase}).
+  def jinit(this, p_basicEmailInfo, p_htmlAttachment, p_contentBase) when (is_binary(p_htmlAttachment) or is_nil(p_htmlAttachment)) and (is_binary(p_contentBase) or is_nil(p_contentBase)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, JR.get(l_commonStrings, :CONSTRUCTOR)])
+        end
+        __MODULE__.jm_init(this, p_basicEmailInfo, nil, nil)
+    end)
+  end
 
-toString(This) ->
-        lists:concat(["Email Info: \n ", (fun(Target_N66884) -> (get({Target_N66884, '$class'})):toString(Target_N66884) end)((get({This, '$class'})):getBasicEmailInfo(This))]).
+
+  def jm_init(this, p_basicEmailInfo, p_htmlAttachment, p_contentBase) when (is_binary(p_htmlAttachment) or is_nil(p_htmlAttachment)) and (is_binary(p_contentBase) or is_nil(p_contentBase)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :basicEmailInfo, p_basicEmailInfo)
+        JR.rput(this, :htmlAttachment, p_htmlAttachment)
+        JR.rput(this, :contentBase, p_contentBase)
+    end)
+  end
+
+
+  def jm_getBasicEmailInfo(this) do
+    _ = this
+    JR.get(this, :basicEmailInfo)
+  end
+
+
+  def jm_getHtmlAttachment(this) do
+    _ = this
+    JR.get(this, :htmlAttachment)
+  end
+
+
+  def jm_getContentBase(this) do
+    _ = this
+    JR.get(this, :contentBase)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "Email Info: \n " <> JR.str(JR.call(JR.call(this, :jm_getBasicEmailInfo, []), :jm_toString, []))})
+    end)
+  end
+end
+
 

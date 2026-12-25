@@ -16,6 +16,7 @@
 defmodule NullRTSLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: NullPathFindingLayer
   def jinterfaces(), do: [RTSPlayerLayerInterface]
   def jstatic_method?(_, _), do: false
@@ -28,8 +29,18 @@ defmodule NullRTSLayer do
   def jparam_type(:jm_add), do: Sound
   def jparam_type(_), do: nil
 
-def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn -> NullRTSLayer.jnew() end)
+def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn -> nil end)
   def jstatic_set_NULL_RTS_LAYER(value), do: JR.static_put(__MODULE__, :NULL_RTS_LAYER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_RTS_LAYER, fn -> jstatic_set_NULL_RTS_LAYER(NullRTSLayer.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -58,8 +69,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getName(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -68,9 +78,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_processInput(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -79,8 +87,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_initInputProcessors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -89,8 +96,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getGameNotificationHud(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -99,8 +105,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getCurrentScrollSelectionForm(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -109,9 +114,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_setCurrentScrollSelectionForm(this, p_currentScrollSelectionForm) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :currentScrollSelectionForm, p_currentScrollSelectionForm)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -120,8 +123,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getBuildingScrollSelectionForm(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -130,8 +132,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getPlayerGameInput(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -140,9 +141,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -151,9 +150,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_onDestroyed(this, p_destroyedEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyedEvent, p_destroyedEvent)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -162,9 +159,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -173,29 +168,22 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getCapital(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_getRTSFormInput(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullRTSFormInputFactory.jm_getInstance()})
-    end)
+    _ = this
+    NullRTSFormInputFactory.jm_getInstance()
   end
 
 
   def jm_add(this, p_sound) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :sound, p_sound)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -204,8 +192,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_getPlayerOwnedRTSLayers(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -214,8 +201,7 @@ def jstatic_NULL_RTS_LAYER(), do: JR.static_get(__MODULE__, :NULL_RTS_LAYER, fn 
   def jm_implmentsArtificialIntelligenceCompositeInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

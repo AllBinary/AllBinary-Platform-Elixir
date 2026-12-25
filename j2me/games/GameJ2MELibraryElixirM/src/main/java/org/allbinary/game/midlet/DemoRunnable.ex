@@ -16,6 +16,7 @@
 defmodule DemoRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
   def jstatic_method?(_, _), do: false
@@ -36,8 +37,8 @@ defmodule DemoRunnable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
     nil
@@ -56,8 +57,8 @@ defmodule DemoRunnable do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :demoGameMidlet, p_demoGameMidlet)
-        JR.put(this, :startDemoGameMidletEvent, DemoGameMidletEvent.jnew(JR.get(this, :demoGameMidlet), JR.get(DemoGameMidletStateFactory.jm_getInstance(), :START_DEMO)))
+        JR.rput(this, :demoGameMidlet, p_demoGameMidlet)
+        JR.rput(this, :startDemoGameMidletEvent, DemoGameMidletEvent.jnew(JR.get(this, :demoGameMidlet), JR.get(DemoGameMidletStateFactory.jm_getInstance(), :START_DEMO)))
     end)
   end
 
@@ -77,9 +78,14 @@ defmodule DemoRunnable do
             JR.call(JR.get(this, :demoGameMidlet), :jm_postDemoSetup, [])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

@@ -1,84 +1,185 @@
-% Generated Code Do Not Modify
-% package org.allbinary.time
-% import java.util.Calendar
-% import org.junit.jupiter.api.Assertions
-% import org.junit.jupiter.api.DisplayName
-% import org.junit.jupiter.api.Test
+# Generated Code Do Not Modify
+# package org.allbinary.time
 
--module('TimeTypeTest').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TimeTypeTest do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_millisForHourLocal, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-millisForHourLocal(Hour) when is_integer(Hour) ->
-        Cal = 'Calendar':getInstance(),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'HOUR_OF_DAY'}), Hour),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'MINUTE'}), 0),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'SECOND'}), 0),
-        (get({Cal, '$class'})):set(Cal, get({'Calendar', 'MILLISECOND'}), 0),
-        (get({Cal, '$class'})):getTimeInMillis(Cal).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-isNight_returnsTrue_for_hours_less_than_6(This) ->
-        ok % Otherwise - statement - ForEachStmt
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isNight_returnsTrue_for_hours_greater_than_18(This) ->
-        ok % Otherwise - statement - ForEachStmt
-.
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
 
-isNight_returnsFalse_for_boundary_hours_6_and_18(This) ->
-        ok % Otherwise - statement - ForEachStmt
-.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getNightOrDay_returns_expected_label(This) ->
-        NightUtil = 'TestableTimeTypeUtil':new(0),
-        'Assertions':assertEquals(get({NightUtil, 'NIGHT'}), (get({NightUtil, '$class'})):getNightOrDay(NightUtil)),
-        DayUtil = 'TestableTimeTypeUtil':new(12),
-        'Assertions':assertEquals(get({DayUtil, 'DAY'}), (get({DayUtil, '$class'})):getNightOrDay(DayUtil)).
 
-getHourOfDay_long_converts_epoch_to_local_hour(This) ->
-        Util = 'TimeTypeUtil':new(),
-        ok % Otherwise - statement - ForEachStmt
-.
+  def jm_millisForHourLocal(p_hour) when is_integer(p_hour) do
+    JR.method(fn ->
+      _ = nil
+        l_cal = J.Calendar.jm_getInstance()
+        JR.call(l_cal, :jm_set, [J.Calendar.jstatic_HOUR_OF_DAY(), p_hour])
+        JR.call(l_cal, :jm_set, [J.Calendar.jstatic_MINUTE(), 0])
+        JR.call(l_cal, :jm_set, [J.Calendar.jstatic_SECOND(), 0])
+        JR.call(l_cal, :jm_set, [J.Calendar.jstatic_MILLISECOND(), 0])
+        throw({:jreturn, JR.call(l_cal, :jm_getTimeInMillis, [])})
+    end)
+  end
 
-isNight_long_expected_ranges(This) ->
-        Util = 'TimeTypeUtil':new(),
-        ok % Otherwise - statement - ForEachStmt
-,
-        ok % Otherwise - statement - ForEachStmt
-.
 
-getNightOrDay_long_consistency(This) ->
-        Util = 'TimeTypeUtil':new(),
-        NightMillis = 'TimeTypeTest':millisForHourLocal(0),
-        DayMillis = 'TimeTypeTest':millisForHourLocal(12),
-        'Assertions':assertEquals(get({Util, 'NIGHT'}), (get({Util, '$class'})):getNightOrDay(Util, NightMillis)),
-        'Assertions':assertEquals(get({Util, 'DAY'}), (get({Util, '$class'})):getNightOrDay(Util, DayMillis)).
+  def jm_isNight_returnsTrue_for_hours_less_than_6(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.jforeach(JR.afrom([0, 1, 2, 3, 4, 5]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            l_util = TestableTimeTypeUtil.jnew(JR.lget(f, :h))
+            Assertions.jm_assertTrue(JR.call(l_util, :jm_isNight, []), "Expected night for hour=" <> JR.str(JR.lget(f, :h)))
+        end)
+    end)
+  end
 
-boundaries_day_for_long_based_api(This) ->
-        Util = 'TimeTypeUtil':new(),
-        ok % Otherwise - statement - ForEachStmt
-.
 
-constants_accessible_and_stable(This) ->
-        Util = 'TimeTypeUtil':new(),
-        'Assertions':assertEquals("Night", get({Util, 'NIGHT'})),
-        'Assertions':assertEquals("Day", get({Util, 'DAY'})).
+  def jm_isNight_returnsTrue_for_hours_greater_than_18(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.jforeach(JR.afrom([19, 20, 21, 22, 23]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            l_util = TestableTimeTypeUtil.jnew(JR.lget(f, :h))
+            Assertions.jm_assertTrue(JR.call(l_util, :jm_isNight, []), "Expected night for hour=" <> JR.str(JR.lget(f, :h)))
+        end)
+    end)
+  end
 
-getInstance_returns_same_singleton(This) ->
-        A = 'TimeTypeUtil':getInstance(),
-        B = 'TimeTypeUtil':getInstance(),
-        'Assertions':assertSame(A, B).
-% Java nested class TestableTimeTypeUtil: move it to its own module 'TestableTimeTypeUtil'
+
+  def jm_isNight_returnsFalse_for_boundary_hours_6_and_18(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.jforeach(JR.afrom([6, 18]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            l_util = TestableTimeTypeUtil.jnew(JR.lget(f, :h))
+            Assertions.jm_assertFalse(JR.call(l_util, :jm_isNight, []), "Expected day for boundary hour=" <> JR.str(JR.lget(f, :h)))
+        end)
+    end)
+  end
+
+
+  def jm_getNightOrDay_returns_expected_label(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_nightUtil = TestableTimeTypeUtil.jnew(0)
+        Assertions.jm_assertEquals(JR.get(l_nightUtil, :NIGHT), JR.call(l_nightUtil, :jm_getNightOrDay, []))
+        l_dayUtil = TestableTimeTypeUtil.jnew(12)
+        Assertions.jm_assertEquals(JR.get(l_dayUtil, :DAY), JR.call(l_dayUtil, :jm_getNightOrDay, []))
+    end)
+  end
+
+
+  def jm_getHourOfDay_long_converts_epoch_to_local_hour(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_util = TimeTypeUtil.jnew()
+        JR.jforeach(JR.afrom([0, 6, 12, 18, 23]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            l_millis = TimeTypeTest.jm_millisForHourLocal(JR.lget(f, :h))
+            Assertions.jm_assertEquals(JR.lget(f, :h), JR.call(l_util, :jm_getHourOfDay, [l_millis]), "Hour mismatch for h=" <> JR.str(JR.lget(f, :h)))
+        end)
+    end)
+  end
+
+
+  def jm_isNight_long_expected_ranges(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_util = TimeTypeUtil.jnew()
+        JR.jforeach(JR.afrom([0, 1, 2, 3, 4, 5, 19, 20, 21, 22, 23]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            JR.lset(f, :millis, TimeTypeTest.jm_millisForHourLocal(JR.lget(f, :h)))
+            Assertions.jm_assertTrue(JR.call(l_util, :jm_isNight, [JR.lget(f, :millis)]), "Expected night for hour=" <> JR.str(JR.lget(f, :h)))
+        end)
+        JR.jforeach(JR.afrom([6, 7, 12, 18]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            JR.lset(f, :millis, TimeTypeTest.jm_millisForHourLocal(JR.lget(f, :h)))
+            Assertions.jm_assertFalse(JR.call(l_util, :jm_isNight, [JR.lget(f, :millis)]), "Expected day for hour=" <> JR.str(JR.lget(f, :h)))
+        end)
+    end)
+  end
+
+
+  def jm_getNightOrDay_long_consistency(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_util = TimeTypeUtil.jnew()
+        l_nightMillis = TimeTypeTest.jm_millisForHourLocal(0)
+        l_dayMillis = TimeTypeTest.jm_millisForHourLocal(12)
+        Assertions.jm_assertEquals(JR.get(l_util, :NIGHT), JR.call(l_util, :jm_getNightOrDay, [l_nightMillis]))
+        Assertions.jm_assertEquals(JR.get(l_util, :DAY), JR.call(l_util, :jm_getNightOrDay, [l_dayMillis]))
+    end)
+  end
+
+
+  def jm_boundaries_day_for_long_based_api(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_util = TimeTypeUtil.jnew()
+        JR.jforeach(JR.afrom([6, 18]), fn jitem -> JR.lset(f, :h, jitem) end, fn ->
+            l_millis = TimeTypeTest.jm_millisForHourLocal(JR.lget(f, :h))
+            Assertions.jm_assertFalse(JR.call(l_util, :jm_isNight, [l_millis]))
+            Assertions.jm_assertEquals(JR.get(l_util, :DAY), JR.call(l_util, :jm_getNightOrDay, [l_millis]))
+        end)
+    end)
+  end
+
+
+  def jm_constants_accessible_and_stable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_util = TimeTypeUtil.jnew()
+        Assertions.jm_assertEquals("Night", JR.get(l_util, :NIGHT))
+        Assertions.jm_assertEquals("Day", JR.get(l_util, :DAY))
+    end)
+  end
+
+
+  def jm_getInstance_returns_same_singleton(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_a = TimeTypeUtil.jm_getInstance()
+        l_b = TimeTypeUtil.jm_getInstance()
+        Assertions.jm_assertSame(l_a, l_b)
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule CircularIndexUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createInstance, 1), do: true
   def jstatic_method?(:jm_createInstanceAt, 2), do: true
@@ -23,8 +24,18 @@ defmodule CircularIndexUtil do
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRCULAR_INDEX_UTIL, fn -> CircularIndexUtil.jnew(0, 0) end)
+def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRCULAR_INDEX_UTIL, fn -> nil end)
   def jstatic_set_NULL_CIRCULAR_INDEX_UTIL(value), do: JR.static_put(__MODULE__, :NULL_CIRCULAR_INDEX_UTIL, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_CIRCULAR_INDEX_UTIL, fn -> jstatic_set_NULL_CIRCULAR_INDEX_UTIL(CircularIndexUtil.jnew(0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -70,7 +81,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
         if (JR.get(this, :index) >= JR.get(this, :lastIndex)) do
             JR.put(this, :index, 0)
         else
-            JR.postinc(this, :index, 1)
+            JR.postinc(this, :index, 1, :int32)
         end
         throw({:jreturn, JR.get(this, :index)})
     end)
@@ -84,7 +95,7 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
         if (JR.get(this, :index) < 1) do
             JR.put(this, :index, JR.get(this, :lastIndex))
         else
-            JR.postinc(this, :index, -1)
+            JR.postinc(this, :index, -1, :int32)
         end
         throw({:jreturn, JR.get(this, :index)})
     end)
@@ -110,11 +121,13 @@ def jstatic_NULL_CIRCULAR_INDEX_UTIL(), do: JR.static_get(__MODULE__, :NULL_CIRC
 
 
   def jm_createInstance(p_max) when is_integer(p_max) do
+    JR.class_init(__MODULE__)
     CircularIndexUtil.jnew(0, p_max)
   end
 
 
   def jm_createInstanceAt(p_index, p_max) when is_integer(p_index) and is_integer(p_max) do
+    JR.class_init(__MODULE__)
     CircularIndexUtil.jnew(p_index, p_max)
   end
 

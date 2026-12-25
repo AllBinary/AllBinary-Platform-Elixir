@@ -2,7 +2,14 @@
 # package org.allbinary.graphics.form.item
 
 defmodule ABCustomItemInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
 
 
   def jm_getMinimumWidth(this) do
@@ -40,9 +47,6 @@ defmodule ABCustomItemInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "paintXY")})
     end)
   end
@@ -53,9 +57,6 @@ defmodule ABCustomItemInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "paintUnselected")})
     end)
   end

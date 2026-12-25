@@ -14,13 +14,25 @@
 # package org.allbinary.logic.util.cache
 
 defmodule PoolType do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :cacheType, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :cacheType, nil)
         
     nil
   end
@@ -36,31 +48,25 @@ defmodule PoolType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cacheType, p_cacheType)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :cacheType, JR.lget(f, :cacheType))
+        JR.rput(this, :cacheType, p_cacheType)
     end)
   end
 
 
   def jm_getCacheType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :cacheType)})
-    end)
+    _ = this
+    JR.get(this, :cacheType)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :POOL_TYPE, "PoolType: ")
-        throw({:jreturn, JR.lget(f, :POOL_TYPE) <> JR.call(JR.call(this, :jm_getCacheType, []), :jm_toString, [])})
+      _ = nil
+        l_POOL_TYPE = "PoolType: "
+        throw({:jreturn, JR.str(l_POOL_TYPE) <> JR.str(JR.call(JR.call(this, :jm_getCacheType, []), :jm_toString, []))})
     end)
   end
 end

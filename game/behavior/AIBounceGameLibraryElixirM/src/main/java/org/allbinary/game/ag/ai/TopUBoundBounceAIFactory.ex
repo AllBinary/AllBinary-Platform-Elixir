@@ -14,8 +14,20 @@
 # package org.allbinary.game.ag.ai
 
 defmodule TopUBoundBounceAIFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,20 +51,16 @@ defmodule TopUBoundBounceAIFactory do
   def jm_getInstance(this, p_hashtable, p_ownerLayerInterface, p_gameInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        JR.lset(f, :velocityInterfaceCompositeInterface, JR.lget(f, :ownerLayerInterface))
-        JR.lset(f, :velocityInterface, JR.call(JR.lget(f, :velocityInterfaceCompositeInterface), :jm_getVelocityProperties, []))
-        JR.lset(f, :maxDistancePerTick, (Bitwise.bsr(JR.call(JR.lget(f, :velocityInterface), :jm_getMaxForwardVelocity, []), JR.call(JR.call(JR.lget(f, :velocityInterface), :jm_getVelocityXBasicDecimalP, []), :jm_getScaledFactor, []))))
-        JR.lset(f, :halfWidth, (((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getWidth, []) * 2) + JR.lget(f, :maxDistancePerTick)) + 1))
-        JR.lset(f, :halfHeight, (((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, []) * 2) + JR.lget(f, :maxDistancePerTick)) + 1))
-        JR.lset(f, :point, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.lget(f, :halfWidth), JR.int32(JR.lget(f, :halfHeight) + 60)]))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.lset(f, :rectangle, Rectangle.jnew(JR.lget(f, :point), (((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.lget(f, :halfWidth)) - JR.call(JR.lget(f, :point), :jm_getX, []))), (((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.lget(f, :halfHeight)) - JR.call(JR.lget(f, :point), :jm_getY, [])))))
-        throw({:jreturn, BoundBounceAI.jnew(JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput), TopULayerBounds.jnew(JR.lget(f, :rectangle)), ReverseVelocityBoundsVisitor.jnew(JR.lget(f, :ownerLayerInterface)))})
+      _ = nil
+        l_velocityInterfaceCompositeInterface = p_ownerLayerInterface
+        l_velocityInterface = JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, [])
+        l_maxDistancePerTick = (Bitwise.bsr(JR.call(l_velocityInterface, :jm_getMaxForwardVelocity, []), Bitwise.band(JR.call(JR.call(l_velocityInterface, :jm_getVelocityXBasicDecimalP, []), :jm_getScaledFactor, []), 31)))
+        l_halfWidth = JR.int32(JR.int32(JR.int32(JR.call(p_ownerLayerInterface, :jm_getWidth, []) * 2) + l_maxDistancePerTick) + 1)
+        l_halfHeight = JR.int32(JR.int32(JR.int32(JR.call(p_ownerLayerInterface, :jm_getHeight, []) * 2) + l_maxDistancePerTick) + 1)
+        l_point = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [l_halfWidth, JR.int32(l_halfHeight + 60)])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        l_rectangle = GameRectangle.jnew(l_point, (JR.int32(JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_halfWidth) - JR.call(l_point, :jm_getX, []))), (JR.int32(JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - l_halfHeight) - JR.call(l_point, :jm_getY, []))))
+        throw({:jreturn, BoundBounceAI.jnew(p_ownerLayerInterface, p_gameInput, TopULayerBounds.jnew(l_rectangle), ReverseVelocityBoundsVisitor.jnew(p_ownerLayerInterface))})
     end)
   end
 end

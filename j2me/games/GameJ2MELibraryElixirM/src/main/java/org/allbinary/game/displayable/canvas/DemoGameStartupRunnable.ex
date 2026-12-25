@@ -16,12 +16,13 @@
 defmodule DemoGameStartupRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ABRunnable
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
+def jstatic_TYPE(), do: 4
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
 
   def jdefaults(this) do
@@ -35,7 +36,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -53,7 +54,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
       _ = f
       ABRunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :demoCanvas, p_demoCanvas)
+        JR.rput(this, :demoCanvas, p_demoCanvas)
     end)
   end
 
@@ -70,11 +71,16 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 4 end)
             JR.call(JR.get(this, :demoCanvas), :jm_start, [])
             JR.call(this, :jm_setRunning, [false])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(this, :jm_setRunning, [false])
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

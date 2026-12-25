@@ -16,6 +16,7 @@
 defmodule Shader do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -35,9 +36,9 @@ defmodule Shader do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :shaderName, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :shaderStringList, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
-        JR.put(this, :shaderAsString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :shaderName, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :shaderStringList, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
+        JR.rput(this, :shaderAsString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         
     nil
   end

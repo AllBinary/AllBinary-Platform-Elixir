@@ -17,6 +17,7 @@
 defmodule CommandFormInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicMenuInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -45,14 +46,14 @@ defmodule CommandFormInputProcessor do
     _ = this
         JR.put(this, :MOTION_GESTURE_SOURCE_ID, JR.get(GameKeyEventFactory.jm_getInstance(), :MOTION_GESTURE_SOURCE_ID))
         JR.put(this, :CLICK_DELAY, 150)
-        JR.put(this, :clickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :CLICK_DELAY)))
+        JR.rput(this, :clickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :CLICK_DELAY)))
         JR.put(this, :DOUBLE_CLICK_DELAY, 1200)
-        JR.put(this, :doubleClickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :DOUBLE_CLICK_DELAY)))
+        JR.rput(this, :doubleClickTimeHelper, TimeDelayHelper.jnew(JR.get(this, :DOUBLE_CLICK_DELAY)))
         JR.put(this, :isSingleKeyProcessing, JR.call(InputFeatureFactory.jm_getInstance(), :jm_isSingleKeyProcessing, []))
         
         JR.put(this, :hasPressed, false)
-        JR.put(this, :PROCESS_COMMAND, "processCommand")
-        JR.put(this, :NAME_LABEL, " ScrollSelectionForm: ")
+        JR.rput(this, :PROCESS_COMMAND, "processCommand")
+        JR.rput(this, :NAME_LABEL, " ScrollSelectionForm: ")
     nil
   end
 
@@ -69,7 +70,7 @@ defmodule CommandFormInputProcessor do
       _ = f
         BasicMenuInputProcessor.jinit(this, p_gameKeyEventList, p_playerInputId, p_gameCanvas)
         CommandFormInputProcessor.jinitfields(this)
-        JR.put(this, :form, p_form)
+        JR.rput(this, :form, p_form)
     end)
   end
 
@@ -130,7 +131,7 @@ defmodule CommandFormInputProcessor do
             JR.lset(f, :key, 0)
             JR.lset(f, :gameKeyEvent, nil)
             JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+            JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
                 JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
                 JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
                 if (JR.call(JR.lget(f, :gameKeyEvent), :jm_getSourceId, []) != JR.get(this, :MOTION_GESTURE_SOURCE_ID)) do
@@ -146,10 +147,15 @@ defmodule CommandFormInputProcessor do
                 throw({:jreturn, -1})
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :PROCESS_INPUT), JR.lget(f, :e)])
             throw({:jreturn, -1})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

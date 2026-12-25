@@ -16,6 +16,7 @@
 defmodule LayerManagerEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule LayerManagerEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :layerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :layerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
         
     nil
   end
@@ -52,7 +53,7 @@ defmodule LayerManagerEvent do
       _ = f
         AllBinaryEventObject.jinit(this, p_layerManager)
         LayerManagerEvent.jinitfields(this)
-        JR.put(this, :crud, p_crud)
+        JR.rput(this, :crud, p_crud)
     end)
   end
 
@@ -67,7 +68,7 @@ defmodule LayerManagerEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :layerInterface, p_layerInterface)
+        JR.rput(this, :layerInterface, p_layerInterface)
     end)
   end
 

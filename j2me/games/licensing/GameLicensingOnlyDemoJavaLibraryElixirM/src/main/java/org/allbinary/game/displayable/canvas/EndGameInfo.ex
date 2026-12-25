@@ -16,6 +16,7 @@
 defmodule EndGameInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -38,11 +39,11 @@ defmodule EndGameInfo do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :NORMAL_GAME_OVER_WIN, "You Won")
-        JR.put(this, :TEASER_DEMO_GAME_END_LAST_LEVEL, "End of Demo.")
-        JR.put(this, :TEASER_DEMO_GAME_END, "Demo Game Over.")
-        JR.put(this, :gameOverStr, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :winStr, JR.get(this, :gameOverStr))
+        JR.rput(this, :NORMAL_GAME_OVER_WIN, "You Won")
+        JR.rput(this, :TEASER_DEMO_GAME_END_LAST_LEVEL, "End of Demo.")
+        JR.rput(this, :TEASER_DEMO_GAME_END, "Demo Game Over.")
+        JR.rput(this, :gameOverStr, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :winStr, JR.get(this, :gameOverStr))
     nil
   end
 
@@ -83,7 +84,7 @@ defmodule EndGameInfo do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :gameOverStr, p_gameOverStr)
+        JR.rput(this, :gameOverStr, p_gameOverStr)
     end)
   end
 
@@ -98,7 +99,7 @@ defmodule EndGameInfo do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :winStr, p_winStr)
+        JR.rput(this, :winStr, p_winStr)
     end)
   end
 end

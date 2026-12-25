@@ -16,6 +16,7 @@
 defmodule MotionGestureEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -24,9 +25,9 @@ defmodule MotionGestureEvent do
   def jparam_type(:jm_setCurrentPoint), do: GPoint
   def jparam_type(_), do: nil
 
-def jstatic_PREVIOUS(), do: JR.static_get(__MODULE__, :PREVIOUS, fn -> " Previous: " end)
+def jstatic_PREVIOUS(), do: " Previous: "
   def jstatic_set_PREVIOUS(value), do: JR.static_put(__MODULE__, :PREVIOUS, value)
-def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcode: " end)
+def jstatic_HASHCODE(), do: " hashcode: "
   def jstatic_set_HASHCODE(value), do: JR.static_put(__MODULE__, :HASHCODE, value)
 
   def jdefaults(this) do
@@ -43,11 +44,11 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :motionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
+        JR.rput(this, :motionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
         
-        JR.put(this, :previousPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
-        JR.put(this, :currentPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
-        JR.put(this, :commonLabels, CommonLabels.jm_getInstance())
+        JR.rput(this, :previousPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :currentPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :commonLabels, CommonLabels.jm_getInstance())
     nil
   end
 
@@ -80,7 +81,7 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :motionGesture, p_motionGesture)
+        JR.rput(this, :motionGesture, p_motionGesture)
     end)
   end
 
@@ -95,7 +96,7 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :previousPoint, p_previousPoint)
+        JR.rput(this, :previousPoint, p_previousPoint)
     end)
   end
 
@@ -110,7 +111,7 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentPoint, p_currentPoint)
+        JR.rput(this, :currentPoint, p_currentPoint)
     end)
   end
 
@@ -127,7 +128,7 @@ def jstatic_HASHCODE(), do: JR.static_get(__MODULE__, :HASHCODE, fn -> " hashcod
         JR.call(l_stringBuffer, :jm_append, [MotionGestureEvent.jstatic_PREVIOUS()])
         JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.get(this, :previousPoint)])])
         JR.call(l_stringBuffer, :jm_append, [MotionGestureEvent.jstatic_HASHCODE()])
-        JR.call(l_stringBuffer, :jm_appendint, [JR.int32(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this])])
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

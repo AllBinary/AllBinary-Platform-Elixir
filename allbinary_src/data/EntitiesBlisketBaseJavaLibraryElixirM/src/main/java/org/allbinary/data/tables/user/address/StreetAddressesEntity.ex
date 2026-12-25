@@ -1,270 +1,385 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user.address
-% import java.util.Calendar
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.business.user.address.StreetAddressData
-% import org.allbinary.data.tables.TableDataFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.address
 
--module('StreetAddressesEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements StreetAddressesEntityInterface
+defmodule StreetAddressesEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [StreetAddressesEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userName}, undefined),
-    ok.
+  def jparam_type(:jm_remove), do: J.Integer
+  def jparam_type(:jm_add), do: StreetAddress
+  def jparam_type(:jm_update), do: StreetAddress
+  def jparam_type(:jm_get), do: J.Integer
+  def jparam_type(:jm_setDefault), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :userName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-new(UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UserName),
-    This.
 
-'$init'(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This),
-        put({This, userName}, UserName).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-remove(This, Index) ->
-        try
-            WhereHashMap = (fun(Target_N66294) -> (get({Target_N66294, '$class'})):createHashMap(Target_N66294) end)('StdUtil':getInstance()),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'UserData', 'USERNAME'}), get({This, userName})),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'StreetAddressData', 'ID'}), (get({Index, '$class'})):toString(Index)),
-            'AbSqlBean':deleteWhere(This, WhereHashMap),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "remove");
-                false -> ok
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        StreetAddressesEntity.jinitfields(this)
+    end)
+  end
+
+
+  def jnew(p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_userName)
+    this
+  end
+
+  def jinit(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        StreetAddressesEntity.jinitfields(this)
+        JR.rput(this, :userName, p_userName)
+    end)
+  end
+
+
+  def jm_remove(this, p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_whereHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_whereHashMap, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+            JR.call(l_whereHashMap, :jm_put, [StreetAddressData.jstatic_ID(), JR.call(p_index, :jm_toString, [])])
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, l_whereHashMap])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "remove"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "remove", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "remove", JR.lget(f, :e)])
             end
-        end.
-
-add(This, Address) ->
-        (get({This, '$class'})):add(This, Address, get({'TableDataFactory':getInstance(), 'INTEGER_MAX_VALUE_STRING'})).
-
-add(This, Address, Index) when (is_list(Index) orelse Index =:= undefined) ->
-        try
-            Values = 'BasicArrayListD':new(),
-            (get({Values, '$class'})):add(Values, Index),
-            (get({Values, '$class'})):add(Values, get({This, userName})),
-            (get({Values, '$class'})):add(Values, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            (get({Values, '$class'})):add(Values, (get({Address, '$class'})):getName(Address)),
-            (get({Values, '$class'})):add(Values, (get({Address, '$class'})):getStreet(Address)),
-            (get({Values, '$class'})):add(Values, (get({Address, '$class'})):getCity(Address)),
-            (get({Values, '$class'})):add(Values, (get({Address, '$class'})):getState(Address)),
-            (get({Values, '$class'})):add(Values, (get({Address, '$class'})):getCode(Address)),
-            (get({Values, '$class'})):add(Values, (get({Address, '$class'})):getCountry(Address)),
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N67571) -> (get({Target_N67571, '$class'})):toString(Target_N67571) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-            (get({Values, '$class'})):add(Values, Time),
-            'AbSqlBean':insert(This, Values),
-            (get({This, '$class'})):setDefault(This, (get({This, '$class'})):getLastId(This)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "add");
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "add", E);
-                false -> ok
-            end
-        end.
-
-update(This, Address) ->
-        try
-            AddressHashMap = (get({Address, '$class'})):toHashMap(Address),
-            WhereKeyValuePairs = (fun(Target_N68329) -> (get({Target_N68329, '$class'})):createHashMap(Target_N68329) end)('StdUtil':getInstance()),
-            (get({WhereKeyValuePairs, '$class'})):put(WhereKeyValuePairs, get({'StreetAddressData', 'ID'}), (get({Address, '$class'})):getId(Address)),
-            (get({WhereKeyValuePairs, '$class'})):put(WhereKeyValuePairs, get({'UserData', 'USERNAME'}), get({This, userName})),
-            'AbSqlBean':updateWhere(This, WhereKeyValuePairs, AddressHashMap),
-            (get({This, '$class'})):setDefault(This, (get({Address, '$class'})):getId(Address)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "update");
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "add", E);
-                false -> ok
-            end
-        end.
-
-getLastId(This) ->
-        'AbSqlBean':getLargestIntegerInColumnWhere(This, get({'StreetAddressData', 'ID'}), get({'UserData', 'USERNAME'}), get({This, userName})).
-
-get(This) ->
-        try
-            StreetAddressVector = 'BasicArrayListD':new(),
-            KeyAndValue = (fun(Target_N69231) -> (get({Target_N69231, '$class'})):createHashMap(Target_N69231) end)('StdUtil':getInstance()),
-            (get({KeyAndValue, '$class'})):put(KeyAndValue, get({'UserData', 'USERNAME'}), get({This, userName})),
-            AddressList = 'AbSqlBean':getRows(This, KeyAndValue),
-            Size = (get({AddressList, '$class'})):size(AddressList),
-            lists:foreach(fun(Index) ->
-                AddressHashMap = (get({AddressList, '$class'})):get(AddressList, Index),
-                StreetAddress = 'StreetAddress':new(AddressHashMap),
-                case (StreetAddress =/= undefined) of
-                    true ->
-                    (get({StreetAddressVector, '$class'})):add(StreetAddressVector, StreetAddress);
-                    false -> ok
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, Size - 1)),
-            StreetAddressVector
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
-                false -> ok
-            end,
-            undefined
-        end.
-
-get(This, Index) ->
-        try
-        try
-            KeyAndValue = (fun(Target_N70019) -> (get({Target_N70019, '$class'})):createHashMap(Target_N70019) end)('StdUtil':getInstance()),
-            (get({KeyAndValue, '$class'})):put(KeyAndValue, get({'UserData', 'USERNAME'}), get({This, userName})),
-            (get({KeyAndValue, '$class'})):put(KeyAndValue, get({'StreetAddressData', 'ID'}), (get({Index, '$class'})):toString(Index)),
-            AddressHashMap = 'AbSqlBean':getRow(This, KeyAndValue),
-            case (AddressHashMap =/= undefined) of
-                true ->
-                throw({'$return', 'StreetAddress':new(AddressHashMap)});
-                false ->
-                throw({'$return', undefined})
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
-                false -> ok
-            end,
-            undefined
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getDefault(This) ->
-        try
-        try
-            put({local, addressHashMap}, (fun(Target_N70644) -> (get({Target_N70644, '$class'})):createHashMap(Target_N70644) end)('StdUtil':getInstance())),
-            UpdateKeyAndValue = (fun(Target_N70695) -> (get({Target_N70695, '$class'})):createHashMap(Target_N70695) end)('StdUtil':getInstance()),
-            (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'StreetAddressData', 'DEFAULT'}), get({'StreetAddressData', 'DEFAULT'})),
-            (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'UserData', 'USERNAME'}), get({This, userName})),
-            put({local, addressHashMap}, 'AbSqlBean':getRow(This, UpdateKeyAndValue)),
-            case (get({local, addressHashMap}) =/= undefined) of
-                true ->
-                StreetAddress = 'StreetAddress':new(get({local, addressHashMap})),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "getDefault");
-                    false -> ok
-                end,
-                throw({'$return', StreetAddress});
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "No Default Address Found", This, "getDefault");
-                    false -> ok
-                end,
-                throw({'$return', undefined})
+
+  def jm_add(this, p_address) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_add(this, p_address, JR.get(TableDataFactory.jm_getInstance(), :INTEGER_MAX_VALUE_STRING))
+    end)
+  end
+
+
+  def jm_add(this, p_address, p_index) when (is_binary(p_index) or is_nil(p_index)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_values = BasicArrayListD.jnew()
+            JR.call(l_values, :jm_add, [p_index])
+            JR.call(l_values, :jm_add, [JR.get(this, :userName)])
+            JR.call(l_values, :jm_add, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+            JR.call(l_values, :jm_add, [JR.call(p_address, :jm_getName, [])])
+            JR.call(l_values, :jm_add, [JR.call(p_address, :jm_getStreet, [])])
+            JR.call(l_values, :jm_add, [JR.call(p_address, :jm_getCity, [])])
+            JR.call(l_values, :jm_add, [JR.call(p_address, :jm_getState, [])])
+            JR.call(l_values, :jm_add, [JR.call(p_address, :jm_getCode, [])])
+            JR.call(l_values, :jm_add, [JR.call(p_address, :jm_getCountry, [])])
+            l_calendar = J.Calendar.jm_getInstance()
+            l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+            JR.call(l_values, :jm_add, [l_time])
+            JR.scall(AbSqlBean, :jm_insert, [this, l_values])
+            JR.call(this, :jm_setDefault, [JR.implicit(this, __MODULE__, :jm_getLastId, [])])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "add"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "getDefault", E);
-                false -> ok
-            end,
-            undefined
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "add", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-setDefault(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        try
-            UpdateKeyAndValue = (fun(Target_N71743) -> (get({Target_N71743, '$class'})):createHashMap(Target_N71743) end)('StdUtil':getInstance()),
-            WhereKeyAndValue = (fun(Target_N71794) -> (get({Target_N71794, '$class'})):createHashMap(Target_N71794) end)('StdUtil':getInstance()),
-            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, get({'UserData', 'USERNAME'}), get({This, userName})),
-            StreetAddress = (get({This, '$class'})):getDefault(This),
-            case (StreetAddress =/= undefined) of
-                true ->
-                (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'StreetAddressData', 'DEFAULT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, get({'StreetAddressData', 'ID'}), (get({StreetAddress, '$class'})):getId(StreetAddress)),
-                'AbSqlBean':updateWhere(This, WhereKeyAndValue, UpdateKeyAndValue);
-                false -> ok
-            end,
-            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, get({'StreetAddressData', 'ID'}), Value),
-            (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'StreetAddressData', 'DEFAULT'}), get({'StreetAddressData', 'DEFAULT'})),
-            'AbSqlBean':updateWhere(This, WhereKeyAndValue, UpdateKeyAndValue),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "setDefault");
-                false -> ok
+  def jm_add(this, a1, a2), do: JR.scall(AbSqlBean, :jm_add, [this, a1, a2])
+
+
+  def jm_update(this, p_address) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_addressHashMap = JR.call(p_address, :jm_toHashMap, [])
+            l_whereKeyValuePairs = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_whereKeyValuePairs, :jm_put, [StreetAddressData.jstatic_ID(), JR.call(p_address, :jm_getId, [])])
+            JR.call(l_whereKeyValuePairs, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+            JR.scall(AbSqlBean, :jm_updateWhere, [this, l_whereKeyValuePairs, l_addressHashMap])
+            JR.call(this, :jm_setDefault, [JR.call(p_address, :jm_getId, [])])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "update"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "setShippingAddress", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "add", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getUserName(This) ->
-        get({This, userName}).
 
-createTableStatement(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N72871) -> (get({Target_N72871, '$class'})):append(Target_N72871, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N72878) -> (get({Target_N72878, '$class'})):append(Target_N72878, get({'StreetAddressData', 'ID'})) end)((fun(Target_N72885) -> (get({Target_N72885, '$class'})):append(Target_N72885, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N72892) -> (get({Target_N72892, '$class'})):append(Target_N72892, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N72899) -> (get({Target_N72899, '$class'})):append(Target_N72899, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N72906) -> (get({Target_N72906, '$class'})):append(Target_N72906, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72913) -> (get({Target_N72913, '$class'})):append(Target_N72913, get({'StreetAddressData', 'COUNTRY'})) end)((fun(Target_N72920) -> (get({Target_N72920, '$class'})):append(Target_N72920, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72927) -> (get({Target_N72927, '$class'})):append(Target_N72927, get({'StreetAddressData', 'CODE'})) end)((fun(Target_N72934) -> (get({Target_N72934, '$class'})):append(Target_N72934, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72941) -> (get({Target_N72941, '$class'})):append(Target_N72941, get({'StreetAddressData', 'STATE'})) end)((fun(Target_N72948) -> (get({Target_N72948, '$class'})):append(Target_N72948, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72955) -> (get({Target_N72955, '$class'})):append(Target_N72955, get({'StreetAddressData', 'CITY'})) end)((fun(Target_N72962) -> (get({Target_N72962, '$class'})):append(Target_N72962, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN'})) end)((fun(Target_N72969) -> (get({Target_N72969, '$class'})):append(Target_N72969, get({'StreetAddressData', 'STREET'})) end)((fun(Target_N72976) -> (get({Target_N72976, '$class'})):append(Target_N72976, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72983) -> (get({Target_N72983, '$class'})):append(Target_N72983, get({'StreetAddressData', 'NAME'})) end)((fun(Target_N72990) -> (get({Target_N72990, '$class'})):append(Target_N72990, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N72997) -> (get({Target_N72997, '$class'})):append(Target_N72997, get({'StreetAddressData', 'DEFAULT'})) end)((fun(Target_N73004) -> (get({Target_N73004, '$class'})):append(Target_N73004, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N73011) -> (get({Target_N73011, '$class'})):append(Target_N73011, get({'UserData', 'USERNAME'})) end)((fun(Target_N73018) -> (get({Target_N73018, '$class'})):append(Target_N73018, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL'})) end)((fun(Target_N73025) -> (get({Target_N73025, '$class'})):append(Target_N73025, get({'StreetAddressData', 'ID'})) end)((fun(Target_N73032) -> (get({Target_N73032, '$class'})):append(Target_N73032, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N73039) -> (get({Target_N73039, '$class'})):append(Target_N73039, (get({This, '$class'})):getTableName(This)) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getLastId(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_getLargestIntegerInColumnWhere, [this, StreetAddressData.jstatic_ID(), UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+  end
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
-drop(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_get(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_streetAddressVector = BasicArrayListD.jnew()
+            l_keyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keyAndValue, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+            l_addressList = JR.scall(AbSqlBean, :jm_getRows, [this, l_keyAndValue])
+            l_size = JR.call(l_addressList, :jm_size, [])
+            (jloop_n76995 = fn jloop_n76995, l_index ->
+              if (l_index < l_size) do
+                l_addressHashMap = JR.call(l_addressList, :jm_get, [l_index])
+                l_streetAddress = StreetAddress.jnew(l_addressHashMap)
+                if (l_streetAddress != nil) do
+                    JR.call(l_streetAddressVector, :jm_add, [l_streetAddress])
+                end
+                jloop_n76995.(jloop_n76995, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76995.(jloop_n76995, 0))
+            throw({:jreturn, l_streetAddressVector})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+
+  def jm_get(this, p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_keyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keyAndValue, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+            JR.call(l_keyAndValue, :jm_put, [StreetAddressData.jstatic_ID(), JR.call(p_index, :jm_toString, [])])
+            l_addressHashMap = JR.scall(AbSqlBean, :jm_getRow, [this, l_keyAndValue])
+            if (l_addressHashMap != nil) do
+                throw({:jreturn, StreetAddress.jnew(l_addressHashMap)})
+            else
+                throw({:jreturn, nil})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getDefault(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :addressHashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+            l_updateKeyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_updateKeyAndValue, :jm_put, [StreetAddressData.jstatic_DEFAULT(), StreetAddressData.jstatic_DEFAULT()])
+            JR.call(l_updateKeyAndValue, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+            JR.lset(f, :addressHashMap, JR.scall(AbSqlBean, :jm_getRow, [this, l_updateKeyAndValue]))
+            if (JR.lget(f, :addressHashMap) != nil) do
+                l_streetAddress = StreetAddress.jnew(JR.lget(f, :addressHashMap))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "getDefault"])
+                end
+                throw({:jreturn, l_streetAddress})
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["No Default Address Found", this, "getDefault"])
+                end
+                throw({:jreturn, nil})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "getDefault", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_setDefault(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_updateKeyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            l_whereKeyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_whereKeyAndValue, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+            l_streetAddress = JR.call(this, :jm_getDefault, [])
+            if (l_streetAddress != nil) do
+                JR.call(l_updateKeyAndValue, :jm_put, [StreetAddressData.jstatic_DEFAULT(), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+                JR.call(l_whereKeyAndValue, :jm_put, [StreetAddressData.jstatic_ID(), JR.call(l_streetAddress, :jm_getId, [])])
+                JR.scall(AbSqlBean, :jm_updateWhere, [this, l_whereKeyAndValue, l_updateKeyAndValue])
+            end
+            JR.call(l_whereKeyAndValue, :jm_put, [StreetAddressData.jstatic_ID(), p_value])
+            JR.call(l_updateKeyAndValue, :jm_put, [StreetAddressData.jstatic_DEFAULT(), StreetAddressData.jstatic_DEFAULT()])
+            JR.scall(AbSqlBean, :jm_updateWhere, [this, l_whereKeyAndValue, l_updateKeyAndValue])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "setDefault"])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "setShippingAddress", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_setDefault(this, a1), do: JR.scall(AbSqlBean, :jm_setDefault, [this, a1])
+
+
+  def jm_getUserName(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.call(this, :jm_getTableName, [])]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)]), :jm_append, [StreetAddressData.jstatic_ID()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)]), :jm_append, [UserData.jstatic_USERNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [StreetAddressData.jstatic_DEFAULT()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [StreetAddressData.jstatic_NAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [StreetAddressData.jstatic_STREET()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [StreetAddressData.jstatic_CITY()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [StreetAddressData.jstatic_STATE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [StreetAddressData.jstatic_CODE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [StreetAddressData.jstatic_COUNTRY()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [StreetAddressData.jstatic_ID()]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_drop(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+end
+
 

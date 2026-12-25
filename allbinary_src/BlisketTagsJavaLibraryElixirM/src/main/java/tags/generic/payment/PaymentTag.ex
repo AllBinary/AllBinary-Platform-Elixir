@@ -1,80 +1,104 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package tags.generic.payment
-% import javax.servlet.jsp.JspTagException
-% import org.allbinary.business.user.commerce.money.payment.PaymentData
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.StoreValidationTransformTag
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package tags.generic.payment
 
--module('PaymentTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule PaymentTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('StoreValidationTransformTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: StoreValidationTransformTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'StoreValidationTransformTag':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            (get({This, '$class'})):setName(This, "Basic Payment View"),
-            (get({This, '$class'})):setObjectFile(This, "views.generic.payment.ValidationView"),
-            case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                true ->
-                case ((((fun(Target_N65874) -> (get({Target_N65874, '$class'})):compareTo(Target_N65874, get({'PaymentData', 'VIEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) orelse ((fun(Target_N65921) -> (get({Target_N65921, '$class'})):compareTo(Target_N65921, get({'PaymentData', 'CHANGE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) orelse ((fun(Target_N65969) -> (get({Target_N65969, '$class'})):compareTo(Target_N65969, get({'PaymentData', 'ADDNEW'})) end)((get({This, '$class'})):getCommand(This)) =:= 0)) of
-                    true ->
-                    ok;
-                    false ->
-                    case ((fun(Target_N66020) -> (get({Target_N66020, '$class'})):compareTo(Target_N66020, get({get({This, commonStrings}), 'INSERT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    ok;
-                    false ->
-                    case ((fun(Target_N66073) -> (get({Target_N66073, '$class'})):compareTo(Target_N66073, get({get({This, commonStrings}), 'DELETE'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
-                    false ->
-                    case ((fun(Target_N66126) -> (get({Target_N66126, '$class'})):compareTo(Target_N66126, get({'PaymentData', 'SELECT'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                    true ->
-                    throw({'$return', get({This, 'EVAL_BODY_INCLUDE'})});
-                    false ->
-                    erlang:error({'Exception', lists:concat(["No Such View Command: ", (get({This, '$class'})):getCommand(This)])})
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      StoreValidationTransformTag.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_setName, ["Basic Payment View"])
+            JR.call(this, :jm_setObjectFile, ["views.generic.payment.ValidationView"])
+            if (JR.call(this, :jm_getCommand, []) != nil) do
+                if (((JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [PaymentData.jstatic_VIEW()]) == 0) || (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [PaymentData.jstatic_CHANGE()]) == 0)) || (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [PaymentData.jstatic_ADDNEW()]) == 0)) do
+                    nil
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :INSERT)]) == 0) do
+                    nil
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :DELETE)]) == 0) do
+                    throw({:jreturn, JR.get(this, :EVAL_BODY_INCLUDE)})
+                else
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [PaymentData.jstatic_SELECT()]) == 0) do
+                    throw({:jreturn, JR.get(this, :EVAL_BODY_INCLUDE)})
+                else
+                    throw({:jexception, JR.exception("Exception", "No Such View Command: " <> JR.str(JR.call(this, :jm_getCommand, [])))})
                 end
                 end
                 end
-                end,
-                throw({'$return', 'StoreValidationTransformTag':doStartTag(This)});
-                false -> ok
-            end,
-            erlang:error({'Exception', "Command Null"})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'PaymentTag', 'SKIP_BODY'})
+                end
+                throw({:jreturn, JR.scall(StoreValidationTransformTag, :jm_doStartTag, [this])})
+            end
+            throw({:jexception, JR.exception("Exception", "Command Null")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, StoreValidationTransformTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, StoreValidationTransformTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

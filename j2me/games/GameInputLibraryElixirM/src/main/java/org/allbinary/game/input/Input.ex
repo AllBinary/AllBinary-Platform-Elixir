@@ -16,6 +16,7 @@
 defmodule JavaInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -35,7 +36,7 @@ defmodule JavaInput do
     _ = f
     _ = this
         
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -83,7 +84,7 @@ defmodule JavaInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, p_keyName)
+        JR.rput(this, :name, p_keyName)
     end)
   end
 

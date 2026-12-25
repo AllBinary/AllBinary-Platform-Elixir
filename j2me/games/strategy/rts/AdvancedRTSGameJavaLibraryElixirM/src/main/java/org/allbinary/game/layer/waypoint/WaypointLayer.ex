@@ -16,6 +16,7 @@
 defmodule WaypointLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AdvancedRTSGameLayer
   def jstatic_method?(:jm_getStaticType, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -49,17 +50,7 @@ defmodule WaypointLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :parentLayer, p_parentLayer)
-      JR.lset(f, :groupInterface, p_groupInterface)
-      JR.lset(f, :rootName, p_rootName)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
-      JR.lset(f, :proceduralAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        AdvancedRTSGameLayer.jinit(this, JR.lget(f, :remoteInfo), JR.lget(f, :parentLayer), AdvancedRTSProperties.jm_createProperties(), JR.lget(f, :groupInterface), JR.lget(f, :rootName), JR.lget(f, :name), Health.jnew(1000), NullRTSFormInputFactory.jm_getInstance(), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :proceduralAnimationInterfaceFactoryInterface), JR.lget(f, :rectangle), JR.lget(f, :x), JR.lget(f, :y), TileLayerPositionIntoViewPosition.jnew())
+        AdvancedRTSGameLayer.jinit(this, p_remoteInfo, p_parentLayer, AdvancedRTSProperties.jm_createProperties(), p_groupInterface, p_rootName, p_name, Health.jnew(1000), NullRTSFormInputFactory.jm_getInstance(), p_animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y, TileLayerPositionIntoViewPosition.jnew())
         WaypointLayer.jinitfields(this)
         JR.call(this, :jm_setCollidableInferface, [CollidableWaypointBehavior.jnew(true)])
         JR.call(JR.call(this, :jm_getWaypointBehavior, []), :jm_setWaypoint, [Waypoint.jnew(this, AttackSound.jm_getInstance())])
@@ -71,11 +62,9 @@ defmodule WaypointLayer do
   def jm_construct(this, p_rtsPlayerLayerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-        JR.put(this, :percentCompleteP, 100)
-        JR.call(this, :jm_initVisibility, [JR.lget(f, :rtsPlayerLayerInterface)])
+      _ = nil
+        JR.rput(this, :percentCompleteP, 100)
+        JR.call(this, :jm_initVisibility, [p_rtsPlayerLayerInterface])
     end)
   end
 
@@ -83,11 +72,9 @@ defmodule WaypointLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         if JR.call(this, :jm_isVisible, []) do
-            JR.scall(AdvancedRTSGameLayer, :jm_paint, [this, JR.lget(f, :graphics)])
+            JR.scall(AdvancedRTSGameLayer, :jm_paint, [this, p_graphics])
         end
     end)
   end
@@ -98,13 +85,17 @@ defmodule WaypointLayer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
         try do
             JR.call(JR.get(this, :indexedButShouldBeRotationAnimationInterface), :jm_nextFrame, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "processTick", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -113,10 +104,7 @@ defmodule WaypointLayer do
   def jm_damage(this, p_damage, p_damageType) when is_integer(p_damage) and is_integer(p_damageType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damage, p_damage)
-      JR.lset(f, :damageType, p_damageType)
+      _ = nil
         nil
     end)
   end
@@ -125,13 +113,8 @@ defmodule WaypointLayer do
 
 
   def jm_getDamage(this, p_damageType) when is_integer(p_damageType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :damageType, p_damageType)
-        throw({:jreturn, 0})
-    end)
+    _ = this
+    0
   end
 
   def jm_getDamage(this, a1), do: JR.scall(AdvancedRTSGameLayer, :jm_getDamage, [this, a1])
@@ -140,10 +123,8 @@ defmodule WaypointLayer do
   def jm_setDestroyed(this, p_destroyed) when is_boolean(p_destroyed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :destroyed, p_destroyed)
-        JR.scall(AdvancedRTSGameLayer, :jm_setDestroyed, [this, JR.lget(f, :destroyed)])
+      _ = nil
+        JR.scall(AdvancedRTSGameLayer, :jm_setDestroyed, [this, p_destroyed])
         if JR.call(this, :jm_isDestroyed, []) do
             JR.call(WaypointCellPositionHistory.jm_getInstance(), :jm_removeLayer, [this])
         end
@@ -154,31 +135,19 @@ defmodule WaypointLayer do
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, WaypointLayer.jm_getStaticType()})
-    end)
+    _ = this
+    WaypointLayer.jm_getStaticType()
   end
 
 
   def jm_getStaticType() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 4})
-    end)
+    4
   end
 
 
   def jm_isSelfUpgradeable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 end
 

@@ -16,6 +16,7 @@
 defmodule RunnableCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MyCanvas
   def jinterfaces(), do: [RunnableInterface]
   def jstatic_method?(_, _), do: false
@@ -55,25 +56,25 @@ defmodule RunnableCanvas do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :nullUtil, NullUtil.jm_getInstance())
-        JR.put(this, :stdUtil, StdUtil.jm_getInstance())
-        JR.put(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :thread, NullThread.jstatic_NULL_THREAD())
-        JR.put(this, :currentThread, NullThread.jstatic_NULL_THREAD())
+        JR.rput(this, :nullUtil, NullUtil.jm_getInstance())
+        JR.rput(this, :stdUtil, StdUtil.jm_getInstance())
+        JR.rput(this, :systemWrapper, ABSystemWrapper.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :thread, NullThread.jstatic_NULL_THREAD())
+        JR.rput(this, :currentThread, NullThread.jstatic_NULL_THREAD())
         
-        JR.put(this, :loopTimeHelper, TimeDelayHelper.jnew(JR.get(NullWaitGameRunnable.jm_getInstance(), :WAIT)))
-        JR.put(this, :runnableCanvasRefreshHelper, Processor.jm_getInstance())
-        JR.put(this, :commonLabels, CommonLabels.jm_getInstance())
-        JR.put(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
-        JR.put(this, :SET_RUNNING, "setRunning")
-        JR.put(this, :IS_RUNNING, "isRunning")
-        JR.put(this, :THREAD, "Thread: ")
-        JR.put(this, :NOT_EQUAL, " != ")
-        JR.put(this, :PAUSE_SLEEP, "pause sleep")
-        JR.put(this, :START_PAUSE, "start pause - game thread sleep at: ")
-        JR.put(this, :END_PAUSE, "end pause - game thread sleep at: ")
-        JR.put(this, :PROCESS_LOOP_SLEEP, "processLoopSleep")
+        JR.rput(this, :loopTimeHelper, TimeDelayHelper.jnew(JR.get(NullWaitGameRunnable.jm_getInstance(), :WAIT)))
+        JR.rput(this, :runnableCanvasRefreshHelper, Processor.jm_getInstance())
+        JR.rput(this, :commonLabels, CommonLabels.jm_getInstance())
+        JR.rput(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
+        JR.rput(this, :SET_RUNNING, "setRunning")
+        JR.rput(this, :IS_RUNNING, "isRunning")
+        JR.rput(this, :THREAD, "Thread: ")
+        JR.rput(this, :NOT_EQUAL, " != ")
+        JR.rput(this, :PAUSE_SLEEP, "pause sleep")
+        JR.rput(this, :START_PAUSE, "start pause - game thread sleep at: ")
+        JR.rput(this, :END_PAUSE, "end pause - game thread sleep at: ")
+        JR.rput(this, :PROCESS_LOOP_SLEEP, "processLoopSleep")
         JR.put(this, :pauseWait, 0)
         JR.put(this, :notified, false)
     nil
@@ -92,8 +93,8 @@ defmodule RunnableCanvas do
       _ = f
         MyCanvas.jinit(this, JR.get(CommonStrings.jm_getInstance(), :UNKNOWN), p_childNameList)
         RunnableCanvas.jinitfields(this)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["RunnableCanvas delay: "]), :jm_appendint, [JR.int32(JR.get(JR.get(this, :loopTimeHelper), :delay))]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :runnableCanvasRefreshHelper, RunnableCanvasRefreshHelper.jnew(this))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["RunnableCanvas delay: "]), :jm_appendint, [JR.get(JR.get(this, :loopTimeHelper), :delay)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.rput(this, :runnableCanvasRefreshHelper, RunnableCanvasRefreshHelper.jnew(this))
         if (p_commandListener != nil) do
             JR.call(this, :jm_initCommands, [p_commandListener])
         else
@@ -131,7 +132,7 @@ defmodule RunnableCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :thread, p_thread)
+        JR.rput(this, :thread, p_thread)
     end)
   end
 
@@ -142,7 +143,7 @@ defmodule RunnableCanvas do
       _ = nil
         JR.put(this, :running, p_running)
         if !JR.get(this, :running) do
-            JR.put(this, :thread, NullThread.jstatic_NULL_THREAD())
+            JR.rput(this, :thread, NullThread.jstatic_NULL_THREAD())
             JR.synchronized(this, fn ->
                 JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [this])
             end)
@@ -189,7 +190,7 @@ defmodule RunnableCanvas do
       _ = nil
         JR.put(JR.get(this, :loopTimeHelper), :delay, p_wait)
         JR.put(this, :pauseWait, JR.int64(p_wait * 3))
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["setWait - delay: "]), :jm_appendint, [JR.int32(JR.get(JR.get(this, :loopTimeHelper), :delay))]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["setWait - delay: "]), :jm_appendint, [JR.get(JR.get(this, :loopTimeHelper), :delay)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
     end)
   end
 
@@ -206,7 +207,7 @@ defmodule RunnableCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentThread, J.Thread.jm_currentThread())
+        JR.rput(this, :currentThread, J.Thread.jm_currentThread())
     end)
   end
 
@@ -215,7 +216,7 @@ defmodule RunnableCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentThread, JR.get(this, :thread))
+        JR.rput(this, :currentThread, JR.get(this, :thread))
     end)
   end
 
@@ -228,9 +229,14 @@ defmodule RunnableCanvas do
         try do
             __MODULE__.jm_stopWaiting(this)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "showNotify", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

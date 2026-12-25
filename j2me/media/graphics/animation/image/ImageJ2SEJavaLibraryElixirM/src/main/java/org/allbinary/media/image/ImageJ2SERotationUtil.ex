@@ -1,114 +1,193 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt.Graphics2D
-% import java.awt.Image
-% import java.awt.image.BufferedImage
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageJ2SERotationUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImageJ2SERotationUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageJ2SERotationUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    put({This, imageJ2SEUtil}, 'ImageJ2SEUtil':getInstance()),
-    put({This, 'TWO_PIE'}, (2 * get({'Math', 'PI'}))),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageJ2SERotationUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageUtil, nil)
+    JR.put(this, :imageJ2SEUtil, nil)
+    JR.put(this, :TWO_PIE, 0.0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :imageUtil, ImageUtil.jm_getInstance())
+        JR.rput(this, :imageJ2SEUtil, ImageJ2SEUtil.jm_getInstance())
+        JR.put(this, :TWO_PIE, (2.0 * J.Math.jstatic_PI()))
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageJ2SERotationUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImageJ2SERotationUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getRotatedImage(This, BufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        (get({This, '$class'})):getRotatedImageRadians(This, BufferedImage, ((get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getRotatedImageRadians(This, BufferedImage, Radians) when is_number(Radians) ->
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), (get({BufferedImage, '$class'})):getWidth(BufferedImage, undefined), (get({BufferedImage, '$class'})):getHeight(BufferedImage, undefined)),
-        (get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage), Radians).
 
-drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, Radians) when is_number(Radians) ->
-        (get({G, '$class'})):rotate(G, Radians, ((get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage, undefined) / 2), ((get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage, undefined) / 2)),
-        (get({G, '$class'})):drawImage(G, BufferedImage, 0, 0, (get({BufferedImage, '$class'})):getWidth(BufferedImage, undefined), (get({BufferedImage, '$class'})):getHeight(BufferedImage, undefined), undefined),
-        (get({G, '$class'})):dispose(G),
-        NewBufferedImage.
+  def jm_getRotatedImage(this, p_bufferedImage, p_totalAngle) when is_integer(p_totalAngle) do
+    _ = this
+    JR.call(this, :jm_getRotatedImageRadians, [p_bufferedImage, ((JR.get(this, :TWO_PIE) * (p_totalAngle * 1.0)) / 360.0)])
+  end
 
-rotateImage(This, BufferedImage, NewBufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        (get({G, '$class'})):setBackground(G, get({get({This, imageJ2SEUtil}), 'TRANSPARENT_COLOR'})),
-        (get({G, '$class'})):clearRect(G, 0, 0, (get({NewBufferedImage, '$class'})):getWidth(NewBufferedImage), (get({NewBufferedImage, '$class'})):getHeight(NewBufferedImage)),
-        (get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, ((get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
 
-createRotatedImage(This, BufferedImage, NewBufferedImage, TotalAngle) when is_integer(TotalAngle) ->
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        (get({This, '$class'})):drawRotatedImageRadians(This, BufferedImage, NewBufferedImage, G, ((get({This, 'TWO_PIE'}) * float(TotalAngle)) / 360.0)).
+  def jm_getRotatedImageRadians(this, p_bufferedImage, p_radians) when is_number(p_radians) do
+    p_radians = p_radians * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_newBufferedImage = JR.call(JR.get(this, :imageUtil), :jm_create, [JR.call(p_bufferedImage, :jm_getWidth, [nil]), JR.call(p_bufferedImage, :jm_getHeight, [nil])])
+        throw({:jreturn, __MODULE__.jm_drawRotatedImageRadians(this, p_bufferedImage, l_newBufferedImage, JR.call(l_newBufferedImage, :jm_createGraphics, []), p_radians)})
+    end)
+  end
 
-getRotatedImages(This, BufferedImage, NumberOfFrames, TotalAngle) when is_integer(NumberOfFrames), is_integer(TotalAngle) ->
-        BufferedImageArray = array:new(NumberOfFrames, {default, undefined}),
-        Arc = (((get({This, 'TWO_PIE'})) * float(TotalAngle)) / 360.0),
-        Size = array:size(BufferedImageArray),
-        lists:foreach(fun(Index) ->
-            Radians = (((Arc / float(Size))) * float(Index)),
-            array:set(Index, (get({This, '$class'})):getRotatedImageRadians(This, BufferedImage, Radians), BufferedImageArray)
-        end, lists:seq(0, Size - 1)),
-        BufferedImageArray.
 
-createSpriteImage(This, BufferedImageArray) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
-        put({local, columns}, 9),
-        put({local, rows}, 0),
-        Size = array:size(BufferedImageArray),
-        case (Size < get({local, columns})) of
-            true ->
-            put({local, columns}, Size);
-            false -> ok
-        end,
-        put({local, rows}, ((Size div get({local, columns})))),
-        case ((Size rem get({local, columns})) =/= 0) of
-            true ->
-            put({local, rows}, get({local, rows}) + 1);
-            false -> ok
-        end,
-        FirstBufferedImage = array:get(0, BufferedImageArray),
-        BufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), ((get({FirstBufferedImage, '$class'})):getWidth(FirstBufferedImage, undefined) * get({local, columns})), ((get({FirstBufferedImage, '$class'})):getHeight(FirstBufferedImage, undefined) * get({local, rows}))),
-        G = (get({BufferedImage, '$class'})):createGraphics(BufferedImage),
-        put({local, columnIndex}, 0),
-        put({local, rowIndex}, 0),
-        put({local, nextBufferedImage}, undefined),
-        lists:foreach(fun(Index) ->
-            case (((Index div 9) =/= 0) andalso ((Index rem 9) =:= 0)) of
-                true ->
-                put({local, rowIndex}, get({local, rowIndex}) + 1),
-                put({local, columnIndex}, 0);
-                false -> ok
-            end,
-            put({local, nextBufferedImage}, array:get(Index, BufferedImageArray)),
-            (get({G, '$class'})):drawImage(G, get({local, nextBufferedImage}), ((get({get({local, nextBufferedImage}), '$class'})):getWidth(get({local, nextBufferedImage}), undefined) * get({local, columnIndex})), ((get({get({local, nextBufferedImage}), '$class'})):getHeight(get({local, nextBufferedImage}), undefined) * get({local, rowIndex})), (get({get({local, nextBufferedImage}), '$class'})):getWidth(get({local, nextBufferedImage}), undefined), (get({get({local, nextBufferedImage}), '$class'})):getHeight(get({local, nextBufferedImage}), undefined), undefined),
-            put({local, columnIndex}, get({local, columnIndex}) + 1)
-        end, lists:seq(0, Size - 1)),
-        (get({G, '$class'})):dispose(G),
-        BufferedImage.
+  def jm_drawRotatedImageRadians(this, p_bufferedImage, p_newBufferedImage, p_g, p_radians) when is_number(p_radians) do
+    p_radians = p_radians * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_g, :jm_rotate, [p_radians, JR.divide(JR.call(p_newBufferedImage, :jm_getWidth, [nil]), 2), JR.divide(JR.call(p_newBufferedImage, :jm_getHeight, [nil]), 2)])
+        JR.call(p_g, :jm_drawImage, [p_bufferedImage, 0, 0, JR.call(p_bufferedImage, :jm_getWidth, [nil]), JR.call(p_bufferedImage, :jm_getHeight, [nil]), nil])
+        JR.call(p_g, :jm_dispose, [])
+        throw({:jreturn, p_newBufferedImage})
+    end)
+  end
+
+
+  def jm_rotateImage(this, p_bufferedImage, p_newBufferedImage, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_g = JR.call(p_newBufferedImage, :jm_createGraphics, [])
+        JR.call(l_g, :jm_setBackground, [JR.get(JR.get(this, :imageJ2SEUtil), :TRANSPARENT_COLOR)])
+        JR.call(l_g, :jm_clearRect, [0, 0, JR.call(p_newBufferedImage, :jm_getWidth, []), JR.call(p_newBufferedImage, :jm_getHeight, [])])
+        throw({:jreturn, __MODULE__.jm_drawRotatedImageRadians(this, p_bufferedImage, p_newBufferedImage, l_g, ((JR.get(this, :TWO_PIE) * (p_totalAngle * 1.0)) / 360.0))})
+    end)
+  end
+
+
+  def jm_createRotatedImage(this, p_bufferedImage, p_newBufferedImage, p_totalAngle) when is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_g = JR.call(p_newBufferedImage, :jm_createGraphics, [])
+        throw({:jreturn, __MODULE__.jm_drawRotatedImageRadians(this, p_bufferedImage, p_newBufferedImage, l_g, ((JR.get(this, :TWO_PIE) * (p_totalAngle * 1.0)) / 360.0))})
+    end)
+  end
+
+
+  def jm_getRotatedImages(this, p_bufferedImage, p_numberOfFrames, p_totalAngle) when is_integer(p_numberOfFrames) and is_integer(p_totalAngle) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_bufferedImageArray = JR.anew(p_numberOfFrames, nil)
+        l_arc = (((JR.get(this, :TWO_PIE)) * (p_totalAngle * 1.0)) / 360.0)
+        l_size = JR.alength(l_bufferedImageArray)
+        (jloop_n73050 = fn jloop_n73050, l_index ->
+          if (l_index < l_size) do
+            l_radians = ((JR.fdiv(l_arc, (l_size * 1.0))) * (l_index * 1.0))
+            JR.aset(l_bufferedImageArray, l_index, JR.call(this, :jm_getRotatedImageRadians, [p_bufferedImage, l_radians]))
+            jloop_n73050.(jloop_n73050, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73050.(jloop_n73050, 0))
+        throw({:jreturn, l_bufferedImageArray})
+    end)
+  end
+
+
+  def jm_createSpriteImage(this, p_bufferedImageArray) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :columns, 9)
+        JR.lset(f, :rows, 0)
+        l_size = JR.alength(p_bufferedImageArray)
+        if (l_size < JR.lget(f, :columns)) do
+            JR.lset(f, :columns, l_size)
+        end
+        JR.lset(f, :rows, (JR.idiv(l_size, JR.lget(f, :columns))))
+        if (rem(l_size, JR.lget(f, :columns)) != 0) do
+            JR.lpostinc(f, :rows, 1, :int32)
+        end
+        l_firstBufferedImage = JR.aget(p_bufferedImageArray, 0)
+        l_bufferedImage = JR.call(JR.get(this, :imageUtil), :jm_create, [(JR.call(l_firstBufferedImage, :jm_getWidth, [nil]) * JR.lget(f, :columns)), (JR.call(l_firstBufferedImage, :jm_getHeight, [nil]) * JR.lget(f, :rows))])
+        l_g = JR.call(l_bufferedImage, :jm_createGraphics, [])
+        JR.lset(f, :columnIndex, 0)
+        JR.lset(f, :rowIndex, 0)
+        JR.lset(f, :nextBufferedImage, nil)
+        (jloop_n73937 = fn jloop_n73937, l_index ->
+          if (l_index < l_size) do
+            if ((div(l_index, 9) != 0) && (rem(l_index, 9) == 0)) do
+                JR.lpostinc(f, :rowIndex, 1, :int32)
+                JR.lset(f, :columnIndex, 0)
+            end
+            JR.lset(f, :nextBufferedImage, JR.aget(p_bufferedImageArray, l_index))
+            JR.call(l_g, :jm_drawImage, [JR.lget(f, :nextBufferedImage), (JR.call(JR.lget(f, :nextBufferedImage), :jm_getWidth, [nil]) * JR.lget(f, :columnIndex)), (JR.call(JR.lget(f, :nextBufferedImage), :jm_getHeight, [nil]) * JR.lget(f, :rowIndex)), JR.call(JR.lget(f, :nextBufferedImage), :jm_getWidth, [nil]), JR.call(JR.lget(f, :nextBufferedImage), :jm_getHeight, [nil]), nil])
+            JR.lpostinc(f, :columnIndex, 1, :int32)
+            jloop_n73937.(jloop_n73937, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73937.(jloop_n73937, 0))
+        JR.call(l_g, :jm_dispose, [])
+        throw({:jreturn, l_bufferedImage})
+    end)
+  end
+end
+
 

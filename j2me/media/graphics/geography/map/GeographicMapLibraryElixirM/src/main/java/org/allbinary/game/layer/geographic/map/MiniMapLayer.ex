@@ -16,6 +16,7 @@
 defmodule MiniMapLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryLayer
   def jinterfaces(), do: [GeographicMapCellPositionEventListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -63,16 +64,14 @@ defmodule MiniMapLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), Rectangle.jnew(JR.call(PointFactory.jm_getInstance(), :jm_createXY, [0, JR.call(JR.lget(f, :viewPosition), :jm_getY, [])]), JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getWidth, []), JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getHeight, [])), JR.lget(f, :viewPosition))
+        AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.call(PointFactory.jm_getInstance(), :jm_createXY, [0, JR.call(p_viewPosition, :jm_getY, [])]), JR.call(JR.call(p_geographicMapInterface, :jm_getAllBinaryTiledLayer, []), :jm_getWidth, []), JR.call(JR.call(p_geographicMapInterface, :jm_getAllBinaryTiledLayer, []), :jm_getHeight, [])), p_viewPosition)
         MiniMapLayer.jinitfields(this)
-        JR.put(this, :allBinaryTiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.put(this, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-        JR.put(this, :animationInterface, CircleFilledAnimation.jnew(JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getCellWidth, []), JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getCellHeight, []), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
-        JR.put(this, :list, BasicArrayListD.jnew())
-        JR.put(this, :basicColorList, BasicArrayListD.jnew())
-        JR.put(this, :positionList, BasicArrayListD.jnew())
+        JR.rput(this, :allBinaryTiledLayer, JR.call(p_geographicMapInterface, :jm_getAllBinaryTiledLayer, []))
+        JR.rput(this, :geographicMapCellPositionFactory, JR.call(p_geographicMapInterface, :jm_getGeographicMapCellPositionFactory, []))
+        JR.rput(this, :animationInterface, CircleFilledAnimation.jnew(JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getCellWidth, []), JR.call(JR.get(this, :allBinaryTiledLayer), :jm_getCellHeight, []), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
+        JR.rput(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :basicColorList, BasicArrayListD.jnew())
+        JR.rput(this, :positionList, BasicArrayListD.jnew())
         JR.call(GeographicMapCellPositionEventHandler.jm_getInstance(), :jm_addListener, [this])
         JR.call(this, :jm_init, [])
     end)
@@ -82,8 +81,7 @@ defmodule MiniMapLayer do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :allBinaryTiledLayer), :jm_setPosition, [JR.get(this, :x), JR.get(this, :y), JR.get(this, :z)])
     end)
   end
@@ -92,9 +90,7 @@ defmodule MiniMapLayer do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -103,15 +99,13 @@ defmodule MiniMapLayer do
   def jm_onRemoveGeographicMapCellPositionEvent(this, p_geographicMapCellPositionEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPositionEvent, p_geographicMapCellPositionEvent)
-        JR.lset(f, :colorCompositeInterface, JR.call(JR.lget(f, :geographicMapCellPositionEvent), :jm_getSource, []))
-        JR.lset(f, :index, JR.call(JR.get(this, :list), :jm_indexOf, [JR.lget(f, :colorCompositeInterface)]))
-        if (JR.lget(f, :index) >= 0) do
-            JR.call(JR.get(this, :list), :jm_removeAt, [JR.lget(f, :index)])
-            JR.call(JR.get(this, :basicColorList), :jm_removeAt, [JR.lget(f, :index)])
-            JR.call(JR.get(this, :positionList), :jm_removeAt, [JR.lget(f, :index)])
+      _ = nil
+        l_colorCompositeInterface = JR.call(p_geographicMapCellPositionEvent, :jm_getSource, [])
+        l_index = JR.call(JR.get(this, :list), :jm_indexOf, [l_colorCompositeInterface])
+        if (l_index >= 0) do
+            JR.call(JR.get(this, :list), :jm_removeAt, [l_index])
+            JR.call(JR.get(this, :basicColorList), :jm_removeAt, [l_index])
+            JR.call(JR.get(this, :positionList), :jm_removeAt, [l_index])
         end
     end)
   end
@@ -122,29 +116,28 @@ defmodule MiniMapLayer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellPositionEvent, p_geographicMapCellPositionEvent)
-        JR.lset(f, :colorCompositeInterface, JR.call(JR.lget(f, :geographicMapCellPositionEvent), :jm_getSource, []))
+        l_colorCompositeInterface = JR.call(p_geographicMapCellPositionEvent, :jm_getSource, [])
         JR.lset(f, :layerIndex, -1)
-        JR.lset(f, :size, JR.call(JR.get(this, :list), :jm_size, []))
+        l_size = JR.call(JR.get(this, :list), :jm_size, [])
         JR.lset(f, :nextColorCompositeInterface, nil)
         JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+        JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
             JR.lset(f, :nextColorCompositeInterface, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
-            if (JR.lget(f, :nextColorCompositeInterface) == JR.lget(f, :colorCompositeInterface)) do
+            if (JR.lget(f, :nextColorCompositeInterface) == l_colorCompositeInterface) do
                 JR.lset(f, :layerIndex, JR.lget(f, :index))
                 throw(:jbreak)
             end
         end)
-        JR.lset(f, :geographicMapCellPosition, JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getInstance, [JR.call(JR.lget(f, :geographicMapCellPositionEvent), :jm_getGeographicMapCellPosition, [])]))
-        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, []))
+        l_geographicMapCellPosition = JR.call(JR.get(this, :geographicMapCellPositionFactory), :jm_getInstance, [JR.call(p_geographicMapCellPositionEvent, :jm_getGeographicMapCellPosition, [])])
+        l_point = JR.call(l_geographicMapCellPosition, :jm_getPoint, [])
         if (JR.lget(f, :layerIndex) == -1) do
-            JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :colorCompositeInterface)])
-            JR.lset(f, :basicColor, JR.call(JR.lget(f, :colorCompositeInterface), :jm_getBasicColorP, []))
-            JR.call(JR.get(this, :basicColorList), :jm_add, [JR.lget(f, :basicColor)])
-            JR.call(JR.get(this, :positionList), :jm_add, [JR.lget(f, :point)])
+            JR.call(JR.get(this, :list), :jm_add, [l_colorCompositeInterface])
+            l_basicColor = JR.call(l_colorCompositeInterface, :jm_getBasicColorP, [])
+            JR.call(JR.get(this, :basicColorList), :jm_add, [l_basicColor])
+            JR.call(JR.get(this, :positionList), :jm_add, [l_point])
             JR.lset(f, :layerIndex, JR.int32(JR.call(JR.get(this, :basicColorList), :jm_size, []) - 1))
         else
-            JR.call(JR.get(this, :positionList), :jm_set, [JR.lget(f, :layerIndex), JR.lget(f, :point)])
+            JR.call(JR.get(this, :positionList), :jm_set, [JR.lget(f, :layerIndex), l_point])
         end
     end)
   end
@@ -155,19 +148,18 @@ defmodule MiniMapLayer do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :localPositionList, JR.get(this, :positionList))
-        JR.lset(f, :localBasicColorList, JR.get(this, :basicColorList))
-        JR.lset(f, :length, JR.call(JR.lget(f, :localPositionList), :jm_size, []))
+        l_localPositionList = JR.get(this, :positionList)
+        l_localBasicColorList = JR.get(this, :basicColorList)
+        l_length = JR.call(l_localPositionList, :jm_size, [])
         JR.lset(f, :point, nil)
         JR.lset(f, :basicColor, nil)
-        JR.lset(f, :index, JR.lget(f, :length))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :point, JR.call(JR.lget(f, :localPositionList), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :basicColor, JR.call(JR.lget(f, :localBasicColorList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.lget(f, :basicColor), :jm_intValue, [])])
+        JR.lset(f, :index, l_length)
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            JR.lset(f, :point, JR.call(l_localPositionList, :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :basicColor, JR.call(l_localBasicColorList, :jm_get, [JR.lget(f, :index)]))
+            JR.call(p_graphics, :jm_setColor, [JR.call(JR.lget(f, :basicColor), :jm_intValue, [])])
             JR.call(JR.get(this, :animationInterface), :jm_setBasicColorP, [JR.lget(f, :basicColor)])
-            JR.call(JR.get(this, :animationInterface), :jm_paintXY, [JR.lget(f, :graphics), JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.get(this, :x)), JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.get(this, :y))])
+            JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.add(JR.call(JR.lget(f, :point), :jm_getX, []), JR.get(this, :x)), JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.get(this, :y))])
         end)
     end)
   end
@@ -176,11 +168,9 @@ defmodule MiniMapLayer do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.get(this, :allBinaryTiledLayer), :jm_paint, [JR.lget(f, :graphics)])
-        JR.call(this, :jm_paintDots, [JR.lget(f, :graphics)])
+      _ = nil
+        JR.call(JR.get(this, :allBinaryTiledLayer), :jm_paint, [p_graphics])
+        JR.call(this, :jm_paintDots, [p_graphics])
     end)
   end
 end

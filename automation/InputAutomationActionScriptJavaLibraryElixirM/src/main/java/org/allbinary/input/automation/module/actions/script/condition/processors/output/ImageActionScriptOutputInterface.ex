@@ -1,44 +1,99 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.actions.script.condition.processors.output
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
--module('ImageActionScriptOutputInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule ImageActionScriptOutputInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProfileActionScriptOutputInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ProfileActionScriptOutputInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setImageTypes), do: ImageTypes
+  def jparam_type(_), do: nil
 
 
-getImageTypes(This) ->
-    erlang:error({abstract_method, getImageTypes}).
 
-setImageTypes(This, ImageTypes) ->
-    erlang:error({abstract_method, setImageTypes}).
+  def jm_getImageTypes(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getImageTypes")})
+    end)
+  end
 
-isSaved(This) ->
-    erlang:error({abstract_method, isSaved}).
 
-setSaved(This, Saved) when is_boolean(Saved) ->
-    erlang:error({abstract_method, setSaved}).
+  def jm_setImageTypes(this, p_imageTypes) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setImageTypes")})
+    end)
+  end
 
-isDisplay(This) ->
-    erlang:error({abstract_method, isDisplay}).
 
-setDisplay(This, Display) when is_boolean(Display) ->
-    erlang:error({abstract_method, setDisplay}).
+  def jm_isSaved(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isSaved")})
+    end)
+  end
 
-log(This) ->
-    erlang:error({abstract_method, log}).
+
+  def jm_setSaved(this, p_saved) when is_boolean(p_saved) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSaved")})
+    end)
+  end
+
+
+  def jm_isDisplay(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isDisplay")})
+    end)
+  end
+
+
+  def jm_setDisplay(this, p_display) when is_boolean(p_display) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setDisplay")})
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "log")})
+    end)
+  end
+end
+
 

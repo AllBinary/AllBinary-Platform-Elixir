@@ -1,70 +1,94 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.control.search.SearchRequest
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
--module('TransformInfoHttpSearch').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TransformInfoHttpSearch do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformInfoHttp', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformInfoHttp
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(SearchRequest) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, SearchRequest),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, SearchRequest) ->
-        'TransformInfoHttp':'$init'(This, (get({SearchRequest, '$class'})):getPropertiesHashMap(SearchRequest), (get({SearchRequest, '$class'})):getPageContext(SearchRequest)),
-        case ((fun(Target_N65874) -> (get({Target_N65874, '$class'})):getName(Target_N65874) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest)) =/= undefined) of
-            true ->
-            (get({This, '$class'})):setStoreName(This, (fun(Target_N65971) -> (get({Target_N65971, '$class'})):getName(Target_N65971) end)((get({SearchRequest, '$class'})):getStoreFront(SearchRequest)));
-            false ->
-            (get({This, '$class'})):setStoreName(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))
-        end,
-        DataFileName = (get({SearchRequest, '$class'})):getXslFile(SearchRequest),
-        (get({This, '$class'})):setTemplateFile(This, DataFileName).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-getPath(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'TransformInfoHttpSearch', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttpSearch', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'TransformInfoHttpSearch', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttpSearch', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getStoreName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-% throws Exception
-getTemplateFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getTemplateFile(This)).
+  def jnew(p_searchRequest) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_searchRequest)
+    this
+  end
 
-% throws Exception
-getObjectConfigFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getObjectConfigFile(This)).
+  def jinit(this, p_searchRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoHttp.jinit(this, JR.call(p_searchRequest, :jm_getPropertiesHashMap, []), JR.call(p_searchRequest, :jm_getPageContext, []))
+        TransformInfoHttpSearch.jinitfields(this)
+        if (JR.call(JR.call(p_searchRequest, :jm_getStoreFront, []), :jm_getName, []) != nil) do
+            JR.call(this, :jm_setStoreName, [JR.call(JR.call(p_searchRequest, :jm_getStoreFront, []), :jm_getName, [])])
+        else
+            JR.call(this, :jm_setStoreName, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+        end
+        l_dataFileName = JR.call(p_searchRequest, :jm_getXslFile, [])
+        JR.call(this, :jm_setTemplateFile, [l_dataFileName])
+    end)
+  end
 
-% throws Exception
-getDataFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getDataFile(This)).
+
+  def jm_getPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getStoreName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getTemplateFilePath(this) do
+    _ = this
+    AbPath.jnew(__MODULE__.jm_getPath(this), JR.call(this, :jm_getTemplateFile, []))
+  end
+
+
+  def jm_getObjectConfigFilePath(this) do
+    _ = this
+    AbPath.jnew(__MODULE__.jm_getPath(this), JR.call(this, :jm_getObjectConfigFile, []))
+  end
+
+
+  def jm_getDataFilePath(this) do
+    _ = this
+    AbPath.jnew(__MODULE__.jm_getPath(this), JR.call(this, :jm_getDataFile, []))
+  end
+end
+
 

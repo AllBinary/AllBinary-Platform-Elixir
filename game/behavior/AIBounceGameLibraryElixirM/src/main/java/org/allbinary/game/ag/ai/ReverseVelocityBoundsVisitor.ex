@@ -14,17 +14,29 @@
 # package org.allbinary.game.ag.ai
 
 defmodule ReverseVelocityBoundsVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [BoundsVisitorInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :velocityInterface, nil)
+    JR.put(this, :layerInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :velocityInterface, nil)
-    JR.put(this, :layerInterface, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
     nil
@@ -41,41 +53,31 @@ defmodule ReverseVelocityBoundsVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :layerInterface, JR.lget(f, :layerInterface))
-        JR.lset(f, :velocityInterfaceCompositeInterface, JR.lget(f, :layerInterface))
-        JR.put(this, :velocityInterface, JR.call(JR.lget(f, :velocityInterfaceCompositeInterface), :jm_getVelocityProperties, []))
+        JR.rput(this, :layerInterface, p_layerInterface)
+        l_velocityInterfaceCompositeInterface = p_layerInterface
+        JR.rput(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
     end)
   end
 
 
   def jm_getX(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :layerInterface), :jm_getXP, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :layerInterface), :jm_getXP, [])
   end
 
 
   def jm_getY(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :layerInterface), :jm_getYP, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :layerInterface), :jm_getYP, [])
   end
 
 
   def jm_minX(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) < 0) do
             JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityXBasicDecimalP, []), :jm_multiplyint, [-1])
         end
@@ -86,8 +88,7 @@ defmodule ReverseVelocityBoundsVisitor do
   def jm_maxX(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityXBasicDecimalP, []), :jm_getUnscaled, []) > 0) do
             JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityXBasicDecimalP, []), :jm_multiplyint, [-1])
         end
@@ -98,8 +99,7 @@ defmodule ReverseVelocityBoundsVisitor do
   def jm_minY(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) < 0) do
             JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []), :jm_multiplyint, [-1])
         end
@@ -110,8 +110,7 @@ defmodule ReverseVelocityBoundsVisitor do
   def jm_maxY(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []), :jm_getUnscaled, []) > 0) do
             JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []), :jm_multiplyint, [-1])
         end

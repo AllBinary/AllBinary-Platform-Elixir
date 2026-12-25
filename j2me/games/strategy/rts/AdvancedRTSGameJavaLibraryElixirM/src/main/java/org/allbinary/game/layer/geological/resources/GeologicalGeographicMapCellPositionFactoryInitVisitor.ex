@@ -16,6 +16,7 @@
 defmodule GeologicalGeographicMapCellPositionFactoryInitVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GeographicMapCellPositionFactoryInitVisitorInterface]
   def jstatic_method?(_, _), do: false
@@ -50,12 +51,9 @@ defmodule GeologicalGeographicMapCellPositionFactoryInitVisitor do
   def jm_visit(this, p_tiledLayer, p_cellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-      JR.lset(f, :cellPosition, p_cellPosition)
-        JR.lset(f, :geologicalGeographicMapCellPosition, (JR.lget(f, :cellPosition)))
-        JR.call(JR.call(JR.lget(f, :geologicalGeographicMapCellPosition), :jm_getGeologicalResource, []), :jm_init, [])
+      _ = nil
+        l_geologicalGeographicMapCellPosition = (p_cellPosition)
+        JR.call(JR.call(l_geologicalGeographicMapCellPosition, :jm_getGeologicalResource, []), :jm_init, [])
     end)
   end
 end

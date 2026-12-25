@@ -1,89 +1,139 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.file.upload
-% import java.util.ArrayList
-% import java.util.List
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.logic.communication.http.AbFileItemFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.apache.commons.fileupload.FileItemIterator
-% import org.apache.commons.fileupload.FileItemStream
-% import org.apache.commons.fileupload.FileItemUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
--module('AbFileUploadFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AbFileUploadFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'AbFileUploadFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_getFileItemStreamList), do: HttpServletRequest
+  def jparam_type(:jm_getFileItemList), do: HttpServletRequest
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AbFileUploadFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'AbFileUploadFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    AbFileUploadFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getFileItemStreamList(This, HttpServletRequest) ->
-        try
-            FileUpload = 'AbFileUpload':new('AbFileItemFactory':new()),
-            Iterator = (get({FileUpload, '$class'})):getItemIterator(FileUpload, HttpServletRequest),
-            Items = 'ArrayList':new(),
-            (fun Loop() -> case (get({Iterator, '$class'})):hasNext(Iterator) of true ->
-                FileItemStream = (get({Iterator, '$class'})):next(Iterator),
-                'HttpFileUploadUtil':log(FileItemStream),
-                FileItem = 'AbFileItem':new((get({FileItemStream, '$class'})):getName(FileItemStream), (get({FileItemStream, '$class'})):getFieldName(FileItemStream), (fun(Target_N66321) -> (get({Target_N66321, '$class'})):getBytes(Target_N66321, FileItemStream) end)('FileItemUtil':getInstance())),
-                (get({Items, '$class'})):add(Items, FileItem),
-                Loop();
-            false -> ok end end)(),
-            Items
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPERROR'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "get()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-getFileItemList(This, HttpServletRequest) ->
-        try
-            AbFileUpload = 'AbFileUpload':new('AbFileItemFactory':new()),
-            (get({AbFileUpload, '$class'})):parseRequest(AbFileUpload, HttpServletRequest)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, "get()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+
+  def jm_getFileItemStreamList(this, p_httpServletRequest) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_fileUpload = AbFileUpload.jnew(AbFileItemFactory.jnew())
+            l_iterator = JR.call(l_fileUpload, :jm_getItemIterator, [p_httpServletRequest])
+            l_items = J.ArrayList.jnew()
+            JR.jwhile(fn -> JR.call(l_iterator, :jm_hasNext, []) end, fn ->
+                l_fileItemStream = JR.call(l_iterator, :jm_next, [])
+                HttpFileUploadUtil.jm_log(l_fileItemStream)
+                l_fileItem = AbFileItem.jnew(JR.call(l_fileItemStream, :jm_getName, []), JR.call(l_fileItemStream, :jm_getFieldName, []), JR.call(FileItemUtil.jm_getInstance(), :jm_getBytes, [l_fileItemStream]))
+                JR.call(l_items, :jm_add, [l_fileItem])
+            end)
+            throw({:jreturn, l_items})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPERROR)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "get()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getFileItemList(this, p_httpServletRequest) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_abFileUpload = AbFileUpload.jnew(AbFileItemFactory.jnew())
+            throw({:jreturn, JR.call(l_abFileUpload, :jm_parseRequest, [p_httpServletRequest])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "get()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

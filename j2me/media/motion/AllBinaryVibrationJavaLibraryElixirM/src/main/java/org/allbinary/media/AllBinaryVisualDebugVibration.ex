@@ -16,6 +16,7 @@
 defmodule AllBinaryVisualDebugVibration do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryVibrationME
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -40,10 +41,10 @@ defmodule AllBinaryVisualDebugVibration do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(J.Integer.jstatic_MAX_VALUE()))
-        JR.put(this, :VIBRATING, "Vibrating")
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(J.Integer.jstatic_MAX_VALUE()))
+        JR.rput(this, :VIBRATING, "Vibrating")
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         
     nil
@@ -67,7 +68,7 @@ defmodule AllBinaryVisualDebugVibration do
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :width, JR.call(l_font, :jm_stringWidth, [JR.get(this, :VIBRATING)]))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -90,7 +91,7 @@ defmodule AllBinaryVisualDebugVibration do
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTimeTNT, []) do
             JR.put(JR.get(this, :timeDelayHelper), :delay, J.Integer.jstatic_MAX_VALUE())
             JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
-            JR.call(p_graphics, :jm_drawString, [JR.get(this, :VIBRATING), (JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []) - (Bitwise.bsr(JR.get(this, :width), 1))), 0, JR.get(this, :anchor)])
+            JR.call(p_graphics, :jm_drawString, [JR.get(this, :VIBRATING), JR.int32(JR.call(JR.get(this, :displayInfoSingleton), :jm_getLastHalfWidth, []) - (Bitwise.bsr(JR.get(this, :width), 1))), 0, JR.get(this, :anchor)])
         end
     end)
   end

@@ -1,213 +1,271 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
-% import java.util.HashMap
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.HttpRequestUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.Validation
-% import org.allbinary.logic.io.file.FileData
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.apache.commons.fileupload.FileItem
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.logo
 
--module('LogoValidation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule LogoValidation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Validation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Validation
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, logoFileItem}, undefined),
-    put({This, logoAbPath}, undefined),
-    put({This, logoFile}, undefined),
-    put({This, isFile}, false),
-    ok.
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :logoFileItem, nil)
+    JR.put(this, :logoAbPath, nil)
+    JR.put(this, :logoFile, nil)
+    JR.put(this, :isFile, false)
+    nil
+  end
 
-'$init'(This) ->
-    'Validation':'$init'(This),
-    init_fields(This),
-        put({This, isFile}, false),
-        put({This, logoAbPath}, undefined),
-        put({This, logoFile}, undefined).
-
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
-
-'$init'(This, Node) ->
-    'Validation':'$init'(This),
-    init_fields(This),
-        put({This, isFile}, false),
-        put({This, logoAbPath}, 'AbPath':new((fun(Target_N66451) -> (get({Target_N66451, '$class'})):getNodeValue(Target_N66451) end)('DomSearchHelper':getNode(get({'LogoData':getInstance(), 'IMAGEPATH'}), (get({Node, '$class'})):getChildNodes(Node))), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        put({This, logoFile}, (fun(Target_N66564) -> (get({Target_N66564, '$class'})):getNodeValue(Target_N66564) end)('DomSearchHelper':getNode(get({'LogoData':getInstance(), 'IMAGEFILENAME'}), (get({Node, '$class'})):getChildNodes(Node))))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+    nil
+  end
 
 
-% throws Exception
-getFormData(This, HashMap) ->
-        put({This, logoFileItem}, (get({HashMap, '$class'})):get(HashMap, get({'LogoData':getInstance(), 'IMAGE'}))),
-        put({This, logoAbPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({'LogoData':getInstance(), 'IMAGEPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        case (get({This, logoFileItem}) =/= undefined) of
-            true ->
-            put({This, logoFile}, (fun(Target_N67023) -> (get({Target_N67023, '$class'})):generateFileName(Target_N67023, (get({get({This, logoFileItem}), '$class'})):getName(get({This, logoFileItem}))) end)('HttpRequestUtil':getInstance()));
-            false -> ok
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "HashMap: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({HashMap, '$class'})):toString(HashMap)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nLogoFileName: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, logoFile})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "getFormData()");
-            false -> ok
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-isValid(This) ->
-        try
-        try
-            Valid = true,
-            FileData = 'FileData':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "LogoValidation", This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            case (not (fun(Target_N67846) -> (get({Target_N67846, '$class'})):isValidRequired(Target_N67846, (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath})), 0, 512) end)('StringValidationUtil':getInstance())) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["logoPath is invalid: ", (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath}))]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            case (not (fun(Target_N68186) -> (get({Target_N68186, '$class'})):isValidRequired(Target_N68186, get({This, logoFile}), get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["logoFile is invalid: ", get({This, logoFile})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            case get({This, isFile}) of
-                true ->
-                case (get({This, logoFileItem}) =:= undefined) of
-                    true ->
-                    throw({'$return', false});
-                    false -> ok
-                end,
-                case (((get({get({This, logoFileItem}), '$class'})):getSize(get({This, logoFileItem})) > get({FileData, 'MAXIMAGEFILESIZE'})) orelse ((get({get({This, logoFileItem}), '$class'})):getSize(get({This, logoFileItem})) < get({FileData, 'MINIMAGEFILESIZE'}))) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Image File Is Not The Right Size. ", get({FileData, 'MINIMAGEFILESIZE'})]), "< > "]), get({FileData, 'MAXIMAGEFILESIZE'})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                        false -> ok
-                    end,
-                    throw({'$return', false});
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Logo Validation: ", Valid]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            Valid
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.put(this, :isFile, false)
+        JR.rput(this, :logoAbPath, nil)
+        JR.rput(this, :logoFile, nil)
+    end)
+  end
+
+
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
+
+  def jinit(this, p_node) do
+    cond do
+      JR.instance_of(p_node, Node) -> jctor_N72861(this, p_node)
+      true -> jctor_N73151(this, p_node)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N72861, [Node]}, {:jctor_N73151, [J.HashMap]}]
+
+
+  def jctor_N72861(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.put(this, :isFile, false)
+        JR.rput(this, :logoAbPath, AbPath.jnew(JR.call(DomSearchHelper.jm_getNode(JR.get(LogoData.jm_getInstance(), :IMAGEPATH), JR.call(p_node, :jm_getChildNodes, [])), :jm_getNodeValue, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.rput(this, :logoFile, JR.call(DomSearchHelper.jm_getNode(JR.get(LogoData.jm_getInstance(), :IMAGEFILENAME), JR.call(p_node, :jm_getChildNodes, [])), :jm_getNodeValue, []))
+    end)
+  end
+
+  def jctor_N73151(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.put(this, :isFile, true)
+        JR.call(this, :jm_getFormData, [p_hashMap])
+    end)
+  end
+
+
+
+  def jm_getFormData(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :logoFileItem, JR.call(p_hashMap, :jm_get, [JR.get(LogoData.jm_getInstance(), :IMAGE)]))
+        JR.rput(this, :logoAbPath, AbPath.jnew(JR.call(p_hashMap, :jm_get, [JR.get(LogoData.jm_getInstance(), :IMAGEPATH)]), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        if (JR.get(this, :logoFileItem) != nil) do
+            JR.rput(this, :logoFile, JR.call(HttpRequestUtil.jm_getInstance(), :jm_generateFileName, [JR.call(JR.get(this, :logoFileItem), :jm_getName, [])]))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["HashMap: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(p_hashMap, :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, ["\nLogoFileName: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :logoFile)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "getFormData()"])
+        end
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Logo is not valid."),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_valid = true
+            l_fileData = FileData.jm_getInstance()
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["LogoValidation", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [JR.call(JR.get(this, :logoAbPath), :jm_toString, []), 0, 512]) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["logoPath is invalid: " <> JR.str(JR.call(JR.get(this, :logoAbPath), :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [JR.get(this, :logoFile), JR.get(l_fileData, :MINLEN), JR.get(l_fileData, :MAXLEN)]) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["logoFile is invalid: " <> JR.str(JR.get(this, :logoFile)), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            if JR.get(this, :isFile) do
+                if (JR.get(this, :logoFileItem) == nil) do
+                    throw({:jreturn, false})
+                end
+                if ((JR.call(JR.get(this, :logoFileItem), :jm_getSize, []) > JR.get(l_fileData, :MAXIMAGEFILESIZE)) || (JR.call(JR.get(this, :logoFileItem), :jm_getSize, []) < JR.get(l_fileData, :MINIMAGEFILESIZE))) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Image File Is Not The Right Size. " <> JR.str(JR.get(l_fileData, :MINIMAGEFILESIZE)) <> "< > " <> JR.str(JR.get(l_fileData, :MAXIMAGEFILESIZE)), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                    end
+                    throw({:jreturn, false})
+                end
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Logo Validation: " <> JR.str(l_valid), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            throw({:jreturn, l_valid})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-toHashMap(This) ->
-        StringUtil = 'StringUtil':getInstance(),
-        HashMap = (fun(Target_N70112) -> (get({Target_N70112, '$class'})):createHashMap(Target_N70112) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'LogoData':getInstance(), 'IMAGE'}), get({StringUtil, 'EMPTY_STRING'})),
-        case (get({This, logoFile}) =/= undefined) of
-            true ->
-            (get({HashMap, '$class'})):put(HashMap, get({'LogoData':getInstance(), 'IMAGEPATH'}), (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath}))),
-            (get({HashMap, '$class'})):put(HashMap, get({'LogoData':getInstance(), 'IMAGEFILENAME'}), get({This, logoFile}));
-            false ->
-            (get({HashMap, '$class'})):put(HashMap, get({'LogoData':getInstance(), 'IMAGEPATH'}), undefined),
-            (get({HashMap, '$class'})):put(HashMap, get({'LogoData':getInstance(), 'IMAGEFILENAME'}), get({This, logoFile}))
-        end,
-        HashMap.
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Logo is not valid."])
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        'ModDomHelper':createNameValueNodes(Document, get({'LogoData':getInstance(), 'NAME'}), HashMap).
 
-% throws Exception
-processLogoFile(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Processing logoFile: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, logoAbPath}), '$class'})):toString(get({This, logoAbPath}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, logoFile})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "processLogoFile()");
-            false -> ok
-        end,
-        (fun(Target_N71056) -> (get({Target_N71056, '$class'})):saveFiles(Target_N71056, get({This, logoFileItem})) end)('LogoImageFileUtil':new(get({This, logoAbPath}), get({This, logoFile}))).
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(LogoData.jm_getInstance(), :IMAGE), JR.get(l_stringUtil, :EMPTY_STRING)])
+        if (JR.get(this, :logoFile) != nil) do
+            JR.call(l_hashMap, :jm_put, [JR.get(LogoData.jm_getInstance(), :IMAGEPATH), JR.call(JR.get(this, :logoAbPath), :jm_toString, [])])
+            JR.call(l_hashMap, :jm_put, [JR.get(LogoData.jm_getInstance(), :IMAGEFILENAME), JR.get(this, :logoFile)])
+        else
+            JR.call(l_hashMap, :jm_put, [JR.get(LogoData.jm_getInstance(), :IMAGEPATH), nil])
+            JR.call(l_hashMap, :jm_put, [JR.get(LogoData.jm_getInstance(), :IMAGEFILENAME), JR.get(this, :logoFile)])
+        end
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        throw({:jreturn, ModDomHelper.jm_createNameValueNodes(p_document, JR.get(LogoData.jm_getInstance(), :NAME), l_hashMap)})
+    end)
+  end
+
+
+  def jm_processLogoFile(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Processing logoFile: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :logoAbPath), :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :logoFile)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "processLogoFile()"])
+        end
+        JR.call(LogoImageFileUtil.jnew(JR.get(this, :logoAbPath), JR.get(this, :logoFile)), :jm_saveFiles, [JR.get(this, :logoFileItem)])
+    end)
+  end
+end
+
 

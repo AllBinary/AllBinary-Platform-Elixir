@@ -1,203 +1,344 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.init
-% import java.util.HashMap
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.java.bool.BooleanUtil
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init
 
--module('InitInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InitInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'InitInfo':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'TESTING'}, "TESTING"),
-    put({This, 'MAINPATH'}, "MAINPATH"),
-    put({This, 'TESTHTMLPATH'}, "TESTHTMLPATH"),
-    put({This, testing}, undefined),
-    put({This, mainPath}, undefined),
-    put({This, testHtmlPath}, undefined),
-    put({This, hasRead}, false),
-    ok.
+  def jparam_type(:jm_set), do: J.HashMap
+  def jparam_type(:jm_setTesting), do: String
+  def jparam_type(:jm_setTestHtmlPath), do: AbPath
+  def jparam_type(:jm_setMainPath), do: AbPath
+  def jparam_type(:jm_isMainPathValid), do: AbPath
+  def jparam_type(:jm_isTestHtmlPathValid), do: AbPath
+  def jparam_type(:jm_isTestingValid), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(InitInfo.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :TESTING, nil)
+    JR.put(this, :MAINPATH, nil)
+    JR.put(this, :TESTHTMLPATH, nil)
+    JR.put(this, :testing, nil)
+    JR.put(this, :mainPath, nil)
+    JR.put(this, :testHtmlPath, nil)
+    JR.put(this, :hasRead, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :TESTING, "TESTING")
+        JR.rput(this, :MAINPATH, "MAINPATH")
+        JR.rput(this, :TESTHTMLPATH, "TESTHTMLPATH")
+        JR.rput(this, :testing, nil)
+        JR.rput(this, :mainPath, nil)
+        JR.rput(this, :testHtmlPath, nil)
+        JR.put(this, :hasRead, false)
+    nil
+  end
 
 
-getInstance() ->
-        get({'InitInfo', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    InitInfo.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws InitException
-set(This) ->
-        try
-            InitInfoEntity = 'InitInfoEntity':new(),
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-                true ->
-                'PreLogUtil':put("created entity", "InitInfo", "set()");
-                false -> ok
-            end,
-            case (not (get({InitInfoEntity, '$class'})):is(InitInfoEntity)) of
-                true ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-                    true ->
-                    'PreLogUtil':put("adding", "InitInfo", "set()");
-                    false -> ok
-                end,
-                (get({InitInfoEntity, '$class'})):add(InitInfoEntity);
-                false ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADER'})) of
-                    true ->
-                    'PreLogUtil':put("update", "InitInfo", "set()");
-                    false -> ok
-                end,
-                (get({InitInfoEntity, '$class'})):update(InitInfoEntity)
-            end,
-            put({This, hasRead}, false)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE("error", "InitInfo", "set()", E);
-                false -> ok
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_initInfoEntity = InitInfoEntity.jnew()
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+                PreLogUtil.jm_put("created entity", "InitInfo", "set()")
             end
-        end.
-
-set(This, HashMap) ->
-        try
-            put({This, testing}, (get({HashMap, '$class'})):get(HashMap, get({This, 'TESTING'}))),
-            put({This, mainPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({This, 'MAINPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-            put({This, testHtmlPath}, 'AbPath':new((get({HashMap, '$class'})):get(HashMap, get({This, 'TESTHTMLPATH'})), get({'StringUtil':getInstance(), 'EMPTY_STRING'})))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE("error", "InitInfo", "set()", E);
-                false -> ok
+            if !JR.call(l_initInfoEntity, :jm_is, []) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+                    PreLogUtil.jm_put("adding", "InitInfo", "set()")
+                end
+                JR.call(l_initInfoEntity, :jm_add, [])
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADER)]) do
+                    PreLogUtil.jm_put("update", "InitInfo", "set()")
+                end
+                JR.call(l_initInfoEntity, :jm_update, [])
             end
-        end.
-
-get(This) ->
-        try
-            put({This, testing}, undefined),
-            put({This, mainPath}, undefined),
-            put({This, testHtmlPath}, undefined),
-            InitInfoEntity = 'InitInfoEntity':new(),
-            (get({InitInfoEntity, '$class'})):get(InitInfoEntity)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE("error", "InitInfo", "set()", E);
-                false -> ok
-            end,
-            ok
-        end.
-
-setHasRead(This, Value) when is_boolean(Value) ->
-        put({This, hasRead}, Value).
-
-updateIfNeeded(This) ->
-        try
-            case (not get({This, hasRead})) of
-                true ->
-                put({This, hasRead}, true),
-                (get({This, '$class'})):get(This);
-                false -> ok
+            JR.put(this, :hasRead, false)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("error", "InitInfo", "set()", JR.lget(f, :e))
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE("error", "InitInfo", "updateIfNeeded()", E);
-                false -> ok
-            end,
-            ok
-        end.
-
-isTesting(This) ->
-        try
-            (get({This, '$class'})):updateIfNeeded(This),
-            (fun(Target_N67969) -> (get({Target_N67969, '$class'})):getFromString(Target_N67969, get({This, testing})) end)('BooleanUtil':getInstance())
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'PRELOADERERROR'})) of
-                true ->
-                'PreLogUtil':putOE("error", "InitInfo", "updateIfNeeded()", E);
-                false -> ok
-            end,
-            false
-        end.
-
-getTesting(This) ->
-        (get({This, '$class'})):updateIfNeeded(This),
-        get({This, testing}).
-
-getTestHtmlPath(This) ->
-        try
-        (get({This, '$class'})):updateIfNeeded(This),
-        case (get({This, testHtmlPath}) =/= undefined) of
-            true ->
-            throw({'$return', (get({get({This, testHtmlPath}), '$class'})):toString(get({This, testHtmlPath}))});
-            false ->
-            throw({'$return', undefined})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getMainPath(This) ->
-        try
-        (get({This, '$class'})):updateIfNeeded(This),
-        case (get({This, mainPath}) =/= undefined) of
-            true ->
-            throw({'$return', (get({get({This, mainPath}), '$class'})):toString(get({This, mainPath}))});
-            false ->
-            throw({'$return', undefined})
+
+  def jm_set(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.rput(this, :testing, JR.call(p_hashMap, :jm_get, [JR.get(this, :TESTING)]))
+            JR.rput(this, :mainPath, AbPath.jnew(JR.call(p_hashMap, :jm_get, [JR.get(this, :MAINPATH)]), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+            JR.rput(this, :testHtmlPath, AbPath.jnew(JR.call(p_hashMap, :jm_get, [JR.get(this, :TESTHTMLPATH)]), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("error", "InitInfo", "set()", JR.lget(f, :e))
+            end
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-setTesting(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, testing}, Value).
 
-setTestHtmlPath(This, Value) ->
-        put({This, testHtmlPath}, Value).
+  def jm_get(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.rput(this, :testing, nil)
+            JR.rput(this, :mainPath, nil)
+            JR.rput(this, :testHtmlPath, nil)
+            l_initInfoEntity = InitInfoEntity.jnew()
+            JR.call(l_initInfoEntity, :jm_get, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("error", "InitInfo", "set()", JR.lget(f, :e))
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setMainPath(This, Value) ->
-        put({This, mainPath}, Value).
 
-isMainPathValid(This, AbPath) ->
-        true.
+  def jm_setHasRead(this, p_value) when is_boolean(p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :hasRead, p_value)
+    end)
+  end
 
-isTestHtmlPathValid(This, AbPath) ->
-        true.
 
-% throws Exception
-isTestingValid(This, Testing) when (is_list(Testing) orelse Testing =:= undefined) ->
-        (fun(Target_N68795) -> (get({Target_N68795, '$class'})):isStringBoolean(Target_N68795, Testing) end)('BooleanUtil':getInstance()).
+  def jm_updateIfNeeded(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if !JR.get(this, :hasRead) do
+                JR.put(this, :hasRead, true)
+                __MODULE__.jm_get(this)
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("error", "InitInfo", "updateIfNeeded()", JR.lget(f, :e))
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N68899) -> (get({Target_N68899, '$class'})):createHashMap(Target_N68899) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'TESTING'}), (get({This, '$class'})):getTesting(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'MAINPATH'}), (get({This, '$class'})):getMainPath(This)),
-        (get({HashMap, '$class'})):put(HashMap, get({This, 'TESTHTMLPATH'}), (get({This, '$class'})):getTestHtmlPath(This)),
-        HashMap.
+
+  def jm_isTesting(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            __MODULE__.jm_updateIfNeeded(this)
+            throw({:jreturn, JR.call(BooleanUtil.jm_getInstance(), :jm_getFromString, [JR.get(this, :testing)])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRELOADERERROR)]) do
+                PreLogUtil.jm_putOE("error", "InitInfo", "updateIfNeeded()", JR.lget(f, :e))
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getTesting(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        throw({:jreturn, JR.get(this, :testing)})
+    end)
+  end
+
+
+  def jm_getTestHtmlPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        if (JR.get(this, :testHtmlPath) != nil) do
+            throw({:jreturn, JR.call(JR.get(this, :testHtmlPath), :jm_toString, [])})
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
+
+
+  def jm_getMainPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateIfNeeded(this)
+        if (JR.get(this, :mainPath) != nil) do
+            throw({:jreturn, JR.call(JR.get(this, :mainPath), :jm_toString, [])})
+        else
+            throw({:jreturn, nil})
+        end
+    end)
+  end
+
+
+  def jm_setTesting(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :testing, p_value)
+    end)
+  end
+
+
+  def jm_setTestHtmlPath(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :testHtmlPath, p_value)
+    end)
+  end
+
+
+  def jm_setMainPath(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mainPath, p_value)
+    end)
+  end
+
+
+  def jm_isMainPathValid(this, p_abPath) do
+    _ = this
+    true
+  end
+
+
+  def jm_isTestHtmlPathValid(this, p_abPath) do
+    _ = this
+    true
+  end
+
+
+  def jm_isTestingValid(this, p_testing) when (is_binary(p_testing) or is_nil(p_testing)) do
+    _ = this
+    JR.call(BooleanUtil.jm_getInstance(), :jm_isStringBoolean, [p_testing])
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(this, :TESTING), JR.call(this, :jm_getTesting, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(this, :MAINPATH), JR.call(this, :jm_getMainPath, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(this, :TESTHTMLPATH), JR.call(this, :jm_getTestHtmlPath, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+end
+
 

@@ -1,62 +1,102 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.event
-% import java.util.EventObject
-% import org.allbinary.logic.communication.smtp.info.EmailInfo
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.event
 
--module('EmailEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule EmailEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('EventObject', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: EventObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, emailInfo}, undefined),
-    put({This, userEmailEventNameData}, undefined),
-    put({This, attempts}, 0),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(EmailEventHandler, UserEmailEventNameData, EmailInfo, Attempts) when is_integer(Attempts) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, EmailEventHandler, UserEmailEventNameData, EmailInfo, Attempts),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :emailInfo, nil)
+    JR.put(this, :userEmailEventNameData, nil)
+    JR.put(this, :attempts, 0)
+    nil
+  end
 
-'$init'(This, EmailEventHandler, UserEmailEventNameData, EmailInfo, Attempts) when is_integer(Attempts) ->
-        'EventObject':'$init'(This, EmailEventHandler),
-        init_fields(This),
-        put({This, userEmailEventNameData}, UserEmailEventNameData),
-        put({This, emailInfo}, EmailInfo).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-getEmailInfo(This) ->
-        get({This, emailInfo}).
 
-getAttempts(This) ->
-        get({This, attempts}).
+  def jnew(p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts) when is_integer(p_attempts) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts)
+    this
+  end
 
-setAttempts(This, Attempts) when is_integer(Attempts) ->
-        put({This, attempts}, Attempts).
+  def jinit(this, p_emailEventHandler, p_userEmailEventNameData, p_emailInfo, p_attempts) when is_integer(p_attempts) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        EventObject.jinit(this, p_emailEventHandler)
+        EmailEvent.jinitfields(this)
+        JR.rput(this, :userEmailEventNameData, p_userEmailEventNameData)
+        JR.rput(this, :emailInfo, p_emailInfo)
+    end)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "EmailEvent Log: \n"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Event Name: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, userEmailEventNameData}), '$class'})):toString(get({This, userEmailEventNameData}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66266) -> (get({Target_N66266, '$class'})):toString(Target_N66266) end)((get({This, '$class'})):getEmailInfo(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nNumber of Attempts: "),
-        (get({StringBuffer, '$class'})):appendint(StringBuffer, (get({This, '$class'})):getAttempts(This)),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_getEmailInfo(this) do
+    _ = this
+    JR.get(this, :emailInfo)
+  end
+
+
+  def jm_getAttempts(this) do
+    _ = this
+    JR.get(this, :attempts)
+  end
+
+
+  def jm_setAttempts(this, p_attempts) when is_integer(p_attempts) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :attempts, p_attempts)
+    end)
+  end
+
+  def jm_setAttempts(this, a1), do: JR.scall(EventObject, :jm_setAttempts, [this, a1])
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["EmailEvent Log: \n"])
+        JR.call(l_stringBuffer, :jm_append, ["Event Name: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :userEmailEventNameData), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getEmailInfo, []), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, ["\nNumber of Attempts: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getAttempts, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

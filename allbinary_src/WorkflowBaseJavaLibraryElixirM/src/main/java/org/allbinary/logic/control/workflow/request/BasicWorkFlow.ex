@@ -1,195 +1,292 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.workflow.request
-% import java.util.Calendar
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.workflow.WorkFlowData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.workflow.request
 
--module('BasicWorkFlow').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicWorkFlow do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, workFlowDoc}, undefined),
-    put({This, workFlowName}, undefined),
-    put({This, storeName}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :workFlowDoc, nil)
+    JR.put(this, :workFlowName, nil)
+    JR.put(this, :storeName, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, workFlowName}, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        put({This, workFlowDoc}, 'DomDocumentHelper':create()),
-        WorkFlowNode = (get({get({This, workFlowDoc}), '$class'})):createElement(get({This, workFlowDoc}), get({'WorkFlowData':getInstance(), 'WORKFLOW'})),
-        (get({get({This, workFlowDoc}), '$class'})):appendChild(get({This, workFlowDoc}), WorkFlowNode).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
 
-'$init'(This, HashMap, PageContext) ->
-    init_fields(This),
-        WeblisketSession = 'WeblisketSession':new(HashMap, PageContext),
-        put({This, storeName}, (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
-        RequestHashMap = (fun(Target_N66748) -> (get({Target_N66748, '$class'})):toHashMap(Target_N66748) end)('RequestParams':new(PageContext)),
-        put({This, workFlowName}, (get({RequestHashMap, '$class'})):get(RequestHashMap, get({'WorkFlowData':getInstance(), 'NAME'}))),
-        put({This, workFlowDoc}, 'DomDocumentHelper':create((get({RequestHashMap, '$class'})):get(RequestHashMap, get({'WorkFlowData':getInstance(), 'DATA'})))).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :workFlowName, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :workFlowDoc, DomDocumentHelper.jm_create())
+        l_workFlowNode = JR.call(JR.get(this, :workFlowDoc), :jm_createElement, [JR.get(WorkFlowData.jm_getInstance(), :WORKFLOW)])
+        JR.call(JR.get(this, :workFlowDoc), :jm_appendChild, [l_workFlowNode])
+    end)
+  end
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        put({This, workFlowName}, (get({HashMap, '$class'})):get(HashMap, get({'WorkFlowData':getInstance(), 'NAME'}))),
-        put({This, storeName}, (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'}))),
-        put({This, workFlowDoc}, 'DomDocumentHelper':create((get({HashMap, '$class'})):get(HashMap, get({'WorkFlowData':getInstance(), 'DATA'})))).
 
-getName(This) ->
-        get({This, workFlowName}).
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-getStoreName(This) ->
-        get({This, storeName}).
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_weblisketSession = WeblisketSession.jnew(p_hashMap, p_pageContext)
+        JR.rput(this, :storeName, JR.call(l_weblisketSession, :jm_getStoreName, []))
+        l_requestHashMap = JR.call(RequestParams.jnew(p_pageContext), :jm_toHashMap, [])
+        JR.rput(this, :workFlowName, JR.call(l_requestHashMap, :jm_get, [JR.get(WorkFlowData.jm_getInstance(), :NAME)]))
+        JR.rput(this, :workFlowDoc, DomDocumentHelper.jm_create(JR.call(l_requestHashMap, :jm_get, [JR.get(WorkFlowData.jm_getInstance(), :DATA)])))
+    end)
+  end
 
-getKey(This) ->
-        (get({This, '$class'})):getName(This).
 
-% throws Exception
-toVector(This) ->
-        Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, get({This, workFlowName})),
-        (get({Values, '$class'})):add(Values, get({This, storeName})),
-        (get({Values, '$class'})):add(Values, 'XmlDocumentHelper':toString(get({This, workFlowDoc}))),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N67717) -> (get({Target_N67717, '$class'})):toString(Target_N67717) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
-        Values.
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-% throws Exception
-toHashMap(This) ->
-        HashMap = (fun(Target_N67900) -> (get({Target_N67900, '$class'})):createHashMap(Target_N67900) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'WorkFlowData':getInstance(), 'NAME'}), get({This, workFlowName})),
-        (get({HashMap, '$class'})):put(HashMap, get({'StoreFrontData':getInstance(), 'NAME'}), get({This, storeName})),
-        (get({HashMap, '$class'})):put(HashMap, get({'WorkFlowData':getInstance(), 'DATA'}), 'XmlDocumentHelper':toString(get({This, workFlowDoc}))),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N68200) -> (get({Target_N68200, '$class'})):toString(Target_N68200) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        HashMap.
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :workFlowName, JR.call(p_hashMap, :jm_get, [JR.get(WorkFlowData.jm_getInstance(), :NAME)]))
+        JR.rput(this, :storeName, JR.call(p_hashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]))
+        JR.rput(this, :workFlowDoc, DomDocumentHelper.jm_create(JR.call(p_hashMap, :jm_get, [JR.get(WorkFlowData.jm_getInstance(), :DATA)])))
+    end)
+  end
 
-toXmlNode(This, Document) ->
-        try
-            HashMap = (get({This, '$class'})):toHashMap(This),
-            KeySet = (get({HashMap, '$class'})):keySet(HashMap),
-            Node = (get({Document, '$class'})):createElement(Document, get({'WorkFlowData':getInstance(), 'WORKFLOW'})),
-            NameArray = (get({KeySet, '$class'})):toArray(KeySet),
-            Size = array:size(NameArray),
-            lists:foreach(fun(Index) ->
-                Name = array:get(Index, NameArray),
-                Value = (get({HashMap, '$class'})):get(HashMap, Name),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, Name, Value))
-            end, lists:seq(0, Size - 1)),
-            Node
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode()", E);
-                false -> ok
-            end,
-            undefined
-        end.
 
-toXmlDoc(This) ->
-        try
-            get({This, workFlowDoc})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlDoc()", E);
-                false -> ok
-            end,
-            undefined
-        end.
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :workFlowName)
+  end
 
-isValid(This) ->
-        try
-            put({local, returnBoolean}, true),
-            case (get({This, workFlowName}) =:= undefined) of
-                true ->
-                put({local, returnBoolean}, false);
-                false -> ok
-            end,
-            get({local, returnBoolean})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case (get({This, workFlowName}) =:= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "No WorkFlow name specified.");
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Getting Validation Info"
-        end.
+  def jm_getStoreName(this) do
+    _ = this
+    JR.get(this, :storeName)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_getKey(this) do
+    _ = this
+    JR.call(this, :jm_getName, [])
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = BasicArrayListD.jnew()
+        JR.call(l_values, :jm_add, [JR.get(this, :workFlowName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :storeName)])
+        JR.call(l_values, :jm_add, [XmlDocumentHelper.jm_toString(JR.get(this, :workFlowDoc))])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_add, [l_time])
+        JR.call(l_values, :jm_add, [l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(WorkFlowData.jm_getInstance(), :NAME), JR.get(this, :workFlowName)])
+        JR.call(l_hashMap, :jm_put, [JR.get(StoreFrontData.jm_getInstance(), :NAME), JR.get(this, :storeName)])
+        JR.call(l_hashMap, :jm_put, [JR.get(WorkFlowData.jm_getInstance(), :DATA), XmlDocumentHelper.jm_toString(JR.get(this, :workFlowDoc))])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_hashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_time])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_hashMap = JR.call(this, :jm_toHashMap, [])
+            l_keySet = JR.call(l_hashMap, :jm_keySet, [])
+            l_node = JR.call(p_document, :jm_createElement, [JR.get(WorkFlowData.jm_getInstance(), :WORKFLOW)])
+            l_nameArray = JR.call(l_keySet, :jm_toArray, [])
+            l_size = JR.alength(l_nameArray)
+            (jloop_n76181 = fn jloop_n76181, l_index ->
+              if (l_index < l_size) do
+                l_name = JR.aget(l_nameArray, l_index)
+                l_value = JR.call(l_hashMap, :jm_get, [l_name])
+                JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, l_name, l_value)])
+                jloop_n76181.(jloop_n76181, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76181.(jloop_n76181, 0))
+            throw({:jreturn, l_node})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "toXmlNode()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, JR.get(this, :workFlowDoc)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "toXmlDoc()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :returnBoolean, true)
+            if (JR.get(this, :workFlowName) == nil) do
+                JR.lset(f, :returnBoolean, false)
+            end
+            throw({:jreturn, JR.lget(f, :returnBoolean)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if (JR.get(this, :workFlowName) == nil) do
+                JR.call(l_stringBuffer, :jm_append, ["No WorkFlow name specified."])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Getting Validation Info"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+end
+
 

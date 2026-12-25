@@ -16,6 +16,7 @@
 defmodule BasicColor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -67,7 +68,7 @@ defmodule BasicColor do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
         JR.lset(f, :tempValue, 0)
         l_basicColorUtil = BasicColorUtil.jm_getInstance()
         if JR.get(l_basicColorUtil, :isAlpha) do
@@ -81,16 +82,16 @@ defmodule BasicColor do
         end
         l_alphaInt = (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 24)), 255))
         JR.put(this, :alpha, JR.int16(l_alphaInt))
-        JR.put(this, :alphaComponent, (((l_alphaInt * 1.0)) / 255.0))
+        JR.put(this, :alphaComponent, JR.f32(((JR.i2f(l_alphaInt)) / 255.0)))
         l_redInt = (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 16)), 255))
         JR.put(this, :red, JR.int16(l_redInt))
-        JR.put(this, :redComponent, (((l_redInt * 1.0)) / 255.0))
+        JR.put(this, :redComponent, JR.f32(((JR.i2f(l_redInt)) / 255.0)))
         l_greenInt = (Bitwise.band((Bitwise.bsr(JR.lget(f, :tempValue), 8)), 255))
         JR.put(this, :green, JR.int16(l_greenInt))
-        JR.put(this, :greenComponent, (((l_greenInt * 1.0)) / 255.0))
+        JR.put(this, :greenComponent, JR.f32(((JR.i2f(l_greenInt)) / 255.0)))
         l_blueInt = (Bitwise.band((JR.lget(f, :tempValue)), 255))
         JR.put(this, :blue, JR.int16(l_blueInt))
-        JR.put(this, :blueComponent, (((l_blueInt * 1.0)) / 255.0))
+        JR.put(this, :blueComponent, JR.f32(((JR.i2f(l_blueInt)) / 255.0)))
         JR.put(this, :value, JR.lget(f, :tempValue))
     end)
   end

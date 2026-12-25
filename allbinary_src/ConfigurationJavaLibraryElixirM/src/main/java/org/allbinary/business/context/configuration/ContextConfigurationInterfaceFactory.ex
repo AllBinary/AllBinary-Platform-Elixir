@@ -1,60 +1,99 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.configuration
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.logic.control.crypt.file.CryptFileReader
-% import org.allbinary.logic.io.path.AbPath
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
--module('ContextConfigurationInterfaceFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ContextConfigurationInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ContextConfigurationInterfaceFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ContextConfigurationInterfaceFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-getInstance() ->
-        get({'ContextConfigurationInterfaceFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ContextConfigurationInterfaceFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getInstance(This, ContextName) when (is_list(ContextName) orelse ContextName =:= undefined) ->
-        AbPath = 'ContextConfigurationPathUtil':getAbPath(ContextName),
-        ContextConfigurationData = 'ContextConfigurationData':getInstance(),
-        DocumentString = (fun(Target_N66305) -> (get({Target_N66305, '$class'})):get(Target_N66305, AbPath) end)('CryptFileReader':new(get({ContextConfigurationData, 'UNCRYPTED_EXTENSION'}), get({ContextConfigurationData, 'ENCRYPTED_EXTENSION'}))),
-        Document = 'DomDocumentHelper':create(DocumentString),
-        (get({This, '$class'})):getInstance(This, Document);
-% throws Exception
-getInstance(This, Document) ->
-        ContextConfigurationData = 'ContextConfigurationData':getInstance(),
-        ContextConfigurationNode = 'DomSearchHelper':getNode(get({ContextConfigurationData, 'NAME'}), (get({Document, '$class'})):getChildNodes(Document)),
-        (fun(Target_N66063) -> (get({Target_N66063, '$class'})):getContextConfigurationInterface(Target_N66063) end)('ContextConfigurationView':new(ContextConfigurationNode)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(this, p_contextName) when (is_binary(p_contextName) or is_nil(p_contextName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_abPath = ContextConfigurationPathUtil.jm_getAbPath(p_contextName)
+        l_contextConfigurationData = ContextConfigurationData.jm_getInstance()
+        l_documentString = JR.call(CryptFileReader.jnew(JR.get(l_contextConfigurationData, :UNCRYPTED_EXTENSION), JR.get(l_contextConfigurationData, :ENCRYPTED_EXTENSION)), :jm_get, [l_abPath])
+        l_document = DomDocumentHelper.jm_create(l_documentString)
+        throw({:jreturn, JR.call(this, :jm_getInstance, [l_document])})
+    end)
+  end
+
+  def jm_getInstance(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_contextConfigurationData = ContextConfigurationData.jm_getInstance()
+        l_contextConfigurationNode = DomSearchHelper.jm_getNode(JR.get(l_contextConfigurationData, :NAME), JR.call(p_document, :jm_getChildNodes, []))
+        throw({:jreturn, JR.call(ContextConfigurationView.jnew(l_contextConfigurationNode), :jm_getContextConfigurationInterface, [])})
+    end)
+  end
+
+end
 
 

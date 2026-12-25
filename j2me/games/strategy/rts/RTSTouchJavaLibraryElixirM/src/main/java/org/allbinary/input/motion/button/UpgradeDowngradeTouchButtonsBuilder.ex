@@ -16,6 +16,7 @@
 defmodule UpgradeDowngradeTouchButtonsBuilder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseTouchInput
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule UpgradeDowngradeTouchButtonsBuilder do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -55,23 +56,28 @@ defmodule UpgradeDowngradeTouchButtonsBuilder do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-            JR.lset(f, :list, BasicArrayListD.jnew())
-            JR.lset(f, :touchButtonLocationHelper, TouchButtonLocationHelper.jnew())
-            JR.lset(f, :cellPositionFactory, CellPositionFactory.jm_getInstance())
-            JR.lset(f, :basicTouchButtonCellPositionFactory, BasicTouchButtonCellPositionFactory.jnew())
-            if ((JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :SECOND_FROM_TOP_LEFT) != JR.get(JR.lget(f, :cellPositionFactory), :NONE)) && (JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :SECOND_FROM_TOP_RIGHT) != JR.get(JR.lget(f, :cellPositionFactory), :NONE))) do
-                JR.lset(f, :commonButtons, CommonButtons.jm_getInstance())
-                JR.lset(f, :UP, TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :SPECIAL_BUTTON_TWO), TouchButtonUpgradeResource.jm_getInstance(), JR.get(JR.lget(f, :commonButtons), :NORMAL_BUTTON), JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :SECOND_FROM_TOP_LEFT), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, []), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getRowsRemainderHalf, [])))
-                JR.lset(f, :DOWN, TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :SPECIAL_BUTTON_ONE), TouchButtonDowngradeResource.jm_getInstance(), JR.get(JR.lget(f, :commonButtons), :NORMAL_BUTTON), JR.get(JR.lget(f, :basicTouchButtonCellPositionFactory), :SECOND_FROM_TOP_RIGHT), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getColumnsRemainderHalf, []), JR.call(JR.lget(f, :touchButtonLocationHelper), :jm_getRowsRemainderHalf, [])))
-                JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :UP)])
-                JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :DOWN)])
+            l_list = BasicArrayListD.jnew()
+            l_touchButtonLocationHelper = TouchButtonLocationHelper.jnew()
+            l_cellPositionFactory = CellPositionFactory.jm_getInstance()
+            l_basicTouchButtonCellPositionFactory = BasicTouchButtonCellPositionFactory.jnew()
+            if ((JR.get(l_basicTouchButtonCellPositionFactory, :SECOND_FROM_TOP_LEFT) != JR.get(l_cellPositionFactory, :NONE)) && (JR.get(l_basicTouchButtonCellPositionFactory, :SECOND_FROM_TOP_RIGHT) != JR.get(l_cellPositionFactory, :NONE))) do
+                l_commonButtons = CommonButtons.jm_getInstance()
+                l_UP = TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :SPECIAL_BUTTON_TWO), TouchButtonUpgradeResource.jm_getInstance(), JR.get(l_commonButtons, :NORMAL_BUTTON), JR.get(l_basicTouchButtonCellPositionFactory, :SECOND_FROM_TOP_LEFT), JR.call(l_touchButtonLocationHelper, :jm_getColumnsRemainderHalf, []), JR.call(l_touchButtonLocationHelper, :jm_getRowsRemainderHalf, []))
+                l_DOWN = TouchButton.jm_createButton(JR.get(BasicTouchInputFactory.jm_getInstance(), :SPECIAL_BUTTON_ONE), TouchButtonDowngradeResource.jm_getInstance(), JR.get(l_commonButtons, :NORMAL_BUTTON), JR.get(l_basicTouchButtonCellPositionFactory, :SECOND_FROM_TOP_RIGHT), JR.call(l_touchButtonLocationHelper, :jm_getColumnsRemainderHalf, []), JR.call(l_touchButtonLocationHelper, :jm_getRowsRemainderHalf, []))
+                JR.call(l_list, :jm_add, [l_UP])
+                JR.call(l_list, :jm_add, [l_DOWN])
             end
-            throw({:jreturn, JR.lget(f, :list)})
+            throw({:jreturn, l_list})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
             throw({:jreturn, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

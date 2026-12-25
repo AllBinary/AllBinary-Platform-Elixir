@@ -1,42 +1,98 @@
-% Generated Code Do Not Modify
-% package org.allbinary.thread
+# Generated Code Do Not Modify
+# package org.allbinary.thread
 
--module('ThreadObjectUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ThreadObjectUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ThreadObjectUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'NULL_PRIORITY_RUNNABLE'}, 'NullPriorityRunnable':new()),
-    ok.
+  def jparam_type(:jm_notifyObject), do: JObject
+  def jparam_type(:jm_waitObject), do: JObject
+  def jparam_type(:jm_processThread), do: J.Runnable
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ThreadObjectUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NULL_PRIORITY_RUNNABLE, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :NULL_PRIORITY_RUNNABLE, NullPriorityRunnable.jnew())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ThreadObjectUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ThreadObjectUtil.jstatic_instance()
+  end
 
-notifyObject(This, AnyType) ->
-        ok.
 
-% throws Exception
-waitObject(This, AnyType) ->
-        ok.
+  def jm_notifyObject(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-% throws Exception
-waitObjectFor(This, AnyType, Delay) when is_integer(Delay) ->
-        ok.
 
-processThread(This, Runnable) ->
-        (get({Runnable, '$class'})):run(Runnable).
+  def jm_waitObject(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_waitObjectFor(this, p_anyType, p_delay) when is_integer(p_delay) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_processThread(this, p_runnable) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_runnable, :jm_run, [])
+    end)
+  end
+end
+
 

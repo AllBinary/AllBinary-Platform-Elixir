@@ -1,78 +1,121 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.configuration.user.event
-% import java.util.HashMap
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventListenerInterface
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
--module('UserEmailEventsConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UserEmailEventsConfigurationInterface
+defmodule UserEmailEventsConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, emailEventHashMap}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [UserEmailEventsConfigurationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addUserEmailEventConfiguration), do: UserEmailEventConfigurationInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :emailEventHashMap, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-init(This) ->
-        put({This, emailEventHashMap}, (fun(Target_N66119) -> (get({Target_N66119, '$class'})):createHashMap(Target_N66119) end)('StdUtil':getInstance())),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'CONSTRUCTOR'}), This, " Constructor");
-            false -> ok
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_init(this)
+    end)
+  end
 
-getEventConfigurationHashMap(This) ->
-        get({This, emailEventHashMap}).
 
-addUserEmailEventConfiguration(This, UserEmailEventConfigurationInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding: ", (get({UserEmailEventConfigurationInterface, '$class'})):log(UserEmailEventConfigurationInterface)]), This, "addUserEmailEventConfiguration");
-            false -> ok
-        end,
-        (get({get({This, emailEventHashMap}), '$class'})):put(get({This, emailEventHashMap}), (get({UserEmailEventConfigurationInterface, '$class'})):getName(UserEmailEventConfigurationInterface), UserEmailEventConfigurationInterface).
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-% throws Exception
-getEventListener(This, AbeClientInformation, UserEmailEventNameData, UserInterface) ->
-        UserEmailEventConfigurationInterface = (get({get({This, emailEventHashMap}), '$class'})):get(get({This, emailEventHashMap}), (get({UserEmailEventNameData, '$class'})):toString(UserEmailEventNameData)),
-        'UserEmailEventListenerFactory':getInstance(AbeClientInformation, UserEmailEventConfigurationInterface, UserInterface).
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_init(this)
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :emailEventHashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), this, " Constructor"])
+        end
+    end)
+  end
+
+
+  def jm_getEventConfigurationHashMap(this) do
+    _ = this
+    JR.get(this, :emailEventHashMap)
+  end
+
+
+  def jm_addUserEmailEventConfiguration(this, p_userEmailEventConfigurationInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Adding: " <> JR.str(JR.call(p_userEmailEventConfigurationInterface, :jm_log, [])), this, "addUserEmailEventConfiguration"])
+        end
+        JR.call(JR.get(this, :emailEventHashMap), :jm_put, [JR.call(p_userEmailEventConfigurationInterface, :jm_getName, []), p_userEmailEventConfigurationInterface])
+    end)
+  end
+
+
+  def jm_getEventListener(this, p_abeClientInformation, p_userEmailEventNameData, p_userInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_userEmailEventConfigurationInterface = JR.call(JR.get(this, :emailEventHashMap), :jm_get, [JR.call(p_userEmailEventNameData, :jm_toString, [])])
+        throw({:jreturn, UserEmailEventListenerFactory.jm_getInstance(p_abeClientInformation, l_userEmailEventConfigurationInterface, p_userInterface)})
+    end)
+  end
+end
+
 

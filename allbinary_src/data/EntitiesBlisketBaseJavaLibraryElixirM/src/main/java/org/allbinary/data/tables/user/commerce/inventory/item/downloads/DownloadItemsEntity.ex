@@ -1,134 +1,209 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user.commerce.inventory.item.downloads
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.InventoryDbInitInfo
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.business.user.commerce.inventory.item.download.DownloadItemData
-% import org.allbinary.business.user.commerce.inventory.item.download.DownloadableItem
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.string.StringMaker
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.item.downloads
 
--module('DownloadItemsEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DownloadItemsEntityInterface
+defmodule DownloadItemsEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [DownloadItemsEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, tableName}, "downloaditems"),
-    ok.
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(:jm_delete), do: String
+  def jparam_type(:jm_update), do: J.HashMap
+  def jparam_type(:jm_getForItem), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :tableName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'InventoryDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        JR.rput(this, :tableName, "downloaditems")
+    nil
+  end
 
-insert(This, Values) ->
-        try
-            'AbSqlBean':insert(This, Values),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({'DownloadItemsEntity', 'INSERT'}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, InventoryDbInitInfo.jnew())
+        DownloadItemsEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(this, :INSERT)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({'DownloadItemsEntity', 'INSERT'}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-delete(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        try
-            'AbSqlBean':deleteWhere(This, get({'DownloadItemData', 'ID'}), Value),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, get({get({This, commonStrings}), delete}));
-                false -> ok
+
+  def jm_delete(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, DownloadItemData.jstatic_ID(), p_value])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, JR.get(JR.get(this, :commonStrings), :delete)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), delete}), E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :delete), JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-update(This, UpdatedValues) ->
-        'AbSqlBean':updateWhere(This, get({'DownloadItemData', 'ID'}), (get({UpdatedValues, '$class'})):get(UpdatedValues, get({'DownloadItemData', 'ID'})), UpdatedValues).
+  def jm_delete(this, a1), do: JR.scall(AbSqlBean, :jm_delete, [this, a1])
 
-getForItem(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-        ReturnVector = 'BasicArrayListD':new(),
-        KeysAndValues = (fun(Target_N67636) -> (get({Target_N67636, '$class'})):createHashMap(Target_N67636) end)('StdUtil':getInstance()),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({get({This, basicItemData}), 'ID'}), Id),
-        Vector = 'AbSqlBean':getRows(This, KeysAndValues),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            HashMap = (get({Vector, '$class'})):get(Vector, Index),
-            (get({ReturnVector, '$class'})):add(ReturnVector, 'DownloadableItem':new(HashMap))
-        end, lists:seq(0, Size - 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Found: ", Size]), This, "getForItem");
-            false -> ok
-        end,
-        ReturnVector.
 
-getForItem(This, Id, DownloadItemId) when (is_list(Id) orelse Id =:= undefined), (is_list(DownloadItemId) orelse DownloadItemId =:= undefined) ->
-        ReturnVector = 'BasicArrayListD':new(),
-        KeysAndValues = (fun(Target_N68340) -> (get({Target_N68340, '$class'})):createHashMap(Target_N68340) end)('StdUtil':getInstance()),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({get({This, basicItemData}), 'ID'}), Id),
-        (get({KeysAndValues, '$class'})):put(KeysAndValues, get({'DownloadItemData', 'ID'}), DownloadItemId),
-        Vector = 'AbSqlBean':getRows(This, KeysAndValues),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            HashMap = (get({Vector, '$class'})):get(Vector, Index),
-            (get({ReturnVector, '$class'})):add(ReturnVector, 'DownloadableItem':new(HashMap))
-        end, lists:seq(0, Size - 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Found: ", Size]), This, "getForItem");
-            false -> ok
-        end,
-        ReturnVector.
+  def jm_update(this, p_updatedValues) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_updateWhere, [this, DownloadItemData.jstatic_ID(), JR.call(p_updatedValues, :jm_get, [DownloadItemData.jstatic_ID()]), p_updatedValues])
+    end)
+  end
 
-createTableStatement(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N69100) -> (get({Target_N69100, '$class'})):append(Target_N69100, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N69107) -> (get({Target_N69107, '$class'})):append(Target_N69107, get({'DownloadItemData', 'LICENSE_FILE'})) end)((fun(Target_N69114) -> (get({Target_N69114, '$class'})):append(Target_N69114, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N69121) -> (get({Target_N69121, '$class'})):append(Target_N69121, get({'DownloadItemData', 'PLATFORM'})) end)((fun(Target_N69128) -> (get({Target_N69128, '$class'})):append(Target_N69128, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N69135) -> (get({Target_N69135, '$class'})):append(Target_N69135, get({'DownloadItemData', 'SYSTEM'})) end)((fun(Target_N69142) -> (get({Target_N69142, '$class'})):append(Target_N69142, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})) end)((fun(Target_N69149) -> (get({Target_N69149, '$class'})):append(Target_N69149, get({'DownloadItemData', 'CHANGES'})) end)((fun(Target_N69156) -> (get({Target_N69156, '$class'})):append(Target_N69156, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N69163) -> (get({Target_N69163, '$class'})):append(Target_N69163, get({'DownloadItemData', 'VERSION'})) end)((fun(Target_N69170) -> (get({Target_N69170, '$class'})):append(Target_N69170, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N69177) -> (get({Target_N69177, '$class'})):append(Target_N69177, get({'DownloadItemData', 'SPECIAL_NAME'})) end)((fun(Target_N69184) -> (get({Target_N69184, '$class'})):append(Target_N69184, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N69191) -> (get({Target_N69191, '$class'})):append(Target_N69191, get({'EntryData':getInstance(), 'ENABLE'})) end)((fun(Target_N69198) -> (get({Target_N69198, '$class'})):append(Target_N69198, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69205) -> (get({Target_N69205, '$class'})):append(Target_N69205, get({get({This, basicItemData}), 'ID'})) end)((fun(Target_N69212) -> (get({Target_N69212, '$class'})):append(Target_N69212, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69219) -> (get({Target_N69219, '$class'})):append(Target_N69219, get({'DownloadItemData', 'ID'})) end)((fun(Target_N69226) -> (get({Target_N69226, '$class'})):append(Target_N69226, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N69233) -> (get({Target_N69233, '$class'})):append(Target_N69233, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'})))))))))))))))))))))),
-        (fun(Target_N69712) -> (get({Target_N69712, '$class'})):append(Target_N69712, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N69719) -> (get({Target_N69719, '$class'})):append(Target_N69719, get({'DownloadItemData', 'ID'})) end)((fun(Target_N69726) -> (get({Target_N69726, '$class'})):append(Target_N69726, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N69733) -> (get({Target_N69733, '$class'})):append(Target_N69733, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69740) -> (get({Target_N69740, '$class'})):append(Target_N69740, get({'EntryData':getInstance(), 'LASTMODIFIED'})) end)((fun(Target_N69747) -> (get({Target_N69747, '$class'})):append(Target_N69747, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69754) -> (get({Target_N69754, '$class'})):append(Target_N69754, get({'EntryData':getInstance(), 'TIMECREATED'})) end)((fun(Target_N69761) -> (get({Target_N69761, '$class'})):append(Target_N69761, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69768) -> (get({Target_N69768, '$class'})):append(Target_N69768, get({'DownloadItemData', 'RETRIES'})) end)((fun(Target_N69775) -> (get({Target_N69775, '$class'})):append(Target_N69775, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69782) -> (get({Target_N69782, '$class'})):append(Target_N69782, get({'DownloadItemData', 'VALID_TIME'})) end)((fun(Target_N69789) -> (get({Target_N69789, '$class'})):append(Target_N69789, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N69796) -> (get({Target_N69796, '$class'})):append(Target_N69796, get({'DownloadItemData', 'SIZE'})) end)((fun(Target_N69803) -> (get({Target_N69803, '$class'})):append(Target_N69803, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({'DownloadItemData', 'FILE'})))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
+  def jm_getForItem(this, p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_returnVector = BasicArrayListD.jnew()
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_keysAndValues, :jm_put, [JR.get(JR.get(this, :basicItemData), :ID), p_id])
+        l_vector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n74699 = fn jloop_n74699, l_index ->
+          if (l_index < l_size) do
+            l_hashMap = JR.call(l_vector, :jm_get, [l_index])
+            JR.call(l_returnVector, :jm_add, [DownloadableItem.jnew(l_hashMap)])
+            jloop_n74699.(jloop_n74699, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74699.(jloop_n74699, 0))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Found: " <> JR.str(l_size), this, "getForItem"])
+        end
+        throw({:jreturn, l_returnVector})
+    end)
+  end
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_getForItem(this, a1), do: JR.scall(AbSqlBean, :jm_getForItem, [this, a1])
+
+
+  def jm_getForItem(this, p_id, p_downloadItemId) when (is_binary(p_id) or is_nil(p_id)) and (is_binary(p_downloadItemId) or is_nil(p_downloadItemId)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_returnVector = BasicArrayListD.jnew()
+        l_keysAndValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_keysAndValues, :jm_put, [JR.get(JR.get(this, :basicItemData), :ID), p_id])
+        JR.call(l_keysAndValues, :jm_put, [DownloadItemData.jstatic_ID(), p_downloadItemId])
+        l_vector = JR.scall(AbSqlBean, :jm_getRows, [this, l_keysAndValues])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n75338 = fn jloop_n75338, l_index ->
+          if (l_index < l_size) do
+            l_hashMap = JR.call(l_vector, :jm_get, [l_index])
+            JR.call(l_returnVector, :jm_add, [DownloadableItem.jnew(l_hashMap)])
+            jloop_n75338.(jloop_n75338, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n75338.(jloop_n75338, 0))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Found: " <> JR.str(l_size), this, "getForItem"])
+        end
+        throw({:jreturn, l_returnVector})
+    end)
+  end
+
+  def jm_getForItem(this, a1, a2), do: JR.scall(AbSqlBean, :jm_getForItem, [this, a1, a2])
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.get(this, :tableName)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)]), :jm_append, [DownloadItemData.jstatic_ID()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :basicItemData), :ID)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :ENABLE)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_SPECIAL_NAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_VERSION()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_CHANGES()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_SYSTEM()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_PLATFORM()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_LICENSE_FILE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [DownloadItemData.jstatic_FILE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_SIZE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_VALID_TIME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [DownloadItemData.jstatic_RETRIES()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [DownloadItemData.jstatic_ID()]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+end
+
 

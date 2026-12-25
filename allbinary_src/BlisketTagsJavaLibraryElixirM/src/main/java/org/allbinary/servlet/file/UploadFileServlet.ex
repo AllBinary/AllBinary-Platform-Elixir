@@ -1,174 +1,185 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.servlet.file
-% import java.io.IOException
-% import java.io.InputStream
-% import java.util.HashMap
-% import javax.servlet.ServletException
-% import javax.servlet.http.HttpServlet
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.http.HttpServletResponse
-% import admin.taghelpers.AuthenticationHelper
-% import admin.taghelpers.AuthenticationHelperFactory
-% import admin.taghelpers.AuthenticationHelperUtil
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.file.upload.FileUploadData
-% import org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil
-% import org.allbinary.logic.communication.http.request.HttpRequestUtil
-% import org.allbinary.logic.communication.http.request.MultipartRequestParams
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.AbFileOutputStream
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.servlet.BlisketServletUtil
-% import org.allbinary.string.CommonStrings
-% import org.apache.commons.fileupload.FileItem
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.servlet.file
 
--module('UploadFileServlet').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule UploadFileServlet do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpServlet', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpServlet
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, requestHashMap}, undefined),
-    put({This, fileName}, undefined),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'HttpServlet':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_saveFile), do: String
+  def jparam_type(_), do: nil
 
 
-% throws ServletException, IOException
-processRequest(This, Request, Response) ->
-        try
-        put({local, isError}, false),
-        InputStream = undefined,
-        try
-            (fun(Target_N66638) -> (get({Target_N66638, '$class'})):init(Target_N66638, Request) end)('BlisketServletUtil':getInstance()),
-            put({This, requestHashMap}, (fun(Target_N66696) -> (get({Target_N66696, '$class'})):toHashMap(Target_N66696) end)('MultipartRequestParams':new(Request))),
-            FilePath = (get({get({This, requestHashMap}), '$class'})):get(get({This, requestHashMap}), get({'FileUploadData':getInstance(), 'UPLOAD_TO_FILE_PATH'})),
-            case (FilePath =:= undefined) of
-                true ->
-                put({local, isError}, true),
-                (get({Response, '$class'})):sendError(Response, get({'HttpServletResponse', 'SC_NOT_FOUND'})),
-                throw({'$return', ok});
-                false -> ok
-            end,
-            HashMap = (fun(Target_N66915) -> (get({Target_N66915, '$class'})):createHashMap(Target_N66915) end)('StdUtil':getInstance()),
-            AuthenticationHelper = (fun(Target_N66973) -> (get({Target_N66973, '$class'})):getInstance(Target_N66973, HashMap, Request) end)('AuthenticationHelperFactory':new()),
-            case (get({AuthenticationHelper, '$class'})):isAuthenticated(AuthenticationHelper) of
-                true ->
-                case (fun(Target_N67139) -> (get({Target_N67139, '$class'})):isAuthorized(Target_N67139, AuthenticationHelper, FilePath) end)('AuthenticationHelperUtil':getInstance()) of
-                    true ->
-                    (get({This, '$class'})):saveFile(This, FilePath),
-                    (get({Response, '$class'})):setContentType(Response, "text/plain"),
-                    (fun(Target_N67318) -> (get({Target_N67318, '$class'})):write(Target_N67318, (get({"OK!", '$class'})):getBytes("OK!")) end)((get({Response, '$class'})):getOutputStream(Response));
-                    false ->
-                    put({local, isError}, true),
-                    (get({Response, '$class'})):sendError(Response, get({'HttpServletResponse', 'SC_UNAUTHORIZED'}), "You are not Authorized")
-                end;
-                false ->
-                put({local, isError}, true),
-                (get({Response, '$class'})):sendError(Response, get({'HttpServletResponse', 'SC_UNAUTHORIZED'}), "Please Login")
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :requestHashMap, nil)
+    JR.put(this, :fileName, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
+
+  def jinit(this) do
+    HttpServlet.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_processRequest(this, p_request, p_response) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :isError, false)
+        l_inputStream = nil
+        try do
+            JR.call(BlisketServletUtil.jm_getInstance(), :jm_init, [p_request])
+            JR.rput(this, :requestHashMap, JR.call(MultipartRequestParams.jnew(p_request), :jm_toHashMap, []))
+            l_filePath = JR.call(JR.get(this, :requestHashMap), :jm_get, [JR.get(FileUploadData.jm_getInstance(), :UPLOAD_TO_FILE_PATH)])
+            if (l_filePath == nil) do
+                JR.lset(f, :isError, true)
+                JR.call(p_response, :jm_sendError, [HttpServletResponse.jstatic_SC_NOT_FOUND()])
+                throw({:jreturn, nil})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "processRequest()", E);
-                false -> ok
-            end,
-            put({local, isError}, true),
-            (get({Response, '$class'})):sendError(Response, get({'HttpServletResponse', 'SC_NOT_FOUND'}))
+            l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            l_authenticationHelper = JR.call(AuthenticationHelperFactory.jnew(), :jm_getInstance, [l_hashMap, p_request])
+            if JR.call(l_authenticationHelper, :jm_isAuthenticated, []) do
+                if JR.call(AuthenticationHelperUtil.jm_getInstance(), :jm_isAuthorized, [l_authenticationHelper, l_filePath]) do
+                    __MODULE__.jm_saveFile(this, l_filePath)
+                    JR.call(p_response, :jm_setContentType, ["text/plain"])
+                    JR.call(JR.call(p_response, :jm_getOutputStream, []), :jm_write, [JR.call("OK!", :jm_getBytes, [])])
+                else
+                    JR.lset(f, :isError, true)
+                    JR.call(p_response, :jm_sendError, [HttpServletResponse.jstatic_SC_UNAUTHORIZED(), "You are not Authorized"])
+                end
+            else
+                JR.lset(f, :isError, true)
+                JR.call(p_response, :jm_sendError, [HttpServletResponse.jstatic_SC_UNAUTHORIZED(), "Please Login"])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "processRequest()", JR.lget(f, :e)])
+            end
+            JR.lset(f, :isError, true)
+            JR.call(p_response, :jm_sendError, [HttpServletResponse.jstatic_SC_NOT_FOUND()])
+                    true -> throw({:jexception, jexception})
+                end
         after
-            case (not get({local, isError})) of
-                true ->
-                (fun(Target_N66534) -> (get({Target_N66534, '$class'})):close(Target_N66534, (get({Response, '$class'})):getOutputStream(Response)) end)('StreamUtil':getInstance());
-                false -> ok
-            end,
-            case (not (fun(Target_N66588) -> (get({Target_N66588, '$class'})):close(Target_N66588, InputStream) end)('StreamUtil':getInstance())) of
-                true ->
-                ok;
-                false -> ok
+            if !JR.lget(f, :isError) do
+                JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.call(p_response, :jm_getOutputStream, [])])
+            end
+            if !JR.call(StreamUtil.jm_getInstance(), :jm_close, [l_inputStream]) do
+                nil
             end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-saveFile(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({local, filePath}, FilePath),
-        put({local, fileOutputStream}, undefined),
-        try
-            FileItem = (get({get({This, requestHashMap}), '$class'})):get(get({This, requestHashMap}), get({'FileUploadData':getInstance(), 'FILE_DATA'})),
-            case ((FileItem =/= undefined) andalso ((get({FileItem, '$class'})):getSize(FileItem) > 1)) of
-                true ->
-                put({This, fileName}, (fun(Target_N68026) -> (get({Target_N68026, '$class'})):generateFileName(Target_N68026, (get({FileItem, '$class'})):getName(FileItem)) end)('HttpRequestUtil':getInstance())),
-                case (lists:suffix("/", get({local, filePath})) orelse lists:suffix("\\", get({local, filePath}))) of
-                    true ->
-                    put({local, filePath}, lists:concat([get({local, filePath}), get({This, fileName})]));
-                    false -> ok
-                end,
-                File = 'AbFile':createAbFile(lists:concat([(get({get({'UploadFileServlet', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'UploadFileServlet', 'URLGLOBALS'})), get({local, filePath})])),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Uploaded File: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({This, fileName})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " New File: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getPath(File)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "saveFile()");
-                    false -> ok
-                end,
-                'HttpFileUploadUtil':log(FileItem),
-                ByteArray = (get({FileItem, '$class'})):get(FileItem),
-                case (get({File, '$class'})):isFile(File) of
-                    true ->
-                    (get({File, '$class'})):delete(File),
-                    (get({File, '$class'})):createNewFile(File);
-                    false -> ok
-                end,
-                put({local, fileOutputStream}, 'AbFileOutputStream':createFromAbFile(File)),
-                (get({get({local, fileOutputStream}), '$class'})):write(get({local, fileOutputStream}), ByteArray);
-                false -> ok
+
+  def jm_saveFile(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :filePath, p_filePath)
+        JR.lset(f, :fileOutputStream, nil)
+        try do
+            l_fileItem = JR.call(JR.get(this, :requestHashMap), :jm_get, [JR.get(FileUploadData.jm_getInstance(), :FILE_DATA)])
+            if ((l_fileItem != nil) && (JR.call(l_fileItem, :jm_getSize, []) > 1)) do
+                JR.rput(this, :fileName, JR.call(HttpRequestUtil.jm_getInstance(), :jm_generateFileName, [JR.call(l_fileItem, :jm_getName, [])]))
+                if (String.ends_with?(JR.lget(f, :filePath), "/") || String.ends_with?(JR.lget(f, :filePath), "\\")) do
+                    JR.lset(f, :filePath, JR.str(JR.lget(f, :filePath)) <> JR.str(JR.get(this, :fileName)))
+                end
+                l_file = AbFile.jm_createAbFile(JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.lget(f, :filePath)))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    l_stringBuffer = StringMaker.jnew()
+                    JR.call(l_stringBuffer, :jm_append, ["Uploaded File: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.get(this, :fileName)])
+                    JR.call(l_stringBuffer, :jm_append, [" New File: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(l_file, :jm_getPath, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "saveFile()"])
+                end
+                HttpFileUploadUtil.jm_log(l_fileItem)
+                l_byteArray = JR.call(l_fileItem, :jm_get, [])
+                if JR.call(l_file, :jm_isFile, []) do
+                    JR.call(l_file, :jm_delete, [])
+                    JR.call(l_file, :jm_createNewFile, [])
+                end
+                JR.lset(f, :fileOutputStream, AbFileOutputStream.jm_createFromAbFile(l_file))
+                JR.call(JR.lget(f, :fileOutputStream), :jm_write, [l_byteArray])
             end
         after
-            case (get({local, fileOutputStream}) =/= undefined) of
-                true ->
-                (get({get({local, fileOutputStream}), '$class'})):close(get({local, fileOutputStream}));
-                false -> ok
+            if (JR.lget(f, :fileOutputStream) != nil) do
+                JR.call(JR.lget(f, :fileOutputStream), :jm_close, [])
             end
-        end.
+        end
+    end)
+  end
 
-% throws ServletException, IOException
-doGet(This, Request, Response) ->
-        (get({This, '$class'})):processRequest(This, Request, Response).
+  def jm_saveFile(this, a1), do: JR.scall(HttpServlet, :jm_saveFile, [this, a1])
 
-% throws ServletException, IOException
-doPost(This, Request, Response) ->
-        (get({This, '$class'})):processRequest(This, Request, Response).
 
-getServletInfo(This) ->
-        "Upload Cloud Files".
+  def jm_doGet(this, p_request, p_response) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_processRequest, [p_request, p_response])
+    end)
+  end
+
+
+  def jm_doPost(this, p_request, p_response) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_processRequest, [p_request, p_response])
+    end)
+  end
+
+
+  def jm_getServletInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "Upload Cloud Files"})
+    end)
+  end
+end
+
 

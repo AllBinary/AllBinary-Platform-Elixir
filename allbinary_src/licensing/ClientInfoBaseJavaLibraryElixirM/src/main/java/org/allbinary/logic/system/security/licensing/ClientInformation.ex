@@ -17,6 +17,7 @@
 defmodule ClientInformation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AbeClientInformationInterface]
   def jstatic_method?(_, _), do: false
@@ -47,15 +48,15 @@ defmodule ClientInformation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :operatingSystemInterface, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :operatingSystemInterface, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
         
         
         
         
         JR.put(this, :hardSale, true)
-        JR.put(this, :licenseId, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :licenseServers, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
+        JR.rput(this, :licenseId, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :licenseServers, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
     nil
   end
 
@@ -72,10 +73,10 @@ defmodule ClientInformation do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, p_name)
-        JR.put(this, :version, p_version)
-        JR.put(this, :specialName, p_specialName)
-        JR.put(this, :shortName, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_shortName]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [p_version]), :jm_toString, []))
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :version, p_version)
+        JR.rput(this, :specialName, p_specialName)
+        JR.rput(this, :shortName, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_shortName]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_append, [p_version]), :jm_toString, []))
         JR.call(this, :jm_init, [])
     end)
   end
@@ -183,23 +184,23 @@ defmodule ClientInformation do
         if (l_size > l_currentSize) do
             throw({:jreturn, true})
         end
-        (jloop_n68419 = fn jloop_n68419, l_index ->
+        (jloop_n90085 = fn jloop_n90085, l_index ->
           if (l_index >= 0) do
             l_newServerName = JR.aget(JR.get(p_list, :objectArray), l_index)
-            (jloop_n68501 = fn jloop_n68501, l_index2 ->
+            (jloop_n90167 = fn jloop_n90167, l_index2 ->
               if (l_index2 >= 0) do
                 l_nextOldServerName = JR.aget(JR.get(JR.get(this, :licenseServers), :objectArray), l_index)
                 if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [l_newServerName, l_nextOldServerName]) != 0) do
                     throw({:jreturn, true})
                 end
-                jloop_n68501.(jloop_n68501, JR.int32(l_index2 - 1))
+                jloop_n90167.(jloop_n90167, JR.int32(l_index2 - 1))
               end
             end
-            jloop_n68501.(jloop_n68501, l_currentSize))
-            jloop_n68419.(jloop_n68419, JR.int32(l_index - 1))
+            jloop_n90167.(jloop_n90167, l_currentSize))
+            jloop_n90085.(jloop_n90085, JR.int32(l_index - 1))
           end
         end
-        jloop_n68419.(jloop_n68419, l_size))
+        jloop_n90085.(jloop_n90085, l_size))
         throw({:jreturn, false})
     end)
   end
@@ -224,7 +225,7 @@ defmodule ClientInformation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :operatingSystemInterface, p_operatingSystemInterface)
+        JR.rput(this, :operatingSystemInterface, p_operatingSystemInterface)
     end)
   end
 
@@ -233,7 +234,7 @@ defmodule ClientInformation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :licenseId, p_licenseId)
+        JR.rput(this, :licenseId, p_licenseId)
     end)
   end
 
@@ -242,7 +243,7 @@ defmodule ClientInformation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :licenseServers, p_licenseServers)
+        JR.rput(this, :licenseServers, p_licenseServers)
     end)
   end
 

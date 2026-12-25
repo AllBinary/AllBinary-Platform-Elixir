@@ -4,6 +4,7 @@
 defmodule GameAdStateFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameAdStateFactoryInterface]
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -12,8 +13,18 @@ defmodule GameAdStateFactory do
   def jparam_type(:jm_getInstanceForApp), do: SoftwareInformation
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdStateFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GameAdStateFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -26,8 +37,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdSta
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gameAdStateArray, JR.afrom([GameAdState.jnew(AppNameLicensingAdConfiguration.jnew())]))
-        JR.put(this, :gameAdState, JR.aget(JR.get(this, :gameAdStateArray), 0))
+        JR.rput(this, :gameAdStateArray, JR.afrom([GameAdState.jnew(AppNameLicensingAdConfiguration.jnew())]))
+        JR.rput(this, :gameAdState, JR.aget(JR.get(this, :gameAdStateArray), 0))
     nil
   end
 
@@ -44,6 +55,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdSta
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     GameAdStateFactory.jstatic_instance()
   end
 
@@ -58,7 +70,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameAdSta
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :gameAdState, JR.aget(JR.get(this, :gameAdStateArray), 0))
+        JR.rput(this, :gameAdState, JR.aget(JR.get(this, :gameAdStateArray), 0))
         throw({:jreturn, JR.aget(JR.get(this, :gameAdStateArray), 0)})
     end)
   end

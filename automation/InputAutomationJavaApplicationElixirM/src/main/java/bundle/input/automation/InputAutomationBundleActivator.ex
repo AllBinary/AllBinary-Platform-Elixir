@@ -1,89 +1,127 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package bundle.input.automation
-% import org.osgi.framework.BundleActivator
-% import org.osgi.framework.BundleContext
-% import bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener
-% import bundle.input.automation.robot.InputAutomationRobotChangeListener
-% import org.allbinary.input.automation.InputAutomationJFrame
-% import org.allbinary.input.automation.module.osgi.InputAutomationModuleServiceConsumer
-% import org.allbinary.input.automation.module.osgi.InputAutomationNewBundleRunnable
-% import org.allbinary.input.automation.osgi.InputAutomationServiceFactory
-% import org.allbinary.input.automation.robot.osgi.InputAutomationRobotServiceConsumer
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.osgi.OSGIActivatorUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package bundle.input.automation
 
--module('InputAutomationBundleActivator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements BundleActivator
-% implements InputAutomationBundleActivatorListenerInterface
+defmodule InputAutomationBundleActivator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, moduleManagementThread}, undefined),
-    put({?MODULE, bundleContext}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BundleActivator, InputAutomationBundleActivatorListenerInterface]
+  def jstatic_method?(:jm_getBundleContext, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(:jm_start), do: BundleContext
+  def jparam_type(:jm_stop), do: BundleContext
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_moduleManagementThread(), do: JR.static_get(__MODULE__, :moduleManagementThread, fn -> nil end)
+  def jstatic_set_moduleManagementThread(value), do: JR.static_put(__MODULE__, :moduleManagementThread, value)
+def jstatic_bundleContext(), do: JR.static_get(__MODULE__, :bundleContext, fn -> nil end)
+  def jstatic_set_bundleContext(value), do: JR.static_put(__MODULE__, :bundleContext, value)
 
-'$init'(This) ->
-    init_fields(This).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getBundleContext() ->
-        get({'InputAutomationBundleActivator', bundleContext}).
+  def jm_getBundleContext() do
+    InputAutomationBundleActivator.jstatic_bundleContext()
+  end
 
-% throws Exception
-start(This, BundleContext) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START'})),
-            put({?MODULE, bundleContext}, BundleContext),
-            put({'InputAutomationBundleActivator', moduleManagementThread}, 'Thread':new('InputAutomationNewBundleRunnable':new(This))),
-            (get({get({'InputAutomationBundleActivator', moduleManagementThread}), '$class'})):start(get({'InputAutomationBundleActivator', moduleManagementThread})),
-            'InputAutomationJFrame':create(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'START'}), E),
-            erlang:error(E)
-        end.
 
-% throws Exception
-registerAsService(This) ->
-        'OSGIActivatorUtil':registerAsService((get({This, '$class'})):getBundleContext(This), 'InputAutomationServiceFactory':getInstance(), (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')),
-        'OSGIActivatorUtil':registerAsService((get({This, '$class'})):getBundleContext(This), 'InputAutomationServiceFactory':getInstance(), (get({'InputAutomationRobotChangeListener', '$class'})):getName('InputAutomationRobotChangeListener')).
+  def jm_start(this, p_bundleContext) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :START)])
+            (this; InputAutomationBundleActivator.jstatic_set_bundleContext(p_bundleContext))
+            InputAutomationBundleActivator.jstatic_set_moduleManagementThread(J.Thread.jnew(InputAutomationNewBundleRunnable.jnew(this)))
+            JR.call(InputAutomationBundleActivator.jstatic_moduleManagementThread(), :jm_start, [])
+            InputAutomationJFrame.jm_create(this)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :START), JR.lget(f, :e)])
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-useServices(This) ->
-        (fun(Target_N66798) -> (get({Target_N66798, '$class'})):process(Target_N66798) end)('InputAutomationRobotServiceConsumer':new((get({This, '$class'})):getBundleContext(This))),
-        (fun(Target_N66836) -> (get({Target_N66836, '$class'})):process(Target_N66836) end)('InputAutomationModuleServiceConsumer':new((get({This, '$class'})):getBundleContext(This))).
 
-% throws Exception
-stop(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "stop"),
-        case ('InputAutomationJFrame':getInstance() =/= undefined) of
-            true ->
-            'InputAutomationJFrame':destroy();
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Nothing to stop", This, "stop")
-        end.
+  def jm_registerAsService(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        OSGIActivatorUtil.jm_registerAsService(JR.call(this, :jm_getBundleContext, []), InputAutomationServiceFactory.jm_getInstance(), JR.call("InputAutomationConfigurationModuleChangeListener", :jm_getName, []))
+        OSGIActivatorUtil.jm_registerAsService(JR.call(this, :jm_getBundleContext, []), InputAutomationServiceFactory.jm_getInstance(), JR.call("InputAutomationRobotChangeListener", :jm_getName, []))
+    end)
+  end
+
+
+  def jm_useServices(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(InputAutomationRobotServiceConsumer.jnew(JR.call(this, :jm_getBundleContext, [])), :jm_process, [])
+        JR.call(InputAutomationModuleServiceConsumer.jnew(JR.call(this, :jm_getBundleContext, [])), :jm_process, [])
+    end)
+  end
+
+
+  def jm_stop(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "stop"])
+        if (InputAutomationJFrame.jm_getInstance() != nil) do
+            InputAutomationJFrame.jm_destroy()
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Nothing to stop", this, "stop"])
+        end
+    end)
+  end
+end
+
 

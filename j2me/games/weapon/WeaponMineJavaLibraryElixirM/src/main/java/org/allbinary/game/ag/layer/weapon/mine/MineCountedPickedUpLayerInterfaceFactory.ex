@@ -16,6 +16,7 @@
 defmodule MineCountedPickedUpLayerInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CountedPickedUpLayerInterfaceFactory
   def jstatic_method?(:jm_init, 0), do: true
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -23,8 +24,18 @@ defmodule MineCountedPickedUpLayerInterfaceFactory do
 
   def jparam_type(_), do: nil
 
-def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, fn -> CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY() end)
+def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, fn -> nil end)
   def jstatic_set_pickedUpLayerInterfaceFactoryInterface(value), do: JR.static_put(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :pickedUpLayerInterfaceFactoryInterface, fn -> jstatic_set_pickedUpLayerInterfaceFactoryInterface(CountedPickedUpLayerInterfaceFactory.jstatic_NULL_COUNTED_PICKUP_LAYER_FACTORY()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,15 +49,16 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :weaponLayerCircularStaticPool, MineLayerCircularStaticPool.jm_getInstance())
-        JR.put(this, :weaponProperties, WeaponProperties.jnew(-1, -1, 0, 8000, JR.int16(10)))
-        JR.put(this, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
+        JR.rput(this, :weaponLayerCircularStaticPool, MineLayerCircularStaticPool.jm_getInstance())
+        JR.rput(this, :weaponProperties, WeaponProperties.jnew(-1, -1, 0, 8000, JR.int16(10)))
+        JR.rput(this, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
     nil
   end
 
 
   def jm_init() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         MineCountedPickedUpLayerInterfaceFactory.jstatic_set_pickedUpLayerInterfaceFactoryInterface(MineCountedPickedUpLayerInterfaceFactory.jnew())
     end)
@@ -70,6 +82,7 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     MineCountedPickedUpLayerInterfaceFactory.jstatic_pickedUpLayerInterfaceFactoryInterface()
   end
 
@@ -87,7 +100,7 @@ def jstatic_pickedUpLayerInterfaceFactoryInterface(), do: JR.static_get(__MODULE
         l_sourceLayerInterface = JR.call(p_hashtable, :jm_get, [JR.call(JR.get(this, :smallIntegerSingletonFactory), :jm_getAt, [0])])
         l_angle = JR.call(p_hashtable, :jm_get, [JR.call(JR.get(this, :smallIntegerSingletonFactory), :jm_getAt, [1])])
         l_scoreableInterface = l_sourceLayerInterface
-        throw({:jreturn, JR.call(JR.get(this, :weaponLayerCircularStaticPool), :jm_getInstanceWeaponLayer, [l_sourceLayerInterface, p_x, p_y, p_z, JR.int32(JR.call(l_angle, :jm_intValue, [])), 0, JR.get(this, :weaponProperties), l_scoreableInterface])})
+        throw({:jreturn, JR.call(JR.get(this, :weaponLayerCircularStaticPool), :jm_getInstanceWeaponLayer, [l_sourceLayerInterface, p_x, p_y, p_z, JR.call(l_angle, :jm_intValue, []), 0, JR.get(this, :weaponProperties), l_scoreableInterface])})
     end)
   end
 

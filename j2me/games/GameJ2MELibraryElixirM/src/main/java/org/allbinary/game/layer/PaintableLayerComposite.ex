@@ -16,6 +16,7 @@
 defmodule PaintableLayerComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule PaintableLayerComposite do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :paintableArray, p_paintableArray)
+        JR.rput(this, :paintableArray, p_paintableArray)
     end)
   end
 
@@ -62,7 +63,7 @@ defmodule PaintableLayerComposite do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :paintableArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :paintableArray), JR.lget(f, :index)), :jm_paint, [p_graphics])
         end)
     end)
@@ -76,7 +77,7 @@ defmodule PaintableLayerComposite do
       _ = f
         JR.lset(f, :paintableInterface, nil)
         JR.lset(f, :index, JR.alength(JR.get(this, :paintableArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :paintableInterface, JR.aget(JR.get(this, :paintableArray), JR.lget(f, :index)))
             JR.call(JR.lget(f, :paintableInterface), :jm_paintThreed, [p_graphics])
         end)

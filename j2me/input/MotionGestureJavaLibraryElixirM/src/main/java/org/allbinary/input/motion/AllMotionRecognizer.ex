@@ -16,6 +16,7 @@
 defmodule AllMotionRecognizer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MotionRecognizer
   def jstatic_method?(_, _), do: false
 
@@ -23,8 +24,18 @@ defmodule AllMotionRecognizer do
 
 def jstatic_index(), do: JR.static_get(__MODULE__, :index, fn -> 0 end)
   def jstatic_set_index(value), do: JR.static_put(__MODULE__, :index, value)
-def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPool, fn -> GPointCircularPool.jnew(40) end)
+def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPool, fn -> nil end)
   def jstatic_set_pointCircularPool(value), do: JR.static_put(__MODULE__, :pointCircularPool, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :pointCircularPool, fn -> jstatic_set_pointCircularPool(GPointCircularPool.jnew(40)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -42,7 +53,7 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         JR.put(this, :touchButtonProcessing, false)
         
@@ -65,9 +76,9 @@ def jstatic_pointCircularPool(), do: JR.static_get(__MODULE__, :pointCircularPoo
       _ = f
       MotionRecognizer.jinit(this)
       jinitfields(this)
-        JR.put(this, :id, JR.postinc(AllMotionRecognizer, :index, 1))
-        JR.put(this, :motionGestureRecognizer, MotionGestureRecognizer.jnew(JR.get(this, :id)))
-        JR.put(this, :touchButtonRecognizer, TouchButtonRecognizer.jnew())
+        JR.put(this, :id, JR.postinc(AllMotionRecognizer, :index, 1, :int32))
+        JR.rput(this, :motionGestureRecognizer, MotionGestureRecognizer.jnew(JR.get(this, :id)))
+        JR.rput(this, :touchButtonRecognizer, TouchButtonRecognizer.jnew())
     end)
   end
 

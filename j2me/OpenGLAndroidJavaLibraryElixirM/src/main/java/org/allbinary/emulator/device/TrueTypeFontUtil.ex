@@ -1,245 +1,258 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-% 
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-% 
-% Created By: Travis Berthelot 
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.emulator.device
-% import java.io.File
-% import java.io.FileOutputStream
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import android.graphics.Bitmap
-% import android.graphics.Canvas
-% import android.graphics.Paint
-% import android.graphics.Rect
-% import android.graphics.Typeface
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.graphics.color.BasicColor
-% import org.allbinary.graphics.displayable.CanvasStrings
-% import org.allbinary.image.PreResourceImageUtil
-% import org.allbinary.image.opengles.OpenGLESImage
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.string.CommonStrings
-% import org.microemu.android.device.AndroidImageInterface
-% import org.microemu.android.device.AndroidImmutableImage
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+# 
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+# 
+# Created By: Travis Berthelot 
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.emulator.device
 
--module('TrueTypeFontUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#TTF
+defmodule TrueTypeFontUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TrueTypeFontUtilBase', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TrueTypeFontUtilBase
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, instance}, 'TrueTypeFontUtil':new()),
-    ok.
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, preResourceImageUtil}, 'PreResourceImageUtil':getInstance()),
-    put({This, realFontSize}, 18),
-    put({This, fontImage}, get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})),
-    ok.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TrueTypeFontUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :preResourceImageUtil, nil)
+    JR.put(this, :realFontSize, 0)
+    JR.put(this, :fontImage, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :preResourceImageUtil, PreResourceImageUtil.jm_getInstance())
+        JR.put(this, :realFontSize, 18)
+        JR.rput(this, :fontImage, OpenGLESImage.jstatic_NULL_OPENGL_IMAGE())
+    nil
+  end
 
 
-getInstance() ->
-        get({'TrueTypeFontUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    TrueTypeFontUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-        'TrueTypeFontUtilBase':'$init'(This, 1),
-        init_fields(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-saveFontAtlasAsFile(This) ->
-        try
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            File = (fun(Target_N66495) -> (get({Target_N66495, '$class'})):getFilesDir(Target_N66495) end)((fun(Target_N66502) -> (get({Target_N66502, '$class'})):getContext(Target_N66502) end)('ResourceUtil':getInstance())),
-            Path = ((get({File, '$class'})):getAbsolutePath(File) + get({'CanvasStrings':getInstance(), 'FONT_ATLAS'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Path, This, get({get({local, commonStrings}), 'CONSTRUCTOR'})),
-            Fos = 'FileOutputStream':new(Path),
-            Bitmap = (fun(Target_N66750) -> (get({Target_N66750, '$class'})):getBitmap(Target_N66750) end)(((get({get({get({This, fontImage}), openGLBitmap}), '$class'})):getImage(get({get({This, fontImage}), openGLBitmap})))),
-            (get({Bitmap, '$class'})):compress(Bitmap, get({get({'Bitmap', 'CompressFormat'}), 'PNG'}), 100, Fos)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            put({local, commonStrings}, 'CommonStrings':getInstance()),
-            'PreLogUtil':putOE(get({get({local, commonStrings}), 'EXCEPTION'}), This, get({get({local, commonStrings}), 'EXCEPTION'}), E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TrueTypeFontUtilBase.jinit(this, 1)
+        TrueTypeFontUtil.jinitfields(this)
+    end)
+  end
 
-getFontBitmapGL(This, Gl, Filename, CellSize, BasicColor) when (is_list(Filename) orelse Filename =:= undefined), is_integer(CellSize) ->
-        try
-        case (get({This, fontImage}) =:= get({'OpenGLESImage', 'NULL_OPENGL_IMAGE'})) of
-            true ->
-            CellsPerRow2 = (get({This, 'CELLS_PER_ROW'}) * 2),
-            CellsPerRow3 = (get({This, 'CELLS_PER_ROW'}) * 3),
-            CellsPerRow4 = (get({This, 'CELLS_PER_ROW'}) * 4),
-            CellsPerRow5 = (get({This, 'CELLS_PER_ROW'}) * 5),
-            CellsPerRow6 = (get({This, 'CELLS_PER_ROW'}) * 6),
-            CellsPerRow7 = (get({This, 'CELLS_PER_ROW'}) * 7),
-            Typeface = get({'Typeface', 'DEFAULT'}),
-            TextureSize = (get({This, '$class'})):getAsTextureSize(This, (get({This, 'CELLS_PER_ROW'}) * CellSize)),
-            Bitmap = 'Bitmap':createBitmap(TextureSize, TextureSize, get({get({'Bitmap', 'Config'}), 'ARGB_8888'})),
-            Canvas = 'Canvas':new(Bitmap),
-            Paint = 'Paint':new(),
-            (get({Paint, '$class'})):setTypeface(Paint, Typeface),
-            (get({Paint, '$class'})):setTextSize(Paint, float(get({This, realFontSize}))),
-            (get({Paint, '$class'})):setAlpha(Paint, trunc(get({BasicColor, alpha}))),
-            (get({Paint, '$class'})):setColor(Paint, (get({BasicColor, '$class'})):intValue(BasicColor)),
-            put({local, biggestHeight}, 0),
-            Bounds = 'Rect':new(),
-            put({local, x}, 0),
-            put({local, y}, 0),
-            lists:foreach(fun(Index) ->
-                put({This, characterArray}, array:set(0, (get({get({This, pattern}), '$class'})):charAt(get({This, pattern}), Index), get({This, characterArray}))),
-                (get({Paint, '$class'})):getTextBounds(Paint, get({This, characterArray}), 0, 1, Bounds),
-                put({This, '_characterWidth'}, array:set(Index, get({Bounds, right}), get({This, '_characterWidth'}))),
-                case ((get({Bounds, bottom}) - get({Bounds, top})) > get({local, biggestHeight})) of
-                    true ->
-                    put({local, biggestHeight}, (get({Bounds, bottom}) - get({Bounds, top})));
-                    false -> ok
-                end,
-                put({local, x}, (((Index rem get({This, 'CELLS_PER_ROW'}))) * CellSize)),
-                put({local, x}, (get({local, x}) + ((CellSize bsr 1)))),
-                put({local, x}, (get({local, x}) - ((array:get(Index, get({This, '_characterWidth'})) bsr 1)))),
-                put({local, y}, 0),
-                case (Index >= get({This, 'CELLS_PER_ROW'})) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                case (Index >= CellsPerRow2) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                case (Index >= CellsPerRow3) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                case (Index >= CellsPerRow4) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                case (Index >= CellsPerRow5) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                case (Index >= CellsPerRow6) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                case (Index >= CellsPerRow7) of
-                    true ->
-                    put({local, y}, (get({local, y}) + CellSize));
-                    false -> ok
-                end,
-                put({local, y}, (get({local, y}) + CellSize)),
-                put({local, y}, (get({local, y}) - ((CellSize bsr 2)))),
-                (get({Canvas, '$class'})):drawText(Canvas, get({This, characterArray}), 0, 1, (float(get({local, x})) - 3.0), (float(get({local, y})) - 6.0), Paint)
-            end, lists:seq(0, get({This, size}) - 1)),
-            (get({Canvas, '$class'})):save(Canvas),
-            Image = 'AndroidImmutableImage':create(Bitmap),
-            put({This, fontImage}, (get({get({This, preResourceImageUtil}), '$class'})):encapsulate(get({This, preResourceImageUtil}), Image)),
-            throw({'$return', get({This, fontImage})});
-            false ->
-            throw({'$return', get({This, fontImage})})
+
+  def jm_saveFontAtlasAsFile(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            l_file = JR.call(JR.call(ResourceUtil.jm_getInstance(), :jm_getContext, []), :jm_getFilesDir, [])
+            l_path = JR.str(JR.call(l_file, :jm_getAbsolutePath, [])) <> JR.str(JR.get(CanvasStrings.jm_getInstance(), :FONT_ATLAS))
+            JR.call(JR.get(this, :logUtil), :jm_putF, [l_path, this, JR.get(JR.lget(f, :commonStrings), :CONSTRUCTOR)])
+            l_fos = FileOutputStream.jnew(l_path)
+            l_bitmap = JR.call((JR.call(JR.get(JR.get(this, :fontImage), :openGLBitmap), :jm_getImage, [])), :jm_getBitmap, [])
+            JR.call(l_bitmap, :jm_compress, [JR.get(Bitmap.jstatic_CompressFormat(), :PNG), 100, l_fos])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+            PreLogUtil.jm_putOE(JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :EXCEPTION), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename =:= undefined), is_integer(FontSize) ->
-        Typeface = get({'Typeface', 'DEFAULT'}),
-        Paint = 'Paint':new(),
-        (get({Paint, '$class'})):setTypeface(Paint, Typeface),
-        (get({Paint, '$class'})):setTextSize(Paint, float(FontSize)),
-        (get({Paint, '$class'})):setARGB(Paint, 255, 255, 255, 255),
-        Bounds = 'Rect':new(),
-        lists:foreach(fun(Index) ->
-            put({This, characterArray}, array:set(0, (get({get({This, pattern}), '$class'})):charAt(get({This, pattern}), Index), get({This, characterArray}))),
-            (get({Paint, '$class'})):getTextBounds(Paint, get({This, characterArray}), 0, 1, Bounds),
-            case (Index < get({This, lastCapIndex})) of
-                true ->
-                case (array:get(0, get({This, characterArray})) =:= $1) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 3), get({This, '_characterWidth'})));
-                    false ->
-                    case (((((((array:get(0, get({This, characterArray})) =:= $J) orelse (array:get(0, get({This, characterArray})) =:= $V)) orelse (array:get(0, get({This, characterArray})) =:= $2)) orelse (array:get(0, get({This, characterArray})) =:= $9)) orelse (array:get(0, get({This, characterArray})) =:= $I)) orelse (array:get(0, get({This, characterArray})) =:= $N)) orelse (array:get(0, get({This, characterArray})) =:= $U)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 1), get({This, '_characterWidth'})));
-                    false ->
-                    case ((((array:get(0, get({This, characterArray})) =:= $4) orelse (array:get(0, get({This, characterArray})) =:= $C)) orelse (array:get(0, get({This, characterArray})) =:= $E)) orelse (array:get(0, get({This, characterArray})) =:= $O)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 2), get({This, '_characterWidth'})));
-                    false ->
-                    case ((((((array:get(0, get({This, characterArray})) =:= $B) orelse (array:get(0, get({This, characterArray})) =:= $D)) orelse (array:get(0, get({This, characterArray})) =:= $G)) orelse (array:get(0, get({This, characterArray})) =:= $H)) orelse (array:get(0, get({This, characterArray})) =:= $T)) orelse (array:get(0, get({This, characterArray})) =:= $W)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 3), get({This, '_characterWidth'})));
-                    false ->
-                    case (((array:get(0, get({This, characterArray})) =:= $A) orelse (array:get(0, get({This, characterArray})) =:= $Q)) orelse (array:get(0, get({This, characterArray})) =:= $R)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 5), get({This, '_characterWidth'})));
-                    false ->
-                    case (array:get(0, get({This, characterArray})) =:= $M) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 6), get({This, '_characterWidth'})));
-                    false ->
-                    case (array:get(0, get({This, characterArray})) =:= $m) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 8), get({This, '_characterWidth'})));
-                    false ->
-                    put({This, '_characterWidth'}, array:set(Index, get({Bounds, right}), get({This, '_characterWidth'})))
+
+  def jm_getFontBitmapGL(this, p_gl, p_filename, p_cellSize, p_basicColor) when (is_binary(p_filename) or is_nil(p_filename)) and is_integer(p_cellSize) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if (JR.get(this, :fontImage) == OpenGLESImage.jstatic_NULL_OPENGL_IMAGE()) do
+            l_cellsPerRow2 = (JR.get(this, :CELLS_PER_ROW) * 2)
+            l_cellsPerRow3 = (JR.get(this, :CELLS_PER_ROW) * 3)
+            l_cellsPerRow4 = (JR.get(this, :CELLS_PER_ROW) * 4)
+            l_cellsPerRow5 = (JR.get(this, :CELLS_PER_ROW) * 5)
+            l_cellsPerRow6 = (JR.get(this, :CELLS_PER_ROW) * 6)
+            l_cellsPerRow7 = (JR.get(this, :CELLS_PER_ROW) * 7)
+            l_typeface = Typeface.jstatic_DEFAULT()
+            l_textureSize = JR.call(this, :jm_getAsTextureSize, [(JR.get(this, :CELLS_PER_ROW) * p_cellSize)])
+            l_bitmap = Bitmap.jm_createBitmap(l_textureSize, l_textureSize, JR.get(Bitmap.jstatic_Config(), :ARGB_8888))
+            l_canvas = Canvas.jnew(l_bitmap)
+            l_paint = Paint.jnew()
+            JR.call(l_paint, :jm_setTypeface, [l_typeface])
+            JR.call(l_paint, :jm_setTextSize, [JR.i2f(JR.get(this, :realFontSize))])
+            JR.call(l_paint, :jm_setAlpha, [JR.int32(JR.get(p_basicColor, :alpha))])
+            JR.call(l_paint, :jm_setColor, [JR.call(p_basicColor, :jm_intValue, [])])
+            JR.lset(f, :biggestHeight, 0)
+            l_bounds = Rect.jnew()
+            JR.lset(f, :x, 0)
+            JR.lset(f, :y, 0)
+            (jloop_n85254 = fn jloop_n85254, l_index ->
+              if (l_index < JR.get(this, :size)) do
+                JR.aset(JR.get(this, :characterArray), 0, JR.call(JR.get(this, :pattern), :jm_charAt, [l_index]))
+                JR.call(l_paint, :jm_getTextBounds, [JR.get(this, :characterArray), 0, 1, l_bounds])
+                JR.aset(JR.get(this, :_characterWidth), l_index, JR.get(l_bounds, :right))
+                if ((JR.get(l_bounds, :bottom) - JR.get(l_bounds, :top)) > JR.lget(f, :biggestHeight)) do
+                    JR.lset(f, :biggestHeight, (JR.get(l_bounds, :bottom) - JR.get(l_bounds, :top)))
+                end
+                JR.lset(f, :x, ((JR.jrem(l_index, JR.get(this, :CELLS_PER_ROW))) * p_cellSize))
+                JR.lset(f, :x, JR.int32(JR.lget(f, :x) + (Bitwise.bsr(p_cellSize, 1))))
+                JR.lset(f, :x, JR.int32(JR.lget(f, :x) - (Bitwise.bsr(JR.aget(JR.get(this, :_characterWidth), l_index), 1))))
+                JR.lset(f, :y, 0)
+                if (l_index >= JR.get(this, :CELLS_PER_ROW)) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                if (l_index >= l_cellsPerRow2) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                if (l_index >= l_cellsPerRow3) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                if (l_index >= l_cellsPerRow4) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                if (l_index >= l_cellsPerRow5) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                if (l_index >= l_cellsPerRow6) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                if (l_index >= l_cellsPerRow7) do
+                    JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                end
+                JR.lset(f, :y, JR.int32(JR.lget(f, :y) + p_cellSize))
+                JR.lset(f, :y, JR.int32(JR.lget(f, :y) - (Bitwise.bsr(p_cellSize, 2))))
+                JR.call(l_canvas, :jm_drawText, [JR.get(this, :characterArray), 0, 1, (JR.i2f(JR.lget(f, :x)) - 3.0), (JR.i2f(JR.lget(f, :y)) - 6.0), l_paint])
+                jloop_n85254.(jloop_n85254, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n85254.(jloop_n85254, 0))
+            JR.call(l_canvas, :jm_save, [])
+            l_image = AndroidImmutableImage.jm_create(l_bitmap)
+            JR.rput(this, :fontImage, JR.call(JR.get(this, :preResourceImageUtil), :jm_encapsulate, [l_image]))
+            throw({:jreturn, JR.get(this, :fontImage)})
+        else
+            throw({:jreturn, JR.get(this, :fontImage)})
+        end
+    end)
+  end
+
+  def jm_getFontBitmapGL(this, a1, a2, a3, a4), do: JR.scall(TrueTypeFontUtilBase, :jm_getFontBitmapGL, [this, a1, a2, a3, a4])
+
+
+  def jm_getFontWidths(this, p_filename, p_fontSize) when (is_binary(p_filename) or is_nil(p_filename)) and is_integer(p_fontSize) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_typeface = Typeface.jstatic_DEFAULT()
+        l_paint = Paint.jnew()
+        JR.call(l_paint, :jm_setTypeface, [l_typeface])
+        JR.call(l_paint, :jm_setTextSize, [JR.i2f(p_fontSize)])
+        JR.call(l_paint, :jm_setARGB, [255, 255, 255, 255])
+        l_bounds = Rect.jnew()
+        (jloop_n86884 = fn jloop_n86884, l_index ->
+          if (l_index < JR.get(this, :size)) do
+            JR.aset(JR.get(this, :characterArray), 0, JR.call(JR.get(this, :pattern), :jm_charAt, [l_index]))
+            JR.call(l_paint, :jm_getTextBounds, [JR.get(this, :characterArray), 0, 1, l_bounds])
+            if (l_index < JR.get(this, :lastCapIndex)) do
+                if (JR.aget(JR.get(this, :characterArray), 0) == ?1) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.add(JR.get(l_bounds, :right), 3))
+                else
+                    if (((((((JR.aget(JR.get(this, :characterArray), 0) == ?J) || (JR.aget(JR.get(this, :characterArray), 0) == ?V)) || (JR.aget(JR.get(this, :characterArray), 0) == ?2)) || (JR.aget(JR.get(this, :characterArray), 0) == ?9)) || (JR.aget(JR.get(this, :characterArray), 0) == ?I)) || (JR.aget(JR.get(this, :characterArray), 0) == ?N)) || (JR.aget(JR.get(this, :characterArray), 0) == ?U)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.add(JR.get(l_bounds, :right), 1))
+                else
+                    if ((((JR.aget(JR.get(this, :characterArray), 0) == ?4) || (JR.aget(JR.get(this, :characterArray), 0) == ?C)) || (JR.aget(JR.get(this, :characterArray), 0) == ?E)) || (JR.aget(JR.get(this, :characterArray), 0) == ?O)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 2))
+                else
+                    if ((((((JR.aget(JR.get(this, :characterArray), 0) == ?B) || (JR.aget(JR.get(this, :characterArray), 0) == ?D)) || (JR.aget(JR.get(this, :characterArray), 0) == ?G)) || (JR.aget(JR.get(this, :characterArray), 0) == ?H)) || (JR.aget(JR.get(this, :characterArray), 0) == ?T)) || (JR.aget(JR.get(this, :characterArray), 0) == ?W)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 3))
+                else
+                    if (((JR.aget(JR.get(this, :characterArray), 0) == ?A) || (JR.aget(JR.get(this, :characterArray), 0) == ?Q)) || (JR.aget(JR.get(this, :characterArray), 0) == ?R)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 5))
+                else
+                    if (JR.aget(JR.get(this, :characterArray), 0) == ?M) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 6))
+                else
+                    if (JR.aget(JR.get(this, :characterArray), 0) == ?m) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 8))
+                else
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.get(l_bounds, :right))
                 end
                 end
                 end
                 end
                 end
                 end
-                end;
-                false ->
-                case (array:get(0, get({This, characterArray})) =:= $\s) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 10), get({This, '_characterWidth'})));
-                    false ->
-                    case ((((((array:get(0, get({This, characterArray})) =:= $l) orelse (array:get(0, get({This, characterArray})) =:= $i)) orelse (array:get(0, get({This, characterArray})) =:= $j)) orelse (array:get(0, get({This, characterArray})) =:= $.)) orelse (array:get(0, get({This, characterArray})) =:= $!)) orelse (array:get(0, get({This, characterArray})) =:= $|)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 6), get({This, '_characterWidth'})));
-                    false ->
-                    case ((((array:get(0, get({This, characterArray})) =:= $f) orelse (array:get(0, get({This, characterArray})) =:= $t)) orelse (array:get(0, get({This, characterArray})) =:= $u)) orelse (array:get(0, get({This, characterArray})) =:= $v)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 1), get({This, '_characterWidth'})));
-                    false ->
-                    case (array:get(0, get({This, characterArray})) =:= $r) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) + 2), get({This, '_characterWidth'})));
-                    false ->
-                    case ((((array:get(0, get({This, characterArray})) =:= $a) orelse (array:get(0, get({This, characterArray})) =:= $b)) orelse (array:get(0, get({This, characterArray})) =:= $g)) orelse (array:get(0, get({This, characterArray})) =:= $u)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 1), get({This, '_characterWidth'})));
-                    false ->
-                    case ((array:get(0, get({This, characterArray})) =:= $o) orelse (array:get(0, get({This, characterArray})) =:= $e)) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 2), get({This, '_characterWidth'})));
-                    false ->
-                    case (array:get(0, get({This, characterArray})) =:= $m) of
-                    true ->
-                    put({This, '_characterWidth'}, array:set(Index, (get({Bounds, right}) - 7), get({This, '_characterWidth'})));
-                    false ->
-                    put({This, '_characterWidth'}, array:set(Index, get({Bounds, right}), get({This, '_characterWidth'})))
+                end
+            else
+                if (JR.aget(JR.get(this, :characterArray), 0) == ?\s) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.add(JR.get(l_bounds, :right), 10))
+                else
+                    if ((((((JR.aget(JR.get(this, :characterArray), 0) == ?l) || (JR.aget(JR.get(this, :characterArray), 0) == ?i)) || (JR.aget(JR.get(this, :characterArray), 0) == ?j)) || (JR.aget(JR.get(this, :characterArray), 0) == ?.)) || (JR.aget(JR.get(this, :characterArray), 0) == ?!)) || (JR.aget(JR.get(this, :characterArray), 0) == ?|)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.add(JR.get(l_bounds, :right), 6))
+                else
+                    if ((((JR.aget(JR.get(this, :characterArray), 0) == ?f) || (JR.aget(JR.get(this, :characterArray), 0) == ?t)) || (JR.aget(JR.get(this, :characterArray), 0) == ?u)) || (JR.aget(JR.get(this, :characterArray), 0) == ?v)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.add(JR.get(l_bounds, :right), 1))
+                else
+                    if (JR.aget(JR.get(this, :characterArray), 0) == ?r) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.add(JR.get(l_bounds, :right), 2))
+                else
+                    if ((((JR.aget(JR.get(this, :characterArray), 0) == ?a) || (JR.aget(JR.get(this, :characterArray), 0) == ?b)) || (JR.aget(JR.get(this, :characterArray), 0) == ?g)) || (JR.aget(JR.get(this, :characterArray), 0) == ?u)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 1))
+                else
+                    if ((JR.aget(JR.get(this, :characterArray), 0) == ?o) || (JR.aget(JR.get(this, :characterArray), 0) == ?e)) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 2))
+                else
+                    if (JR.aget(JR.get(this, :characterArray), 0) == ?m) do
+                    JR.aset(JR.get(this, :_characterWidth), l_index, (JR.get(l_bounds, :right) - 7))
+                else
+                    JR.aset(JR.get(this, :_characterWidth), l_index, JR.get(l_bounds, :right))
                 end
                 end
                 end
@@ -248,7 +261,16 @@ getFontWidths(This, Filename, FontSize) when (is_list(Filename) orelse Filename 
                 end
                 end
             end
-        end, lists:seq(0, get({This, size}) - 1)),
-        put({This, '_characterWidth'}, array:set(0, (((FontSize bsr 1)) - 2), get({This, '_characterWidth'}))),
-        get({This, '_characterWidth'}).
+            jloop_n86884.(jloop_n86884, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n86884.(jloop_n86884, 0))
+        JR.aset(JR.get(this, :_characterWidth), 0, JR.int32((Bitwise.bsr(p_fontSize, 1)) - 2))
+        throw({:jreturn, JR.get(this, :_characterWidth)})
+    end)
+  end
+
+  def jm_getFontWidths(this, a1, a2), do: JR.scall(TrueTypeFontUtilBase, :jm_getFontWidths, [this, a1, a2])
+end
+
 

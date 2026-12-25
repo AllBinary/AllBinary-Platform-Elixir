@@ -16,6 +16,7 @@
 defmodule OpenGLConfiguration do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -26,8 +27,18 @@ defmodule OpenGLConfiguration do
   def jparam_type(:jm_setType), do: OpenGLFeature
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -47,21 +58,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :FILE, "OpenGLConfiguration.dat")
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :FILE, "OpenGLConfiguration.dat")
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
         JR.put(this, :opengl, false)
-        JR.put(this, :type, JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AS_GAME_THREAD))
-        JR.put(this, :imageColor, JR.get(OpenGLFeatureFactory.jm_getInstance(), :IMAGE_COLOR_DEPTH_4444))
-        JR.put(this, :color, JR.get(OpenGLFeatureFactory.jm_getInstance(), :IMAGE_COLOR_DEPTH_4444))
-        JR.put(this, :versionSelector, JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AUTO_SELECT))
+        JR.rput(this, :type, JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AS_GAME_THREAD))
+        JR.rput(this, :imageColor, JR.get(OpenGLFeatureFactory.jm_getInstance(), :IMAGE_COLOR_DEPTH_4444))
+        JR.rput(this, :color, JR.get(OpenGLFeatureFactory.jm_getInstance(), :IMAGE_COLOR_DEPTH_4444))
+        JR.rput(this, :versionSelector, JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AUTO_SELECT))
     nil
   end
 
 
   def jm_getInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (OpenGLConfiguration.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             OpenGLConfiguration.jstatic_set_instance(OpenGLConfiguration.jnew())
@@ -90,9 +102,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
                 JR.call(this, :jm_write, [])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -123,7 +140,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [l_version, JR.call(JR.get(l_openGLFeatureFactory, :OPENGL_MINIMUM), :jm_getName, [])]) == 0) do
             JR.call(this, :jm_setVersionSelector, [JR.get(l_openGLFeatureFactory, :OPENGL_MINIMUM)])
         else
-            throw({:jexception, JR.exception("Exception", "OpenGLConfiguration: Error reading version selector: " <> l_version)})
+            throw({:jexception, JR.exception("Exception", "OpenGLConfiguration: Error reading version selector: " <> JR.str(l_version))})
         end
         end
         l_type = JR.call(l_dataInputStream, :jm_readUTF, [])
@@ -146,7 +163,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [l_imageColor, JR.call(JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_4444), :jm_getName, [])]) == 0) do
             JR.call(this, :jm_setImageColor, [JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_4444)])
         else
-            throw({:jexception, JR.exception("Exception", "OpenGLConfiguration: Error reading image color: " <> l_imageColor)})
+            throw({:jexception, JR.exception("Exception", "OpenGLConfiguration: Error reading image color: " <> JR.str(l_imageColor))})
         end
         end
         end
@@ -160,11 +177,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [l_color, JR.call(JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_8888), :jm_getName, [])]) == 0) do
             JR.call(this, :jm_setColor, [JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_8888)])
         else
-            throw({:jexception, JR.exception("Exception", "OpenGLConfiguration: Error reading color: " <> l_color)})
+            throw({:jexception, JR.exception("Exception", "OpenGLConfiguration: Error reading color: " <> JR.str(l_color))})
         end
         end
         end
-        PreLogUtil.jm_put("Read Configuration: " <> JR.call(this, :jm_toString, []), this, "read")
+        PreLogUtil.jm_put("Read Configuration: " <> JR.str(JR.call(this, :jm_toString, [])), this, "read")
     end)
   end
 
@@ -176,7 +193,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = f
         JR.lset(f, :closeable, NullCloseable.jstatic_NULL_CLOSEABLE())
         try do
-            PreLogUtil.jm_put("Write Configuration: " <> JR.call(this, :jm_toString, []), this, "write")
+            PreLogUtil.jm_put("Write Configuration: " <> JR.str(JR.call(this, :jm_toString, [])), this, "write")
             l_fileInputStreamFactory = FileStreamFactory.jm_getInstance()
             l_fileOutputStream = JR.call(l_fileInputStreamFactory, :jm_getFileOutputStreamInstance, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(this, :FILE)])
             l_dataOutputStream = AbDataOutputStream.jnew(l_fileOutputStream)
@@ -192,9 +209,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             JR.call(l_dataOutputStream, :jm_writeUTF, [JR.call(JR.call(this, :jm_getColor, []), :jm_getName, [])])
             JR.call(l_dataOutputStream, :jm_flush, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :closeable)])
         end
@@ -329,7 +351,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :imageColor, p_imageColor)
+        JR.rput(this, :imageColor, p_imageColor)
     end)
   end
 
@@ -344,7 +366,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :color, p_color)
+        JR.rput(this, :color, p_color)
     end)
   end
 
@@ -359,7 +381,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :versionSelector, p_versionSelector)
+        JR.rput(this, :versionSelector, p_versionSelector)
     end)
   end
 
@@ -374,7 +396,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :type, p_type)
+        JR.rput(this, :type, p_type)
     end)
   end
 

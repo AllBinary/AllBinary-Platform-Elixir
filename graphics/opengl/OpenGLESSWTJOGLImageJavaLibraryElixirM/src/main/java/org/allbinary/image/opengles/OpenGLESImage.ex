@@ -1,117 +1,186 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.opengles
-% import javax.microedition.khronos.opengles.GL
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Image
-% import javax.microedition.lcdui.NullImage
-% import javax.microedition.lcdui.OpenGLESPostLoadPlatformImage
-% import javax.microedition.lcdui.PostLoadImageProcessor
-% import org.allbinary.graphics.GraphicsStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.platform.graphics.PlatformBitmapBase
-% import org.allbinary.platform.graphics.PlatformBitmapBaseFactory
-% import org.allbinary.platform.opengles.PlatformTextureBaseFactory
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.opengles
 
--module('OpenGLESImage').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements OpenGLSurfaceChangedInterface
+#OpenGLESSWTJOGLImageJavaLibrary
+defmodule OpenGLESImage do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Image', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MidpImage
+  def jinterfaces(), do: [OpenGLSurfaceChangedInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NULL_OPENGL_IMAGE'}, 'OpenGLESImage':new(get({'NullImage', 'NULL_IMAGE'}), get({'PlatformBitmapBaseFactory', 'NULL_PLATFORM_BITMAP_BASE_FACTORY'}), get({'PlatformTextureBaseFactory', 'NULL_PLATFORM_TEXTURE_BASE_FACTORY'}))),
-    put({?MODULE, texture2dList}, 'BasicArrayListD':new()),
-    put({?MODULE, 'TYPE'}, 4),
-    ok.
+  def jparam_type(:jm_set), do: GL
+  def jparam_type(:jm_initTexture), do: GL10
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, textureFactory}, undefined),
-    put({This, openGLBitmap}, undefined),
-    put({This, imageProcessor}, 'OpenGLESImageProcessor':getInstance()),
-    put({This, openGLESImageTranslate}, 'OpenGLESImageTranslate':getInstance()),
-    put({This, openGLESImageProperties}, 'OpenGLESImageProperties':new()),
-    ok.
+def jstatic_NULL_OPENGL_IMAGE(), do: JR.static_get(__MODULE__, :NULL_OPENGL_IMAGE, fn -> nil end)
+  def jstatic_set_NULL_OPENGL_IMAGE(value), do: JR.static_put(__MODULE__, :NULL_OPENGL_IMAGE, value)
+def jstatic_texture2dList(), do: JR.static_get(__MODULE__, :texture2dList, fn -> nil end)
+  def jstatic_set_texture2dList(value), do: JR.static_put(__MODULE__, :texture2dList, value)
+def jstatic_TYPE(), do: 4
+  def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_OPENGL_IMAGE, fn -> jstatic_set_NULL_OPENGL_IMAGE(OpenGLESImage.jnew(NullImage.jstatic_NULL_IMAGE(), PlatformBitmapBaseFactory.jstatic_NULL_PLATFORM_BITMAP_BASE_FACTORY(), PlatformTextureBaseFactory.jstatic_NULL_PLATFORM_TEXTURE_BASE_FACTORY())) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :texture2dList, fn -> jstatic_set_texture2dList(BasicArrayListD.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :textureFactory, nil)
+    JR.put(this, :openGLBitmap, nil)
+    JR.put(this, :imageProcessor, nil)
+    JR.put(this, :openGLESImageTranslate, nil)
+    JR.put(this, :openGLESImageProperties, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        JR.rput(this, :imageProcessor, OpenGLESImageProcessor.jm_getInstance())
+        JR.rput(this, :openGLESImageTranslate, OpenGLESImageTranslate.jm_getInstance())
+        JR.rput(this, :openGLESImageProperties, OpenGLESImageProperties.jnew())
+    nil
+  end
 
 
-new(Image, BitmapFactory, TextureFactory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, BitmapFactory, TextureFactory),
-    This.
+  def jnew(p_image, p_bitmapFactory, p_textureFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_bitmapFactory, p_textureFactory)
+    this
+  end
 
-'$init'(This, Image, BitmapFactory, TextureFactory) ->
-        'Image':'$init'(This, (get({Image, '$class'})):getName(Image), get({'PostLoadImageProcessor', 'NULL_POST_LOAD_IMAGE_PROCESSOR'})),
-        init_fields(This),
-        put({This, openGLBitmap}, (get({BitmapFactory, '$class'})):createBitmap(BitmapFactory, Image)),
-        put({This, textureFactory}, TextureFactory),
-        (fun(Target_N66611) -> (get({Target_N66611, '$class'})):init(Target_N66611, This) end)('OpenGLImageCacheFactory':getInstance()),
-        put({This, platformImage}, 'OpenGLESPostLoadPlatformImage':getInstance()).
+  def jinit(this, p_image, p_bitmapFactory, p_textureFactory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        MidpImage.jinit(this, JR.call(p_image, :jm_getName, []), PostLoadImageProcessor.jstatic_NULL_POST_LOAD_IMAGE_PROCESSOR())
+        OpenGLESImage.jinitfields(this)
+        JR.rput(this, :openGLBitmap, JR.call(p_bitmapFactory, :jm_createBitmap, [p_image]))
+        JR.rput(this, :textureFactory, p_textureFactory)
+        JR.call(OpenGLImageCacheFactory.jm_getInstance(), :jm_init, [this])
+        JR.rput(this, :platformImage, OpenGLESPostLoadPlatformImage.jm_getInstance())
+    end)
+  end
 
-getHeight(This) ->
-        trunc((((get({get({This, openGLBitmap}), '$class'})):getHeight(get({This, openGLBitmap})) * get({get({This, openGLESImageProperties}), scaleY2})))).
 
-getWidth(This) ->
-        trunc((((get({get({This, openGLBitmap}), '$class'})):getWidth(get({This, openGLBitmap})) * get({get({This, openGLESImageProperties}), scaleX2})))).
+  def jm_getHeight(this) do
+    _ = this
+    JR.int32(((JR.call(JR.get(this, :openGLBitmap), :jm_getHeight, []) * JR.get(JR.get(this, :openGLESImageProperties), :scaleY2))))
+  end
 
-% throws Exception
-set(This, Gl) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
-initTexture(This, Gl) ->
-        try
-        case (not (get({get({'OpenGLESImage', texture2dList}), '$class'})):contains(get({'OpenGLESImage', texture2dList}), This)) of
-            true ->
-            (get({get({'OpenGLESImage', texture2dList}), '$class'})):add(get({'OpenGLESImage', texture2dList}), This),
-            Textures = array:new(1, {default, 0}),
-            (get({Gl, '$class'})):glEnable(Gl, get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_2D'})),
-            case (get({get({This, openGLESImageProperties}), textureID}) =/= (-1)) of
-                true ->
-                array:set(0, get({get({This, openGLESImageProperties}), textureID}), Textures),
-                (get({Gl, '$class'})):glDeleteTextures(Gl, 1, Textures, 0);
-                false -> ok
-            end,
-            (get({Gl, '$class'})):glGenTextures(Gl, 1, Textures, 0),
-            put({get({This, openGLESImageProperties}), textureID}, array:get(0, Textures)),
-            (get({Gl, '$class'})):glBindTexture(Gl, get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({get({This, openGLESImageProperties}), textureID})),
-            (get({Gl, '$class'})):glTexParameterf(Gl, get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_MIN_FILTER'}), get({get({'OpenGLESImage', 'GL10'}), 'GL_NEAREST'})),
-            (get({Gl, '$class'})):glTexParameterf(Gl, get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_WRAP_S'}), get({get({'OpenGLESImage', 'GL10'}), 'GL_CLAMP_TO_EDGE'})),
-            (get({Gl, '$class'})):glTexParameterf(Gl, get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_2D'}), get({get({'OpenGLESImage', 'GL10'}), 'GL_TEXTURE_WRAP_T'}), get({get({'OpenGLESImage', 'GL10'}), 'GL_CLAMP_TO_EDGE'})),
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getWidth(this) do
+    _ = this
+    JR.int32(((JR.call(JR.get(this, :openGLBitmap), :jm_getWidth, []) * JR.get(JR.get(this, :openGLESImageProperties), :scaleX2))))
+  end
 
-drawRegion(This, Gl, ViewHeight, X_src, Y_src, Width, Height, X, Y, Z) when is_integer(ViewHeight), is_number(X_src), is_number(Y_src), is_number(Width), is_number(Height), is_integer(X), is_integer(Y), is_integer(Z) ->
-        ok.
 
-draw(This, Gl, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        ok.
+  def jm_set(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
 
-getType(This) ->
-        get({'OpenGLESImage', 'TYPE'}).
 
-toString(This) ->
-        GraphicsStrings = 'GraphicsStrings':getInstance(),
-        (fun(Target_N68153) -> (get({Target_N68153, '$class'})):toString(Target_N68153) end)((fun(Target_N68160) -> (get({Target_N68160, '$class'})):appendfloat(Target_N68160, float(get({get({This, openGLESImageProperties}), alphaf}))) end)((fun(Target_N68167) -> (get({Target_N68167, '$class'})):append(Target_N68167, get({GraphicsStrings, 'OPACITY'})) end)((fun(Target_N68174) -> (get({Target_N68174, '$class'})):append(Target_N68174, 'Image':toString(This)) end)((fun(Target_N68181) -> (get({Target_N68181, '$class'})):append(Target_N68181, (get({This, '$class'})):getName(This)) end)('StringMaker':new()))))).
+  def jm_initTexture(this, p_gl) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !JR.call(OpenGLESImage.jstatic_texture2dList(), :jm_contains, [this]) do
+            JR.call(OpenGLESImage.jstatic_texture2dList(), :jm_add, [this])
+            l_textures = JR.anew(1, 0, "I")
+            JR.call(p_gl, :jm_glEnable, [GL10.jstatic_GL_TEXTURE_2D()])
+            if (JR.get(JR.get(this, :openGLESImageProperties), :textureID) != -1) do
+                JR.aset(l_textures, 0, JR.get(JR.get(this, :openGLESImageProperties), :textureID))
+                JR.call(p_gl, :jm_glDeleteTextures, [1, l_textures, 0])
+            end
+            JR.call(p_gl, :jm_glGenTextures, [1, l_textures, 0])
+            JR.put(JR.get(this, :openGLESImageProperties), :textureID, JR.aget(l_textures, 0))
+            JR.call(p_gl, :jm_glBindTexture, [GL10.jstatic_GL_TEXTURE_2D(), JR.get(JR.get(this, :openGLESImageProperties), :textureID)])
+            JR.call(p_gl, :jm_glTexParameterf, [GL10.jstatic_GL_TEXTURE_2D(), GL10.jstatic_GL_TEXTURE_MIN_FILTER(), GL10.jstatic_GL_NEAREST()])
+            JR.call(p_gl, :jm_glTexParameterf, [GL10.jstatic_GL_TEXTURE_2D(), GL10.jstatic_GL_TEXTURE_WRAP_S(), GL10.jstatic_GL_CLAMP_TO_EDGE()])
+            JR.call(p_gl, :jm_glTexParameterf, [GL10.jstatic_GL_TEXTURE_2D(), GL10.jstatic_GL_TEXTURE_WRAP_T(), GL10.jstatic_GL_CLAMP_TO_EDGE()])
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_drawRegion(this, p_gl, p_viewHeight, p_x_src, p_y_src, p_width, p_height, p_x, p_y, p_z) when is_integer(p_viewHeight) and is_number(p_x_src) and is_number(p_y_src) and is_number(p_width) and is_number(p_height) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    p_x_src = JR.f32(p_x_src)
+    p_y_src = JR.f32(p_y_src)
+    p_width = JR.f32(p_width)
+    p_height = JR.f32(p_height)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_drawRegion(this, a1, a2, a3, a4, a5, a6, a7, a8, a9), do: JR.scall(MidpImage, :jm_drawRegion, [this, a1, a2, a3, a4, a5, a6, a7, a8, a9])
+
+
+  def jm_draw(this, p_gl, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_draw(this, a1, a2, a3, a4), do: JR.scall(MidpImage, :jm_draw, [this, a1, a2, a3, a4])
+
+
+  def jm_getType(this) do
+    _ = this
+    OpenGLESImage.jstatic_TYPE()
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_graphicsStrings = GraphicsStrings.jm_getInstance()
+        throw({:jreturn, JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(this, :jm_getName, [])]), :jm_append, [JR.scall(MidpImage, :jm_toString, [this])]), :jm_append, [JR.get(l_graphicsStrings, :OPACITY)]), :jm_appendfloat, [JR.get(JR.get(this, :openGLESImageProperties), :alphaf)]), :jm_toString, [])})
+    end)
+  end
+end
+
 

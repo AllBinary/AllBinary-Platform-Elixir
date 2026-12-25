@@ -16,6 +16,7 @@
 defmodule RectangleCollisionPointUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_allPointsInside, 5), do: true
   def jstatic_method?(:jm_allPointsInsideCell, 7), do: true
@@ -61,7 +62,7 @@ defmodule RectangleCollisionPointUtil do
         l_rectangleCollisionUtil = RectangleCollisionUtil.jm_getInstance()
         JR.lset(f, :point, nil)
         JR.lset(f, :index, JR.call(p_list, :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :point, JR.aget(JR.get(p_list, :objectArray), JR.lget(f, :index)))
             if !JR.call(l_rectangleCollisionUtil, :jm_isInside, [p_rectX1, p_rectY1, p_rectX2, p_rectY2, JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])]) do
                 throw({:jreturn, false})
@@ -79,9 +80,9 @@ defmodule RectangleCollisionPointUtil do
         l_rectangleCollisionUtil = RectangleCollisionUtil.jm_getInstance()
         JR.lset(f, :point, nil)
         JR.lset(f, :index, JR.call(p_list, :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :point, JR.aget(JR.get(p_list, :objectArray), JR.lget(f, :index)))
-            if !JR.call(l_rectangleCollisionUtil, :jm_isInside, [p_rectX1, p_rectY1, p_rectX2, p_rectY2, (JR.call(JR.lget(f, :point), :jm_getX, []) * p_xCellSize), (JR.call(JR.lget(f, :point), :jm_getY, []) * p_yCellSize)]) do
+            if !JR.call(l_rectangleCollisionUtil, :jm_isInside, [p_rectX1, p_rectY1, p_rectX2, p_rectY2, JR.int32(JR.call(JR.lget(f, :point), :jm_getX, []) * p_xCellSize), JR.int32(JR.call(JR.lget(f, :point), :jm_getY, []) * p_yCellSize)]) do
                 throw({:jreturn, false})
             end
         end)

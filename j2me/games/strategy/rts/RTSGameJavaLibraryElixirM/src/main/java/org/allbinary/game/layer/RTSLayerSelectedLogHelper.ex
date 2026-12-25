@@ -16,6 +16,7 @@
 defmodule RTSLayerSelectedLogHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RTSLayerLogHelper
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -33,8 +34,18 @@ defmodule RTSLayerSelectedLogHelper do
   def jparam_type(:jm_noRotation), do: PathFindingLayerInterface
   def jparam_type(_), do: nil
 
-def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLayerSelectedLogHelper.jnew() end)
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> nil end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instanceC, fn -> jstatic_set_instanceC(RTSLayerSelectedLogHelper.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -49,10 +60,10 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonSeps, CommonSeps.jm_getInstance())
-        JR.put(this, :positionStrings, PositionStrings.jm_getInstance())
-        JR.put(this, :TRACKTO_TURNTO, "trackTo:turnTo")
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :positionStrings, PositionStrings.jm_getInstance())
+        JR.rput(this, :TRACKTO_TURNTO, "trackTo:turnTo")
     nil
   end
 
@@ -69,29 +80,23 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RTSLayerSelectedLogHelper.jstatic_instanceC()})
-    end)
+    JR.class_init(__MODULE__)
+    RTSLayerSelectedLogHelper.jstatic_instanceC()
   end
 
 
   def jm_setClosestGeographicMapCellHistory(this, p_associatedAdvancedRTSGameLayer, p_pathsList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-      JR.lset(f, :pathsList, p_pathsList)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.lget(f, :pathsList), :jm_size, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" -> "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :pathsList)])])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: setClosestGeographicMapCellHistory"])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(p_pathsList, :jm_size, [])])
+        JR.call(l_stringBuffer, :jm_append, [" -> "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_pathsList])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "selected: setClosestGeographicMapCellHistory"])
     end)
   end
 
@@ -99,25 +104,19 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_trackTo(this, p_associatedAdvancedRTSGameLayer, p_nextUnvisitedPathGeographicMapCellPosition, p_dx, p_dy, p_reason) when is_integer(p_dx) and is_integer(p_dy) and (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-      JR.lset(f, :nextUnvisitedPathGeographicMapCellPosition, p_nextUnvisitedPathGeographicMapCellPosition)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :reason, p_reason)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :nextUnvisitedPathGeographicMapCellPosition)])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :positionStrings), :DX_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :dx)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :positionStrings), :DY_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :dy)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :reason)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "selected: trackTo"])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_nextUnvisitedPathGeographicMapCellPosition])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :positionStrings), :DX_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_dx])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :positionStrings), :DY_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_dy])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [p_reason])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "selected: trackTo"])
     end)
   end
 
@@ -127,38 +126,29 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_turnTo(this, p_associatedAdvancedRTSGameLayer, p_dx, p_dy, p_angleInfo, p_angle, p_movementAngle, p_evading, p_targetAngle) when is_integer(p_dx) and is_integer(p_dy) and is_integer(p_angle) and is_boolean(p_evading) and is_integer(p_targetAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-      JR.lset(f, :angleInfo, p_angleInfo)
-      JR.lset(f, :angle, p_angle)
-      JR.lset(f, :movementAngle, p_movementAngle)
-      JR.lset(f, :evading, p_evading)
-      JR.lset(f, :targetAngle, p_targetAngle)
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" steering - "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :positionStrings), :DX_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :dx)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :positionStrings), :DY_LABEL)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :dy)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" angle: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :angle)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" movementAngle: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.lget(f, :movementAngle), :name)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.int16(JR.call(JR.lget(f, :movementAngle), :jm_getValue, []))])
-        if (JR.lget(f, :angleInfo) != nil) do
-            JR.lset(f, :angleIncrement, JR.call(JR.call(JR.lget(f, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [" angleIncrement: "])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendshort, [JR.lget(f, :angleIncrement)])
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [" steering - "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :positionStrings), :DX_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_dx])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :positionStrings), :DY_LABEL)])
+        JR.call(l_stringBuffer, :jm_appendint, [p_dy])
+        JR.call(l_stringBuffer, :jm_append, [" angle: "])
+        JR.call(l_stringBuffer, :jm_appendint, [p_angle])
+        JR.call(l_stringBuffer, :jm_append, [" movementAngle: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(p_movementAngle, :name)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)])
+        JR.call(l_stringBuffer, :jm_appendshort, [JR.call(p_movementAngle, :jm_getValue, [])])
+        if (p_angleInfo != nil) do
+            l_angleIncrement = JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, [])
+            JR.call(l_stringBuffer, :jm_append, [" angleIncrement: "])
+            JR.call(l_stringBuffer, :jm_appendshort, [l_angleIncrement])
         end
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Evading: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.lget(f, :evading)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+        JR.call(l_stringBuffer, :jm_append, [" Evading: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [p_evading])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -168,10 +158,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_doneMoving(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - done moving 0,0"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - done moving 0,0"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -179,10 +167,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_closeEnough(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - close enough"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - close enough"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -190,10 +176,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_movingLeft(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - allow movingLeft"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - allow movingLeft"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -201,10 +185,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_movingRight(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - allow movingRight"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - allow movingRight"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -212,10 +194,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_movingUp(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - allow movingUp"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - allow movingUp"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -223,10 +203,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_movingDown(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - allow movingDown"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - allow movingDown"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -234,10 +212,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_currentMoveEnded(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - correct angle, but movement not needed for current deltas so reseting movement angle"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - correct angle, but movement not needed for current deltas so reseting movement angle"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -245,10 +221,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_evade(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - evade"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - evade"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -256,10 +230,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_rotateLeft(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - rotating left"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - rotating left"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -267,10 +239,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_rotateRight(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - rotating right"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - rotating right"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -278,11 +248,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_handle(this, p_associatedAdvancedRTSGameLayer, p_movementAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-      JR.lset(f, :movementAngle, p_movementAngle)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - movementAngle: "]), :jm_append, [JR.get(JR.lget(f, :movementAngle), :name)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)]), :jm_appendshort, [JR.int16(JR.call(JR.lget(f, :movementAngle), :jm_getValue, []))]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - movementAngle: "]), :jm_append, [JR.get(p_movementAngle, :name)]), :jm_append, [JR.get(JR.get(this, :commonSeps), :FORWARD_SLASH)]), :jm_appendshort, [JR.call(p_movementAngle, :jm_getValue, [])]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -290,10 +257,8 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_noRotation(this, p_associatedAdvancedRTSGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [" steering - Do not rotate"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [" steering - Do not rotate"]), :jm_toString, []), this, JR.get(this, :TRACKTO_TURNTO)])
     end)
   end
 
@@ -301,14 +266,9 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> RTSLaye
   def jm_notOnPath(this, p_associatedAdvancedRTSGameLayer, p_geographicMapCellHistory, p_currentGeographicMapCellPosition, p_pathList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :associatedAdvancedRTSGameLayer, p_associatedAdvancedRTSGameLayer)
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :currentGeographicMapCellPosition, p_currentGeographicMapCellPosition)
-      JR.lset(f, :pathList, p_pathList)
-        JR.lset(f, :stringUtil, StringUtil.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(JR.lget(f, :associatedAdvancedRTSGameLayer), :jm_getName, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :geographicMapCellHistory), :jm_getTotalVisited, []))]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :currentGeographicMapCellPosition)])]), :jm_append, [" - trying to move but not on path: "]), :jm_append, [JR.call(JR.lget(f, :stringUtil), :jm_toString, [JR.lget(f, :pathList)])]), :jm_toString, []), this, "turnTo"])
+      _ = nil
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(p_associatedAdvancedRTSGameLayer, :jm_getName, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_appendint, [JR.call(p_geographicMapCellHistory, :jm_getTotalVisited, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)]), :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_currentGeographicMapCellPosition])]), :jm_append, [" - trying to move but not on path: "]), :jm_append, [JR.call(l_stringUtil, :jm_toString, [p_pathList])]), :jm_toString, []), this, "turnTo"])
     end)
   end
 end

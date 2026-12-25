@@ -16,6 +16,7 @@
 defmodule GPoint do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 1), do: true
   def jstatic_method?(:jm_toStringStatic, 3), do: true
@@ -23,7 +24,7 @@ defmodule GPoint do
 
   def jparam_type(_), do: nil
 
-def jstatic_POINT_LABEL(), do: JR.static_get(__MODULE__, :POINT_LABEL, fn -> "Point: " end)
+def jstatic_POINT_LABEL(), do: "Point: "
   def jstatic_set_POINT_LABEL(value), do: JR.static_put(__MODULE__, :POINT_LABEL, value)
 
   def jdefaults(this) do

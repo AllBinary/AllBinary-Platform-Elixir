@@ -16,6 +16,7 @@
 defmodule CompoundAnimationInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -53,8 +54,8 @@ defmodule CompoundAnimationInterfaceFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :basicAnimationInterfaceFactoryInterfaceArrayP, p_basicAnimationInterfaceFactoryInterfaceArray)
-        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.rput(this, :basicAnimationInterfaceFactoryInterfaceArrayP, p_basicAnimationInterfaceFactoryInterfaceArray)
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
     end)
   end
 
@@ -65,13 +66,13 @@ defmodule CompoundAnimationInterfaceFactory do
       _ = nil
         l_size = JR.alength(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP))
         l_animationInterfaceArray = JR.call(this, :jm_createArray, [l_size])
-        (jloop_n66079 = fn jloop_n66079, l_index ->
+        (jloop_n67179 = fn jloop_n67179, l_index ->
           if (l_index < l_size) do
             JR.aset(l_animationInterfaceArray, l_index, JR.call(JR.aget(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP), l_index), :jm_getInstance, [p_instanceId]))
-            jloop_n66079.(jloop_n66079, JR.int32(l_index + 1))
+            jloop_n67179.(jloop_n67179, JR.int32(l_index + 1))
           end
         end
-        jloop_n66079.(jloop_n66079, 0))
+        jloop_n67179.(jloop_n67179, 0))
         throw({:jreturn, JR.call(this, :jm_createAnimation, [l_animationInterfaceArray])})
     end)
   end
@@ -100,13 +101,13 @@ defmodule CompoundAnimationInterfaceFactory do
       _ = this
       _ = nil
         l_size = JR.alength(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP))
-        (jloop_n66607 = fn jloop_n66607, l_index ->
+        (jloop_n67707 = fn jloop_n67707, l_index ->
           if (l_index < l_size) do
             JR.call(JR.aget(JR.get(this, :basicAnimationInterfaceFactoryInterfaceArrayP), l_index), :jm_setInitialScale, [p_scaleProperties])
-            jloop_n66607.(jloop_n66607, JR.int32(l_index + 1))
+            jloop_n67707.(jloop_n67707, JR.int32(l_index + 1))
           end
         end
-        jloop_n66607.(jloop_n66607, 0))
+        jloop_n67707.(jloop_n67707, 0))
     end)
   end
 end

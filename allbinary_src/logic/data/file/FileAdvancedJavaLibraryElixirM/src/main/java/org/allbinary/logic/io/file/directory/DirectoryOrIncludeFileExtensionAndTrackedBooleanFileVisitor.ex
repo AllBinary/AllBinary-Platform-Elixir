@@ -1,105 +1,137 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.directory
-% import org.allbinary.java.runtime.process.git.GitProcessHelper
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.CommonDataFileStrings
-% import org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
 
--module('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('IncludeFileExtensionsBooleanFileVisitor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: IncludeFileExtensionsBooleanFileVisitor
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, trackedStrings}, 'TrackedStrings':getInstance()),
-    put({This, gitProcessHelper}, 'GitProcessHelper':getInstance()),
-    put({This, includesString}, undefined),
-    ok.
+  def jparam_type(:jm_visit), do: AbFile
+  def jparam_type(_), do: nil
 
 
-new(FilterStringBasicArrayList) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilterStringBasicArrayList),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :trackedStrings, nil)
+    JR.put(this, :gitProcessHelper, nil)
+    JR.put(this, :includesString, nil)
+    nil
+  end
 
-'$init'(This, FilterStringBasicArrayList) ->
-        'IncludeFileExtensionsBooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
-        init_fields(This),
-        put({This, includesString}, undefined).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :trackedStrings, TrackedStrings.jm_getInstance())
+        JR.rput(this, :gitProcessHelper, GitProcessHelper.jm_getInstance())
+        
+    nil
+  end
 
-new(FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilterStringBasicArrayList, IncludesString),
-    This.
 
-'$init'(This, FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
-        'IncludeFileExtensionsBooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
-        init_fields(This),
-        put({This, includesString}, IncludesString).
+  def jnew(p_filterStringBasicArrayList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filterStringBasicArrayList)
+    this
+  end
 
-visit(This, File) ->
-        try
-        case (get({File, '$class'})):isDirectory(File) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        case ((get({This, includesString}) =:= undefined) orelse ((fun(Target_N66228) -> (get({Target_N66228, '$class'})):indexOf(Target_N66228, get({This, includesString})) end)((get({File, '$class'})):getAbsolutePath(File)) >= 0)) of
-            true ->
-            throw({'$return', 'IncludeFileExtensionsBooleanFileVisitor':visit(This, File)});
-            false ->
-            throw({'$return', false})
+  def jinit(this, p_filterStringBasicArrayList) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        IncludeFileExtensionsBooleanFileVisitor.jinit(this, p_filterStringBasicArrayList)
+        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jinitfields(this)
+        JR.rput(this, :includesString, nil)
+    end)
+  end
+
+
+  def jnew(p_filterStringBasicArrayList, p_includesString) when (is_binary(p_includesString) or is_nil(p_includesString)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filterStringBasicArrayList, p_includesString)
+    this
+  end
+
+  def jinit(this, p_filterStringBasicArrayList, p_includesString) when (is_binary(p_includesString) or is_nil(p_includesString)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        IncludeFileExtensionsBooleanFileVisitor.jinit(this, p_filterStringBasicArrayList)
+        DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jinitfields(this)
+        JR.rput(this, :includesString, p_includesString)
+    end)
+  end
+
+
+  def jm_visit(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(p_file, :jm_isDirectory, []) do
+            throw({:jreturn, true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        if ((JR.get(this, :includesString) == nil) || (JR.call(JR.call(p_file, :jm_getAbsolutePath, []), :jm_indexOf, [JR.get(this, :includesString)]) >= 0)) do
+            throw({:jreturn, JR.scall(IncludeFileExtensionsBooleanFileVisitor, :jm_visit, [this, p_file])})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
 
-visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameString =:= undefined) ->
-        try
-        FilePath = (get({File, '$class'})):getPath(File),
-        case 'IncludeFileExtensionsBooleanFileVisitor':visit(This, File, FileNameString) of
-            true ->
-            case (not ((((string:find(FilePath, get({get({This, trackedStrings}), 'APPLICATION'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'APP'})) =/= nomatch)) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'HTML_TEMP'})) =/= nomatch)))) of
-                true ->
-                case (not (((string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_WINDOWS'})) =/= nomatch) orelse (string:find(FilePath, get({get({This, trackedStrings}), 'TARGET_PATH_UNIX'})) =/= nomatch)))) of
-                    true ->
-                    case (get({get({This, gitProcessHelper}), '$class'})):isTracked(get({This, gitProcessHelper}), File) of
-                        true ->
-                        throw({'$return', true});
-                        false ->
-                        ok
-                    end;
-                    false ->
-                    ok
-                end;
-                false ->
-                ok
-            end;
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        CommonFileStrings = 'CommonDataFileStrings':getInstance(),
-        List = 'BasicArrayListD':new(),
-        (get({List, '$class'})):add(List, get({CommonFileStrings, 'JAVA'})),
-        FilePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java",
-        Result = (fun(Target_N67106) -> (get({Target_N67106, '$class'})):visit(Target_N67106, 'AbFile':createAbFileFromRawPath(FilePath)) end)('DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor':new(List)),
-        io:format("~ts~n", [allbinary_java:to_string(lists:concat([lists:concat([FilePath, " is Tracked: "]), Result]))]).
+  def jm_visit(this, p_file, p_fileNameString) when (is_binary(p_fileNameString) or is_nil(p_fileNameString)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_filePath = JR.call(p_file, :jm_getPath, [])
+        if JR.scall(IncludeFileExtensionsBooleanFileVisitor, :jm_visit, [this, p_file, p_fileNameString]) do
+            if !(((JR.call(l_filePath, :jm_contains, [JR.get(JR.get(this, :trackedStrings), :APPLICATION)]) || JR.call(l_filePath, :jm_contains, [JR.get(JR.get(this, :trackedStrings), :APP)])) || JR.call(l_filePath, :jm_contains, [JR.get(JR.get(this, :trackedStrings), :HTML_TEMP)]))) do
+                if !((JR.call(l_filePath, :jm_contains, [JR.get(JR.get(this, :trackedStrings), :TARGET_PATH_WINDOWS)]) || JR.call(l_filePath, :jm_contains, [JR.get(JR.get(this, :trackedStrings), :TARGET_PATH_UNIX)]))) do
+                    if JR.call(JR.get(this, :gitProcessHelper), :jm_isTracked, [p_file]) do
+                        throw({:jreturn, true})
+                    else
+                        nil
+                    end
+                else
+                    nil
+                end
+            else
+                nil
+            end
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+  def jm_visit(this, a1, a2), do: JR.scall(IncludeFileExtensionsBooleanFileVisitor, :jm_visit, [this, a1, a2])
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      _ = nil
+        l_commonFileStrings = CommonDataFileStrings.jm_getInstance()
+        l_list = BasicArrayListD.jnew()
+        JR.call(l_list, :jm_add, [JR.get(l_commonFileStrings, :JAVA)])
+        l_filePath = "G:\\mnt\\bc\\mydev\\games\\ZeptoRacer\\platform\\j2se\\ZeptoRacerStaticPathsJ2SEM\\target\\dependency\\org\\allbinary\\logic\\system\\security\\licensing\\ZeptoRacerPCClientInformation.java"
+        l_result = JR.call(DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor.jnew(l_list), :jm_visit, [AbFile.jm_createAbFileFromRawPath(l_filePath)])
+        IO.puts(JR.str(JR.str(l_filePath) <> " is Tracked: " <> JR.str(l_result)))
+    end)
+  end
+end
+
 

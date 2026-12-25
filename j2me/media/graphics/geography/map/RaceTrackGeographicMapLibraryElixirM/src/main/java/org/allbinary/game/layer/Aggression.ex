@@ -16,6 +16,7 @@
 defmodule Aggression do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -37,9 +38,9 @@ defmodule Aggression do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :ram, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
-        JR.put(this, :projectile, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
-        JR.put(this, :drops, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.rput(this, :ram, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.rput(this, :projectile, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.rput(this, :drops, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
     nil
   end
 
@@ -54,77 +55,56 @@ defmodule Aggression do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ram, p_ram)
-      JR.lset(f, :projectile, p_projectile)
-      JR.lset(f, :drops, p_drops)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setRam, [JR.lget(f, :ram)])
-        JR.call(this, :jm_setProjectile, [JR.lget(f, :projectile)])
-        JR.call(this, :jm_setDrops, [JR.lget(f, :drops)])
+        JR.call(this, :jm_setRam, [p_ram])
+        JR.call(this, :jm_setProjectile, [p_projectile])
+        JR.call(this, :jm_setDrops, [p_drops])
     end)
   end
 
 
   def jm_getRam(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :ram)})
-    end)
+    _ = this
+    JR.get(this, :ram)
   end
 
 
   def jm_setRam(this, p_ram) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ram, p_ram)
-        JR.put(this, :ram, JR.lget(f, :ram))
+      _ = nil
+        JR.rput(this, :ram, p_ram)
     end)
   end
 
 
   def jm_getProjectile(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :projectile)})
-    end)
+    _ = this
+    JR.get(this, :projectile)
   end
 
 
   def jm_setProjectile(this, p_projectile) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :projectile, p_projectile)
-        JR.put(this, :projectile, JR.lget(f, :projectile))
+      _ = nil
+        JR.rput(this, :projectile, p_projectile)
     end)
   end
 
 
   def jm_getDrops(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :drops)})
-    end)
+    _ = this
+    JR.get(this, :drops)
   end
 
 
   def jm_setDrops(this, p_drops) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :drops, p_drops)
-        JR.put(this, :drops, JR.lget(f, :drops))
+      _ = nil
+        JR.rput(this, :drops, p_drops)
     end)
   end
 end

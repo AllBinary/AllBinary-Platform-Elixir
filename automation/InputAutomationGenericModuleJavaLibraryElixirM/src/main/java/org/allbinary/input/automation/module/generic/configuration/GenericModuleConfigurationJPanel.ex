@@ -1,360 +1,537 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.configuration
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfiles
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionsJPanel
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration
 
--module('GenericModuleConfigurationJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements GenericModuleConfigurationInterface
+defmodule GenericModuleConfigurationJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jinterfaces(), do: [GenericModuleConfigurationInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, genericProfiles}, undefined),
-    put({This, selectedGenericProfile}, undefined),
-    put({This, blankGenericProfileActionsJPanel}, undefined),
-    put({This, buttonGroup2}, undefined),
-    put({This, captureComparisonJCheckBox}, undefined),
-    put({This, captureMotionAnalysisJCheckBox}, undefined),
-    put({This, deleteProfileJButton}, undefined),
-    put({This, genericJTabbedPane}, undefined),
-    put({This, genericProfilesJList}, undefined),
-    put({This, genericProfilesJPanel}, undefined),
-    put({This, genericProfilesJScrollPane}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jLabel2}, undefined),
-    put({This, jLabel3}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, newProfileJButton}, undefined),
-    put({This, newProfileJDialog}, undefined),
-    put({This, newProfileNameJLabel}, undefined),
-    put({This, newProfileNameJTextField}, undefined),
-    put({This, okNewProfileJButton}, undefined),
-    put({This, savedCaptureJRadioButton}, undefined),
-    put({This, screenCaptureJRadioButton}, undefined),
-    ok.
+  def jparam_type(:jm_savedCaptureJRadioButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_screenCaptureJRadioButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_captureMotionAnalysisJCheckBoxActionPerformed), do: ActionEvent
+  def jparam_type(:jm_captureComparisonJCheckBoxActionPerformed), do: ActionEvent
+  def jparam_type(:jm_updateProfileUI), do: String
+  def jparam_type(:jm_setBlankGenericProfileActionsJPanel), do: JPanel
+  def jparam_type(:jm_setGenericProfiles), do: GenericProfiles
+  def jparam_type(:jm_setSelectedGenericProfile), do: GenericProfile
+  def jparam_type(:jm_genericProfilesJListValueChanged), do: ListSelectionEvent
+  def jparam_type(:jm_deleteProfileJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_okNewProfileJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_newProfileJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :stringUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :genericProfiles, nil)
+    JR.put(this, :selectedGenericProfile, nil)
+    JR.put(this, :blankGenericProfileActionsJPanel, nil)
+    JR.put(this, :buttonGroup2, nil)
+    JR.put(this, :captureComparisonJCheckBox, nil)
+    JR.put(this, :captureMotionAnalysisJCheckBox, nil)
+    JR.put(this, :deleteProfileJButton, nil)
+    JR.put(this, :genericJTabbedPane, nil)
+    JR.put(this, :genericProfilesJList, nil)
+    JR.put(this, :genericProfilesJPanel, nil)
+    JR.put(this, :genericProfilesJScrollPane, nil)
+    JR.put(this, :jLabel1, nil)
+    JR.put(this, :jLabel2, nil)
+    JR.put(this, :jLabel3, nil)
+    JR.put(this, :jPanel1, nil)
+    JR.put(this, :newProfileJButton, nil)
+    JR.put(this, :newProfileJDialog, nil)
+    JR.put(this, :newProfileNameJLabel, nil)
+    JR.put(this, :newProfileNameJTextField, nil)
+    JR.put(this, :okNewProfileJButton, nil)
+    JR.put(this, :savedCaptureJRadioButton, nil)
+    JR.put(this, :screenCaptureJRadioButton, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        (get({This, '$class'})):setGenericProfiles(This, 'GenericProfiles':new(get({'GenericProfiles', 'DEFAULT_FILE'}))),
-        (get({This, '$class'})):selectFirstElement(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-initComponents(This) ->
-        put({This, newProfileJDialog}, 'JDialog':new()),
-        put({This, okNewProfileJButton}, 'JButton':new()),
-        put({This, newProfileNameJLabel}, 'JLabel':new()),
-        put({This, newProfileNameJTextField}, 'JTextField':new()),
-        put({This, buttonGroup2}, 'ButtonGroup':new()),
-        put({This, genericJTabbedPane}, 'JTabbedPane':new()),
-        put({This, genericProfilesJPanel}, 'JPanel':new()),
-        put({This, genericProfilesJScrollPane}, 'JScrollPane':new()),
-        put({This, genericProfilesJList}, 'JList':new()),
-        put({This, newProfileJButton}, 'JButton':new()),
-        put({This, deleteProfileJButton}, 'JButton':new()),
-        put({This, jPanel1}, 'JPanel':new()),
-        put({This, screenCaptureJRadioButton}, 'JRadioButton':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        put({This, jLabel2}, 'JLabel':new()),
-        put({This, savedCaptureJRadioButton}, 'JRadioButton':new()),
-        put({This, captureMotionAnalysisJCheckBox}, 'JCheckBox':new()),
-        put({This, captureComparisonJCheckBox}, 'JCheckBox':new()),
-        put({This, jLabel3}, 'JLabel':new()),
-        put({This, blankGenericProfileActionsJPanel}, 'JPanel':new()),
-        (get({get({This, newProfileJDialog}), '$class'})):setMinimumSize(get({This, newProfileJDialog}), 'Dimension':new(250, 150)),
-        (get({get({This, newProfileJDialog}), '$class'})):setResizable(get({This, newProfileJDialog}), false),
-        (get({get({This, okNewProfileJButton}), '$class'})):setText(get({This, okNewProfileJButton}), "Ok"),
-        (get({get({This, okNewProfileJButton}), '$class'})):addActionListener(get({This, okNewProfileJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, newProfileNameJLabel}), '$class'})):setText(get({This, newProfileNameJLabel}), "New Profile Name"),
-        NewProfileJDialogLayout = 'GroupLayout':new((get({get({This, newProfileJDialog}), '$class'})):getContentPane(get({This, newProfileJDialog}))),
-        (fun(Target_N67738) -> (get({Target_N67738, '$class'})):setLayout(Target_N67738, NewProfileJDialogLayout) end)((get({get({This, newProfileJDialog}), '$class'})):getContentPane(get({This, newProfileJDialog}))),
-        (get({NewProfileJDialogLayout, '$class'})):setHorizontalGroup(NewProfileJDialogLayout, (fun(Target_N67797) -> (get({Target_N67797, '$class'})):addGroup(Target_N67797, (fun(Target_N67865) -> (get({Target_N67865, '$class'})):addContainerGap(Target_N67865, 35, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N67872) -> (get({Target_N67872, '$class'})):addGroup(Target_N67872, (fun(Target_N67897) -> (get({Target_N67897, '$class'})):addGroup(Target_N67897, (fun(Target_N68171) -> (get({Target_N68171, '$class'})):addComponent(Target_N68171, get({This, okNewProfileJButton})) end)((fun(Target_N68178) -> (get({Target_N68178, '$class'})):addGap(Target_N68178, 100, 100, 100) end)((get({NewProfileJDialogLayout, '$class'})):createSequentialGroup(NewProfileJDialogLayout)))) end)((fun(Target_N67904) -> (get({Target_N67904, '$class'})):addGroup(Target_N67904, (fun(Target_N68041) -> (get({Target_N68041, '$class'})):addComponent(Target_N68041, get({This, newProfileNameJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 180, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N68048) -> (get({Target_N68048, '$class'})):addGap(Target_N68048, 30, 30, 30) end)((get({NewProfileJDialogLayout, '$class'})):createSequentialGroup(NewProfileJDialogLayout)))) end)((fun(Target_N67911) -> (get({Target_N67911, '$class'})):addGroup(Target_N67911, (fun(Target_N67979) -> (get({Target_N67979, '$class'})):addComponent(Target_N67979, get({This, newProfileNameJLabel})) end)((fun(Target_N67986) -> (get({Target_N67986, '$class'})):addGap(Target_N67986, 80, 80, 80) end)((get({NewProfileJDialogLayout, '$class'})):createSequentialGroup(NewProfileJDialogLayout)))) end)((get({NewProfileJDialogLayout, '$class'})):createParallelGroup(NewProfileJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))))) end)((get({NewProfileJDialogLayout, '$class'})):createSequentialGroup(NewProfileJDialogLayout)))) end)((get({NewProfileJDialogLayout, '$class'})):createParallelGroup(NewProfileJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({NewProfileJDialogLayout, '$class'})):setVerticalGroup(NewProfileJDialogLayout, (fun(Target_N68282) -> (get({Target_N68282, '$class'})):addGroup(Target_N68282, (fun(Target_N68350) -> (get({Target_N68350, '$class'})):addComponent(Target_N68350, get({This, okNewProfileJButton})) end)((fun(Target_N68357) -> (get({Target_N68357, '$class'})):addGap(Target_N68357, 20, 20, 20) end)((fun(Target_N68364) -> (get({Target_N68364, '$class'})):addComponent(Target_N68364, get({This, newProfileNameJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N68371) -> (get({Target_N68371, '$class'})):addGap(Target_N68371, 16, 16, 16) end)((fun(Target_N68378) -> (get({Target_N68378, '$class'})):addComponent(Target_N68378, get({This, newProfileNameJLabel})) end)((fun(Target_N68385) -> (get({Target_N68385, '$class'})):addGap(Target_N68385, 10, 10, 10) end)((get({NewProfileJDialogLayout, '$class'})):createSequentialGroup(NewProfileJDialogLayout)))))))) end)((get({NewProfileJDialogLayout, '$class'})):createParallelGroup(NewProfileJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 0)),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(400, 300)),
-        (get({This, '$class'})):setPreferredSize(This, 'Dimension':new(700, 700)),
-        (get({get({This, genericJTabbedPane}), '$class'})):setToolTipText(get({This, genericJTabbedPane}), get({get({This, stringUtil}), 'EMPTY_STRING'})),
-        (get({get({This, genericJTabbedPane}), '$class'})):setMinimumSize(get({This, genericJTabbedPane}), 'Dimension':new(800, 600)),
-        (get({get({This, genericProfilesJPanel}), '$class'})):setMinimumSize(get({This, genericProfilesJPanel}), 'Dimension':new(400, 300)),
-        (get({get({This, genericProfilesJPanel}), '$class'})):setPreferredSize(get({This, genericProfilesJPanel}), 'Dimension':new(0, 0)),
-        (get({get({This, genericProfilesJList}), '$class'})):addListSelectionListener(get({This, genericProfilesJList}), 'ListSelectionListener':new() % Java anonymous class body: implement it as a module
-%             ok % valueChanged
-),
-        (get({get({This, genericProfilesJScrollPane}), '$class'})):setViewportView(get({This, genericProfilesJScrollPane}), get({This, genericProfilesJList})),
-        (get({get({This, newProfileJButton}), '$class'})):setText(get({This, newProfileJButton}), "New"),
-        (get({get({This, newProfileJButton}), '$class'})):setToolTipText(get({This, newProfileJButton}), "Creates a new profile"),
-        (get({get({This, newProfileJButton}), '$class'})):addActionListener(get({This, newProfileJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, deleteProfileJButton}), '$class'})):setText(get({This, deleteProfileJButton}), "Delete"),
-        (get({get({This, deleteProfileJButton}), '$class'})):setToolTipText(get({This, deleteProfileJButton}), "Deletes the selected profile"),
-        (get({get({This, deleteProfileJButton}), '$class'})):addActionListener(get({This, deleteProfileJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jPanel1}), '$class'})):setPreferredSize(get({This, jPanel1}), 'Dimension':new(1000, 100)),
-        (get({get({This, screenCaptureJRadioButton}), '$class'})):setText(get({This, screenCaptureJRadioButton}), "Screen Captures"),
-        (get({get({This, screenCaptureJRadioButton}), '$class'})):setToolTipText(get({This, screenCaptureJRadioButton}), "Records the screen into memory for logical processing"),
-        (get({get({This, screenCaptureJRadioButton}), '$class'})):setBorder(get({This, screenCaptureJRadioButton}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, screenCaptureJRadioButton}), '$class'})):setMargin(get({This, screenCaptureJRadioButton}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, screenCaptureJRadioButton}), '$class'})):addActionListener(get({This, screenCaptureJRadioButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Profile Options"),
-        (get({get({This, jLabel2}), '$class'})):setText(get({This, jLabel2}), "Process From:"),
-        (get({get({This, savedCaptureJRadioButton}), '$class'})):setText(get({This, savedCaptureJRadioButton}), "Saved Images"),
-        (get({get({This, savedCaptureJRadioButton}), '$class'})):setToolTipText(get({This, savedCaptureJRadioButton}), "Loads images from files for logical processing.  Usually for debugging your profile actions"),
-        (get({get({This, savedCaptureJRadioButton}), '$class'})):setBorder(get({This, savedCaptureJRadioButton}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, savedCaptureJRadioButton}), '$class'})):setMargin(get({This, savedCaptureJRadioButton}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, savedCaptureJRadioButton}), '$class'})):addActionListener(get({This, savedCaptureJRadioButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):setText(get({This, captureMotionAnalysisJCheckBox}), "Motion Analysis"),
-        (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):setToolTipText(get({This, captureMotionAnalysisJCheckBox}), "Uses image comparison and contraints to locate moving objects"),
-        (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):setBorder(get({This, captureMotionAnalysisJCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):setMargin(get({This, captureMotionAnalysisJCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):addActionListener(get({This, captureMotionAnalysisJCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, captureComparisonJCheckBox}), '$class'})):setText(get({This, captureComparisonJCheckBox}), "Comparison"),
-        (get({get({This, captureComparisonJCheckBox}), '$class'})):setToolTipText(get({This, captureComparisonJCheckBox}), "Compares the last two input images for multi image logic"),
-        (get({get({This, captureComparisonJCheckBox}), '$class'})):setBorder(get({This, captureComparisonJCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, captureComparisonJCheckBox}), '$class'})):setMargin(get({This, captureComparisonJCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, captureComparisonJCheckBox}), '$class'})):addActionListener(get({This, captureComparisonJCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel3}), '$class'})):setText(get({This, jLabel3}), "Image Processing:"),
-        (get({get({This, jLabel3}), '$class'})):setToolTipText(get({This, jLabel3}), "Turns on/off various extended image processing"),
-        JPanel1Layout = 'GroupLayout':new(get({This, jPanel1})),
-        (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), JPanel1Layout),
-        (get({JPanel1Layout, '$class'})):setHorizontalGroup(JPanel1Layout, (fun(Target_N71415) -> (get({Target_N71415, '$class'})):addGroup(Target_N71415, (fun(Target_N71483) -> (get({Target_N71483, '$class'})):addContainerGap(Target_N71483, 22, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N71490) -> (get({Target_N71490, '$class'})):addGroup(Target_N71490, (fun(Target_N71515) -> (get({Target_N71515, '$class'})):addComponent(Target_N71515, get({This, jLabel3})) end)((fun(Target_N71522) -> (get({Target_N71522, '$class'})):addComponent(Target_N71522, get({This, captureComparisonJCheckBox})) end)((fun(Target_N71529) -> (get({Target_N71529, '$class'})):addComponent(Target_N71529, get({This, captureMotionAnalysisJCheckBox})) end)((fun(Target_N71536) -> (get({Target_N71536, '$class'})):addComponent(Target_N71536, get({This, savedCaptureJRadioButton})) end)((fun(Target_N71543) -> (get({Target_N71543, '$class'})):addComponent(Target_N71543, get({This, jLabel2})) end)((fun(Target_N71550) -> (get({Target_N71550, '$class'})):addComponent(Target_N71550, get({This, jLabel1})) end)((fun(Target_N71557) -> (get({Target_N71557, '$class'})):addComponent(Target_N71557, get({This, screenCaptureJRadioButton})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))))))))) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout)))) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({JPanel1Layout, '$class'})):setVerticalGroup(JPanel1Layout, (fun(Target_N71758) -> (get({Target_N71758, '$class'})):addGroup(Target_N71758, (fun(Target_N71826) -> (get({Target_N71826, '$class'})):addContainerGap(Target_N71826, 106, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N71833) -> (get({Target_N71833, '$class'})):addComponent(Target_N71833, get({This, captureMotionAnalysisJCheckBox})) end)((fun(Target_N71840) -> (get({Target_N71840, '$class'})):addPreferredGap(Target_N71840, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N71847) -> (get({Target_N71847, '$class'})):addComponent(Target_N71847, get({This, captureComparisonJCheckBox})) end)((fun(Target_N71854) -> (get({Target_N71854, '$class'})):addGap(Target_N71854, 7, 7, 7) end)((fun(Target_N71861) -> (get({Target_N71861, '$class'})):addComponent(Target_N71861, get({This, jLabel3})) end)((fun(Target_N71868) -> (get({Target_N71868, '$class'})):addPreferredGap(Target_N71868, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N71875) -> (get({Target_N71875, '$class'})):addComponent(Target_N71875, get({This, savedCaptureJRadioButton})) end)((fun(Target_N71882) -> (get({Target_N71882, '$class'})):addPreferredGap(Target_N71882, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N71889) -> (get({Target_N71889, '$class'})):addComponent(Target_N71889, get({This, screenCaptureJRadioButton})) end)((fun(Target_N71896) -> (get({Target_N71896, '$class'})):addGap(Target_N71896, 7, 7, 7) end)((fun(Target_N71903) -> (get({Target_N71903, '$class'})):addComponent(Target_N71903, get({This, jLabel2})) end)((fun(Target_N71910) -> (get({Target_N71910, '$class'})):addPreferredGap(Target_N71910, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N71917) -> (get({Target_N71917, '$class'})):addComponent(Target_N71917, get({This, jLabel1})) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout)))))))))))))))) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        GenericProfilesJPanelLayout = 'GroupLayout':new(get({This, genericProfilesJPanel})),
-        (get({get({This, genericProfilesJPanel}), '$class'})):setLayout(get({This, genericProfilesJPanel}), GenericProfilesJPanelLayout),
-        (get({GenericProfilesJPanelLayout, '$class'})):setHorizontalGroup(GenericProfilesJPanelLayout, (fun(Target_N72400) -> (get({Target_N72400, '$class'})):addGroup(Target_N72400, (fun(Target_N72468) -> (get({Target_N72468, '$class'})):addContainerGap(Target_N72468) end)((fun(Target_N72475) -> (get({Target_N72475, '$class'})):addGroup(Target_N72475, (fun(Target_N72500) -> (get({Target_N72500, '$class'})):addGroup(Target_N72500, (fun(Target_N72684) -> (get({Target_N72684, '$class'})):addComponent(Target_N72684, get({This, jPanel1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 119, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N72691) -> (get({Target_N72691, '$class'})):addPreferredGap(Target_N72691, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72698) -> (get({Target_N72698, '$class'})):addComponent(Target_N72698, get({This, genericProfilesJScrollPane}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({GenericProfilesJPanelLayout, '$class'})):createSequentialGroup(GenericProfilesJPanelLayout))))) end)((fun(Target_N72507) -> (get({Target_N72507, '$class'})):addGroup(Target_N72507, (fun(Target_N72575) -> (get({Target_N72575, '$class'})):addComponent(Target_N72575, get({This, deleteProfileJButton})) end)((fun(Target_N72582) -> (get({Target_N72582, '$class'})):addPreferredGap(Target_N72582, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N72589) -> (get({Target_N72589, '$class'})):addComponent(Target_N72589, get({This, newProfileJButton})) end)((get({GenericProfilesJPanelLayout, '$class'})):createSequentialGroup(GenericProfilesJPanelLayout))))) end)((get({GenericProfilesJPanelLayout, '$class'})):createParallelGroup(GenericProfilesJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({GenericProfilesJPanelLayout, '$class'})):createSequentialGroup(GenericProfilesJPanelLayout)))) end)((get({GenericProfilesJPanelLayout, '$class'})):createParallelGroup(GenericProfilesJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({GenericProfilesJPanelLayout, '$class'})):setVerticalGroup(GenericProfilesJPanelLayout, (fun(Target_N72967) -> (get({Target_N72967, '$class'})):addGroup(Target_N72967, (fun(Target_N73035) -> (get({Target_N73035, '$class'})):addGroup(Target_N73035, (fun(Target_N73219) -> (get({Target_N73219, '$class'})):addComponent(Target_N73219, get({This, genericProfilesJScrollPane}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 246, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N73226) -> (get({Target_N73226, '$class'})):addComponent(Target_N73226, get({This, jPanel1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 246, get({'Short', 'MAX_VALUE'})) end)((get({GenericProfilesJPanelLayout, '$class'})):createParallelGroup(GenericProfilesJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N73042) -> (get({Target_N73042, '$class'})):addPreferredGap(Target_N73042, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N73049) -> (get({Target_N73049, '$class'})):addGroup(Target_N73049, (fun(Target_N73074) -> (get({Target_N73074, '$class'})):addComponent(Target_N73074, get({This, deleteProfileJButton})) end)((fun(Target_N73081) -> (get({Target_N73081, '$class'})):addComponent(Target_N73081, get({This, newProfileJButton})) end)((get({GenericProfilesJPanelLayout, '$class'})):createParallelGroup(GenericProfilesJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({GenericProfilesJPanelLayout, '$class'})):createSequentialGroup(GenericProfilesJPanelLayout))))) end)((get({GenericProfilesJPanelLayout, '$class'})):createParallelGroup(GenericProfilesJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({get({This, genericJTabbedPane}), '$class'})):addTab(get({This, genericJTabbedPane}), "Profiles", get({This, genericProfilesJPanel})),
-        BlankGenericProfileActionsJPanelLayout = 'GroupLayout':new(get({This, blankGenericProfileActionsJPanel})),
-        (get({get({This, blankGenericProfileActionsJPanel}), '$class'})):setLayout(get({This, blankGenericProfileActionsJPanel}), BlankGenericProfileActionsJPanelLayout),
-        (get({BlankGenericProfileActionsJPanelLayout, '$class'})):setHorizontalGroup(BlankGenericProfileActionsJPanelLayout, (fun(Target_N73604) -> (get({Target_N73604, '$class'})):addGap(Target_N73604, 0, 395, get({'Short', 'MAX_VALUE'})) end)((get({BlankGenericProfileActionsJPanelLayout, '$class'})):createParallelGroup(BlankGenericProfileActionsJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({BlankGenericProfileActionsJPanelLayout, '$class'})):setVerticalGroup(BlankGenericProfileActionsJPanelLayout, (fun(Target_N73721) -> (get({Target_N73721, '$class'})):addGap(Target_N73721, 0, 275, get({'Short', 'MAX_VALUE'})) end)((get({BlankGenericProfileActionsJPanelLayout, '$class'})):createParallelGroup(BlankGenericProfileActionsJPanelLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({get({This, genericJTabbedPane}), '$class'})):addTab(get({This, genericJTabbedPane}), "Actions", get({This, blankGenericProfileActionsJPanel})),
-        (get({This, '$class'})):add(This, get({This, genericJTabbedPane})).
 
-savedCaptureJRadioButtonActionPerformed(This, Evt) ->
-        try
-            case (get({get({This, savedCaptureJRadioButton}), '$class'})):isSelected(get({This, savedCaptureJRadioButton})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Selected", This, "savedCaptureJRadioButtonActionPerformed"),
-                (fun(Target_N73986) -> (get({Target_N73986, '$class'})):add(Target_N73986, get({'GenericProfileDataWorkerType', 'SAVED_CAPTURE'})) end)((get({This, '$class'})):getSelectedGenericProfile(This)),
-                (fun(Target_N74028) -> (get({Target_N74028, '$class'})):remove(Target_N74028, get({'GenericProfileDataWorkerType', 'SCREEN_CAPTURE'})) end)((get({This, '$class'})):getSelectedGenericProfile(This)),
-                (get({get({This, screenCaptureJRadioButton}), '$class'})):setSelected(get({This, screenCaptureJRadioButton}), false),
-                (fun(Target_N74100) -> (get({Target_N74100, '$class'})):save(Target_N74100) end)((get({This, '$class'})):getGenericProfiles(This));
-                false -> ok
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        __MODULE__.jm_setGenericProfiles(this, GenericProfiles.jnew(GenericProfiles.jstatic_DEFAULT_FILE()))
+        __MODULE__.jm_selectFirstElement(this)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :newProfileJDialog, JDialog.jnew())
+        JR.rput(this, :okNewProfileJButton, JButton.jnew())
+        JR.rput(this, :newProfileNameJLabel, JLabel.jnew())
+        JR.rput(this, :newProfileNameJTextField, JTextField.jnew())
+        JR.rput(this, :buttonGroup2, ButtonGroup.jnew())
+        JR.rput(this, :genericJTabbedPane, JTabbedPane.jnew())
+        JR.rput(this, :genericProfilesJPanel, JPanel.jnew())
+        JR.rput(this, :genericProfilesJScrollPane, JScrollPane.jnew())
+        JR.rput(this, :genericProfilesJList, JList.jnew())
+        JR.rput(this, :newProfileJButton, JButton.jnew())
+        JR.rput(this, :deleteProfileJButton, JButton.jnew())
+        JR.rput(this, :jPanel1, JPanel.jnew())
+        JR.rput(this, :screenCaptureJRadioButton, JRadioButton.jnew())
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.rput(this, :jLabel2, JLabel.jnew())
+        JR.rput(this, :savedCaptureJRadioButton, JRadioButton.jnew())
+        JR.rput(this, :captureMotionAnalysisJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :captureComparisonJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :jLabel3, JLabel.jnew())
+        JR.rput(this, :blankGenericProfileActionsJPanel, JPanel.jnew())
+        JR.call(JR.get(this, :newProfileJDialog), :jm_setMinimumSize, [Dimension.jnew(250, 150)])
+        JR.call(JR.get(this, :newProfileJDialog), :jm_setResizable, [false])
+        JR.call(JR.get(this, :okNewProfileJButton), :jm_setText, ["Ok"])
+        JR.call(JR.get(this, :okNewProfileJButton), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :newProfileNameJLabel), :jm_setText, ["New Profile Name"])
+        l_newProfileJDialogLayout = GroupLayout.jnew(JR.call(JR.get(this, :newProfileJDialog), :jm_getContentPane, []))
+        JR.call(JR.call(JR.get(this, :newProfileJDialog), :jm_getContentPane, []), :jm_setLayout, [l_newProfileJDialogLayout])
+        JR.call(l_newProfileJDialogLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_newProfileJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_newProfileJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_newProfileJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_newProfileJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [80, 80, 80]), :jm_addComponent, [JR.get(this, :newProfileNameJLabel)])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_newProfileJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [30, 30, 30]), :jm_addComponent, [JR.get(this, :newProfileNameJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), 180, GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_newProfileJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [100, 100, 100]), :jm_addComponent, [JR.get(this, :okNewProfileJButton)])])]), :jm_addContainerGap, [35, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_newProfileJDialogLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_newProfileJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_newProfileJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [10, 10, 10]), :jm_addComponent, [JR.get(this, :newProfileNameJLabel)]), :jm_addGap, [16, 16, 16]), :jm_addComponent, [JR.get(this, :newProfileNameJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addGap, [20, 20, 20]), :jm_addComponent, [JR.get(this, :okNewProfileJButton)])])])
+        JR.implicit(this, __MODULE__, :jm_setLayout, [J.GridLayout.jnew(1, 0)])
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(400, 300)])
+        JR.implicit(this, __MODULE__, :jm_setPreferredSize, [Dimension.jnew(700, 700)])
+        JR.call(JR.get(this, :genericJTabbedPane), :jm_setToolTipText, [JR.get(JR.get(this, :stringUtil), :EMPTY_STRING)])
+        JR.call(JR.get(this, :genericJTabbedPane), :jm_setMinimumSize, [Dimension.jnew(800, 600)])
+        JR.call(JR.get(this, :genericProfilesJPanel), :jm_setMinimumSize, [Dimension.jnew(400, 300)])
+        JR.call(JR.get(this, :genericProfilesJPanel), :jm_setPreferredSize, [Dimension.jnew(0, 0)])
+        JR.call(JR.get(this, :genericProfilesJList), :jm_addListSelectionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :genericProfilesJScrollPane), :jm_setViewportView, [JR.get(this, :genericProfilesJList)])
+        JR.call(JR.get(this, :newProfileJButton), :jm_setText, ["New"])
+        JR.call(JR.get(this, :newProfileJButton), :jm_setToolTipText, ["Creates a new profile"])
+        JR.call(JR.get(this, :newProfileJButton), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_3.jnew(this)])
+        JR.call(JR.get(this, :deleteProfileJButton), :jm_setText, ["Delete"])
+        JR.call(JR.get(this, :deleteProfileJButton), :jm_setToolTipText, ["Deletes the selected profile"])
+        JR.call(JR.get(this, :deleteProfileJButton), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_4.jnew(this)])
+        JR.call(JR.get(this, :jPanel1), :jm_setPreferredSize, [Dimension.jnew(1000, 100)])
+        JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setText, ["Screen Captures"])
+        JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setToolTipText, ["Records the screen into memory for logical processing"])
+        JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_5.jnew(this)])
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["Profile Options"])
+        JR.call(JR.get(this, :jLabel2), :jm_setText, ["Process From:"])
+        JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setText, ["Saved Images"])
+        JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setToolTipText, ["Loads images from files for logical processing.  Usually for debugging your profile actions"])
+        JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_6.jnew(this)])
+        JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_setText, ["Motion Analysis"])
+        JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_setToolTipText, ["Uses image comparison and contraints to locate moving objects"])
+        JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_7.jnew(this)])
+        JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_setText, ["Comparison"])
+        JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_setToolTipText, ["Compares the last two input images for multi image logic"])
+        JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_addActionListener, [GenericModuleConfigurationJPanel_Anon_initComponents_8.jnew(this)])
+        JR.call(JR.get(this, :jLabel3), :jm_setText, ["Image Processing:"])
+        JR.call(JR.get(this, :jLabel3), :jm_setToolTipText, ["Turns on/off various extended image processing"])
+        l_jPanel1Layout = GroupLayout.jnew(JR.get(this, :jPanel1))
+        JR.call(JR.get(this, :jPanel1), :jm_setLayout, [l_jPanel1Layout])
+        JR.call(l_jPanel1Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :screenCaptureJRadioButton)]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addComponent, [JR.get(this, :savedCaptureJRadioButton)]), :jm_addComponent, [JR.get(this, :captureMotionAnalysisJCheckBox)]), :jm_addComponent, [JR.get(this, :captureComparisonJCheckBox)]), :jm_addComponent, [JR.get(this, :jLabel3)])]), :jm_addContainerGap, [22, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_jPanel1Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addGap, [7, 7, 7]), :jm_addComponent, [JR.get(this, :screenCaptureJRadioButton)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :savedCaptureJRadioButton)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel3)]), :jm_addGap, [7, 7, 7]), :jm_addComponent, [JR.get(this, :captureComparisonJCheckBox)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :captureMotionAnalysisJCheckBox)]), :jm_addContainerGap, [106, J.Short.jstatic_MAX_VALUE()])])])
+        l_genericProfilesJPanelLayout = GroupLayout.jnew(JR.get(this, :genericProfilesJPanel))
+        JR.call(JR.get(this, :genericProfilesJPanel), :jm_setLayout, [l_genericProfilesJPanelLayout])
+        JR.call(l_genericProfilesJPanelLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :newProfileJButton)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :deleteProfileJButton)])]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :genericProfilesJScrollPane), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jPanel1), GroupLayout.jstatic_DEFAULT_SIZE(), 119, J.Short.jstatic_MAX_VALUE()])])]), :jm_addContainerGap, [])])])
+        JR.call(l_genericProfilesJPanelLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :newProfileJButton)]), :jm_addComponent, [JR.get(this, :deleteProfileJButton)])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_genericProfilesJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :jPanel1), GroupLayout.jstatic_DEFAULT_SIZE(), 246, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :genericProfilesJScrollPane), GroupLayout.jstatic_DEFAULT_SIZE(), 246, J.Short.jstatic_MAX_VALUE()])])])])
+        JR.call(JR.get(this, :genericJTabbedPane), :jm_addTab, ["Profiles", JR.get(this, :genericProfilesJPanel)])
+        l_blankGenericProfileActionsJPanelLayout = GroupLayout.jnew(JR.get(this, :blankGenericProfileActionsJPanel))
+        JR.call(JR.get(this, :blankGenericProfileActionsJPanel), :jm_setLayout, [l_blankGenericProfileActionsJPanelLayout])
+        JR.call(l_blankGenericProfileActionsJPanelLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_blankGenericProfileActionsJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 395, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(l_blankGenericProfileActionsJPanelLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_blankGenericProfileActionsJPanelLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 275, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(JR.get(this, :genericJTabbedPane), :jm_addTab, ["Actions", JR.get(this, :blankGenericProfileActionsJPanel)])
+        JR.implicit(this, __MODULE__, :jm_add, [JR.get(this, :genericJTabbedPane)])
+    end)
+  end
+
+
+  def jm_savedCaptureJRadioButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_isSelected, []) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Selected", this, "savedCaptureJRadioButtonActionPerformed"])
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_add, [GenericProfileDataWorkerType.jstatic_SAVED_CAPTURE()])
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_remove, [GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE()])
+                JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setSelected, [false])
+                JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_save, [])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "savedCaptureJRadioButtonActionPerformed", E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "savedCaptureJRadioButtonActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-screenCaptureJRadioButtonActionPerformed(This, Evt) ->
-        try
-            case (get({get({This, screenCaptureJRadioButton}), '$class'})):isSelected(get({This, screenCaptureJRadioButton})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Selected", This, "screenCaptureJRadioButtonActionPerformed"),
-                (fun(Target_N74383) -> (get({Target_N74383, '$class'})):add(Target_N74383, get({'GenericProfileDataWorkerType', 'SCREEN_CAPTURE'})) end)((get({This, '$class'})):getSelectedGenericProfile(This)),
-                (fun(Target_N74425) -> (get({Target_N74425, '$class'})):remove(Target_N74425, get({'GenericProfileDataWorkerType', 'SAVED_CAPTURE'})) end)((get({This, '$class'})):getSelectedGenericProfile(This)),
-                (get({get({This, savedCaptureJRadioButton}), '$class'})):setSelected(get({This, savedCaptureJRadioButton}), false),
-                (fun(Target_N74497) -> (get({Target_N74497, '$class'})):save(Target_N74497) end)((get({This, '$class'})):getGenericProfiles(This));
-                false -> ok
+
+  def jm_screenCaptureJRadioButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_isSelected, []) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Selected", this, "screenCaptureJRadioButtonActionPerformed"])
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_add, [GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE()])
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_remove, [GenericProfileDataWorkerType.jstatic_SAVED_CAPTURE()])
+                JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setSelected, [false])
+                JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_save, [])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "screenCaptureJRadioButtonActionPerformed", E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "screenCaptureJRadioButtonActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-captureMotionAnalysisJCheckBoxActionPerformed(This, Evt) ->
-        try
-            case (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):isSelected(get({This, captureMotionAnalysisJCheckBox})) of
-                true ->
-                (fun(Target_N74792) -> (get({Target_N74792, '$class'})):add(Target_N74792, get({'GenericProfileDataWorkerType', 'MOTION'})) end)((get({This, '$class'})):getSelectedGenericProfile(This));
-                false ->
-                (fun(Target_N74743) -> (get({Target_N74743, '$class'})):remove(Target_N74743, get({'GenericProfileDataWorkerType', 'MOTION'})) end)((get({This, '$class'})):getSelectedGenericProfile(This))
-            end,
-            (fun(Target_N74837) -> (get({Target_N74837, '$class'})):save(Target_N74837) end)((get({This, '$class'})):getGenericProfiles(This))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "captureComparisonJCheckBoxActionPerformed", E)
-        end.
 
-captureComparisonJCheckBoxActionPerformed(This, Evt) ->
-        try
-            case (get({get({This, captureComparisonJCheckBox}), '$class'})):isSelected(get({This, captureComparisonJCheckBox})) of
-                true ->
-                (fun(Target_N75129) -> (get({Target_N75129, '$class'})):add(Target_N75129, get({'GenericProfileDataWorkerType', 'COMPARISON'})) end)((get({This, '$class'})):getSelectedGenericProfile(This));
-                false ->
-                (fun(Target_N75080) -> (get({Target_N75080, '$class'})):remove(Target_N75080, get({'GenericProfileDataWorkerType', 'COMPARISON'})) end)((get({This, '$class'})):getSelectedGenericProfile(This))
-            end,
-            (fun(Target_N75174) -> (get({Target_N75174, '$class'})):save(Target_N75174) end)((get({This, '$class'})):getGenericProfiles(This))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "captureComparisonJCheckBoxActionPerformed", E)
-        end.
+  def jm_captureMotionAnalysisJCheckBoxActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_isSelected, []) do
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_add, [GenericProfileDataWorkerType.jstatic_MOTION()])
+            else
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_remove, [GenericProfileDataWorkerType.jstatic_MOTION()])
+            end
+            JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_save, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "captureComparisonJCheckBoxActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-updateProfileUI(This, ProfileNameString) when (is_list(ProfileNameString) orelse ProfileNameString =:= undefined) ->
-        (fun(Target_N75382) -> (get({Target_N75382, '$class'})):removeAll(Target_N75382) end)((get({This, '$class'})):getBlankGenericProfileActionsJPanel(This)),
-        case (ProfileNameString =/= undefined) of
-            true ->
-            GenericProfileActionsJPanel = 'GenericProfileActionsJPanel':new(),
-            (get({This, '$class'})):setSelectedGenericProfile(This, (fun(Target_N75524) -> (get({Target_N75524, '$class'})):get(Target_N75524, ProfileNameString) end)((get({This, '$class'})):getGenericProfiles(This))),
-            (fun(Target_N75564) -> (get({Target_N75564, '$class'})):setGenericProfileActions(Target_N75564, 'GenericProfileActions':new(GenericProfileActionsJPanel, ProfileNameString)) end)((get({This, '$class'})):getSelectedGenericProfile(This)),
-            (get({GenericProfileActionsJPanel, '$class'})):setGenericProfileActions(GenericProfileActionsJPanel, (fun(Target_N75638) -> (get({Target_N75638, '$class'})):getGenericProfileActions(Target_N75638) end)((get({This, '$class'})):getSelectedGenericProfile(This))),
-            (get({GenericProfileActionsJPanel, '$class'})):selectFirstElement(GenericProfileActionsJPanel),
-            Layout = (fun(Target_N75698) -> (get({Target_N75698, '$class'})):getLayout(Target_N75698) end)((get({This, '$class'})):getBlankGenericProfileActionsJPanel(This)),
-            (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N75794) -> (get({Target_N75794, '$class'})):addComponent(Target_N75794, GenericProfileActionsJPanel, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N75801) -> (get({Target_N75801, '$class'})):addGap(Target_N75801, 0, 395, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-            (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N76026) -> (get({Target_N76026, '$class'})):addComponent(Target_N76026, GenericProfileActionsJPanel, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N76033) -> (get({Target_N76033, '$class'})):addGap(Target_N76033, 0, 256, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))),
-            (get({This, '$class'})):updateProfileOptions(This),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Setting Configuration Profile JPanel", This, "updateProfileUI");
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Null Configuration Profile", This, "updateProfileUI")
-        end.
 
-% throws Exception
-selectFirstElement(This) ->
-        (get({get({This, genericProfilesJList}), '$class'})):setModel(get({This, genericProfilesJList}), (fun(Target_N76380) -> (get({Target_N76380, '$class'})):getListModel(Target_N76380) end)((fun(Target_N76387) -> (get({Target_N76387, '$class'})):getDefaultListModelHelper(Target_N76387) end)((get({This, '$class'})):getGenericProfiles(This)))),
-        case ((fun(Target_N76417) -> (get({Target_N76417, '$class'})):getSize(Target_N76417) end)((get({get({This, genericProfilesJList}), '$class'})):getModel(get({This, genericProfilesJList}))) > 0) of
-            true ->
-            (get({get({This, genericProfilesJList}), '$class'})):setSelectedValue(get({This, genericProfilesJList}), (fun(Target_N76477) -> (get({Target_N76477, '$class'})):getElementAt(Target_N76477, 0) end)((get({get({This, genericProfilesJList}), '$class'})):getModel(get({This, genericProfilesJList}))), true),
-            (get({This, '$class'})):updateProfileUI(This, (fun(Target_N76536) -> (get({Target_N76536, '$class'})):getElementAt(Target_N76536, 0) end)((get({get({This, genericProfilesJList}), '$class'})):getModel(get({This, genericProfilesJList}))));
-            false -> ok
-        end.
+  def jm_captureComparisonJCheckBoxActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_isSelected, []) do
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_add, [GenericProfileDataWorkerType.jstatic_COMPARISON()])
+            else
+                JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_remove, [GenericProfileDataWorkerType.jstatic_COMPARISON()])
+            end
+            JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_save, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "captureComparisonJCheckBoxActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-updateProfileOptions(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "updateProfileOptions"),
-        GenericProfile = (get({This, '$class'})):getSelectedGenericProfile(This),
-        Vector = (get({GenericProfile, '$class'})):getGenericProfileDataWorkerTypeVector(GenericProfile),
-        (get({get({This, screenCaptureJRadioButton}), '$class'})):setSelected(get({This, screenCaptureJRadioButton}), false),
-        (get({get({This, savedCaptureJRadioButton}), '$class'})):setSelected(get({This, savedCaptureJRadioButton}), false),
-        (get({get({This, captureComparisonJCheckBox}), '$class'})):setSelected(get({This, captureComparisonJCheckBox}), false),
-        (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):setSelected(get({This, captureMotionAnalysisJCheckBox}), false),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            GenericProfileDataWorkerType = (get({Vector, '$class'})):get(Vector, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([(get({GenericProfile, '$class'})):getName(GenericProfile), " has GenericProfileDataWorkerType: "]), (get({GenericProfileDataWorkerType, '$class'})):toString(GenericProfileDataWorkerType)]), This, "updateProfileOptions"),
-            case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'SCREEN_CAPTURE'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Screen Capture Selected", This, "updateProfileOptions"),
-                (get({get({This, screenCaptureJRadioButton}), '$class'})):setSelected(get({This, screenCaptureJRadioButton}), true);
-                false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'SAVED_CAPTURE'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Saved Capture Selected", This, "updateProfileOptions"),
-                (get({get({This, savedCaptureJRadioButton}), '$class'})):setSelected(get({This, savedCaptureJRadioButton}), true);
-                false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'COMPARISON'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Checking Comparison Box", This, "updateProfileOptions"),
-                (get({get({This, captureComparisonJCheckBox}), '$class'})):setSelected(get({This, captureComparisonJCheckBox}), true);
-                false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'MOTION'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Checking Motion Box", This, "updateProfileOptions"),
-                (get({get({This, captureMotionAnalysisJCheckBox}), '$class'})):setSelected(get({This, captureMotionAnalysisJCheckBox}), true);
-                false -> ok
+
+  def jm_updateProfileUI(this, p_profileNameString) when (is_binary(p_profileNameString) or is_nil(p_profileNameString)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getBlankGenericProfileActionsJPanel, []), :jm_removeAll, [])
+        if (p_profileNameString != nil) do
+            l_genericProfileActionsJPanel = GenericProfileActionsJPanel.jnew()
+            JR.call(this, :jm_setSelectedGenericProfile, [JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_get, [p_profileNameString])])
+            JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_setGenericProfileActions, [GenericProfileActions.jnew(l_genericProfileActionsJPanel, p_profileNameString)])
+            JR.call(l_genericProfileActionsJPanel, :jm_setGenericProfileActions, [JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_getGenericProfileActions, [])])
+            JR.call(l_genericProfileActionsJPanel, :jm_selectFirstElement, [])
+            l_layout = JR.call(JR.call(this, :jm_getBlankGenericProfileActionsJPanel, []), :jm_getLayout, [])
+            JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 395, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [l_genericProfileActionsJPanel, GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])
+            JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 256, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [l_genericProfileActionsJPanel, GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])])
+            __MODULE__.jm_updateProfileOptions(this)
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Setting Configuration Profile JPanel", this, "updateProfileUI"])
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Null Configuration Profile", this, "updateProfileUI"])
+        end
+    end)
+  end
+
+  def jm_updateProfileUI(this, a1), do: JR.scall(JPanel, :jm_updateProfileUI, [this, a1])
+
+
+  def jm_selectFirstElement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :genericProfilesJList), :jm_setModel, [JR.call(JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_getDefaultListModelHelper, []), :jm_getListModel, [])])
+        if (JR.call(JR.call(JR.get(this, :genericProfilesJList), :jm_getModel, []), :jm_getSize, []) > 0) do
+            JR.call(JR.get(this, :genericProfilesJList), :jm_setSelectedValue, [JR.call(JR.call(JR.get(this, :genericProfilesJList), :jm_getModel, []), :jm_getElementAt, [0]), true])
+            __MODULE__.jm_updateProfileUI(this, JR.call(JR.call(JR.get(this, :genericProfilesJList), :jm_getModel, []), :jm_getElementAt, [0]))
+        end
+    end)
+  end
+
+
+  def jm_updateProfileOptions(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "updateProfileOptions"])
+        l_genericProfile = JR.call(this, :jm_getSelectedGenericProfile, [])
+        l_vector = JR.call(l_genericProfile, :jm_getGenericProfileDataWorkerTypeVector, [])
+        JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setSelected, [false])
+        JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setSelected, [false])
+        JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_setSelected, [false])
+        JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_setSelected, [false])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n80374 = fn jloop_n80374, l_index ->
+          if (l_index < l_size) do
+            l_genericProfileDataWorkerType = JR.call(l_vector, :jm_get, [l_index])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.call(l_genericProfile, :jm_getName, [])) <> " has GenericProfileDataWorkerType: " <> JR.str(JR.call(l_genericProfileDataWorkerType, :jm_toString, [])), this, "updateProfileOptions"])
+            if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE()) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Screen Capture Selected", this, "updateProfileOptions"])
+                JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setSelected, [true])
+            else
+                if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_SAVED_CAPTURE()) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Saved Capture Selected", this, "updateProfileOptions"])
+                JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_setSelected, [true])
+            else
+                if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_COMPARISON()) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Checking Comparison Box", this, "updateProfileOptions"])
+                JR.call(JR.get(this, :captureComparisonJCheckBox), :jm_setSelected, [true])
+            else
+                if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_MOTION()) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Checking Motion Box", this, "updateProfileOptions"])
+                JR.call(JR.get(this, :captureMotionAnalysisJCheckBox), :jm_setSelected, [true])
             end
             end
             end
             end
-        end, lists:seq(0, Size - 1)),
-        case ((not (get({get({This, screenCaptureJRadioButton}), '$class'})):isSelected(get({This, screenCaptureJRadioButton}))) andalso (not (get({get({This, savedCaptureJRadioButton}), '$class'})):isSelected(get({This, savedCaptureJRadioButton})))) of
-            true ->
-            (get({get({This, screenCaptureJRadioButton}), '$class'})):setSelected(get({This, screenCaptureJRadioButton}), true),
-            (fun(Target_N77661) -> (get({Target_N77661, '$class'})):add(Target_N77661, get({'GenericProfileDataWorkerType', 'SCREEN_CAPTURE'})) end)((get({This, '$class'})):getSelectedGenericProfile(This));
-            false -> ok
-        end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, "updateProfileOptions").
+            jloop_n80374.(jloop_n80374, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n80374.(jloop_n80374, 0))
+        if (!JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_isSelected, []) && !JR.call(JR.get(this, :savedCaptureJRadioButton), :jm_isSelected, [])) do
+            JR.call(JR.get(this, :screenCaptureJRadioButton), :jm_setSelected, [true])
+            JR.call(JR.call(this, :jm_getSelectedGenericProfile, []), :jm_add, [GenericProfileDataWorkerType.jstatic_SCREEN_CAPTURE()])
+        end
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, "updateProfileOptions"])
+    end)
+  end
 
-getBlankGenericProfileActionsJPanel(This) ->
-        get({This, blankGenericProfileActionsJPanel}).
 
-setBlankGenericProfileActionsJPanel(This, BlankGenericProfileActionsJPanel) ->
-        put({This, blankGenericProfileActionsJPanel}, BlankGenericProfileActionsJPanel).
+  def jm_getBlankGenericProfileActionsJPanel(this) do
+    _ = this
+    JR.get(this, :blankGenericProfileActionsJPanel)
+  end
 
-getGenericProfiles(This) ->
-        get({This, genericProfiles}).
 
-setGenericProfiles(This, GenericProfiles) ->
-        put({This, genericProfiles}, GenericProfiles).
+  def jm_setBlankGenericProfileActionsJPanel(this, p_blankGenericProfileActionsJPanel) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :blankGenericProfileActionsJPanel, p_blankGenericProfileActionsJPanel)
+    end)
+  end
 
-getSelectedGenericProfile(This) ->
-        get({This, selectedGenericProfile}).
 
-setSelectedGenericProfile(This, SelectedGenericProfile) ->
-        put({This, selectedGenericProfile}, SelectedGenericProfile).
+  def jm_getGenericProfiles(this) do
+    _ = this
+    JR.get(this, :genericProfiles)
+  end
 
-genericProfilesJListValueChanged(This, Evt) ->
-        try
-            ProfileNameString = (get({get({This, genericProfilesJList}), '$class'})):getSelectedValue(get({This, genericProfilesJList})),
-            (get({This, '$class'})):updateProfileUI(This, ProfileNameString)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "genericProfilesJListValueChanged", E)
-        end.
 
-deleteProfileJButtonActionPerformed(This, Evt) ->
-        try
-            AnyType = (get({get({This, genericProfilesJList}), '$class'})):getSelectedValues(get({This, genericProfilesJList})),
-            lists:foreach(fun(Index) ->
-                NextSelectedValueString = array:get(Index, AnyType),
-                (fun(Target_N78579) -> (get({Target_N78579, '$class'})):remove(Target_N78579, NextSelectedValueString) end)((get({This, '$class'})):getGenericProfiles(This))
-            end, lists:seq(0, array:size(AnyType) - 1)),
-            (get({This, '$class'})):selectFirstElement(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "deleteProfileJButtonActionPerformed", E)
-        end.
+  def jm_setGenericProfiles(this, p_genericProfiles) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfiles, p_genericProfiles)
+    end)
+  end
 
-okNewProfileJButtonActionPerformed(This, Evt) ->
-        try
-            NewProfileName = (get({get({This, newProfileNameJTextField}), '$class'})):getText(get({This, newProfileNameJTextField})),
-            (fun(Target_N78941) -> (get({Target_N78941, '$class'})):add(Target_N78941, NewProfileName) end)((get({This, '$class'})):getGenericProfiles(This)),
-            (get({get({This, genericProfilesJList}), '$class'})):setModel(get({This, genericProfilesJList}), (fun(Target_N78995) -> (get({Target_N78995, '$class'})):getListModel(Target_N78995) end)((fun(Target_N79002) -> (get({Target_N79002, '$class'})):getDefaultListModelHelper(Target_N79002) end)((get({This, '$class'})):getGenericProfiles(This)))),
-            (get({get({This, genericProfilesJList}), '$class'})):setSelectedValue(get({This, genericProfilesJList}), NewProfileName, true),
-            (get({get({This, newProfileJDialog}), '$class'})):setVisible(get({This, newProfileJDialog}), false),
-            (get({This, '$class'})):updateProfileUI(This, NewProfileName)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "okNewProfileJButtonActionPerformed", E)
-        end.
 
-newProfileJButtonActionPerformed(This, Evt) ->
-        (get({get({This, newProfileJDialog}), '$class'})):setVisible(get({This, newProfileJDialog}), true).
+  def jm_getSelectedGenericProfile(this) do
+    _ = this
+    JR.get(this, :selectedGenericProfile)
+  end
+
+
+  def jm_setSelectedGenericProfile(this, p_selectedGenericProfile) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :selectedGenericProfile, p_selectedGenericProfile)
+    end)
+  end
+
+
+  def jm_genericProfilesJListValueChanged(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_profileNameString = JR.call(JR.get(this, :genericProfilesJList), :jm_getSelectedValue, [])
+            __MODULE__.jm_updateProfileUI(this, l_profileNameString)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "genericProfilesJListValueChanged", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_deleteProfileJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(JR.get(this, :genericProfilesJList), :jm_getSelectedValues, [])
+            (jloop_n81907 = fn jloop_n81907, l_index ->
+              if (l_index < JR.alength(l_anyType)) do
+                l_nextSelectedValueString = JR.aget(l_anyType, l_index)
+                JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_remove, [l_nextSelectedValueString])
+                jloop_n81907.(jloop_n81907, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n81907.(jloop_n81907, 0))
+            __MODULE__.jm_selectFirstElement(this)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "deleteProfileJButtonActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_okNewProfileJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_newProfileName = JR.call(JR.get(this, :newProfileNameJTextField), :jm_getText, [])
+            JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_add, [l_newProfileName])
+            JR.call(JR.get(this, :genericProfilesJList), :jm_setModel, [JR.call(JR.call(__MODULE__.jm_getGenericProfiles(this), :jm_getDefaultListModelHelper, []), :jm_getListModel, [])])
+            JR.call(JR.get(this, :genericProfilesJList), :jm_setSelectedValue, [l_newProfileName, true])
+            JR.call(JR.get(this, :newProfileJDialog), :jm_setVisible, [false])
+            __MODULE__.jm_updateProfileUI(this, l_newProfileName)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "okNewProfileJButtonActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_newProfileJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :newProfileJDialog), :jm_setVisible, [true])
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule CustomTextAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(:jm_createDXY, 5), do: true
@@ -43,9 +44,9 @@ defmodule CustomTextAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
         
         
         JR.put(this, :dx, 0)
@@ -60,8 +61,8 @@ defmodule CustomTextAnimationFactory do
     JR.method(fn ->
       _ = nil
         l_customTextAnimationFactory = CustomTextAnimationFactory.jnew(p_text, p_fontSize, p_animationBehaviorFactory)
-        JR.put(l_customTextAnimationFactory, :dx, p_dx)
-        JR.put(l_customTextAnimationFactory, :dy, p_dy)
+        JR.rput(l_customTextAnimationFactory, :dx, p_dx)
+        JR.rput(l_customTextAnimationFactory, :dy, p_dy)
         throw({:jreturn, l_customTextAnimationFactory})
     end)
   end
@@ -79,12 +80,12 @@ defmodule CustomTextAnimationFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :scaleProperties, ScaleProperties.jnew())
-        JR.put(this, :text, p_text)
+        JR.rput(this, :scaleProperties, ScaleProperties.jnew())
+        JR.rput(this, :text, p_text)
         JR.put(JR.get(this, :scaleProperties), :scaleHeight, JR.int32(p_fontSize - (div(p_fontSize, 4))))
         JR.put(this, :initScaleHeight, JR.get(JR.get(this, :scaleProperties), :scaleHeight))
-        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
-        JR.put(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.get(this, :initScaleHeight)))
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.rput(this, :font, MidpFont.jm_getFont(MidpFont.jstatic_FACE_SYSTEM(), MidpFont.jstatic_STYLE_PLAIN(), JR.get(this, :initScaleHeight)))
     end)
   end
 

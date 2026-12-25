@@ -1,53 +1,103 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.graphics
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
 
--module('RendererStateFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule RendererStateFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'RendererStateFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, loaded}, false),
-    put({This, surfaceChanged}, false),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(RendererStateFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :loaded, false)
+    JR.put(this, :surfaceChanged, false)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.put(this, :loaded, false)
+        JR.put(this, :surfaceChanged, false)
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'RendererStateFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    RendererStateFactory.jstatic_instance()
+  end
 
-setLoaded(This, Loaded) when is_boolean(Loaded) ->
-        put({This, loaded}, Loaded).
 
-isLoaded(This) ->
-        get({This, loaded}).
+  def jm_setLoaded(this, p_loaded) when is_boolean(p_loaded) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :loaded, p_loaded)
+    end)
+  end
 
-setSurfaceChanged(This, Initialized) when is_boolean(Initialized) ->
-        put({This, surfaceChanged}, Initialized).
 
-isSurfaceChanged(This) ->
-        get({This, surfaceChanged}).
+  def jm_isLoaded(this) do
+    _ = this
+    JR.get(this, :loaded)
+  end
+
+
+  def jm_setSurfaceChanged(this, p_initialized) when is_boolean(p_initialized) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :surfaceChanged, p_initialized)
+    end)
+  end
+
+
+  def jm_isSurfaceChanged(this) do
+    _ = this
+    JR.get(this, :surfaceChanged)
+  end
+end
+
 

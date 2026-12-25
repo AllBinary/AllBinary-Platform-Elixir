@@ -1,71 +1,200 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.advertisement
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
 
--module('AdvertisementsInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule AdvertisementsInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: AdvertisementInterface
+  def jparam_type(:jm_setErrorDescription), do: String
+  def jparam_type(:jm_setErrorNum), do: String
+  def jparam_type(_), do: nil
 
 
-add(This, AdvertisementInterface) ->
-    erlang:error({abstract_method, add}).
 
-get(This, Index) when is_integer(Index) ->
-    erlang:error({abstract_method, get}).
+  def jm_add(this, p_advertisementInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "add")})
+    end)
+  end
 
-getCurrentPageNum(This) ->
-    erlang:error({abstract_method, getCurrentPageNum}).
 
-getErrorDescription(This) ->
-    erlang:error({abstract_method, getErrorDescription}).
+  def jm_get(this, p_index) when is_integer(p_index) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "get")})
+    end)
+  end
 
-getErrorNum(This) ->
-    erlang:error({abstract_method, getErrorNum}).
 
-getNumberOfPosters(This) ->
-    erlang:error({abstract_method, getNumberOfPosters}).
+  def jm_getCurrentPageNum(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCurrentPageNum")})
+    end)
+  end
 
-getNumberOfProductsInPage(This) ->
-    erlang:error({abstract_method, getNumberOfProductsInPage}).
 
-getStatusCode(This) ->
-    erlang:error({abstract_method, getStatusCode}).
+  def jm_getErrorDescription(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getErrorDescription")})
+    end)
+  end
 
-getTotalNumberOfProducts(This) ->
-    erlang:error({abstract_method, getTotalNumberOfProducts}).
 
-isSearchValid(This) ->
-    erlang:error({abstract_method, isSearchValid}).
+  def jm_getErrorNum(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getErrorNum")})
+    end)
+  end
 
-setCurrentPageNum(This, CurrentPageNum) when is_integer(CurrentPageNum) ->
-    erlang:error({abstract_method, setCurrentPageNum}).
 
-setErrorDescription(This, ErrorDescription) when (is_list(ErrorDescription) orelse ErrorDescription =:= undefined) ->
-    erlang:error({abstract_method, setErrorDescription}).
+  def jm_getNumberOfPosters(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNumberOfPosters")})
+    end)
+  end
 
-setErrorNum(This, ErrorNum) when (is_list(ErrorNum) orelse ErrorNum =:= undefined) ->
-    erlang:error({abstract_method, setErrorNum}).
 
-setNumberOfProductsInPage(This, NumberOfProductsInPage) when is_integer(NumberOfProductsInPage) ->
-    erlang:error({abstract_method, setNumberOfProductsInPage}).
+  def jm_getNumberOfProductsInPage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getNumberOfProductsInPage")})
+    end)
+  end
 
-setStatusCode(This, StatusCode) when is_integer(StatusCode) ->
-    erlang:error({abstract_method, setStatusCode}).
 
-setTotalNumberOfProducts(This, TotalNumberOfProducts) when is_integer(TotalNumberOfProducts) ->
-    erlang:error({abstract_method, setTotalNumberOfProducts}).
+  def jm_getStatusCode(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStatusCode")})
+    end)
+  end
 
-toString(This) ->
-    erlang:error({abstract_method, toString}).
+
+  def jm_getTotalNumberOfProducts(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTotalNumberOfProducts")})
+    end)
+  end
+
+
+  def jm_isSearchValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isSearchValid")})
+    end)
+  end
+
+
+  def jm_setCurrentPageNum(this, p_currentPageNum) when is_integer(p_currentPageNum) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setCurrentPageNum")})
+    end)
+  end
+
+
+  def jm_setErrorDescription(this, p_errorDescription) when (is_binary(p_errorDescription) or is_nil(p_errorDescription)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setErrorDescription")})
+    end)
+  end
+
+
+  def jm_setErrorNum(this, p_errorNum) when (is_binary(p_errorNum) or is_nil(p_errorNum)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setErrorNum")})
+    end)
+  end
+
+
+  def jm_setNumberOfProductsInPage(this, p_numberOfProductsInPage) when is_integer(p_numberOfProductsInPage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setNumberOfProductsInPage")})
+    end)
+  end
+
+
+  def jm_setStatusCode(this, p_statusCode) when is_integer(p_statusCode) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setStatusCode")})
+    end)
+  end
+
+
+  def jm_setTotalNumberOfProducts(this, p_totalNumberOfProducts) when is_integer(p_totalNumberOfProducts) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setTotalNumberOfProducts")})
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toString")})
+    end)
+  end
+end
+
 

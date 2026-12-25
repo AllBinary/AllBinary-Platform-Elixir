@@ -1,445 +1,776 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.modules
-% import java.util.Calendar
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.business.user.modules.configuration.UserConfigurationDomDocumentMapping
-% import org.allbinary.business.user.modules.configuration.UserConfigurationInterface
-% import org.allbinary.business.user.modules.configuration.UserConfigurationInterfaceFactory
-% import org.allbinary.business.user.password.Password
-% import org.allbinary.business.user.role.UserRole
-% import org.allbinary.business.user.role.UserRoleB
-% import org.allbinary.business.user.role.UserRoleData
-% import org.allbinary.business.user.username.UserName
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionData
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.modules
 
--module('User').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements UserInterface
+defmodule User do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, userName}, undefined),
-    put({This, prefixName}, undefined),
-    put({This, firstName}, undefined),
-    put({This, lastName}, undefined),
-    put({This, middleName}, undefined),
-    put({This, suffixName}, undefined),
-    put({This, company}, undefined),
-    put({This, positionAtCompany}, undefined),
-    put({This, mainEmail}, undefined),
-    put({This, secondaryEmail}, undefined),
-    put({This, homePhone}, undefined),
-    put({This, cellPhone}, undefined),
-    put({This, workPhone}, undefined),
-    put({This, otherContact}, undefined),
-    put({This, electronicDevice}, undefined),
-    put({This, fax}, undefined),
-    put({This, role}, undefined),
-    put({This, encryption}, undefined),
-    put({This, secret}, undefined),
-    put({This, password}, undefined),
-    put({This, enable}, undefined),
-    put({This, permissions}, undefined),
-    put({This, userConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [UserInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setPrefixName), do: String
+  def jparam_type(:jm_setFirstName), do: String
+  def jparam_type(:jm_setLastName), do: String
+  def jparam_type(:jm_setMiddleName), do: String
+  def jparam_type(:jm_setSuffixName), do: String
+  def jparam_type(:jm_setCompany), do: String
+  def jparam_type(:jm_setPositionAtCompany), do: String
+  def jparam_type(:jm_setMainEmail), do: String
+  def jparam_type(:jm_setSecondaryEmail), do: String
+  def jparam_type(:jm_setHomePhone), do: String
+  def jparam_type(:jm_setCellPhone), do: String
+  def jparam_type(:jm_setWorkPhone), do: String
+  def jparam_type(:jm_setOtherContact), do: String
+  def jparam_type(:jm_setElectronicContact), do: String
+  def jparam_type(:jm_setFax), do: String
+  def jparam_type(:jm_setRole), do: UserRole
+  def jparam_type(:jm_setPermissions), do: String
+  def jparam_type(:jm_setEncryption), do: String
+  def jparam_type(:jm_setSecret), do: String
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(:jm_setEnable), do: String
+  def jparam_type(:jm_validateSession), do: WeblisketSessionInterface
+  def jparam_type(:jm_updateSession), do: WeblisketSessionInterface
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_setUserConfigurationInterface), do: UserConfigurationInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :prefixName, nil)
+    JR.put(this, :firstName, nil)
+    JR.put(this, :lastName, nil)
+    JR.put(this, :middleName, nil)
+    JR.put(this, :suffixName, nil)
+    JR.put(this, :company, nil)
+    JR.put(this, :positionAtCompany, nil)
+    JR.put(this, :mainEmail, nil)
+    JR.put(this, :secondaryEmail, nil)
+    JR.put(this, :homePhone, nil)
+    JR.put(this, :cellPhone, nil)
+    JR.put(this, :workPhone, nil)
+    JR.put(this, :otherContact, nil)
+    JR.put(this, :electronicDevice, nil)
+    JR.put(this, :fax, nil)
+    JR.put(this, :role, nil)
+    JR.put(this, :encryption, nil)
+    JR.put(this, :secret, nil)
+    JR.put(this, :password, nil)
+    JR.put(this, :enable, nil)
+    JR.put(this, :permissions, nil)
+    JR.put(this, :userConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance()),
-        put({This, password}, 'Password':new(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-new(Request) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Request),
-    This.
 
-'$init'(This, Request) ->
-    init_fields(This),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N67393) -> (get({Target_N67393, '$class'})):toHashMap(Target_N67393) end)('RequestParams':new(Request))),
-        put({This, userConfigurationInterface}, 'UserConfigurationInterfaceFactory':getInstance((get({This, '$class'})):getRole(This)))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userConfigurationInterface, UserConfigurationInterfaceFactory.jm_getInstance())
+        JR.rput(this, :password, Password.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+    end)
+  end
 
 
-% throws Exception
-getFormData(This, UserHashMap) ->
-        put({This, userName}, (fun(Target_N67699) -> (get({Target_N67699, '$class'})):get(Target_N67699) end)('UserName':new(UserHashMap))),
-        StringUtil = 'StringUtil':getInstance(),
-        put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'PASSWORD'})))),
-        StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case ((get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, userName})) andalso (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, passwordString}))) of
-            true ->
-            put({This, userName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'WeblisketSessionData', 'REMOVABLEUSERNAME'})))),
-            put({local, passwordString}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'WeblisketSessionData', 'REMOVABLEPASSWORD'}))));
-            false -> ok
-        end,
-        Encryption = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'EntryData':getInstance(), 'ENCRYPTION'}))),
-        Secret = (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'SECRET'}))),
-        put({This, password}, 'Password':new(get({local, passwordString}))),
-        put({This, prefixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'PREFIXNAME'})))),
-        put({This, firstName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'FIRSTNAME'})))),
-        put({This, lastName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'LASTNAME'})))),
-        put({This, middleName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'MIDDLENAME'})))),
-        put({This, suffixName}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'SUFFIXNAME'})))),
-        put({This, company}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'COMPANY'})))),
-        put({This, positionAtCompany}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'POSITIONATCOMPANY'})))),
-        put({This, mainEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'MAINEMAIL'})))),
-        put({This, secondaryEmail}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'SECONDARYEMAIL'})))),
-        put({This, homePhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'HOMEPHONE'})))),
-        put({This, cellPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'CELLPHONE'})))),
-        put({This, workPhone}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'WORKPHONE'})))),
-        put({This, otherContact}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'OTHERCONTACT'})))),
-        put({This, electronicDevice}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'ELECTRONICDEVICE'})))),
-        put({This, fax}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'FAX'})))),
-        put({This, role}, 'UserRoleB':getRole((get({UserHashMap, '$class'})):get(UserHashMap, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))))),
-        put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'UserData', 'PERMISSIONS'})))),
-        case ((not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, permissions}))) andalso ((get({get({This, permissions}), '$class'})):compareTo(get({This, permissions}), get({'StoreFrontData':getInstance(), 'NAME'})) =:= 0)) of
-            true ->
-            put({This, permissions}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'StoreFrontData':getInstance(), 'NAME'}))));
-            false ->
-            case (get({This, permissions}) =:= undefined) of
-            true ->
-            put({This, permissions}, "No Permissions");
-            false -> ok
+  def jnew(p_request) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_request)
+    this
+  end
+
+  def jinit(this, p_request) do
+    cond do
+      JR.instance_of(p_request, HttpServletRequest) -> jctor_N76754(this, p_request)
+      true -> jctor_N76917(this, p_request)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N76754, [HttpServletRequest]}, {:jctor_N76917, [J.HashMap]}]
+
+
+  def jctor_N76754(this, p_request) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_getFormData, [JR.call(RequestParams.jnew(p_request), :jm_toHashMap, [])])
+        JR.rput(this, :userConfigurationInterface, UserConfigurationInterfaceFactory.jm_getInstance(JR.call(this, :jm_getRole, [])))
+    end)
+  end
+
+  def jctor_N76917(this, p_userHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_getFormData, [p_userHashMap])
+        JR.rput(this, :userConfigurationInterface, UserConfigurationInterfaceFactory.jm_getInstance(JR.call(this, :jm_getRole, [])))
+    end)
+  end
+
+
+
+  def jm_getFormData(this, p_userHashMap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.rput(this, :userName, JR.call(UserName.jnew(p_userHashMap), :jm_get, []))
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.lset(f, :passwordString, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_PASSWORD()])]))
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if (JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.get(this, :userName)]) && JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.lget(f, :passwordString)])) do
+            JR.rput(this, :userName, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [WeblisketSessionData.jstatic_REMOVABLEUSERNAME()])]))
+            JR.lset(f, :passwordString, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [WeblisketSessionData.jstatic_REMOVABLEPASSWORD()])]))
         end
-        end,
-        put({This, enable}, (get({StringUtil, '$class'})):getNonNull(StringUtil, (get({UserHashMap, '$class'})):get(UserHashMap, get({'EntryData':getInstance(), 'ENABLE'})))).
+        l_encryption = JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :ENCRYPTION)])])
+        l_secret = JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_SECRET()])])
+        JR.rput(this, :password, Password.jnew(JR.lget(f, :passwordString)))
+        JR.rput(this, :prefixName, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_PREFIXNAME()])]))
+        JR.rput(this, :firstName, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_FIRSTNAME()])]))
+        JR.rput(this, :lastName, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_LASTNAME()])]))
+        JR.rput(this, :middleName, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_MIDDLENAME()])]))
+        JR.rput(this, :suffixName, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_SUFFIXNAME()])]))
+        JR.rput(this, :company, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_COMPANY()])]))
+        JR.rput(this, :positionAtCompany, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_POSITIONATCOMPANY()])]))
+        JR.rput(this, :mainEmail, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_MAINEMAIL()])]))
+        JR.rput(this, :secondaryEmail, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_SECONDARYEMAIL()])]))
+        JR.rput(this, :homePhone, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_HOMEPHONE()])]))
+        JR.rput(this, :cellPhone, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_CELLPHONE()])]))
+        JR.rput(this, :workPhone, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_WORKPHONE()])]))
+        JR.rput(this, :otherContact, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_OTHERCONTACT()])]))
+        JR.rput(this, :electronicDevice, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_ELECTRONICDEVICE()])]))
+        JR.rput(this, :fax, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_FAX()])]))
+        JR.rput(this, :role, UserRoleB.jm_getRole(JR.call(p_userHashMap, :jm_get, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, [])])))
+        JR.rput(this, :permissions, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [UserData.jstatic_PERMISSIONS()])]))
+        if (!JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.get(this, :permissions)]) && (JR.call(JR.get(this, :permissions), :jm_compareTo, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]) == 0)) do
+            JR.rput(this, :permissions, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])]))
+        else
+            if (JR.get(this, :permissions) == nil) do
+            JR.rput(this, :permissions, "No Permissions")
+        end
+        end
+        JR.rput(this, :enable, JR.call(l_stringUtil, :jm_getNonNull, [JR.call(p_userHashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :ENABLE)])]))
+    end)
+  end
 
-isValid(This) ->
-        try
-            put({local, valid}, true),
-            case (not (fun(Target_N70340) -> (get({Target_N70340, '$class'})):booleanValue(Target_N70340) end)((fun(Target_N70347) -> (get({Target_N70347, '$class'})):isValid(Target_N70347, get({This, userName})) end)('UserName':getInstance()))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (not (fun(Target_N70435) -> (get({Target_N70435, '$class'})):booleanValue(Target_N70435) end)((get({get({This, password}), '$class'})):isValid(get({This, password})))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            StringValidationUtil = 'StringValidationUtil':getInstance(),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get({'UserData', 'MAXLEN'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get({'UserData', 'MAXLEN'}))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get({'UserData', 'MAXLEN'}))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            get({local, valid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATIONERROR'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({CommonStrings, 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
 
-validationInfo(This) ->
-        try
-            StringValidationUtil = 'StringValidationUtil':getInstance(),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'UserName':getValidationInfo(get({This, userName}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, password}), '$class'})):getValidationInfo(get({This, password}))),
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, firstName}), 1, get({'UserData', 'MAXLEN'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid First Name.<br />");
-                false -> ok
-            end,
-            case (not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, lastName}), 1, get({'UserData', 'MAXLEN'}))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid Last Name.<br />");
-                false -> ok
-            end,
-            case ((not (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, get({This, mainEmail}), 1, get({'UserData', 'MAXLEN'}))) orelse (allbinary_java:index_of(get({This, mainEmail}), "@") =:= (-1))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Please enter a valid email address.<br />");
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :valid, true)
+            if !JR.call(JR.call(UserName.jm_getInstance(), :jm_isValid, [JR.get(this, :userName)]), :jm_booleanValue, []) do
+                JR.lset(f, :valid, false)
+            end
+            if !JR.call(JR.call(JR.get(this, :password), :jm_isValid, []), :jm_booleanValue, []) do
+                JR.lset(f, :valid, false)
+            end
+            l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+            if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :firstName), 1, UserData.jstatic_MAXLEN()]) do
+                JR.lset(f, :valid, false)
+            end
+            if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :lastName), 1, UserData.jstatic_MAXLEN()]) do
+                JR.lset(f, :valid, false)
+            end
+            if (!JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :mainEmail), 1, UserData.jstatic_MAXLEN()]) || (JR.index_of(JR.get(this, :mainEmail), "@") == -1)) do
+                JR.lset(f, :valid, false)
+            end
+            throw({:jreturn, JR.lget(f, :valid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VALIDATIONERROR)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(l_commonStrings, :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, userName}, Value).
 
-setPrefixName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, prefixName}, Value).
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [UserName.jm_getValidationInfo(JR.get(this, :userName))])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :password), :jm_getValidationInfo, [])])
+            if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :firstName), 1, UserData.jstatic_MAXLEN()]) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter a valid First Name.<br />"])
+            end
+            if !JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :lastName), 1, UserData.jstatic_MAXLEN()]) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter a valid Last Name.<br />"])
+            end
+            if (!JR.call(l_stringValidationUtil, :jm_isValidRequired, [JR.get(this, :mainEmail), 1, UserData.jstatic_MAXLEN()]) || (JR.index_of(JR.get(this, :mainEmail), "@") == -1)) do
+                JR.call(l_stringBuffer, :jm_append, ["Please enter a valid email address.<br />"])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-setFirstName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, firstName}, Value).
 
-setLastName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, lastName}, Value).
+  def jm_setUserName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userName, p_value)
+    end)
+  end
 
-setMiddleName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, middleName}, Value).
 
-setSuffixName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, suffixName}, Value).
+  def jm_setPrefixName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :prefixName, p_value)
+    end)
+  end
 
-setCompany(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, company}, Value).
 
-setPositionAtCompany(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, positionAtCompany}, Value).
+  def jm_setFirstName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :firstName, p_value)
+    end)
+  end
 
-setMainEmail(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, mainEmail}, Value).
 
-setSecondaryEmail(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, secondaryEmail}, Value).
+  def jm_setLastName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :lastName, p_value)
+    end)
+  end
 
-setHomePhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, homePhone}, Value).
 
-setCellPhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, cellPhone}, Value).
+  def jm_setMiddleName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :middleName, p_value)
+    end)
+  end
 
-setWorkPhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, workPhone}, Value).
 
-setOtherContact(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, otherContact}, Value).
+  def jm_setSuffixName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :suffixName, p_value)
+    end)
+  end
 
-setElectronicContact(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, electronicDevice}, Value).
 
-setFax(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, fax}, Value).
+  def jm_setCompany(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :company, p_value)
+    end)
+  end
 
-setRole(This, Role) ->
-        put({This, role}, Role).
 
-setPermissions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, permissions}, Value).
+  def jm_setPositionAtCompany(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :positionAtCompany, p_value)
+    end)
+  end
 
-setEncryption(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, encryption}, Value).
 
-setSecret(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, secret}, Value).
+  def jm_setMainEmail(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :mainEmail, p_value)
+    end)
+  end
 
-setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, password}), '$class'})):set(get({This, password}), Value).
 
-enable(This) ->
-        (get({This, '$class'})):setEnable(This, "Yes").
+  def jm_setSecondaryEmail(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :secondaryEmail, p_value)
+    end)
+  end
 
-disable(This) ->
-        (get({This, '$class'})):setEnable(This, "No").
 
-setEnable(This, Enable) when (is_list(Enable) orelse Enable =:= undefined) ->
-        put({This, enable}, Enable).
+  def jm_setHomePhone(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :homePhone, p_value)
+    end)
+  end
 
-getUserName(This) ->
-        get({This, userName}).
 
-getPrefixName(This) ->
-        get({This, prefixName}).
+  def jm_setCellPhone(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :cellPhone, p_value)
+    end)
+  end
 
-getFirstName(This) ->
-        get({This, firstName}).
 
-getLastName(This) ->
-        get({This, lastName}).
+  def jm_setWorkPhone(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :workPhone, p_value)
+    end)
+  end
 
-getMiddleName(This) ->
-        get({This, middleName}).
 
-getSuffixName(This) ->
-        get({This, suffixName}).
+  def jm_setOtherContact(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :otherContact, p_value)
+    end)
+  end
 
-getCompany(This) ->
-        get({This, company}).
 
-getPositionAtCompany(This) ->
-        get({This, positionAtCompany}).
+  def jm_setElectronicContact(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :electronicDevice, p_value)
+    end)
+  end
 
-getMainEmail(This) ->
-        get({This, mainEmail}).
 
-getSecondaryEmail(This) ->
-        get({This, secondaryEmail}).
+  def jm_setFax(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :fax, p_value)
+    end)
+  end
 
-getHomePhone(This) ->
-        get({This, homePhone}).
 
-getCellPhone(This) ->
-        get({This, cellPhone}).
+  def jm_setRole(this, p_role) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :role, p_role)
+    end)
+  end
 
-getWorkPhone(This) ->
-        get({This, workPhone}).
 
-getOtherContact(This) ->
-        get({This, otherContact}).
+  def jm_setPermissions(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :permissions, p_value)
+    end)
+  end
 
-getElectronicContact(This) ->
-        get({This, electronicDevice}).
 
-getFax(This) ->
-        get({This, fax}).
+  def jm_setEncryption(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :encryption, p_value)
+    end)
+  end
 
-getRole(This) ->
-        get({This, role}).
 
-getPermissions(This) ->
-        get({This, permissions}).
+  def jm_setSecret(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :secret, p_value)
+    end)
+  end
 
-getEncryption(This) ->
-        get({This, encryption}).
 
-getSecret(This) ->
-        get({This, secret}).
+  def jm_setPassword(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :password), :jm_set, [p_value])
+    end)
+  end
 
-getPassword(This) ->
-        (get({get({This, password}), '$class'})):get(get({This, password})).
 
-% throws Exception
-toVector(This) ->
-        Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, get({This, userName})),
-        (get({Values, '$class'})):add(Values, get({This, prefixName})),
-        (get({Values, '$class'})):add(Values, get({This, firstName})),
-        (get({Values, '$class'})):add(Values, get({This, lastName})),
-        (get({Values, '$class'})):add(Values, get({This, middleName})),
-        (get({Values, '$class'})):add(Values, get({This, suffixName})),
-        (get({Values, '$class'})):add(Values, get({This, company})),
-        (get({Values, '$class'})):add(Values, get({This, positionAtCompany})),
-        (get({Values, '$class'})):add(Values, get({This, mainEmail})),
-        (get({Values, '$class'})):add(Values, get({This, secondaryEmail})),
-        (get({Values, '$class'})):add(Values, get({This, homePhone})),
-        (get({Values, '$class'})):add(Values, get({This, cellPhone})),
-        (get({Values, '$class'})):add(Values, get({This, workPhone})),
-        (get({Values, '$class'})):add(Values, get({This, otherContact})),
-        (get({Values, '$class'})):add(Values, get({This, electronicDevice})),
-        (get({Values, '$class'})):add(Values, get({This, fax})),
-        (get({Values, '$class'})):add(Values, (fun(Target_N75369) -> (get({Target_N75369, '$class'})):toString(Target_N75369) end)((get({This, '$class'})):getRole(This))),
-        UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((get({This, '$class'})):getUserConfigurationInterface(This)),
-        (get({Values, '$class'})):add(Values, (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
-        (get({Values, '$class'})):add(Values, get({This, permissions})),
-        (get({Values, '$class'})):addAllList(Values, (get({get({This, password}), '$class'})):toVector(get({This, password}), get({This, secret}))),
-        (get({Values, '$class'})):add(Values, get({This, enable})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N75674) -> (get({Target_N75674, '$class'})):toString(Target_N75674) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
-        Values.
+  def jm_enable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setEnable, ["Yes"])
+    end)
+  end
 
-% throws Exception
-toHashMap(This) ->
-        Values = (fun(Target_N75857) -> (get({Target_N75857, '$class'})):createHashMap(Target_N75857) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'USERNAME'}), get({This, userName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'PREFIXNAME'}), get({This, prefixName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'FIRSTNAME'}), get({This, firstName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'LASTNAME'}), get({This, lastName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'MIDDLENAME'}), get({This, middleName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'SUFFIXNAME'}), get({This, suffixName})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'COMPANY'}), get({This, company})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'POSITIONATCOMPANY'}), get({This, positionAtCompany})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'MAINEMAIL'}), get({This, mainEmail})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'SECONDARYEMAIL'}), get({This, secondaryEmail})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'HOMEPHONE'}), get({This, homePhone})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'CELLPHONE'}), get({This, cellPhone})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'WORKPHONE'}), get({This, workPhone})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'OTHERCONTACT'}), get({This, otherContact})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'ELECTRONICDEVICE'}), get({This, electronicDevice})),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'FAX'}), get({This, fax})),
-        case ((get({This, '$class'})):getRole(This) =/= undefined) of
-            true ->
-            (get({Values, '$class'})):put(Values, (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), (fun(Target_N76720) -> (get({Target_N76720, '$class'})):toString(Target_N76720) end)((get({This, '$class'})):getRole(This)));
-            false -> ok
-        end,
-        UserConfigurationDomDocumentMapping = 'UserConfigurationDomDocumentMapping':new((get({This, '$class'})):getUserConfigurationInterface(This)),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'CONFIGURATION'}), (get({UserConfigurationDomDocumentMapping, '$class'})):toDomDocumentString(UserConfigurationDomDocumentMapping)),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'PERMISSIONS'}), get({This, permissions})),
-        (get({Values, '$class'})):putAll(Values, (get({get({This, password}), '$class'})):toHashMap(get({This, password}), get({This, secret}))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enable})),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N77084) -> (get({Target_N77084, '$class'})):toString(Target_N77084) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        Values.
 
-toPasswordHashMap(This) ->
-        (get({get({This, password}), '$class'})):toHashMap(get({This, password}), get({This, secret})).
+  def jm_disable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setEnable, ["No"])
+    end)
+  end
 
-validateSession(This, WeblisketSession) ->
-        (get({WeblisketSession, '$class'})):setAuthenticated(WeblisketSession),
-        (get({WeblisketSession, '$class'})):setRole(WeblisketSession, (get({This, '$class'})):getRole(This)),
-        (get({WeblisketSession, '$class'})):setUserName(WeblisketSession, (get({This, '$class'})):getUserName(This)).
 
-updateSession(This, WeblisketSession) ->
-        ok.
+  def jm_setEnable(this, p_enable) when (is_binary(p_enable) or is_nil(p_enable)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :enable, p_enable)
+    end)
+  end
 
-isSessionValid(This) ->
-        true.
 
-% throws Exception
-getKey(This) ->
-        get({This, userName}).
+  def jm_getUserName(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_getPrefixName(this) do
+    _ = this
+    JR.get(this, :prefixName)
+  end
 
-getUserConfigurationInterface(This) ->
-        get({This, userConfigurationInterface}).
 
-setUserConfigurationInterface(This, UserConfigurationInterface) ->
-        put({This, userConfigurationInterface}, UserConfigurationInterface).
+  def jm_getFirstName(this) do
+    _ = this
+    JR.get(this, :firstName)
+  end
+
+
+  def jm_getLastName(this) do
+    _ = this
+    JR.get(this, :lastName)
+  end
+
+
+  def jm_getMiddleName(this) do
+    _ = this
+    JR.get(this, :middleName)
+  end
+
+
+  def jm_getSuffixName(this) do
+    _ = this
+    JR.get(this, :suffixName)
+  end
+
+
+  def jm_getCompany(this) do
+    _ = this
+    JR.get(this, :company)
+  end
+
+
+  def jm_getPositionAtCompany(this) do
+    _ = this
+    JR.get(this, :positionAtCompany)
+  end
+
+
+  def jm_getMainEmail(this) do
+    _ = this
+    JR.get(this, :mainEmail)
+  end
+
+
+  def jm_getSecondaryEmail(this) do
+    _ = this
+    JR.get(this, :secondaryEmail)
+  end
+
+
+  def jm_getHomePhone(this) do
+    _ = this
+    JR.get(this, :homePhone)
+  end
+
+
+  def jm_getCellPhone(this) do
+    _ = this
+    JR.get(this, :cellPhone)
+  end
+
+
+  def jm_getWorkPhone(this) do
+    _ = this
+    JR.get(this, :workPhone)
+  end
+
+
+  def jm_getOtherContact(this) do
+    _ = this
+    JR.get(this, :otherContact)
+  end
+
+
+  def jm_getElectronicContact(this) do
+    _ = this
+    JR.get(this, :electronicDevice)
+  end
+
+
+  def jm_getFax(this) do
+    _ = this
+    JR.get(this, :fax)
+  end
+
+
+  def jm_getRole(this) do
+    _ = this
+    JR.get(this, :role)
+  end
+
+
+  def jm_getPermissions(this) do
+    _ = this
+    JR.get(this, :permissions)
+  end
+
+
+  def jm_getEncryption(this) do
+    _ = this
+    JR.get(this, :encryption)
+  end
+
+
+  def jm_getSecret(this) do
+    _ = this
+    JR.get(this, :secret)
+  end
+
+
+  def jm_getPassword(this) do
+    _ = this
+    JR.call(JR.get(this, :password), :jm_get, [])
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = BasicArrayListD.jnew()
+        JR.call(l_values, :jm_add, [JR.get(this, :userName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :prefixName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :firstName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :lastName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :middleName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :suffixName)])
+        JR.call(l_values, :jm_add, [JR.get(this, :company)])
+        JR.call(l_values, :jm_add, [JR.get(this, :positionAtCompany)])
+        JR.call(l_values, :jm_add, [JR.get(this, :mainEmail)])
+        JR.call(l_values, :jm_add, [JR.get(this, :secondaryEmail)])
+        JR.call(l_values, :jm_add, [JR.get(this, :homePhone)])
+        JR.call(l_values, :jm_add, [JR.get(this, :cellPhone)])
+        JR.call(l_values, :jm_add, [JR.get(this, :workPhone)])
+        JR.call(l_values, :jm_add, [JR.get(this, :otherContact)])
+        JR.call(l_values, :jm_add, [JR.get(this, :electronicDevice)])
+        JR.call(l_values, :jm_add, [JR.get(this, :fax)])
+        JR.call(l_values, :jm_add, [JR.call(JR.call(this, :jm_getRole, []), :jm_toString, [])])
+        l_userConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping.jnew(JR.call(this, :jm_getUserConfigurationInterface, []))
+        JR.call(l_values, :jm_add, [JR.call(l_userConfigurationDomDocumentMapping, :jm_toDomDocumentString, [])])
+        JR.call(l_values, :jm_add, [JR.get(this, :permissions)])
+        JR.call(l_values, :jm_addAllList, [JR.call(JR.get(this, :password), :jm_toVector, [JR.get(this, :secret)])])
+        JR.call(l_values, :jm_add, [JR.get(this, :enable)])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_add, [l_time])
+        JR.call(l_values, :jm_add, [l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_values, :jm_put, [UserData.jstatic_USERNAME(), JR.get(this, :userName)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_PREFIXNAME(), JR.get(this, :prefixName)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_FIRSTNAME(), JR.get(this, :firstName)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_LASTNAME(), JR.get(this, :lastName)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_MIDDLENAME(), JR.get(this, :middleName)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_SUFFIXNAME(), JR.get(this, :suffixName)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_COMPANY(), JR.get(this, :company)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_POSITIONATCOMPANY(), JR.get(this, :positionAtCompany)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_MAINEMAIL(), JR.get(this, :mainEmail)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_SECONDARYEMAIL(), JR.get(this, :secondaryEmail)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_HOMEPHONE(), JR.get(this, :homePhone)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_CELLPHONE(), JR.get(this, :cellPhone)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_WORKPHONE(), JR.get(this, :workPhone)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_OTHERCONTACT(), JR.get(this, :otherContact)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_ELECTRONICDEVICE(), JR.get(this, :electronicDevice)])
+        JR.call(l_values, :jm_put, [UserData.jstatic_FAX(), JR.get(this, :fax)])
+        if (JR.call(this, :jm_getRole, []) != nil) do
+            JR.call(l_values, :jm_put, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, []), JR.call(JR.call(this, :jm_getRole, []), :jm_toString, [])])
+        end
+        l_userConfigurationDomDocumentMapping = UserConfigurationDomDocumentMapping.jnew(JR.call(this, :jm_getUserConfigurationInterface, []))
+        JR.call(l_values, :jm_put, [UserData.jstatic_CONFIGURATION(), JR.call(l_userConfigurationDomDocumentMapping, :jm_toDomDocumentString, [])])
+        JR.call(l_values, :jm_put, [UserData.jstatic_PERMISSIONS(), JR.get(this, :permissions)])
+        JR.call(l_values, :jm_putAll, [JR.call(JR.get(this, :password), :jm_toHashMap, [JR.get(this, :secret)])])
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :ENABLE), JR.get(this, :enable)])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
+
+
+  def jm_toPasswordHashMap(this) do
+    _ = this
+    JR.call(JR.get(this, :password), :jm_toHashMap, [JR.get(this, :secret)])
+  end
+
+
+  def jm_validateSession(this, p_weblisketSession) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_weblisketSession, :jm_setAuthenticated, [])
+        JR.call(p_weblisketSession, :jm_setRole, [JR.call(this, :jm_getRole, [])])
+        JR.call(p_weblisketSession, :jm_setUserName, [JR.call(this, :jm_getUserName, [])])
+    end)
+  end
+
+
+  def jm_updateSession(this, p_weblisketSession) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_isSessionValid(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getUserConfigurationInterface(this) do
+    _ = this
+    JR.get(this, :userConfigurationInterface)
+  end
+
+
+  def jm_setUserConfigurationInterface(this, p_userConfigurationInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :userConfigurationInterface, p_userConfigurationInterface)
+    end)
+  end
+end
+
 

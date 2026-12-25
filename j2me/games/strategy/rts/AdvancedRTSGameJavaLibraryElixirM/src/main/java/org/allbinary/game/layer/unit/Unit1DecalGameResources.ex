@@ -16,14 +16,25 @@
 defmodule Unit1DecalGameResources do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicGameResources
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -40,8 +51,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
 
   def jm_getInstance() do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
+      JR.class_init(__MODULE__)
+      _ = nil
         if (Unit1DecalGameResources.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             Unit1DecalGameResources.jstatic_set_instance(Unit1DecalGameResources.jnew())
         end
@@ -62,14 +73,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = f
       BasicGameResources.jinit(this)
       jinitfields(this)
-        JR.lset(f, :ROOT, "/unit_decal")
-        JR.lset(f, :SMALL, "_20_by_20.png")
-        JR.lset(f, :MEDIUM, JR.lget(f, :SMALL))
-        JR.lset(f, :SIZE_FOUR, JR.lget(f, :SMALL))
-        JR.lset(f, :SIZE_FIVE, JR.lget(f, :SMALL))
-        JR.lset(f, :SIZE_SIX, JR.lget(f, :SMALL))
-        JR.lset(f, :SIZE, JR.afrom([JR.lget(f, :SMALL), JR.lget(f, :MEDIUM), JR.lget(f, :SIZE_FOUR), JR.lget(f, :SIZE_FIVE), JR.lget(f, :SIZE_SIX)]))
-        JR.scall(BasicGameResources, :jm_init, [this, JR.lget(f, :ROOT), JR.lget(f, :SIZE)])
+        l_ROOT = "/unit_decal"
+        l_SMALL = "_20_by_20.png"
+        l_MEDIUM = l_SMALL
+        l_SIZE_FOUR = l_SMALL
+        l_SIZE_FIVE = l_SMALL
+        l_SIZE_SIX = l_SMALL
+        l_SIZE = JR.afrom([l_SMALL, l_MEDIUM, l_SIZE_FOUR, l_SIZE_FIVE, l_SIZE_SIX])
+        JR.scall(BasicGameResources, :jm_init, [this, l_ROOT, l_SIZE])
     end)
   end
 
@@ -77,11 +88,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_append(this, p_ROOT, p_sizeString) when (is_binary(p_ROOT) or is_nil(p_ROOT)) and (is_binary(p_sizeString) or is_nil(p_sizeString)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ROOT, p_ROOT)
-      JR.lset(f, :sizeString, p_sizeString)
-        JR.scall(BasicGameResources, :jm_append, [this, JR.lget(f, :ROOT), JR.lget(f, :sizeString)])
+      _ = nil
+        JR.scall(BasicGameResources, :jm_append, [this, p_ROOT, p_sizeString])
     end)
   end
 
@@ -91,8 +99,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
   def jm_getString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if AndroidUtil.jm_isAndroid() do
             throw({:jreturn, JR.call(GameGraphicsResourceUtil.jm_getInstance(), :jm_getStringForFeature, [JR.get(GraphicsFeatureFactory.jm_getInstance(), :SPRITE_QUARTER_ROTATION_GRAPHICS)])})
         else

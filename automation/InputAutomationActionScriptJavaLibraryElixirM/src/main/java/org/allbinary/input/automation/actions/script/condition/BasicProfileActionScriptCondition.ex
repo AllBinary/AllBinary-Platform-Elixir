@@ -1,286 +1,412 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition
-% import java.awt.event.ActionEvent
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.swing
-% import javax.swing.tree.TreePath
-% import org.allbinary.input.automation.actions.script.JTreeInterfaceFactory
-% import org.allbinary.input.automation.actions.script.ProfileActionScriptItem
-% import org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface
-% import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface
-% import org.allbinary.input.automation.actions.script.condition.processors.input.GenericProfileActionScriptInputData
-% import org.allbinary.input.automation.actions.script.condition.processors.input.KeyboardActionScriptInput
-% import org.allbinary.input.automation.actions.script.condition.processors.input.MouseActionScriptInput
-% import org.allbinary.input.automation.actions.script.condition.processors.input.ProfileActionScriptInputFactory
-% import org.allbinary.input.automation.module.actions.script.condition.processors.output.GenericProfileActionScriptOutputData
-% import org.allbinary.input.automation.module.actions.script.condition.processors.output.ImageActionScriptOutput
-% import org.allbinary.input.automation.module.actions.script.condition.processors.output.ProfileActionScriptOutputFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
--module('BasicProfileActionScriptCondition').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ProfileActionScriptConditionInterface
+defmodule BasicProfileActionScriptCondition do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProfileActionScriptItem', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ProfileActionScriptItem
+  def jinterfaces(), do: [ProfileActionScriptConditionInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, profileActionProcessorInterfaceVector}, undefined),
-    put({This, profileActionConditionInterfaceVector}, undefined),
-    ok.
+  def jparam_type(:jm_addProcessorNodes), do: Node
+  def jparam_type(:jm_addProcessor), do: ProfileActionScriptProcessorInterface
+  def jparam_type(:jm_removeProcessor), do: ProfileActionScriptProcessorInterface
+  def jparam_type(:jm_removeCondition), do: ProfileActionScriptNodeInterface
+  def jparam_type(:jm_addCondition), do: ProfileActionScriptNodeInterface
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_setProfileActionConditionInterfaceVector), do: BasicArrayList
+  def jparam_type(:jm_actionPerformed), do: ActionEvent
+  def jparam_type(:jm_setProfileActionProcessorInterfaceVector), do: BasicArrayList
+  def jparam_type(:jm_shouldProcess), do: J.Long
+  def jparam_type(:jm_process), do: J.Long
+  def jparam_type(_), do: nil
 
 
-new(Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :profileActionProcessorInterfaceVector, nil)
+    JR.put(this, :profileActionConditionInterfaceVector, nil)
+    nil
+  end
 
-'$init'(This, Label, Node) when (is_list(Label) orelse Label =:= undefined) ->
-        'ProfileActionScriptItem':'$init'(This, Label, Node),
-        init_fields(This),
-        (get({This, '$class'})):init(This),
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
-        lists:foreach(fun(Index) ->
-            ActionItemNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((get({ActionItemNode, '$class'})):getNodeType(ActionItemNode) =:= get({'Node', 'ELEMENT_NODE'})) of
-                true ->
-                case ((fun(Target_N66763) -> (get({Target_N66763, '$class'})):compareTo(Target_N66763, get({'GenericProfileActionScriptConditionData', 'NAME'})) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):addCondition(This, 'ProfileActionScriptConditionFactory':getInstance(ActionItemNode));
-                    false ->
-                    case ((fun(Target_N66818) -> (get({Target_N66818, '$class'})):compareTo(Target_N66818, get({'GenericProfileActionScriptInputData', 'NAME'})) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptInputFactory':getInstance(ActionItemNode));
-                    false ->
-                    case ((fun(Target_N66873) -> (get({Target_N66873, '$class'})):compareTo(Target_N66873, get({'GenericProfileActionScriptOutputData', 'NAME'})) end)((get({ActionItemNode, '$class'})):getNodeName(ActionItemNode)) =:= 0) of
-                    true ->
-                    (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptOutputFactory':getInstance(ActionItemNode));
-                    false -> ok
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
+
+
+  def jnew(p_label, p_node) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label, p_node)
+    this
+  end
+
+  def jinit(this, p_label, p_node) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ProfileActionScriptItem.jinit(this, p_label, p_node)
+        BasicProfileActionScriptCondition.jinitfields(this)
+        __MODULE__.jm_init(this)
+        l_nodeList = JR.call(p_node, :jm_getChildNodes, [])
+        (jloop_n73761 = fn jloop_n73761, l_index ->
+          if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+            l_actionItemNode = JR.call(l_nodeList, :jm_item, [l_index])
+            if (JR.call(l_actionItemNode, :jm_getNodeType, []) == Node.jstatic_ELEMENT_NODE()) do
+                if (JR.call(JR.call(l_actionItemNode, :jm_getNodeName, []), :jm_compareTo, [GenericProfileActionScriptConditionData.jstatic_NAME()]) == 0) do
+                    JR.call(this, :jm_addCondition, [ProfileActionScriptConditionFactory.jm_getInstance(l_actionItemNode)])
+                else
+                    if (JR.call(JR.call(l_actionItemNode, :jm_getNodeName, []), :jm_compareTo, [GenericProfileActionScriptInputData.jstatic_NAME()]) == 0) do
+                    JR.call(this, :jm_addProcessor, [ProfileActionScriptInputFactory.jm_getInstance(l_actionItemNode)])
+                else
+                    if (JR.call(JR.call(l_actionItemNode, :jm_getNodeName, []), :jm_compareTo, [GenericProfileActionScriptOutputData.jstatic_NAME()]) == 0) do
+                    JR.call(this, :jm_addProcessor, [ProfileActionScriptOutputFactory.jm_getInstance(l_actionItemNode)])
                 end
                 end
-                end;
-                false -> ok
+                end
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+            jloop_n73761.(jloop_n73761, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73761.(jloop_n73761, 0))
+    end)
+  end
 
-% throws Exception
-addProcessorNodes(This, Node) ->
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
-        lists:foreach(fun(Index) ->
-            ProcessorActionItemNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67343) -> (get({Target_N67343, '$class'})):compareTo(Target_N67343, get({'GenericProfileActionScriptInputData', 'NAME'})) end)((get({ProcessorActionItemNode, '$class'})):getNodeName(ProcessorActionItemNode)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptInputFactory':getInstance(ProcessorActionItemNode));
-                false ->
-                case ((fun(Target_N67398) -> (get({Target_N67398, '$class'})):compareTo(Target_N67398, get({'GenericProfileActionScriptOutputData', 'NAME'})) end)((get({ProcessorActionItemNode, '$class'})):getNodeName(ProcessorActionItemNode)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addProcessor(This, 'ProfileActionScriptOutputFactory':getInstance(ProcessorActionItemNode));
-                false -> ok
-            end
-            end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
 
-new(Label) when (is_list(Label) orelse Label =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Label),
-    This.
-
-'$init'(This, Label) when (is_list(Label) orelse Label =:= undefined) ->
-        'ProfileActionScriptItem':'$init'(This, Label),
-        init_fields(This),
-        (get({This, '$class'})):init(This).
-
-init(This) ->
-        (get({This, '$class'})):setProfileActionProcessorInterfaceVector(This, 'BasicArrayListD':new()),
-        (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()),
-        (fun(Target_N67822) -> (get({Target_N67822, '$class'})):add(Target_N67822, (get({This, '$class'})):getConditionJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)),
-        (fun(Target_N67859) -> (get({Target_N67859, '$class'})):add(Target_N67859, (get({This, '$class'})):getInputJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)),
-        (fun(Target_N67896) -> (get({Target_N67896, '$class'})):add(Target_N67896, (get({This, '$class'})):getOutputJPopupMenu(This)) end)((get({This, '$class'})):getJPopupMenu(This)).
-
-getConditionJPopupMenu(This) ->
-        JMenu = 'JMenu':new(get({'BasicProfileActionScriptCondition', 'NEW_CONDITION'})),
-        JMenuItemColorAt = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_COLOR_AT'})),
-        JMenuItemAlways = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_ALWAYS'})),
-        JMenuItemTimeInterval = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_TIME_INTERVAL'})),
-        (get({JMenuItemColorAt, '$class'})):addActionListener(JMenuItemColorAt, This),
-        (get({JMenuItemAlways, '$class'})):addActionListener(JMenuItemAlways, This),
-        (get({JMenuItemTimeInterval, '$class'})):addActionListener(JMenuItemTimeInterval, This),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemColorAt),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemAlways),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemTimeInterval),
-        JMenu.
-
-getInputJPopupMenu(This) ->
-        JMenu = 'JMenu':new(get({'BasicProfileActionScriptCondition', 'NEW_INPUT'})),
-        JMenuItemKey = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_KEY_INPUT'})),
-        JMenuItemMouse = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_MOUSE_INPUT'})),
-        JMenuItemJoystick = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_JOYSTICK_INPUT'})),
-        (get({JMenuItemKey, '$class'})):addActionListener(JMenuItemKey, This),
-        (get({JMenuItemMouse, '$class'})):addActionListener(JMenuItemMouse, This),
-        (get({JMenuItemJoystick, '$class'})):addActionListener(JMenuItemJoystick, This),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemKey),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemMouse),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemJoystick),
-        JMenu.
-
-getOutputJPopupMenu(This) ->
-        JMenu = 'JMenu':new(get({'BasicProfileActionScriptCondition', 'NEW_OUTPUT'})),
-        JMenuItemImage = 'JMenuItem':new(get({'BasicProfileActionScriptCondition', 'NEW_IMAGE_OUTPUT'})),
-        (get({JMenuItemImage, '$class'})):addActionListener(JMenuItemImage, This),
-        (get({JMenu, '$class'})):add(JMenu, JMenuItemImage),
-        JMenu.
-
-addProcessor(This, ProfileActionProcessorInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addInput"),
-        (fun(Target_N69035) -> (get({Target_N69035, '$class'})):add(Target_N69035, ProfileActionProcessorInterface) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This)),
-        (get({This, '$class'})):add(This, ProfileActionProcessorInterface).
-
-removeProcessor(This, ProfileActionProcessorInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeInput"),
-        (fun(Target_N69192) -> (get({Target_N69192, '$class'})):remove(Target_N69192, ProfileActionProcessorInterface) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This)),
-        (get({This, '$class'})):remove(This, ProfileActionProcessorInterface).
-
-removeCondition(This, ProfileActionScriptNodeInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeCondition"),
-        (fun(Target_N69349) -> (get({Target_N69349, '$class'})):remove(Target_N69349, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
-        (get({This, '$class'})):remove(This, ProfileActionScriptNodeInterface).
-
-addCondition(This, ProfileActionScriptNodeInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addCondition"),
-        (fun(Target_N69506) -> (get({Target_N69506, '$class'})):add(Target_N69506, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
-        (get({This, '$class'})):add(This, ProfileActionScriptNodeInterface).
-
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionScriptConditionData', 'NAME'})),
-        ProfileActionConditionInterfaceVector = (get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
-        Size = (get({ProfileActionConditionInterfaceVector, '$class'})):size(ProfileActionConditionInterfaceVector),
-        lists:foreach(fun(Index) ->
-            ProfileActionConditionInterface = (get({ProfileActionConditionInterfaceVector, '$class'})):get(ProfileActionConditionInterfaceVector, Index),
-            (get({Node, '$class'})):appendChild(Node, (get({ProfileActionConditionInterface, '$class'})):toXmlNode(ProfileActionConditionInterface, Document))
-        end, lists:seq(0, Size - 1)),
-        ProfileActionProcessorInterfaceVector = (get({This, '$class'})):getProfileActionProcessorInterfaceVector(This),
-        Size2 = (get({ProfileActionProcessorInterfaceVector, '$class'})):size(ProfileActionProcessorInterfaceVector),
-        lists:foreach(fun(Index) ->
-            ProfileActionProcessorInterface = (get({ProfileActionProcessorInterfaceVector, '$class'})):get(ProfileActionProcessorInterfaceVector, Index),
-            (get({Node, '$class'})):appendChild(Node, (get({ProfileActionProcessorInterface, '$class'})):toXmlNode(ProfileActionProcessorInterface, Document))
-        end, lists:seq(0, Size2 - 1)),
-        Node.
-
-getProfileActionConditionInterfaceVector(This) ->
-        get({This, profileActionConditionInterfaceVector}).
-
-setProfileActionConditionInterfaceVector(This, ProfileActionConditionInterfaceVector) ->
-        put({This, profileActionConditionInterfaceVector}, ProfileActionConditionInterfaceVector).
-
-actionPerformed(This, ActionEvent) ->
-        try
-            'ProfileActionScriptItem':actionPerformed(This, ActionEvent),
-            case ((fun(Target_N70464) -> (get({Target_N70464, '$class'})):compareTo(Target_N70464, get({'BasicProfileActionScriptCondition', 'DELETE'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                case allbinary_java:instance_of((get({This, '$class'})):getParent(This), 'ProfileActionScriptNodeInterface') of
-                    true ->
-                    ProfileActionScriptNodeInterface = (get({This, '$class'})):getParent(This),
-                    (get({ProfileActionScriptNodeInterface, '$class'})):removeCondition(ProfileActionScriptNodeInterface, This),
-                    (fun(Target_N71219) -> (get({Target_N71219, '$class'})):updateJTree(Target_N71219) end)((fun(Target_N71226) -> (get({Target_N71226, '$class'})):getJTreeInterface(Target_N71226) end)('JTreeInterfaceFactory':getInstance()));
-                    false -> ok
-                end;
-                false ->
-                case ((fun(Target_N70511) -> (get({Target_N70511, '$class'})):compareTo(Target_N70511, get({'BasicProfileActionScriptCondition', 'NEW_COLOR_AT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addCondition(This, 'ColorAtActionScriptCondition':new()),
-                (get({This, '$class'})):updateTree(This);
-                false ->
-                case ((fun(Target_N70558) -> (get({Target_N70558, '$class'})):compareTo(Target_N70558, get({'BasicProfileActionScriptCondition', 'NEW_ALWAYS'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addCondition(This, 'AlwaysActionScriptCondition':new()),
-                (get({This, '$class'})):updateTree(This);
-                false ->
-                case ((fun(Target_N70605) -> (get({Target_N70605, '$class'})):compareTo(Target_N70605, get({'BasicProfileActionScriptCondition', 'NEW_TIME_INTERVAL'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addCondition(This, 'TimeIntervalActionScriptCondition':new()),
-                (get({This, '$class'})):updateTree(This);
-                false ->
-                case ((fun(Target_N70652) -> (get({Target_N70652, '$class'})):compareTo(Target_N70652, get({'BasicProfileActionScriptCondition', 'NEW_KEY_INPUT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addProcessor(This, 'KeyboardActionScriptInput':new()),
-                (get({This, '$class'})):updateTree(This);
-                false ->
-                case ((fun(Target_N70699) -> (get({Target_N70699, '$class'})):compareTo(Target_N70699, get({'BasicProfileActionScriptCondition', 'NEW_MOUSE_INPUT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addProcessor(This, 'MouseActionScriptInput':new()),
-                (get({This, '$class'})):updateTree(This);
-                false ->
-                case ((fun(Target_N70746) -> (get({Target_N70746, '$class'})):compareTo(Target_N70746, get({'BasicProfileActionScriptCondition', 'NEW_IMAGE_OUTPUT'})) end)((get({ActionEvent, '$class'})):getActionCommand(ActionEvent)) =:= 0) of
-                true ->
-                (get({This, '$class'})):addProcessor(This, 'ImageActionScriptOutput':new()),
-                (get({This, '$class'})):updateTree(This);
-                false -> ok
+  def jm_addProcessorNodes(this, p_node) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_nodeList = JR.call(p_node, :jm_getChildNodes, [])
+        (jloop_n74386 = fn jloop_n74386, l_index ->
+          if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+            l_processorActionItemNode = JR.call(l_nodeList, :jm_item, [l_index])
+            if (JR.call(JR.call(l_processorActionItemNode, :jm_getNodeName, []), :jm_compareTo, [GenericProfileActionScriptInputData.jstatic_NAME()]) == 0) do
+                JR.call(this, :jm_addProcessor, [ProfileActionScriptInputFactory.jm_getInstance(l_processorActionItemNode)])
+            else
+                if (JR.call(JR.call(l_processorActionItemNode, :jm_getNodeName, []), :jm_compareTo, [GenericProfileActionScriptOutputData.jstatic_NAME()]) == 0) do
+                JR.call(this, :jm_addProcessor, [ProfileActionScriptOutputFactory.jm_getInstance(l_processorActionItemNode)])
             end
             end
-            end
-            end
-            end
-            end
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Error", This, "actionPerformed", E)
-        end.
+            jloop_n74386.(jloop_n74386, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74386.(jloop_n74386, 0))
+    end)
+  end
 
-getProfileActionProcessorInterfaceVector(This) ->
-        get({This, profileActionProcessorInterfaceVector}).
 
-setProfileActionProcessorInterfaceVector(This, ProfileActionProcessorInterfaceVector) ->
-        put({This, profileActionProcessorInterfaceVector}, ProfileActionProcessorInterfaceVector).
+  def jnew(p_label) when (is_binary(p_label) or is_nil(p_label)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_label)
+    this
+  end
 
-updateTree(This) ->
-        (fun(Target_N71503) -> (get({Target_N71503, '$class'})):updateJTree(Target_N71503) end)((fun(Target_N71510) -> (get({Target_N71510, '$class'})):getJTreeInterface(Target_N71510) end)('JTreeInterfaceFactory':getInstance())),
-        TreePath = 'TreePath':new(This),
-        (fun(Target_N71584) -> (get({Target_N71584, '$class'})):expandPath(Target_N71584, TreePath) end)((fun(Target_N71591) -> (get({Target_N71591, '$class'})):getActionScriptJTree(Target_N71591) end)((fun(Target_N71598) -> (get({Target_N71598, '$class'})):getJTreeInterface(Target_N71598) end)('JTreeInterfaceFactory':getInstance()))).
+  def jinit(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ProfileActionScriptItem.jinit(this, p_label)
+        BasicProfileActionScriptCondition.jinitfields(this)
+        __MODULE__.jm_init(this)
+    end)
+  end
 
-% throws Exception
-shouldProcess(This, Frame) ->
-        try
-        ProfileActionConditionInterfaceVector = (get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
-        Size = (get({ProfileActionConditionInterfaceVector, '$class'})):size(ProfileActionConditionInterfaceVector),
-        lists:foreach(fun(Index) ->
-            ProfileActionScriptConditionInterface = (get({ProfileActionConditionInterfaceVector, '$class'})):get(ProfileActionConditionInterfaceVector, Index),
-            case (not (get({ProfileActionScriptConditionInterface, '$class'})):shouldProcess(ProfileActionScriptConditionInterface, Frame)) of
-                true ->
-                throw({'$return', false});
-                false -> ok
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setProfileActionProcessorInterfaceVector, [BasicArrayListD.jnew()])
+        JR.call(this, :jm_setProfileActionConditionInterfaceVector, [BasicArrayListD.jnew()])
+        JR.call(JR.call(this, :jm_getJPopupMenu, []), :jm_add, [__MODULE__.jm_getConditionJPopupMenu(this)])
+        JR.call(JR.call(this, :jm_getJPopupMenu, []), :jm_add, [__MODULE__.jm_getInputJPopupMenu(this)])
+        JR.call(JR.call(this, :jm_getJPopupMenu, []), :jm_add, [__MODULE__.jm_getOutputJPopupMenu(this)])
+    end)
+  end
+
+
+  def jm_getConditionJPopupMenu(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_jMenu = JMenu.jnew(ProfileActionScriptItem.jstatic_NEW_CONDITION())
+        l_jMenuItemColorAt = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_COLOR_AT())
+        l_jMenuItemAlways = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_ALWAYS())
+        l_jMenuItemTimeInterval = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_TIME_INTERVAL())
+        JR.call(l_jMenuItemColorAt, :jm_addActionListener, [this])
+        JR.call(l_jMenuItemAlways, :jm_addActionListener, [this])
+        JR.call(l_jMenuItemTimeInterval, :jm_addActionListener, [this])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemColorAt])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemAlways])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemTimeInterval])
+        throw({:jreturn, l_jMenu})
+    end)
+  end
+
+
+  def jm_getInputJPopupMenu(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_jMenu = JMenu.jnew(ProfileActionScriptItem.jstatic_NEW_INPUT())
+        l_jMenuItemKey = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_KEY_INPUT())
+        l_jMenuItemMouse = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_MOUSE_INPUT())
+        l_jMenuItemJoystick = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_JOYSTICK_INPUT())
+        JR.call(l_jMenuItemKey, :jm_addActionListener, [this])
+        JR.call(l_jMenuItemMouse, :jm_addActionListener, [this])
+        JR.call(l_jMenuItemJoystick, :jm_addActionListener, [this])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemKey])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemMouse])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemJoystick])
+        throw({:jreturn, l_jMenu})
+    end)
+  end
+
+
+  def jm_getOutputJPopupMenu(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_jMenu = JMenu.jnew(ProfileActionScriptItem.jstatic_NEW_OUTPUT())
+        l_jMenuItemImage = JMenuItem.jnew(ProfileActionScriptItem.jstatic_NEW_IMAGE_OUTPUT())
+        JR.call(l_jMenuItemImage, :jm_addActionListener, [this])
+        JR.call(l_jMenu, :jm_add, [l_jMenuItemImage])
+        throw({:jreturn, l_jMenu})
+    end)
+  end
+
+
+  def jm_addProcessor(this, p_profileActionProcessorInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "addInput"])
+        JR.call(JR.call(this, :jm_getProfileActionProcessorInterfaceVector, []), :jm_add, [p_profileActionProcessorInterface])
+        JR.call(this, :jm_add, [p_profileActionProcessorInterface])
+    end)
+  end
+
+
+  def jm_removeProcessor(this, p_profileActionProcessorInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "removeInput"])
+        JR.call(JR.call(this, :jm_getProfileActionProcessorInterfaceVector, []), :jm_remove, [p_profileActionProcessorInterface])
+        JR.call(this, :jm_remove, [p_profileActionProcessorInterface])
+    end)
+  end
+
+
+  def jm_removeCondition(this, p_profileActionScriptNodeInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "removeCondition"])
+        JR.call(JR.call(this, :jm_getProfileActionConditionInterfaceVector, []), :jm_remove, [p_profileActionScriptNodeInterface])
+        JR.call(this, :jm_remove, [p_profileActionScriptNodeInterface])
+    end)
+  end
+
+
+  def jm_addCondition(this, p_profileActionScriptNodeInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "addCondition"])
+        JR.call(JR.call(this, :jm_getProfileActionConditionInterfaceVector, []), :jm_add, [p_profileActionScriptNodeInterface])
+        JR.call(this, :jm_add, [p_profileActionScriptNodeInterface])
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [GenericProfileActionScriptConditionData.jstatic_NAME()])
+        l_profileActionConditionInterfaceVector = JR.call(this, :jm_getProfileActionConditionInterfaceVector, [])
+        l_size = JR.call(l_profileActionConditionInterfaceVector, :jm_size, [])
+        (jloop_n76873 = fn jloop_n76873, l_index ->
+          if (l_index < l_size) do
+            l_profileActionConditionInterface = JR.call(l_profileActionConditionInterfaceVector, :jm_get, [l_index])
+            JR.call(l_node, :jm_appendChild, [JR.call(l_profileActionConditionInterface, :jm_toXmlNode, [p_document])])
+            jloop_n76873.(jloop_n76873, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n76873.(jloop_n76873, 0))
+        l_profileActionProcessorInterfaceVector = JR.call(this, :jm_getProfileActionProcessorInterfaceVector, [])
+        l_size2 = JR.call(l_profileActionProcessorInterfaceVector, :jm_size, [])
+        (jloop_n77154 = fn jloop_n77154, l_index ->
+          if (l_index < l_size2) do
+            l_profileActionProcessorInterface = JR.call(l_profileActionProcessorInterfaceVector, :jm_get, [l_index])
+            JR.call(l_node, :jm_appendChild, [JR.call(l_profileActionProcessorInterface, :jm_toXmlNode, [p_document])])
+            jloop_n77154.(jloop_n77154, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n77154.(jloop_n77154, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_getProfileActionConditionInterfaceVector(this) do
+    _ = this
+    JR.get(this, :profileActionConditionInterfaceVector)
+  end
+
+
+  def jm_setProfileActionConditionInterfaceVector(this, p_profileActionConditionInterfaceVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :profileActionConditionInterfaceVector, p_profileActionConditionInterfaceVector)
+    end)
+  end
+
+
+  def jm_actionPerformed(this, p_actionEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.scall(ProfileActionScriptItem, :jm_actionPerformed, [this, p_actionEvent])
+            if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_DELETE()]) == 0) do
+                if JR.instance_of(JR.call(this, :jm_getParent, []), ProfileActionScriptNodeInterface) do
+                    l_profileActionScriptNodeInterface = JR.call(this, :jm_getParent, [])
+                    JR.call(l_profileActionScriptNodeInterface, :jm_removeCondition, [this])
+                    JR.call(JR.call(JTreeInterfaceFactory.jm_getInstance(), :jm_getJTreeInterface, []), :jm_updateJTree, [])
+                end
+            else
+                if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_NEW_COLOR_AT()]) == 0) do
+                JR.call(this, :jm_addCondition, [ColorAtActionScriptCondition.jnew()])
+                __MODULE__.jm_updateTree(this)
+            else
+                if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_NEW_ALWAYS()]) == 0) do
+                JR.call(this, :jm_addCondition, [AlwaysActionScriptCondition.jnew()])
+                __MODULE__.jm_updateTree(this)
+            else
+                if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_NEW_TIME_INTERVAL()]) == 0) do
+                JR.call(this, :jm_addCondition, [TimeIntervalActionScriptCondition.jnew()])
+                __MODULE__.jm_updateTree(this)
+            else
+                if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_NEW_KEY_INPUT()]) == 0) do
+                JR.call(this, :jm_addProcessor, [KeyboardActionScriptInput.jnew()])
+                __MODULE__.jm_updateTree(this)
+            else
+                if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_NEW_MOUSE_INPUT()]) == 0) do
+                JR.call(this, :jm_addProcessor, [MouseActionScriptInput.jnew()])
+                __MODULE__.jm_updateTree(this)
+            else
+                if (JR.call(JR.call(p_actionEvent, :jm_getActionCommand, []), :jm_compareTo, [ProfileActionScriptItem.jstatic_NEW_IMAGE_OUTPUT()]) == 0) do
+                JR.call(this, :jm_addProcessor, [ImageActionScriptOutput.jnew()])
+                __MODULE__.jm_updateTree(this)
             end
-        end, lists:seq(0, Size - 1)),
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            end
+            end
+            end
+            end
+            end
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, ["Error", this, "actionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-process(This, Frame) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N72031) -> (get({Target_N72031, '$class'})):toString(Target_N72031) end)((fun(Target_N72038) -> (get({Target_N72038, '$class'})):append(Target_N72038, " inputs") end)((fun(Target_N72045) -> (get({Target_N72045, '$class'})):appendint(Target_N72045, (fun(Target_N72081) -> (get({Target_N72081, '$class'})):size(Target_N72081) end)((get({This, '$class'})):getProfileActionProcessorInterfaceVector(This))) end)((fun(Target_N72052) -> (get({Target_N72052, '$class'})):append(Target_N72052, "Start - Processing ") end)('StringMaker':new())))), This, get({get({This, commonStrings}), 'PROCESS'})),
-        ProfileActionProcessorInterfaceVector = (get({This, '$class'})):getProfileActionProcessorInterfaceVector(This),
-        Size = (get({ProfileActionProcessorInterfaceVector, '$class'})):size(ProfileActionProcessorInterfaceVector),
-        lists:foreach(fun(Index) ->
-            ProfileActionScriptProcessorInterface = (get({ProfileActionProcessorInterfaceVector, '$class'})):get(ProfileActionProcessorInterfaceVector, Index),
-            (get({ProfileActionScriptProcessorInterface, '$class'})):process(ProfileActionScriptProcessorInterface, Frame)
-        end, lists:seq(0, Size - 1)).
+
+  def jm_getProfileActionProcessorInterfaceVector(this) do
+    _ = this
+    JR.get(this, :profileActionProcessorInterfaceVector)
+  end
+
+
+  def jm_setProfileActionProcessorInterfaceVector(this, p_profileActionProcessorInterfaceVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :profileActionProcessorInterfaceVector, p_profileActionProcessorInterfaceVector)
+    end)
+  end
+
+
+  def jm_updateTree(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(JTreeInterfaceFactory.jm_getInstance(), :jm_getJTreeInterface, []), :jm_updateJTree, [])
+        l_treePath = TreePath.jnew(this)
+        JR.call(JR.call(JR.call(JTreeInterfaceFactory.jm_getInstance(), :jm_getJTreeInterface, []), :jm_getActionScriptJTree, []), :jm_expandPath, [l_treePath])
+    end)
+  end
+
+
+  def jm_shouldProcess(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_profileActionConditionInterfaceVector = JR.call(this, :jm_getProfileActionConditionInterfaceVector, [])
+        l_size = JR.call(l_profileActionConditionInterfaceVector, :jm_size, [])
+        (jloop_n78864 = fn jloop_n78864, l_index ->
+          if (l_index < l_size) do
+            l_profileActionScriptConditionInterface = JR.call(l_profileActionConditionInterfaceVector, :jm_get, [l_index])
+            if !JR.call(l_profileActionScriptConditionInterface, :jm_shouldProcess, [p_frame]) do
+                throw({:jreturn, false})
+            end
+            jloop_n78864.(jloop_n78864, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n78864.(jloop_n78864, 0))
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_process(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Start - Processing "]), :jm_appendint, [JR.call(JR.call(this, :jm_getProfileActionProcessorInterfaceVector, []), :jm_size, [])]), :jm_append, [" inputs"]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        l_profileActionProcessorInterfaceVector = JR.call(this, :jm_getProfileActionProcessorInterfaceVector, [])
+        l_size = JR.call(l_profileActionProcessorInterfaceVector, :jm_size, [])
+        (jloop_n79339 = fn jloop_n79339, l_index ->
+          if (l_index < l_size) do
+            l_profileActionScriptProcessorInterface = JR.call(l_profileActionProcessorInterfaceVector, :jm_get, [l_index])
+            JR.call(l_profileActionScriptProcessorInterface, :jm_process, [p_frame])
+            jloop_n79339.(jloop_n79339, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n79339.(jloop_n79339, 0))
+    end)
+  end
+end
+
 

@@ -1,65 +1,85 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.file.upload
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.user.role.BasicUserRoleFactory
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
--module('HttpFilePermissions').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule HttpFilePermissions do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, file}, undefined),
-    put({This, userRoles}, 'BasicArrayListD':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(FullPath) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FullPath),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :file, nil)
+    JR.put(this, :userRoles, nil)
+    nil
+  end
 
-'$init'(This, FullPath) ->
-    init_fields(This),
-        put({This, file}, 'AbFile':createAbFileFromAbPath('AbPath':new((get({FullPath, '$class'})):toFileSystemString(FullPath), get({'FileUploadData':getInstance(), 'FILE'})))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Loading Privileges: ", (get({FullPath, '$class'})):toFileSystemString(FullPath)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        case (get({This, '$class'})):isFile(This) of
-            true ->
-            (get({get({This, userRoles}), '$class'})):add(get({This, userRoles}), get({'BasicUserRoleFactory':getInstance(), 'ADMINISTRATOR'}));
-            false -> ok
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["User Roles: ", get({This, userRoles})]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        JR.rput(this, :userRoles, BasicArrayListD.jnew())
+    nil
+  end
 
-isFile(This) ->
-        (get({get({This, file}), '$class'})):isFile(get({This, file})).
 
-getUserRoles(This) ->
-        get({This, userRoles}).
+  def jnew(p_fullPath) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_fullPath)
+    this
+  end
+
+  def jinit(this, p_fullPath) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :file, AbFile.jm_createAbFileFromAbPath(AbPath.jnew(JR.call(p_fullPath, :jm_toFileSystemString, []), JR.get(FileUploadData.jm_getInstance(), :FILE))))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Loading Privileges: " <> JR.str(JR.call(p_fullPath, :jm_toFileSystemString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        if JR.call(this, :jm_isFile, []) do
+            JR.call(JR.get(this, :userRoles), :jm_add, [JR.get(BasicUserRoleFactory.jm_getInstance(), :ADMINISTRATOR)])
+        end
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["User Roles: " <> JR.str(JR.get(this, :userRoles)), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
+
+
+  def jm_isFile(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isFile, [])
+  end
+
+
+  def jm_getUserRoles(this) do
+    _ = this
+    JR.get(this, :userRoles)
+  end
+end
+
 

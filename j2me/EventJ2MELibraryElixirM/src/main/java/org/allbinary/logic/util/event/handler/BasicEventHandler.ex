@@ -16,6 +16,7 @@
 defmodule BasicEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [BasicEventHandlerInterface]
   def jstatic_method?(_, _), do: false
@@ -43,9 +44,9 @@ defmodule BasicEventHandler do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :eventStrings, EventStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :eventStrings, EventStrings.jm_getInstance())
         
     nil
   end
@@ -63,7 +64,7 @@ defmodule BasicEventHandler do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
+        JR.rput(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
     end)
   end
 
@@ -72,7 +73,7 @@ defmodule BasicEventHandler do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
+        JR.rput(this, :eventListenerInterfaceList, BasicArrayListD.jnew())
     end)
   end
 
@@ -84,14 +85,14 @@ defmodule BasicEventHandler do
       _ = f
         JR.lset(f, :eventListenerInterface, nil)
         l_size = JR.call(p_vector, :jm_size, [])
-        (jloop_n66403 = fn jloop_n66403, l_index ->
+        (jloop_n68572 = fn jloop_n68572, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :eventListenerInterface, JR.call(p_vector, :jm_get, [l_index]))
             JR.call(this, :jm_addListenerInterface, [JR.lget(f, :eventListenerInterface)])
-            jloop_n66403.(jloop_n66403, JR.int32(l_index + 1))
+            jloop_n68572.(jloop_n68572, JR.int32(l_index + 1))
           end
         end
-        jloop_n66403.(jloop_n66403, 0))
+        jloop_n68572.(jloop_n68572, 0))
     end)
   end
 
@@ -103,14 +104,14 @@ defmodule BasicEventHandler do
       _ = f
         JR.lset(f, :eventListenerInterface, nil)
         l_size = JR.call(p_vector, :jm_size, [])
-        (jloop_n66703 = fn jloop_n66703, l_index ->
+        (jloop_n68872 = fn jloop_n68872, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :eventListenerInterface, JR.call(p_vector, :jm_get, [l_index]))
             JR.call(this, :jm_removeListener, [JR.lget(f, :eventListenerInterface)])
-            jloop_n66703.(jloop_n66703, JR.int32(l_index + 1))
+            jloop_n68872.(jloop_n68872, JR.int32(l_index + 1))
           end
         end
-        jloop_n66703.(jloop_n66703, 0))
+        jloop_n68872.(jloop_n68872, 0))
     end)
   end
 
@@ -167,11 +168,16 @@ defmodule BasicEventHandler do
                 JR.lset(f, :eventListenerInterface, JR.call(JR.get(this, :eventListenerInterfaceList), :jm_get, [JR.lget(f, :index)]))
                 JR.call(this, :jm_process, [p_eventObject, JR.lget(f, :eventListenerInterface)])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :eventStrings), :FIRE_EVENT), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
     end)
   end
@@ -208,11 +214,16 @@ defmodule BasicEventHandler do
                 JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :eventStrings), :LISTENER_LABEL)])
                 JR.call(l_stringBuffer, :jm_append, [JR.call(JR.lget(f, :eventListenerInterface), :jm_toString, [])])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :TOSTRING), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)

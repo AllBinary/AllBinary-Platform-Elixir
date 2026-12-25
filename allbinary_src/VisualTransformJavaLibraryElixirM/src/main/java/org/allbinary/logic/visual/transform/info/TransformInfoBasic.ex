@@ -1,151 +1,330 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.AbContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface
-% import org.w3c.dom.Document
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
--module('TransformInfoBasic').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransformInfoHttpInterface
+#Hack class should not exist
+defmodule TransformInfoBasic do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbContext', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbContext
+  def jinterfaces(), do: [TransformInfoHttpInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, storeFrontInterface}, undefined),
-    ok.
+  def jparam_type(:jm_override), do: J.HashMap
+  def jparam_type(:jm_setObjectConfigInterface), do: TransformInfoObjectConfigInterface
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setStoreName), do: String
+  def jparam_type(:jm_setObjectFile), do: String
+  def jparam_type(:jm_setObject), do: JObject
+  def jparam_type(:jm_setObjectConfigFile), do: String
+  def jparam_type(:jm_setTemplateFile), do: String
+  def jparam_type(:jm_setTemplate), do: String
+  def jparam_type(:jm_setDataFile), do: String
+  def jparam_type(:jm_setData), do: String
+  def jparam_type(:jm_setImportUriPath), do: String
+  def jparam_type(_), do: nil
 
 
-new(StoreFrontInterface, PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreFrontInterface, PropertiesHashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :storeFrontInterface, nil)
+    nil
+  end
 
-'$init'(This, StoreFrontInterface, PropertiesHashMap, PageContext) ->
-        'AbContext':'$init'(This, PropertiesHashMap, PageContext),
-        init_fields(This),
-        put({This, storeFrontInterface}, StoreFrontInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getStoreName(This) ->
-        (get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface})).
 
-log(This) ->
-        get({get({This, commonStrings}), 'NOT_IMPLEMENTED'}).
+  def jnew(p_storeFrontInterface, p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeFrontInterface, p_propertiesHashMap, p_pageContext)
+    this
+  end
 
-override(This, HashMap) ->
-        ok.
+  def jinit(this, p_storeFrontInterface, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbContext.jinit(this, p_propertiesHashMap, p_pageContext)
+        TransformInfoBasic.jinitfields(this)
+        JR.rput(this, :storeFrontInterface, p_storeFrontInterface)
+    end)
+  end
 
-getName(This) ->
-        undefined.
 
-getObjectFile(This) ->
-        undefined.
+  def jm_getStoreName(this) do
+    _ = this
+    JR.call(JR.get(this, :storeFrontInterface), :jm_getName, [])
+  end
 
-getObject(This) ->
-        undefined.
 
-getObjectConfigInterface(This) ->
-        undefined.
+  def jm_log(this) do
+    _ = this
+    JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED)
+  end
 
-setObjectConfigInterface(This, TransformInfoObjectConfigInterface) ->
-        ok.
 
-getTemplateFilePath(This) ->
-        undefined.
+  def jm_override(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-getTemplateFile(This) ->
-        undefined.
 
-getTemplate(This) ->
-        undefined.
+  def jm_getName(this) do
+    _ = this
+    nil
+  end
 
-getDataFilePath(This) ->
-        undefined.
 
-getDataFile(This) ->
-        undefined.
+  def jm_getObjectFile(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getDataDocument(This) ->
-        erlang:error({'Exception', get({get({This, commonStrings}), 'NOT_IMPLEMENTED'})}).
 
-setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+  def jm_getObject(this) do
+    _ = this
+    nil
+  end
 
-setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
 
-setObjectFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+  def jm_getObjectConfigInterface(this) do
+    _ = this
+    nil
+  end
 
-setObject(This, AnyType) ->
-        ok.
 
-setObjectConfigFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+  def jm_setObjectConfigInterface(this, p_transformInfoObjectConfigInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-setTemplateFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
 
-setTemplate(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+  def jm_getTemplateFilePath(this) do
+    _ = this
+    nil
+  end
 
-setDataFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
 
-setData(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        ok.
+  def jm_getTemplateFile(this) do
+    _ = this
+    nil
+  end
 
-setChild(This) ->
-        ok.
 
-isChild(This) ->
-        true.
+  def jm_getTemplate(this) do
+    _ = this
+    nil
+  end
 
-getImportUriPath(This) ->
-        undefined.
 
-setImportUriPath(This, ImportUriPath) when (is_list(ImportUriPath) orelse ImportUriPath =:= undefined) ->
-        ok.
+  def jm_getDataFilePath(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getKey(This) ->
-        undefined.
 
-% throws Exception
-toVector(This) ->
-        undefined.
+  def jm_getDataFile(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-toHashMap(This) ->
-        undefined.
 
-getWeblisketSession(This) ->
-        'AbContext':getWeblisketSession(This).
+  def jm_getDataDocument(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("Exception", JR.get(JR.get(this, :commonStrings), :NOT_IMPLEMENTED))})
+    end)
+  end
 
-getPageContext(This) ->
-        'AbContext':getPageContext(This).
 
-getPropertiesHashMap(This) ->
-        'AbContext':getPropertiesHashMap(This).
+  def jm_setName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setName(this, a1), do: JR.scall(AbContext, :jm_setName, [this, a1])
+
+
+  def jm_setStoreName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setStoreName(this, a1), do: JR.scall(AbContext, :jm_setStoreName, [this, a1])
+
+
+  def jm_setObjectFile(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setObjectFile(this, a1), do: JR.scall(AbContext, :jm_setObjectFile, [this, a1])
+
+
+  def jm_setObject(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_setObjectConfigFile(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setObjectConfigFile(this, a1), do: JR.scall(AbContext, :jm_setObjectConfigFile, [this, a1])
+
+
+  def jm_setTemplateFile(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setTemplateFile(this, a1), do: JR.scall(AbContext, :jm_setTemplateFile, [this, a1])
+
+
+  def jm_setTemplate(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setTemplate(this, a1), do: JR.scall(AbContext, :jm_setTemplate, [this, a1])
+
+
+  def jm_setDataFile(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setDataFile(this, a1), do: JR.scall(AbContext, :jm_setDataFile, [this, a1])
+
+
+  def jm_setData(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setData(this, a1), do: JR.scall(AbContext, :jm_setData, [this, a1])
+
+
+  def jm_setChild(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_isChild(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_getImportUriPath(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_setImportUriPath(this, p_importUriPath) when (is_binary(p_importUriPath) or is_nil(p_importUriPath)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+  def jm_setImportUriPath(this, a1), do: JR.scall(AbContext, :jm_setImportUriPath, [this, a1])
+
+
+  def jm_getKey(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toVector(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toHashMap(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getWeblisketSession(this) do
+    _ = this
+    JR.scall(AbContext, :jm_getWeblisketSession, [this])
+  end
+
+
+  def jm_getPageContext(this) do
+    _ = this
+    JR.scall(AbContext, :jm_getPageContext, [this])
+  end
+
+
+  def jm_getPropertiesHashMap(this) do
+    _ = this
+    JR.scall(AbContext, :jm_getPropertiesHashMap, [this])
+  end
+end
+
 

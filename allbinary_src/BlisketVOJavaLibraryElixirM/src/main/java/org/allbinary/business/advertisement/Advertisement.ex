@@ -1,126 +1,280 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.advertisement
-% import org.allbinary.business.advertisement.image.AdvertisementImageInterface
-% import org.allbinary.business.advertisement.product.AdvertisementProductInterface
-% import org.allbinary.business.advertisement.thumbnail.AdvertisementThumbnailInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.logic.control.contraints.display.browser.DisplayInBrowserContraintsInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement
 
--module('Advertisement').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AdvertisementInterface
+defmodule Advertisement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, artist}, undefined),
-    put({This, artistLink}, undefined),
-    put({This, title}, undefined),
-    put({This, dateAdded}, undefined),
-    put({This, directory}, undefined),
-    put({This, framedLink}, undefined),
-    put({This, rank}, 0),
-    put({This, listPrice}, undefined),
-    put({This, ourPrice}, undefined),
-    put({This, image}, undefined),
-    put({This, product}, undefined),
-    put({This, thumbnail}, undefined),
-    put({This, displayInBrowserContraintsInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AdvertisementInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setArtist), do: String
+  def jparam_type(:jm_setArtistLink), do: String
+  def jparam_type(:jm_setTitle), do: String
+  def jparam_type(:jm_setDateAdded), do: String
+  def jparam_type(:jm_setDirectory), do: String
+  def jparam_type(:jm_setFramedLink), do: String
+  def jparam_type(:jm_setListPrice), do: Money
+  def jparam_type(:jm_setOurPrice), do: Money
+  def jparam_type(:jm_setImage), do: AdvertisementImageInterface
+  def jparam_type(:jm_setProduct), do: AdvertisementProductInterface
+  def jparam_type(:jm_setThumbnail), do: AdvertisementThumbnailInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :artist, nil)
+    JR.put(this, :artistLink, nil)
+    JR.put(this, :title, nil)
+    JR.put(this, :dateAdded, nil)
+    JR.put(this, :directory, nil)
+    JR.put(this, :framedLink, nil)
+    JR.put(this, :rank, 0)
+    JR.put(this, :listPrice, nil)
+    JR.put(this, :ourPrice, nil)
+    JR.put(this, :image, nil)
+    JR.put(this, :product, nil)
+    JR.put(this, :thumbnail, nil)
+    JR.put(this, :displayInBrowserContraintsInterface, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, displayInBrowserContraintsInterface}, undefined).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-getArtist(This) ->
-        get({This, artist}).
 
-setArtist(This, Artist) when (is_list(Artist) orelse Artist =:= undefined) ->
-        put({This, artist}, Artist).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getArtistLink(This) ->
-        get({This, artistLink}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :displayInBrowserContraintsInterface, nil)
+    end)
+  end
 
-setArtistLink(This, ArtistLink) when (is_list(ArtistLink) orelse ArtistLink =:= undefined) ->
-        put({This, artistLink}, ArtistLink).
 
-getTitle(This) ->
-        get({This, title}).
+  def jm_getArtist(this) do
+    _ = this
+    JR.get(this, :artist)
+  end
 
-setTitle(This, Title) when (is_list(Title) orelse Title =:= undefined) ->
-        put({This, title}, Title).
 
-getDateAdded(This) ->
-        get({This, dateAdded}).
+  def jm_setArtist(this, p_artist) when (is_binary(p_artist) or is_nil(p_artist)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :artist, p_artist)
+    end)
+  end
 
-setDateAdded(This, DateAdded) when (is_list(DateAdded) orelse DateAdded =:= undefined) ->
-        put({This, dateAdded}, DateAdded).
 
-getDirectory(This) ->
-        get({This, directory}).
+  def jm_getArtistLink(this) do
+    _ = this
+    JR.get(this, :artistLink)
+  end
 
-setDirectory(This, Directory) when (is_list(Directory) orelse Directory =:= undefined) ->
-        put({This, directory}, Directory).
 
-getFramedLink(This) ->
-        get({This, framedLink}).
+  def jm_setArtistLink(this, p_artistLink) when (is_binary(p_artistLink) or is_nil(p_artistLink)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :artistLink, p_artistLink)
+    end)
+  end
 
-setFramedLink(This, FramedLink) when (is_list(FramedLink) orelse FramedLink =:= undefined) ->
-        put({This, framedLink}, FramedLink).
 
-getListPrice(This) ->
-        get({This, listPrice}).
+  def jm_getTitle(this) do
+    _ = this
+    JR.get(this, :title)
+  end
 
-setListPrice(This, ListPrice) ->
-        put({This, listPrice}, ListPrice).
 
-getOurPrice(This) ->
-        get({This, ourPrice}).
+  def jm_setTitle(this, p_title) when (is_binary(p_title) or is_nil(p_title)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :title, p_title)
+    end)
+  end
 
-setOurPrice(This, OurPrice) ->
-        put({This, ourPrice}, OurPrice).
 
-getRank(This) ->
-        get({This, rank}).
+  def jm_getDateAdded(this) do
+    _ = this
+    JR.get(this, :dateAdded)
+  end
 
-setRank(This, Rank) when is_integer(Rank) ->
-        put({This, rank}, Rank).
 
-getImage(This) ->
-        get({This, image}).
+  def jm_setDateAdded(this, p_dateAdded) when (is_binary(p_dateAdded) or is_nil(p_dateAdded)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :dateAdded, p_dateAdded)
+    end)
+  end
 
-setImage(This, Image) ->
-        put({This, image}, Image).
 
-getProduct(This) ->
-        get({This, product}).
+  def jm_getDirectory(this) do
+    _ = this
+    JR.get(this, :directory)
+  end
 
-setProduct(This, Product) ->
-        put({This, product}, Product).
 
-getThumbnail(This) ->
-        get({This, thumbnail}).
+  def jm_setDirectory(this, p_directory) when (is_binary(p_directory) or is_nil(p_directory)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :directory, p_directory)
+    end)
+  end
 
-setThumbnail(This, Thumbnail) ->
-        put({This, thumbnail}, Thumbnail).
 
-getDisplayInBrowserContraintsInterface(This) ->
-        get({This, displayInBrowserContraintsInterface}).
+  def jm_getFramedLink(this) do
+    _ = this
+    JR.get(this, :framedLink)
+  end
+
+
+  def jm_setFramedLink(this, p_framedLink) when (is_binary(p_framedLink) or is_nil(p_framedLink)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :framedLink, p_framedLink)
+    end)
+  end
+
+
+  def jm_getListPrice(this) do
+    _ = this
+    JR.get(this, :listPrice)
+  end
+
+
+  def jm_setListPrice(this, p_listPrice) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :listPrice, p_listPrice)
+    end)
+  end
+
+
+  def jm_getOurPrice(this) do
+    _ = this
+    JR.get(this, :ourPrice)
+  end
+
+
+  def jm_setOurPrice(this, p_ourPrice) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :ourPrice, p_ourPrice)
+    end)
+  end
+
+
+  def jm_getRank(this) do
+    _ = this
+    JR.get(this, :rank)
+  end
+
+
+  def jm_setRank(this, p_rank) when is_integer(p_rank) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :rank, p_rank)
+    end)
+  end
+
+
+  def jm_getImage(this) do
+    _ = this
+    JR.get(this, :image)
+  end
+
+
+  def jm_setImage(this, p_image) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :image, p_image)
+    end)
+  end
+
+
+  def jm_getProduct(this) do
+    _ = this
+    JR.get(this, :product)
+  end
+
+
+  def jm_setProduct(this, p_product) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :product, p_product)
+    end)
+  end
+
+
+  def jm_getThumbnail(this) do
+    _ = this
+    JR.get(this, :thumbnail)
+  end
+
+
+  def jm_setThumbnail(this, p_thumbnail) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :thumbnail, p_thumbnail)
+    end)
+  end
+
+
+  def jm_getDisplayInBrowserContraintsInterface(this) do
+    _ = this
+    JR.get(this, :displayInBrowserContraintsInterface)
+  end
+end
+
 

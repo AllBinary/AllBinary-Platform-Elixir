@@ -16,6 +16,7 @@
 defmodule Life do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [LifeInterface]
   def jstatic_method?(:jm_createLife, 0), do: true
@@ -23,8 +24,18 @@ defmodule Life do
 
   def jparam_type(_), do: nil
 
-def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_createLife() end)
+def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> nil end)
   def jstatic_set_NO_LIFE(value), do: JR.static_put(__MODULE__, :NO_LIFE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NO_LIFE, fn -> jstatic_set_NO_LIFE(Life.jm_createLife()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -47,14 +58,20 @@ def jstatic_NO_LIFE(), do: JR.static_get(__MODULE__, :NO_LIFE, fn -> Life.jm_cre
 
   def jm_createLife() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       f = JR.frame()
       _ = f
         try do
             throw({:jreturn, Life.jnew(JR.int16(0), JR.int16(0))})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.exception("RuntimeException", "")})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

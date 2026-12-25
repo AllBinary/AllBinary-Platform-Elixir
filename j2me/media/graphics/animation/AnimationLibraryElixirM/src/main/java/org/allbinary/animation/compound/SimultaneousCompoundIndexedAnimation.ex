@@ -16,6 +16,7 @@
 defmodule SimultaneousCompoundIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule SimultaneousCompoundIndexedAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         SimultaneousCompoundIndexedAnimation.jinitfields(this)
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 
@@ -61,7 +62,7 @@ defmodule SimultaneousCompoundIndexedAnimation do
       _ = f
         JR.lset(f, :indexedAnimation, nil)
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :indexedAnimation, JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)))
             JR.call(JR.lget(f, :indexedAnimation), :jm_setFrame, [p_frameIndex])
         end)
@@ -98,7 +99,7 @@ defmodule SimultaneousCompoundIndexedAnimation do
       _ = f
         JR.lset(f, :indexedAnimation, nil)
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :indexedAnimation, JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)))
             JR.call(JR.lget(f, :indexedAnimation), :jm_previousFrame, [])
         end)
@@ -127,7 +128,7 @@ defmodule SimultaneousCompoundIndexedAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_nextFrame, [])
         end)
     end)
@@ -139,13 +140,13 @@ defmodule SimultaneousCompoundIndexedAnimation do
       _ = this
       _ = nil
         l_size = JR.alength(JR.get(this, :animationInterfaceArray))
-        (jloop_n66913 = fn jloop_n66913, l_index ->
+        (jloop_n69149 = fn jloop_n69149, l_index ->
           if (l_index < l_size) do
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_paintXY, [p_graphics, p_x, p_y])
-            jloop_n66913.(jloop_n66913, JR.int32(l_index + 1))
+            jloop_n69149.(jloop_n69149, JR.int32(l_index + 1))
           end
         end
-        jloop_n66913.(jloop_n66913, 0))
+        jloop_n69149.(jloop_n69149, 0))
     end)
   end
 
@@ -157,13 +158,13 @@ defmodule SimultaneousCompoundIndexedAnimation do
       _ = this
       _ = nil
         l_size = JR.alength(JR.get(this, :animationInterfaceArray))
-        (jloop_n67194 = fn jloop_n67194, l_index ->
+        (jloop_n69430 = fn jloop_n69430, l_index ->
           if (l_index < l_size) do
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), l_index), :jm_paintThreedXYZ, [p_graphics, p_x, p_y, p_z])
-            jloop_n67194.(jloop_n67194, JR.int32(l_index + 1))
+            jloop_n69430.(jloop_n69430, JR.int32(l_index + 1))
           end
         end
-        jloop_n67194.(jloop_n67194, 0))
+        jloop_n69430.(jloop_n69430, 0))
     end)
   end
 
@@ -180,7 +181,7 @@ defmodule SimultaneousCompoundIndexedAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 end

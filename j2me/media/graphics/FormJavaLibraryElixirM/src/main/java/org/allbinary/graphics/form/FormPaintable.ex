@@ -16,6 +16,7 @@
 defmodule FormPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -50,7 +51,7 @@ defmodule FormPaintable do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :form, p_form)
+        JR.rput(this, :form, p_form)
     end)
   end
 

@@ -1,109 +1,147 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.business.context.modules.storefront.customizer.hedges.header
-% import java.util.HashMap
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.request.MultipartRequestParams
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.template.customizer.hedges.heading.HeadingValidation
-% import org.allbinary.logic.visual.transform.template.customizer.widgets.logo.LogoData
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.customizer.CustomizerUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.hedges.header
 
--module('InsertHeaderValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule InsertHeaderValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TopBarView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TopBarView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'LOGOPATH'}, "logo/"),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :LOGOPATH, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'TopBarView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        MultipartRequestHashMap = (fun(Target_N66288) -> (get({Target_N66288, '$class'})):toHashMap(Target_N66288) end)('MultipartRequestParams':new((get({This, '$class'})):getPageContext(This))),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N66366) -> (get({Target_N66366, '$class'})):getStoreName(Target_N66366) end)((get({This, '$class'})):getWeblisketSession(This))),
-        FullPath = lists:concat([((get({get({'InsertHeaderValidationView', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'InsertHeaderValidationView', 'URLGLOBALS'})) + (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)), get({This, 'LOGOPATH'})]),
-        (get({MultipartRequestHashMap, '$class'})):put(MultipartRequestHashMap, get({'LogoData':getInstance(), 'IMAGEPATH'}), FullPath),
-        put({This, heading}, 'HeadingValidation':new(MultipartRequestHashMap)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :LOGOPATH, "logo/")
+    nil
+  end
 
-% throws Exception
-toXmlDoc(This) ->
-        undefined.
 
-isValid(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "topbarValidation", This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            IsValid = (get({get({This, heading}), '$class'})):isValid(get({This, heading})),
-            case (IsValid =:= true) of
-                true ->
-                (fun(Target_N67006) -> (get({Target_N67006, '$class'})):insert(Target_N67006, (get({This, '$class'})):getTransformInfoInterface(This), This) end)('CustomizerUtil':getInstance());
-                false -> ok
-            end,
-            IsValid
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, heading}), '$class'})):validationInfo(get({This, heading}))),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Getting Validation Info"
-        end.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TopBarView.jinit(this, p_transformInfoInterface)
+        InsertHeaderValidationView.jinitfields(this)
+        l_multipartRequestHashMap = JR.call(MultipartRequestParams.jnew(JR.call(this, :jm_getPageContext, [])), :jm_toHashMap, [])
+        l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getStoreName, []))
+        l_fullPath = JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.call(l_storeFrontInterface, :jm_getCurrentHostNamePath, [])) <> JR.str(JR.get(this, :LOGOPATH))
+        JR.call(l_multipartRequestHashMap, :jm_put, [JR.get(LogoData.jm_getInstance(), :IMAGEPATH), l_fullPath])
+        JR.rput(this, :heading, HeadingValidation.jnew(l_multipartRequestHashMap))
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_toXmlDoc(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'TopBarView':getTransformInfoInterface(This).
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["topbarValidation", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            l_isValid = JR.call(JR.get(this, :heading), :jm_isValid, [])
+            if (l_isValid == true) do
+                JR.call(CustomizerUtil.jm_getInstance(), :jm_insert, [JR.call(this, :jm_getTransformInfoInterface, []), this])
+            end
+            throw({:jreturn, l_isValid})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :heading), :jm_validationInfo, [])])
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Getting Validation Info"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(TopBarView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

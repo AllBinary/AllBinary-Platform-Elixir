@@ -16,6 +16,7 @@
 defmodule MultiKeyPressesAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: KeyPressesAI
   def jstatic_method?(_, _), do: false
 
@@ -34,8 +35,8 @@ defmodule MultiKeyPressesAI do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :toggleTimeHelper, TimeDelayHelper.jnew(600))
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :toggleTimeHelper, TimeDelayHelper.jnew(600))
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
     nil
   end
 
@@ -75,27 +76,27 @@ defmodule MultiKeyPressesAI do
         l_keys = JR.get(this, :keys)
         l_size = JR.alength(l_keys)
         if JR.call(this, :jm_isOn, []) do
-            (jloop_n66538 = fn jloop_n66538, l_index ->
+            (jloop_n71941 = fn jloop_n71941, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :key, JR.call(JR.aget(l_keys, l_index), :jm_intValue, []))
                 if (JR.lget(f, :key) != -1) do
                     JR.call(l_gameInput, :jm_add, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
                 end
-                jloop_n66538.(jloop_n66538, JR.int32(l_index + 1))
+                jloop_n71941.(jloop_n71941, JR.int32(l_index + 1))
               end
             end
-            jloop_n66538.(jloop_n66538, 0))
+            jloop_n71941.(jloop_n71941, 0))
         else
-            (jloop_n66317 = fn jloop_n66317, l_index ->
+            (jloop_n71720 = fn jloop_n71720, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :key, JR.call(JR.aget(l_keys, l_index), :jm_intValue, []))
                 if (JR.lget(f, :key) != -1) do
                     JR.call(l_gameInput, :jm_addForRemoval, [JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForKey, [this, JR.lget(f, :key)])])
                 end
-                jloop_n66317.(jloop_n66317, JR.int32(l_index + 1))
+                jloop_n71720.(jloop_n71720, JR.int32(l_index + 1))
               end
             end
-            jloop_n66317.(jloop_n66317, 0))
+            jloop_n71720.(jloop_n71720, 0))
         end
     end)
   end

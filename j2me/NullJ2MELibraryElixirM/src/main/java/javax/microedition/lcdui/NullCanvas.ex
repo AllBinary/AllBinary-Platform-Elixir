@@ -4,6 +4,7 @@
 defmodule NullCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MidpCanvas
   def jstatic_method?(_, _), do: false
 
@@ -14,8 +15,18 @@ defmodule NullCanvas do
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> NullCanvas.jnew() end)
+def jstatic_NULL_CANVAS(), do: JR.static_get(__MODULE__, :NULL_CANVAS, fn -> nil end)
   def jstatic_set_NULL_CANVAS(value), do: JR.static_put(__MODULE__, :NULL_CANVAS, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_CANVAS, fn -> jstatic_set_NULL_CANVAS(NullCanvas.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this

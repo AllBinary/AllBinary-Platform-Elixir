@@ -16,6 +16,7 @@
 defmodule CompositeGroup do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -36,9 +37,9 @@ defmodule CompositeGroup do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 
@@ -55,7 +56,7 @@ defmodule CompositeGroup do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :groupInterface, p_groupInterface)
+        JR.rput(this, :groupInterface, p_groupInterface)
     end)
   end
 

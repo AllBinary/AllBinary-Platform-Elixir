@@ -1,57 +1,96 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.collision
-% import java.awt
-% import org.allbinary.graphics.GPoint
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.collision
 
--module('RectangleCollisionUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RectangleCollisionUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_isCollision, 2), do: true
+  def jstatic_method?(:jm_isCollision, 8), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isCollision(Rectangle, Point) ->
-        try
-        case (((((get({Point, '$class'})):getX(Point) > ((trunc(get({Rectangle, x})) + (get({Rectangle, '$class'})):getWidth(Rectangle)))) orelse ((get({Point, '$class'})):getY(Point) > ((trunc(get({Rectangle, y})) + (get({Rectangle, '$class'})):getHeight(Rectangle))))) orelse ((get({Point, '$class'})):getX(Point) < get({Rectangle, x}))) orelse ((get({Point, '$class'})):getY(Point) < get({Rectangle, y}))) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_isCollision(p_rectangle, p_point) do
+    cond do
+      JR.instance_of(p_point, GPoint) -> jm_isCollision__LRectangle_2LGPoint_2(p_rectangle, p_point)
+      true -> jm_isCollision__LRectangle_2LRectangle_2(p_rectangle, p_point)
+    end
+  end
+
+  # Java overload isCollision(Rectangle rectangle1, Rectangle rectangle2) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_isCollision__LRectangle_2LGPoint_2(p_rectangle, p_point) do
+    JR.method(fn ->
+      _ = nil
+        if ((((JR.call(p_point, :jm_getX, []) > (JR.int32(JR.get(p_rectangle, :x) + JR.call(p_rectangle, :jm_getWidth, [])))) || (JR.call(p_point, :jm_getY, []) > (JR.int32(JR.get(p_rectangle, :y) + JR.call(p_rectangle, :jm_getHeight, []))))) || (JR.call(p_point, :jm_getX, []) < JR.get(p_rectangle, :x))) || (JR.call(p_point, :jm_getY, []) < JR.get(p_rectangle, :y))) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end
-% unreachable Java overload isCollision(Rectangle rectangle1, Rectangle rectangle2) has the same guards as an earlier clause
-.
+    end)
+  end
+
+  def jm_isCollision__LRectangle_2LRectangle_2(p_rectangle1, p_rectangle2) do
+    RectangleCollisionUtil.jm_isCollision(JR.get(p_rectangle1, :x), JR.get(p_rectangle1, :y), JR.int32(JR.get(p_rectangle1, :x) + JR.get(p_rectangle1, :width)), JR.int32(JR.get(p_rectangle1, :y) + JR.get(p_rectangle1, :height)), JR.get(p_rectangle2, :x), JR.get(p_rectangle2, :y), JR.int32(JR.get(p_rectangle2, :x) + JR.get(p_rectangle2, :width)), JR.int32(JR.get(p_rectangle2, :y) + JR.get(p_rectangle2, :height)))
+  end
 
 
-isCollision(RectX1, RectY1, RectX2, RectY2, Rect2X1, Rect2Y1, Rect2X2, Rect2Y2) when is_integer(RectX1), is_integer(RectY1), is_integer(RectX2), is_integer(RectY2), is_integer(Rect2X1), is_integer(Rect2Y1), is_integer(Rect2X2), is_integer(Rect2Y2) ->
-        try
-        case ((((Rect2X1 >= RectX2) orelse (Rect2Y1 >= RectY2)) orelse (Rect2X2 =< RectX1)) orelse (Rect2Y2 =< RectY1)) of
-            true ->
-            throw({'$return', false});
-            false ->
-            throw({'$return', true})
+
+  def jm_isCollision(p_rectX1, p_rectY1, p_rectX2, p_rectY2, p_rect2X1, p_rect2Y1, p_rect2X2, p_rect2Y2) when is_integer(p_rectX1) and is_integer(p_rectY1) and is_integer(p_rectX2) and is_integer(p_rectY2) and is_integer(p_rect2X1) and is_integer(p_rect2Y1) and is_integer(p_rect2X2) and is_integer(p_rect2Y2) do
+    JR.method(fn ->
+      _ = nil
+        if ((((p_rect2X1 >= p_rectX2) || (p_rect2Y1 >= p_rectY2)) || (p_rect2X2 <= p_rectX1)) || (p_rect2Y2 <= p_rectY1)) do
+            throw({:jreturn, false})
+        else
+            throw({:jreturn, true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

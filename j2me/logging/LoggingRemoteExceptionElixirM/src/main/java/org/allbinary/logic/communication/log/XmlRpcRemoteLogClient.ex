@@ -1,75 +1,101 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.log
-% import org.allbinary.logic.string.StringUtil
-% import java.io.IOException
-% import org.apache.xmlrpc.XmlRpcClient
-% import org.apache.xmlrpc.XmlRpcException
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient
-% import org.allbinary.logic.system.security.crypt.jcehelper.NoCrypt
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log
 
--module('XmlRpcRemoteLogClient').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule XmlRpcRemoteLogClient do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('XmlRpcAbeClient', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: XmlRpcAbeClient
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, noCrypt}, 'NoCrypt':new()),
-    ok.
+  def jparam_type(:jm_get), do: JObject
+  def jparam_type(_), do: nil
 
 
-new(ClientInfo) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ClientInfo),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :noCrypt, nil)
+    nil
+  end
 
-'$init'(This, ClientInfo) ->
-        'XmlRpcAbeClient':'$init'(This, ClientInfo, "SSLLogServ.logUtil"),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :noCrypt, NoCrypt.jnew())
+    nil
+  end
 
-% throws Exception
-get(This, AnyType) ->
-        try
-        try
-            Param = 'BasicArrayListD':new(),
-            put({local, serverUrl}, (fun(Target_N66133) -> (get({Target_N66133, '$class'})):getLicenseServer(Target_N66133, (get({This, '$class'})):getServer(This)) end)((get({This, '$class'})):getClientInfo(This))),
-            Index = (get({get({local, serverUrl}), '$class'})):lastIndexOf(get({local, serverUrl}), "/"),
-            put({local, serverUrl}, lists:concat([string:slice(get({local, serverUrl}), 0, ((Index + 1)) - (0)), "logservssl.php"])),
-            XmlRpcClient = 'XmlRpcClient':new(get({local, serverUrl})),
-            (get({This, '$class'})):setClient(This, XmlRpcClient),
-            (get({XmlRpcClient, '$class'})):setBasicAuthentication(XmlRpcClient, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            Hashtable = AnyType,
-            (get({Param, '$class'})):add(Param, Hashtable),
-            Result = (get({XmlRpcClient, '$class'})):executeWithCrypt(XmlRpcClient, (get({This, '$class'})):getRemoteMethod(This), Param, get({This, noCrypt})),
-            io:format("~ts~n", [allbinary_java:to_string(lists:concat([(get({'CommonLabels':getInstance(), 'RESULT_'}) + get({'CommonSeps':getInstance(), 'NEW_LINE'})), (get({Result, '$class'})):toString(Result)]))]),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            io:format("~ts~n", [allbinary_java:to_string("IOException Trying Other Servers")]),
-            case (not (fun(Target_N66832) -> (get({Target_N66832, '$class'})):startsWith(Target_N66832, get({'XmlRpcRemoteLogClient', 'HOST_NOT_RESOLVED'})) end)(allbinary_java:to_string(E))) of
-                true ->
-                throw({'$return', (get({This, '$class'})):tryAnother(This, AnyType)});
-                false ->
-                erlang:error({'Exception', get({'XmlRpcRemoteLogClient', 'HOST_NOT_RESOLVED_MSG'})})
+
+  def jnew(p_clientInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInfo)
+    this
+  end
+
+  def jinit(this, p_clientInfo) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        XmlRpcAbeClient.jinit(this, p_clientInfo, "SSLLogServ.logUtil")
+        XmlRpcRemoteLogClient.jinitfields(this)
+    end)
+  end
+
+
+  def jm_get(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_param = BasicArrayListD.jnew()
+            JR.lset(f, :serverUrl, JR.call(JR.implicit(this, __MODULE__, :jm_getClientInfo, []), :jm_getLicenseServer, [JR.call(this, :jm_getServer, [])]))
+            l_index = JR.call(JR.lget(f, :serverUrl), :jm_lastIndexOf, ["/"])
+            JR.lset(f, :serverUrl, JR.str(JR.substring(JR.lget(f, :serverUrl), 0, JR.int32(l_index + 1))) <> "logservssl.php")
+            l_xmlRpcClient = XmlRpcClient.jnew(JR.lget(f, :serverUrl))
+            JR.call(this, :jm_setClient, [l_xmlRpcClient])
+            JR.call(l_xmlRpcClient, :jm_setBasicAuthentication, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+            l_hashtable = p_anyType
+            JR.call(l_param, :jm_add, [l_hashtable])
+            l_result = JR.call(l_xmlRpcClient, :jm_executeWithCrypt, [JR.call(this, :jm_getRemoteMethod, []), l_param, JR.get(this, :noCrypt)])
+            IO.puts(JR.str(JR.str(JR.get(CommonLabels.jm_getInstance(), :RESULT_)) <> JR.str(JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)) <> JR.str(JR.call(l_result, :jm_toString, []))))
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "IOException", J.IOException) ->
+                        JR.lset(f, :e, jexception)
+            IO.puts(JR.str("IOException Trying Other Servers"))
+            if !JR.call(JR.call(JR.lget(f, :e), :jm_getMessage, []), :jm_startsWith, [JR.get(this, :HOST_NOT_RESOLVED)]) do
+                throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
+            else
+                throw({:jexception, JR.exception("Exception", JR.get(this, :HOST_NOT_RESOLVED_MSG))})
             end
+                    JR.exception_is(jexception, "XmlRpcException", XmlRpcException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

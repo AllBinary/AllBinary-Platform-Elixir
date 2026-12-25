@@ -16,14 +16,25 @@
 defmodule PathFindingNodeCostInfoFactoryBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathFindingNodeCostInfoFactoryBaseInterface]
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, fn -> PathFindingNodeCostInfoFactoryBase.jnew() end)
+def jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, fn -> nil end)
   def jstatic_set_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE, fn -> jstatic_set_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(PathFindingNodeCostInfoFactoryBase.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -52,13 +63,7 @@ def jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), do: JR.static_get(_
   def jm_create(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) when is_integer(p_costFromStart) and is_integer(p_costToEnd) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-      JR.lset(f, :costFromStart, p_costFromStart)
-      JR.lset(f, :costToEnd, p_costToEnd)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -67,11 +72,7 @@ def jstatic_NULL_PATH_FINDING_NODE_COST_INFO_FACTORY_BASE(), do: JR.static_get(_
   def jm_getTotalCost(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

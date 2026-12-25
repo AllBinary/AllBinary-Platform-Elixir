@@ -16,14 +16,25 @@
 defmodule OpenGLESImageTranslate do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESImageTranslate.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(OpenGLESImageTranslate.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,11 +61,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLESI
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     OpenGLESImageTranslate.jstatic_instance()
   end
 
 
   def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) when is_number(p_x) and is_number(p_y) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
     JR.method(fn ->
       _ = this
       _ = nil

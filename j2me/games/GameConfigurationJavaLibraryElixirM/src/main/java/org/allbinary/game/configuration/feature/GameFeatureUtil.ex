@@ -16,6 +16,7 @@
 defmodule GameFeatureUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -27,8 +28,18 @@ defmodule GameFeatureUtil do
   def jparam_type(:jm_updateExclusive), do: String
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatureUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GameFeatureUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -44,11 +55,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
-        JR.put(this, :ON_GAME_FEATURE_CHANGE, "onGameFeatureChange")
-        JR.put(this, :GAME_FEATURE_CHANGED, "Game Feature Changed: ")
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
+        JR.rput(this, :ON_GAME_FEATURE_CHANGE, "onGameFeatureChange")
+        JR.rput(this, :GAME_FEATURE_CHANGED, "Game Feature Changed: ")
     nil
   end
 
@@ -65,6 +76,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     GameFeatureUtil.jstatic_instance()
   end
 
@@ -83,7 +95,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.call(l_stringBuffer, :jm_appendint, [l_total])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
         l_features = Features.jm_getInstance()
-        (jloop_n66687 = fn jloop_n66687, l_index ->
+        (jloop_n75407 = fn jloop_n75407, l_index ->
           if (l_index < JR.alength(l_selectedArray_return)) do
             l_isSelected = JR.aget(l_selectedArray_return, l_index)
             JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
@@ -101,10 +113,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
                 JR.call(l_features, :jm_remove, [l_gameFeature])
                 JR.call(p_choiceGroup, :jm_setSelectedIndex, [l_index, false])
             end
-            jloop_n66687.(jloop_n66687, JR.int32(l_index + 1))
+            jloop_n75407.(jloop_n75407, JR.int32(l_index + 1))
           end
         end
-        jloop_n66687.(jloop_n66687, 0))
+        jloop_n75407.(jloop_n75407, 0))
     end)
   end
 
@@ -123,7 +135,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.call(l_stringBuffer, :jm_appendint, [l_total])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
         l_features = Features.jm_getInstance()
-        (jloop_n67789 = fn jloop_n67789, l_index ->
+        (jloop_n76509 = fn jloop_n76509, l_index ->
           if (l_index < JR.alength(l_selectedArray_return)) do
             l_isSelected = JR.aget(l_selectedArray_return, l_index)
             JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
@@ -141,10 +153,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
                 JR.call(l_features, :jm_add, [l_gameFeature])
             end
             end
-            jloop_n67789.(jloop_n67789, JR.int32(l_index + 1))
+            jloop_n76509.(jloop_n76509, JR.int32(l_index + 1))
           end
         end
-        jloop_n67789.(jloop_n67789, 0))
+        jloop_n76509.(jloop_n76509, 0))
     end)
   end
 
@@ -162,7 +174,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.call(l_stringBuffer, :jm_append, ["Exclusive Total Choices: 1=="])
         JR.call(l_stringBuffer, :jm_appendint, [l_total])
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, l_METHOD_NAME])
-        (jloop_n68845 = fn jloop_n68845, l_index ->
+        (jloop_n77565 = fn jloop_n77565, l_index ->
           if (l_index < JR.alength(l_selectedArray_return)) do
             l_isSelected = JR.aget(l_selectedArray_return, l_index)
             JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
@@ -175,10 +187,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
                 l_selectedChoiceLabel = JR.call(p_choiceGroup, :jm_getString, [l_index])
                 __MODULE__.jm_updateExclusive(this, l_selectedChoiceLabel)
             end
-            jloop_n68845.(jloop_n68845, JR.int32(l_index + 1))
+            jloop_n77565.(jloop_n77565, JR.int32(l_index + 1))
           end
         end
-        jloop_n68845.(jloop_n68845, 0))
+        jloop_n77565.(jloop_n77565, 0))
     end)
   end
 
@@ -213,15 +225,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         JR.lset(f, :basicArrayList, nil)
         JR.lset(f, :anyType, nil)
         l_size = JR.alength(l_objectArray)
-        (jloop_n70070 = fn jloop_n70070, l_index ->
+        (jloop_n78790 = fn jloop_n78790, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :anyType, JR.aget(l_objectArray, l_index))
             JR.lset(f, :basicArrayList, JR.call(l_hashtable, :jm_get, [JR.lget(f, :anyType)]))
             JR.call(this, :jm_updateExclusiveList, [l_gameFeature, JR.lget(f, :basicArrayList)])
-            jloop_n70070.(jloop_n70070, JR.int32(l_index + 1))
+            jloop_n78790.(jloop_n78790, JR.int32(l_index + 1))
           end
         end
-        jloop_n70070.(jloop_n70070, 0))
+        jloop_n78790.(jloop_n78790, 0))
     end)
   end
 
@@ -234,17 +246,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
             l_features = Features.jm_getInstance()
             l_addIndex = JR.call(p_list, :jm_indexOf, [p_gameFeature])
             l_size = JR.call(p_list, :jm_size, [])
-            (jloop_n70513 = fn jloop_n70513, l_index ->
+            (jloop_n79233 = fn jloop_n79233, l_index ->
               if (l_index < l_size) do
                 if (l_addIndex != l_index) do
                     JR.call(l_features, :jm_remove, [JR.aget(JR.get(p_list, :objectArray), l_index)])
                 else
                     JR.call(l_features, :jm_add, [JR.aget(JR.get(p_list, :objectArray), l_index)])
                 end
-                jloop_n70513.(jloop_n70513, JR.int32(l_index + 1))
+                jloop_n79233.(jloop_n79233, JR.int32(l_index + 1))
               end
             end
-            jloop_n70513.(jloop_n70513, 0))
+            jloop_n79233.(jloop_n79233, 0))
         end
     end)
   end

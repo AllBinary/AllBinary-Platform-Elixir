@@ -16,6 +16,7 @@
 defmodule StringValidationUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -25,8 +26,18 @@ defmodule StringValidationUtil do
   def jparam_type(:jm_isEmpty), do: String
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringValidationUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(StringValidationUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,13 +50,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :stringUtil, StringUtil.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     StringValidationUtil.jstatic_instance()
   end
 
@@ -85,22 +97,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> StringVal
       f = JR.frame()
       _ = f
         JR.lset(f, :numberOfDecimalPoints, 0)
-        (jloop_n65965 = fn jloop_n65965, l_index ->
+        (jloop_n66532 = fn jloop_n66532, l_index ->
           if (l_index < JR.string_length(p_value)) do
             l_digit = JR.char_at(p_value, l_index)
             if (!JR.call(this, :jm_isNumberFromChar, [l_digit]) && (l_digit != ?.)) do
                 throw({:jreturn, false})
             end
             if (l_digit == ?.) do
-                JR.lpostinc(f, :numberOfDecimalPoints, 1)
+                JR.lpostinc(f, :numberOfDecimalPoints, 1, :int32)
                 if (JR.lget(f, :numberOfDecimalPoints) > 1) do
                     throw({:jreturn, false})
                 end
             end
-            jloop_n65965.(jloop_n65965, JR.int32(l_index + 1))
+            jloop_n66532.(jloop_n66532, JR.int32(l_index + 1))
           end
         end
-        jloop_n65965.(jloop_n65965, 0))
+        jloop_n66532.(jloop_n66532, 0))
         throw({:jreturn, true})
     end)
   end

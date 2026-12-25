@@ -14,8 +14,20 @@
 # package org.allbinary.animation.image
 
 defmodule ImageArrayRotationAnimationCacheable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: AdjustedImageArrayRotationAnimation
   def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -35,31 +47,21 @@ defmodule ImageArrayRotationAnimationCacheable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :animationBehavior, p_animationBehavior)
-        AdjustedImageArrayRotationAnimation.jinit(this, JR.call((JR.lget(f, :anyType)), :jm_getImageArray, []), JR.call((JR.lget(f, :anyType)), :jm_getAngleInfoP, []), JR.call((JR.lget(f, :anyType)), :jm_getTotalAngle, []), JR.call((JR.lget(f, :anyType)), :jm_getDx, []), JR.call((JR.lget(f, :anyType)), :jm_getDy, []), JR.lget(f, :animationBehavior))
+        AdjustedImageArrayRotationAnimation.jinit(this, JR.call((p_anyType), :jm_getImageArray, []), JR.call((p_anyType), :jm_getAngleInfoP, []), JR.call((p_anyType), :jm_getTotalAngle, []), JR.call((p_anyType), :jm_getDx, []), JR.call((p_anyType), :jm_getDy, []), p_animationBehavior)
         ImageArrayRotationAnimationCacheable.jinitfields(this)
     end)
   end
 
 
   def jm_getKey(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
-    end)
+    _ = this
+    JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)
   end
 
 
   def jm_toString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 end
 

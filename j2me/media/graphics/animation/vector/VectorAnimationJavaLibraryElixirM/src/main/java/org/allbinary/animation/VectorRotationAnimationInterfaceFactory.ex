@@ -16,6 +16,7 @@
 defmodule VectorRotationAnimationInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -37,8 +38,8 @@ defmodule VectorRotationAnimationInterfaceFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
+        JR.rput(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         
     nil
   end
@@ -56,9 +57,9 @@ defmodule VectorRotationAnimationInterfaceFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :currentPoints, p_currentPoints)
+        JR.rput(this, :currentPoints, p_currentPoints)
         JR.call(this, :jm_setBasicColorP, [p_basicColor])
-        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
     end)
   end
 
@@ -73,7 +74,7 @@ defmodule VectorRotationAnimationInterfaceFactory do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 

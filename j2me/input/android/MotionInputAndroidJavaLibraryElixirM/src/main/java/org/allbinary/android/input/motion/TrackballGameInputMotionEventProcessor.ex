@@ -1,83 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2009 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.motion
-% import android.view.MotionEvent
-% import org.allbinary.game.input.motion.action.SingleKeyPressGameKeyFromMotionGestureEventListener
-% import org.allbinary.input.motion.trackball.action.DownTrackballInputToGameKeyEventAction
-% import org.allbinary.input.motion.trackball.action.LeftTrackballInputToGameKeyEventAction
-% import org.allbinary.input.motion.trackball.action.RightTrackballInputToGameKeyEventAction
-% import org.allbinary.input.motion.trackball.action.UpTrackballInputToGameKeyEventAction
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2009 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
--module('TrackballGameInputMotionEventProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule TrackballGameInputMotionEventProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MotionEventProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MotionEventProcessor
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'PROCESSOR'}, 'TrackballGameInputMotionEventProcessor':new()),
-    ok.
+  def jparam_type(:jm_process), do: MotionEvent
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, listener}, 'SingleKeyPressGameKeyFromMotionGestureEventListener':new()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+def jstatic_PROCESSOR(), do: JR.static_get(__MODULE__, :PROCESSOR, fn -> nil end)
+  def jstatic_set_PROCESSOR(value), do: JR.static_put(__MODULE__, :PROCESSOR, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :PROCESSOR, fn -> jstatic_set_PROCESSOR(TrackballGameInputMotionEventProcessor.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :listener, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :listener, SingleKeyPressGameKeyFromMotionGestureEventListener.jnew())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'TrackballGameInputMotionEventProcessor', 'PROCESSOR'}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    TrackballGameInputMotionEventProcessor.jstatic_PROCESSOR()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'MotionEventProcessor':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-process(This, MotionEvent) ->
-        try
-            X = (get({MotionEvent, '$class'})):getX(MotionEvent),
-            Y = (get({MotionEvent, '$class'})):getY(MotionEvent),
-            case (X < 0.0) of
-                true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'LeftTrackballInputToGameKeyEventAction':getInstance());
-                false ->
-                case (X > 0.0) of
-                true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'RightTrackballInputToGameKeyEventAction':getInstance());
-                false -> ok
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      MotionEventProcessor.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_process(this, p_motionEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_x = JR.call(p_motionEvent, :jm_getX, [])
+            l_y = JR.call(p_motionEvent, :jm_getY, [])
+            if (l_x < 0.0) do
+                JR.call(JR.get(this, :listener), :jm_onCompleteMotionGestureInputEvent, [LeftTrackballInputToGameKeyEventAction.jm_getInstance()])
+            else
+                if (l_x > 0.0) do
+                JR.call(JR.get(this, :listener), :jm_onCompleteMotionGestureInputEvent, [RightTrackballInputToGameKeyEventAction.jm_getInstance()])
             end
-            end,
-            case (Y < 0.0) of
-                true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'UpTrackballInputToGameKeyEventAction':getInstance());
-                false ->
-                case (Y > 0.0) of
-                true ->
-                (get({get({This, listener}), '$class'})):onCompleteMotionGestureInputEvent(get({This, listener}), 'DownTrackballInputToGameKeyEventAction':getInstance());
-                false -> ok
+            end
+            if (l_y < 0.0) do
+                JR.call(JR.get(this, :listener), :jm_onCompleteMotionGestureInputEvent, [UpTrackballInputToGameKeyEventAction.jm_getInstance()])
+            else
+                if (l_y > 0.0) do
+                JR.call(JR.get(this, :listener), :jm_onCompleteMotionGestureInputEvent, [DownTrackballInputToGameKeyEventAction.jm_getInstance()])
             end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

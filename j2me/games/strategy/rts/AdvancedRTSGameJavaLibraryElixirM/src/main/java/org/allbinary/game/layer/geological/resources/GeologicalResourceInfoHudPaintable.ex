@@ -16,6 +16,7 @@
 defmodule GeologicalResourceInfoHudPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: WaypointInfoHudPaintable
   def jstatic_method?(_, _), do: false
 
@@ -23,7 +24,7 @@ defmodule GeologicalResourceInfoHudPaintable do
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resources: " end)
+def jstatic_RESOURCES(), do: "Resources: "
   def jstatic_set_RESOURCES(value), do: JR.static_put(__MODULE__, :RESOURCES, value)
 
   def jdefaults(this) do
@@ -55,7 +56,7 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
       _ = f
       WaypointInfoHudPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :keyvalueDrawString, KeyValueDrawCharArray.jnew(GeologicalResourceInfoHudPaintable.jstatic_RESOURCES(), JR.get(this, :textX)))
+        JR.rput(this, :keyvalueDrawString, KeyValueDrawCharArray.jnew(GeologicalResourceInfoHudPaintable.jstatic_RESOURCES(), JR.get(this, :textX)))
     end)
   end
 
@@ -63,12 +64,10 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(WaypointInfoHudPaintable, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :fontHeight, ((2 * JR.call(JR.lget(f, :font), :jm_getHeight, []))))
+      _ = nil
+        JR.scall(WaypointInfoHudPaintable, :jm_updateMeasurement, [this, p_graphics])
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :fontHeight, (JR.int32(2 * JR.call(l_font, :jm_getHeight, []))))
     end)
   end
 
@@ -79,13 +78,13 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
       f = JR.frame()
       _ = f
         JR.scall(WaypointInfoHudPaintable, :jm_updateSelectionInfo, [this])
-        JR.lset(f, :rtsLayer, JR.get(this, :rtsLayerP))
-        JR.lset(f, :list, JR.call(JR.get(JR.lget(f, :rtsLayer), :geographicMapCellPositionAreaBase), :jm_getOccupyingGeographicMapCellPositionList, []))
+        l_rtsLayer = JR.get(this, :rtsLayerP)
+        l_list = JR.call(JR.get(l_rtsLayer, :geographicMapCellPositionAreaBase), :jm_getOccupyingGeographicMapCellPositionList, [])
         JR.lset(f, :total, 0)
-        JR.lset(f, :index, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :total, JR.int32(JR.lget(f, :total) + JR.call(JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getGeologicalResource, []), :jm_getTotal, [])))
+        JR.lset(f, :index, JR.call(l_list, :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            l_geographicMapCellPosition = JR.call(l_list, :jm_get, [JR.lget(f, :index)])
+            JR.lset(f, :total, JR.int32(JR.lget(f, :total) + JR.call(JR.call(l_geographicMapCellPosition, :jm_getGeologicalResource, []), :jm_getTotal, [])))
         end)
         JR.call(JR.get(this, :keyvalueDrawString), :jm_update, [JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.lget(f, :total)]), JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, [])])
     end)
@@ -95,11 +94,9 @@ def jstatic_RESOURCES(), do: JR.static_get(__MODULE__, :RESOURCES, fn -> "Resour
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(WaypointInfoHudPaintable, :jm_paint, [this, JR.lget(f, :graphics)])
-        JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [JR.lget(f, :graphics), (JR.add(JR.get(this, :y), JR.get(this, :fontHeight)))])
+      _ = nil
+        JR.scall(WaypointInfoHudPaintable, :jm_paint, [this, p_graphics])
+        JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [p_graphics, (JR.add(JR.get(this, :y), JR.get(this, :fontHeight)))])
     end)
   end
 end

@@ -16,14 +16,25 @@
 defmodule LinePathRelativeAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: LinePathAnimation
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> LinePathRelativeAnimation.jnew() end)
+def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> nil end)
   def jstatic_set_instanceC(value), do: JR.static_put(__MODULE__, :instanceC, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instanceC, fn -> jstatic_set_instanceC(LinePathRelativeAnimation.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,24 +61,16 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> LinePat
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LinePathRelativeAnimation.jstatic_instanceC()})
-    end)
+    JR.class_init(__MODULE__)
+    LinePathRelativeAnimation.jstatic_instanceC()
   end
 
 
   def jm_paint(this, p_graphics, p_point, p_nextPoint, p_tiledLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :point, p_point)
-      JR.lset(f, :nextPoint, p_nextPoint)
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-        JR.call(JR.lget(f, :graphics), :jm_drawLine, [(JR.call(JR.lget(f, :nextPoint), :jm_getX, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getXP, [])), (JR.call(JR.lget(f, :nextPoint), :jm_getY, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getYP, [])), (JR.call(JR.lget(f, :point), :jm_getX, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getXP, [])), (JR.call(JR.lget(f, :point), :jm_getY, []) - JR.call(JR.lget(f, :tiledLayer), :jm_getYP, []))])
+      _ = nil
+        JR.call(p_graphics, :jm_drawLine, [JR.int32(JR.call(p_nextPoint, :jm_getX, []) - JR.call(p_tiledLayer, :jm_getXP, [])), JR.int32(JR.call(p_nextPoint, :jm_getY, []) - JR.call(p_tiledLayer, :jm_getYP, [])), JR.int32(JR.call(p_point, :jm_getX, []) - JR.call(p_tiledLayer, :jm_getXP, [])), JR.int32(JR.call(p_point, :jm_getY, []) - JR.call(p_tiledLayer, :jm_getYP, []))])
     end)
   end
 end

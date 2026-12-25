@@ -16,6 +16,7 @@
 defmodule HighScoreRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ARunnable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule HighScoreRunnable do
       _ = f
       ARunnable.jinit(this)
       jinitfields(this)
-        JR.put(this, :highScoresCanvas, p_highScoresCanvas)
+        JR.rput(this, :highScoresCanvas, p_highScoresCanvas)
     end)
   end
 
@@ -84,9 +85,14 @@ defmodule HighScoreRunnable do
             JR.call(l_logUtil, :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, ["HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: "]), :jm_appendlong, [l_currentTimeMillis]), :jm_toString, []), this, JR.get(l_commonStrings, :RUN)])
             JR.call(l_highScoresCanvas, :jm_executeUpdate, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

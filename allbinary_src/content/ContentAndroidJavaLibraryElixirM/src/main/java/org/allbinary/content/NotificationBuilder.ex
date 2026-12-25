@@ -1,44 +1,68 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.content
-% import org.allbinary.android.NullParcelable
-% import javax.microedition.lcdui.Command
-% import android.app.PendingIntent
-% import android.content.Context
-% import android.os.Parcelable
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.content
 
--module('NotificationBuilder').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule NotificationBuilder do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'NULL_NOTIFICATION_BUILDER'}, 'NotificationBuilder':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_NULL_NOTIFICATION_BUILDER(), do: JR.static_get(__MODULE__, :NULL_NOTIFICATION_BUILDER, fn -> nil end)
+  def jstatic_set_NULL_NOTIFICATION_BUILDER(value), do: JR.static_put(__MODULE__, :NULL_NOTIFICATION_BUILDER, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_NOTIFICATION_BUILDER, fn -> jstatic_set_NULL_NOTIFICATION_BUILDER(NotificationBuilder.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-build(This, Context, Command, Message, Integer, PendingIntent) when (is_list(Message) orelse Message =:= undefined) ->
-        get({'NullParcelable', 'NULL_PARCELABLE'}).
+  def jm_build(this, p_context, p_command, p_message, p_integer, p_pendingIntent) when (is_binary(p_message) or is_nil(p_message)) do
+    _ = this
+    NullParcelable.jstatic_NULL_PARCELABLE()
+  end
+end
+
 

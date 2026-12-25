@@ -1,170 +1,241 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.actions.script.condition.processors.output
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.swing
-% import org.allbinary.input.media.image.InputImageType
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.actions.script.condition.processors.output
 
--module('ImageActionScriptOutputJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageActionScriptOutputJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, capturedImageActionScriptOutputInterface}, undefined),
-    put({This, capturedImageActionJButton}, undefined),
-    put({This, capturedImageActionJDialog}, undefined),
-    put({This, displayJCheckBox}, undefined),
-    put({This, itemTypesJList}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jScrollPane1}, undefined),
-    put({This, okJButton}, undefined),
-    put({This, saveJCheckBox}, undefined),
-    put({This, titleJLabel}, undefined),
-    ok.
+  def jparam_type(:jm_setCapturedImageActionJDialog), do: JDialog
+  def jparam_type(:jm_displayJCheckBoxActionPerformed), do: ActionEvent
+  def jparam_type(:jm_okJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_capturedImageActionJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(CapturedImageActionScriptOutputInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CapturedImageActionScriptOutputInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :capturedImageActionScriptOutputInterface, nil)
+    JR.put(this, :capturedImageActionJButton, nil)
+    JR.put(this, :capturedImageActionJDialog, nil)
+    JR.put(this, :displayJCheckBox, nil)
+    JR.put(this, :itemTypesJList, nil)
+    JR.put(this, :jLabel1, nil)
+    JR.put(this, :jScrollPane1, nil)
+    JR.put(this, :okJButton, nil)
+    JR.put(this, :saveJCheckBox, nil)
+    JR.put(this, :titleJLabel, nil)
+    nil
+  end
 
-'$init'(This, CapturedImageActionScriptOutputInterface) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This),
-        put({This, capturedImageActionScriptOutputInterface}, CapturedImageActionScriptOutputInterface),
-        (get({This, '$class'})):set(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-set(This) ->
-        (get({This, '$class'})):setImageTypeJlistModel(This),
-        ImageTypes = (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):getImageTypes(get({This, capturedImageActionScriptOutputInterface})),
-        Vector = (get({ImageTypes, '$class'})):getVector(ImageTypes),
-        SelectedArray = array:new((get({Vector, '$class'})):size(Vector), {default, 0}),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            ImageType = (get({Vector, '$class'})):get(Vector, Index),
-            array:set(allbinary_java:first(Index, Index = Index + 1), (get({ImageType, '$class'})):getIndex(ImageType), SelectedArray)
-        end, lists:seq(0, Size - 1)),
-        (get({get({This, itemTypesJList}), '$class'})):setSelectedIndices(get({This, itemTypesJList}), SelectedArray),
-        case (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):isSaved(get({This, capturedImageActionScriptOutputInterface})) of
-            true ->
-            (get({get({This, saveJCheckBox}), '$class'})):setSelected(get({This, saveJCheckBox}), true);
-            false -> ok
-        end,
-        case (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):isSaved(get({This, capturedImageActionScriptOutputInterface})) of
-            true ->
-            (get({get({This, displayJCheckBox}), '$class'})):setSelected(get({This, displayJCheckBox}), true);
-            false -> ok
-        end,
-        (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):log(get({This, capturedImageActionScriptOutputInterface})).
 
-update(This) ->
-        AnyType = (get({get({This, itemTypesJList}), '$class'})):getSelectedValues(get({This, itemTypesJList})),
-        ImageTypes = 'ImageTypes':valueOf(AnyType),
-        (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setImageTypes(get({This, capturedImageActionScriptOutputInterface}), ImageTypes),
-        case (get({get({This, saveJCheckBox}), '$class'})):isSelected(get({This, saveJCheckBox})) of
-            true ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setSaved(get({This, capturedImageActionScriptOutputInterface}), true);
-            false ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setSaved(get({This, capturedImageActionScriptOutputInterface}), false)
-        end,
-        case (get({get({This, displayJCheckBox}), '$class'})):isSelected(get({This, displayJCheckBox})) of
-            true ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setDisplay(get({This, capturedImageActionScriptOutputInterface}), true);
-            false ->
-            (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):setDisplay(get({This, capturedImageActionScriptOutputInterface}), false)
-        end,
-        (get({get({This, capturedImageActionScriptOutputInterface}), '$class'})):log(get({This, capturedImageActionScriptOutputInterface})).
+  def jnew(p_capturedImageActionScriptOutputInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_capturedImageActionScriptOutputInterface)
+    this
+  end
 
-setImageTypeJlistModel(This) ->
-        DefaultListModel = 'DefaultListModel':new(),
-        Vector = 'InputImageType':getAllAsVector(),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            ImageType = (get({Vector, '$class'})):get(Vector, Index),
-            (get({DefaultListModel, '$class'})):addElement(DefaultListModel, (get({ImageType, '$class'})):getName(ImageType))
-        end, lists:seq(0, Size - 1)),
-        (get({get({This, itemTypesJList}), '$class'})):setModel(get({This, itemTypesJList}), DefaultListModel).
+  def jinit(this, p_capturedImageActionScriptOutputInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :capturedImageActionScriptOutputInterface, p_capturedImageActionScriptOutputInterface)
+        __MODULE__.jm_set(this)
+    end)
+  end
 
-getCapturedImageActionJDialog(This) ->
-        get({This, capturedImageActionJDialog}).
 
-setCapturedImageActionJDialog(This, CapturedImageActionJDialog) ->
-        put({This, capturedImageActionJDialog}, CapturedImageActionJDialog).
+  def jm_set(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        __MODULE__.jm_setImageTypeJlistModel(this)
+        l_imageTypes = JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_getImageTypes, [])
+        l_vector = JR.call(l_imageTypes, :jm_getVector, [])
+        l_selectedArray = JR.anew(JR.call(l_vector, :jm_size, []), 0, "I")
+        l_size = JR.call(l_vector, :jm_size, [])
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
+            l_imageType = JR.call(l_vector, :jm_get, [JR.lget(f, :index)])
+            JR.aset(l_selectedArray, JR.lpostinc(f, :index, 1, :int32), JR.call(l_imageType, :jm_getIndex, []))
+        end)
+        JR.call(JR.get(this, :itemTypesJList), :jm_setSelectedIndices, [l_selectedArray])
+        if JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_isSaved, []) do
+            JR.call(JR.get(this, :saveJCheckBox), :jm_setSelected, [true])
+        end
+        if JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_isSaved, []) do
+            JR.call(JR.get(this, :displayJCheckBox), :jm_setSelected, [true])
+        end
+        JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_log, [])
+    end)
+  end
 
-initComponents(This) ->
-        put({This, capturedImageActionJDialog}, 'JDialog':new()),
-        put({This, titleJLabel}, 'JLabel':new()),
-        put({This, okJButton}, 'JButton':new()),
-        put({This, saveJCheckBox}, 'JCheckBox':new()),
-        put({This, displayJCheckBox}, 'JCheckBox':new()),
-        put({This, jScrollPane1}, 'JScrollPane':new()),
-        put({This, itemTypesJList}, 'JList':new()),
-        put({This, capturedImageActionJButton}, 'JButton':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        (get({get({This, capturedImageActionJDialog}), '$class'})):setMinimumSize(get({This, capturedImageActionJDialog}), 'Dimension':new(250, 250)),
-        (get({get({This, titleJLabel}), '$class'})):setText(get({This, titleJLabel}), "Image Output Options"),
-        (get({get({This, okJButton}), '$class'})):setText(get({This, okJButton}), "OK"),
-        (get({get({This, okJButton}), '$class'})):addActionListener(get({This, okJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, saveJCheckBox}), '$class'})):setText(get({This, saveJCheckBox}), "Save To File"),
-        (get({get({This, saveJCheckBox}), '$class'})):setBorder(get({This, saveJCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, saveJCheckBox}), '$class'})):setMargin(get({This, saveJCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, displayJCheckBox}), '$class'})):setText(get({This, displayJCheckBox}), "Display"),
-        (get({get({This, displayJCheckBox}), '$class'})):setBorder(get({This, displayJCheckBox}), (get({get({get({'javax', swing}), 'BorderFactory'}), '$class'})):createEmptyBorder(get({get({'javax', swing}), 'BorderFactory'}), 0, 0, 0, 0)),
-        (get({get({This, displayJCheckBox}), '$class'})):setMargin(get({This, displayJCheckBox}), 'Insets':new(0, 0, 0, 0)),
-        (get({get({This, displayJCheckBox}), '$class'})):addActionListener(get({This, displayJCheckBox}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, itemTypesJList}), '$class'})):setModel(get({This, itemTypesJList}), 'AbstractListModel':new() % Java anonymous class body: implement it as a module
-%             put({This, strings}, array:from_list(["Item 1", "Item 2", "Item 3", "Item 4", "Item 5"]))
-%             ok % getSize
-%             ok % getElementAt
-),
-        (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, itemTypesJList})),
-        CapturedImageActionJDialogLayout = 'GroupLayout':new((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
-        (fun(Target_N69214) -> (get({Target_N69214, '$class'})):setLayout(Target_N69214, CapturedImageActionJDialogLayout) end)((get({get({This, capturedImageActionJDialog}), '$class'})):getContentPane(get({This, capturedImageActionJDialog}))),
-        (get({CapturedImageActionJDialogLayout, '$class'})):setHorizontalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69273) -> (get({Target_N69273, '$class'})):addGroup(Target_N69273, (fun(Target_N69341) -> (get({Target_N69341, '$class'})):addContainerGap(Target_N69341) end)((fun(Target_N69348) -> (get({Target_N69348, '$class'})):addGroup(Target_N69348, (fun(Target_N69373) -> (get({Target_N69373, '$class'})):addGroup(Target_N69373, (fun(Target_N69832) -> (get({Target_N69832, '$class'})):addComponent(Target_N69832, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 216, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N69839) -> (get({Target_N69839, '$class'})):addContainerGap(Target_N69839) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69380) -> (get({Target_N69380, '$class'})):addGroup(Target_N69380, (fun(Target_N69517) -> (get({Target_N69517, '$class'})):addGroup(Target_N69517, (fun(Target_N69550) -> (get({Target_N69550, '$class'})):addGroup(Target_N69550, (fun(Target_N69766) -> (get({Target_N69766, '$class'})):addComponent(Target_N69766, get({This, okJButton})) end)((fun(Target_N69773) -> (get({Target_N69773, '$class'})):addGap(Target_N69773, 84, 84, 84) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69557) -> (get({Target_N69557, '$class'})):addGroup(Target_N69557, (fun(Target_N69625) -> (get({Target_N69625, '$class'})):addComponent(Target_N69625, get({This, saveJCheckBox}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'})) end)((fun(Target_N69632) -> (get({Target_N69632, '$class'})):addComponent(Target_N69632, get({This, displayJCheckBox})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N69524) -> (get({Target_N69524, '$class'})):addContainerGap(Target_N69524) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((fun(Target_N69387) -> (get({Target_N69387, '$class'})):addGroup(Target_N69387, (fun(Target_N69455) -> (get({Target_N69455, '$class'})):addComponent(Target_N69455, get({This, titleJLabel})) end)((fun(Target_N69462) -> (get({Target_N69462, '$class'})):addGap(Target_N69462, 61, 61, 61) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({CapturedImageActionJDialogLayout, '$class'})):setVerticalGroup(CapturedImageActionJDialogLayout, (fun(Target_N69957) -> (get({Target_N69957, '$class'})):addGroup(Target_N69957, (fun(Target_N70025) -> (get({Target_N70025, '$class'})):addContainerGap(Target_N70025) end)((fun(Target_N70032) -> (get({Target_N70032, '$class'})):addComponent(Target_N70032, get({This, okJButton})) end)((fun(Target_N70039) -> (get({Target_N70039, '$class'})):addGap(Target_N70039, 9, 9, 9) end)((fun(Target_N70046) -> (get({Target_N70046, '$class'})):addComponent(Target_N70046, get({This, displayJCheckBox})) end)((fun(Target_N70053) -> (get({Target_N70053, '$class'})):addPreferredGap(Target_N70053, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N70060) -> (get({Target_N70060, '$class'})):addComponent(Target_N70060, get({This, saveJCheckBox})) end)((fun(Target_N70067) -> (get({Target_N70067, '$class'})):addPreferredGap(Target_N70067, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N70074) -> (get({Target_N70074, '$class'})):addComponent(Target_N70074, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 105, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70081) -> (get({Target_N70081, '$class'})):addGap(Target_N70081, 5, 5, 5) end)((fun(Target_N70088) -> (get({Target_N70088, '$class'})):addComponent(Target_N70088, get({This, titleJLabel})) end)((get({CapturedImageActionJDialogLayout, '$class'})):createSequentialGroup(CapturedImageActionJDialogLayout)))))))))))) end)((get({CapturedImageActionJDialogLayout, '$class'})):createParallelGroup(CapturedImageActionJDialogLayout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(100, 0)),
-        (get({get({This, capturedImageActionJButton}), '$class'})):setText(get({This, capturedImageActionJButton}), "Edit"),
-        (get({get({This, capturedImageActionJButton}), '$class'})):addActionListener(get({This, capturedImageActionJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Capture Image:"),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N70743) -> (get({Target_N70743, '$class'})):addGroup(Target_N70743, (fun(Target_N70811) -> (get({Target_N70811, '$class'})):addComponent(Target_N70811, get({This, capturedImageActionJButton})) end)((fun(Target_N70818) -> (get({Target_N70818, '$class'})):addPreferredGap(Target_N70818, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N70825) -> (get({Target_N70825, '$class'})):addComponent(Target_N70825, get({This, jLabel1})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N70989) -> (get({Target_N70989, '$class'})):addGroup(Target_N70989, (fun(Target_N71057) -> (get({Target_N71057, '$class'})):addComponent(Target_N71057, get({This, capturedImageActionJButton})) end)((fun(Target_N71064) -> (get({Target_N71064, '$class'})):addComponent(Target_N71064, get({This, jLabel1})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
 
-displayJCheckBoxActionPerformed(This, Evt) ->
-        ok.
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_anyType = JR.call(JR.get(this, :itemTypesJList), :jm_getSelectedValues, [])
+        l_imageTypes = ImageTypes.jm_valueOf(l_anyType)
+        JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_setImageTypes, [l_imageTypes])
+        if JR.call(JR.get(this, :saveJCheckBox), :jm_isSelected, []) do
+            JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_setSaved, [true])
+        else
+            JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_setSaved, [false])
+        end
+        if JR.call(JR.get(this, :displayJCheckBox), :jm_isSelected, []) do
+            JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_setDisplay, [true])
+        else
+            JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_setDisplay, [false])
+        end
+        JR.call(JR.get(this, :capturedImageActionScriptOutputInterface), :jm_log, [])
+    end)
+  end
 
-okJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):update(This),
-        (fun(Target_N71293) -> (get({Target_N71293, '$class'})):setVisible(Target_N71293, false) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
 
-capturedImageActionJButtonActionPerformed(This, Evt) ->
-        (fun(Target_N71410) -> (get({Target_N71410, '$class'})):setVisible(Target_N71410, true) end)((get({This, '$class'})):getCapturedImageActionJDialog(This)).
+  def jm_setImageTypeJlistModel(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_defaultListModel = DefaultListModel.jnew()
+        l_vector = InputImageType.jm_getAllAsVector()
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n70483 = fn jloop_n70483, l_index ->
+          if (l_index < l_size) do
+            l_imageType = JR.call(l_vector, :jm_get, [l_index])
+            JR.call(l_defaultListModel, :jm_addElement, [JR.call(l_imageType, :jm_getName, [])])
+            jloop_n70483.(jloop_n70483, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70483.(jloop_n70483, 0))
+        JR.call(JR.get(this, :itemTypesJList), :jm_setModel, [l_defaultListModel])
+    end)
+  end
+
+
+  def jm_getCapturedImageActionJDialog(this) do
+    _ = this
+    JR.get(this, :capturedImageActionJDialog)
+  end
+
+
+  def jm_setCapturedImageActionJDialog(this, p_capturedImageActionJDialog) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :capturedImageActionJDialog, p_capturedImageActionJDialog)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :capturedImageActionJDialog, JDialog.jnew())
+        JR.rput(this, :titleJLabel, JLabel.jnew())
+        JR.rput(this, :okJButton, JButton.jnew())
+        JR.rput(this, :saveJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :displayJCheckBox, JCheckBox.jnew())
+        JR.rput(this, :jScrollPane1, JScrollPane.jnew())
+        JR.rput(this, :itemTypesJList, JList.jnew())
+        JR.rput(this, :capturedImageActionJButton, JButton.jnew())
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.call(JR.get(this, :capturedImageActionJDialog), :jm_setMinimumSize, [Dimension.jnew(250, 250)])
+        JR.call(JR.get(this, :titleJLabel), :jm_setText, ["Image Output Options"])
+        JR.call(JR.get(this, :okJButton), :jm_setText, ["OK"])
+        JR.call(JR.get(this, :okJButton), :jm_addActionListener, [ImageActionScriptOutputJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :saveJCheckBox), :jm_setText, ["Save To File"])
+        JR.call(JR.get(this, :saveJCheckBox), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :saveJCheckBox), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :displayJCheckBox), :jm_setText, ["Display"])
+        JR.call(JR.get(this, :displayJCheckBox), :jm_setBorder, [BorderFactory.jm_createEmptyBorder(0, 0, 0, 0)])
+        JR.call(JR.get(this, :displayJCheckBox), :jm_setMargin, [Insets.jnew(0, 0, 0, 0)])
+        JR.call(JR.get(this, :displayJCheckBox), :jm_addActionListener, [ImageActionScriptOutputJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :itemTypesJList), :jm_setModel, [ImageActionScriptOutputJPanel_Anon_initComponents_3.jnew()])
+        JR.call(JR.get(this, :jScrollPane1), :jm_setViewportView, [JR.get(this, :itemTypesJList)])
+        l_capturedImageActionJDialogLayout = GroupLayout.jnew(JR.call(JR.get(this, :capturedImageActionJDialog), :jm_getContentPane, []))
+        JR.call(JR.call(JR.get(this, :capturedImageActionJDialog), :jm_getContentPane, []), :jm_setLayout, [l_capturedImageActionJDialogLayout])
+        JR.call(l_capturedImageActionJDialogLayout, :jm_setHorizontalGroup, [JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [61, 61, 61]), :jm_addComponent, [JR.get(this, :titleJLabel)])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :displayJCheckBox)]), :jm_addComponent, [JR.get(this, :saveJCheckBox), JR.get(GroupLayout.jstatic_Alignment(), :TRAILING)])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addGap, [84, 84, 84]), :jm_addComponent, [JR.get(this, :okJButton)])])])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :jScrollPane1), GroupLayout.jstatic_DEFAULT_SIZE(), 216, J.Short.jstatic_MAX_VALUE()])])]), :jm_addContainerGap, [])])])
+        JR.call(l_capturedImageActionJDialogLayout, :jm_setVerticalGroup, [JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_capturedImageActionJDialogLayout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :titleJLabel)]), :jm_addGap, [5, 5, 5]), :jm_addComponent, [JR.get(this, :jScrollPane1), GroupLayout.jstatic_DEFAULT_SIZE(), 105, J.Short.jstatic_MAX_VALUE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :saveJCheckBox)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :displayJCheckBox)]), :jm_addGap, [9, 9, 9]), :jm_addComponent, [JR.get(this, :okJButton)]), :jm_addContainerGap, [])])])
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(100, 0)])
+        JR.call(JR.get(this, :capturedImageActionJButton), :jm_setText, ["Edit"])
+        JR.call(JR.get(this, :capturedImageActionJButton), :jm_addActionListener, [ImageActionScriptOutputJPanel_Anon_initComponents_4.jnew(this)])
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["Capture Image:"])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :capturedImageActionJButton)])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addComponent, [JR.get(this, :capturedImageActionJButton)])])])
+    end)
+  end
+
+
+  def jm_displayJCheckBoxActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_okJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_update(this)
+        JR.call(JR.call(this, :jm_getCapturedImageActionJDialog, []), :jm_setVisible, [false])
+    end)
+  end
+
+
+  def jm_capturedImageActionJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getCapturedImageActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
+end
+
 

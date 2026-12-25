@@ -1,57 +1,84 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2002 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.directory
-% import java.io.File
-% import java.io.FileFilter
-% import org.allbinary.logic.util.visitor.VisitorInterface
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2002 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
 
--module('DirectoryFileVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements VisitorInterface
-% implements FileFilter
+defmodule DirectoryFileVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [VisitorInterface, FileFilter]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_accept), do: J.File
+  def jparam_type(:jm_visit), do: JObject
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-accept(This, Arg0) ->
-        (fun(Target_N65716) -> (get({Target_N65716, '$class'})):booleanValue(Target_N65716) end)(((get({This, '$class'})):visit(This, Arg0))).
 
-visit(This, AnyType) ->
-        try
-        File = AnyType,
-        put({local, index}, 1),
-        put({local, aFile}, (get({File, '$class'})):getParentFile(File)),
-        (fun Loop() -> case ((begin put({local, aFile}, (get({get({local, aFile}), '$class'})):getParentFile(get({local, aFile}))), get({local, aFile}) end) =/= undefined) of true ->
-            put({local, index}, get({local, index}) + 1),
-            Loop();
-        false -> ok end end)(),
-        case ((get({File, '$class'})):isDirectory(File) andalso (get({local, index}) < 5)) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_accept(this, p_arg0) do
+    _ = this
+    JR.call((JR.call(this, :jm_visit, [p_arg0])), :jm_booleanValue, [])
+  end
+
+
+  def jm_visit(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_file = p_anyType
+        JR.lset(f, :index, 1)
+        JR.lset(f, :aFile, JR.call(l_file, :jm_getParentFile, []))
+        JR.jwhile(fn -> ((JR.lset(f, :aFile, JR.call(JR.lget(f, :aFile), :jm_getParentFile, []))) != nil) end, fn ->
+            JR.lpostinc(f, :index, 1, :int32)
+        end)
+        if (JR.call(l_file, :jm_isDirectory, []) && (JR.lget(f, :index) < 5)) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

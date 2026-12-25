@@ -16,6 +16,7 @@
 defmodule NullPathFindingLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathFindingLayerInterface]
   def jstatic_method?(_, _), do: false
@@ -28,8 +29,18 @@ defmodule NullPathFindingLayer do
   def jparam_type(:jm_trackTo), do: String
   def jparam_type(_), do: nil
 
-def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_LAYER, fn -> NullPathFindingLayer.jnew() end)
+def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_FINDING_LAYER, fn -> nil end)
   def jstatic_set_NULL_PATH_FINDING_LAYER(value), do: JR.static_put(__MODULE__, :NULL_PATH_FINDING_LAYER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_PATH_FINDING_LAYER, fn -> jstatic_set_NULL_PATH_FINDING_LAYER(NullPathFindingLayer.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -58,8 +69,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getName(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -68,8 +78,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getEndGeographicMapCellPositionList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -78,8 +87,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_shouldHandleStartSameAsEnd(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -88,8 +96,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getGeographicMapCellPositionArea(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -98,8 +105,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getHudPaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -108,9 +114,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_handleCost(this, p_ownerLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -119,8 +123,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getParentLayer(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -129,8 +132,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getRTSLayer2LogHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -139,9 +141,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_setTarget(this, p_targetGameLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :targetGameLayer, p_targetGameLayer)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -150,10 +150,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_init(this, p_geographicMapCellHistory, p_geographicMapCellPositionBasicArrayList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :geographicMapCellPositionBasicArrayList, p_geographicMapCellPositionBasicArrayList)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -162,9 +159,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getMoveOutOfBuildAreaPath(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -173,9 +168,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_setClosestGeographicMapCellHistory(this, p_pathsList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathsList, p_pathsList)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -184,9 +177,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_teleportTo(this, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -195,9 +186,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_setLoad(this, p_resource) when is_integer(p_resource) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :resource, p_resource)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -206,8 +195,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getSurroundingGeographicMapCellPositionList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -216,8 +204,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_isSelected(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -226,8 +213,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_shouldAddWaypointFromBuilding(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -236,8 +222,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_isShowMoreCaptionStates(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -246,9 +231,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_trackTo(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :reason, p_reason)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -257,10 +240,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_trackToDXY(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -269,10 +249,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_buildingChase(this, p_allbinaryLayer, p_cellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayer, p_allbinaryLayer)
-      JR.lset(f, :cellPosition, p_cellPosition)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -281,8 +258,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getTrackingEvent(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -291,8 +267,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_allStop(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -301,8 +276,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_isWaypointListEmptyOrOnlyTargets(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -311,8 +285,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getCurrentGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -321,8 +294,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getTopLeftGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -331,8 +303,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getCaptionAnimationHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -341,8 +312,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getWaypointBehavior(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -351,8 +321,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getWaypointLogHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -361,8 +330,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getWaypoint2LogHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -371,8 +339,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getWaypointRunnableLogHelper(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -381,8 +348,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getGroupInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -391,8 +357,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_isDestroyed(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -401,8 +366,7 @@ def jstatic_NULL_PATH_FINDING_LAYER(), do: JR.static_get(__MODULE__, :NULL_PATH_
   def jm_getSourceId(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

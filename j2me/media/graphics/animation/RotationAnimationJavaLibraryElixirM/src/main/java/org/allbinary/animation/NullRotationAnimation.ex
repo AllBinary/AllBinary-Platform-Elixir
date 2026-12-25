@@ -4,6 +4,7 @@
 defmodule NullRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jstatic_method?(:jm_createTotalAngle, 3), do: true
   def jstatic_method?(:jm_createQuarter, 1), do: true
@@ -26,7 +27,7 @@ defmodule NullRotationAnimation do
 
 
   def jm_createTotalAngle(p_angleInfo, p_totalAngle, p_animationBehavior) when is_integer(p_totalAngle) do
-    NullRotationAnimation.jnew(p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(p_totalAngle, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
+    NullRotationAnimation.jnew(p_angleInfo, CircularIndexUtil.jm_createInstance(JR.idiv(p_totalAngle, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
   end
 
   def jm_createTotalAngle(a1, a2, a3), do: JR.scall(RotationAnimation, :jm_createTotalAngle, [a1, a2, a3])

@@ -16,6 +16,7 @@
 defmodule OpenGLCapabilities do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule OpenGLCapabilities do
   def jparam_type(:jm_initCapabilities), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCapabilities.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(OpenGLCapabilities.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -48,22 +59,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> OpenGLCap
     _ = f
     _ = this
         JR.put(this, :CUSTOM_GL_SURFACE_VIEW, true)
-        JR.put(this, :VERSION_1_0, "1.0")
-        JR.put(this, :VERSION_1_1, "1.1")
-        JR.put(this, :VERSION_2_0, "2.0")
-        JR.put(this, :VERSION_3_0, "3.0")
-        JR.put(this, :VERSION_3_1, "3.1")
-        JR.put(this, :VERSION_3_2, "3.2")
-        JR.put(this, :VERSION_HIGHER_THAN_EXISTS, "999.999")
-        JR.put(this, :glVersion, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :VERSION_1_0, "1.0")
+        JR.rput(this, :VERSION_1_1, "1.1")
+        JR.rput(this, :VERSION_2_0, "2.0")
+        JR.rput(this, :VERSION_3_0, "3.0")
+        JR.rput(this, :VERSION_3_1, "3.1")
+        JR.rput(this, :VERSION_3_2, "3.2")
+        JR.rput(this, :VERSION_HIGHER_THAN_EXISTS, "999.999")
+        JR.rput(this, :glVersion, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :shaderVersion, 0)
-        JR.put(this, :glInstanceVersion, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :glInstanceVersion, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         JR.put(this, :maxTextureSize, 64)
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     OpenGLCapabilities.jstatic_instance()
   end
 

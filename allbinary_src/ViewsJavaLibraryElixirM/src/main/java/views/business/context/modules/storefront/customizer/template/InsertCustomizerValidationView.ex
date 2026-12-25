@@ -1,194 +1,216 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.business.context.modules.storefront.customizer.template
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.TransformFactory
-% import org.allbinary.logic.visual.transform.TransformInterface
-% import org.allbinary.logic.visual.transform.info.GeneratorTransformInfoData
-% import org.allbinary.logic.visual.transform.info.TransformInfo
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfosData
-% import org.allbinary.string.CommonSeps
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
-% import views.business.context.modules.storefront.customizer.template.objectConfig.InsertTemplateCustomizerTransformInfoObjectConfig
-% import views.business.context.modules.storefront.customizer.template.objectConfig.NoTemplateTransformInfoObjectConfig
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.business.context.modules.storefront.customizer.template
 
--module('InsertCustomizerValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+#Sets Template Type
+defmodule InsertCustomizerValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, viewName}, undefined),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :viewName, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["View Name: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        RequestHashMap = (fun(Target_N66746) -> (get({Target_N66746, '$class'})):toHashMap(Target_N66746) end)('RequestParams':new((get({This, '$class'})):getPageContext(This))),
-        put({This, viewName}, (get({RequestHashMap, '$class'})):get(RequestHashMap, get({'TransformInfoData':getInstance(), 'NAME'}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-isValid(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Started Validation", This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            put({local, isValid}, true),
-            case (fun(Target_N67208) -> (get({Target_N67208, '$class'})):isEmpty(Target_N67208, get({This, viewName})) end)('StringValidationUtil':getInstance()) of
-                true ->
-                put({local, isValid}, false);
-                false ->
-                ObjectConfig = 'NoTemplateTransformInfoObjectConfig':new((get({This, '$class'})):getTransformInfoInterface(This), (fun(Target_N67286) -> (get({Target_N67286, '$class'})):toXmlDoc(Target_N67286) end)((fun(Target_N67293) -> (get({Target_N67293, '$class'})):getObjectConfigInterface(Target_N67293) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-                ComponentVector = (get({ObjectConfig, '$class'})):getGroupTransforms(ObjectConfig),
-                Size = (get({ComponentVector, '$class'})):size(ComponentVector),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Pointing "),
-                    (get({get({local, stringBuffer}), '$class'})):appendint(get({local, stringBuffer}), (get({ComponentVector, '$class'})):size(ComponentVector)),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), " Components"),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                lists:foreach(fun(Index) ->
-                    TransformInfo = (get({ComponentVector, '$class'})):get(ComponentVector, Index),
-                    TransformInfoName = (get({TransformInfo, '$class'})):getName(TransformInfo),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Setting Template Component with ViewName: ", TransformInfoName]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                        false -> ok
-                    end,
-                    ComponentInterface = (fun(Target_N68172) -> (get({Target_N68172, '$class'})):getInstance(Target_N68172, get({This, abeClientInformation}), TransformInfoName, (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformFactory':getInstance()),
-                    TemplateViewObjectConfig = 'InsertTemplateCustomizerTransformInfoObjectConfig':new((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface), (fun(Target_N68285) -> (get({Target_N68285, '$class'})):toXmlDoc(Target_N68285) end)((fun(Target_N68292) -> (get({Target_N68292, '$class'})):getObjectConfigInterface(Target_N68292) end)((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)))),
-                    StoreName = (fun(Target_N68346) -> (get({Target_N68346, '$class'})):getStoreName(Target_N68346) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-                    EndIndex = (allbinary_java:index_of(get({This, viewName}), StoreName) + string:length(StoreName)),
-                    StorePrepend = string:slice(get({This, viewName}), 0, (EndIndex) - (0)),
-                    ViewNamePostfix = string:slice(get({This, viewName}), EndIndex, (string:length(get({This, viewName}))) - (EndIndex)),
-                    NewViewNameStringBuffer = 'StringMaker':new(),
-                    (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, StorePrepend),
-                    CommonSeps = 'CommonSeps':getInstance(),
-                    TransformInfosData = 'TransformInfosData':getInstance(),
-                    case (allbinary_java:index_of(TransformInfoName, get({TransformInfosData, 'SMALL_PREVIEW'})) >= 0) of
-                        true ->
-                        (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({CommonSeps, 'SPACE'})),
-                        (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({TransformInfosData, 'SMALL_PREVIEW'}));
-                        false ->
-                        case (allbinary_java:index_of(TransformInfoName, get({TransformInfosData, 'PREVIEW'})) >= 0) of
-                        true ->
-                        (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({CommonSeps, 'SPACE'})),
-                        (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({TransformInfosData, 'PREVIEW'}));
-                        false -> ok
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        InsertCustomizerValidationView.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["View Name: " <> JR.str(JR.call(p_transformInfoInterface, :jm_getName, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        l_requestHashMap = JR.call(RequestParams.jnew(JR.call(this, :jm_getPageContext, [])), :jm_toHashMap, [])
+        JR.rput(this, :viewName, JR.call(l_requestHashMap, :jm_get, [JR.get(TransformInfoData.jm_getInstance(), :NAME)]))
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Started Validation", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            JR.lset(f, :isValid, true)
+            if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :viewName)]) do
+                JR.lset(f, :isValid, false)
+            else
+                l_objectConfig = NoTemplateTransformInfoObjectConfig.jnew(JR.call(this, :jm_getTransformInfoInterface, []), JR.call(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getObjectConfigInterface, []), :jm_toXmlDoc, []))
+                l_componentVector = JR.call(l_objectConfig, :jm_getGroupTransforms, [])
+                l_size = JR.call(l_componentVector, :jm_size, [])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Pointing "])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(l_componentVector, :jm_size, [])])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Components"])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                (jloop_n74865 = fn jloop_n74865, l_index ->
+                  if (l_index < l_size) do
+                    l_transformInfo = JR.call(l_componentVector, :jm_get, [l_index])
+                    l_transformInfoName = JR.call(l_transformInfo, :jm_getName, [])
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Setting Template Component with ViewName: " <> JR.str(l_transformInfoName), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
                     end
-                    end,
-                    (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({CommonSeps, 'SPACE'})),
-                    (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, ViewNamePostfix),
-                    case (allbinary_java:index_of(TransformInfoName, get({'GeneratorTransformInfoData', 'NAME'})) >= 0) of
-                        true ->
-                        (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({CommonSeps, 'SPACE'})),
-                        (get({NewViewNameStringBuffer, '$class'})):append(NewViewNameStringBuffer, get({'GeneratorTransformInfoData', 'NAME'}));
-                        false -> ok
-                    end,
-                    NewViewName = (get({NewViewNameStringBuffer, '$class'})):toString(NewViewNameStringBuffer),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                        true ->
-                        put({local, stringBuffer}, 'StringMaker':new()),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Template Component: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), TransformInfoName),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\n Now Pointing To View Name: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), NewViewName),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                        false -> ok
-                    end,
-                    (get({TemplateViewObjectConfig, '$class'})):set(TemplateViewObjectConfig, NewViewName),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                        true ->
-                        put({local, stringBuffer}, 'StringMaker':new()),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Template Component: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), TransformInfoName),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\n with ObjectConfig: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({TemplateViewObjectConfig, '$class'})):toString(TemplateViewObjectConfig)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                        false -> ok
-                    end,
-                    (fun(Target_N70099) -> (get({Target_N70099, '$class'})):setObjectConfigInterface(Target_N70099, TemplateViewObjectConfig) end)((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)),
-                    UpdatedTransformInfoHashMap = (fun(Target_N70146) -> (get({Target_N70146, '$class'})):toHashMap(Target_N70146) end)((get({ComponentInterface, '$class'})):getTransformInfoInterface(ComponentInterface)),
-                    (fun(Target_N70189) -> (get({Target_N70189, '$class'})):update(Target_N70189, UpdatedTransformInfoHashMap) end)('TransformInfoEntityBuilder':getInstance())
-                end, lists:seq(0, Size - 1))
-            end,
-            get({local, isValid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+                    l_componentInterface = JR.call(TransformFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_transformInfoName, JR.call(this, :jm_getTransformInfoInterface, [])])
+                    l_templateViewObjectConfig = InsertTemplateCustomizerTransformInfoObjectConfig.jnew(JR.call(l_componentInterface, :jm_getTransformInfoInterface, []), JR.call(JR.call(JR.call(l_componentInterface, :jm_getTransformInfoInterface, []), :jm_getObjectConfigInterface, []), :jm_toXmlDoc, []))
+                    l_storeName = JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, [])
+                    l_endIndex = JR.int32(JR.index_of(JR.get(this, :viewName), l_storeName) + JR.string_length(l_storeName))
+                    l_storePrepend = JR.substring(JR.get(this, :viewName), 0, l_endIndex)
+                    l_viewNamePostfix = JR.substring(JR.get(this, :viewName), l_endIndex, JR.string_length(JR.get(this, :viewName)))
+                    l_newViewNameStringBuffer = StringMaker.jnew()
+                    JR.call(l_newViewNameStringBuffer, :jm_append, [l_storePrepend])
+                    l_commonSeps = CommonSeps.jm_getInstance()
+                    l_transformInfosData = TransformInfosData.jm_getInstance()
+                    if (JR.index_of(l_transformInfoName, JR.get(l_transformInfosData, :SMALL_PREVIEW)) >= 0) do
+                        JR.call(l_newViewNameStringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+                        JR.call(l_newViewNameStringBuffer, :jm_append, [JR.get(l_transformInfosData, :SMALL_PREVIEW)])
+                    else
+                        if (JR.index_of(l_transformInfoName, JR.get(l_transformInfosData, :PREVIEW)) >= 0) do
+                        JR.call(l_newViewNameStringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+                        JR.call(l_newViewNameStringBuffer, :jm_append, [JR.get(l_transformInfosData, :PREVIEW)])
+                    end
+                    end
+                    JR.call(l_newViewNameStringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+                    JR.call(l_newViewNameStringBuffer, :jm_append, [l_viewNamePostfix])
+                    if (JR.index_of(l_transformInfoName, GeneratorTransformInfoData.jstatic_NAME()) >= 0) do
+                        JR.call(l_newViewNameStringBuffer, :jm_append, [JR.get(l_commonSeps, :SPACE)])
+                        JR.call(l_newViewNameStringBuffer, :jm_append, [GeneratorTransformInfoData.jstatic_NAME()])
+                    end
+                    l_newViewName = JR.call(l_newViewNameStringBuffer, :jm_toString, [])
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                        JR.lset(f, :stringBuffer, StringMaker.jnew())
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Template Component: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_transformInfoName])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\n Now Pointing To View Name: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_newViewName])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                    end
+                    JR.call(l_templateViewObjectConfig, :jm_set, [l_newViewName])
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                        JR.lset(f, :stringBuffer, StringMaker.jnew())
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Template Component: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_transformInfoName])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\n with ObjectConfig: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_templateViewObjectConfig, :jm_toString, [])])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                    end
+                    JR.call(JR.call(l_componentInterface, :jm_getTransformInfoInterface, []), :jm_setObjectConfigInterface, [l_templateViewObjectConfig])
+                    l_updatedTransformInfoHashMap = JR.call(JR.call(l_componentInterface, :jm_getTransformInfoInterface, []), :jm_toHashMap, [])
+                    JR.call(TransformInfoEntityBuilder.jm_getInstance(), :jm_update, [l_updatedTransformInfoHashMap])
+                    jloop_n74865.(jloop_n74865, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n74865.(jloop_n74865, 0))
+            end
+            throw({:jreturn, JR.lget(f, :isValid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Error: Template Name Is Empty."),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Getting Validation Info"
-        end.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Error: Template Name Is Empty."])
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Getting Validation Info"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-view(This) ->
-        (fun(Target_N71146) -> (get({Target_N71146, '$class'})):view(Target_N71146, This) end)((get({get({get({This, views}), 'ValidationOnlyTempUtil'}), '$class'})):getInstance(get({get({This, views}), 'ValidationOnlyTempUtil'}))).
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'HttpStoreComponentView':getTransformInfoInterface(This).
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_view(this) do
+    _ = this
+    JR.call(ValidationOnlyTempUtil.jm_getInstance(), :jm_view, [this])
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(HttpStoreComponentView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

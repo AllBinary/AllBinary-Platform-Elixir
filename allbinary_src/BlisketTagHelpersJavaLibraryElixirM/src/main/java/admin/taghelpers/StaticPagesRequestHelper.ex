@@ -1,149 +1,182 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.AbContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.AcceptableResponseGenerator
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData
-% import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler
-% import org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.info.AdminEmailInfo
-% import org.allbinary.logic.communication.smtp.info.BasicEmailInfo
-% import org.allbinary.logic.communication.smtp.info.EmailInfo
-% import org.allbinary.logic.communication.smtp.info.StoreEmailInfo
-% import org.allbinary.logic.control.search.SearchParams
-% import org.allbinary.logic.control.search.SearchRequest
-% import org.allbinary.logic.io.file.FileUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import views.admin.inventory.listings.ProductListingFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('StaticPagesRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TagHelperInterface
+defmodule StaticPagesRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbContext', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbContext
+  def jinterfaces(), do: [TagHelperInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, request}, undefined),
-    put({This, storeName}, undefined),
-    put({This, searchParams}, undefined),
-    put({This, xslFile}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PropertiesHashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :storeName, nil)
+    JR.put(this, :searchParams, nil)
+    JR.put(this, :xslFile, nil)
+    nil
+  end
 
-'$init'(This, PropertiesHashMap, PageContext) ->
-        'AbContext':'$init'(This, PropertiesHashMap, PageContext),
-        init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        put({This, xslFile}, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}))),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        
+        
+        
+        
+    nil
+  end
 
-getFormData(This) ->
-        put({This, storeName}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'StoreFrontData':getInstance(), 'NAME'}))),
-        put({This, searchParams}, 'SearchParams':new(get({This, request}))).
 
-% throws Exception
-email(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Generated Static Pages Notification Email", This, "email");
-                false -> ok
-            end,
-            StoreFrontInterface = 'StoreFrontFactory':getInstance(get({This, storeName})),
-            AdminEmailSubject = "Generated Static Pages Email Notification",
-            AdminEmailTextBody = lists:concat(["Generated static pages for store: ", get({This, storeName})]),
-            AdminBasicEmailInfo = 'AdminEmailInfo':new(AdminEmailSubject, AdminEmailTextBody),
-            StoreAdminBasicEmailInfo = 'StoreEmailInfo':new(StoreFrontInterface, AdminEmailSubject, AdminEmailTextBody),
-            StoreAdminEmailInfo = 'EmailInfo':new(StoreAdminBasicEmailInfo),
-            AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-            AdminUserEmailEventHandler = (fun(Target_N67813) -> (get({Target_N67813, '$class'})):getInstance(Target_N67813, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES'})) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-            StoreAdminUserEmailEventHandler = (fun(Target_N67898) -> (get({Target_N67898, '$class'})):getInstance(Target_N67898, get({'UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES'}), get({This, abeClientInformation}), StoreFrontInterface) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
-            (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, get({'UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES'}), StoreAdminEmailInfo),
-            (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get({'UserEmailEventNameData', 'STOREGENERATINGSTATICPAGES'}), AdminEmailInfo)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "email", E);
-                false -> ok
+  def jnew(p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_propertiesHashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbContext.jinit(this, p_propertiesHashMap, p_pageContext)
+        StaticPagesRequestHelper.jinitfields(this)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        JR.rput(this, :xslFile, JR.call(p_propertiesHashMap, :jm_get, [JR.get(TransformInfoData.jm_getInstance(), :TEMPLATEFILENAME)]))
+        __MODULE__.jm_getFormData(this)
+    end)
+  end
+
+
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :storeName, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(StoreFrontData.jm_getInstance(), :NAME)]))
+        JR.rput(this, :searchParams, SearchParams.jnew(JR.get(this, :request)))
+    end)
+  end
+
+
+  def jm_email(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Generated Static Pages Notification Email", this, "email"])
             end
-        end.
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.get(this, :storeName))
+            l_adminEmailSubject = "Generated Static Pages Email Notification"
+            l_adminEmailTextBody = "Generated static pages for store: " <> JR.str(JR.get(this, :storeName))
+            l_adminBasicEmailInfo = AdminEmailInfo.jnew(l_adminEmailSubject, l_adminEmailTextBody)
+            l_storeAdminBasicEmailInfo = StoreEmailInfo.jnew(l_storeFrontInterface, l_adminEmailSubject, l_adminEmailTextBody)
+            l_storeAdminEmailInfo = EmailInfo.jnew(l_storeAdminBasicEmailInfo)
+            l_adminEmailInfo = EmailInfo.jnew(l_adminBasicEmailInfo)
+            l_adminUserEmailEventHandler = JR.call(AdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), UserEmailEventNameData.jstatic_STOREGENERATINGSTATICPAGES()])
+            l_storeAdminUserEmailEventHandler = JR.call(StoreAdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [UserEmailEventNameData.jstatic_STOREGENERATINGSTATICPAGES(), JR.get(this, :abeClientInformation), l_storeFrontInterface])
+            JR.call(l_storeAdminUserEmailEventHandler, :jm_receiveEmailInfo, [UserEmailEventNameData.jstatic_STOREGENERATINGSTATICPAGES(), l_storeAdminEmailInfo])
+            JR.call(l_adminUserEmailEventHandler, :jm_receiveEmailInfo, [UserEmailEventNameData.jstatic_STOREGENERATINGSTATICPAGES(), l_adminEmailInfo])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "email", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-generateStaticPages(This) ->
-        try
-            ContentType = (fun(Target_N68393) -> (get({Target_N68393, '$class'})):get(Target_N68393, get({This, request})) end)('AcceptableResponseGenerator':getInstance()),
-            SearchRequest = 'SearchRequest':new(undefined, get({This, searchParams}), get({This, xslFile}), ContentType, (get({This, '$class'})):getPropertiesHashMap(This), (get({This, '$class'})):getPageContext(This)),
-            Success = (fun(Target_N68559) -> (get({Target_N68559, '$class'})):generateAll(Target_N68559, get({This, storeName})) end)('ProductListingFactory':getInstance(SearchRequest)),
-            (get({This, '$class'})):email(This),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "generateStaticPages()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to generate staticpages table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generateStaticPages()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-makePublic(This) ->
-        try
-            StoreFrontInterface = 'StoreFrontFactory':getInstance(get({This, storeName})),
-            FromAbPath = 'AbPath':new(((get({StoreFrontInterface, '$class'})):getTestHtmlPath(StoreFrontInterface) + (get({StoreFrontInterface, '$class'})):getStaticPath(StoreFrontInterface)), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            ToAbPath = 'AbPath':new(lists:concat([lists:concat([lists:concat([(get({get({'StaticPagesRequestHelper', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'StaticPagesRequestHelper', 'URLGLOBALS'})), (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)]), get({'AbPathData':getInstance(), 'SEPARATOR'})]), (get({StoreFrontInterface, '$class'})):getStaticPath(StoreFrontInterface)]), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            (fun(Target_N69531) -> (get({Target_N69531, '$class'})):copy(Target_N69531, FromAbPath, ToAbPath) end)('FileUtil':getInstance()),
-            Success = "Made Public",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "makePublic()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to makePublic",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "makePublic()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_generateStaticPages(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_contentType = JR.call(AcceptableResponseGenerator.jm_getInstance(), :jm_get, [JR.get(this, :request)])
+            l_searchRequest = SearchRequest.jnew(nil, JR.get(this, :searchParams), JR.get(this, :xslFile), l_contentType, JR.call(this, :jm_getPropertiesHashMap, []), JR.call(this, :jm_getPageContext, []))
+            l_success = JR.call(ProductListingFactory.jm_getInstance(l_searchRequest), :jm_generateAll, [JR.get(this, :storeName)])
+            __MODULE__.jm_email(this)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "generateStaticPages()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to generate staticpages table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateStaticPages()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_makePublic(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.get(this, :storeName))
+            l_fromAbPath = AbPath.jnew(JR.str(JR.call(l_storeFrontInterface, :jm_getTestHtmlPath, [])) <> JR.str(JR.call(l_storeFrontInterface, :jm_getStaticPath, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            l_toAbPath = AbPath.jnew(JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.call(l_storeFrontInterface, :jm_getName, [])) <> JR.str(JR.get(AbPathData.jm_getInstance(), :SEPARATOR)) <> JR.str(JR.call(l_storeFrontInterface, :jm_getStaticPath, [])), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+            JR.call(FileUtil.jm_getInstance(), :jm_copy, [l_fromAbPath, l_toAbPath])
+            l_success = "Made Public"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "makePublic()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to makePublic"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "makePublic()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

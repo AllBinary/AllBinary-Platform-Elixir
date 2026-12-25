@@ -16,6 +16,7 @@
 defmodule NullAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface, ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(:jm_getFactoryInstance, 0), do: true
@@ -25,10 +26,25 @@ defmodule NullAnimationFactory do
   def jparam_type(:jm_setInitialScale), do: ScaleProperties
   def jparam_type(_), do: nil
 
-def jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_NOT_FOR_USE_ANIMATION_FACTORY, fn -> NullAnimationFactory.jnew() end)
+def jstatic_NULL_NOT_FOR_USE_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_NOT_FOR_USE_ANIMATION_FACTORY, fn -> nil end)
   def jstatic_set_NULL_NOT_FOR_USE_ANIMATION_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_NOT_FOR_USE_ANIMATION_FACTORY, value)
-def jstatic_NULL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_ANIMATION_FACTORY, fn -> NullAnimationFactory.jnew() end)
+def jstatic_NULL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_ANIMATION_FACTORY, fn -> nil end)
   def jstatic_set_NULL_ANIMATION_FACTORY(value), do: JR.static_put(__MODULE__, :NULL_ANIMATION_FACTORY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_NOT_FOR_USE_ANIMATION_FACTORY, fn -> jstatic_set_NULL_NOT_FOR_USE_ANIMATION_FACTORY(NullAnimationFactory.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_ANIMATION_FACTORY, fn -> jstatic_set_NULL_ANIMATION_FACTORY(NullAnimationFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,8 +57,8 @@ def jstatic_NULL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_ANIMAT
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :NULL_ANIMATION, NullAnimationFactory_Anon_NULL_ANIMATION_1.jnew())
-        JR.put(this, :EMPTY_ARRAY, JR.anew(0, nil))
+        JR.rput(this, :NULL_ANIMATION, NullAnimationFactory_Anon_NULL_ANIMATION_1.jnew())
+        JR.rput(this, :EMPTY_ARRAY, JR.anew(0, nil))
     nil
   end
 
@@ -65,6 +81,7 @@ def jstatic_NULL_ANIMATION_FACTORY(), do: JR.static_get(__MODULE__, :NULL_ANIMAT
 
 
   def jm_getFactoryInstance() do
+    JR.class_init(__MODULE__)
     NullAnimationFactory.jstatic_NULL_ANIMATION_FACTORY()
   end
 

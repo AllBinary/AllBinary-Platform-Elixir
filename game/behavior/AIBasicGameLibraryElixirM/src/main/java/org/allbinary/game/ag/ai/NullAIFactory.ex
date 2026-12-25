@@ -16,6 +16,7 @@
 defmodule NullAIFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ArtificialIntelligenceInterfaceFactoryInterface]
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -23,8 +24,18 @@ defmodule NullAIFactory do
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_AI(), do: JR.static_get(__MODULE__, :NULL_AI, fn -> NullAI.jnew() end)
+def jstatic_NULL_AI(), do: JR.static_get(__MODULE__, :NULL_AI, fn -> nil end)
   def jstatic_set_NULL_AI(value), do: JR.static_put(__MODULE__, :NULL_AI, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_AI, fn -> jstatic_set_NULL_AI(NullAI.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -57,6 +68,7 @@ def jstatic_NULL_AI(), do: JR.static_get(__MODULE__, :NULL_AI, fn -> NullAI.jnew
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     NullAIFactory.jstatic_NULL_AI()
   end
 end

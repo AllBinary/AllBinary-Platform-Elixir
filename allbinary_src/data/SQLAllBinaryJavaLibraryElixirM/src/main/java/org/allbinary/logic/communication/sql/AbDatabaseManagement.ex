@@ -1,110 +1,212 @@
-% 
-% To change this license header, choose License Headers in Project Properties. 
-% To change this template file, choose Tools | Templates 
-% and open the template in the editor.  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.sql
-% import java.net.InetAddress
-% import org.allbinary.business.init.db.DatabaseConnectionInfoInterface
-% import org.allbinary.business.init.db.DbConnectionInfo
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
+# 
+# To change this license header, choose License Headers in Project Properties. 
+# To change this template file, choose Tools | Templates 
+# and open the template in the editor.  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
 
--module('AbDatabaseManagement').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbDatabaseManagement do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, sqlCommandLog}, 'StringMaker':new()),
-    put({This, 'GRANT_ALL'}, "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON "),
-    put({This, 'DOT_STAR'}, ".*"),
-    put({This, 'TO'}, " TO "),
-    put({This, 'AT_LOCALHOST'}, "@localhost"),
-    put({This, 'IDENTIFIED_BY'}, " IDENTIFIED BY '"),
-    put({This, 'WITH_GRANT_OPTION'}, "' WITH GRANT OPTION"),
-    put({This, 'FAILED'}, "Failed"),
-    put({This, 'GET_HOST_NAME'}, "getHostName()"),
-    put({This, 'METHOD_ADD_USER'}, "addUser()"),
-    put({This, 'METHOD_ADD_USERS'}, "addUsers()"),
-    put({This, 'METHOD_ADD_DB'}, "addDb()"),
-    put({This, 'METHOD_ADD_DATABASES'}, "addDatabases()"),
-    put({This, 'METHOD_ADD_TABLES'}, "addTables()"),
-    put({This, 'UNABLE_TO_CREATE_USER'}, "Unable to Create User: "),
-    put({This, 'UNABLE_TO_CREATE_DATABASE'}, "Unable to Create Database: "),
-    put({This, 'UNABLE_TO_CREATE_TABLES'}, "Unable to Create Tables"),
-    put({This, 'ADD_TABLES_RESULTS_LABEL'}, "Add Table Results: "),
-    ok.
+  def jparam_type(:jm_addDb), do: String
+  def jparam_type(_), do: nil
 
 
-new(DatabaseConnectionInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DatabaseConnectionInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :sqlCommandLog, nil)
+    JR.put(this, :GRANT_ALL, nil)
+    JR.put(this, :DOT_STAR, nil)
+    JR.put(this, :TO, nil)
+    JR.put(this, :AT_LOCALHOST, nil)
+    JR.put(this, :IDENTIFIED_BY, nil)
+    JR.put(this, :WITH_GRANT_OPTION, nil)
+    JR.put(this, :FAILED, nil)
+    JR.put(this, :GET_HOST_NAME, nil)
+    JR.put(this, :METHOD_ADD_USER, nil)
+    JR.put(this, :METHOD_ADD_USERS, nil)
+    JR.put(this, :METHOD_ADD_DB, nil)
+    JR.put(this, :METHOD_ADD_DATABASES, nil)
+    JR.put(this, :METHOD_ADD_TABLES, nil)
+    JR.put(this, :UNABLE_TO_CREATE_USER, nil)
+    JR.put(this, :UNABLE_TO_CREATE_DATABASE, nil)
+    JR.put(this, :UNABLE_TO_CREATE_TABLES, nil)
+    JR.put(this, :ADD_TABLES_RESULTS_LABEL, nil)
+    nil
+  end
 
-'$init'(This, DatabaseConnectionInfoInterface) ->
-        'AbSqlBean':'$init'(This, DatabaseConnectionInfoInterface),
-        init_fields(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :sqlCommandLog, StringMaker.jnew())
+        JR.rput(this, :GRANT_ALL, "GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, INDEX, ALTER ON ")
+        JR.rput(this, :DOT_STAR, ".*")
+        JR.rput(this, :TO, " TO ")
+        JR.rput(this, :AT_LOCALHOST, "@localhost")
+        JR.rput(this, :IDENTIFIED_BY, " IDENTIFIED BY '")
+        JR.rput(this, :WITH_GRANT_OPTION, "' WITH GRANT OPTION")
+        JR.rput(this, :FAILED, "Failed")
+        JR.rput(this, :GET_HOST_NAME, "getHostName()")
+        JR.rput(this, :METHOD_ADD_USER, "addUser()")
+        JR.rput(this, :METHOD_ADD_USERS, "addUsers()")
+        JR.rput(this, :METHOD_ADD_DB, "addDb()")
+        JR.rput(this, :METHOD_ADD_DATABASES, "addDatabases()")
+        JR.rput(this, :METHOD_ADD_TABLES, "addTables()")
+        JR.rput(this, :UNABLE_TO_CREATE_USER, "Unable to Create User: ")
+        JR.rput(this, :UNABLE_TO_CREATE_DATABASE, "Unable to Create Database: ")
+        JR.rput(this, :UNABLE_TO_CREATE_TABLES, "Unable to Create Tables")
+        JR.rput(this, :ADD_TABLES_RESULTS_LABEL, "Add Table Results: ")
+    nil
+  end
 
 
-getHostName(This) ->
-        try
-            Addr = 'InetAddress':getLocalHost(),
-            (get({Addr, '$class'})):getHostName(Addr)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({This, 'FAILED'}), This, get({This, 'GET_HOST_NAME'}), E),
-            undefined
-        end.
+  def jnew(p_databaseConnectionInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_databaseConnectionInfoInterface)
+    this
+  end
 
-% throws Exception
-addDbUser(This, HostName, Db, UserName, Password) when (is_list(HostName) orelse HostName =:= undefined), (is_list(Db) orelse Db =:= undefined), (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'GRANT_ALL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Db),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'DOT_STAR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'TO'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, UserName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, HostName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IDENTIFIED_BY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Password),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'WITH_GRANT_OPTION'})),
-        SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), SqlStatement),
-        (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), get({get({This, commonSeps}), 'NEW_LINE'})),
-        'AbSqlBean':executeSQLStatement(This, SqlStatement),
-        true.
+  def jinit(this, p_databaseConnectionInfoInterface) do
+    cond do
+      JR.instance_of(p_databaseConnectionInfoInterface, DatabaseConnectionInfoInterface) -> jctor_N71270(this, p_databaseConnectionInfoInterface)
+      true -> jctor_N71340(this, p_databaseConnectionInfoInterface)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N71270, [DatabaseConnectionInfoInterface]}, {:jctor_N71340, [DbConnectionInfo]}]
 
-addDbUser(This, Db, UserName, Password) when (is_list(Db) orelse Db =:= undefined), (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
-        try
-            (get({This, '$class'})):addDbUser(This, get({This, 'AT_LOCALHOST'}), Db, UserName, Password),
-            HostName = (get({This, '$class'})):getHostName(This),
-            case (HostName =/= undefined) of
-                true ->
-                (get({This, '$class'})):addDbUser(This, HostName, Db, UserName, Password);
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_USER'}), UserName]), This, get({This, 'METHOD_ADD_USER'}), E),
-            false
-        end.
 
-addDb(This, Db) when (is_list(Db) orelse Db =:= undefined) ->
-        try
-            SqlStatement = lists:concat([get({get({This, sqlStrings}), 'CREATE_DATABASE'}), Db]),
-            (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), SqlStatement),
-            (get({get({This, sqlCommandLog}), '$class'})):append(get({This, sqlCommandLog}), get({get({This, commonSeps}), 'NEW_LINE'})),
-            'AbSqlBean':executeSQLStatement(This, SqlStatement),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'UNABLE_TO_CREATE_DATABASE'}), Db]), This, get({This, 'METHOD_ADD_DB'}), E),
-            false
-        end.
+  def jctor_N71270(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, p_databaseConnectionInfoInterface)
+        AbDatabaseManagement.jinitfields(this)
+    end)
+  end
+
+  def jctor_N71340(this, p_connectionInfo) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, p_connectionInfo)
+        AbDatabaseManagement.jinitfields(this)
+    end)
+  end
+
+
+
+  def jm_getHostName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_addr = InetAddress.jm_getLocalHost()
+            throw({:jreturn, JR.call(l_addr, :jm_getHostName, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :FAILED), this, JR.get(this, :GET_HOST_NAME), JR.lget(f, :e)])
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addDbUser(this, p_hostName, p_db, p_userName, p_password) when (is_binary(p_hostName) or is_nil(p_hostName)) and (is_binary(p_db) or is_nil(p_db)) and (is_binary(p_userName) or is_nil(p_userName)) and (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :GRANT_ALL)])
+        JR.call(l_stringBuffer, :jm_append, [p_db])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :DOT_STAR)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :TO)])
+        JR.call(l_stringBuffer, :jm_append, [p_userName])
+        JR.call(l_stringBuffer, :jm_append, [p_hostName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :IDENTIFIED_BY)])
+        JR.call(l_stringBuffer, :jm_append, [p_password])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :WITH_GRANT_OPTION)])
+        l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+        JR.call(JR.get(this, :sqlCommandLog), :jm_append, [l_sqlStatement])
+        JR.call(JR.get(this, :sqlCommandLog), :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
+        JR.scall(AbSqlBean, :jm_executeSQLStatement, [this, l_sqlStatement])
+        throw({:jreturn, true})
+    end)
+  end
+
+  def jm_addDbUser(this, a1, a2, a3, a4), do: JR.scall(AbSqlBean, :jm_addDbUser, [this, a1, a2, a3, a4])
+
+
+  def jm_addDbUser(this, p_db, p_userName, p_password) when (is_binary(p_db) or is_nil(p_db)) and (is_binary(p_userName) or is_nil(p_userName)) and (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_addDbUser, [JR.get(this, :AT_LOCALHOST), p_db, p_userName, p_password])
+            l_hostName = __MODULE__.jm_getHostName(this)
+            if (l_hostName != nil) do
+                JR.call(this, :jm_addDbUser, [l_hostName, p_db, p_userName, p_password])
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :UNABLE_TO_CREATE_USER)) <> JR.str(p_userName), this, JR.get(this, :METHOD_ADD_USER), JR.lget(f, :e)])
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_addDbUser(this, a1, a2, a3), do: JR.scall(AbSqlBean, :jm_addDbUser, [this, a1, a2, a3])
+
+
+  def jm_addDb(this, p_db) when (is_binary(p_db) or is_nil(p_db)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_sqlStatement = JR.str(JR.get(JR.get(this, :sqlStrings), :CREATE_DATABASE)) <> JR.str(p_db)
+            JR.call(JR.get(this, :sqlCommandLog), :jm_append, [l_sqlStatement])
+            JR.call(JR.get(this, :sqlCommandLog), :jm_append, [JR.get(JR.get(this, :commonSeps), :NEW_LINE)])
+            JR.scall(AbSqlBean, :jm_executeSQLStatement, [this, l_sqlStatement])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :UNABLE_TO_CREATE_DATABASE)) <> JR.str(p_db), this, JR.get(this, :METHOD_ADD_DB), JR.lget(f, :e)])
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_addDb(this, a1), do: JR.scall(AbSqlBean, :jm_addDb, [this, a1])
+end
+
 

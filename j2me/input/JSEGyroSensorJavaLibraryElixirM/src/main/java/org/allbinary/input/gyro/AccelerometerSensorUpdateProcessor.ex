@@ -14,7 +14,19 @@
 # package org.allbinary.input.gyro
 
 defmodule AccelerometerSensorUpdateProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: Processor
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -38,16 +50,15 @@ defmodule AccelerometerSensorUpdateProcessor do
   def jm_process(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :sensorFeatureFactory, SensorFeatureFactory.jm_getInstance())
-        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(JR.lget(f, :sensorFeatureFactory), :ORIENTATION_SENSORS)]) do
+      _ = nil
+        l_sensorFeatureFactory = SensorFeatureFactory.jm_getInstance()
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(l_sensorFeatureFactory, :ORIENTATION_SENSORS)]) do
             JR.call(AccelerometerSensorFactory.jm_getInstance(), :jm_setCompleteMotionGestureInputEventListener, [SingleKeyPressGameKeyFromMotionGestureEventListener.jnew()])
         else
-            if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(JR.lget(f, :sensorFeatureFactory), :SIMULATED_ORIENTATION_SENSORS)]) do
+            if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(l_sensorFeatureFactory, :SIMULATED_ORIENTATION_SENSORS)]) do
             JR.call(AccelerometerSensorFactory.jm_getInstance(), :jm_setCompleteMotionGestureInputEventListener, [SingleKeyPressGameKeyFromMotionGestureEventListener.jnew()])
         else
-            if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(JR.lget(f, :sensorFeatureFactory), :NO_ORIENTATION)]) do
+            if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(l_sensorFeatureFactory, :NO_ORIENTATION)]) do
             JR.call(AccelerometerSensorFactory.jm_getInstance(), :jm_setCompleteMotionGestureInputEventListener, [NoCompleteMotionGestureInputEventListener.jm_getInstance()])
         else
             throw({:jexception, JR.exception("Exception", "Sensor Feature Not Set")})

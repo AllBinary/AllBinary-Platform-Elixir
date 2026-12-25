@@ -1,58 +1,108 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.gui.swing.workers
-% import javax.swing
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.gui.swing.workers
 
--module('JListSwingWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule JListSwingWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('SwingWorker', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: SwingWorker
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, jList}, undefined),
-    put({This, listModel}, undefined),
-    ok.
+  def jparam_type(:jm_setJList), do: JList
+  def jparam_type(:jm_setListModel), do: ListModel
+  def jparam_type(_), do: nil
 
 
-new(JList, ListModel) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, JList, ListModel),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :jList, nil)
+    JR.put(this, :listModel, nil)
+    nil
+  end
 
-'$init'(This, JList, ListModel) ->
-    'SwingWorker':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setJList(This, JList),
-        (get({This, '$class'})):setListModel(This, ListModel).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-doInBackground(This) ->
-        undefined.
 
-done(This) ->
-        (fun(Target_N65833) -> (get({Target_N65833, '$class'})):setModel(Target_N65833, (get({This, '$class'})):getListModel(This)) end)((get({This, '$class'})):getJList(This)).
+  def jnew(p_jList, p_listModel) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_jList, p_listModel)
+    this
+  end
 
-getJList(This) ->
-        get({This, jList}).
+  def jinit(this, p_jList, p_listModel) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      SwingWorker.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_setJList(this, p_jList)
+        __MODULE__.jm_setListModel(this, p_listModel)
+    end)
+  end
 
-setJList(This, JList) ->
-        put({This, jList}, JList).
 
-getListModel(This) ->
-        get({This, listModel}).
+  def jm_doInBackground(this) do
+    _ = this
+    nil
+  end
 
-setListModel(This, ListModel) ->
-        put({This, listModel}, ListModel).
+
+  def jm_done(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(__MODULE__.jm_getJList(this), :jm_setModel, [__MODULE__.jm_getListModel(this)])
+    end)
+  end
+
+
+  def jm_getJList(this) do
+    _ = this
+    JR.get(this, :jList)
+  end
+
+
+  def jm_setJList(this, p_jList) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :jList, p_jList)
+    end)
+  end
+
+
+  def jm_getListModel(this) do
+    _ = this
+    JR.get(this, :listModel)
+  end
+
+
+  def jm_setListModel(this, p_listModel) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :listModel, p_listModel)
+    end)
+  end
+end
+
 

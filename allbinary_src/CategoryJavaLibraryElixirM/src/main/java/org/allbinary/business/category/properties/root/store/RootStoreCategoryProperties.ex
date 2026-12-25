@@ -1,171 +1,304 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.properties.root.store
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.business.category.CategoryUtil
-% import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface
-% import org.allbinary.business.category.properties.CategoryPropertiesInterface
-% import org.allbinary.business.category.properties.root.RootCategoryPropertiesInterface
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.properties.root.store
 
--module('RootStoreCategoryProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements RootCategoryPropertiesInterface
-% implements CategoryPropertiesInterface
+defmodule RootStoreCategoryProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, pathData}, 'AbPathData':getInstance()),
-    put({This, fileAbPath}, undefined),
-    put({This, abPath}, undefined),
-    put({This, category}, undefined),
-    put({This, isRealRoot}, false),
-    put({This, webAppAbPath}, undefined),
-    put({This, transformInfoInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [RootCategoryPropertiesInterface, CategoryPropertiesInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setPath), do: AbPath
+  def jparam_type(:jm_setRootFilePath), do: AbPath
+  def jparam_type(:jm_getPath), do: CategoryHierarchyInterface
+  def jparam_type(:jm_setValue), do: String
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :pathData, nil)
+    JR.put(this, :fileAbPath, nil)
+    JR.put(this, :abPath, nil)
+    JR.put(this, :category, nil)
+    JR.put(this, :isRealRoot, false)
+    JR.put(this, :webAppAbPath, nil)
+    JR.put(this, :transformInfoInterface, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-    init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, abPath}, 'AbPath':createAbPath()),
-        put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'})),
-        put({This, isRealRoot}, true),
-        (get({This, '$class'})):initPath(This),
-        (get({This, '$class'})):log(This).
-
-new(TransformInfoInterface, CategoryAbPath) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, CategoryAbPath),
-    This.
-
-'$init'(This, TransformInfoInterface, CategoryAbPath) ->
-    init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, abPath}, CategoryAbPath),
-        put({This, category}, (get({get({This, pathData}), '$class'})):getNameFromPath(get({This, pathData}), (get({CategoryAbPath, '$class'})):toString(CategoryAbPath))),
-        case (fun(Target_N66968) -> (get({Target_N66968, '$class'})):isEmpty(Target_N66968, get({This, category})) end)('StringValidationUtil':getInstance()) of
-            true ->
-            put({This, isRealRoot}, true),
-            put({This, category}, get({'CategoryData':getInstance(), 'ROOTCATEGORY'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):initPath(This),
-        (get({This, '$class'})):log(This)
-% unreachable Java constructor overload with the same guards as an earlier clause
-
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :pathData, AbPathData.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-% throws Exception
-initPath(This) ->
-        TransformInfoHttpStoreInterface = get({This, transformInfoInterface}),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)),
-        PostPath = ((get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface) + (get({StoreFrontInterface, '$class'})):getCategoryPath(StoreFrontInterface)),
-        HttpServletRequest = (fun(Target_N68335) -> (get({Target_N68335, '$class'})):getRequest(Target_N68335) end)((get({TransformInfoHttpStoreInterface, '$class'})):getPageContext(TransformInfoHttpStoreInterface)),
-        put({This, webAppAbPath}, 'AbPath':new(lists:concat([(get({HttpServletRequest, '$class'})):getContextPath(HttpServletRequest), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        (get({This, '$class'})):setRootFilePath(This, 'AbPath':new(lists:concat([(get({get({'RootStoreCategoryProperties', 'URLGLOBALS'}), '$class'})):getMainPath(get({'RootStoreCategoryProperties', 'URLGLOBALS'})), PostPath]), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))).
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :abPath, AbPath.jm_createAbPath())
+        JR.rput(this, :category, JR.get(CategoryData.jm_getInstance(), :ROOTCATEGORY))
+        JR.put(this, :isRealRoot, true)
+        JR.call(this, :jm_initPath, [])
+        JR.call(this, :jm_log, [])
+    end)
+  end
 
-isRealRoot(This) ->
-        get({This, isRealRoot}).
 
-isRoot(This) ->
-        true.
+  def jnew(p_transformInfoInterface, p_categoryAbPath) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_categoryAbPath)
+    this
+  end
 
-getKey(This) ->
-        (get({This, '$class'})):getValue(This).
+  def jinit(this, p_transformInfoInterface, p_categoryAbPath) do
+    cond do
+      JR.instance_of(p_categoryAbPath, AbPath) -> jctor_N74746(this, p_transformInfoInterface, p_categoryAbPath)
+      JR.instance_of(p_categoryAbPath, Node) -> jctor_N75095(this, p_transformInfoInterface, p_categoryAbPath)
+      true -> jctor_N75532(this, p_transformInfoInterface, p_categoryAbPath)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N74746, [TransformInfoInterface, AbPath]}, {:jctor_N75095, [TransformInfoInterface, Node]}, {:jctor_N75532, [TransformInfoInterface, J.HashMap]}]
 
-setPath(This, Path) ->
-        put({This, abPath}, Path).
 
-setRootFilePath(This, Value) ->
-        put({This, fileAbPath}, Value).
+  def jctor_N74746(this, p_transformInfoInterface, p_categoryAbPath) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :abPath, p_categoryAbPath)
+        JR.rput(this, :category, JR.call(JR.get(this, :pathData), :jm_getNameFromPath, [JR.call(p_categoryAbPath, :jm_toString, [])]))
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :category)]) do
+            JR.put(this, :isRealRoot, true)
+            JR.rput(this, :category, JR.get(CategoryData.jm_getInstance(), :ROOTCATEGORY))
+        end
+        JR.call(this, :jm_initPath, [])
+        JR.call(this, :jm_log, [])
+    end)
+  end
 
-getRootFilePath(This) ->
-        get({This, fileAbPath}).
+  def jctor_N75095(this, p_transformInfoInterface, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        l_categoryPath = CategoryUtil.jm_getNameFromNode(p_node)
+        JR.rput(this, :abPath, AbPath.jnew(l_categoryPath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.rput(this, :category, JR.call(JR.get(this, :pathData), :jm_getNameFromPath, [l_categoryPath]))
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :category)]) do
+            JR.put(this, :isRealRoot, true)
+            JR.rput(this, :category, JR.get(CategoryData.jm_getInstance(), :ROOTCATEGORY))
+        end
+        JR.call(this, :jm_initPath, [])
+        JR.call(this, :jm_log, [])
+    end)
+  end
 
-getValue(This) ->
-        get({This, category}).
+  def jctor_N75532(this, p_transformInfoInterface, p_categoryPropertiesHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        l_categoryPath = JR.new_string(JR.call(p_categoryPropertiesHashMap, :jm_get, [JR.get(CategoryData.jm_getInstance(), :NAME)]))
+        JR.rput(this, :abPath, AbPath.jnew(l_categoryPath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.rput(this, :category, JR.call(JR.get(this, :pathData), :jm_getNameFromPath, [l_categoryPath]))
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :category)]) do
+            JR.put(this, :isRealRoot, true)
+            JR.rput(this, :category, JR.get(CategoryData.jm_getInstance(), :ROOTCATEGORY))
+        end
+        JR.call(this, :jm_initPath, [])
+        JR.call(this, :jm_log, [])
+    end)
+  end
 
-% throws Exception
-getWebAppPath(This) ->
-        get({This, webAppAbPath}).
 
-getPath(This, CategoryHierarchyInterface) ->
-        get({This, abPath}).
 
-getFileName(This) ->
-        (((get({This, '$class'})):getValue(This) + get({'AbPathData':getInstance(), 'EXTENSION_SEP'})) + get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'})).
 
-setValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, category}, Value).
+  def jm_initPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_transformInfoHttpStoreInterface = JR.get(this, :transformInfoInterface)
+        l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(l_transformInfoHttpStoreInterface, :jm_getStoreName, []))
+        l_postPath = JR.str(JR.call(l_storeFrontInterface, :jm_getCurrentHostNamePath, [])) <> JR.str(JR.call(l_storeFrontInterface, :jm_getCategoryPath, []))
+        l_httpServletRequest = JR.call(JR.call(l_transformInfoHttpStoreInterface, :jm_getPageContext, []), :jm_getRequest, [])
+        JR.rput(this, :webAppAbPath, AbPath.jnew(JR.str(JR.call(l_httpServletRequest, :jm_getContextPath, [])) <> JR.str(l_postPath), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.call(this, :jm_setRootFilePath, [AbPath.jnew(JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(l_postPath), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))])
+    end)
+  end
 
-isValid(This) ->
-        true.
 
-toHashMap(This) ->
-        CategoryHashMap = (fun(Target_N69338) -> (get({Target_N69338, '$class'})):createHashMap(Target_N69338) end)('StdUtil':getInstance()),
-        (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'CategoryData':getInstance(), 'NAME'}), (get({This, '$class'})):getValue(This)),
-        CategoryHashMap.
+  def jm_isRealRoot(this) do
+    _ = this
+    JR.get(this, :isRealRoot)
+  end
 
-toVector(This) ->
-        CategoryVector = 'BasicArrayListD':new(),
-        (get({CategoryVector, '$class'})):add(CategoryVector, (get({This, '$class'})):getValue(This)),
-        CategoryVector.
 
-% throws Exception
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_isRoot(this) do
+    _ = this
+    true
+  end
 
-% throws Exception
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-validationInfo(This) ->
-        undefined.
+  def jm_getKey(this) do
+    _ = this
+    JR.call(this, :jm_getValue, [])
+  end
 
-log(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69959) -> (get({Target_N69959, '$class'})):toString(Target_N69959) end)((fun(Target_N69966) -> (get({Target_N69966, '$class'})):append(Target_N69966, get({This, category})) end)((fun(Target_N69973) -> (get({Target_N69973, '$class'})):append(Target_N69973, "\ncategory = ") end)((fun(Target_N69980) -> (get({Target_N69980, '$class'})):append(Target_N69980, (get({get({This, abPath}), '$class'})):toString(get({This, abPath}))) end)((fun(Target_N69987) -> (get({Target_N69987, '$class'})):append(Target_N69987, "\npath = ") end)((fun(Target_N69994) -> (get({Target_N69994, '$class'})):append(Target_N69994, (get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath}))) end)((fun(Target_N70001) -> (get({Target_N70001, '$class'})):append(Target_N70001, "filePath = ") end)('StringMaker':new()))))))), This, "log()");
-            false -> ok
-        end.
+
+  def jm_setPath(this, p_path) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :abPath, p_path)
+    end)
+  end
+
+
+  def jm_setRootFilePath(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :fileAbPath, p_value)
+    end)
+  end
+
+
+  def jm_getRootFilePath(this) do
+    _ = this
+    JR.get(this, :fileAbPath)
+  end
+
+
+  def jm_getValue(this) do
+    _ = this
+    JR.get(this, :category)
+  end
+
+
+  def jm_getWebAppPath(this) do
+    _ = this
+    JR.get(this, :webAppAbPath)
+  end
+
+
+  def jm_getPath(this, p_categoryHierarchyInterface) do
+    _ = this
+    JR.get(this, :abPath)
+  end
+
+
+  def jm_getFileName(this) do
+    _ = this
+    JR.str(JR.call(this, :jm_getValue, [])) <> JR.str(JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)) <> JR.str(JR.get(CategoryData.jm_getInstance(), :UNCRYPTED_EXTENSION))
+  end
+
+
+  def jm_setValue(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :category, p_value)
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    _ = this
+    true
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_categoryHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_categoryHashMap, :jm_put, [JR.get(CategoryData.jm_getInstance(), :NAME), JR.call(this, :jm_getValue, [])])
+        throw({:jreturn, l_categoryHashMap})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_categoryVector = BasicArrayListD.jnew()
+        JR.call(l_categoryVector, :jm_add, [JR.call(this, :jm_getValue, [])])
+        throw({:jreturn, l_categoryVector})
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["filePath = "]), :jm_append, [JR.call(JR.get(this, :fileAbPath), :jm_toString, [])]), :jm_append, ["\npath = "]), :jm_append, [JR.call(JR.get(this, :abPath), :jm_toString, [])]), :jm_append, ["\ncategory = "]), :jm_append, [JR.get(this, :category)]), :jm_toString, []), this, "log()"])
+        end
+    end)
+  end
+end
+
 

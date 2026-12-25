@@ -1,84 +1,155 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.log
-% import java.io.File
-% import java.io.FileOutputStream
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.ImageOutputData
-% import org.allbinary.logic.java.number.LongUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.log
 
--module('FrameLog').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule FrameLog do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, frameBytes}, (fun(Target_N65817) -> (get({Target_N65817, '$class'})):getBytes(Target_N65817) end)(allbinary_java:to_string("Frame: "))),
-    put({?MODULE, info}, (fun(Target_N65879) -> (get({Target_N65879, '$class'})):getBytes(Target_N65879) end)(allbinary_java:to_string("Info: \n"))),
-    put({?MODULE, actions}, (fun(Target_N65941) -> (get({Target_N65941, '$class'})):getBytes(Target_N65941) end)(allbinary_java:to_string("Actions: \n"))),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, infoStringBuffer}, 'StringMaker':new()),
-    put({This, actionsStringBuffer}, 'StringMaker':new()),
-    ok.
+  def jparam_type(:jm_addInfo), do: String
+  def jparam_type(:jm_addActions), do: BasicArrayList
+  def jparam_type(:jm_addAction), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_frameBytes(), do: JR.static_get(__MODULE__, :frameBytes, fn -> nil end)
+  def jstatic_set_frameBytes(value), do: JR.static_put(__MODULE__, :frameBytes, value)
+def jstatic_info(), do: JR.static_get(__MODULE__, :info, fn -> nil end)
+  def jstatic_set_info(value), do: JR.static_put(__MODULE__, :info, value)
+def jstatic_actions(), do: JR.static_get(__MODULE__, :actions, fn -> nil end)
+  def jstatic_set_actions(value), do: JR.static_put(__MODULE__, :actions, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :frameBytes, fn -> jstatic_set_frameBytes(JR.call(JR.new_string("Frame: "), :jm_getBytes, [])) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :info, fn -> jstatic_set_info(JR.call(JR.new_string("Info: \n"), :jm_getBytes, [])) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :actions, fn -> jstatic_set_actions(JR.call(JR.new_string("Actions: \n"), :jm_getBytes, [])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :frame, nil)
+    JR.put(this, :infoStringBuffer, nil)
+    JR.put(this, :actionsStringBuffer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        JR.rput(this, :infoStringBuffer, StringMaker.jnew())
+        JR.rput(this, :actionsStringBuffer, StringMaker.jnew())
+    nil
+  end
 
 
-new(Frame) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Frame),
-    This.
+  def jnew(p_frame) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_frame)
+    this
+  end
 
-'$init'(This, Frame) ->
-    init_fields(This),
-        put({This, frame}, Frame).
+  def jinit(this, p_frame) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :frame, p_frame)
+    end)
+  end
 
-addInfo(This, InfoString) when (is_list(InfoString) orelse InfoString =:= undefined) ->
-        (get({get({This, infoStringBuffer}), '$class'})):append(get({This, infoStringBuffer}), InfoString).
 
-addActions(This, VectorOfStrings) ->
-        Size = (get({VectorOfStrings, '$class'})):size(VectorOfStrings),
-        lists:foreach(fun(Index) ->
-            (get({This, '$class'})):addAction(This, (get({VectorOfStrings, '$class'})):get(VectorOfStrings, Index))
-        end, lists:seq(0, Size - 1)).
+  def jm_addInfo(this, p_infoString) when (is_binary(p_infoString) or is_nil(p_infoString)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :infoStringBuffer), :jm_append, [p_infoString])
+    end)
+  end
 
-addAction(This, Action) when (is_list(Action) orelse Action =:= undefined) ->
-        (get({get({This, actionsStringBuffer}), '$class'})):append(get({This, actionsStringBuffer}), Action),
-        (get({get({This, actionsStringBuffer}), '$class'})):append(get({This, actionsStringBuffer}), get({'CommonSeps':getInstance(), 'NEW_LINE'})).
 
-% throws Exception
-write(This) ->
-        FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get({'ImageOutputData', 'SAVE_PATH'})),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({get({This, frame}), '$class'})):toString(get({This, frame})))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, ".txt"),
-        FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-        FileOutputStream = 'FileOutputStream':new('File':new(FilePath)),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get({'FrameLog', frameBytes})),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N66954) -> (get({Target_N66954, '$class'})):getBytes(Target_N66954) end)((fun(Target_N66961) -> (get({Target_N66961, '$class'})):toString(Target_N66961) end)((get({This, '$class'})):getFrame(This)))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get({'FrameLog', info})),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67067) -> (get({Target_N67067, '$class'})):getBytes(Target_N67067) end)((get({get({This, infoStringBuffer}), '$class'})):toString(get({This, infoStringBuffer})))),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, $\n),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, get({'FrameLog', actions})),
-        (get({FileOutputStream, '$class'})):write(FileOutputStream, (fun(Target_N67183) -> (get({Target_N67183, '$class'})):getBytes(Target_N67183) end)((get({get({This, actionsStringBuffer}), '$class'})):toString(get({This, actionsStringBuffer})))),
-        (get({FileOutputStream, '$class'})):close(FileOutputStream).
+  def jm_addActions(this, p_vectorOfStrings) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_size = JR.call(p_vectorOfStrings, :jm_size, [])
+        (jloop_n68010 = fn jloop_n68010, l_index ->
+          if (l_index < l_size) do
+            JR.call(this, :jm_addAction, [JR.call(p_vectorOfStrings, :jm_get, [l_index])])
+            jloop_n68010.(jloop_n68010, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68010.(jloop_n68010, 0))
+    end)
+  end
 
-getFrame(This) ->
-        get({This, frame}).
+
+  def jm_addAction(this, p_action) when (is_binary(p_action) or is_nil(p_action)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :actionsStringBuffer), :jm_append, [p_action])
+        JR.call(JR.get(this, :actionsStringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+    end)
+  end
+
+
+  def jm_write(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_filePathStringBuffer = StringMaker.jnew()
+        JR.call(l_filePathStringBuffer, :jm_append, [ImageOutputData.jstatic_SAVE_PATH()])
+        JR.call(l_filePathStringBuffer, :jm_append, [LongUtil.jm_fillIn(JR.call(JR.get(this, :frame), :jm_toString, []))])
+        JR.call(l_filePathStringBuffer, :jm_append, [".txt"])
+        l_filePath = JR.call(l_filePathStringBuffer, :jm_toString, [])
+        l_fileOutputStream = FileOutputStream.jnew(J.File.jnew(l_filePath))
+        JR.call(l_fileOutputStream, :jm_write, [FrameLog.jstatic_frameBytes()])
+        JR.call(l_fileOutputStream, :jm_write, [JR.call(JR.call(JR.implicit(this, __MODULE__, :jm_getFrame, []), :jm_toString, []), :jm_getBytes, [])])
+        JR.call(l_fileOutputStream, :jm_write, [?\n])
+        JR.call(l_fileOutputStream, :jm_write, [FrameLog.jstatic_info()])
+        JR.call(l_fileOutputStream, :jm_write, [JR.call(JR.call(JR.get(this, :infoStringBuffer), :jm_toString, []), :jm_getBytes, [])])
+        JR.call(l_fileOutputStream, :jm_write, [?\n])
+        JR.call(l_fileOutputStream, :jm_write, [FrameLog.jstatic_actions()])
+        JR.call(l_fileOutputStream, :jm_write, [JR.call(JR.call(JR.get(this, :actionsStringBuffer), :jm_toString, []), :jm_getBytes, [])])
+        JR.call(l_fileOutputStream, :jm_close, [])
+    end)
+  end
+
+
+  def jm_getFrame(this) do
+    _ = this
+    JR.get(this, :frame)
+  end
+end
+
 

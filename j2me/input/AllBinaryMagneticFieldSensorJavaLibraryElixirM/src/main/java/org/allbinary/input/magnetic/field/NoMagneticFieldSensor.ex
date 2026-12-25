@@ -1,45 +1,66 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.magnetic.field
-% import org.allbinary.input.AllBinarySensorListener
-% import org.allbinary.logic.math.Orientation
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.magnetic.field
 
--module('NoMagneticFieldSensor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AllBinarySensorListener
+defmodule NoMagneticFieldSensor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryMagneticFieldSensor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AllBinaryMagneticFieldSensor
+  def jinterfaces(), do: [AllBinarySensorListener]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'AllBinaryMagneticFieldSensor':'$init'(This),
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-getOrientation(This) ->
-        get({'Orientation', 'NONE'}).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-onSensorChange(This) ->
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    AllBinaryMagneticFieldSensor.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getOrientation(this) do
+    _ = this
+    Orientation.jstatic_NONE()
+  end
+
+
+  def jm_onSensorChange(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

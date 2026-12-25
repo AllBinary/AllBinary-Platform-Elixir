@@ -14,15 +14,29 @@
 # package org.allbinary.game.ag.ai
 
 defmodule BoundBounceAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :currentRelativeAngle, 0)
+    JR.put(this, :layerBounds, nil)
+    JR.put(this, :boundsVisitorInterface, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :currentRelativeAngle, 0)
-    JR.put(this, :layerBounds, nil)
-    JR.put(this, :boundsVisitorInterface, nil)
         JR.put(this, :currentRelativeAngle, 0)
         
         
@@ -40,14 +54,10 @@ defmodule BoundBounceAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-      JR.lset(f, :layerBounds, p_layerBounds)
-      JR.lset(f, :boundsVisitorInterface, p_boundsVisitorInterface)
-        BasicAI.jinit(this, JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         BoundBounceAI.jinitfields(this)
-        JR.put(this, :layerBounds, JR.lget(f, :layerBounds))
-        JR.put(this, :boundsVisitorInterface, JR.lget(f, :boundsVisitorInterface))
+        JR.rput(this, :layerBounds, p_layerBounds)
+        JR.rput(this, :boundsVisitorInterface, p_boundsVisitorInterface)
     end)
   end
 
@@ -55,11 +65,9 @@ defmodule BoundBounceAI do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.lset(f, :rectange, JR.call(JR.get(this, :layerBounds), :jm_getRectangleP, []))
-        JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.call(JR.call(JR.lget(f, :rectange), :jm_getPoint, []), :jm_getX, []), JR.call(JR.call(JR.lget(f, :rectange), :jm_getPoint, []), :jm_getY, []), JR.call(JR.lget(f, :rectange), :jm_getWidth, []), JR.call(JR.lget(f, :rectange), :jm_getHeight, [])])
+      _ = nil
+        l_rectange = JR.call(JR.get(this, :layerBounds), :jm_getRectangleP, [])
+        JR.call(p_graphics, :jm_drawRect, [JR.call(JR.call(l_rectange, :jm_getPoint, []), :jm_getX, []), JR.call(JR.call(l_rectange, :jm_getPoint, []), :jm_getY, []), JR.call(l_rectange, :jm_getWidth, []), JR.call(l_rectange, :jm_getHeight, [])])
     end)
   end
 
@@ -67,9 +75,7 @@ defmodule BoundBounceAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         JR.call(JR.get(this, :layerBounds), :jm_visit, [JR.get(this, :boundsVisitorInterface)])
     end)
   end

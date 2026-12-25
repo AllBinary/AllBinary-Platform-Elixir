@@ -1,43 +1,57 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform
-% import javax.xml.transform.URIResolver
-% import org.allbinary.data.tree.dom.BasicUriResolver
-% import org.allbinary.data.tree.dom.CustomUriResolver
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigAndManipulatorFactory
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
--module('TransformInfoCustomUriTransformer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TransformInfoCustomUriTransformer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicTransformer', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicTransformer
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(AbeClientInformation, TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, AbeClientInformation, TransformInfoInterface) ->
-        'BasicTransformer':'$init'(This, AbeClientInformation, TransformInfoInterface),
-        TransformInfoObjectConfigInterface = (fun(Target_N65917) -> (get({Target_N65917, '$class'})):getInstance(Target_N65917, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectConfigAndManipulatorFactory':getInstance()),
-        (get({This, '$class'})):setURIResolver(This, 'CustomUriResolver':new((get({TransformInfoObjectConfigInterface, '$class'})):getImportUriPath(TransformInfoObjectConfigInterface), (get({This, '$class'})):getURIResolver(This))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+
+  def jnew(p_abeClientInformation, p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicTransformer.jinit(this, p_abeClientInformation, p_transformInfoInterface)
+        TransformInfoCustomUriTransformer.jinitfields(this)
+        l_transformInfoObjectConfigInterface = JR.call(TransformInfoObjectConfigAndManipulatorFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, p_transformInfoInterface])
+        JR.call(this, :jm_setURIResolver, [CustomUriResolver.jnew(JR.call(l_transformInfoObjectConfigInterface, :jm_getImportUriPath, []), JR.call(this, :jm_getURIResolver, []))])
+    end)
+  end
+end
+
 

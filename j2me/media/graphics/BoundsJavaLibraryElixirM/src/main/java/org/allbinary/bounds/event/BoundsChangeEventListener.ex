@@ -14,8 +14,16 @@
 # package org.allbinary.bounds.event
 
 defmodule BoundsChangeEventListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onBoundsChangeEvent), do: BoundsChangeEvent
+  def jparam_type(_), do: nil
+
 
 
   def jm_onBoundsChangeEvent(this, p_boundsChangeEvent) do
@@ -23,7 +31,6 @@ defmodule BoundsChangeEventListener do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :boundsChangeEvent, p_boundsChangeEvent)
       throw({:jexception, JR.exception("AbstractMethodError", "onBoundsChangeEvent")})
     end)
   end

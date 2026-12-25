@@ -16,14 +16,25 @@
 defmodule RendererStrings do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererStrings.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(RendererStrings.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,11 +50,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererS
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :ON_SURFACE_CREATED, "onSurfaceCreated")
-        JR.put(this, :ON_SURFACE_CHANGED, "onSurfaceChanged")
-        JR.put(this, :ON_DRAW_FRAME, "onDrawFrame")
-        JR.put(this, :ON_DRAW_FRAME_THREED, "onDrawFrameThreed")
-        JR.put(this, :ON_DRAW_FRAME_2D, "onDrawFrame2d")
+        JR.rput(this, :ON_SURFACE_CREATED, "onSurfaceCreated")
+        JR.rput(this, :ON_SURFACE_CHANGED, "onSurfaceChanged")
+        JR.rput(this, :ON_DRAW_FRAME, "onDrawFrame")
+        JR.rput(this, :ON_DRAW_FRAME_THREED, "onDrawFrameThreed")
+        JR.rput(this, :ON_DRAW_FRAME_2D, "onDrawFrame2d")
     nil
   end
 
@@ -60,6 +71,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererS
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     RendererStrings.jstatic_instance()
   end
 end

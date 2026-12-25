@@ -16,6 +16,7 @@
 defmodule ShaderComposite do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -63,20 +64,20 @@ defmodule ShaderComposite do
         
         
         
-        JR.put(this, :useProgramShaderOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :shaderMatrixOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :colorEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :normalEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :vertexEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :textureEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :colorDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :normalDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :vertexDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :textureDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
-        JR.put(this, :uniformLightPositionOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
-        JR.put(this, :uniformLightColorOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
-        JR.put(this, :uniformCameraPositionOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
-        JR.put(this, :uniformTextureUnitOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
+        JR.rput(this, :useProgramShaderOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :shaderMatrixOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :colorEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :normalEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :vertexEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :textureEnableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :colorDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :normalDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :vertexDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :textureDisableVertexAttribArrayOpenGLProcessor, NullOpenGLProcessorFactory.jm_getInstance())
+        JR.rput(this, :uniformLightPositionOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
+        JR.rput(this, :uniformLightColorOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
+        JR.rput(this, :uniformCameraPositionOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
+        JR.rput(this, :uniformTextureUnitOpenGLProcessor, NullOpenGLTextureProcessor.jm_getInstance())
         
     nil
   end
@@ -94,14 +95,14 @@ defmodule ShaderComposite do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :requiresOpenGLVersion, p_requiresOpenGLVersion)
-        JR.put(this, :shaderArray, p_shaderArray)
-        JR.put(this, :shaderInitializer, p_shaderInitializer)
-        JR.put(this, :compositeShaderUpdater, p_compositeShaderUpdater)
-        JR.put(this, :modelViewProjection, p_modelViewProjection)
-        JR.put(this, :colorOpenGLProcessor, p_colorOpenGLProcessor)
-        JR.put(this, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
-        JR.put(this, :disableProgramShaderOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
+        JR.rput(this, :requiresOpenGLVersion, p_requiresOpenGLVersion)
+        JR.rput(this, :shaderArray, p_shaderArray)
+        JR.rput(this, :shaderInitializer, p_shaderInitializer)
+        JR.rput(this, :compositeShaderUpdater, p_compositeShaderUpdater)
+        JR.rput(this, :modelViewProjection, p_modelViewProjection)
+        JR.rput(this, :colorOpenGLProcessor, p_colorOpenGLProcessor)
+        JR.rput(this, :vertexOpenGLProcessor, p_vertexOpenGLProcessor)
+        JR.rput(this, :disableProgramShaderOpenGLProcessor, p_disableProgramShaderOpenGLProcessor)
     end)
   end
 

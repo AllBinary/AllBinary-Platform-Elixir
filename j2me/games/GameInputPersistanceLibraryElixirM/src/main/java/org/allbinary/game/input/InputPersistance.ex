@@ -17,6 +17,7 @@
 defmodule InputPersistance do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicPersitance
   def jstatic_method?(_, _), do: false
 
@@ -35,8 +36,8 @@ defmodule InputPersistance do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :hashtableUtil, HashtableUtil.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :hashtableUtil, HashtableUtil.jm_getInstance())
     nil
   end
 
@@ -127,9 +128,14 @@ defmodule InputPersistance do
                 end
             end)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             if (JR.lget(f, :recordStore) != nil) do
                 PreLogUtil.jm_put(JR.get(JR.get(this, :persistanceStrings), :CLOSING_RECORDSTORE), this, JR.get(JR.get(this, :persistanceStrings), :LOAD_ALL))
@@ -160,11 +166,11 @@ defmodule InputPersistance do
             l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
             l_inputObjectArray = JR.call(JR.get(this, :hashtableUtil), :jm_getKeysAsArray, [p_hashtable])
             l_size = JR.alength(l_inputObjectArray)
-            (jloop_n69700 = fn jloop_n69700, l_index ->
+            (jloop_n76287 = fn jloop_n76287, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :gameActionInput, JR.aget(l_inputObjectArray, l_index))
                 JR.lset(f, :list, JR.call(p_hashtable, :jm_get, [JR.aget(l_inputObjectArray, l_index)]))
-                (jloop_n69837 = fn jloop_n69837, l_index2 ->
+                (jloop_n76424 = fn jloop_n76424, l_index2 ->
                   if (l_index2 < JR.call(JR.lget(f, :list), :jm_size, [])) do
                     l_gameActionInputIdAsString = JR.call(JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.call(JR.lget(f, :gameActionInput), :jm_getId, [])]), :jm_toString, [])
                     JR.call(l_outputStream, :jm_writeUTF, [l_gameActionInputIdAsString])
@@ -172,20 +178,25 @@ defmodule InputPersistance do
                     JR.lset(f, :input, JR.aget(JR.get(JR.lget(f, :list), :objectArray), l_index2))
                     l_inputIdAsString = JR.call(JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [JR.call(JR.lget(f, :input), :jm_getId, [])]), :jm_toString, [])
                     JR.call(l_outputStream, :jm_writeUTF, [l_inputIdAsString])
-                    jloop_n69837.(jloop_n69837, JR.int32(l_index2 + 1))
+                    jloop_n76424.(jloop_n76424, JR.int32(l_index2 + 1))
                   end
                 end
-                jloop_n69837.(jloop_n69837, 0))
-                jloop_n69700.(jloop_n69700, JR.int32(l_index + 1))
+                jloop_n76424.(jloop_n76424, 0))
+                jloop_n76287.(jloop_n76287, JR.int32(l_index + 1))
               end
             end
-            jloop_n69700.(jloop_n69700, 0))
+            jloop_n76287.(jloop_n76287, 0))
             JR.lset(f, :savedGameBytes, JR.call(l_byteArrayOutputStream, :jm_toByteArray, []))
             JR.call(JR.lget(f, :recordStore), :jm_addRecord, [JR.lget(f, :savedGameBytes), 0, JR.alength(JR.lget(f, :savedGameBytes))])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             if (JR.lget(f, :recordStore) != nil) do
                 PreLogUtil.jm_put(JR.get(JR.get(this, :persistanceStrings), :CLOSING_RECORDSTORE), this, JR.get(JR.get(this, :commonStrings), :SAVE))

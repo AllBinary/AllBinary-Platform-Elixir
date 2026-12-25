@@ -16,14 +16,25 @@
 defmodule BasicWeaponPartCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_init), do: BasicWeaponPartFactoryInterface
   def jparam_type(_), do: nil
 
-def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, fn -> BasicWeaponPartCircularPool.jnew() end)
+def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__, :NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, fn -> nil end)
   def jstatic_set_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(value), do: JR.static_put(__MODULE__, :NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_BASIC_WEAPON_PART_CIRCULAR_POOL, fn -> jstatic_set_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(BasicWeaponPartCircularPool.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -35,7 +46,7 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicWeaponPart, BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART())
+        JR.rput(this, :basicWeaponPart, BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART())
     nil
   end
 
@@ -55,7 +66,7 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicWeaponPart, JR.call(p_basicWeaponPartFactoryInterface, :jm_getInstance, []))
+        JR.rput(this, :basicWeaponPart, JR.call(p_basicWeaponPartFactoryInterface, :jm_getInstance, []))
     end)
   end
 

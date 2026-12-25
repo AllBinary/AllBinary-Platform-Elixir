@@ -15,18 +15,30 @@
 
 #TouchJ2ME
 defmodule TouchJ2ME do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :DEVICE_ID, 0)
+    JR.put(this, :motionRecognizer, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :logUtil, nil)
-    JR.put(this, :DEVICE_ID, 0)
-    JR.put(this, :motionRecognizer, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :DEVICE_ID, 0)
-        JR.put(this, :motionRecognizer, AllMotionRecognizer.jnew())
+        JR.rput(this, :motionRecognizer, AllMotionRecognizer.jnew())
     nil
   end
 
@@ -43,8 +55,8 @@ defmodule TouchJ2ME do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.lset(f, :motionGesturesHandler, JR.call(JR.call(JR.get(this, :motionRecognizer), :jm_getMotionGestureRecognizer, []), :jm_getMotionGesturesHandler, []))
-        JR.call(JR.lget(f, :motionGesturesHandler), :jm_addListenerInterface, [GameMotionGestureListener.jnew(MotionGestureReceiveInterfaceFactory.jm_getInstance())])
+        l_motionGesturesHandler = JR.call(JR.call(JR.get(this, :motionRecognizer), :jm_getMotionGestureRecognizer, []), :jm_getMotionGesturesHandler, [])
+        JR.call(l_motionGesturesHandler, :jm_addListenerInterface, [GameMotionGestureListener.jnew(MotionGestureReceiveInterfaceFactory.jm_getInstance())])
     end)
   end
 
@@ -54,15 +66,18 @@ defmodule TouchJ2ME do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
         try do
-            JR.call(JR.get(this, :motionRecognizer), :jm_processDraggedMotionEvent, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :DEVICE_ID), 0])
+            JR.call(JR.get(this, :motionRecognizer), :jm_processDraggedMotionEvent, [p_x, p_y, JR.get(this, :DEVICE_ID), 0])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "pointerDragged", JR.lget(f, :e)])
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "pointerDragged", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -73,15 +88,18 @@ defmodule TouchJ2ME do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
         try do
-            JR.call(JR.get(this, :motionRecognizer), :jm_processStartMotionEvent, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :DEVICE_ID), 0])
+            JR.call(JR.get(this, :motionRecognizer), :jm_processStartMotionEvent, [p_x, p_y, JR.get(this, :DEVICE_ID), 0])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "pointerPressed", JR.lget(f, :e)])
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "pointerPressed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -92,15 +110,18 @@ defmodule TouchJ2ME do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
         try do
-            JR.call(JR.get(this, :motionRecognizer), :jm_processEndMotionEvent, [JR.lget(f, :x), JR.lget(f, :y), JR.get(this, :DEVICE_ID), 0])
+            JR.call(JR.get(this, :motionRecognizer), :jm_processEndMotionEvent, [p_x, p_y, JR.get(this, :DEVICE_ID), 0])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
-            JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, "pointerReleased", JR.lget(f, :e)])
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "pointerReleased", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

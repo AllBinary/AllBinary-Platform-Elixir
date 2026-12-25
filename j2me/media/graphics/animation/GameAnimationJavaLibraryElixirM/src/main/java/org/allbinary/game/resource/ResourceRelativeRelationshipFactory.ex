@@ -16,6 +16,7 @@
 defmodule ResourceRelativeRelationshipFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ResourceRelativeRelationshipFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -36,8 +37,8 @@ defmodule ResourceRelativeRelationshipFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
-        JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.rput(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
         
     nil
   end

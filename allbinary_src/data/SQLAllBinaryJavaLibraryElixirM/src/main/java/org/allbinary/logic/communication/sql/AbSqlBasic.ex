@@ -1,168 +1,270 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.sql
-% import java.sql.Connection
-% import java.sql.ResultSet
-% import java.sql.SQLException
-% import java.sql.Statement
-% import org.allbinary.business.init.db.DatabaseConnectionInfoInterface
-% import org.allbinary.business.init.db.DbConnectionInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.connection.pool.SqlConnectionPool
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
 
--module('AbSqlBasic').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbSqlBasic do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, sqlConnectionPool}, 'SqlConnectionPool':getInstance()),
-    put({This, databaseConnectionInfoInterface}, undefined),
-    put({This, connectAttemptCounter}, 0),
-    put({This, conn}, undefined),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, stdUtil}, 'StdUtil':getInstance()),
-    put({This, sqlTypeStrings}, 'SqlTypeStrings':getInstance()),
-    put({This, sqlStrings}, 'SqlStrings':getInstance()),
-    put({This, 'INSERT'}, "insert"),
-    put({This, 'UPDATE'}, "update"),
-    put({This, 'FAILED_SQL_STATEMENT'}, "Failed\nSQL Statement: "),
-    put({This, 'SUCCESS_SQL_STATEMENT'}, "Success\nSQL Statement: "),
-    put({This, 'METHOD_EXECUTED_SQL_STATEMENT'}, "executedSQLStatement"),
-    put({This, 'METHOD_CREATE'}, "create"),
-    put({This, 'DATABASE_CREATED_LABEL'}, "Database Created: "),
-    put({This, 'DATABASE_CREATION_FAILED_LABEL'}, "Database Creation Failed: "),
-    put({This, 'SQL_CONNECTION_FAILED'}, "SQL Connection Failed"),
-    put({This, 'SQL_CONNECTION_RETRYING'}, "SQL Connection Retrying"),
-    put({This, 'SQL_CONNECTION_RETRY'}, "SQL Connection Retry"),
-    put({This, 'METHOD_CREATE_CONNECTION'}, "createConnection()"),
-    put({This, 'METHOD_INITIALIZE'}, "initialize"),
-    put({This, 'LOAD_JDBC_DRIVER_FAILED_LABEL'}, "Load JDBC Driver Failed: "),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_executeSQLStatement), do: String
+  def jparam_type(:jm_create), do: String
+  def jparam_type(:jm_setDatabaseConnectionInfoInterface), do: DbConnectionInfo
+  def jparam_type(_), do: nil
 
 
-new(DatabaseConnectionInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DatabaseConnectionInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :sqlConnectionPool, nil)
+    JR.put(this, :databaseConnectionInfoInterface, nil)
+    JR.put(this, :connectAttemptCounter, 0)
+    JR.put(this, :conn, nil)
+    JR.put(this, :stringUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :stdUtil, nil)
+    JR.put(this, :sqlTypeStrings, nil)
+    JR.put(this, :sqlStrings, nil)
+    JR.put(this, :INSERT, nil)
+    JR.put(this, :UPDATE, nil)
+    JR.put(this, :FAILED_SQL_STATEMENT, nil)
+    JR.put(this, :SUCCESS_SQL_STATEMENT, nil)
+    JR.put(this, :METHOD_EXECUTED_SQL_STATEMENT, nil)
+    JR.put(this, :METHOD_CREATE, nil)
+    JR.put(this, :DATABASE_CREATED_LABEL, nil)
+    JR.put(this, :DATABASE_CREATION_FAILED_LABEL, nil)
+    JR.put(this, :SQL_CONNECTION_FAILED, nil)
+    JR.put(this, :SQL_CONNECTION_RETRYING, nil)
+    JR.put(this, :SQL_CONNECTION_RETRY, nil)
+    JR.put(this, :METHOD_CREATE_CONNECTION, nil)
+    JR.put(this, :METHOD_INITIALIZE, nil)
+    JR.put(this, :LOAD_JDBC_DRIVER_FAILED_LABEL, nil)
+    nil
+  end
 
-'$init'(This, DatabaseConnectionInfoInterface) ->
-    init_fields(This),
-        put({This, databaseConnectionInfoInterface}, DatabaseConnectionInfoInterface),
-        put({This, connectAttemptCounter}, 0),
-        put({This, conn}, undefined).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :sqlConnectionPool, SqlConnectionPool.jm_getInstance())
+        
+        
+        
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :stdUtil, StdUtil.jm_getInstance())
+        JR.rput(this, :sqlTypeStrings, SqlTypeStrings.jm_getInstance())
+        JR.rput(this, :sqlStrings, SqlStrings.jm_getInstance())
+        JR.rput(this, :INSERT, "insert")
+        JR.rput(this, :UPDATE, "update")
+        JR.rput(this, :FAILED_SQL_STATEMENT, "Failed\nSQL Statement: ")
+        JR.rput(this, :SUCCESS_SQL_STATEMENT, "Success\nSQL Statement: ")
+        JR.rput(this, :METHOD_EXECUTED_SQL_STATEMENT, "executedSQLStatement")
+        JR.rput(this, :METHOD_CREATE, "create")
+        JR.rput(this, :DATABASE_CREATED_LABEL, "Database Created: ")
+        JR.rput(this, :DATABASE_CREATION_FAILED_LABEL, "Database Creation Failed: ")
+        JR.rput(this, :SQL_CONNECTION_FAILED, "SQL Connection Failed")
+        JR.rput(this, :SQL_CONNECTION_RETRYING, "SQL Connection Retrying")
+        JR.rput(this, :SQL_CONNECTION_RETRY, "SQL Connection Retry")
+        JR.rput(this, :METHOD_CREATE_CONNECTION, "createConnection()")
+        JR.rput(this, :METHOD_INITIALIZE, "initialize")
+        JR.rput(this, :LOAD_JDBC_DRIVER_FAILED_LABEL, "Load JDBC Driver Failed: ")
+    nil
+  end
 
-% throws SQLException
-executeSQLStatement(This, Statement) when (is_list(Statement) orelse Statement =:= undefined) ->
-        try
-            (get({This, '$class'})):initialize(This),
-            Stmt = (get({get({This, conn}), '$class'})):createStatement(get({This, conn})),
-            (get({Stmt, '$class'})):execute(Stmt, Statement),
-            Rset = (get({Stmt, '$class'})):getResultSet(Stmt),
-            (get({Stmt, '$class'})):close(Stmt),
-            TempConnection = get({This, conn}),
-            put({This, conn}, undefined),
-            (get({get({This, sqlConnectionPool}), '$class'})):add(get({This, sqlConnectionPool}), (fun(Target_N67340) -> (get({Target_N67340, '$class'})):getUrl(Target_N67340) end)((get({This, '$class'})):getDatabaseConnectionInfoInterface(This)), TempConnection),
-            Rset
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), Statement]), This, get({This, 'METHOD_EXECUTED_SQL_STATEMENT'}), E);
-                false -> ok
-            end,
-            (get({get({This, conn}), '$class'})):close(get({This, conn})),
-            put({This, conn}, undefined),
-            erlang:error(E)
-        end.
 
-create(This, DatabaseName) when (is_list(DatabaseName) orelse DatabaseName =:= undefined) ->
-        try
-            (get({This, '$class'})):executeSQLStatement(This, lists:concat([get({get({This, sqlStrings}), 'CREATE_DATABASE'}), DatabaseName])),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'DATABASE_CREATED_LABEL'}), DatabaseName]), This, get({This, 'METHOD_CREATE'}));
-                false -> ok
-            end,
-            lists:concat([DatabaseName, get({get({This, sqlStrings}), 'CREATE_RETURN'})])
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'DATABASE_CREATION_FAILED_LABEL'}), DatabaseName]), This, get({This, 'METHOD_CREATE'}), E);
-                false -> ok
-            end,
-            lists:concat([get({This, 'DATABASE_CREATION_FAILED_LABEL'}), DatabaseName])
-        end.
+  def jnew(p_databaseConnectionInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_databaseConnectionInfoInterface)
+    this
+  end
 
-createConnection(This) ->
-        try
-            put({This, conn}, (get({get({This, sqlConnectionPool}), '$class'})):get(get({This, sqlConnectionPool}), (fun(Target_N68532) -> (get({Target_N68532, '$class'})):getUrl(Target_N68532) end)((get({This, '$class'})):getDatabaseConnectionInfoInterface(This))))
-        catch _:Se when Se =/= '$break', Se =/= '$continue', (not is_tuple(Se) orelse element(1, Se) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({This, 'SQL_CONNECTION_RETRYING'}), This, get({This, 'METHOD_CREATE_CONNECTION'}), Se);
-                false -> ok
-            end,
-            try
-                (fun(Target_N68812) -> (get({Target_N68812, '$class'})):sleep(Target_N68812, 2000) end)('Thread':currentThread()),
-                case (get({This, connectAttemptCounter}) < 10) of
-                    true ->
-                    put({This, connectAttemptCounter}, get({This, connectAttemptCounter}) + 1),
-                    (get({This, '$class'})):initialize(This);
-                    false -> ok
-                end
-            catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'SQL_CONNECTION_RETRY'}), allbinary_java:to_string(Se)]), This, get({This, 'METHOD_CREATE_CONNECTION'}), E);
-                    false -> ok
-                end
+  def jinit(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :databaseConnectionInfoInterface, p_databaseConnectionInfoInterface)
+        JR.put(this, :connectAttemptCounter, 0)
+        JR.rput(this, :conn, nil)
+    end)
+  end
+
+
+  def jm_executeSQLStatement(this, p_statement) when (is_binary(p_statement) or is_nil(p_statement)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            __MODULE__.jm_initialize(this)
+            l_stmt = JR.call(JR.get(this, :conn), :jm_createStatement, [])
+            JR.call(l_stmt, :jm_execute, [p_statement])
+            l_rset = JR.call(l_stmt, :jm_getResultSet, [])
+            JR.call(l_stmt, :jm_close, [])
+            l_tempConnection = JR.get(this, :conn)
+            JR.rput(this, :conn, nil)
+            JR.call(JR.get(this, :sqlConnectionPool), :jm_add, [JR.call(JR.call(this, :jm_getDatabaseConnectionInfoInterface, []), :jm_getUrl, []), l_tempConnection])
+            throw({:jreturn, l_rset})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "SQLException", SQLException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(p_statement), this, JR.get(this, :METHOD_EXECUTED_SQL_STATEMENT), JR.lget(f, :e)])
             end
-        end.
+            JR.call(JR.get(this, :conn), :jm_close, [])
+            JR.rput(this, :conn, nil)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-initialize(This) ->
-        try
-            begin
-                try
-                    Loader = (fun(Target_N69289) -> (get({Target_N69289, '$class'})):getContextClassLoader(Target_N69289) end)('Thread':currentThread()),
-                    JdbcDriverClass = (get({Loader, '$class'})):loadClass(Loader, (fun(Target_N69357) -> (get({Target_N69357, '$class'})):getJdbcDriver(Target_N69357) end)((get({This, '$class'})):getDatabaseConnectionInfoInterface(This))),
-                    (get({JdbcDriverClass, '$class'})):newInstance(JdbcDriverClass)
-                catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'LOAD_JDBC_DRIVER_FAILED_LABEL'}), (fun(Target_N69639) -> (get({Target_N69639, '$class'})):getJdbcDriver(Target_N69639) end)((get({This, '$class'})):getDatabaseConnectionInfoInterface(This))]), This, get({This, 'METHOD_INITIALIZE'}), E);
-                        false -> ok
+
+  def jm_create(this, p_databaseName) when (is_binary(p_databaseName) or is_nil(p_databaseName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_executeSQLStatement, [JR.str(JR.get(JR.get(this, :sqlStrings), :CREATE_DATABASE)) <> JR.str(p_databaseName)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :DATABASE_CREATED_LABEL)) <> JR.str(p_databaseName), this, JR.get(this, :METHOD_CREATE)])
+            end
+            throw({:jreturn, JR.str(p_databaseName) <> JR.str(JR.get(JR.get(this, :sqlStrings), :CREATE_RETURN))})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :DATABASE_CREATION_FAILED_LABEL)) <> JR.str(p_databaseName), this, JR.get(this, :METHOD_CREATE), JR.lget(f, :e)])
+            end
+            throw({:jreturn, JR.str(JR.get(this, :DATABASE_CREATION_FAILED_LABEL)) <> JR.str(p_databaseName)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_createConnection(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.rput(this, :conn, JR.call(JR.get(this, :sqlConnectionPool), :jm_get, [JR.call(JR.call(this, :jm_getDatabaseConnectionInfoInterface, []), :jm_getUrl, [])]))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "SQLException", SQLException) ->
+                        JR.lset(f, :se, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :SQL_CONNECTION_RETRYING), this, JR.get(this, :METHOD_CREATE_CONNECTION), JR.lget(f, :se)])
+            end
+            try do
+                JR.call(J.Thread.jm_currentThread(), :jm_sleep, [2000])
+                if (JR.get(this, :connectAttemptCounter) < 10) do
+                    JR.postinc(this, :connectAttemptCounter, 1, :int32)
+                    __MODULE__.jm_initialize(this)
+                end
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :SQL_CONNECTION_RETRY)) <> JR.str(JR.call(JR.lget(f, :se), :jm_getMessage, [])), this, JR.get(this, :METHOD_CREATE_CONNECTION), JR.lget(f, :e)])
+                end
+                        true -> throw({:jexception, jexception})
                     end
-                end
-            end,
-            (get({This, '$class'})):createConnection(This)
-        catch _:Se when Se =/= '$break', Se =/= '$continue', (not is_tuple(Se) orelse element(1, Se) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({This, 'SQL_CONNECTION_FAILED'}), This, get({This, 'METHOD_INITIALIZE'}), Se);
-                false -> ok
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getDatabaseConnectionInfoInterface(This) ->
-        get({This, databaseConnectionInfoInterface}).
 
-setDatabaseConnectionInfoInterface(This, DatabaseConnectionInfoInterface) ->
-        put({This, databaseConnectionInfoInterface}, DatabaseConnectionInfoInterface).
+  def jm_initialize(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            (
+                try do
+                    l_loader = JR.call(J.Thread.jm_currentThread(), :jm_getContextClassLoader, [])
+                    l_jdbcDriverClass = JR.call(l_loader, :jm_loadClass, [JR.call(JR.call(this, :jm_getDatabaseConnectionInfoInterface, []), :jm_getJdbcDriver, [])])
+                    JR.call(l_jdbcDriverClass, :jm_newInstance, [])
+                catch
+                    jkind, jreason ->
+                        jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                        cond do
+                            JR.exception_is(jexception, "Exception", J.Exception) ->
+                                JR.lset(f, :e, jexception)
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :LOAD_JDBC_DRIVER_FAILED_LABEL)) <> JR.str(JR.call(JR.call(this, :jm_getDatabaseConnectionInfoInterface, []), :jm_getJdbcDriver, [])), this, JR.get(this, :METHOD_INITIALIZE), JR.lget(f, :e)])
+                    end
+                            true -> throw({:jexception, jexception})
+                        end
+                end
+            )
+            __MODULE__.jm_createConnection(this)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :se, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :SQL_CONNECTION_FAILED), this, JR.get(this, :METHOD_INITIALIZE), JR.lget(f, :se)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getDatabaseConnectionInfoInterface(this) do
+    _ = this
+    JR.get(this, :databaseConnectionInfoInterface)
+  end
+
+
+  def jm_setDatabaseConnectionInfoInterface(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :databaseConnectionInfoInterface, p_databaseConnectionInfoInterface)
+    end)
+  end
+end
+
 

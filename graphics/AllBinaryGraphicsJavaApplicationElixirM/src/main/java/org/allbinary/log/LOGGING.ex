@@ -1,67 +1,217 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.log
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.log
 
--module('LOGGING').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule LOGGING do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, logging}, 'BasicArrayListD':new()),
-    put({?MODULE, 'GRAPHICSPAINT'}, 'LOGGING':new("Graphics Paint")),
-    put({?MODULE, 'GRAPHICSCREATION'}, 'LOGGING':new("Graphics Creation")),
-    put({?MODULE, 'GRAPHICSDELETION'}, 'LOGGING':new("Graphics Deletion")),
-    put({?MODULE, 'LOADINGERROR'}, 'LOGGING':new("Loading Error")),
-    put({?MODULE, 'MENUEVENT'}, 'LOGGING':new("Menu Action Event")),
-    put({?MODULE, 'MOUSEEVENT'}, 'LOGGING':new("Mouse Action Event")),
-    put({?MODULE, 'KEYEVENT'}, 'LOGGING':new("Keyboard Action Event")),
-    put({?MODULE, 'ACTIONEVENT'}, 'LOGGING':new("Action Event")),
-    put({?MODULE, 'ADJUSTMENTEVENT'}, 'LOGGING':new("Adjustment Action Event")),
-    put({?MODULE, 'COMPONENTEVENT'}, 'LOGGING':new("Component Action Event")),
-    put({?MODULE, 'CONTAINEREVENT'}, 'LOGGING':new("Container Action Event")),
-    put({?MODULE, 'FOCUSEVENT'}, 'LOGGING':new("Focus Action Event")),
-    put({?MODULE, 'HIERARCHYEVENT'}, 'LOGGING':new("Hierarchy Action Event")),
-    put({?MODULE, 'INPUTEVENT'}, 'LOGGING':new("Input Action Event")),
-    put({?MODULE, 'INVOCATIONEVENT'}, 'LOGGING':new("Invocation Action Event")),
-    put({?MODULE, 'ITEMEVENT'}, 'LOGGING':new("Item Action Event")),
-    put({?MODULE, 'PAINTEVENT'}, 'LOGGING':new("Paint Action Event")),
-    put({?MODULE, 'TEXTEVENT'}, 'LOGGING':new("Text Action Event")),
-    put({?MODULE, 'WINDOWEVENT'}, 'LOGGING':new("Window Action Event")),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_contains, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_logging(), do: JR.static_get(__MODULE__, :logging, fn -> nil end)
+  def jstatic_set_logging(value), do: JR.static_put(__MODULE__, :logging, value)
+def jstatic_GRAPHICSPAINT(), do: JR.static_get(__MODULE__, :GRAPHICSPAINT, fn -> nil end)
+  def jstatic_set_GRAPHICSPAINT(value), do: JR.static_put(__MODULE__, :GRAPHICSPAINT, value)
+def jstatic_GRAPHICSCREATION(), do: JR.static_get(__MODULE__, :GRAPHICSCREATION, fn -> nil end)
+  def jstatic_set_GRAPHICSCREATION(value), do: JR.static_put(__MODULE__, :GRAPHICSCREATION, value)
+def jstatic_GRAPHICSDELETION(), do: JR.static_get(__MODULE__, :GRAPHICSDELETION, fn -> nil end)
+  def jstatic_set_GRAPHICSDELETION(value), do: JR.static_put(__MODULE__, :GRAPHICSDELETION, value)
+def jstatic_LOADINGERROR(), do: JR.static_get(__MODULE__, :LOADINGERROR, fn -> nil end)
+  def jstatic_set_LOADINGERROR(value), do: JR.static_put(__MODULE__, :LOADINGERROR, value)
+def jstatic_MENUEVENT(), do: JR.static_get(__MODULE__, :MENUEVENT, fn -> nil end)
+  def jstatic_set_MENUEVENT(value), do: JR.static_put(__MODULE__, :MENUEVENT, value)
+def jstatic_MOUSEEVENT(), do: JR.static_get(__MODULE__, :MOUSEEVENT, fn -> nil end)
+  def jstatic_set_MOUSEEVENT(value), do: JR.static_put(__MODULE__, :MOUSEEVENT, value)
+def jstatic_KEYEVENT(), do: JR.static_get(__MODULE__, :KEYEVENT, fn -> nil end)
+  def jstatic_set_KEYEVENT(value), do: JR.static_put(__MODULE__, :KEYEVENT, value)
+def jstatic_ACTIONEVENT(), do: JR.static_get(__MODULE__, :ACTIONEVENT, fn -> nil end)
+  def jstatic_set_ACTIONEVENT(value), do: JR.static_put(__MODULE__, :ACTIONEVENT, value)
+def jstatic_ADJUSTMENTEVENT(), do: JR.static_get(__MODULE__, :ADJUSTMENTEVENT, fn -> nil end)
+  def jstatic_set_ADJUSTMENTEVENT(value), do: JR.static_put(__MODULE__, :ADJUSTMENTEVENT, value)
+def jstatic_COMPONENTEVENT(), do: JR.static_get(__MODULE__, :COMPONENTEVENT, fn -> nil end)
+  def jstatic_set_COMPONENTEVENT(value), do: JR.static_put(__MODULE__, :COMPONENTEVENT, value)
+def jstatic_CONTAINEREVENT(), do: JR.static_get(__MODULE__, :CONTAINEREVENT, fn -> nil end)
+  def jstatic_set_CONTAINEREVENT(value), do: JR.static_put(__MODULE__, :CONTAINEREVENT, value)
+def jstatic_FOCUSEVENT(), do: JR.static_get(__MODULE__, :FOCUSEVENT, fn -> nil end)
+  def jstatic_set_FOCUSEVENT(value), do: JR.static_put(__MODULE__, :FOCUSEVENT, value)
+def jstatic_HIERARCHYEVENT(), do: JR.static_get(__MODULE__, :HIERARCHYEVENT, fn -> nil end)
+  def jstatic_set_HIERARCHYEVENT(value), do: JR.static_put(__MODULE__, :HIERARCHYEVENT, value)
+def jstatic_INPUTEVENT(), do: JR.static_get(__MODULE__, :INPUTEVENT, fn -> nil end)
+  def jstatic_set_INPUTEVENT(value), do: JR.static_put(__MODULE__, :INPUTEVENT, value)
+def jstatic_INVOCATIONEVENT(), do: JR.static_get(__MODULE__, :INVOCATIONEVENT, fn -> nil end)
+  def jstatic_set_INVOCATIONEVENT(value), do: JR.static_put(__MODULE__, :INVOCATIONEVENT, value)
+def jstatic_ITEMEVENT(), do: JR.static_get(__MODULE__, :ITEMEVENT, fn -> nil end)
+  def jstatic_set_ITEMEVENT(value), do: JR.static_put(__MODULE__, :ITEMEVENT, value)
+def jstatic_PAINTEVENT(), do: JR.static_get(__MODULE__, :PAINTEVENT, fn -> nil end)
+  def jstatic_set_PAINTEVENT(value), do: JR.static_put(__MODULE__, :PAINTEVENT, value)
+def jstatic_TEXTEVENT(), do: JR.static_get(__MODULE__, :TEXTEVENT, fn -> nil end)
+  def jstatic_set_TEXTEVENT(value), do: JR.static_put(__MODULE__, :TEXTEVENT, value)
+def jstatic_WINDOWEVENT(), do: JR.static_get(__MODULE__, :WINDOWEVENT, fn -> nil end)
+  def jstatic_set_WINDOWEVENT(value), do: JR.static_put(__MODULE__, :WINDOWEVENT, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :logging, fn -> jstatic_set_logging(BasicArrayListD.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :GRAPHICSPAINT, fn -> jstatic_set_GRAPHICSPAINT(LOGGING.jnew("Graphics Paint")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :GRAPHICSCREATION, fn -> jstatic_set_GRAPHICSCREATION(LOGGING.jnew("Graphics Creation")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :GRAPHICSDELETION, fn -> jstatic_set_GRAPHICSDELETION(LOGGING.jnew("Graphics Deletion")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :LOADINGERROR, fn -> jstatic_set_LOADINGERROR(LOGGING.jnew("Loading Error")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :MENUEVENT, fn -> jstatic_set_MENUEVENT(LOGGING.jnew("Menu Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :MOUSEEVENT, fn -> jstatic_set_MOUSEEVENT(LOGGING.jnew("Mouse Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :KEYEVENT, fn -> jstatic_set_KEYEVENT(LOGGING.jnew("Keyboard Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ACTIONEVENT, fn -> jstatic_set_ACTIONEVENT(LOGGING.jnew("Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ADJUSTMENTEVENT, fn -> jstatic_set_ADJUSTMENTEVENT(LOGGING.jnew("Adjustment Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :COMPONENTEVENT, fn -> jstatic_set_COMPONENTEVENT(LOGGING.jnew("Component Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CONTAINEREVENT, fn -> jstatic_set_CONTAINEREVENT(LOGGING.jnew("Container Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :FOCUSEVENT, fn -> jstatic_set_FOCUSEVENT(LOGGING.jnew("Focus Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :HIERARCHYEVENT, fn -> jstatic_set_HIERARCHYEVENT(LOGGING.jnew("Hierarchy Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :INPUTEVENT, fn -> jstatic_set_INPUTEVENT(LOGGING.jnew("Input Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :INVOCATIONEVENT, fn -> jstatic_set_INVOCATIONEVENT(LOGGING.jnew("Invocation Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ITEMEVENT, fn -> jstatic_set_ITEMEVENT(LOGGING.jnew("Item Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :PAINTEVENT, fn -> jstatic_set_PAINTEVENT(LOGGING.jnew("Paint Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :TEXTEVENT, fn -> jstatic_set_TEXTEVENT(LOGGING.jnew("Text Action Event")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :WINDOWEVENT, fn -> jstatic_set_WINDOWEVENT(LOGGING.jnew("Window Action Event")) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
 
-new(Value) when (is_list(Value) orelse Value =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Value),
-    This.
+  def jnew(p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_value)
+    this
+  end
 
-'$init'(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    init_fields(This),
-        put({This, name}, Value),
-        (get({get({get({'LOGGING', 'LOGGING'}), logging}), '$class'})):add(get({get({'LOGGING', 'LOGGING'}), logging}), Value).
+  def jinit(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_value)
+        JR.call(LOGGING.jstatic_logging(), :jm_add, [p_value])
+    end)
+  end
 
-contains(LogType) ->
-        (get({get({get({'LOGGING', 'LOGGING'}), logging}), '$class'})):contains(get({get({'LOGGING', 'LOGGING'}), logging}), (get({LogType, '$class'})):toString(LogType)).
 
-toString(This) ->
-        get({This, name}).
+  def jm_contains(p_logType) do
+    JR.class_init(__MODULE__)
+    JR.call(LOGGING.jstatic_logging(), :jm_contains, [JR.call(p_logType, :jm_toString, [])])
+  end
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+end
+
 

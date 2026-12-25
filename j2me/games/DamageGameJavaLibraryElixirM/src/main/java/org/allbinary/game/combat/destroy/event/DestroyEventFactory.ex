@@ -16,6 +16,7 @@
 defmodule DestroyEventFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AllBinaryEventObjectFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -50,7 +51,7 @@ defmodule DestroyEventFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :combatGameCanvas, p_combatGameCanvas)
+        JR.rput(this, :combatGameCanvas, p_combatGameCanvas)
     end)
   end
 

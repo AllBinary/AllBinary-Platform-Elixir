@@ -16,6 +16,7 @@
 defmodule CommandCurrentSelectionForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ScrollCurrentSelectionForm
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -25,6 +26,8 @@ defmodule CommandCurrentSelectionForm do
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
+def jstatic_BUTTON_GAP(), do: 3
+  def jstatic_set_BUTTON_GAP(value), do: JR.static_put(__MODULE__, :BUTTON_GAP, value)
 
   def jdefaults(this) do
     _ = this
@@ -37,10 +40,38 @@ defmodule CommandCurrentSelectionForm do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :selectedAnimationArray, JR.anew(16, nil))
-        JR.put(this, :unSelectedAnimationArray, JR.anew(16, nil))
+        JR.rput(this, :selectedAnimationArray, JR.anew(16, nil))
+        JR.rput(this, :unSelectedAnimationArray, JR.anew(16, nil))
     nil
   end
+
+
+  def jm_centeredLeft(this, p_width) when is_integer(p_width) do
+    _ = this
+    div((JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) - p_width)), 2)
+  end
+
+  def jm_centeredLeft(this, a1), do: JR.scall(ScrollCurrentSelectionForm, :jm_centeredLeft, [this, a1])
+
+
+  def jm_getXVerticalForm(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_buttonWidth = (JR.add(JR.call(p_item, :jm_getMinimumWidth, []), JR.get(this, :border)) - CommandCurrentSelectionForm.jstatic_BUTTON_GAP())
+        throw({:jreturn, JR.add(JR.add(JR.int32(__MODULE__.jm_centeredLeft(this, l_buttonWidth) - p_dx), JR.get(this, :halfBorder)), CommandCurrentSelectionForm.jstatic_BUTTON_GAP())})
+    end)
+  end
+
+  def jm_getXVerticalForm(this, a1, a2, a3, a4), do: JR.scall(ScrollCurrentSelectionForm, :jm_getXVerticalForm, [this, a1, a2, a3, a4])
+
+
+  def jm_getSelectedIndexForPointVerticalDx(this, p_index, p_item, p_dx, p_dy) when is_integer(p_index) and is_integer(p_dx) and is_integer(p_dy) do
+    _ = this
+    __MODULE__.jm_centeredLeft(this, JR.add(JR.call(p_item, :jm_getMinimumWidth, []), JR.get(this, :border)))
+  end
+
+  def jm_getSelectedIndexForPointVerticalDx(this, a1, a2, a3, a4), do: JR.scall(ScrollCurrentSelectionForm, :jm_getSelectedIndexForPointVerticalDx, [this, a1, a2, a3, a4])
 
 
   def jnew(p_title, p_items, p_border, p_moveForSmallScreen, p_backgroundBasicColor, p_foregroundBasicColor) when (is_binary(p_title) or is_nil(p_title)) and is_integer(p_border) and is_boolean(p_moveForSmallScreen) do
@@ -78,11 +109,11 @@ defmodule CommandCurrentSelectionForm do
       _ = f
         l_nullAnimation = JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0])
         JR.lset(f, :index, JR.alength(JR.get(this, :selectedAnimationArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.aset(JR.get(this, :selectedAnimationArray), JR.lget(f, :index), l_nullAnimation)
         end)
         JR.lset(f, :index, JR.alength(JR.get(this, :unSelectedAnimationArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.aset(JR.get(this, :unSelectedAnimationArray), JR.lget(f, :index), l_nullAnimation)
         end)
     end)
@@ -95,7 +126,7 @@ defmodule CommandCurrentSelectionForm do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(p_items))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             __MODULE__.jm_addAt(this, JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index)))
         end)
     end)
@@ -112,7 +143,7 @@ defmodule CommandCurrentSelectionForm do
         l_selectedButtonColor = JR.get(l_basicColorFactory, :TRANSPARENT_RED)
         l_width = JR.call(p_item, :jm_getMinimumWidth, [])
         l_height = JR.call(p_item, :jm_getMinimumHeight, [])
-        JR.lset(f, :adjustedBorder, 3)
+        JR.lset(f, :adjustedBorder, CommandCurrentSelectionForm.jstatic_BUTTON_GAP())
         l_offset = -(JR.add(JR.get(this, :halfBorder), JR.lget(f, :adjustedBorder)))
         l_rectWidth = (JR.add(l_width, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
         l_rectHeight = (JR.add(l_height, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
@@ -139,7 +170,7 @@ defmodule CommandCurrentSelectionForm do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(p_items))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(p_items, JR.lget(f, :index)), :jm_preMeasurement, [p_graphics])
             __MODULE__.jm_updateAt(this, JR.lget(f, :index), JR.aget(p_items, JR.lget(f, :index)))
         end)
@@ -157,7 +188,7 @@ defmodule CommandCurrentSelectionForm do
         l_selectedButtonColor = JR.get(l_basicColorFactory, :TRANSPARENT_RED)
         l_width = JR.call(p_item, :jm_getMinimumWidth, [])
         l_height = JR.call(p_item, :jm_getMinimumHeight, [])
-        JR.lset(f, :adjustedBorder, 3)
+        JR.lset(f, :adjustedBorder, CommandCurrentSelectionForm.jstatic_BUTTON_GAP())
         l_offset = -(JR.add(JR.get(this, :halfBorder), JR.lget(f, :adjustedBorder)))
         l_rectWidth = (JR.add(l_width, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))
         l_rectHeight = (JR.add(l_height, JR.get(this, :border)) - JR.lget(f, :adjustedBorder))

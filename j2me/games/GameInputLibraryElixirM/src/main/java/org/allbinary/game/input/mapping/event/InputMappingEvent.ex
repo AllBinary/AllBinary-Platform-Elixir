@@ -16,6 +16,7 @@
 defmodule InputMappingEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule InputMappingEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :inputToGameKeyMapping, InputToGameKeyMapping.jm_getNullInstance())
+        JR.rput(this, :inputToGameKeyMapping, InputToGameKeyMapping.jm_getNullInstance())
     nil
   end
 
@@ -58,7 +59,7 @@ defmodule InputMappingEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :inputToGameKeyMapping, p_inputToGameKeyMapping)
+        JR.rput(this, :inputToGameKeyMapping, p_inputToGameKeyMapping)
     end)
   end
 

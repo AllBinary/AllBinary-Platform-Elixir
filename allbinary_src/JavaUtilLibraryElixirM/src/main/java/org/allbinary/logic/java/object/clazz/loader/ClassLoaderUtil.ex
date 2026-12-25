@@ -1,44 +1,69 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.java.anyType.clazz.loader
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.anyType.clazz.loader
 
--module('ClassLoaderUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ClassLoaderUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getName, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-getName(AnyType) ->
-        try
-        ClassLoader = (get({get({AnyType, '$class'}), '$class'})):getClassLoader(get({AnyType, '$class'})),
-        case (ClassLoader =/= undefined) of
-            true ->
-            throw({'$return', lists:concat(["ClassLoader: ", atom_to_list(get({ClassLoader, '$class'}))])});
-            false -> ok
-        end,
-        erlang:error({'Exception', "Unable to get ClassLoader"})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getName(p_anyType) do
+    JR.method(fn ->
+      _ = nil
+        l_classLoader = JR.call(JR.class_name(p_anyType), :jm_getClassLoader, [])
+        if (l_classLoader != nil) do
+            throw({:jreturn, "ClassLoader: " <> JR.str(JR.class_name(l_classLoader))})
+        end
+        throw({:jexception, JR.exception("Exception", "Unable to get ClassLoader")})
+    end)
+  end
+end
+
 

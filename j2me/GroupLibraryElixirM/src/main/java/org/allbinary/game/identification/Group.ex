@@ -16,6 +16,7 @@
 defmodule GameGroup do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GroupInterface]
   def jstatic_method?(_, _), do: false
@@ -36,9 +37,9 @@ defmodule GameGroup do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
         
-        JR.put(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :string, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -71,14 +72,14 @@ defmodule GameGroup do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
         l_groupCommonFactory = GroupCommonFactory.jm_getInstance()
         l_stringBuffer = StringMaker.jnew()
         JR.call(l_stringBuffer, :jm_append, [JR.get(l_groupCommonFactory, :GROUP_NAME_LABEL)])
         JR.call(l_stringBuffer, :jm_append, [JR.get(this, :name)])
         JR.call(l_stringBuffer, :jm_append, [JR.get(l_groupCommonFactory, :ID_LABEL)])
         JR.call(l_stringBuffer, :jm_appendshort, [JR.get(this, :teamId)])
-        JR.put(this, :string, JR.call(l_stringBuffer, :jm_toString, []))
+        JR.rput(this, :string, JR.call(l_stringBuffer, :jm_toString, []))
     end)
   end
 

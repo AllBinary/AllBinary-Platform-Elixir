@@ -1,41 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package bundle.input.automation.robot
-% import org.allbinary.input.automation.robot.InputRobotInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package bundle.input.automation.robot
 
--module('InputAutomationRobotService').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements InputAutomationRobotServiceInterface
+defmodule InputAutomationRobotService do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, inputRobotInterfaceArray}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [InputAutomationRobotServiceInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputRobotInterfaceArray),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :inputRobotInterfaceArray, nil)
+    nil
+  end
 
-'$init'(This, InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
-    init_fields(This),
-        (get({This, '$class'})):setInputRobotInterfaceArray(This, InputRobotInterfaceArray).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getInputRobotInterfaceArray(This) ->
-        get({This, inputRobotInterfaceArray}).
 
-setInputRobotInterfaceArray(This, InputRobotInterfaceArray) when (is_tuple(InputRobotInterfaceArray) orelse InputRobotInterfaceArray =:= undefined) ->
-        put({This, inputRobotInterfaceArray}, InputRobotInterfaceArray).
+  def jnew(p_inputRobotInterfaceArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputRobotInterfaceArray)
+    this
+  end
+
+  def jinit(this, p_inputRobotInterfaceArray) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setInputRobotInterfaceArray, [p_inputRobotInterfaceArray])
+    end)
+  end
+
+
+  def jm_getInputRobotInterfaceArray(this) do
+    _ = this
+    JR.get(this, :inputRobotInterfaceArray)
+  end
+
+
+  def jm_setInputRobotInterfaceArray(this, p_inputRobotInterfaceArray) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :inputRobotInterfaceArray, p_inputRobotInterfaceArray)
+    end)
+  end
+end
+
 

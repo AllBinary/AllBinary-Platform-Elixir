@@ -16,6 +16,7 @@
 defmodule DestroyableSimpleBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: DestroyableBaseBehavior
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule DestroyableSimpleBehavior do
       _ = f
       DestroyableBaseBehavior.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownerLayer, p_ownerLayer)
+        JR.rput(this, :ownerLayer, p_ownerLayer)
     end)
   end
 

@@ -16,6 +16,7 @@
 defmodule AllBinaryLayerCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseCircularPool
   def jstatic_method?(_, _), do: false
 
@@ -56,15 +57,15 @@ defmodule AllBinaryLayerCircularPool do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(p_total))
-        JR.put(this, :OBJECT_ARRAY, JR.anew(p_total, nil))
-        (jloop_n65789 = fn jloop_n65789, l_localIndex ->
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(p_total))
+        JR.rput(this, :OBJECT_ARRAY, JR.anew(p_total, nil))
+        (jloop_n66975 = fn jloop_n66975, l_localIndex ->
           if (l_localIndex < p_total) do
             JR.aset(JR.get(this, :OBJECT_ARRAY), l_localIndex, JR.call(p_allbinaryLayerFactoryInterface, :jm_getInstance, []))
-            jloop_n65789.(jloop_n65789, JR.int32(l_localIndex + 1))
+            jloop_n66975.(jloop_n66975, JR.int32(l_localIndex + 1))
           end
         end
-        jloop_n65789.(jloop_n65789, 0))
+        jloop_n66975.(jloop_n66975, 0))
     end)
   end
 

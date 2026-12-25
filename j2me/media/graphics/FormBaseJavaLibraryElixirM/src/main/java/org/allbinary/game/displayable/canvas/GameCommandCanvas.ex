@@ -16,6 +16,7 @@
 defmodule GameCommandCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MyCanvas
   def jinterfaces(), do: [GameMenuListener, DisplayChangeEventListener, UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -28,7 +29,7 @@ defmodule GameCommandCanvas do
   def jparam_type(:jm_setMenuInputProcessor), do: BasicMenuInputProcessor
   def jparam_type(_), do: nil
 
-def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
+def jstatic_id(), do: 0
   def jstatic_set_id(value), do: JR.static_put(__MODULE__, :id, value)
 
   def jdefaults(this) do
@@ -59,23 +60,23 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :repaintProcessor, JR.call(ScreenRepaintProcessorFactory.jm_getInstance(), :jm_create, [this]))
-        JR.put(this, :gameInputStrings, GameInputStrings.jm_getInstance())
+        JR.rput(this, :repaintProcessor, JR.call(ScreenRepaintProcessorFactory.jm_getInstance(), :jm_create, [this]))
+        JR.rput(this, :gameInputStrings, GameInputStrings.jm_getInstance())
         
         
-        JR.put(this, :inputToGameKeyMapping, JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, []))
-        JR.put(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())
-        JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
-        JR.put(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
-        JR.put(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :inputToGameKeyMapping, JR.call(JR.call(PlatformInputMappingFactory.jm_getInstance(), :jm_getPersistentInputMappingInstance, []), :jm_getInputMapping, []))
+        JR.rput(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())
+        JR.rput(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        JR.rput(this, :downGameKeyEventHandler, DownGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
         
-        JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         
         
-        JR.put(this, :menuInputProcessor, NoMenuInputProcessor.jm_getInstance())
-        JR.put(this, :menuPaintable, NullPaintable.jm_getInstance())
-        JR.put(this, :menuForm, PaintableForm.jm_getNullPaintableForm())
+        JR.rput(this, :menuInputProcessor, NoMenuInputProcessor.jm_getInstance())
+        JR.rput(this, :menuPaintable, NullPaintable.jm_getInstance())
+        JR.rput(this, :menuForm, PaintableForm.jm_getNullPaintableForm())
         JR.put(this, :isSingleKeyRepeatableProcessing, JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_REPEAT_PRESS)]))
         JR.put(this, :fontHeight, 0)
     nil
@@ -94,9 +95,9 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = f
         MyCanvas.jinit(this, p_name, JR.get(CanvasStrings.jm_getInstance(), :EMPTY_CHILD_NAME_LIST))
         GameCommandCanvas.jinitfields(this)
-        JR.put(this, :repaintBehavior, RepaintBehavior.jm_getInstance())
-        JR.put(this, :foregroundBasicColor, p_foregroundBasicColor)
-        JR.put(this, :backgroundBasicColor, p_backgroundBasicColor)
+        JR.rput(this, :repaintBehavior, RepaintBehavior.jm_getInstance())
+        JR.rput(this, :foregroundBasicColor, p_foregroundBasicColor)
+        JR.rput(this, :backgroundBasicColor, p_backgroundBasicColor)
         JR.put(this, :foregroundColor, JR.call(JR.get(this, :foregroundBasicColor), :jm_intValue, []))
         JR.put(this, :backgroundColor, JR.call(JR.get(this, :backgroundBasicColor), :jm_intValue, []))
         JR.call(this, :jm_initCommands, [p_cmdListener])
@@ -105,9 +106,14 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
                 JR.call(this, :jm_initMenu, [])
                 JR.call(JR.get(this, :repaintProcessor), :jm_process, [])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 throw({:jexception, JR.exception("RuntimeException", "")})
+                        true -> throw({:jexception, jexception})
+                    end
             end
         end
     end)
@@ -121,17 +127,22 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = f
         try do
             l_font = JR.call(p_graphics, :jm_getFont, [])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :START)]), :jm_append, [JR.get(JR.get(this, :canvasStrings), :FD_WIDTH)]), :jm_appendint, [JR.int32(MyFontProcessor.jm_defaultCharWidth(l_font))]), :jm_append, [JR.get(JR.get(this, :canvasStrings), :FD_HEIGHT)]), :jm_appendint, [JR.int32(JR.call(l_font, :jm_getHeight, []))]), :jm_toString, []), this, JR.get(JR.get(this, :canvasStrings), :UPDATE_MEASUREMENT)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :START)]), :jm_append, [JR.get(JR.get(this, :canvasStrings), :FD_WIDTH)]), :jm_appendint, [MyFontProcessor.jm_defaultCharWidth(l_font)]), :jm_append, [JR.get(JR.get(this, :canvasStrings), :FD_HEIGHT)]), :jm_appendint, [JR.call(l_font, :jm_getHeight, [])]), :jm_toString, []), this, JR.get(JR.get(this, :canvasStrings), :UPDATE_MEASUREMENT)])
             JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
             l_rectangle = JR.call(this, :jm_createRectangle, [JR.call(JR.get(this, :menuForm), :jm_size, [])])
             JR.call(JR.get(this, :menuForm), :jm_init, [l_rectangle, JR.get(FormTypeFactory.jm_getInstance(), :VERTICAL_CENTER_FORM)])
             JR.call(this, :jm_update, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :canvasStrings), :ON_DISPLAY_CHANGE_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -150,7 +161,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = this
       _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :START)]), :jm_append, [JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.get(this, :canvasStrings), :ON_DISPLAY_CHANGE_EVENT)])
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -171,10 +182,10 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = this
       _ = nil
         l_form = JR.call(this, :jm_createForm, [])
-        JR.put(this, :menuForm, l_form)
+        JR.rput(this, :menuForm, l_form)
         if (l_form != ScrollSelectionFormNoneFactory.jm_getInstance()) do
             __MODULE__.jm_setMenuInputProcessor(this, ImmediateCommandFormInputProcessor.jnew(BasicArrayListD.jnew(), -1, this, l_form))
-            JR.put(this, :menuPaintable, FormPaintable.jnew(l_form))
+            JR.rput(this, :menuPaintable, FormPaintable.jnew(l_form))
         end
         JR.call(JR.get(this, :repaintBehavior), :jm_onChangeRepaint, [this])
     end)
@@ -197,9 +208,9 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
       _ = this
       _ = nil
         l_height = JR.int32(p_size * JR.get(this, :fontHeight))
-        l_startY = ((JR.divide((JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) * 2), 3)) - l_height)
+        l_startY = JR.int32((div(JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) * 2), 3)) - l_height)
         l_pointFactory = PointFactory.jm_getInstance()
-        l_rectangle = GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [30, l_startY]), (JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - 30), l_startY)
+        l_rectangle = GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [30, l_startY]), JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - 30), l_startY)
         throw({:jreturn, l_rectangle})
     end)
   end
@@ -330,9 +341,14 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT)])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["Key Event Error", this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -355,9 +371,14 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :NO_KEY)]), :jm_appendint, [p_keyCode]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT)])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, ["Key Event Error", this, JR.get(JR.get(this, :gameInputStrings), :REMOVE_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -380,7 +401,7 @@ def jstatic_id(), do: JR.static_get(__MODULE__, :id, fn -> 0 end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :menuInputProcessor, p_menuInputProcessor)
+        JR.rput(this, :menuInputProcessor, p_menuInputProcessor)
     end)
   end
 

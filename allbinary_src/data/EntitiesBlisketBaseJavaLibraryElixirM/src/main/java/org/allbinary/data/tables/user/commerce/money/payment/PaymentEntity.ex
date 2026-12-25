@@ -1,211 +1,304 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user.commerce.money.payment
-% import java.util.Calendar
-% import java.util.HashMap
-% import java.util.Random
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.UserDbInitInfo
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.commerce.money.payment.Payment
-% import org.allbinary.business.user.commerce.money.payment.PaymentData
-% import org.allbinary.business.user.commerce.money.payment.PaymentInterface
-% import org.allbinary.data.generator.PaymentIdGenerator
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.control.crypt.SuperCrypt
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.money.payment
 
--module('PaymentEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements PaymentEntityInterface
+defmodule PaymentEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [PaymentEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, tableName}, "payment"),
-    ok.
+  def jparam_type(:jm_getLastId), do: String
+  def jparam_type(:jm_get), do: String
+  def jparam_type(:jm_getDefault), do: String
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :tableName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'UserDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :tableName, "payment")
+    nil
+  end
 
-getLastId(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        'AbSqlBean':getLargestIntegerInColumnWhere(This, get({'PaymentData', 'ID'}), get({'UserData', 'USERNAME'}), UserName).
 
-setDefault(This, UserName, Index) when (is_list(UserName) orelse UserName =:= undefined) ->
-        try
-            UpdateKeyAndValue = (fun(Target_N66479) -> (get({Target_N66479, '$class'})):createHashMap(Target_N66479) end)('StdUtil':getInstance()),
-            WhereKeyAndValue = (fun(Target_N66530) -> (get({Target_N66530, '$class'})):createHashMap(Target_N66530) end)('StdUtil':getInstance()),
-            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, get({'UserData', 'USERNAME'}), UserName),
-            PaymentInterface = (get({This, '$class'})):getDefault(This, UserName),
-            case (PaymentInterface =/= undefined) of
-                true ->
-                (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'EntryData':getInstance(), 'DEFAULT'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, get({'PaymentData', 'ID'}), (get({PaymentInterface, '$class'})):getId(PaymentInterface)),
-                'AbSqlBean':updateWhere(This, WhereKeyAndValue, UpdateKeyAndValue);
-                false -> ok
-            end,
-            (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'EntryData':getInstance(), 'DEFAULT'}), get({'EntryData':getInstance(), 'DEFAULT'})),
-            (get({WhereKeyAndValue, '$class'})):put(WhereKeyAndValue, get({'PaymentData', 'ID'}), (get({Index, '$class'})):toString(Index)),
-            'AbSqlBean':updateWhere(This, WhereKeyAndValue, UpdateKeyAndValue),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "setDefault");
-                false -> ok
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, UserDbInitInfo.jnew())
+        PaymentEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_getLastId(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_getLargestIntegerInColumnWhere, [this, PaymentData.jstatic_ID(), UserData.jstatic_USERNAME(), p_userName])
+  end
+
+  def jm_getLastId(this, a1), do: JR.scall(AbSqlBean, :jm_getLastId, [this, a1])
+
+
+  def jm_setDefault(this, p_userName, p_index) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_updateKeyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            l_whereKeyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_whereKeyAndValue, :jm_put, [UserData.jstatic_USERNAME(), p_userName])
+            l_paymentInterface = JR.call(this, :jm_getDefault, [p_userName])
+            if (l_paymentInterface != nil) do
+                JR.call(l_updateKeyAndValue, :jm_put, [JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+                JR.call(l_whereKeyAndValue, :jm_put, [PaymentData.jstatic_ID(), JR.call(l_paymentInterface, :jm_getId, [])])
+                JR.scall(AbSqlBean, :jm_updateWhere, [this, l_whereKeyAndValue, l_updateKeyAndValue])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "setDefault", E);
-                false -> ok
+            JR.call(l_updateKeyAndValue, :jm_put, [JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.get(EntryData.jm_getInstance(), :DEFAULT)])
+            JR.call(l_whereKeyAndValue, :jm_put, [PaymentData.jstatic_ID(), JR.call(p_index, :jm_toString, [])])
+            JR.scall(AbSqlBean, :jm_updateWhere, [this, l_whereKeyAndValue, l_updateKeyAndValue])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "setDefault"])
             end
-        end.
-
-get(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        try
-            PaymentVector = 'BasicArrayListD':new(),
-            KeyAndValue = (fun(Target_N67631) -> (get({Target_N67631, '$class'})):createHashMap(Target_N67631) end)('StdUtil':getInstance()),
-            (get({KeyAndValue, '$class'})):put(KeyAndValue, get({'UserData', 'USERNAME'}), UserName),
-            PaymentList = 'AbSqlBean':getRows(This, KeyAndValue),
-            Size = (get({PaymentList, '$class'})):size(PaymentList),
-            lists:foreach(fun(Index) ->
-                PaymentHashMap = (get({PaymentList, '$class'})):get(PaymentList, Index),
-                Payment = 'Payment':new(PaymentHashMap),
-                case (Payment =/= undefined) of
-                    true ->
-                    (get({PaymentVector, '$class'})):add(PaymentVector, Payment);
-                    false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "setDefault", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, Size - 1)),
-            PaymentVector
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, get({get({This, commonStrings}), 'GET'}), E);
-                false -> ok
-            end,
-            undefined
-        end.
-
-getDefault(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        try
-        try
-            put({local, paymentHashMap}, (fun(Target_N68432) -> (get({Target_N68432, '$class'})):createHashMap(Target_N68432) end)('StdUtil':getInstance())),
-            UpdateKeyAndValue = (fun(Target_N68483) -> (get({Target_N68483, '$class'})):createHashMap(Target_N68483) end)('StdUtil':getInstance()),
-            (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'EntryData':getInstance(), 'DEFAULT'}), get({'EntryData':getInstance(), 'DEFAULT'})),
-            (get({UpdateKeyAndValue, '$class'})):put(UpdateKeyAndValue, get({'UserData', 'USERNAME'}), UserName),
-            put({local, paymentHashMap}, 'AbSqlBean':getRow(This, UpdateKeyAndValue)),
-            case (get({local, paymentHashMap}) =/= undefined) of
-                true ->
-                Payment = 'Payment':new(get({local, paymentHashMap})),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "getDefault");
-                    false -> ok
-                end,
-                throw({'$return', Payment});
-                false ->
-                throw({'$return', undefined})
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "getDefault", E);
-                false -> ok
-            end,
-            undefined
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-remove(This, UserName, Index) when (is_list(UserName) orelse UserName =:= undefined) ->
-        try
-            WhereHashMap = (fun(Target_N69365) -> (get({Target_N69365, '$class'})):createHashMap(Target_N69365) end)('StdUtil':getInstance()),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'UserData', 'USERNAME'}), UserName),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'PaymentData', 'ID'}), (get({Index, '$class'})):toString(Index)),
-            'AbSqlBean':deleteWhere(This, WhereHashMap),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "remove");
-                false -> ok
+  def jm_setDefault(this, a1, a2), do: JR.scall(AbSqlBean, :jm_setDefault, [this, a1, a2])
+
+
+  def jm_get(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_paymentVector = BasicArrayListD.jnew()
+            l_keyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keyAndValue, :jm_put, [UserData.jstatic_USERNAME(), p_userName])
+            l_paymentList = JR.scall(AbSqlBean, :jm_getRows, [this, l_keyAndValue])
+            l_size = JR.call(l_paymentList, :jm_size, [])
+            (jloop_n77126 = fn jloop_n77126, l_index ->
+              if (l_index < l_size) do
+                l_paymentHashMap = JR.call(l_paymentList, :jm_get, [l_index])
+                l_payment = Payment.jnew(l_paymentHashMap)
+                if (l_payment != nil) do
+                    JR.call(l_paymentVector, :jm_add, [l_payment])
+                end
+                jloop_n77126.(jloop_n77126, JR.int32(l_index + 1))
+              end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "remove", E);
-                false -> ok
+            jloop_n77126.(jloop_n77126, 0))
+            throw({:jreturn, l_paymentVector})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
             end
-        end.
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-add(This, UserName, PaymentInterface) when (is_list(UserName) orelse UserName =:= undefined) ->
-        try
-            Vector = 'BasicArrayListD':new(),
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N70168) -> (get({Target_N70168, '$class'})):getNext(Target_N70168) end)('PaymentIdGenerator':new())),
-            (get({Vector, '$class'})):add(Vector, UserName),
-            (get({Vector, '$class'})):add(Vector, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            (get({Vector, '$class'})):add(Vector, (get({PaymentInterface, '$class'})):getName(PaymentInterface)),
-            (get({Vector, '$class'})):add(Vector, (get({PaymentInterface, '$class'})):getType(PaymentInterface)),
-            (get({Vector, '$class'})):add(Vector, (get({PaymentInterface, '$class'})):getExpiration(PaymentInterface)),
-            Random = (fun(Target_N70401) -> (get({Target_N70401, '$class'})):nextInt(Target_N70401, get({'SuperCrypt', 'KEYMAX'})) end)('Random':new()),
-            (get({Vector, '$class'})):add(Vector, (fun(Target_N70472) -> (get({Target_N70472, '$class'})):encrypt(Target_N70472, (get({PaymentInterface, '$class'})):getNumber(PaymentInterface)) end)('SuperCrypt':new(Random))),
-            (get({Vector, '$class'})):add(Vector, (get({Random, '$class'})):toString(Random)),
-            Calendar = 'Calendar':getInstance(),
-            Time = allbinary_java:to_string((fun(Target_N70646) -> (get({Target_N70646, '$class'})):toString(Target_N70646) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-            (get({Vector, '$class'})):add(Vector, Time),
-            'AbSqlBean':insert(This, Vector),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'SUCCESS'}), This, "add");
-                false -> ok
+  def jm_get(this, a1), do: JR.scall(AbSqlBean, :jm_get, [this, a1])
+
+
+  def jm_getDefault(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :paymentHashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+            l_updateKeyAndValue = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_updateKeyAndValue, :jm_put, [JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.get(EntryData.jm_getInstance(), :DEFAULT)])
+            JR.call(l_updateKeyAndValue, :jm_put, [UserData.jstatic_USERNAME(), p_userName])
+            JR.lset(f, :paymentHashMap, JR.scall(AbSqlBean, :jm_getRow, [this, l_updateKeyAndValue]))
+            if (JR.lget(f, :paymentHashMap) != nil) do
+                l_payment = Payment.jnew(JR.lget(f, :paymentHashMap))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "getDefault"])
+                end
+                throw({:jreturn, l_payment})
+            else
+                throw({:jreturn, nil})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "add", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "getDefault", JR.lget(f, :e)])
             end
-        end.
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-createTableStatement(This) ->
-        EntryData = 'EntryData':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (fun(Target_N71401) -> (get({Target_N71401, '$class'})):append(Target_N71401, get({get({This, sqlStrings}), 'END'})) end)((fun(Target_N71408) -> (get({Target_N71408, '$class'})):append(Target_N71408, get({'PaymentData', 'ID'})) end)((fun(Target_N71415) -> (get({Target_N71415, '$class'})):append(Target_N71415, get({get({This, sqlStrings}), 'PRIMARY_KEY'})) end)((fun(Target_N71422) -> (get({Target_N71422, '$class'})):append(Target_N71422, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N71429) -> (get({Target_N71429, '$class'})):append(Target_N71429, get({EntryData, 'TIMECREATED'})) end)((fun(Target_N71436) -> (get({Target_N71436, '$class'})):append(Target_N71436, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})) end)((fun(Target_N71443) -> (get({Target_N71443, '$class'})):append(Target_N71443, get({EntryData, 'ENCRYPTION'})) end)((fun(Target_N71450) -> (get({Target_N71450, '$class'})):append(Target_N71450, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71457) -> (get({Target_N71457, '$class'})):append(Target_N71457, get({'PaymentData', 'NUMBER'})) end)((fun(Target_N71464) -> (get({Target_N71464, '$class'})):append(Target_N71464, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71471) -> (get({Target_N71471, '$class'})):append(Target_N71471, get({'PaymentData', 'EXPIRATION'})) end)((fun(Target_N71478) -> (get({Target_N71478, '$class'})):append(Target_N71478, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71485) -> (get({Target_N71485, '$class'})):append(Target_N71485, get({'PaymentData', 'TYPE'})) end)((fun(Target_N71492) -> (get({Target_N71492, '$class'})):append(Target_N71492, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71499) -> (get({Target_N71499, '$class'})):append(Target_N71499, get({'PaymentData', 'NAME'})) end)((fun(Target_N71506) -> (get({Target_N71506, '$class'})):append(Target_N71506, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71513) -> (get({Target_N71513, '$class'})):append(Target_N71513, get({EntryData, 'DEFAULT'})) end)((fun(Target_N71520) -> (get({Target_N71520, '$class'})):append(Target_N71520, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})) end)((fun(Target_N71527) -> (get({Target_N71527, '$class'})):append(Target_N71527, get({'UserData', 'USERNAME'})) end)((fun(Target_N71534) -> (get({Target_N71534, '$class'})):append(Target_N71534, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL'})) end)((fun(Target_N71541) -> (get({Target_N71541, '$class'})):append(Target_N71541, get({'PaymentData', 'ID'})) end)((fun(Target_N71548) -> (get({Target_N71548, '$class'})):append(Target_N71548, get({get({This, sqlStrings}), 'START'})) end)((fun(Target_N71555) -> (get({Target_N71555, '$class'})):append(Target_N71555, get({This, tableName})) end)((get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CREATE_TABLE'}))))))))))))))))))))))))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_getDefault(this, a1), do: JR.scall(AbSqlBean, :jm_getDefault, [this, a1])
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
-drop(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_remove(this, p_userName, p_index) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_whereHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_whereHashMap, :jm_put, [UserData.jstatic_USERNAME(), p_userName])
+            JR.call(l_whereHashMap, :jm_put, [PaymentData.jstatic_ID(), JR.call(p_index, :jm_toString, [])])
+            JR.scall(AbSqlBean, :jm_deleteWhere, [this, l_whereHashMap])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "remove"])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "remove", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-insert(This, Values) ->
-        'AbSqlBean':insert(This, Values).
+  def jm_remove(this, a1, a2), do: JR.scall(AbSqlBean, :jm_remove, [this, a1, a2])
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+
+  def jm_add(this, p_userName, p_paymentInterface) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_vector = BasicArrayListD.jnew()
+            JR.call(l_vector, :jm_add, [JR.call(PaymentIdGenerator.jnew(), :jm_getNext, [])])
+            JR.call(l_vector, :jm_add, [p_userName])
+            JR.call(l_vector, :jm_add, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+            JR.call(l_vector, :jm_add, [JR.call(p_paymentInterface, :jm_getName, [])])
+            JR.call(l_vector, :jm_add, [JR.call(p_paymentInterface, :jm_getType, [])])
+            JR.call(l_vector, :jm_add, [JR.call(p_paymentInterface, :jm_getExpiration, [])])
+            l_random = JR.call(J.Random.jnew(), :jm_nextInt, [SuperCrypt.jstatic_KEYMAX()])
+            JR.call(l_vector, :jm_add, [JR.call(SuperCrypt.jnew(l_random), :jm_encrypt, [JR.call(p_paymentInterface, :jm_getNumber, [])])])
+            JR.call(l_vector, :jm_add, [JR.call(l_random, :jm_toString, [])])
+            l_calendar = J.Calendar.jm_getInstance()
+            l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+            JR.call(l_vector, :jm_add, [l_time])
+            JR.scall(AbSqlBean, :jm_insert, [this, l_vector])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :SUCCESS), this, "add"])
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "add", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_add(this, a1, a2), do: JR.scall(AbSqlBean, :jm_add, [this, a1, a2])
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_entryData = EntryData.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CREATE_TABLE)]), :jm_append, [JR.get(this, :tableName)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :START)]), :jm_append, [PaymentData.jstatic_ID()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL)]), :jm_append, [UserData.jstatic_USERNAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(l_entryData, :DEFAULT)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [PaymentData.jstatic_NAME()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [PaymentData.jstatic_TYPE()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [PaymentData.jstatic_EXPIRATION()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [PaymentData.jstatic_NUMBER()]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)]), :jm_append, [JR.get(l_entryData, :ENCRYPTION)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(l_entryData, :TIMECREATED)]), :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :PRIMARY_KEY)]), :jm_append, [PaymentData.jstatic_ID()]), :jm_append, [JR.get(JR.get(this, :sqlStrings), :END)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_drop(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+    end)
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+end
+
 

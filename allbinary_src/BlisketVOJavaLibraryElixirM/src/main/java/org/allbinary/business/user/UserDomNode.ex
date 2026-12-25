@@ -1,59 +1,86 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user
-% import java.util.HashMap
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.string.StringUtil
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user
 
--module('UserDomNode').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule UserDomNode do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, dataMappingInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(DataMappingInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DataMappingInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :dataMappingInterface, nil)
+    nil
+  end
 
-'$init'(This, DataMappingInterface) ->
-    init_fields(This),
-        put({This, dataMappingInterface}, DataMappingInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        HashMap = (get({get({This, dataMappingInterface}), '$class'})):toHashMap(get({This, dataMappingInterface})),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}), EMPTY_STRING),
-        (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'ENCRYPTION'}), EMPTY_STRING),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserData', 'PASSWORD'}), EMPTY_STRING),
-        'ModDomHelper':createNameValueNodes(Document, get({'UserData', 'NAME'}), HashMap).
 
-% throws Exception
-toXmlDoc(This) ->
-        undefined.
+  def jnew(p_dataMappingInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_dataMappingInterface)
+    this
+  end
 
-% throws Exception
-view(This) ->
-        undefined.
+  def jinit(this, p_dataMappingInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :dataMappingInterface, p_dataMappingInterface)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+        l_hashMap = JR.call(JR.get(this, :dataMappingInterface), :jm_toHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_EMPTY_STRING])
+        JR.call(l_hashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :ENCRYPTION), l_EMPTY_STRING])
+        JR.call(l_hashMap, :jm_put, [UserData.jstatic_PASSWORD(), l_EMPTY_STRING])
+        throw({:jreturn, ModDomHelper.jm_createNameValueNodes(p_document, UserData.jstatic_NAME(), l_hashMap)})
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_view(this) do
+    _ = this
+    nil
+  end
+end
+
 

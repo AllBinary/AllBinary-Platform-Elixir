@@ -16,6 +16,7 @@
 defmodule GameFeatureEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule GameFeatureEvent do
       _ = f
         AllBinaryEventObject.jinit(this, p_anyType)
         GameFeatureEvent.jinitfields(this)
-        JR.put(this, :whatChanged, p_whatChanged)
+        JR.rput(this, :whatChanged, p_whatChanged)
     end)
   end
 

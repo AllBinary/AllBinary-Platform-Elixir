@@ -16,6 +16,7 @@
 defmodule PathGenerator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathGeneratorInterface]
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -23,8 +24,18 @@ defmodule PathGenerator do
 
   def jparam_type(_), do: nil
 
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGenerator.jnew() end)
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(PathGenerator.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -40,11 +51,8 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, PathGenerator.jstatic_SINGLETON()})
-    end)
+    JR.class_init(__MODULE__)
+    PathGenerator.jstatic_SINGLETON()
   end
 
 
@@ -68,10 +76,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
   def jm_init(this, p_geographicMapInterface, p_totalPaths) when is_integer(p_totalPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :totalPaths, p_totalPaths)
+      _ = nil
         nil
     end)
   end
@@ -80,13 +85,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
   def jm_getInstanceNoCache(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths) when is_integer(p_totalPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :totalPaths, p_totalPaths)
-        JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(this, :jm_create, [JR.lget(f, :geographicMapInterface), JR.lget(f, :pathFindingInfo), JR.lget(f, :totalPaths)]))
-        throw({:jreturn, JR.lget(f, :geographicMapCellPositionBasicArrayList)})
+      _ = nil
+        l_geographicMapCellPositionBasicArrayList = __MODULE__.jm_create(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths)
+        throw({:jreturn, l_geographicMapCellPositionBasicArrayList})
     end)
   end
 
@@ -94,12 +95,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
   def jm_createList(this, p_geographicMapInterface, p_geographicMapCellHistory, p_pathFindingInfo, p_totalPaths) when is_integer(p_totalPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :totalPaths, p_totalPaths)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -108,16 +104,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
   def jm_create(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths) when is_integer(p_totalPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :totalPaths, p_totalPaths)
-        JR.lset(f, :startPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getStartPathFindingNodeList, []))
-        JR.lset(f, :endPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getEndPathFindingNodeList, []))
-        JR.lset(f, :geographicPathFinderInterface, JR.call(JR.lget(f, :pathFindingInfo), :jm_getPathFinder, []))
-        JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(JR.lget(f, :geographicPathFinderInterface), :jm_searchTotalPath, [JR.lget(f, :startPathFindingNodeList), JR.lget(f, :endPathFindingNodeList), JR.lget(f, :totalPaths)]))
-        throw({:jreturn, JR.lget(f, :geographicMapCellPositionBasicArrayList)})
+      _ = nil
+        l_startPathFindingNodeList = JR.call(p_pathFindingInfo, :jm_getStartPathFindingNodeList, [])
+        l_endPathFindingNodeList = JR.call(p_pathFindingInfo, :jm_getEndPathFindingNodeList, [])
+        l_geographicPathFinderInterface = JR.call(p_pathFindingInfo, :jm_getPathFinder, [])
+        l_geographicMapCellPositionBasicArrayList = JR.call(l_geographicPathFinderInterface, :jm_searchTotalPath, [l_startPathFindingNodeList, l_endPathFindingNodeList, p_totalPaths])
+        throw({:jreturn, l_geographicMapCellPositionBasicArrayList})
     end)
   end
 
@@ -125,17 +117,12 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
   def jm_createN(this, p_geographicMapInterface, p_pathFindingInfo, p_totalPaths, p_multipassState) when is_integer(p_totalPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :totalPaths, p_totalPaths)
-      JR.lset(f, :multipassState, p_multipassState)
-        JR.lset(f, :startPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getStartPathFindingNodeList, []))
-        JR.lset(f, :endPathFindingNodeList, JR.call(JR.lget(f, :pathFindingInfo), :jm_getEndPathFindingNodeList, []))
-        JR.lset(f, :geographicPathFinderInterface, JR.call(JR.lget(f, :pathFindingInfo), :jm_getPathFinder, []))
-        JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(JR.lget(f, :geographicPathFinderInterface), :jm_searchTotalPathN, [JR.lget(f, :startPathFindingNodeList), JR.lget(f, :endPathFindingNodeList), JR.lget(f, :totalPaths), JR.lget(f, :multipassState)]))
-        throw({:jreturn, JR.lget(f, :geographicMapCellPositionBasicArrayList)})
+      _ = nil
+        l_startPathFindingNodeList = JR.call(p_pathFindingInfo, :jm_getStartPathFindingNodeList, [])
+        l_endPathFindingNodeList = JR.call(p_pathFindingInfo, :jm_getEndPathFindingNodeList, [])
+        l_geographicPathFinderInterface = JR.call(p_pathFindingInfo, :jm_getPathFinder, [])
+        l_geographicMapCellPositionBasicArrayList = JR.call(l_geographicPathFinderInterface, :jm_searchTotalPathN, [l_startPathFindingNodeList, l_endPathFindingNodeList, p_totalPaths, p_multipassState])
+        throw({:jreturn, l_geographicMapCellPositionBasicArrayList})
     end)
   end
 
@@ -143,10 +130,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> PathGen
   def jm_isValid(this, p_pathList, p_geographicMapCellHistory) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathList, p_pathList)
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

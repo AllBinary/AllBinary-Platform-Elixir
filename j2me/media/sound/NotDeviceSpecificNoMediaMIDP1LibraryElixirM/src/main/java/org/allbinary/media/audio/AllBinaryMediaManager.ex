@@ -17,6 +17,7 @@
 defmodule AllBinaryMediaManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_isMuted, 0), do: true
   def jstatic_method?(:jm_setMuted, 1), do: true
@@ -32,7 +33,7 @@ defmodule AllBinaryMediaManager do
 
   def jparam_type(_), do: nil
 
-def jstatic_THIS(), do: JR.static_get(__MODULE__, :THIS, fn -> "AllBinaryMediaManagerNoMediaMIDP1" end)
+def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
   def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
 
   def jdefaults(this) do

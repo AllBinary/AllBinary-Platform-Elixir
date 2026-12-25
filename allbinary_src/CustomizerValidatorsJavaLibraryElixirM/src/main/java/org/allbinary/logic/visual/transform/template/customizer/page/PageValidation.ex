@@ -1,126 +1,196 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.template.customizer.page
-% import java.util.HashMap
-% import org.allbinary.business.page.PageData
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.Validation
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleData
-% import org.allbinary.logic.visual.transform.template.customizer.widgets.title.TitleValidation
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.page
 
--module('PageValidation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule PageValidation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Validation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Validation
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, title}, undefined),
-    ok.
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :title, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'Validation':'$init'(This),
-    init_fields(This),
-        put({This, title}, 'TitleValidation':new()).
-
-new(Document) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Document),
-    This.
-
-'$init'(This, Document) ->
-    'Validation':'$init'(This),
-    init_fields(This),
-        Node = 'DomSearchHelper':getNode(get({'TitleData':getInstance(), 'NAME'}), (get({Document, '$class'})):getElementsByTagName(Document, get({'PageData':getInstance(), 'NAME'}))),
-        put({This, title}, 'TitleValidation':new(Node))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
 
-getFormData(This, HashMap) ->
-        put({This, title}, 'TitleValidation':new(HashMap)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-isValid(This) ->
-        try
-            put({local, valid}, true),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "PageValidation", This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            case (not (fun(Target_N66796) -> (get({Target_N66796, '$class'})):booleanValue(Target_N66796) end)((get({get({This, title}), '$class'})):isValid(get({This, title})))) of
-                true ->
-                put({local, valid}, false);
-                false -> ok
-            end,
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["PageValidation: ", get({local, valid})]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                false -> ok
-            end,
-            get({local, valid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :title, TitleValidation.jnew())
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case (not (fun(Target_N67488) -> (get({Target_N67488, '$class'})):booleanValue(Target_N67488) end)((get({get({This, title}), '$class'})):isValid(get({This, title})))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, title}), '$class'})):validationInfo(get({This, title})));
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jnew(p_document) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_document)
+    this
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jinit(this, p_document) do
+    cond do
+      JR.instance_of(p_document, Document) -> jctor_N70780(this, p_document)
+      true -> jctor_N70989(this, p_document)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N70780, [Document]}, {:jctor_N70989, [J.HashMap]}]
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'PageData':getInstance(), 'NAME'})),
-        (get({Node, '$class'})):appendChild(Node, (get({get({This, title}), '$class'})):toXmlNode(get({This, title}), Document)),
-        Node.
+
+  def jctor_N70780(this, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        l_node = DomSearchHelper.jm_getNode(JR.get(TitleData.jm_getInstance(), :NAME), JR.call(p_document, :jm_getElementsByTagName, [JR.get(PageData.jm_getInstance(), :NAME)]))
+        JR.rput(this, :title, TitleValidation.jnew(l_node))
+    end)
+  end
+
+  def jctor_N70989(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_getFormData, [p_hashMap])
+    end)
+  end
+
+
+
+  def jm_getFormData(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :title, TitleValidation.jnew(p_hashMap))
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.lset(f, :valid, true)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["PageValidation", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            if !JR.call(JR.call(JR.get(this, :title), :jm_isValid, []), :jm_booleanValue, []) do
+                JR.lset(f, :valid, false)
+            end
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["PageValidation: " <> JR.str(JR.lget(f, :valid)), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+            end
+            throw({:jreturn, JR.lget(f, :valid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if !JR.call(JR.call(JR.get(this, :title), :jm_isValid, []), :jm_booleanValue, []) do
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :title), :jm_validationInfo, [])])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [JR.get(PageData.jm_getInstance(), :NAME)])
+        JR.call(l_node, :jm_appendChild, [JR.call(JR.get(this, :title), :jm_toXmlNode, [p_document])])
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

@@ -1,42 +1,68 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.filter
-% import java.io.FileFilter
-% import org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.filter
 
--module('BasicFileFilterUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicFileFilterUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-getInstance(Extension) when (is_list(Extension) orelse Extension =:= undefined) ->
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, Extension),
-        IncludeFileExtensionsBooleanFileVisitor = 'IncludeFileExtensionsBooleanFileVisitor':new(Vector),
-        'VisitorFileFilter':new(IncludeFileExtensionsBooleanFileVisitor).
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(p_extension) when (is_binary(p_extension) or is_nil(p_extension)) do
+    JR.method(fn ->
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_add, [p_extension])
+        l_includeFileExtensionsBooleanFileVisitor = IncludeFileExtensionsBooleanFileVisitor.jnew(l_vector)
+        throw({:jreturn, VisitorFileFilter.jnew(l_includeFileExtensionsBooleanFileVisitor)})
+    end)
+  end
+end
+
 

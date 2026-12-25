@@ -1,94 +1,128 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.installer
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.file.upload.FileUploadData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.AbIOSystem
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.directory.Directory
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
--module('DeleteCloud').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DeleteCloud do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-delete(This, PrePath, Current, Total) when (is_list(PrePath) orelse PrePath =:= undefined), is_integer(Current), is_integer(Total) ->
-        try
-            case (fun(Target_N66000) -> (get({Target_N66000, '$class'})):isType(Target_N66000, "com.vobject.appengine.java.io") end)('AbIOSystem':getInstance()) of
-                true ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'DeleteCloud', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'DeleteCloud', 'URLGLOBALS'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, PrePath),
-                Path = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-                File = 'AbFile':createAbFileFromAbPath(Path),
-                FileBasicArrayList = (fun(Target_N66324) -> (get({Target_N66324, '$class'})):search(Target_N66324, File, true) end)('Directory':getInstance()),
-                Size = (get({FileBasicArrayList, '$class'})):size(FileBasicArrayList),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Searched: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({Path, '$class'})):toFileSystemString(Path)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " BasicArrayList: "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, Size),
-                Portion = ((Size div Total) + 1),
-                Start = (Portion * Current),
-                put({local, 'end'}, (Start + Portion)),
-                case (get({local, 'end'}) > Size) of
-                    true ->
-                    put({local, 'end'}, Size);
-                    false -> ok
-                end,
-                (get({StringBuffer, '$class'})):append(StringBuffer, " Section: "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, Start),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " - "),
-                (get({StringBuffer, '$class'})):appendint(StringBuffer, get({local, 'end'})),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "initialize()"),
-                put({local, nextFile}, undefined),
-                lists:foreach(fun(Index) ->
-                    put({local, nextFile}, (get({FileBasicArrayList, '$class'})):get(FileBasicArrayList, Index)),
-                    try
-                        case ((fun(Target_N67054) -> (get({Target_N67054, '$class'})):indexOf(Target_N67054, get({'FileUploadData':getInstance(), 'FILE'})) end)((get({get({local, nextFile}), '$class'})):getPath(get({local, nextFile}))) < 0) of
-                            true ->
-                            (get({get({local, nextFile}), '$class'})):delete(get({local, nextFile}));
-                            false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_delete(this, p_prePath, p_current, p_total) when (is_binary(p_prePath) or is_nil(p_prePath)) and is_integer(p_current) and is_integer(p_total) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(AbIOSystem.jm_getInstance(), :jm_isType, ["com.vobject.appengine.java.io"]) do
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+                JR.call(l_stringBuffer, :jm_append, [p_prePath])
+                l_path = AbPath.jnew(JR.call(l_stringBuffer, :jm_toString, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+                l_file = AbFile.jm_createAbFileFromAbPath(l_path)
+                l_fileBasicArrayList = JR.call(Directory.jm_getInstance(), :jm_search, [l_file, true])
+                l_size = JR.call(l_fileBasicArrayList, :jm_size, [])
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, ["Searched: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_path, :jm_toFileSystemString, [])])
+                JR.call(l_stringBuffer, :jm_append, [" BasicArrayList: "])
+                JR.call(l_stringBuffer, :jm_appendint, [l_size])
+                l_portion = JR.int32(JR.idiv(l_size, p_total) + 1)
+                l_start = JR.int32(l_portion * p_current)
+                JR.lset(f, :end, JR.int32(l_start + l_portion))
+                if (JR.lget(f, :end) > l_size) do
+                    JR.lset(f, :end, l_size)
+                end
+                JR.call(l_stringBuffer, :jm_append, [" Section: "])
+                JR.call(l_stringBuffer, :jm_appendint, [l_start])
+                JR.call(l_stringBuffer, :jm_append, [" - "])
+                JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :end)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "initialize()"])
+                JR.lset(f, :nextFile, nil)
+                (jloop_n70316 = fn jloop_n70316, l_index ->
+                  if (l_index < JR.lget(f, :end)) do
+                    JR.lset(f, :nextFile, JR.call(l_fileBasicArrayList, :jm_get, [l_index]))
+                    try do
+                        if (JR.call(JR.call(JR.lget(f, :nextFile), :jm_getPath, []), :jm_indexOf, [JR.get(FileUploadData.jm_getInstance(), :FILE)]) < 0) do
+                            JR.call(JR.lget(f, :nextFile), :jm_delete, [])
                         end
-                    catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                        ok
+                    catch
+                        jkind, jreason ->
+                            jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                            cond do
+                                JR.exception_is(jexception, "Exception", J.Exception) ->
+                                    JR.lset(f, :e, jexception)
+                        nil
+                                true -> throw({:jexception, jexception})
+                            end
                     end
-                end, lists:seq(Start, get({local, 'end'}) - 1)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Deleted Files From Cloud", This, "initialize()");
-                false -> ok
-            end,
-            true
-        catch _:E_N67294 when E_N67294 =/= '$break', E_N67294 =/= '$continue', (not is_tuple(E_N67294) orelse element(1, E_N67294) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Unable to copy installer files into cloud", This, "initialize()", E_N67294),
-            false
-        end.
+                    jloop_n70316.(jloop_n70316, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n70316.(jloop_n70316, l_start))
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Deleted Files From Cloud", this, "initialize()"])
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, ["Unable to copy installer files into cloud", this, "initialize()", JR.lget(f, :e)])
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

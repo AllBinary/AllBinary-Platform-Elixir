@@ -1,240 +1,304 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.opengles
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.game.configuration.event.ChangedGameFeatureListener
-% import org.allbinary.game.configuration.feature.Feature
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.MainFeatureFactory
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.opengles
 
--module('OpenGLConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule OpenGLConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, opengl}, false),
-    put({This, type}, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AS_GAME_THREAD'})),
-    put({This, imageColor}, get({'OpenGLFeatureFactory':getInstance(), 'IMAGE_COLOR_DEPTH_4444'})),
-    put({This, color}, get({'OpenGLFeatureFactory':getInstance(), 'IMAGE_COLOR_DEPTH_4444'})),
-    put({This, versionSelector}, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL_AUTO_SELECT'})),
-    ok.
+  def jparam_type(:jm_setImageColor), do: OpenGLFeature
+  def jparam_type(:jm_setColor), do: OpenGLFeature
+  def jparam_type(:jm_setVersionSelector), do: OpenGLFeature
+  def jparam_type(:jm_setType), do: OpenGLFeature
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :opengl, false)
+    JR.put(this, :type, nil)
+    JR.put(this, :imageColor, nil)
+    JR.put(this, :color, nil)
+    JR.put(this, :versionSelector, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.put(this, :opengl, false)
+        JR.rput(this, :type, JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AS_GAME_THREAD))
+        JR.rput(this, :imageColor, JR.get(OpenGLFeatureFactory.jm_getInstance(), :IMAGE_COLOR_DEPTH_4444))
+        JR.rput(this, :color, JR.get(OpenGLFeatureFactory.jm_getInstance(), :IMAGE_COLOR_DEPTH_4444))
+        JR.rput(this, :versionSelector, JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL_AUTO_SELECT))
+    nil
+  end
 
 
-getInstance() ->
-        case (get({'OpenGLConfiguration', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
-            true ->
-            put({'OpenGLConfiguration', instance}, 'OpenGLConfiguration':new());
-            false -> ok
-        end,
-        get({'OpenGLConfiguration', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        if (OpenGLConfiguration.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
+            OpenGLConfiguration.jstatic_set_instance(OpenGLConfiguration.jnew())
+        end
+        throw({:jreturn, OpenGLConfiguration.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-write(This) ->
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-init(This) ->
-        Features = 'Features':getInstance(),
-        case (fun(Target_N66570) -> (get({Target_N66570, '$class'})):isChangedFeature(Target_N66570, get({'MainFeatureFactory':getInstance(), 'STATIC'})) end)('ChangedGameFeatureListener':getInstance()) of
-            true ->
-            case (get({This, '$class'})):isOpenGL(This) of
-                true ->
-                case (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'}))) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Turning on OpenGL", This, get({get({This, commonStrings}), 'INIT'})),
-                    (get({Features, '$class'})):addDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Type Feature: ", (get({This, '$class'})):getType(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                    (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getType(This)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL ImageColor Feature: ", (get({This, '$class'})):getImageColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                    (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getImageColor(This)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Color Feature: ", (get({This, '$class'})):getColor(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                    (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getColor(This)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Using OpenGL Version Selector Feature: ", (get({This, '$class'})):getVersionSelector(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-                    (get({Features, '$class'})):addDefault(Features, (get({This, '$class'})):getVersionSelector(This));
-                    false -> ok
-                end;
-                false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "OpenGL is Off", This, get({get({This, commonStrings}), 'INIT'}))
-            end;
-            false ->
-            case ((get({This, '$class'})):isOpenGL(This) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
-                true ->
-                'PreLogUtil':put("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", This, get({get({This, commonStrings}), 'INIT'}));
-                false -> ok
-            end
-        end,
-        'PreLogUtil':put((get({This, '$class'})):toString(This), This, get({get({This, commonStrings}), 'INIT'})).
 
-% throws Exception
-update(This, GameFeature, ColorLocked) when is_boolean(ColorLocked) ->
-        Features = 'Features':getInstance(),
-        OpenGLFeatureFactory = 'OpenGLFeatureFactory':getInstance(),
-        put({local, modified}, false),
-        case (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL'})) of
-            true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
-                true ->
-                case (not (get({This, '$class'})):isOpenGL(This)) of
-                    true ->
-                    (get({This, '$class'})):setOpenGL(This, true),
-                    put({local, modified}, true);
-                    false -> ok
-                end;
-                false ->
-                case (get({This, '$class'})):isOpenGL(This) of
-                    true ->
-                    (get({This, '$class'})):setOpenGL(This, false),
-                    put({local, modified}, true);
-                    false -> ok
+  def jm_write(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_features = Features.jm_getInstance()
+        if JR.call(ChangedGameFeatureListener.jm_getInstance(), :jm_isChangedFeature, [JR.get(MainFeatureFactory.jm_getInstance(), :STATIC)]) do
+            if JR.call(this, :jm_isOpenGL, []) do
+                if !JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Turning on OpenGL", this, JR.get(JR.get(this, :commonStrings), :INIT)])
+                    JR.call(l_features, :jm_addDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Using OpenGL Type Feature: " <> JR.str(JR.call(this, :jm_getType, [])), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+                    JR.call(l_features, :jm_addDefault, [JR.call(this, :jm_getType, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Using OpenGL ImageColor Feature: " <> JR.str(JR.call(this, :jm_getImageColor, [])), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+                    JR.call(l_features, :jm_addDefault, [JR.call(this, :jm_getImageColor, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Using OpenGL Color Feature: " <> JR.str(JR.call(this, :jm_getColor, [])), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+                    JR.call(l_features, :jm_addDefault, [JR.call(this, :jm_getColor, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Using OpenGL Version Selector Feature: " <> JR.str(JR.call(this, :jm_getVersionSelector, [])), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+                    JR.call(l_features, :jm_addDefault, [JR.call(this, :jm_getVersionSelector, [])])
                 end
-            end;
-            false -> ok
-        end,
-        case ((GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_AS_GAME_THREAD'}))) of
-            true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
-                true ->
-                case (GameFeature =/= (get({This, '$class'})):getType(This)) of
-                    true ->
-                    (get({This, '$class'})):setType(This, GameFeature),
-                    put({local, modified}, true);
-                    false -> ok
-                end;
-                false -> ok
-            end;
-            false -> ok
-        end,
-        case (((GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_565'}))) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_8888'}))) of
-            true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
-                true ->
-                case ((get({This, '$class'})):getImageColor(This) =/= GameFeature) of
-                    true ->
-                    (get({This, '$class'})):setImageColor(This, GameFeature),
-                    case ColorLocked of
-                        true ->
-                        case (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_4444'})) of
-                            true ->
-                            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'}));
-                            false ->
-                            case (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_565'})) of
-                            true ->
-                            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}));
-                            false ->
-                            case (GameFeature =:= get({OpenGLFeatureFactory, 'IMAGE_COLOR_DEPTH_8888'})) of
-                            true ->
-                            (get({This, '$class'})):setColor(This, get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}));
-                            false -> ok
+            else
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["OpenGL is Off", this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            end
+        else
+            if (JR.call(this, :jm_isOpenGL, []) && !JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
+                PreLogUtil.jm_put("OpenGL is set but not Enabled since Statics where not cleared (Reboot or Complete exit is Required)", this, JR.get(JR.get(this, :commonStrings), :INIT))
+            end
+        end
+        PreLogUtil.jm_put(JR.call(this, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :INIT))
+    end)
+  end
+
+
+  def jm_update(this, p_gameFeature, p_colorLocked) when is_boolean(p_colorLocked) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_features = Features.jm_getInstance()
+        l_openGLFeatureFactory = OpenGLFeatureFactory.jm_getInstance()
+        JR.lset(f, :modified, false)
+        if (p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL)) do
+            if JR.call(l_features, :jm_isFeature, [p_gameFeature]) do
+                if !JR.call(this, :jm_isOpenGL, []) do
+                    JR.call(this, :jm_setOpenGL, [true])
+                    JR.lset(f, :modified, true)
+                end
+            else
+                if JR.call(this, :jm_isOpenGL, []) do
+                    JR.call(this, :jm_setOpenGL, [false])
+                    JR.lset(f, :modified, true)
+                end
+            end
+        end
+        if ((p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) || (p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_AS_GAME_THREAD))) do
+            if JR.call(l_features, :jm_isFeature, [p_gameFeature]) do
+                if (p_gameFeature != JR.call(this, :jm_getType, [])) do
+                    JR.call(this, :jm_setType, [p_gameFeature])
+                    JR.lset(f, :modified, true)
+                end
+            end
+        end
+        if (((p_gameFeature == JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_4444)) || (p_gameFeature == JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_565))) || (p_gameFeature == JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_8888))) do
+            if JR.call(l_features, :jm_isFeature, [p_gameFeature]) do
+                if (JR.call(this, :jm_getImageColor, []) != p_gameFeature) do
+                    JR.call(this, :jm_setImageColor, [p_gameFeature])
+                    if p_colorLocked do
+                        if (p_gameFeature == JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_4444)) do
+                            JR.call(this, :jm_setColor, [JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_4444)])
+                        else
+                            if (p_gameFeature == JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_565)) do
+                            JR.call(this, :jm_setColor, [JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_565)])
+                        else
+                            if (p_gameFeature == JR.get(l_openGLFeatureFactory, :IMAGE_COLOR_DEPTH_8888)) do
+                            JR.call(this, :jm_setColor, [JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_8888)])
                         end
                         end
-                        end;
-                        false -> ok
-                    end,
-                    put({local, modified}, true);
-                    false -> ok
-                end;
-                false -> ok
-            end;
-            false -> ok
-        end,
-        case (((GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_4444'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_565'}))) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_COLOR_DEPTH_8888'}))) of
-            true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
-                true ->
-                case ((get({This, '$class'})):getColor(This) =/= GameFeature) of
-                    true ->
-                    (get({This, '$class'})):setColor(This, GameFeature),
-                    put({local, modified}, true);
-                    false -> ok
-                end;
-                false -> ok
-            end;
-            false -> ok
-        end,
-        case ((GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_AUTO_SELECT'})) orelse (GameFeature =:= get({OpenGLFeatureFactory, 'OPENGL_MINIMUM'}))) of
-            true ->
-            case (get({Features, '$class'})):isFeature(Features, GameFeature) of
-                true ->
-                (get({This, '$class'})):setVersionSelector(This, GameFeature);
-                false -> ok
-            end,
-            put({local, modified}, true);
-            false -> ok
-        end.
+                        end
+                    end
+                    JR.lset(f, :modified, true)
+                end
+            end
+        end
+        if (((p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_4444)) || (p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_565))) || (p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_COLOR_DEPTH_8888))) do
+            if JR.call(l_features, :jm_isFeature, [p_gameFeature]) do
+                if (JR.call(this, :jm_getColor, []) != p_gameFeature) do
+                    JR.call(this, :jm_setColor, [p_gameFeature])
+                    JR.lset(f, :modified, true)
+                end
+            end
+        end
+        if ((p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_AUTO_SELECT)) || (p_gameFeature == JR.get(l_openGLFeatureFactory, :OPENGL_MINIMUM))) do
+            if JR.call(l_features, :jm_isFeature, [p_gameFeature]) do
+                JR.call(this, :jm_setVersionSelector, [p_gameFeature])
+            end
+            JR.lset(f, :modified, true)
+        end
+    end)
+  end
 
-setOpenGL(This, Opengl) when is_boolean(Opengl) ->
-        put({This, opengl}, Opengl).
 
-isOpenGL(This) ->
-        get({This, opengl}).
+  def jm_setOpenGL(this, p_opengl) when is_boolean(p_opengl) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :opengl, p_opengl)
+    end)
+  end
 
-setImageColor(This, ImageColor) ->
-        put({This, imageColor}, ImageColor).
 
-getImageColor(This) ->
-        get({This, imageColor}).
+  def jm_isOpenGL(this) do
+    _ = this
+    JR.get(this, :opengl)
+  end
 
-setColor(This, Color) ->
-        put({This, color}, Color).
 
-getColor(This) ->
-        get({This, color}).
+  def jm_setImageColor(this, p_imageColor) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageColor, p_imageColor)
+    end)
+  end
 
-setVersionSelector(This, VersionSelector) ->
-        put({This, versionSelector}, VersionSelector).
 
-getVersionSelector(This) ->
-        get({This, versionSelector}).
+  def jm_getImageColor(this) do
+    _ = this
+    JR.get(this, :imageColor)
+  end
 
-setType(This, Type) ->
-        put({This, type}, Type).
 
-getType(This) ->
-        get({This, type}).
+  def jm_setColor(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :color, p_color)
+    end)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        StringUtil = 'StringUtil':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " isOpenGL: "),
-        (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({This, '$class'})):isOpenGL(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " VersionSelector: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getVersionSelector(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Type: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getType(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Image Color: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getImageColor(This))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Color: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StringUtil, '$class'})):toString(StringUtil, (get({This, '$class'})):getColor(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_getColor(this) do
+    _ = this
+    JR.get(this, :color)
+  end
+
+
+  def jm_setVersionSelector(this, p_versionSelector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :versionSelector, p_versionSelector)
+    end)
+  end
+
+
+  def jm_getVersionSelector(this) do
+    _ = this
+    JR.get(this, :versionSelector)
+  end
+
+
+  def jm_setType(this, p_type) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :type, p_type)
+    end)
+  end
+
+
+  def jm_getType(this) do
+    _ = this
+    JR.get(this, :type)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        l_stringUtil = StringUtil.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, [" isOpenGL: "])
+        JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isOpenGL, [])])
+        JR.call(l_stringBuffer, :jm_append, [" VersionSelector: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.call(this, :jm_getVersionSelector, [])])])
+        JR.call(l_stringBuffer, :jm_append, [" Type: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.call(this, :jm_getType, [])])])
+        JR.call(l_stringBuffer, :jm_append, [" Image Color: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.call(this, :jm_getImageColor, [])])])
+        JR.call(l_stringBuffer, :jm_append, [" Color: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_stringUtil, :jm_toString, [JR.call(this, :jm_getColor, [])])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

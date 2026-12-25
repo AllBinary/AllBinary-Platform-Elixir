@@ -16,6 +16,7 @@
 defmodule ScalableListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -24,6 +25,7 @@ defmodule ScalableListener do
 
 
   def jm_getRatio(this, p_ratio) when is_number(p_ratio) do
+    p_ratio = JR.f32(p_ratio)
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -54,6 +56,7 @@ defmodule ScalableListener do
 
 
   def jm_scale(this, p_ratio) when is_number(p_ratio) do
+    p_ratio = JR.f32(p_ratio)
     JR.method(fn ->
       _ = this
       f = JR.frame()

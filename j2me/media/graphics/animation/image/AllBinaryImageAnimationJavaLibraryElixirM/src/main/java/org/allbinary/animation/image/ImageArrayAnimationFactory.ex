@@ -16,6 +16,7 @@
 defmodule ImageArrayAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -57,8 +58,8 @@ defmodule ImageArrayAnimationFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :imageArray, p_imageArray)
-        JR.put(this, :animationBehaviorFactory, p_animationBehaviorFactory)
+        JR.rput(this, :imageArray, p_imageArray)
+        JR.rput(this, :animationBehaviorFactory, p_animationBehaviorFactory)
         JR.put(this, :dx, p_dx)
         JR.put(this, :dy, p_dy)
     end)

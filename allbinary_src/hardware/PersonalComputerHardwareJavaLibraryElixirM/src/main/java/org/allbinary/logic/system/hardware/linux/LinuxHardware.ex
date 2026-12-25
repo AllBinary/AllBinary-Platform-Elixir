@@ -1,291 +1,349 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.hardware.linux
-% import java.io.FileReader
-% import java.io.LineNumberReader
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FilePathData
-% import org.allbinary.logic.io.file.directory.SubDirectory
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.hardware.HardwareInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.BridgeInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.CpuInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.EthernetInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.FireWireInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.HardDriveControllerInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.HardDriveInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.MachineAccessControlAddressInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.MediaInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.MonitorInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.UsbInterface
-% import org.allbinary.logic.system.hardware.components.interfaces.VideoInterface
-% import org.allbinary.logic.system.hardware.components.linux.Cpu
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.linux
 
--module('LinuxHardware').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements HardwareInterface
+defmodule LinuxHardware do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'PCIFILE'}, "/proc/pci"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [HardwareInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, componentInterfaceVector}, undefined),
-    put({This, videoInterfaceVector}, undefined),
-    put({This, hardDriveControllerInterfaceVector}, undefined),
-    put({This, cpuInterfaceVector}, undefined),
-    put({This, usbInterfaceVector}, undefined),
-    put({This, ethernetInterfaceVector}, undefined),
-    put({This, multimediaInterfaceVector}, undefined),
-    put({This, fireWireInterfaceVector}, undefined),
-    put({This, bridgeInterfaceVector}, undefined),
-    put({This, hardDriveInterfaceVector}, undefined),
-    put({This, macInterfaceVector}, undefined),
-    put({This, monitorInterfaceVector}, undefined),
-    put({This, 'NAME'}, "Linux Hardware Profile"),
-    put({This, 'MINHARDWARE'}, 5),
-    ok.
+  def jparam_type(:jm_init), do: String
+  def jparam_type(:jm_compareTo), do: HardwareInterface
+  def jparam_type(:jm_difference), do: HardwareInterface
+  def jparam_type(:jm_isNextHardware), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_PCIFILE(), do: "/proc/pci"
+  def jstatic_set_PCIFILE(value), do: JR.static_put(__MODULE__, :PCIFILE, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :componentInterfaceVector, nil)
+    JR.put(this, :videoInterfaceVector, nil)
+    JR.put(this, :hardDriveControllerInterfaceVector, nil)
+    JR.put(this, :cpuInterfaceVector, nil)
+    JR.put(this, :usbInterfaceVector, nil)
+    JR.put(this, :ethernetInterfaceVector, nil)
+    JR.put(this, :multimediaInterfaceVector, nil)
+    JR.put(this, :fireWireInterfaceVector, nil)
+    JR.put(this, :bridgeInterfaceVector, nil)
+    JR.put(this, :hardDriveInterfaceVector, nil)
+    JR.put(this, :macInterfaceVector, nil)
+    JR.put(this, :monitorInterfaceVector, nil)
+    JR.put(this, :NAME, nil)
+    JR.put(this, :MINHARDWARE, 0)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        JR.rput(this, :NAME, "Linux Hardware Profile")
+        JR.put(this, :MINHARDWARE, 5)
+    nil
+  end
 
 
-new(Path) when (is_list(Path) orelse Path =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Path),
-    This.
+  def jnew(p_path) when (is_binary(p_path) or is_nil(p_path)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_path)
+    this
+  end
 
-'$init'(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This, Path).
+  def jinit(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_init(this, p_path)
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This, get({'LinuxHardware', 'PCIFILE'})),
-        case ((get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})) < get({This, 'MINHARDWARE'})) of
-            true ->
-            erlang:error({'Exception', "Not Enough Data For A Valid License On Linux"});
-            false -> ok
-        end,
-        Cpu = 'Cpu':new(),
-        case (Cpu =/= undefined) of
-            true ->
-            (get({get({This, cpuInterfaceVector}), '$class'})):add(get({This, cpuInterfaceVector}), Cpu),
-            (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), Cpu);
-            false -> ok
-        end,
-        case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        LineNumberReader = undefined,
-        try
-            (get({This, '$class'})):init(This, LineNumberReader, FilePath)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_init(this, LinuxHardware.jstatic_PCIFILE())
+        if (JR.call(JR.get(this, :componentInterfaceVector), :jm_size, []) < JR.get(this, :MINHARDWARE)) do
+            throw({:jexception, JR.exception("Exception", "Not Enough Data For A Valid License On Linux")})
+        end
+        l_cpu = Cpu.jnew()
+        if (l_cpu != nil) do
+            JR.call(JR.get(this, :cpuInterfaceVector), :jm_add, [l_cpu])
+            JR.call(JR.get(this, :componentInterfaceVector), :jm_add, [l_cpu])
+        end
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OS)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Hardware Data: " <> JR.str(JR.call(this, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
 
-% throws Exception
-init(This, LineNumberReader, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({local, lineNumberReader}, LineNumberReader),
-        try
-            put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, videoInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveControllerInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, cpuInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, usbInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, ethernetInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, multimediaInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, fireWireInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, bridgeInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, hardDriveInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, macInterfaceVector}, 'BasicArrayListD':new()),
-            put({This, monitorInterfaceVector}, 'BasicArrayListD':new()),
-            PciFile = 'FileReader':new(FilePath),
-            put({local, lineNumberReader}, 'LineNumberReader':new(PciFile)),
-            case (get({local, lineNumberReader}) =:= undefined) of
-                true ->
-                FileVector = (fun(Target_N68619) -> (get({Target_N68619, '$class'})):search(Target_N68619, FilePath, 'AbFile':createAbFile(get({'FilePathData':getInstance(), 'PATH_START'}))) end)('SubDirectory':getInstance()),
-                case (not (get({FileVector, '$class'})):isEmpty(FileVector)) of
-                    true ->
-                    File = (get({FileVector, '$class'})):get(FileVector, 0),
-                    put({local, lineNumberReader}, 'LineNumberReader':new('FileReader':new((get({File, '$class'})):getPath(File))));
-                    false -> ok
-                end,
-                case (get({local, lineNumberReader}) =:= undefined) of
-                    true ->
-                    erlang:error({'Exception', "No Linux File Data"});
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            case (get({local, lineNumberReader}) =/= undefined) of
-                true ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "PCI File Found", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                    false -> ok
-                end,
-                put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                (fun Loop() -> case (get({local, nextLine}) =/= undefined) of true ->
-                    case (get({This, '$class'})):isNextHardware(This, get({local, nextLine})) of
-                        true ->
-                        throw('$break');
-                        false -> ok
-                    end,
-                    put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                    Loop();
-                false -> ok end end)(),
-                (fun Loop() -> case (get({This, '$class'})):isNextHardware(This, get({local, nextLine})) of true ->
-                    ComponentData = 'StringMaker':new(),
-                    case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Found Hardware Device: ", (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                        false -> ok
-                    end,
-                    (get({ComponentData, '$class'})):append(ComponentData, get({local, nextLine})),
-                    (get({ComponentData, '$class'})):append(ComponentData, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-                    put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                    ComponentType = (fun(Target_N69655) -> (get({Target_N69655, '$class'})):getComponentType(Target_N69655, get({local, nextLine})) end)('PCComponentFactory':getInstance()),
-                    (fun Loop() -> case true of true ->
-                        (get({ComponentData, '$class'})):append(ComponentData, get({local, nextLine})),
-                        (get({ComponentData, '$class'})):append(ComponentData, get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-                        put({local, nextLine}, (get({get({local, lineNumberReader}), '$class'})):readLine(get({local, lineNumberReader}))),
-                        case ((get({local, nextLine}) =:= undefined) orelse (get({This, '$class'})):isNextHardware(This, get({local, nextLine}))) of
-                            true ->
-                            throw('$break');
-                            false -> ok
-                        end,
-                        Loop();
-                    false -> ok end end)(),
-                    ComponentInterface = (fun(Target_N69904) -> (get({Target_N69904, '$class'})):getInstance(Target_N69904, ComponentType, (get({ComponentData, '$class'})):toString(ComponentData)) end)('PCComponentFactory':getInstance()),
-                    case (ComponentInterface =/= undefined) of
-                        true ->
-                        (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), ComponentInterface);
-                        false -> ok
-                    end,
-                    Loop();
-                false -> ok end end)();
-                false ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'OS'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Could not load PCI File", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                    false -> ok
-                end
-            end,
-            (get({get({local, lineNumberReader}), '$class'})):close(get({local, lineNumberReader}))
-        after
-            case (get({local, lineNumberReader}) =/= undefined) of
-                true ->
-                (get({get({local, lineNumberReader}), '$class'})):close(get({local, lineNumberReader}));
-                false -> ok
+
+  def jm_init(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_lineNumberReader = nil
+        try do
+            __MODULE__.jm_init(this, l_lineNumberReader, p_filePath)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Hardware Data: " <> JR.str(JR.call(this, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
             end
-        end.
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getMultimedia(This, Index) when is_integer(Index) ->
-        (get({get({This, multimediaInterfaceVector}), '$class'})):get(get({This, multimediaInterfaceVector}), Index).
 
-getBridge(This, Index) when is_integer(Index) ->
-        (get({get({This, bridgeInterfaceVector}), '$class'})):get(get({This, bridgeInterfaceVector}), Index).
+  def jm_init(this, p_lineNumberReader, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :lineNumberReader, p_lineNumberReader)
+        try do
+            JR.rput(this, :componentInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :videoInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :hardDriveControllerInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :cpuInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :usbInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :ethernetInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :multimediaInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :fireWireInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :bridgeInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :hardDriveInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :macInterfaceVector, BasicArrayListD.jnew())
+            JR.rput(this, :monitorInterfaceVector, BasicArrayListD.jnew())
+            l_pciFile = FileReader.jnew(p_filePath)
+            JR.lset(f, :lineNumberReader, LineNumberReader.jnew(l_pciFile))
+            if (JR.lget(f, :lineNumberReader) == nil) do
+                l_fileVector = JR.call(SubDirectory.jm_getInstance(), :jm_search, [p_filePath, AbFile.jm_createAbFile(JR.get(FilePathData.jm_getInstance(), :PATH_START))])
+                if !JR.call(l_fileVector, :jm_isEmpty, []) do
+                    l_file = JR.call(l_fileVector, :jm_get, [0])
+                    JR.lset(f, :lineNumberReader, LineNumberReader.jnew(FileReader.jnew(JR.call(l_file, :jm_getPath, []))))
+                end
+                if (JR.lget(f, :lineNumberReader) == nil) do
+                    throw({:jexception, JR.exception("Exception", "No Linux File Data")})
+                end
+            end
+            if (JR.lget(f, :lineNumberReader) != nil) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OS)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["PCI File Found", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                end
+                JR.lset(f, :nextLine, JR.call(JR.lget(f, :lineNumberReader), :jm_readLine, []))
+                JR.jwhile(fn -> (JR.lget(f, :nextLine) != nil) end, fn ->
+                    if JR.call(this, :jm_isNextHardware, [JR.lget(f, :nextLine)]) do
+                        throw(:jbreak)
+                    end
+                    JR.lset(f, :nextLine, JR.call(JR.lget(f, :lineNumberReader), :jm_readLine, []))
+                end)
+                JR.jwhile(fn -> JR.call(this, :jm_isNextHardware, [JR.lget(f, :nextLine)]) end, fn ->
+                    l_componentData = StringMaker.jnew()
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OS)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Found Hardware Device: " <> JR.str(JR.call(JR.get(this, :componentInterfaceVector), :jm_size, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                    end
+                    JR.call(l_componentData, :jm_append, [JR.lget(f, :nextLine)])
+                    JR.call(l_componentData, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+                    JR.lset(f, :nextLine, JR.call(JR.lget(f, :lineNumberReader), :jm_readLine, []))
+                    l_componentType = JR.call(PCComponentFactory.jm_getInstance(), :jm_getComponentType, [JR.lget(f, :nextLine)])
+                    JR.jwhile(fn -> true end, fn ->
+                        JR.call(l_componentData, :jm_append, [JR.lget(f, :nextLine)])
+                        JR.call(l_componentData, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+                        JR.lset(f, :nextLine, JR.call(JR.lget(f, :lineNumberReader), :jm_readLine, []))
+                        if ((JR.lget(f, :nextLine) == nil) || JR.call(this, :jm_isNextHardware, [JR.lget(f, :nextLine)])) do
+                            throw(:jbreak)
+                        end
+                    end)
+                    l_componentInterface = JR.call(PCComponentFactory.jm_getInstance(), :jm_getInstance, [l_componentType, JR.call(l_componentData, :jm_toString, [])])
+                    if (l_componentInterface != nil) do
+                        JR.call(JR.get(this, :componentInterfaceVector), :jm_add, [l_componentInterface])
+                    end
+                end)
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :OS)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Could not load PCI File", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+                end
+            end
+            JR.call(JR.lget(f, :lineNumberReader), :jm_close, [])
+        after
+            if (JR.lget(f, :lineNumberReader) != nil) do
+                JR.call(JR.lget(f, :lineNumberReader), :jm_close, [])
+            end
+        end
+    end)
+  end
 
-getCpu(This, Index) when is_integer(Index) ->
-        (get({get({This, cpuInterfaceVector}), '$class'})):get(get({This, cpuInterfaceVector}), Index).
 
-getEthernet(This, Index) when is_integer(Index) ->
-        (get({get({This, ethernetInterfaceVector}), '$class'})):get(get({This, ethernetInterfaceVector}), Index).
+  def jm_getMultimedia(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :multimediaInterfaceVector), :jm_get, [p_index])
+  end
 
-getFireWire(This, Index) when is_integer(Index) ->
-        (get({get({This, fireWireInterfaceVector}), '$class'})):get(get({This, fireWireInterfaceVector}), Index).
 
-getHardDriveController(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveControllerInterfaceVector}), '$class'})):get(get({This, hardDriveControllerInterfaceVector}), Index).
+  def jm_getBridge(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :bridgeInterfaceVector), :jm_get, [p_index])
+  end
 
-getHardDrive(This, Index) when is_integer(Index) ->
-        (get({get({This, hardDriveInterfaceVector}), '$class'})):get(get({This, hardDriveInterfaceVector}), Index).
 
-getMachineAccessControlAddress(This, Index) when is_integer(Index) ->
-        (get({get({This, macInterfaceVector}), '$class'})):get(get({This, macInterfaceVector}), Index).
+  def jm_getCpu(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :cpuInterfaceVector), :jm_get, [p_index])
+  end
 
-getMonitor(This, Index) when is_integer(Index) ->
-        (get({get({This, monitorInterfaceVector}), '$class'})):get(get({This, monitorInterfaceVector}), Index).
 
-getUsb(This, Index) when is_integer(Index) ->
-        (get({get({This, usbInterfaceVector}), '$class'})):get(get({This, usbInterfaceVector}), Index).
+  def jm_getEthernet(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :ethernetInterfaceVector), :jm_get, [p_index])
+  end
 
-getVideo(This, Index) when is_integer(Index) ->
-        (get({get({This, videoInterfaceVector}), '$class'})):get(get({This, videoInterfaceVector}), Index).
 
-getComponent(This, Index) when is_integer(Index) ->
-        (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index).
+  def jm_getFireWire(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :fireWireInterfaceVector), :jm_get, [p_index])
+  end
 
-toString(This) ->
-        HardwareBuffer = 'StringMaker':new(),
-        Size = (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})),
-        lists:foreach(fun(Index) ->
-            ComponentInterface = (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, "Component "),
-            (get({HardwareBuffer, '$class'})):appendint(HardwareBuffer, Index),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, ": \n"),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, (get({ComponentInterface, '$class'})):toString(ComponentInterface)),
-            (get({HardwareBuffer, '$class'})):append(HardwareBuffer, get({'CommonSeps':getInstance(), 'NEW_LINE'}))
-        end, lists:seq(0, Size - 1)),
-        (get({HardwareBuffer, '$class'})):toString(HardwareBuffer).
 
-compareTo(This, HardwareInterface) ->
-        true.
+  def jm_getHardDriveController(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :hardDriveControllerInterfaceVector), :jm_get, [p_index])
+  end
 
-difference(This, HardwareInterface) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
 
-isNextHardware(This, NextLine) when (is_list(NextLine) orelse NextLine =:= undefined) ->
-        try
-        case (NextLine =/= undefined) of
-            true ->
-            Index = allbinary_java:index_of(NextLine, "Bus"),
-            case ((Index >= 0) andalso (Index < 4)) of
-                true ->
-                throw({'$return', true});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_getHardDrive(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :hardDriveInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getMachineAccessControlAddress(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :macInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getMonitor(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :monitorInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getUsb(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :usbInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getVideo(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :videoInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_getComponent(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :componentInterfaceVector), :jm_get, [p_index])
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hardwareBuffer = StringMaker.jnew()
+        l_size = JR.call(JR.get(this, :componentInterfaceVector), :jm_size, [])
+        (jloop_n94788 = fn jloop_n94788, l_index ->
+          if (l_index < l_size) do
+            l_componentInterface = JR.call(JR.get(this, :componentInterfaceVector), :jm_get, [l_index])
+            JR.call(l_hardwareBuffer, :jm_append, ["Component "])
+            JR.call(l_hardwareBuffer, :jm_appendint, [l_index])
+            JR.call(l_hardwareBuffer, :jm_append, [": \n"])
+            JR.call(l_hardwareBuffer, :jm_append, [JR.call(l_componentInterface, :jm_toString, [])])
+            JR.call(l_hardwareBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+            jloop_n94788.(jloop_n94788, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n94788.(jloop_n94788, 0))
+        throw({:jreturn, JR.call(l_hardwareBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_compareTo(this, p_hardwareInterface) do
+    _ = this
+    true
+  end
+
+
+  def jm_difference(this, p_hardwareInterface) do
+    _ = this
+    JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)
+  end
+
+
+  def jm_isNextHardware(this, p_nextLine) when (is_binary(p_nextLine) or is_nil(p_nextLine)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (p_nextLine != nil) do
+            l_index = JR.index_of(p_nextLine, "Bus")
+            if ((l_index >= 0) && (l_index < 4)) do
+                throw({:jreturn, true})
+            end
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

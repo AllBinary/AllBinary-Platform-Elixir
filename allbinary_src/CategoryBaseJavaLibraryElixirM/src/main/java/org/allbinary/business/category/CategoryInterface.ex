@@ -1,78 +1,173 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.category.hierarchy.CategoryHierarchyInterface
-% import org.allbinary.business.category.properties.CategoryPropertiesInterface
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.control.validate.ValidationInterface
-% import org.allbinary.logic.io.path.AbPath
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category
 
--module('CategoryInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule CategoryInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableMappingInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface, ValidationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addChildProperty), do: CategoryPropertiesInterface
+  def jparam_type(:jm_addChild), do: CategoryInterface
+  def jparam_type(:jm_removeChild), do: CategoryInterface
+  def jparam_type(:jm_setProperties), do: CategoryPropertiesInterface
+  def jparam_type(:jm_setHierarchy), do: CategoryHierarchyInterface
+  def jparam_type(_), do: nil
 
 
-getChildNodes(This) ->
-    erlang:error({abstract_method, getChildNodes}).
 
-addChildProperty(This, CategoryPropertiesInterface) ->
-    erlang:error({abstract_method, addChildProperty}).
+  def jm_getChildNodes(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getChildNodes")})
+    end)
+  end
 
-addChild(This, CategoryInterface) ->
-    erlang:error({abstract_method, addChild}).
 
-removeChild(This, CategoryInterface) ->
-    erlang:error({abstract_method, removeChild}).
+  def jm_addChildProperty(this, p_categoryPropertiesInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addChildProperty")})
+    end)
+  end
 
-% throws Exception
-isLeaf(This) ->
-    erlang:error({abstract_method, isLeaf}).
 
-getProperties(This) ->
-    erlang:error({abstract_method, getProperties}).
+  def jm_addChild(this, p_categoryInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addChild")})
+    end)
+  end
 
-setProperties(This, CategoryPropertiesInterface) ->
-    erlang:error({abstract_method, setProperties}).
 
-getHierarchy(This) ->
-    erlang:error({abstract_method, getHierarchy}).
+  def jm_removeChild(this, p_categoryInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "removeChild")})
+    end)
+  end
 
-setHierarchy(This, CategoryHierarchyInterface) ->
-    erlang:error({abstract_method, setHierarchy}).
 
-% throws Exception
-getPath(This) ->
-    erlang:error({abstract_method, getPath}).
+  def jm_isLeaf(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isLeaf")})
+    end)
+  end
 
-% throws Exception
-getFilePath(This) ->
-    erlang:error({abstract_method, getFilePath}).
 
-% throws Exception
-getWebAppPath(This) ->
-    erlang:error({abstract_method, getWebAppPath}).
+  def jm_getProperties(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getProperties")})
+    end)
+  end
 
-% throws Exception
-getRootFilePath(This) ->
-    erlang:error({abstract_method, getRootFilePath}).
 
-% throws Exception
-log(This) ->
-    erlang:error({abstract_method, log}).
+  def jm_setProperties(this, p_categoryPropertiesInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setProperties")})
+    end)
+  end
+
+
+  def jm_getHierarchy(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getHierarchy")})
+    end)
+  end
+
+
+  def jm_setHierarchy(this, p_categoryHierarchyInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setHierarchy")})
+    end)
+  end
+
+
+  def jm_getPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPath")})
+    end)
+  end
+
+
+  def jm_getFilePath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFilePath")})
+    end)
+  end
+
+
+  def jm_getWebAppPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWebAppPath")})
+    end)
+  end
+
+
+  def jm_getRootFilePath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getRootFilePath")})
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "log")})
+    end)
+  end
+end
+
 

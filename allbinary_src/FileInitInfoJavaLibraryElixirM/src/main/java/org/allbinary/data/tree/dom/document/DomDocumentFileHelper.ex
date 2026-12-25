@@ -1,73 +1,111 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.dom.document
-% import javax.xml.transform.Transformer
-% import javax.xml.transform.TransformerFactory
-% import javax.xml.transform.dom.DOMSource
-% import javax.xml.transform.stream.StreamResult
-% import org.allbinary.logic.io.AbDataOutputStream
-% import org.allbinary.logic.io.AbFileInputStream
-% import org.allbinary.logic.io.DataOutputStreamFactory
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom.document
 
--module('DomDocumentFileHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DomDocumentFileHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_createDocument, 1), do: true
+  def jstatic_method?(:jm_save, 2), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-createDocument(XmlFile) ->
-        try
-            'DomDocumentHelper':create('AbFileInputStream':createFromAbFile(XmlFile))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
 
-% throws Exception
-save(File, Document) ->
-        put({local, dataOutputStream}, undefined),
-        try
-            CopyTransformerFactory = 'TransformerFactory':newInstance(),
-            CopyTransformer = (get({CopyTransformerFactory, '$class'})):newTransformer(CopyTransformerFactory),
-            DomSource = 'DOMSource':new(Document),
-            case (get({File, '$class'})):isFile(File) of
-                true ->
-                (get({File, '$class'})):delete(File);
-                false -> ok
-            end,
-            (get({File, '$class'})):createNewFile(File),
-            put({local, dataOutputStream}, (fun(Target_N66392) -> (get({Target_N66392, '$class'})):getInstanceForAbFile(Target_N66392, File) end)('DataOutputStreamFactory':getInstance())),
-            StreamResult = 'StreamResult':new(get({local, dataOutputStream})),
-            (get({CopyTransformer, '$class'})):transform(CopyTransformer, DomSource, StreamResult),
-            (get({get({local, dataOutputStream}), '$class'})):flush(get({local, dataOutputStream}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_createDocument(p_xmlFile) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, DomDocumentHelper.jm_create(AbFileInputStream.jm_createFromAbFile(p_xmlFile))})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_save(p_file, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :dataOutputStream, nil)
+        try do
+            l_copyTransformerFactory = TransformerFactory.jm_newInstance()
+            l_copyTransformer = JR.call(l_copyTransformerFactory, :jm_newTransformer, [])
+            l_domSource = DOMSource.jnew(p_document)
+            if JR.call(p_file, :jm_isFile, []) do
+                JR.call(p_file, :jm_delete, [])
+            end
+            JR.call(p_file, :jm_createNewFile, [])
+            JR.lset(f, :dataOutputStream, JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [p_file]))
+            l_streamResult = StreamResult.jnew(JR.lget(f, :dataOutputStream))
+            JR.call(l_copyTransformer, :jm_transform, [l_domSource, l_streamResult])
+            JR.call(JR.lget(f, :dataOutputStream), :jm_flush, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
-            (fun(Target_N66131) -> (get({Target_N66131, '$class'})):close(Target_N66131, get({local, dataOutputStream})) end)('StreamUtil':getInstance())
-        end.
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :dataOutputStream)])
+        end
+    end)
+  end
+end
+
 

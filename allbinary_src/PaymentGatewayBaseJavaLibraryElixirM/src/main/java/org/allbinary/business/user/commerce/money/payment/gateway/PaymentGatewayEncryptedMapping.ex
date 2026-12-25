@@ -1,49 +1,77 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.TableMappingInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway
 
--module('PaymentGatewayEncryptedMapping').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TableMappingInterface
+defmodule PaymentGatewayEncryptedMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, paymentGatewayInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(PaymentGatewayInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PaymentGatewayInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :paymentGatewayInterface, nil)
+    nil
+  end
 
-'$init'(This, PaymentGatewayInterface) ->
-    init_fields(This),
-        put({This, paymentGatewayInterface}, PaymentGatewayInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-toHashMap(This) ->
-        (get({get({This, paymentGatewayInterface}), '$class'})):toHashMap(get({This, paymentGatewayInterface}), true).
 
-toVector(This) ->
-        (get({get({This, paymentGatewayInterface}), '$class'})):toVector(get({This, paymentGatewayInterface}), true).
+  def jnew(p_paymentGatewayInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_paymentGatewayInterface)
+    this
+  end
 
-% throws Exception
-getKey(This) ->
-        (get({get({This, paymentGatewayInterface}), '$class'})):getKey(get({This, paymentGatewayInterface})).
+  def jinit(this, p_paymentGatewayInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :paymentGatewayInterface, p_paymentGatewayInterface)
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    _ = this
+    JR.call(JR.get(this, :paymentGatewayInterface), :jm_toHashMap, [true])
+  end
+
+
+  def jm_toVector(this) do
+    _ = this
+    JR.call(JR.get(this, :paymentGatewayInterface), :jm_toVector, [true])
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JR.call(JR.get(this, :paymentGatewayInterface), :jm_getKey, [])
+  end
+end
+
 

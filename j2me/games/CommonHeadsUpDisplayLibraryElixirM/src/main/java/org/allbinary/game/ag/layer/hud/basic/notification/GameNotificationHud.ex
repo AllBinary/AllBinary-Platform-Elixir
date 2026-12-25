@@ -16,6 +16,7 @@
 defmodule GameNotificationHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [GameNotificationListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -25,8 +26,18 @@ defmodule GameNotificationHud do
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_NOTIFICATION, fn -> GameNotificationHud.jnew(JR.get(BasicHudFactory.jm_getInstance(), :TOPCENTER), JR.get(BasicHudFactory.jm_getInstance(), :HORIZONTAL), 0, JR.get(BasicColorFactory.jm_getInstance(), :RED)) end)
+def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_NOTIFICATION, fn -> nil end)
   def jstatic_set_NULL_GAME_NOTIFICATION(value), do: JR.static_put(__MODULE__, :NULL_GAME_NOTIFICATION, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_GAME_NOTIFICATION, fn -> jstatic_set_NULL_GAME_NOTIFICATION(GameNotificationHud.jnew(JR.get(BasicHudFactory.jm_getInstance(), :TOPCENTER), JR.get(BasicHudFactory.jm_getInstance(), :HORIZONTAL), 0, JR.get(BasicColorFactory.jm_getInstance(), :RED))) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,8 +50,8 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :METHOD_NAME, "onGameNotificationEvent")
-        JR.put(this, :lastGameNotificationEvent, GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT())
+        JR.rput(this, :METHOD_NAME, "onGameNotificationEvent")
+        JR.rput(this, :lastGameNotificationEvent, GameNotification.jstatic_NULL_GAME_NOTIFICATION_EVENT())
     nil
   end
 
@@ -75,7 +86,7 @@ def jstatic_NULL_GAME_NOTIFICATION(), do: JR.static_get(__MODULE__, :NULL_GAME_N
       _ = this
       _ = nil
         if (JR.get(this, :lastGameNotificationEvent) != p_gameNotificationEvent) do
-            JR.put(this, :lastGameNotificationEvent, p_gameNotificationEvent)
+            JR.rput(this, :lastGameNotificationEvent, p_gameNotificationEvent)
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(p_gameNotificationEvent, :jm_getString, []), this, JR.get(this, :METHOD_NAME)])
         end
         JR.call(this, :jm_add, [JR.call(p_gameNotificationEvent, :jm_getString, []), JR.call(p_gameNotificationEvent, :jm_getSeconds, []), JR.call(p_gameNotificationEvent, :jm_getBasicColorP, []), JR.call(p_gameNotificationEvent, :jm_getPermanent, [])])

@@ -16,6 +16,7 @@
 defmodule MidletExitProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Processor
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule MidletExitProcessor do
       _ = f
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :midlet, p_midlet)
+        JR.rput(this, :midlet, p_midlet)
     end)
   end
 

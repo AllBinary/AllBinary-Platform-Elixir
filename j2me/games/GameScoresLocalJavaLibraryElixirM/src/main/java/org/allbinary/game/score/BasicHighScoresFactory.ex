@@ -4,6 +4,7 @@
 defmodule BasicHighScoresFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HighScoresBase
   def jstatic_method?(:jm_loaded, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -27,13 +28,13 @@ defmodule BasicHighScoresFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
-        JR.put(this, :highScoresArray, JR.anew(1, nil))
-        JR.put(this, :TOP, "Top")
-        JR.put(this, :SCORES, "Scores")
-        JR.put(this, :PERSONAL_HIGH_SCORES, "Personal Top Scores")
-        JR.put(this, :FETCH, "fetchHighScores")
+        JR.rput(this, :highScoresArray, JR.anew(1, nil))
+        JR.rput(this, :TOP, "Top")
+        JR.rput(this, :SCORES, "Scores")
+        JR.rput(this, :PERSONAL_HIGH_SCORES, "Personal Top Scores")
+        JR.rput(this, :FETCH, "fetchHighScores")
     nil
   end
 
@@ -50,7 +51,7 @@ defmodule BasicHighScoresFactory do
       _ = f
       HighScoresBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :abeClientInformation, p_abeClientInformation)
+        JR.rput(this, :abeClientInformation, p_abeClientInformation)
     end)
   end
 
@@ -74,9 +75,14 @@ defmodule BasicHighScoresFactory do
             JR.aset(JR.get(this, :highScoresArray), 0, RecordStoreHighScores.jm_getInstance(JR.get(this, :abeClientInformation), p_gameInfo, JR.get(this, :TOP), JR.get(this, :PERSONAL_HIGH_SCORES), JR.get(this, :SCORES), ScoreComparator.jnew(true)))
             JR.call(p_highScoresResultsListener, :jm_setHighScoresArray, [JR.get(this, :highScoresArray)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(this, :FETCH), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

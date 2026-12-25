@@ -16,6 +16,7 @@
 defmodule AndroidUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_isMemoryRestrictive, 0), do: true
   def jstatic_method?(:jm_isAndroid, 0), do: true
@@ -55,20 +56,12 @@ defmodule AndroidUtil do
 
 
   def jm_isMemoryRestrictive() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    false
   end
 
 
   def jm_isAndroid() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    false
   end
 end
 

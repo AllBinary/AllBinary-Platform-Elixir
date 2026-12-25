@@ -1,179 +1,553 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user
-% import java.util.HashMap
-% import org.allbinary.business.user.modules.configuration.UserConfigurationInterface
-% import org.allbinary.business.user.role.UserRole
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
-% import org.allbinary.logic.control.validate.ValidationInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user
 
--module('UserInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule UserInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableMappingInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface, ValidationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setPrefixName), do: String
+  def jparam_type(:jm_setFirstName), do: String
+  def jparam_type(:jm_setLastName), do: String
+  def jparam_type(:jm_setMiddleName), do: String
+  def jparam_type(:jm_setSuffixName), do: String
+  def jparam_type(:jm_setCompany), do: String
+  def jparam_type(:jm_setPositionAtCompany), do: String
+  def jparam_type(:jm_setMainEmail), do: String
+  def jparam_type(:jm_setSecondaryEmail), do: String
+  def jparam_type(:jm_setHomePhone), do: String
+  def jparam_type(:jm_setCellPhone), do: String
+  def jparam_type(:jm_setWorkPhone), do: String
+  def jparam_type(:jm_setOtherContact), do: String
+  def jparam_type(:jm_setElectronicContact), do: String
+  def jparam_type(:jm_setFax), do: String
+  def jparam_type(:jm_setRole), do: UserRole
+  def jparam_type(:jm_setEncryption), do: String
+  def jparam_type(:jm_setSecret), do: String
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(:jm_setPermissions), do: String
+  def jparam_type(:jm_setEnable), do: String
+  def jparam_type(:jm_setUserConfigurationInterface), do: UserConfigurationInterface
+  def jparam_type(:jm_validateSession), do: WeblisketSessionInterface
+  def jparam_type(:jm_updateSession), do: WeblisketSessionInterface
+  def jparam_type(_), do: nil
 
 
-setUserName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setUserName}).
 
-setPrefixName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setPrefixName}).
+  def jm_setUserName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setUserName")})
+    end)
+  end
 
-setFirstName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setFirstName}).
 
-setLastName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setLastName}).
+  def jm_setPrefixName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPrefixName")})
+    end)
+  end
 
-setMiddleName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setMiddleName}).
 
-setSuffixName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSuffixName}).
+  def jm_setFirstName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setFirstName")})
+    end)
+  end
 
-setCompany(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setCompany}).
 
-setPositionAtCompany(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setPositionAtCompany}).
+  def jm_setLastName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setLastName")})
+    end)
+  end
 
-setMainEmail(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setMainEmail}).
 
-setSecondaryEmail(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSecondaryEmail}).
+  def jm_setMiddleName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setMiddleName")})
+    end)
+  end
 
-setHomePhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setHomePhone}).
 
-setCellPhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setCellPhone}).
+  def jm_setSuffixName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSuffixName")})
+    end)
+  end
 
-setWorkPhone(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setWorkPhone}).
 
-setOtherContact(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setOtherContact}).
+  def jm_setCompany(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setCompany")})
+    end)
+  end
 
-setElectronicContact(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setElectronicContact}).
 
-setFax(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setFax}).
+  def jm_setPositionAtCompany(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPositionAtCompany")})
+    end)
+  end
 
-setRole(This, ARole) ->
-    erlang:error({abstract_method, setRole}).
 
-setEncryption(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setEncryption}).
+  def jm_setMainEmail(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setMainEmail")})
+    end)
+  end
 
-setSecret(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSecret}).
 
-setPassword(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setPassword}).
+  def jm_setSecondaryEmail(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSecondaryEmail")})
+    end)
+  end
 
-setPermissions(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setPermissions}).
 
-enable(This) ->
-    erlang:error({abstract_method, enable}).
+  def jm_setHomePhone(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setHomePhone")})
+    end)
+  end
 
-setEnable(This, Enable) when (is_list(Enable) orelse Enable =:= undefined) ->
-    erlang:error({abstract_method, setEnable}).
 
-getUserName(This) ->
-    erlang:error({abstract_method, getUserName}).
+  def jm_setCellPhone(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setCellPhone")})
+    end)
+  end
 
-getPrefixName(This) ->
-    erlang:error({abstract_method, getPrefixName}).
 
-getFirstName(This) ->
-    erlang:error({abstract_method, getFirstName}).
+  def jm_setWorkPhone(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setWorkPhone")})
+    end)
+  end
 
-getLastName(This) ->
-    erlang:error({abstract_method, getLastName}).
 
-getMiddleName(This) ->
-    erlang:error({abstract_method, getMiddleName}).
+  def jm_setOtherContact(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setOtherContact")})
+    end)
+  end
 
-getSuffixName(This) ->
-    erlang:error({abstract_method, getSuffixName}).
 
-getCompany(This) ->
-    erlang:error({abstract_method, getCompany}).
+  def jm_setElectronicContact(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setElectronicContact")})
+    end)
+  end
 
-getPositionAtCompany(This) ->
-    erlang:error({abstract_method, getPositionAtCompany}).
 
-getMainEmail(This) ->
-    erlang:error({abstract_method, getMainEmail}).
+  def jm_setFax(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setFax")})
+    end)
+  end
 
-getSecondaryEmail(This) ->
-    erlang:error({abstract_method, getSecondaryEmail}).
 
-getHomePhone(This) ->
-    erlang:error({abstract_method, getHomePhone}).
+  def jm_setRole(this, p_aRole) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setRole")})
+    end)
+  end
 
-getCellPhone(This) ->
-    erlang:error({abstract_method, getCellPhone}).
 
-getWorkPhone(This) ->
-    erlang:error({abstract_method, getWorkPhone}).
+  def jm_setEncryption(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setEncryption")})
+    end)
+  end
 
-getOtherContact(This) ->
-    erlang:error({abstract_method, getOtherContact}).
 
-getElectronicContact(This) ->
-    erlang:error({abstract_method, getElectronicContact}).
+  def jm_setSecret(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSecret")})
+    end)
+  end
 
-getFax(This) ->
-    erlang:error({abstract_method, getFax}).
 
-getRole(This) ->
-    erlang:error({abstract_method, getRole}).
+  def jm_setPassword(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPassword")})
+    end)
+  end
 
-getEncryption(This) ->
-    erlang:error({abstract_method, getEncryption}).
 
-getSecret(This) ->
-    erlang:error({abstract_method, getSecret}).
+  def jm_setPermissions(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPermissions")})
+    end)
+  end
 
-getPassword(This) ->
-    erlang:error({abstract_method, getPassword}).
 
-getPermissions(This) ->
-    erlang:error({abstract_method, getPermissions}).
+  def jm_enable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "enable")})
+    end)
+  end
 
-getUserConfigurationInterface(This) ->
-    erlang:error({abstract_method, getUserConfigurationInterface}).
 
-setUserConfigurationInterface(This, UserConfigurationInterface) ->
-    erlang:error({abstract_method, setUserConfigurationInterface}).
+  def jm_setEnable(this, p_enable) when (is_binary(p_enable) or is_nil(p_enable)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setEnable")})
+    end)
+  end
 
-toPasswordHashMap(This) ->
-    erlang:error({abstract_method, toPasswordHashMap}).
 
-validateSession(This, WeblisketSession) ->
-    erlang:error({abstract_method, validateSession}).
+  def jm_getUserName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUserName")})
+    end)
+  end
 
-updateSession(This, WeblisketSession) ->
-    erlang:error({abstract_method, updateSession}).
 
-isSessionValid(This) ->
-    erlang:error({abstract_method, isSessionValid}).
+  def jm_getPrefixName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPrefixName")})
+    end)
+  end
+
+
+  def jm_getFirstName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFirstName")})
+    end)
+  end
+
+
+  def jm_getLastName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getLastName")})
+    end)
+  end
+
+
+  def jm_getMiddleName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getMiddleName")})
+    end)
+  end
+
+
+  def jm_getSuffixName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSuffixName")})
+    end)
+  end
+
+
+  def jm_getCompany(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCompany")})
+    end)
+  end
+
+
+  def jm_getPositionAtCompany(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPositionAtCompany")})
+    end)
+  end
+
+
+  def jm_getMainEmail(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getMainEmail")})
+    end)
+  end
+
+
+  def jm_getSecondaryEmail(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSecondaryEmail")})
+    end)
+  end
+
+
+  def jm_getHomePhone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getHomePhone")})
+    end)
+  end
+
+
+  def jm_getCellPhone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCellPhone")})
+    end)
+  end
+
+
+  def jm_getWorkPhone(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getWorkPhone")})
+    end)
+  end
+
+
+  def jm_getOtherContact(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getOtherContact")})
+    end)
+  end
+
+
+  def jm_getElectronicContact(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getElectronicContact")})
+    end)
+  end
+
+
+  def jm_getFax(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFax")})
+    end)
+  end
+
+
+  def jm_getRole(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getRole")})
+    end)
+  end
+
+
+  def jm_getEncryption(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getEncryption")})
+    end)
+  end
+
+
+  def jm_getSecret(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSecret")})
+    end)
+  end
+
+
+  def jm_getPassword(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPassword")})
+    end)
+  end
+
+
+  def jm_getPermissions(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPermissions")})
+    end)
+  end
+
+
+  def jm_getUserConfigurationInterface(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUserConfigurationInterface")})
+    end)
+  end
+
+
+  def jm_setUserConfigurationInterface(this, p_userConfigurationInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setUserConfigurationInterface")})
+    end)
+  end
+
+
+  def jm_toPasswordHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toPasswordHashMap")})
+    end)
+  end
+
+
+  def jm_validateSession(this, p_weblisketSession) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "validateSession")})
+    end)
+  end
+
+
+  def jm_updateSession(this, p_weblisketSession) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "updateSession")})
+    end)
+  end
+
+
+  def jm_isSessionValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isSessionValid")})
+    end)
+  end
+end
+
 

@@ -1,169 +1,221 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.sql
-% import java.sql.ResultSet
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.init.db.DbConnectionInfo
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.sql
 
--module('AbSqlColumn').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbSqlColumn do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlTable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlTable
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'LARGEST_INT_VALUE_IN_COLUMN'}, "\nLargest Int Value in column: "),
-    put({This, 'METHOD_GET_LARGETS_INTEGER_IN_COLUMN'}, "getLargestIntegerInColumn"),
-    put({This, 'METHOD_GET_COLUMN'}, "getColumn"),
-    put({This, 'METHOD_GET_COLUMN_WHERE'}, "getColumnWhere"),
-    put({This, 'INVALID_RESULT'}, "-1"),
-    ok.
+  def jparam_type(:jm_getColumn), do: String
+  def jparam_type(_), do: nil
 
 
-new(DatabaseConnectionInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DatabaseConnectionInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :LARGEST_INT_VALUE_IN_COLUMN, nil)
+    JR.put(this, :METHOD_GET_LARGETS_INTEGER_IN_COLUMN, nil)
+    JR.put(this, :METHOD_GET_COLUMN, nil)
+    JR.put(this, :METHOD_GET_COLUMN_WHERE, nil)
+    JR.put(this, :INVALID_RESULT, nil)
+    nil
+  end
 
-'$init'(This, DatabaseConnectionInfoInterface) ->
-        'AbSqlTable':'$init'(This, DatabaseConnectionInfoInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :LARGEST_INT_VALUE_IN_COLUMN, "\nLargest Int Value in column: ")
+        JR.rput(this, :METHOD_GET_LARGETS_INTEGER_IN_COLUMN, "getLargestIntegerInColumn")
+        JR.rput(this, :METHOD_GET_COLUMN, "getColumn")
+        JR.rput(this, :METHOD_GET_COLUMN_WHERE, "getColumnWhere")
+        JR.rput(this, :INVALID_RESULT, "-1")
+    nil
+  end
 
-getLargestIntegerInColumnWhere(This, ColumnName, Key, Value) when (is_list(ColumnName) orelse ColumnName =:= undefined), (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FROM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Value),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-        SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        try
-            put({local, largest}, 0),
-            Rset = (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                IntValue = (get({Rset, '$class'})):getInt(Rset, ColumnName),
-                case (IntValue > get({local, largest})) of
-                    true ->
-                    put({local, largest}, IntValue);
-                    false -> ok
-                end,
-                Loop();
-            false -> ok end end)(),
-            LargestAsString = (get({get({local, largest}), '$class'})):toString(get({local, largest})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, SqlStatement),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'LARGEST_INT_VALUE_IN_COLUMN'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, LargestAsString),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_LARGETS_INTEGER_IN_COLUMN'}));
-                false -> ok
-            end,
-            LargestAsString
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_LARGETS_INTEGER_IN_COLUMN'}), E);
-                false -> ok
-            end,
-            get({This, 'INVALID_RESULT'})
-        end.
 
-getColumn(This, ColumnName) when (is_list(ColumnName) orelse ColumnName =:= undefined) ->
-        Column = 'BasicArrayListD':new(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FROM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        try
-            Rset = (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                Field = (fun(Target_N67986) -> (get({Target_N67986, '$class'})):toString(Target_N67986) end)((get({Rset, '$class'})):getObject(Rset, ColumnName)),
-                (get({Column, '$class'})):add(Column, Field),
-                Loop();
-            false -> ok end end)(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, SqlStatement),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'COLUMN_VALUE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({Column, '$class'})):toString(Column)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_COLUMN'}));
-                false -> ok
-            end,
-            Column
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_COLUMN'}), E);
-                false -> ok
-            end,
-            Column
-        end.
+  def jnew(p_databaseConnectionInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_databaseConnectionInfoInterface)
+    this
+  end
 
-getColumnWhere(This, ColumnName, Key, Value) when (is_list(ColumnName) orelse ColumnName =:= undefined), (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'FROM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getTableName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Value),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-        SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-        Column = 'BasicArrayListD':new(),
-        put({local, rset}, undefined),
-        put({local, field}, undefined),
-        try
-            put({local, rset}, (get({This, '$class'})):executeSQLStatement(This, SqlStatement)),
-            (fun Loop() -> case (get({get({local, rset}), '$class'})):next(get({local, rset})) of true ->
-                put({local, field}, (fun(Target_N69465) -> (get({Target_N69465, '$class'})):toString(Target_N69465) end)((get({get({local, rset}), '$class'})):getObject(get({local, rset}), ColumnName))),
-                (get({Column, '$class'})):add(Column, get({local, field})),
-                Loop();
-            false -> ok end end)(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, SqlStatement),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'COLUMN_VALUE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({Column, '$class'})):toString(Column)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({This, 'METHOD_GET_COLUMN_WHERE'}));
-                false -> ok
-            end,
-            Column
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), SqlStatement]), This, get({This, 'METHOD_GET_COLUMN_WHERE'}), E);
-                false -> ok
-            end,
-            Column
-        end.
+  def jinit(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlTable.jinit(this, p_databaseConnectionInfoInterface)
+        AbSqlColumn.jinitfields(this)
+    end)
+  end
+
+
+  def jm_getLargestIntegerInColumnWhere(this, p_columnName, p_key, p_value) when (is_binary(p_columnName) or is_nil(p_columnName)) and (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SELECT)])
+        JR.call(l_stringBuffer, :jm_append, [p_columnName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :FROM)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getTableName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :WHERE)])
+        JR.call(l_stringBuffer, :jm_append, [p_key])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :EQUAL_QUOTE)])
+        JR.call(l_stringBuffer, :jm_append, [p_value])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CLOSE_QUOTE)])
+        l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+        try do
+            JR.lset(f, :largest, 0)
+            l_rset = JR.implicit(this, __MODULE__, :jm_executeSQLStatement, [l_sqlStatement])
+            JR.jwhile(fn -> JR.call(l_rset, :jm_next, []) end, fn ->
+                l_intValue = JR.call(l_rset, :jm_getInt, [p_columnName])
+                if (l_intValue > JR.lget(f, :largest)) do
+                    JR.lset(f, :largest, l_intValue)
+                end
+            end)
+            l_largestAsString = JR.call(JR.lget(f, :largest), :jm_toString, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SQL_STATEMENT_LABEL)])
+                JR.call(l_stringBuffer, :jm_append, [l_sqlStatement])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :LARGEST_INT_VALUE_IN_COLUMN)])
+                JR.call(l_stringBuffer, :jm_append, [l_largestAsString])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :METHOD_GET_LARGETS_INTEGER_IN_COLUMN)])
+            end
+            throw({:jreturn, l_largestAsString})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(l_sqlStatement), this, JR.get(this, :METHOD_GET_LARGETS_INTEGER_IN_COLUMN), JR.lget(f, :e)])
+            end
+            throw({:jreturn, JR.get(this, :INVALID_RESULT)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getLargestIntegerInColumnWhere(this, a1, a2, a3), do: JR.scall(AbSqlTable, :jm_getLargestIntegerInColumnWhere, [this, a1, a2, a3])
+
+
+  def jm_getColumn(this, p_columnName) when (is_binary(p_columnName) or is_nil(p_columnName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_column = BasicArrayListD.jnew()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SELECT)])
+        JR.call(l_stringBuffer, :jm_append, [p_columnName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :FROM)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getTableName, [])])
+        l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+        try do
+            l_rset = JR.implicit(this, __MODULE__, :jm_executeSQLStatement, [l_sqlStatement])
+            JR.jwhile(fn -> JR.call(l_rset, :jm_next, []) end, fn ->
+                l_field = JR.call(JR.call(l_rset, :jm_getObject, [p_columnName]), :jm_toString, [])
+                JR.call(l_column, :jm_add, [l_field])
+            end)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SQL_STATEMENT_LABEL)])
+                JR.call(l_stringBuffer, :jm_append, [l_sqlStatement])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :COLUMN_VALUE)])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_column, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :METHOD_GET_COLUMN)])
+            end
+            throw({:jreturn, l_column})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(l_sqlStatement), this, JR.get(this, :METHOD_GET_COLUMN), JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_column})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getColumn(this, a1), do: JR.scall(AbSqlTable, :jm_getColumn, [this, a1])
+
+
+  def jm_getColumnWhere(this, p_columnName, p_key, p_value) when (is_binary(p_columnName) or is_nil(p_columnName)) and (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SELECT)])
+        JR.call(l_stringBuffer, :jm_append, [p_columnName])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :FROM)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getTableName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :WHERE)])
+        JR.call(l_stringBuffer, :jm_append, [p_key])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :EQUAL_QUOTE)])
+        JR.call(l_stringBuffer, :jm_append, [p_value])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CLOSE_QUOTE)])
+        l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+        l_column = BasicArrayListD.jnew()
+        JR.lset(f, :rset, nil)
+        JR.lset(f, :field, nil)
+        try do
+            JR.lset(f, :rset, JR.implicit(this, __MODULE__, :jm_executeSQLStatement, [l_sqlStatement]))
+            JR.jwhile(fn -> JR.call(JR.lget(f, :rset), :jm_next, []) end, fn ->
+                JR.lset(f, :field, JR.call(JR.call(JR.lget(f, :rset), :jm_getObject, [p_columnName]), :jm_toString, []))
+                JR.call(l_column, :jm_add, [JR.lget(f, :field)])
+            end)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SQL_STATEMENT_LABEL)])
+                JR.call(l_stringBuffer, :jm_append, [l_sqlStatement])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :COLUMN_VALUE)])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_column, :jm_toString, [])])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :METHOD_GET_COLUMN_WHERE)])
+            end
+            throw({:jreturn, l_column})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(l_sqlStatement), this, JR.get(this, :METHOD_GET_COLUMN_WHERE), JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_column})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getColumnWhere(this, a1, a2, a3), do: JR.scall(AbSqlTable, :jm_getColumnWhere, [this, a1, a2, a3])
+end
+
 

@@ -16,6 +16,7 @@
 defmodule TweenedImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -59,11 +60,11 @@ defmodule TweenedImageAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         TweenedImageAnimation.jinitfields(this)
-        JR.put(this, :image, p_image)
+        JR.rput(this, :image, p_image)
         JR.put(this, :dx, p_dx)
         JR.put(this, :dy, p_dy)
         JR.put(this, :totalFrames, p_totalFrames)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
     end)
   end
 

@@ -1,73 +1,109 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2019 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.android
-% import java.util.List
-% import android.app.ActivityManager
-% import android.app.ActivityManager.RunningServiceInfo
-% import android.content.ComponentName
-% import android.content.Context
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.communication.log.LogUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2019 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.android
 
--module('AndroidServicesUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule AndroidServicesUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'AndroidServicesUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, resourceUtil}, 'ResourceUtil':getInstance()),
-    put({This, 'SERVICE_LIMIT_MAX'}, 1000),
-    put({This, 'IS_SERVICE_RUNNING'}, "isServiceRunning"),
-    put({This, 'SERVICE_NOT_FOUND_RUNNING'}, "Service not found Running: "),
-    ok.
+  def jparam_type(:jm_isServiceRunning), do: String
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AndroidServicesUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :resourceUtil, nil)
+    JR.put(this, :SERVICE_LIMIT_MAX, 0)
+    JR.put(this, :IS_SERVICE_RUNNING, nil)
+    JR.put(this, :SERVICE_NOT_FOUND_RUNNING, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :resourceUtil, ResourceUtil.jm_getInstance())
+        JR.put(this, :SERVICE_LIMIT_MAX, 1000)
+        JR.rput(this, :IS_SERVICE_RUNNING, "isServiceRunning")
+        JR.rput(this, :SERVICE_NOT_FOUND_RUNNING, "Service not found Running: ")
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'AndroidServicesUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    AndroidServicesUtil.jstatic_instance()
+  end
 
-isServiceRunning(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        try
-        ActivityManager = (fun(Target_N66107) -> (get({Target_N66107, '$class'})):getSystemService(Target_N66107, get({'Context', 'ACTIVITY_SERVICE'})) end)((get({get({This, resourceUtil}), '$class'})):getContext(get({This, resourceUtil}))),
-        RunningServicesList = (get({ActivityManager, '$class'})):getRunningServices(ActivityManager, get({This, 'SERVICE_LIMIT_MAX'})),
-        put({local, runningServiceInfo}, undefined),
-        put({local, serviceComponent}, undefined),
-        put({local, serviceName}, undefined),
-        Size = (get({RunningServicesList, '$class'})):size(RunningServicesList),
-        lists:foreach(fun(Index) ->
-            put({local, runningServiceInfo}, (get({RunningServicesList, '$class'})):get(RunningServicesList, Index)),
-            put({local, serviceComponent}, get({get({local, runningServiceInfo}), service})),
-            put({local, serviceName}, (get({get({local, serviceComponent}), '$class'})):toString(get({local, serviceComponent}))),
-            case (allbinary_java:index_of(get({local, serviceName}), Name) >= 0) of
-                true ->
-                throw({'$return', true});
-                false -> ok
+
+  def jm_isServiceRunning(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_activityManager = JR.call(JR.call(JR.get(this, :resourceUtil), :jm_getContext, []), :jm_getSystemService, [Context.jstatic_ACTIVITY_SERVICE()])
+        l_runningServicesList = JR.call(l_activityManager, :jm_getRunningServices, [JR.get(this, :SERVICE_LIMIT_MAX)])
+        JR.lset(f, :runningServiceInfo, nil)
+        JR.lset(f, :serviceComponent, nil)
+        JR.lset(f, :serviceName, nil)
+        l_size = JR.call(l_runningServicesList, :jm_size, [])
+        (jloop_n70134 = fn jloop_n70134, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :runningServiceInfo, JR.call(l_runningServicesList, :jm_get, [l_index]))
+            JR.lset(f, :serviceComponent, JR.get(JR.lget(f, :runningServiceInfo), :service))
+            JR.lset(f, :serviceName, JR.call(JR.lget(f, :serviceComponent), :jm_toString, []))
+            if (JR.index_of(JR.lget(f, :serviceName), p_name) >= 0) do
+                throw({:jreturn, true})
             end
-        end, lists:seq(0, Size - 1)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({This, 'SERVICE_NOT_FOUND_RUNNING'}), Name]), This, get({This, 'IS_SERVICE_RUNNING'})),
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n70134.(jloop_n70134, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70134.(jloop_n70134, 0))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :SERVICE_NOT_FOUND_RUNNING)) <> JR.str(p_name), this, JR.get(this, :IS_SERVICE_RUNNING)])
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

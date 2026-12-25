@@ -1,70 +1,105 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.globals
-% import org.allbinary.business.init.InitInfo
-% import org.allbinary.logic.string.StringValidationUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.globals
 
--module('WebAppUrlGlobals').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule WebAppUrlGlobals do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('UrlGlobalsInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: UrlGlobalsInterface
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, path}, undefined),
-    put({This, isWebappPathSet}, false),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'UrlGlobalsInterface':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_setWebappPath), do: String
+  def jparam_type(_), do: nil
 
 
-isTestingMode(This) ->
-        (fun(Target_N65720) -> (get({Target_N65720, '$class'})):isTesting(Target_N65720) end)('InitInfo':getInstance()).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :path, nil)
+    JR.put(this, :isWebappPathSet, false)
+    nil
+  end
 
-getWebappPath(This) ->
-        get({This, path}).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        JR.put(this, :isWebappPathSet, false)
+    nil
+  end
 
-setWebappPath(This, Path) when (is_list(Path) orelse Path =:= undefined) ->
-        put({local, path}, Path),
-        put({local, path}, get({local, path})),
-        put({This, isWebappPathSet}, true).
+  def jinit(this) do
+    UrlGlobalsInterface.jinit(this)
+    jinitfields(this)
+  end
 
-getTestHtmlPath(This) ->
-        (fun(Target_N65917) -> (get({Target_N65917, '$class'})):getTestHtmlPath(Target_N65917) end)('InitInfo':getInstance()).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getMainPath(This) ->
-        try
-        MainPath = (fun(Target_N65983) -> (get({Target_N65983, '$class'})):getMainPath(Target_N65983) end)('InitInfo':getInstance()),
-        case (not (fun(Target_N66030) -> (get({Target_N66030, '$class'})):isEmpty(Target_N66030, MainPath) end)('StringValidationUtil':getInstance())) of
-            true ->
-            throw({'$return', MainPath});
-            false ->
-            case get({This, isWebappPathSet}) of
-            true ->
-            throw({'$return', (get({This, '$class'})):getWebappPath(This)});
-            false ->
-            erlang:error({'Exception', "Webapp Path is not set"})
+
+  def jm_isTestingMode(this) do
+    _ = this
+    JR.call(InitInfo.jm_getInstance(), :jm_isTesting, [])
+  end
+
+
+  def jm_getWebappPath(this) do
+    _ = this
+    JR.get(this, :path)
+  end
+
+
+  def jm_setWebappPath(this, p_path) when (is_binary(p_path) or is_nil(p_path)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :path, p_path)
+        JR.lset(f, :path, JR.lget(f, :path))
+        JR.put(this, :isWebappPathSet, true)
+    end)
+  end
+
+  def jm_setWebappPath(this, a1), do: JR.scall(UrlGlobalsInterface, :jm_setWebappPath, [this, a1])
+
+
+  def jm_getTestHtmlPath(this) do
+    _ = this
+    JR.call(InitInfo.jm_getInstance(), :jm_getTestHtmlPath, [])
+  end
+
+
+  def jm_getMainPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_mainPath = JR.call(InitInfo.jm_getInstance(), :jm_getMainPath, [])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_mainPath]) do
+            throw({:jreturn, l_mainPath})
+        else
+            if JR.get(this, :isWebappPathSet) do
+            throw({:jreturn, JR.call(this, :jm_getWebappPath, [])})
+        else
+            throw({:jexception, JR.exception("Exception", "Webapp Path is not set")})
         end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

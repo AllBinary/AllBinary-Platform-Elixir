@@ -16,6 +16,7 @@
 defmodule RaceTrackStartPointUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_get, 3), do: true
   def jstatic_method?(_, _), do: false
@@ -49,16 +50,12 @@ defmodule RaceTrackStartPointUtil do
 
   def jm_get(p_geographicMapInterface, p_pathFindingInfo, p_index) when is_integer(p_index) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :index, p_index)
-        JR.lset(f, :list, JR.call(JR.lget(f, :pathFindingInfo), :jm_getStartPathFindingNodeList, []))
-        JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-        JR.lset(f, :geographicMapCellPosition, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition))
-        JR.lset(f, :point, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getPoint, []))
-        throw({:jreturn, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(JR.lget(f, :point), :jm_getX, []), JR.add(JR.call(JR.lget(f, :point), :jm_getY, []), JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getHalfCellHeight, []))])})
+      _ = nil
+        l_list = JR.call(p_pathFindingInfo, :jm_getStartPathFindingNodeList, [])
+        l_startPathFindingNode = JR.call(l_list, :jm_get, [p_index])
+        l_geographicMapCellPosition = JR.get(l_startPathFindingNode, :geographicMapCellPosition)
+        l_point = JR.call(l_geographicMapCellPosition, :jm_getPoint, [])
+        throw({:jreturn, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(l_point, :jm_getX, []), JR.int32(JR.call(l_point, :jm_getY, []) + JR.call(JR.call(p_geographicMapInterface, :jm_getAllBinaryTiledLayer, []), :jm_getHalfCellHeight, []))])})
     end)
   end
 end

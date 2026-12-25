@@ -16,6 +16,7 @@
 defmodule ImageCopyUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -24,8 +25,18 @@ defmodule ImageCopyUtil do
   def jparam_type(:jm_createImage), do: MidpImage
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopyUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageCopyUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -43,18 +54,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :imageCreationUtil, ImageCreationUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :imageCreationUtil, ImageCreationUtil.jm_getInstance())
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
-        JR.put(this, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
-        JR.put(this, :features, Features.jm_getInstance())
-        JR.put(this, :NO_COPY, "J2ME does not need to copy images after initial loading")
+        JR.rput(this, :gameFeatureFactory, GameFeatureFactory.jm_getInstance())
+        JR.rput(this, :features, Features.jm_getInstance())
+        JR.rput(this, :NO_COPY, "J2ME does not need to copy images after initial loading")
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     ImageCopyUtil.jstatic_instance()
   end
 
@@ -102,6 +114,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
 
 
   def jm_createImageScale(this, p_originalImage, p_canvasScale, p_resize) when is_number(p_canvasScale) and is_boolean(p_resize) do
+    p_canvasScale = JR.f32(p_canvasScale)
     JR.method(fn ->
       _ = this
       f = JR.frame()
@@ -110,8 +123,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :NO_COPY), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.exception("Exception", "")])
             throw({:jreturn, p_originalImage})
         end
-        JR.lset(f, :newWidth, JR.int32(((JR.call(p_originalImage, :jm_getWidth, []) * p_canvasScale))))
-        JR.lset(f, :newHeight, JR.int32(((JR.call(p_originalImage, :jm_getHeight, []) * p_canvasScale))))
+        JR.lset(f, :newWidth, JR.int32(JR.d2i(((JR.i2f(JR.call(p_originalImage, :jm_getWidth, [])) * p_canvasScale)))))
+        JR.lset(f, :newHeight, JR.int32(JR.d2i(((JR.i2f(JR.call(p_originalImage, :jm_getHeight, [])) * p_canvasScale)))))
         if p_resize do
             if (JR.lget(f, :newWidth) < JR.lget(f, :newHeight)) do
                 JR.lset(f, :newWidth, JR.lget(f, :newHeight))
@@ -122,8 +135,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageCopy
         end
         l_image = JR.call(JR.get(this, :imageCreationUtil), :jm_createImageWH, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)])
         if JR.call(l_image, :jm_isMutable, []) do
-            l_halfWidthDelta = JR.divide(((JR.lget(f, :newWidth) - JR.call(p_originalImage, :jm_getWidth, []))), 2)
-            l_halfHeightDelta = JR.divide(((JR.lget(f, :newHeight) - JR.call(p_originalImage, :jm_getHeight, []))), 2)
+            l_halfWidthDelta = div((JR.int32(JR.lget(f, :newWidth) - JR.call(p_originalImage, :jm_getWidth, []))), 2)
+            l_halfHeightDelta = div((JR.int32(JR.lget(f, :newHeight) - JR.call(p_originalImage, :jm_getHeight, []))), 2)
             l_graphics = JR.call(l_image, :jm_getGraphics, [])
             JR.call(l_graphics, :jm_drawImage, [p_originalImage, l_halfWidthDelta, l_halfHeightDelta, JR.get(this, :anchor)])
             throw({:jreturn, l_image})

@@ -16,6 +16,7 @@
 defmodule StaticPathGenerator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PathGeneratorInterface]
   def jstatic_method?(_, _), do: false
@@ -34,8 +35,8 @@ defmodule StaticPathGenerator do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil
   end
 
@@ -60,10 +61,7 @@ defmodule StaticPathGenerator do
   def jm_init(this, p_geographicMapInterface, p_totalPaths) when is_integer(p_totalPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :totalPaths, p_totalPaths)
+      _ = nil
         nil
     end)
   end
@@ -74,19 +72,20 @@ defmodule StaticPathGenerator do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapCellPositionFactory, p_geographicMapCellPositionFactory)
-      JR.lset(f, :pathList, p_pathList)
-        JR.lset(f, :list, BasicArrayListD.jnew())
-        JR.lset(f, :size, JR.call(JR.lget(f, :pathList), :jm_size, []))
+        l_list = BasicArrayListD.jnew()
+        l_size = JR.call(p_pathList, :jm_size, [])
         JR.lset(f, :basicGeographicMapCellPosition, nil)
         JR.lset(f, :geographicMapCellPosition, nil)
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :basicGeographicMapCellPosition, JR.call(JR.lget(f, :pathList), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionFactory), :jm_getAt, [JR.call(JR.lget(f, :basicGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :basicGeographicMapCellPosition), :jm_getRow, [])]))
-            JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :geographicMapCellPosition)])
-        end)
-        throw({:jreturn, JR.lget(f, :list)})
+        (jloop_n71643 = fn jloop_n71643, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :basicGeographicMapCellPosition, JR.call(p_pathList, :jm_get, [l_index]))
+            JR.lset(f, :geographicMapCellPosition, JR.call(p_geographicMapCellPositionFactory, :jm_getAt, [JR.call(JR.lget(f, :basicGeographicMapCellPosition), :jm_getColumn, []), JR.call(JR.lget(f, :basicGeographicMapCellPosition), :jm_getRow, [])]))
+            JR.call(l_list, :jm_add, [JR.lget(f, :geographicMapCellPosition)])
+            jloop_n71643.(jloop_n71643, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71643.(jloop_n71643, 0))
+        throw({:jreturn, l_list})
     end)
   end
 
@@ -96,38 +95,42 @@ defmodule StaticPathGenerator do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :geographicMapCellHistory, p_geographicMapCellHistory)
-      JR.lset(f, :pathFindingInfo, p_pathFindingInfo)
-      JR.lset(f, :totalPaths, p_totalPaths)
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
+        l_commonStrings = CommonStrings.jm_getInstance()
         try do
-            JR.lset(f, :pathCacheFactory, PathCacheFactory.jm_getInstance())
-            JR.lset(f, :mapIdInteger, JR.call(JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getDataId, []))
-            JR.lset(f, :list, JR.call(JR.lget(f, :pathCacheFactory), :jm_getOrCreate, [JR.lget(f, :mapIdInteger)]))
+            l_pathCacheFactory = PathCacheFactory.jm_getInstance()
+            l_mapIdInteger = JR.call(JR.call(p_geographicMapInterface, :jm_getAllBinaryTiledLayer, []), :jm_getDataId, [])
+            JR.lset(f, :list, JR.call(l_pathCacheFactory, :jm_getOrCreate, [l_mapIdInteger]))
             if (JR.lget(f, :list) == JR.call(JR.get(this, :basicArrayListUtil), :jm_getImmutableInstance, [])) do
                 JR.lset(f, :list, BasicArrayListD.jnew())
-                JR.lset(f, :smallIntegerSingletonFactory, SmallIntegerSingletonFactory.jm_getInstance())
-                JR.lset(f, :geographicMapCellPositionFactory, JR.call(JR.lget(f, :geographicMapInterface), :jm_getGeographicMapCellPositionFactory, []))
-                JR.lset(f, :id, JR.add(JR.get(PathData.jm_getInstance(), :OFFSET), JR.call(JR.lget(f, :mapIdInteger), :jm_intValue, [])))
-                JR.lset(f, :basicList, JR.call(JR.lget(f, :pathCacheFactory), :jm_getOrCreate, [JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.lget(f, :id)])]))
-                JR.lset(f, :size, JR.call(JR.lget(f, :basicList), :jm_size, []))
+                l_smallIntegerSingletonFactory = SmallIntegerSingletonFactory.jm_getInstance()
+                l_geographicMapCellPositionFactory = JR.call(p_geographicMapInterface, :jm_getGeographicMapCellPositionFactory, [])
+                l_id = JR.add(JR.get(GeographicMapPathData.jm_getInstance(), :OFFSET), JR.call(l_mapIdInteger, :jm_intValue, []))
+                l_basicList = JR.call(l_pathCacheFactory, :jm_getOrCreate, [JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [l_id])])
+                l_size = JR.call(l_basicList, :jm_size, [])
                 JR.lset(f, :pathList, nil)
-                JR.lset(f, :index, 0)
-                JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                    JR.lset(f, :pathList, JR.call(this, :jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList, [JR.lget(f, :geographicMapCellPositionFactory), JR.call(JR.lget(f, :basicList), :jm_get, [JR.lget(f, :index)])]))
+                (jloop_n72598 = fn jloop_n72598, l_index ->
+                  if (l_index < l_size) do
+                    JR.lset(f, :pathList, __MODULE__.jm_getGeographicMapCellPositionListFromBasicGeographicMapCellPositionList(this, l_geographicMapCellPositionFactory, JR.call(l_basicList, :jm_get, [l_index])))
                     JR.call(JR.lget(f, :list), :jm_add, [JR.lget(f, :pathList)])
-                end)
-                JR.call(JR.lget(f, :pathCacheFactory), :jm_add, [JR.lget(f, :mapIdInteger), JR.lget(f, :list)])
-                JR.call(JR.lget(f, :pathCacheFactory), :jm_remove, [JR.call(JR.lget(f, :smallIntegerSingletonFactory), :jm_getAt, [JR.lget(f, :id)])])
+                    jloop_n72598.(jloop_n72598, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n72598.(jloop_n72598, 0))
+                JR.call(l_pathCacheFactory, :jm_add, [l_mapIdInteger, JR.lget(f, :list)])
+                JR.call(l_pathCacheFactory, :jm_remove, [JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [l_id])])
             end
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Using Cached Path(s): "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :list)])]), :jm_toString, []), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Using Cached Path(s): "]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :list)])]), :jm_toString, []), this, JR.get(l_commonStrings, :GET_INSTANCE)])
             throw({:jreturn, JR.lget(f, :list)})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.lget(f, :commonStrings), :EXCEPTION), this, JR.get(JR.lget(f, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
             throw({:jreturn, BasicArrayListD.jnew()})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

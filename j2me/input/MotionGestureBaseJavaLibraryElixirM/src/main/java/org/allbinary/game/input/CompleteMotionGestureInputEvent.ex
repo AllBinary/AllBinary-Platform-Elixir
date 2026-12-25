@@ -16,6 +16,7 @@
 defmodule CompleteMotionGestureInputEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jinterfaces(), do: [CompleteMotionGestureInputInterface]
   def jstatic_method?(_, _), do: false
@@ -37,9 +38,9 @@ defmodule CompleteMotionGestureInputEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :motionGestureInput, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :motionGestureInput, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
     nil
   end
 
@@ -60,10 +61,15 @@ defmodule CompleteMotionGestureInputEvent do
         try do
             JR.call(this, :jm_setMotionGestureInput, [p_motionGestureInput])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "InputToGameKeyEventAction", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -73,7 +79,7 @@ defmodule CompleteMotionGestureInputEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
     end)
   end
 
@@ -90,7 +96,7 @@ defmodule CompleteMotionGestureInputEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :motionGestureInput, p_motionGestureInput)
+        JR.rput(this, :motionGestureInput, p_motionGestureInput)
     end)
   end
 

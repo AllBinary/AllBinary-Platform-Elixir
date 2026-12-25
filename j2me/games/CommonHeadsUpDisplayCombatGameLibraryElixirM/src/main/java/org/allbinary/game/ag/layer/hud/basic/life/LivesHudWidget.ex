@@ -16,6 +16,7 @@
 defmodule LivesHudWidget do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicHud
   def jinterfaces(), do: [PaintableInterface]
   def jstatic_method?(_, _), do: false
@@ -58,12 +59,12 @@ defmodule LivesHudWidget do
       _ = f
         BasicHud.jinit(this, p_location, p_direction, 2, JR.get(BasicColorFactory.jm_getInstance(), :WHITE))
         LivesHudWidget.jinitfields(this)
-        JR.put(this, :lifeInterface, p_lifeInterface)
+        JR.rput(this, :lifeInterface, p_lifeInterface)
         l_size = JR.int32(JR.call(JR.call(this, :jm_getLifeInterface, []), :jm_getMaxlives, []))
-        JR.put(this, :xArray, JR.anew(l_size, 0, "I"))
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :updateMaxWidth, (JR.call(JR.get(this, :lifeInterface), :jm_getMaxlives, []) * 16))
-        JR.put(this, :updateMaxHeight, 16)
+        JR.rput(this, :xArray, JR.anew(l_size, 0, "I"))
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :updateMaxWidth, JR.int32(JR.int32(JR.call(JR.get(this, :lifeInterface), :jm_getMaxlives, [])) * 16))
+        JR.rput(this, :updateMaxHeight, 16)
     end)
   end
 
@@ -74,13 +75,13 @@ defmodule LivesHudWidget do
       _ = nil
         JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
         l_maxLives = JR.int32(JR.call(JR.call(this, :jm_getLifeInterface, []), :jm_getMaxlives, []))
-        (jloop_n66411 = fn jloop_n66411, l_index ->
+        (jloop_n69839 = fn jloop_n69839, l_index ->
           if (l_index < l_maxLives) do
-            JR.aset(JR.get(this, :xArray), l_index, JR.add(JR.call(this, :jm_getX, []), (JR.int32(l_index * 16))))
-            jloop_n66411.(jloop_n66411, JR.int32(l_index + 1))
+            JR.aset(JR.get(this, :xArray), l_index, JR.int32(JR.call(this, :jm_getX, []) + (JR.int32(l_index * 16))))
+            jloop_n69839.(jloop_n69839, JR.int32(l_index + 1))
           end
         end
-        jloop_n66411.(jloop_n66411, 0))
+        jloop_n69839.(jloop_n69839, 0))
     end)
   end
 
@@ -90,7 +91,7 @@ defmodule LivesHudWidget do
       _ = this
       _ = nil
         JR.scall(BasicHud, :jm_onDisplayChangeEvent, [this, p_displayChangeEvent])
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -100,7 +101,7 @@ defmodule LivesHudWidget do
       _ = this
       _ = nil
         JR.scall(BasicHud, :jm_setX, [this, p_x])
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -114,7 +115,7 @@ defmodule LivesHudWidget do
       _ = f
         JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
         JR.lset(f, :index, JR.int32(JR.call(JR.call(this, :jm_getLifeInterface, []), :jm_get, [])))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.aget(JR.get(this, :xArray), JR.lget(f, :index)), JR.call(this, :jm_getY, [])])
         end)
     end)

@@ -1,73 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.jsp.JspTagException
-% import javax.servlet.jsp.tagext.Tag
-% import admin.taghelpers.MultipartRequestParamForwardHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import tags.CustomTagSupport
-% import tags.HelperTag
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('MultipartRequestParamForwardTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MultipartRequestParamForwardTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CustomTagSupport', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CustomTagSupport
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, page}, undefined),
-    put({This, command}, undefined),
-    put({This, paramVector}, undefined),
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'CustomTagSupport':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_setPage), do: String
+  def jparam_type(:jm_setCommand), do: String
+  def jparam_type(:jm_setParamVector), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-setPage(This, Page) when (is_list(Page) orelse Page =:= undefined) ->
-        put({This, page}, Page).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :page, nil)
+    JR.put(this, :command, nil)
+    JR.put(this, :paramVector, nil)
+    nil
+  end
 
-setCommand(This, Command) when (is_list(Command) orelse Command =:= undefined) ->
-        put({This, command}, Command).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-setParamVector(This, ParamVector) ->
-        put({This, paramVector}, ParamVector).
+  def jinit(this) do
+    CustomTagSupport.jinit(this)
+    jinitfields(this)
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-            ParentTag = (get({This, '$class'})):getParent(This),
-            (fun(Target_N66254) -> (get({Target_N66254, '$class'})):isValid(Target_N66254, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
-            HashMap = (fun(Target_N66304) -> (get({Target_N66304, '$class'})):createHashMap(Target_N66304) end)('StdUtil':getInstance()),
-            (get({HashMap, '$class'})):put(HashMap, get({'AbTagData', 'PARENT'}), ParentTag),
-            MultipartRequestParamForwardHelper = 'MultipartRequestParamForwardHelper':new(ParentTag, get({This, page}), get({This, command}), get({This, paramVector}), get({This, pageContext})),
-            (get({MultipartRequestParamForwardHelper, '$class'})):forward(MultipartRequestParamForwardHelper),
-            get({'Tag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'Tag', 'SKIP_BODY'})
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_setPage(this, p_page) when (is_binary(p_page) or is_nil(p_page)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :page, p_page)
+    end)
+  end
+
+  def jm_setPage(this, a1), do: JR.scall(CustomTagSupport, :jm_setPage, [this, a1])
+
+
+  def jm_setCommand(this, p_command) when (is_binary(p_command) or is_nil(p_command)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :command, p_command)
+    end)
+  end
+
+  def jm_setCommand(this, a1), do: JR.scall(CustomTagSupport, :jm_setCommand, [this, a1])
+
+
+  def jm_setParamVector(this, p_paramVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :paramVector, p_paramVector)
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_parentTag = JR.call(this, :jm_getParent, [])
+            JR.call(ParentInventoryTagHelper.jm_getInstance(), :jm_isValid, [this, l_parentTag])
+            l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_hashMap, :jm_put, [AbTagData.jstatic_PARENT(), l_parentTag])
+            l_multipartRequestParamForwardHelper = MultipartRequestParamForwardHelper.jnew(l_parentTag, JR.get(this, :page), JR.get(this, :command), JR.get(this, :paramVector), JR.get(this, :pageContext))
+            JR.call(l_multipartRequestParamForwardHelper, :jm_forward, [])
+            throw({:jreturn, J.Tag.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, J.Tag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, J.Tag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

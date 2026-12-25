@@ -16,6 +16,7 @@
 defmodule Vertex do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -34,9 +35,9 @@ defmodule Vertex do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :x, BasicDecimal.jnew(0))
-        JR.put(this, :y, BasicDecimal.jnew(0))
-        JR.put(this, :z, BasicDecimal.jnew(0))
+        JR.rput(this, :x, BasicDecimal.jnew(0))
+        JR.rput(this, :y, BasicDecimal.jnew(0))
+        JR.rput(this, :z, BasicDecimal.jnew(0))
     nil
   end
 

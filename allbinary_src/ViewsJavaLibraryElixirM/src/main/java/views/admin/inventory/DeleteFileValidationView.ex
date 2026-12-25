@@ -1,107 +1,147 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.inventory
-% import java.util.HashMap
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.inventory
 
--module('DeleteFileValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule DeleteFileValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InventoryItemView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: InventoryItemView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, id}, undefined),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :id, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'InventoryItemView':'$init'(This, TransformInfoInterface, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-        init_fields(This),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-getFormData(This) ->
-        HashMap = (fun(Target_N66127) -> (get({Target_N66127, '$class'})):toHashMap(Target_N66127) end)('RequestParams':new(get({This, request}))),
-        case (HashMap =:= undefined) of
-            true ->
-            erlang:error({'Exception', "No Request Params Found"});
-            false -> ok
-        end,
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({get({This, basicItemData}), 'ID'}))).
 
-isValid(This) ->
-        try
-        try
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66358) -> (get({Target_N66358, '$class'})):isNumber(Target_N66358, get({This, id})) end)('StringValidationUtil':getInstance()))) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            put({This, itemInterface}, (fun(Target_N66444) -> (get({Target_N66444, '$class'})):getItem(Target_N66444, get({This, id})) end)((fun(Target_N66451) -> (get({Target_N66451, '$class'})):getInventoryEntityInstance(Target_N66451) end)('InventoryEntityFactory':getInstance()))),
-            case (get({This, itemInterface}) =:= undefined) of
-                true ->
-                false;
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        InventoryItemView.jinit(this, p_transformInfoInterface, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        DeleteFileValidationView.jinitfields(this)
+        JR.call(this, :jm_getFormData, [])
+    end)
+  end
+
+
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(RequestParams.jnew(JR.get(this, :request)), :jm_toHashMap, [])
+        if (l_hashMap == nil) do
+            throw({:jexception, JR.exception("Exception", "No Request Params Found")})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        JR.rput(this, :id, JR.call(l_hashMap, :jm_get, [JR.get(JR.get(this, :basicItemData), :ID)]))
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if ((JR.get(this, :id) == nil) || !JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [JR.get(this, :id)])) do
+                throw({:jreturn, false})
+            end
+            JR.rput(this, :itemInterface, JR.call(JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, []), :jm_getItem, [JR.get(this, :id)]))
+            if (JR.get(this, :itemInterface) == nil) do
+                throw({:jreturn, false})
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            case ((get({This, id}) =:= undefined) orelse (not (fun(Target_N66810) -> (get({Target_N66810, '$class'})):isNumber(Target_N66810, get({This, id})) end)('StringValidationUtil':getInstance()))) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Id is not valid.<br />");
-                false -> ok
-            end,
-            case ((fun(Target_N66892) -> (get({Target_N66892, '$class'})):getItem(Target_N66892, get({This, id})) end)((fun(Target_N66899) -> (get({Target_N66899, '$class'})):getInventoryEntityInstance(Target_N66899) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br />");
-                false -> ok
-            end,
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            "Unkown Validation Error.<br />"
-        end.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'InventoryItemView':getTransformInfoInterface(This).
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            if ((JR.get(this, :id) == nil) || !JR.call(StringValidationUtil.jm_getInstance(), :jm_isNumber, [JR.get(this, :id)])) do
+                JR.call(l_stringBuffer, :jm_append, ["Id is not valid.<br />"])
+            end
+            if (JR.call(JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, []), :jm_getItem, [JR.get(this, :id)]) == nil) do
+                JR.call(l_stringBuffer, :jm_append, ["Item does not exist.<br />"])
+            end
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, "Unkown Validation Error.<br />"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(InventoryItemView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

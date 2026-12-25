@@ -1,95 +1,146 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.modules.storefront.statistics.orders.history
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistoryInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefront.statistics.orders.history
 
--module('StoreFrontOrdersHistoryStatistics').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements StoreFrontOrdersHistoryStatisticsInterface
+defmodule StoreFrontOrdersHistoryStatistics do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, numberOfOrdersLong}, undefined),
-    put({This, subTotalMoney}, undefined),
-    put({This, shippingCostMoney}, undefined),
-    put({This, taxesMoney}, undefined),
-    put({This, totalMoney}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [StoreFrontOrdersHistoryStatisticsInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(StoreFrontInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreFrontInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :numberOfOrdersLong, nil)
+    JR.put(this, :subTotalMoney, nil)
+    JR.put(this, :shippingCostMoney, nil)
+    JR.put(this, :taxesMoney, nil)
+    JR.put(this, :totalMoney, nil)
+    nil
+  end
 
-'$init'(This, StoreFrontInterface) ->
-    init_fields(This),
-        put({This, subTotalMoney}, 'Money':new()),
-        put({This, shippingCostMoney}, 'Money':new()),
-        put({This, taxesMoney}, 'Money':new()),
-        put({This, totalMoney}, 'Money':new()),
-        OrderHistoryEntityInterface = 'OrderHistoryEntityFactory':getInstance(),
-        OrderHistoryInterfaceVector = (get({OrderHistoryEntityInterface, '$class'})):getStoreOrders(OrderHistoryEntityInterface, StoreFrontInterface),
-        put({local, numberOfOrders}, 0),
-        put({local, orderHistoryInterface}, undefined),
-        Size = (get({OrderHistoryInterfaceVector, '$class'})):size(OrderHistoryInterfaceVector),
-        lists:foreach(fun(Index) ->
-            put({local, orderHistoryInterface}, (get({OrderHistoryInterfaceVector, '$class'})):get(OrderHistoryInterfaceVector, Index)),
-            put({local, numberOfOrders}, (get({local, numberOfOrders}) + 1)),
-            (get({get({This, subTotalMoney}), '$class'})):add(get({This, subTotalMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getSubTotal(get({local, orderHistoryInterface}))),
-            (get({get({This, shippingCostMoney}), '$class'})):add(get({This, shippingCostMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getShippingCost(get({local, orderHistoryInterface}))),
-            (get({get({This, taxesMoney}), '$class'})):add(get({This, taxesMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getTaxes(get({local, orderHistoryInterface}))),
-            (get({get({This, totalMoney}), '$class'})):add(get({This, totalMoney}), (get({get({local, orderHistoryInterface}), '$class'})):getTotal(get({local, orderHistoryInterface})))
-        end, lists:seq(0, Size - 1)),
-        put({This, numberOfOrdersLong}, get({local, numberOfOrders})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+    nil
+  end
 
-getNumberOfOrders(This) ->
-        get({This, numberOfOrdersLong}).
 
-getSubTotal(This) ->
-        get({This, subTotalMoney}).
+  def jnew(p_storeFrontInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeFrontInterface)
+    this
+  end
 
-getShippingCost(This) ->
-        get({This, shippingCostMoney}).
+  def jinit(this, p_storeFrontInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :subTotalMoney, Money.jnew())
+        JR.rput(this, :shippingCostMoney, Money.jnew())
+        JR.rput(this, :taxesMoney, Money.jnew())
+        JR.rput(this, :totalMoney, Money.jnew())
+        l_orderHistoryEntityInterface = OrderHistoryEntityFactory.jm_getInstance()
+        l_orderHistoryInterfaceVector = JR.call(l_orderHistoryEntityInterface, :jm_getStoreOrders, [p_storeFrontInterface])
+        JR.lset(f, :numberOfOrders, 0)
+        JR.lset(f, :orderHistoryInterface, nil)
+        l_size = JR.call(l_orderHistoryInterfaceVector, :jm_size, [])
+        (jloop_n71109 = fn jloop_n71109, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :orderHistoryInterface, JR.call(l_orderHistoryInterfaceVector, :jm_get, [l_index]))
+            JR.lset(f, :numberOfOrders, JR.int64(JR.lget(f, :numberOfOrders) + 1))
+            JR.call(JR.get(this, :subTotalMoney), :jm_add, [JR.call(JR.lget(f, :orderHistoryInterface), :jm_getSubTotal, [])])
+            JR.call(JR.get(this, :shippingCostMoney), :jm_add, [JR.call(JR.lget(f, :orderHistoryInterface), :jm_getShippingCost, [])])
+            JR.call(JR.get(this, :taxesMoney), :jm_add, [JR.call(JR.lget(f, :orderHistoryInterface), :jm_getTaxes, [])])
+            JR.call(JR.get(this, :totalMoney), :jm_add, [JR.call(JR.lget(f, :orderHistoryInterface), :jm_getTotal, [])])
+            jloop_n71109.(jloop_n71109, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71109.(jloop_n71109, 0))
+        JR.rput(this, :numberOfOrdersLong, JR.lget(f, :numberOfOrders))
+    end)
+  end
 
-getTaxes(This) ->
-        get({This, taxesMoney}).
 
-getTotal(This) ->
-        get({This, totalMoney}).
+  def jm_getNumberOfOrders(this) do
+    _ = this
+    JR.get(this, :numberOfOrdersLong)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N67104) -> (get({Target_N67104, '$class'})):createHashMap(Target_N67104) end)('StdUtil':getInstance()),
-        StoreFrontOrdersHistoryStatisticsData = 'StoreFrontOrdersHistoryStatisticsData':getInstance(),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'NUMBEROFORDERS'}), (fun(Target_N67223) -> (get({Target_N67223, '$class'})):toString(Target_N67223) end)((get({This, '$class'})):getNumberOfOrders(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'SUBTOTAL'}), (fun(Target_N67281) -> (get({Target_N67281, '$class'})):toString(Target_N67281) end)((get({This, '$class'})):getSubTotal(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'SHIPPINGCOST'}), (fun(Target_N67339) -> (get({Target_N67339, '$class'})):toString(Target_N67339) end)((get({This, '$class'})):getShippingCost(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'TAXES'}), (fun(Target_N67397) -> (get({Target_N67397, '$class'})):toString(Target_N67397) end)((get({This, '$class'})):getTaxes(This))),
-        (get({HashMap, '$class'})):put(HashMap, get({StoreFrontOrdersHistoryStatisticsData, 'TOTAL'}), (fun(Target_N67455) -> (get({Target_N67455, '$class'})):toString(Target_N67455) end)((get({This, '$class'})):getTotal(This))),
-        HashMap.
 
-toVector(This) ->
-        undefined.
+  def jm_getSubTotal(this) do
+    _ = this
+    JR.get(this, :subTotalMoney)
+  end
 
-getKey(This) ->
-        undefined.
+
+  def jm_getShippingCost(this) do
+    _ = this
+    JR.get(this, :shippingCostMoney)
+  end
+
+
+  def jm_getTaxes(this) do
+    _ = this
+    JR.get(this, :taxesMoney)
+  end
+
+
+  def jm_getTotal(this) do
+    _ = this
+    JR.get(this, :totalMoney)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_storeFrontOrdersHistoryStatisticsData = StoreFrontOrdersHistoryStatisticsData.jm_getInstance()
+        JR.call(l_hashMap, :jm_put, [JR.get(l_storeFrontOrdersHistoryStatisticsData, :NUMBEROFORDERS), JR.call(JR.call(this, :jm_getNumberOfOrders, []), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_storeFrontOrdersHistoryStatisticsData, :SUBTOTAL), JR.call(JR.call(this, :jm_getSubTotal, []), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_storeFrontOrdersHistoryStatisticsData, :SHIPPINGCOST), JR.call(JR.call(this, :jm_getShippingCost, []), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_storeFrontOrdersHistoryStatisticsData, :TAXES), JR.call(JR.call(this, :jm_getTaxes, []), :jm_toString, [])])
+        JR.call(l_hashMap, :jm_put, [JR.get(l_storeFrontOrdersHistoryStatisticsData, :TOTAL), JR.call(JR.call(this, :jm_getTotal, []), :jm_toString, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    nil
+  end
+end
+
 

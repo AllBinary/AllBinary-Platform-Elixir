@@ -14,7 +14,20 @@
 # package org.allbinary.logic.util.cache
 
 defmodule PoolInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 3), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -43,12 +56,8 @@ defmodule PoolInterfaceFactory do
 
   def jm_getInstance(p_cacheableInterfaceFactoryInterface, p_poolType, p_cachePolicy) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cacheableInterfaceFactoryInterface, p_cacheableInterfaceFactoryInterface)
-      JR.lset(f, :poolType, p_poolType)
-      JR.lset(f, :cachePolicy, p_cachePolicy)
-        throw({:jexception, JR.exception("Exception", "No Such PoolType: " <> JR.call(JR.lget(f, :poolType), :jm_toString, []))})
+      _ = nil
+        throw({:jexception, JR.exception("Exception", "No Such PoolType: " <> JR.str(JR.call(p_poolType, :jm_toString, [])))})
     end)
   end
 end

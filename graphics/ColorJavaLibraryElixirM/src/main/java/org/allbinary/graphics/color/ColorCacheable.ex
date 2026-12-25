@@ -1,47 +1,84 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.color
-% import java.awt
-% import org.allbinary.logic.util.cache.CacheableInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.color
 
--module('ColorCacheable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CacheableInterface
+defmodule ColorCacheable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, key}, undefined),
-    put({This, color}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setColor), do: J.Color
+  def jparam_type(_), do: nil
 
 
-new(Key) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Key),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :key, nil)
+    JR.put(this, :color, nil)
+    nil
+  end
 
-'$init'(This, Key) ->
-    init_fields(This),
-        put({This, key}, Key),
-        put({This, color}, 'Color':new((get({(Key), '$class'})):intValue((Key)))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getKey(This) ->
-        get({This, key}).
 
-getColor(This) ->
-        get({This, color}).
+  def jnew(p_key) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_key)
+    this
+  end
 
-setColor(This, Color) ->
-        put({This, color}, Color).
+  def jinit(this, p_key) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :key, p_key)
+        JR.rput(this, :color, J.Color.jnew(JR.call((p_key), :jm_intValue, [])))
+    end)
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JR.get(this, :key)
+  end
+
+
+  def jm_getColor(this) do
+    _ = this
+    JR.get(this, :color)
+  end
+
+
+  def jm_setColor(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :color, p_color)
+    end)
+  end
+end
+
 

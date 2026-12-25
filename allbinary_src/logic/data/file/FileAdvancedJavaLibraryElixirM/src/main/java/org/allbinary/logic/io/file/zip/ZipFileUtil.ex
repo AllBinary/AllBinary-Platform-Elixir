@@ -1,139 +1,181 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.zip
-% import java.util.zip.ZipEntry
-% import java.util.zip.ZipInputStream
-% import java.util.zip.ZipOutputStream
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.AbDataOutputStream
-% import org.allbinary.logic.io.AbFileInputStream
-% import org.allbinary.logic.io.AbFileOutputStream
-% import org.allbinary.logic.io.DataOutputStreamFactory
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FileUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.zip
 
--module('ZipFileUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ZipFileUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ZipFileUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ZipFileUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ZipFileUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ZipFileUtil.jstatic_instance()
+  end
 
-create(This, OutFilename, FileBasicArrayList) when (is_list(OutFilename) orelse OutFilename =:= undefined) ->
-        try
-            ZipFile = 'AbFile':createAbFile(OutFilename),
-            case (get({ZipFile, '$class'})):exists(ZipFile) of
-                true ->
-                (get({ZipFile, '$class'})):delete(ZipFile);
-                false -> ok
-            end,
-            (get({ZipFile, '$class'})):createNewFile(ZipFile),
-            OutputStream = 'ZipOutputStream':new('AbFileOutputStream':createFromAbFile(ZipFile)),
-            StreamUtil = 'StreamUtil':getInstance(),
-            StringBuffer = 'StringMaker':new(),
-            ByteArray = array:new(16384, {default, 0}),
-            put({local, fileInputStream}, undefined),
-            Size = (get({FileBasicArrayList, '$class'})):size(FileBasicArrayList),
-            put({local, current}, 0),
-            lists:foreach(fun(I) ->
-                File = (get({FileBasicArrayList, '$class'})):get(FileBasicArrayList, I),
-                case (get({File, '$class'})):isDirectory(File) of
-                    true ->
-                    ok;
-                    false ->
-                    case (get({File, '$class'})):isFile(File) of
-                    true ->
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, get({local, current})),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " Creating Zip File Entry: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getPath(File)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "create()"),
-                    try
-                        put({local, fileInputStream}, 'AbFileInputStream':createFromAbFile(File)),
-                        (get({OutputStream, '$class'})):putNextEntry(OutputStream, 'ZipEntry':new((get({File, '$class'})):getPath(File))),
-                        (get({StreamUtil, '$class'})):get(StreamUtil, get({local, fileInputStream}), OutputStream, ByteArray),
-                        (get({OutputStream, '$class'})):closeEntry(OutputStream),
-                        (get({StreamUtil, '$class'})):close(StreamUtil, get({local, fileInputStream}))
-                    catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Skipping File (Probably Local): ", (get({File, '$class'})):getPath(File)]), This, "create()")
-                    end;
-                    false -> ok
+
+  def jm_create(this, p_outFilename, p_fileBasicArrayList) when (is_binary(p_outFilename) or is_nil(p_outFilename)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_zipFile = AbFile.jm_createAbFile(p_outFilename)
+            if JR.call(l_zipFile, :jm_exists, []) do
+                JR.call(l_zipFile, :jm_delete, [])
+            end
+            JR.call(l_zipFile, :jm_createNewFile, [])
+            l_outputStream = ZipOutputStream.jnew(AbFileOutputStream.jm_createFromAbFile(l_zipFile))
+            l_streamUtil = StreamUtil.jm_getInstance()
+            l_stringBuffer = StringMaker.jnew()
+            l_byteArray = JR.anew(16384, 0, "B")
+            JR.lset(f, :fileInputStream, nil)
+            l_size = JR.call(p_fileBasicArrayList, :jm_size, [])
+            JR.lset(f, :current, 0)
+            (jloop_n72509 = fn jloop_n72509, l_i ->
+              if (l_i < l_size) do
+                l_file = JR.call(p_fileBasicArrayList, :jm_get, [l_i])
+                if JR.call(l_file, :jm_isDirectory, []) do
+                    nil
+                else
+                    if JR.call(l_file, :jm_isFile, []) do
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                    JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :current)])
+                    JR.call(l_stringBuffer, :jm_append, [" Creating Zip File Entry: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(l_file, :jm_getPath, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "create()"])
+                    try do
+                        JR.lset(f, :fileInputStream, AbFileInputStream.jm_createFromAbFile(l_file))
+                        JR.call(l_outputStream, :jm_putNextEntry, [ZipEntry.jnew(JR.call(l_file, :jm_getPath, []))])
+                        JR.call(l_streamUtil, :jm_get, [JR.lget(f, :fileInputStream), l_outputStream, l_byteArray])
+                        JR.call(l_outputStream, :jm_closeEntry, [])
+                        JR.call(l_streamUtil, :jm_close, [JR.lget(f, :fileInputStream)])
+                    catch
+                        jkind, jreason ->
+                            jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                            cond do
+                                JR.exception_is(jexception, "Exception", J.Exception) ->
+                                    JR.lset(f, :e, jexception)
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Skipping File (Probably Local): " <> JR.str(JR.call(l_file, :jm_getPath, [])), this, "create()"])
+                                true -> throw({:jexception, jexception})
+                            end
+                    end
                 end
-                end,
-                put({local, current}, get({local, current}) + 1)
-            end, lists:seq(0, Size - 1)),
-            (get({StreamUtil, '$class'})):close(StreamUtil, OutputStream)
-        catch _:E_N67412 when E_N67412 =/= '$break', E_N67412 =/= '$continue', (not is_tuple(E_N67412) orelse element(1, E_N67412) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "create", E_N67412)
-        end.
+                end
+                JR.lpostinc(f, :current, 1, :int32)
+                jloop_n72509.(jloop_n72509, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n72509.(jloop_n72509, 0))
+            JR.call(l_streamUtil, :jm_close, [l_outputStream])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "create", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-unzip(This, Path, ZipFile, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        Buffer = array:new(16384, {default, 0}),
-        put({local, inputStream}, undefined),
-        try
-            put({local, inputStream}, 'ZipInputStream':new('AbFileInputStream':createFromAbFile(ZipFile))),
-            put({local, zipEntry}, undefined),
-            StringBuffer = 'StringMaker':new(),
-            FileUtil = 'FileUtil':getInstance(),
-            (fun Loop() -> case ((begin put({local, zipEntry}, (get({get({local, inputStream}), '$class'})):getNextEntry(get({local, inputStream}))), get({local, zipEntry}) end) =/= undefined) of true ->
-                EntryName = (get({get({local, zipEntry}), '$class'})):getName(get({local, zipEntry})),
-                case (get({get({local, zipEntry}), '$class'})):isDirectory(get({local, zipEntry})) of
-                    true ->
-                    ok;
-                    false ->
-                    EntryFile = 'AbFile':createAbFile(lists:concat([Path, EntryName])),
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "ZipEntry Name: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, EntryName),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " isFile: "),
-                    (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({EntryFile, '$class'})):isFile(EntryFile)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " isDirectory: "),
-                    (get({StringBuffer, '$class'})):appendboolean(StringBuffer, (get({EntryFile, '$class'})):isDirectory(EntryFile)),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, " getParent: "),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, (get({EntryFile, '$class'})):getParent(EntryFile)),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "unzip"),
-                    DataOutputStream = (fun(Target_N68378) -> (get({Target_N68378, '$class'})):getInstanceForAbFile(Target_N68378, EntryFile) end)('DataOutputStreamFactory':getInstance()),
-                    (get({FileUtil, '$class'})):write(FileUtil, get({local, inputStream}), DataOutputStream, Buffer)
-                end,
-                (get({get({local, inputStream}), '$class'})):closeEntry(get({local, inputStream})),
-                Loop();
-            false -> ok end end)()
+
+  def jm_unzip(this, p_path, p_zipFile, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_buffer = JR.anew(16384, 0, "B")
+        JR.lset(f, :inputStream, nil)
+        try do
+            JR.lset(f, :inputStream, ZipInputStream.jnew(AbFileInputStream.jm_createFromAbFile(p_zipFile)))
+            JR.lset(f, :zipEntry, nil)
+            l_stringBuffer = StringMaker.jnew()
+            l_fileUtil = FileUtil.jm_getInstance()
+            JR.jwhile(fn -> ((JR.lset(f, :zipEntry, JR.call(JR.lget(f, :inputStream), :jm_getNextEntry, []))) != nil) end, fn ->
+                l_entryName = JR.call(JR.lget(f, :zipEntry), :jm_getName, [])
+                if JR.call(JR.lget(f, :zipEntry), :jm_isDirectory, []) do
+                    nil
+                else
+                    l_entryFile = AbFile.jm_createAbFile(JR.str(p_path) <> JR.str(l_entryName))
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                    JR.call(l_stringBuffer, :jm_append, ["ZipEntry Name: "])
+                    JR.call(l_stringBuffer, :jm_append, [l_entryName])
+                    JR.call(l_stringBuffer, :jm_append, [" isFile: "])
+                    JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_entryFile, :jm_isFile, [])])
+                    JR.call(l_stringBuffer, :jm_append, [" isDirectory: "])
+                    JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(l_entryFile, :jm_isDirectory, [])])
+                    JR.call(l_stringBuffer, :jm_append, [" getParent: "])
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(l_entryFile, :jm_getParent, [])])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "unzip"])
+                    l_dataOutputStream = JR.call(DataOutputStreamFactory.jm_getInstance(), :jm_getInstanceForAbFile, [l_entryFile])
+                    JR.call(l_fileUtil, :jm_write, [JR.lget(f, :inputStream), l_dataOutputStream, l_buffer])
+                end
+                JR.call(JR.lget(f, :inputStream), :jm_closeEntry, [])
+            end)
         after
-            (fun(Target_N67652) -> (get({Target_N67652, '$class'})):close(Target_N67652, get({local, inputStream})) end)('StreamUtil':getInstance())
-        end.
+            JR.call(StreamUtil.jm_getInstance(), :jm_close, [JR.lget(f, :inputStream)])
+        end
+    end)
+  end
+end
+
 

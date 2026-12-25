@@ -16,6 +16,7 @@
 defmodule ScrollMapPlayerGameInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PlayerGameInput
   def jstatic_method?(_, _), do: false
 
@@ -40,14 +41,14 @@ defmodule ScrollMapPlayerGameInput do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
+        JR.rput(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         JR.put(this, :border, 150)
         
         JR.put(this, :isSingleKeyProcessing, (JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_REPEAT_PRESS)]) || JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(InputFeatureFactory.jm_getInstance(), :SINGLE_KEY_PRESS)])))
         
         
         
-        JR.put(this, :scrollMapEvent, ScrollMapEvent.jnew(this))
+        JR.rput(this, :scrollMapEvent, ScrollMapEvent.jnew(this))
     nil
   end
 
@@ -62,14 +63,11 @@ defmodule ScrollMapPlayerGameInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :list, p_list)
-      JR.lset(f, :playerInputId, p_playerInputId)
-        PlayerGameInput.jinit(this, JR.lget(f, :list), BasicArrayListD.jnew(), JR.lget(f, :playerInputId))
+        PlayerGameInput.jinit(this, p_list, BasicArrayListD.jnew(), p_playerInputId)
         ScrollMapPlayerGameInput.jinitfields(this)
         JR.call(this, :jm_initInputProcessors, [])
-        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
-        JR.put(this, :inputList, JR.lget(f, :list))
+        JR.rput(this, :geographicMapInterface, p_geographicMapInterface)
+        JR.rput(this, :inputList, p_list)
         JR.call(this, :jm_init, [])
     end)
   end
@@ -78,13 +76,10 @@ defmodule ScrollMapPlayerGameInput do
   def jm_move(this, p_dx, p_dy) when is_integer(p_dx) and is_integer(p_dy) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :dx, p_dx)
-      JR.lset(f, :dy, p_dy)
-        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.call(JR.lget(f, :terrainTiledLayer), :jm_moveDXY, [-JR.lget(f, :dx), -JR.lget(f, :dy)])
-        JR.call(JR.get(this, :scrollMapEvent), :jm_setDxDy, [-JR.lget(f, :dx), -JR.lget(f, :dy)])
+      _ = nil
+        l_terrainTiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        JR.call(l_terrainTiledLayer, :jm_moveDXY, [JR.int32(-p_dx), JR.int32(-p_dy)])
+        JR.call(JR.get(this, :scrollMapEvent), :jm_setDxDy, [JR.int32(-p_dx), JR.int32(-p_dy)])
         JR.call(ScrollMapEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :scrollMapEvent)])
     end)
   end
@@ -95,10 +90,9 @@ defmodule ScrollMapPlayerGameInput do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.put(this, :maxBottom, JR.call(this, :jm_getSpecialHeight, []))
-        JR.put(this, :maxRight, JR.call(this, :jm_getSpecialWidth, []))
+      _ = nil
+        JR.put(this, :maxBottom, __MODULE__.jm_getSpecialHeight(this))
+        JR.put(this, :maxRight, __MODULE__.jm_getSpecialWidth(this))
     end)
   end
 
@@ -108,15 +102,15 @@ defmodule ScrollMapPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.call(this, :jm_move, [-JR.call(JR.lget(f, :terrainTiledLayer), :jm_getXP, []), 0])
-        if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) < JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
-            JR.lset(f, :diffX, (Bitwise.bsr(((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []))), 1)))
-            JR.call(this, :jm_move, [-JR.lget(f, :diffX), 0])
+        l_terrainTiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        __MODULE__.jm_move(this, JR.int32(-JR.call(l_terrainTiledLayer, :jm_getXP, [])), 0)
+        if (JR.call(l_terrainTiledLayer, :jm_getWidth, []) < JR.call(l_displayInfo, :jm_getLastWidth, [])) do
+            JR.lset(f, :diffX, (Bitwise.bsr((JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - JR.call(l_terrainTiledLayer, :jm_getWidth, []))), 1)))
+            __MODULE__.jm_move(this, JR.int32(-JR.lget(f, :diffX)), 0)
         else
-            JR.lset(f, :diffX, (Bitwise.bsr(((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []))), 1)))
-            JR.call(this, :jm_move, [JR.lget(f, :diffX), 0])
+            JR.lset(f, :diffX, (Bitwise.bsr((JR.int32(JR.call(l_terrainTiledLayer, :jm_getWidth, []) - JR.call(l_displayInfo, :jm_getLastWidth, []))), 1)))
+            __MODULE__.jm_move(this, JR.lget(f, :diffX), 0)
         end
     end)
   end
@@ -127,21 +121,20 @@ defmodule ScrollMapPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anchor, p_anchor)
-        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        if (JR.lget(f, :anchor) == Graphics.jstatic_TOP()) do
+        l_terrainTiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        if (p_anchor == Graphics.jstatic_TOP()) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Top", this, "scrollY"])
         else
-            if (JR.lget(f, :anchor) == Graphics.jstatic_BOTTOM()) do
+            if (p_anchor == Graphics.jstatic_BOTTOM()) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Bottom", this, "scrollY"])
-            JR.lset(f, :diffY, ((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))))
-            JR.call(this, :jm_move, [0, JR.lget(f, :diffY)])
+            JR.lset(f, :diffY, (JR.int32(JR.call(l_terrainTiledLayer, :jm_getHeight, []) - JR.call(l_displayInfo, :jm_getLastHeight, []))))
+            __MODULE__.jm_move(this, 0, JR.lget(f, :diffY))
         else
-            if (JR.lget(f, :anchor) == Graphics.jstatic_VCENTER()) do
+            if (p_anchor == Graphics.jstatic_VCENTER()) do
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Center", this, "scrollY"])
-            JR.lset(f, :diffY, JR.divide(((JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))), 2))
-            JR.call(this, :jm_move, [0, JR.lget(f, :diffY)])
+            JR.lset(f, :diffY, div((JR.int32(JR.call(l_terrainTiledLayer, :jm_getHeight, []) - JR.call(l_displayInfo, :jm_getLastHeight, []))), 2))
+            __MODULE__.jm_move(this, 0, JR.lget(f, :diffY))
         else
             throw({:jexception, JR.exception("Exception", "No Such Anchor Supported")})
         end
@@ -156,11 +149,10 @@ defmodule ScrollMapPlayerGameInput do
   def jm_up(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :y, (JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) - 10))
-        if JR.call(this, :jm_keepOnMapMinY, [JR.lget(f, :y)]) do
-            JR.call(this, :jm_move, [0, -10])
+      _ = nil
+        l_y = JR.int32(JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) - 10)
+        if JR.call(this, :jm_keepOnMapMinY, [l_y]) do
+            __MODULE__.jm_move(this, 0, -10)
         end
     end)
   end
@@ -169,11 +161,10 @@ defmodule ScrollMapPlayerGameInput do
   def jm_down(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :y, JR.add(-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []), 10))
-        if JR.call(this, :jm_keepOnMapMaxY, [JR.lget(f, :y)]) do
-            JR.call(this, :jm_move, [0, 10])
+      _ = nil
+        l_y = JR.int32(JR.int32(-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, [])) + 10)
+        if JR.call(this, :jm_keepOnMapMaxY, [l_y]) do
+            __MODULE__.jm_move(this, 0, 10)
         end
     end)
   end
@@ -182,11 +173,10 @@ defmodule ScrollMapPlayerGameInput do
   def jm_right(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :x, JR.add(JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []), 10))
-        if JR.call(this, :jm_keepOnMapMinX, [JR.lget(f, :x)]) do
-            JR.call(this, :jm_move, [10, 0])
+      _ = nil
+        l_x = JR.int32(JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) + 10)
+        if JR.call(this, :jm_keepOnMapMinX, [l_x]) do
+            __MODULE__.jm_move(this, 10, 0)
         end
     end)
   end
@@ -195,11 +185,10 @@ defmodule ScrollMapPlayerGameInput do
   def jm_left(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :x, (-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []) - 10))
-        if JR.call(this, :jm_keepOnMapMaxX, [JR.lget(f, :x)]) do
-            JR.call(this, :jm_move, [-10, 0])
+      _ = nil
+        l_x = JR.int32(JR.int32(-JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, [])) - 10)
+        if JR.call(this, :jm_keepOnMapMaxX, [l_x]) do
+            __MODULE__.jm_move(this, -10, 0)
         end
     end)
   end
@@ -208,12 +197,11 @@ defmodule ScrollMapPlayerGameInput do
   def jm_initInputProcessors(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_UP(), ScrollMapUpGameInputProcessor.jnew(this))
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_DOWN(), ScrollMapDownGameInputProcessor.jnew(this))
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM9(), ScrollMapRightGameInputProcessor.jnew(this))
-        JR.aset(JR.get(this, :inputProcessorArray), Canvas.jstatic_KEY_NUM7(), ScrollMapLeftGameInputProcessor.jnew(this))
+      _ = nil
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_UP(), ScrollMapUpGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_DOWN(), ScrollMapDownGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM9(), ScrollMapRightGameInputProcessor.jnew(this))
+        JR.aset(JR.get(this, :inputProcessorArray), MidpCanvas.jstatic_KEY_NUM7(), ScrollMapLeftGameInputProcessor.jnew(this))
         GameInputProcessorUtil.jm_init(JR.get(this, :inputProcessorArray))
     end)
   end
@@ -222,10 +210,8 @@ defmodule ScrollMapPlayerGameInput do
   def jm_processInputKey(this, p_key) when is_integer(p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [AllBinaryGameLayerManager.jm_getNullInstance(), GameKeyEvent.jstatic_NONE()])
+      _ = nil
+        JR.call(JR.aget(JR.get(this, :inputProcessorArray), p_key), :jm_processEvent, [AllBinaryGameLayerManager.jm_getNullInstance(), GameKeyEvent.jstatic_NONE()])
     end)
   end
 
@@ -237,25 +223,32 @@ defmodule ScrollMapPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
         try do
-            JR.lset(f, :size, JR.call(JR.get(this, :inputList), :jm_size, []))
+            l_size = JR.call(JR.get(this, :inputList), :jm_size, [])
             JR.lset(f, :key, 0)
-            JR.lset(f, :index, 0)
-            JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-                JR.lset(f, :gameKeyEvent, JR.call(JR.get(this, :inputList), :jm_get, [JR.lget(f, :index)]))
-                JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
+            (jloop_n76325 = fn jloop_n76325, l_index ->
+              if (l_index < l_size) do
+                l_gameKeyEvent = JR.call(JR.get(this, :inputList), :jm_get, [l_index])
+                JR.lset(f, :key, JR.call(l_gameKeyEvent, :jm_getKey, []))
                 JR.call(this, :jm_processInputKey, [JR.lget(f, :key)])
-            end)
+                jloop_n76325.(jloop_n76325, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76325.(jloop_n76325, 0))
             if JR.get(this, :isSingleKeyProcessing) do
                 JR.call(this, :jm_clear, [])
             else
                 JR.call(this, :jm_update, [])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :PROCESS_INPUT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -264,14 +257,13 @@ defmodule ScrollMapPlayerGameInput do
   def jm_getSpecialHeight(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) > JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, [])) do
-            throw({:jreturn, (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []))})
+      _ = nil
+        l_terrainTiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        if (JR.call(l_terrainTiledLayer, :jm_getHeight, []) > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
+            throw({:jreturn, JR.int32(JR.call(l_terrainTiledLayer, :jm_getHeight, []) - JR.call(l_displayInfo, :jm_getLastHeight, []))})
         else
-            throw({:jreturn, JR.add((JR.call(JR.lget(f, :displayInfo), :jm_getLastHeight, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getHeight, [])), JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellHeight, []))})
+            throw({:jreturn, JR.int32(JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - JR.call(l_terrainTiledLayer, :jm_getHeight, [])) + JR.call(l_terrainTiledLayer, :jm_getCellHeight, []))})
         end
     end)
   end
@@ -280,14 +272,13 @@ defmodule ScrollMapPlayerGameInput do
   def jm_getSpecialWidth(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :terrainTiledLayer, JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.lset(f, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        if (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) > JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, [])) do
-            throw({:jreturn, (JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, []) - JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []))})
+      _ = nil
+        l_terrainTiledLayer = JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, [])
+        l_displayInfo = DisplayInfoSingleton.jm_getInstance()
+        if (JR.call(l_terrainTiledLayer, :jm_getWidth, []) > JR.call(l_displayInfo, :jm_getLastWidth, [])) do
+            throw({:jreturn, JR.int32(JR.call(l_terrainTiledLayer, :jm_getWidth, []) - JR.call(l_displayInfo, :jm_getLastWidth, []))})
         else
-            throw({:jreturn, JR.add((JR.call(JR.lget(f, :displayInfo), :jm_getLastWidth, []) - JR.call(JR.lget(f, :terrainTiledLayer), :jm_getWidth, [])), JR.call(JR.lget(f, :terrainTiledLayer), :jm_getCellWidth, []))})
+            throw({:jreturn, JR.int32(JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - JR.call(l_terrainTiledLayer, :jm_getWidth, [])) + JR.call(l_terrainTiledLayer, :jm_getCellWidth, []))})
         end
     end)
   end
@@ -296,11 +287,9 @@ defmodule ScrollMapPlayerGameInput do
   def jm_keepOnMapMaxY(this, p_newY) when is_integer(p_newY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newY, p_newY)
-        JR.lset(f, :y, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []))
-        if (JR.lget(f, :y) > JR.int32(JR.get(this, :maxBottom) + JR.get(this, :border))) do
+      _ = nil
+        l_y = JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, [])
+        if (l_y > JR.int32(JR.get(this, :maxBottom) + JR.get(this, :border))) do
             throw({:jreturn, false})
         else
             throw({:jreturn, true})
@@ -314,11 +303,9 @@ defmodule ScrollMapPlayerGameInput do
   def jm_keepOnMapMinY(this, p_newY) when is_integer(p_newY) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newY, p_newY)
-        JR.lset(f, :y, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, []))
-        if (JR.lget(f, :y) < -JR.get(this, :border)) do
+      _ = nil
+        l_y = JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getYP, [])
+        if (l_y < JR.int32(-JR.get(this, :border))) do
             throw({:jreturn, false})
         else
             throw({:jreturn, true})
@@ -332,11 +319,9 @@ defmodule ScrollMapPlayerGameInput do
   def jm_keepOnMapMaxX(this, p_newX) when is_integer(p_newX) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newX, p_newX)
-        JR.lset(f, :x, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getXP, []))
-        if (JR.lget(f, :x) < JR.int32(-JR.get(this, :maxRight) - JR.get(this, :border))) do
+      _ = nil
+        l_x = JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getXP, [])
+        if (l_x < JR.int32(JR.int32(-JR.get(this, :maxRight)) - JR.get(this, :border))) do
             throw({:jreturn, false})
         else
             throw({:jreturn, true})
@@ -350,11 +335,9 @@ defmodule ScrollMapPlayerGameInput do
   def jm_keepOnMapMinX(this, p_newX) when is_integer(p_newX) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :newX, p_newX)
-        JR.lset(f, :x, JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getXP, []))
-        if (JR.lget(f, :x) > JR.get(this, :border)) do
+      _ = nil
+        l_x = JR.call(JR.call(JR.get(this, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []), :jm_getXP, [])
+        if (l_x > JR.get(this, :border)) do
             throw({:jreturn, false})
         else
             throw({:jreturn, true})

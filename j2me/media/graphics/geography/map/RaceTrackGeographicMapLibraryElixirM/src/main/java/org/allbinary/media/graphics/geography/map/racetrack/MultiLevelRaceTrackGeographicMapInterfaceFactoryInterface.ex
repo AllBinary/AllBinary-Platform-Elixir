@@ -16,6 +16,7 @@
 defmodule MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [RaceTrackGeographicMapInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -29,7 +30,6 @@ defmodule MultiLevelRaceTrackGeographicMapInterfaceFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :track, p_track)
       throw({:jexception, JR.exception("AbstractMethodError", "getFirstWaveWithTrack")})
     end)
   end

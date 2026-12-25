@@ -16,6 +16,7 @@
 defmodule NextUnremoveableProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Processor
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule NextUnremoveableProcessor do
       _ = f
       Processor.jinit(this)
       jinitfields(this)
-        JR.put(this, :updateMeasurementProcessor, p_updateMeasurementProcessor)
+        JR.rput(this, :updateMeasurementProcessor, p_updateMeasurementProcessor)
     end)
   end
 

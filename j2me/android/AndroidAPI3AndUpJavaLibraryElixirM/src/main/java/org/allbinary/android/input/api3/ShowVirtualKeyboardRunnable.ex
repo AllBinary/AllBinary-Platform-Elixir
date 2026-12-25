@@ -1,59 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.api3
-% import android.app.Activity
-% import android.content.Context
-% import android.view.View
-% import android.view.inputmethod.InputMethodManager
-% import org.allbinary.android.activity.ViewCompositeInterface
-% import org.allbinary.logic.communication.log.ForcedLogUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.api3
 
--module('ShowVirtualKeyboardRunnable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements Runnable
+defmodule ShowVirtualKeyboardRunnable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, activity}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [J.Runnable]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Activity) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Activity),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :activity, nil)
+    nil
+  end
 
-'$init'(This, Activity) ->
-    init_fields(This),
-        put({This, activity}, Activity).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-run(This) ->
-        try
-            InputMethodManager = (get({get({This, activity}), '$class'})):getSystemService(get({This, activity}), get({'Context', 'INPUT_METHOD_SERVICE'})),
-            ViewCompositeInterface = get({This, activity}),
-            case (ViewCompositeInterface =:= undefined) of
-                true ->
-                'ForcedLogUtil':log("Activity Null", This);
-                false -> ok
-            end,
-            View = (get({ViewCompositeInterface, '$class'})):getView(ViewCompositeInterface),
-            (get({InputMethodManager, '$class'})):toggleSoftInputFromWindow(InputMethodManager, (get({View, '$class'})):getWindowToken(View), get({'InputMethodManager', 'SHOW_FORCED'}), 0)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'RUN'}), E)
-        end.
+
+  def jnew(p_activity) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_activity)
+    this
+  end
+
+  def jinit(this, p_activity) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :activity, p_activity)
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_inputMethodManager = JR.call(JR.get(this, :activity), :jm_getSystemService, [Context.jstatic_INPUT_METHOD_SERVICE()])
+            l_viewCompositeInterface = JR.get(this, :activity)
+            if (l_viewCompositeInterface == nil) do
+                ForcedLogUtil.jm_log("Activity Null", this)
+            end
+            l_view = JR.call(l_viewCompositeInterface, :jm_getView, [])
+            JR.call(l_inputMethodManager, :jm_toggleSoftInputFromWindow, [JR.call(l_view, :jm_getWindowToken, []), InputMethodManager.jstatic_SHOW_FORCED(), 0])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

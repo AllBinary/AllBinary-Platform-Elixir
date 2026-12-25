@@ -16,14 +16,25 @@
 defmodule HudGraphicsPosition do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_setPoint), do: GPoint
   def jparam_type(_), do: nil
 
-def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HUD_GRAPHICS_POSITION, fn -> HudGraphicsPosition.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 9) end)
+def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HUD_GRAPHICS_POSITION, fn -> nil end)
   def jstatic_set_NULL_HUD_GRAPHICS_POSITION(value), do: JR.static_put(__MODULE__, :NULL_HUD_GRAPHICS_POSITION, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_HUD_GRAPHICS_POSITION, fn -> jstatic_set_NULL_HUD_GRAPHICS_POSITION(HudGraphicsPosition.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 9)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,7 +48,7 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
     _ = f
     _ = this
         
-        JR.put(this, :point, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :point, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
     nil
   end
 
@@ -85,7 +96,7 @@ def jstatic_NULL_HUD_GRAPHICS_POSITION(), do: JR.static_get(__MODULE__, :NULL_HU
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :point, p_point)
+        JR.rput(this, :point, p_point)
     end)
   end
 end

@@ -1,61 +1,106 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.midlet
-% import org.allbinary.canvas.Processor
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ClientInformationFactory
-% import org.allbinary.thread.PrimaryThreadPool
-% import org.allbinary.thread.ThreadPool
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.midlet
 
--module('ProgressMidlet').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ProgressMidlet do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryMidlet', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AllBinaryMidlet
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, abeClientInformation}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(ClientInformationFactory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ClientInformationFactory),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :abeClientInformation, nil)
+    nil
+  end
 
-'$init'(This, ClientInformationFactory) ->
-    'AllBinaryMidlet':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):preInit(This),
-        put({This, abeClientInformation}, (get({ClientInformationFactory, '$class'})):getInstance(ClientInformationFactory)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-preInit(This) ->
-        ok.
 
-exitProgress(This, IsProgress) when is_boolean(IsProgress) ->
-        Processor = (fun(Target_N65925) -> (get({Target_N65925, '$class'})):getExitInstance(Target_N65925, This) end)('MidletExitProcessorFactory':getInstance()),
-        try
-            PrimaryThreadPool = 'PrimaryThreadPool':getInstance(),
-            Runnable = 'ExitRunnable':new(This, Processor, IsProgress),
-            (get({PrimaryThreadPool, '$class'})):runTask(PrimaryThreadPool, Runnable)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E),
-            try
-                (get({Processor, '$class'})):process(Processor)
-            catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "exit", E)
+  def jnew(p_clientInformationFactory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInformationFactory)
+    this
+  end
+
+  def jinit(this, p_clientInformationFactory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      AllBinaryMidlet.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_preInit, [])
+        JR.rput(this, :abeClientInformation, JR.call(p_clientInformationFactory, :jm_getInstance, []))
+    end)
+  end
+
+
+  def jm_preInit(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_exitProgress(this, p_isProgress) when is_boolean(p_isProgress) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_processor = JR.call(MidletExitProcessorFactory.jm_getInstance(), :jm_getExitInstance, [this])
+        try do
+            l_primaryThreadPool = PrimaryThreadPool.jm_getInstance()
+            l_runnable = ExitRunnable.jnew(this, l_processor, p_isProgress)
+            JR.call(l_primaryThreadPool, :jm_runTask, [l_runnable])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "exit", JR.lget(f, :e)])
+            try do
+                JR.call(l_processor, :jm_process, [])
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e2, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "exit", JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_exitProgress(this, a1), do: JR.scall(AllBinaryMidlet, :jm_exitProgress, [this, a1])
+end
+
 

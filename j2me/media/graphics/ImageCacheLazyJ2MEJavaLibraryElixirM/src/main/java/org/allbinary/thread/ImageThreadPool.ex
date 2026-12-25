@@ -1,57 +1,107 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.thread
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.thread
 
--module('ImageThreadPool').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#This is mainly for network communications.
+defmodule ImageThreadPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ThreadPool', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ThreadPool
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, instance}, 'ImageThreadPool':new("ImageLoader", 1, get({'ThreadPool', 'NORMAL_PRIORITY'}))),
-    ok.
+  def jparam_type(:jm_runTask), do: J.Runnable
+  def jparam_type(:jm_startTask), do: J.Runnable
+  def jparam_type(:jm_completedTask), do: J.Runnable
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageThreadPool.jnew("ImageLoader", 1, ThreadPool.jstatic_NORMAL_PRIORITY())) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImageThreadPool', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImageThreadPool.jstatic_instance()
+  end
 
-new(PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PoolName, NumThreads, Priority),
-    This.
 
-'$init'(This, PoolName, NumThreads, Priority) when (is_list(PoolName) orelse PoolName =:= undefined), is_integer(NumThreads), is_integer(Priority) ->
-        'ThreadPool':'$init'(This, PoolName, NumThreads, Priority),
-        init_fields(This).
+  def jnew(p_poolName, p_numThreads, p_priority) when (is_binary(p_poolName) or is_nil(p_poolName)) and is_integer(p_numThreads) and is_integer(p_priority) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_poolName, p_numThreads, p_priority)
+    this
+  end
 
-runTask(This, Task) ->
-        'ThreadPool':runTask(This, Task).
+  def jinit(this, p_poolName, p_numThreads, p_priority) when (is_binary(p_poolName) or is_nil(p_poolName)) and is_integer(p_numThreads) and is_integer(p_priority) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ThreadPool.jinit(this, p_poolName, p_numThreads, p_priority)
+        ImageThreadPool.jinitfields(this)
+    end)
+  end
 
-startTask(This, Task) ->
-        ok.
 
-completedTask(This, Task) ->
-        ok.
+  def jm_runTask(this, p_task) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(ThreadPool, :jm_runTask, [this, p_task])
+    end)
+  end
+
+
+  def jm_startTask(this, p_task) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_completedTask(this, p_task) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

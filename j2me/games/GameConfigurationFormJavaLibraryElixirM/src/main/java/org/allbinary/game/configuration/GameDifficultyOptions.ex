@@ -16,6 +16,7 @@
 defmodule GameDifficultyOptions do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CommandForm
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule GameDifficultyOptions do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
+        JR.rput(this, :meUtil, MIDPUtil.jm_getInstance())
         
     nil
   end
@@ -53,7 +54,7 @@ defmodule GameDifficultyOptions do
         CommandForm.jinit(this, p_commandListener, p_title, p_backgrounBasicColor, p_foregroundBasicColor)
         GameDifficultyOptions.jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :list, p_list)
+        JR.rput(this, :list, p_list)
         JR.call(this, :jm_update, [])
         JR.call(this, :jm_initCommands, [p_commandListener])
         l_gameDifficultyFactory = GameDifficultyFactory.jm_getInstance()
@@ -139,15 +140,15 @@ defmodule GameDifficultyOptions do
         l_choiceGroup = ChoiceGroup.jnew(p_name, p_option, JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, []), NullImage.jstatic_NULL_IMAGE_ARRAY())
         l_size = JR.call(p_list, :jm_size, [])
         JR.lset(f, :anyType, nil)
-        (jloop_n67525 = fn jloop_n67525, l_index ->
+        (jloop_n80293 = fn jloop_n80293, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :anyType, JR.aget(JR.get(p_list, :objectArray), l_index))
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_NAME]), :jm_append, [JR.call(JR.lget(f, :anyType), :jm_toString, [])]), :jm_toString, []), this, l_METHOD_NAME])
             JR.call(l_choiceGroup, :jm_append, [JR.call(JR.lget(f, :anyType), :jm_toString, []), NullImage.jstatic_NULL_IMAGE()])
-            jloop_n67525.(jloop_n67525, JR.int32(l_index + 1))
+            jloop_n80293.(jloop_n80293, JR.int32(l_index + 1))
           end
         end
-        jloop_n67525.(jloop_n67525, 0))
+        jloop_n80293.(jloop_n80293, 0))
         throw({:jreturn, l_choiceGroup})
     end)
   end
@@ -182,7 +183,7 @@ defmodule GameDifficultyOptions do
       _ = this
       _ = nil
         l_choiceGroup = JR.call(this, :jm_get, [0])
-        l_value = JR.call(JR.str(JR.call(l_choiceGroup, :jm_getString, [JR.call(l_choiceGroup, :jm_getSelectedIndex, [])])), :jm_intValue, [])
+        l_value = JR.call(JR.box_integer(JR.call(l_choiceGroup, :jm_getString, [JR.call(l_choiceGroup, :jm_getSelectedIndex, [])]), 32), :jm_intValue, [])
         throw({:jreturn, l_value})
     end)
   end

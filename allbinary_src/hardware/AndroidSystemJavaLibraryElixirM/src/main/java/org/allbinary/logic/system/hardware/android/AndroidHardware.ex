@@ -1,109 +1,163 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.hardware.android
-% import java.io.Closeable
-% import java.io.FileReader
-% import java.io.LineNumberReader
-% import org.allbinary.logic.io.NullCloseable
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.hardware.HardwareInterface
-% import org.allbinary.logic.system.hardware.components.android.UnknownHardware
-% import org.allbinary.logic.system.hardware.components.interfaces.HardwareComponentInterface
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.hardware.android
 
--module('AndroidHardware').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements HardwareInterface
+defmodule AndroidHardware do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
-    put({This, 'PROC_BUS_INPUT_DIRECTORY'}, "/proc/bus/input/"),
-    put({This, 'DEVICES'}, lists:concat([get({This, 'PROC_BUS_INPUT_DIRECTORY'}), "devices/"])),
-    put({This, 'MINHARDWARE'}, 3),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [HardwareInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: String
+  def jparam_type(:jm_get), do: String
+  def jparam_type(:jm_compareTo), do: HardwareInterface
+  def jparam_type(:jm_difference), do: HardwareInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :componentInterfaceVector, nil)
+    JR.put(this, :PROC_BUS_INPUT_DIRECTORY, nil)
+    JR.put(this, :DEVICES, nil)
+    JR.put(this, :MINHARDWARE, 0)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This, get({This, 'DEVICES'})),
-        Size = (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})),
-        case (Size < get({This, 'MINHARDWARE'})) of
-            true ->
-            erlang:error({'Exception', "Not Enough Data For A Valid License On Linux"});
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :componentInterfaceVector, BasicArrayListD.jnew())
+        JR.rput(this, :PROC_BUS_INPUT_DIRECTORY, "/proc/bus/input/")
+        JR.rput(this, :DEVICES, JR.str(JR.get(this, :PROC_BUS_INPUT_DIRECTORY)) <> "devices/")
+        JR.put(this, :MINHARDWARE, 3)
+    nil
+  end
 
-% throws Exception
-init(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({local, lineNumberReader}, get({'NullCloseable', 'NULL_CLOSEABLE'})),
-        try
-            put({local, lineNumberReader}, (get({This, '$class'})):get(This, FilePath))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Hardware Data: ", (get({This, '$class'})):toString(This)]), This, get({get({This, commonStrings}), 'INIT'}), E),
-            erlang:error(E)
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_init(this, JR.get(this, :DEVICES))
+        l_size = JR.call(JR.get(this, :componentInterfaceVector), :jm_size, [])
+        if (l_size < JR.get(this, :MINHARDWARE)) do
+            throw({:jexception, JR.exception("Exception", "Not Enough Data For A Valid License On Linux")})
+        end
+    end)
+  end
+
+
+  def jm_init(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :lineNumberReader, NullCloseable.jstatic_NULL_CLOSEABLE())
+        try do
+            JR.lset(f, :lineNumberReader, __MODULE__.jm_get(this, p_filePath))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, ["Hardware Data: " <> JR.str(JR.call(this, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e)])
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
-            case (get({local, lineNumberReader}) =/= undefined) of
-                true ->
-                (get({get({local, lineNumberReader}), '$class'})):close(get({local, lineNumberReader}));
-                false -> ok
+            if (JR.lget(f, :lineNumberReader) != nil) do
+                JR.call(JR.lget(f, :lineNumberReader), :jm_close, [])
             end
-        end.
+        end
+    end)
+  end
 
-% throws Exception
-get(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        put({This, componentInterfaceVector}, 'BasicArrayListD':new()),
-        PciFile = 'FileReader':new(FilePath),
-        LineNumberReader = 'LineNumberReader':new(PciFile),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "File Found", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({local, nextLine}, (get({LineNumberReader, '$class'})):readLine(LineNumberReader)),
-        (fun Loop() -> case (get({local, nextLine}) =/= undefined) of true ->
-            put({local, nextLine}, (get({LineNumberReader, '$class'})):readLine(LineNumberReader)),
-            (get({get({This, componentInterfaceVector}), '$class'})):add(get({This, componentInterfaceVector}), 'UnknownHardware':new(get({local, nextLine}))),
-            Loop();
-        false -> ok end end)(),
-        LineNumberReader.
 
-getComponent(This, Index) when is_integer(Index) ->
-        (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index).
+  def jm_get(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.rput(this, :componentInterfaceVector, BasicArrayListD.jnew())
+        l_pciFile = FileReader.jnew(p_filePath)
+        l_lineNumberReader = LineNumberReader.jnew(l_pciFile)
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["File Found", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.lset(f, :nextLine, JR.call(l_lineNumberReader, :jm_readLine, []))
+        JR.jwhile(fn -> (JR.lget(f, :nextLine) != nil) end, fn ->
+            JR.lset(f, :nextLine, JR.call(l_lineNumberReader, :jm_readLine, []))
+            if (JR.lget(f, :nextLine) != nil) do
+                JR.call(JR.get(this, :componentInterfaceVector), :jm_add, [UnknownHardware.jnew(JR.lget(f, :nextLine))])
+            end
+        end)
+        throw({:jreturn, l_lineNumberReader})
+    end)
+  end
 
-toString(This) ->
-        StringBuilder = 'StringMaker':new(),
-        Size = (get({get({This, componentInterfaceVector}), '$class'})):size(get({This, componentInterfaceVector})),
-        lists:foreach(fun(Index) ->
-            ComponentInterface = (get({get({This, componentInterfaceVector}), '$class'})):get(get({This, componentInterfaceVector}), Index),
-            (get({StringBuilder, '$class'})):append(StringBuilder, (get({ComponentInterface, '$class'})):toString(ComponentInterface)),
-            (get({StringBuilder, '$class'})):append(StringBuilder, get({'CommonSeps':getInstance(), 'NEW_LINE'}))
-        end, lists:seq(0, Size - 1)),
-        (get({StringBuilder, '$class'})):toString(StringBuilder).
 
-compareTo(This, HardwareInterface) ->
-        true.
+  def jm_getComponent(this, p_index) when is_integer(p_index) do
+    _ = this
+    JR.call(JR.get(this, :componentInterfaceVector), :jm_get, [p_index])
+  end
 
-difference(This, HardwareInterface) ->
-        get({'StdUtil':getInstance(), 'NULL_TABLE'}).
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuilder = StringMaker.jnew()
+        l_size = JR.call(JR.get(this, :componentInterfaceVector), :jm_size, [])
+        (jloop_n71004 = fn jloop_n71004, l_index ->
+          if (l_index < l_size) do
+            l_componentInterface = JR.call(JR.get(this, :componentInterfaceVector), :jm_get, [l_index])
+            JR.call(l_stringBuilder, :jm_append, [JR.call(l_componentInterface, :jm_toString, [])])
+            JR.call(l_stringBuilder, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
+            jloop_n71004.(jloop_n71004, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71004.(jloop_n71004, 0))
+        throw({:jreturn, JR.call(l_stringBuilder, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_compareTo(this, p_hardwareInterface) do
+    _ = this
+    true
+  end
+
+
+  def jm_difference(this, p_hardwareInterface) do
+    _ = this
+    JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)
+  end
+end
+
 

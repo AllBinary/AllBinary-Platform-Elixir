@@ -15,6 +15,7 @@
 defmodule TechEventListenerInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [EventListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -29,7 +30,6 @@ defmodule TechEventListenerInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :event, p_event)
       throw({:jexception, JR.exception("AbstractMethodError", "onTechEvent")})
     end)
   end

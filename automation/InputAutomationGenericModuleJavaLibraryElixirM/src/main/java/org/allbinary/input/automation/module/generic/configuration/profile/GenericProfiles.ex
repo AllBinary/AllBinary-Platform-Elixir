@@ -1,154 +1,222 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.configuration.profile
-% import java.io.DataOutputStream
-% import java.io.File
-% import java.io.FileInputStream
-% import java.io.FileOutputStream
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface
-% import org.allbinary.input.automation.module.DefaultListModelHelper
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile
 
--module('GenericProfiles').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements DomNodeInterface
-% implements DomDocumentMappingInterface
+defmodule GenericProfiles do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'DEFAULT_PROFILES_PATH'}, "./modules/configs/profiles/"),
-    put({?MODULE, 'DEFAULT_PROFILE_ACTIONS_PATH'}, lists:concat([get({'GenericProfiles', 'DEFAULT_PROFILES_PATH'}), "actions/"])),
-    put({?MODULE, 'DEFAULT_FILE'}, lists:concat([get({'GenericProfiles', 'DEFAULT_PROFILES_PATH'}), "profiles.xml"])),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface, DomDocumentMappingInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashMap}, undefined),
-    put({This, profilesDefaultListModelHelper}, undefined),
-    put({This, fileName}, undefined),
-    ok.
+  def jparam_type(:jm_initProfiles), do: Node
+  def jparam_type(:jm_get), do: String
+  def jparam_type(:jm_add), do: String
+  def jparam_type(:jm_remove), do: String
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
+
+def jstatic_DEFAULT_PROFILES_PATH(), do: "./modules/configs/profiles/"
+  def jstatic_set_DEFAULT_PROFILES_PATH(value), do: JR.static_put(__MODULE__, :DEFAULT_PROFILES_PATH, value)
+def jstatic_DEFAULT_PROFILE_ACTIONS_PATH(), do: JR.static_get(__MODULE__, :DEFAULT_PROFILE_ACTIONS_PATH, fn -> nil end)
+  def jstatic_set_DEFAULT_PROFILE_ACTIONS_PATH(value), do: JR.static_put(__MODULE__, :DEFAULT_PROFILE_ACTIONS_PATH, value)
+def jstatic_DEFAULT_FILE(), do: JR.static_get(__MODULE__, :DEFAULT_FILE, fn -> nil end)
+  def jstatic_set_DEFAULT_FILE(value), do: JR.static_put(__MODULE__, :DEFAULT_FILE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :DEFAULT_PROFILE_ACTIONS_PATH, fn -> jstatic_set_DEFAULT_PROFILE_ACTIONS_PATH(JR.str(GenericProfiles.jstatic_DEFAULT_PROFILES_PATH()) <> "actions/") end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :DEFAULT_FILE, fn -> jstatic_set_DEFAULT_FILE(JR.str(GenericProfiles.jstatic_DEFAULT_PROFILES_PATH()) <> "profiles.xml") end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :hashMap, nil)
+    JR.put(this, :profilesDefaultListModelHelper, nil)
+    JR.put(this, :fileName, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
 
-new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FileName),
-    This.
+  def jnew(p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_fileName)
+    this
+  end
 
-'$init'(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
-    init_fields(This),
-        put({This, fileName}, FileName),
-        put({This, profilesDefaultListModelHelper}, 'DefaultListModelHelper':new()),
-        put({This, hashMap}, (fun(Target_N66550) -> (get({Target_N66550, '$class'})):createHashMap(Target_N66550) end)('StdUtil':getInstance())),
-        case (fun(Target_N66579) -> (get({Target_N66579, '$class'})):isFile(Target_N66579) end)('File':new(FileName)) of
-            true ->
-            Bytes = array:new(100000, {default, 0}),
-            IdFile = 'FileInputStream':new(FileName),
-            Length = (get({IdFile, '$class'})):read(IdFile, Bytes),
-            Data = allbinary_java:to_string(Bytes),
-            EndIndex = (get({Data, '$class'})):lastIndexOf(Data, $>),
-            Document = 'DomDocumentHelper':create(string:slice(Data, 0, ((EndIndex + 1)) - (0))),
-            NodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'GenericProfilesData', 'NAME'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Profiles Specified: ", (get({NodeList, '$class'})):getLength(NodeList)]), This, "Contructor"),
-            case (NodeList =/= undefined) of
-                true ->
-                (get({This, '$class'})):initProfiles(This, (get({NodeList, '$class'})):item(NodeList, 0));
-                false ->
-                erlang:error({'Exception', lists:concat([get({'GenericProfileActionData', 'NAME'}), " Name Node Node Children"])})
-            end,
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Loaded: ", (get({get({This, hashMap}), '$class'})):size(get({This, hashMap}))]), " Configuration Profile Actions"]), This, "Contructor");
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["No Generic Profile: ", FileName]), This, "Contructor")
-        end,
-        (fun(Target_N67316) -> (get({Target_N67316, '$class'})):initDefaultModelList(Target_N67316) end)((get({This, '$class'})):getDefaultListModelHelper(This)).
-
-% throws Exception
-initProfiles(This, Node) ->
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
-        lists:foreach(fun(Index) ->
-            ProfileNameNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67501) -> (get({Target_N67501, '$class'})):compareTo(Target_N67501, get({'GenericProfileData', 'NAME'})) end)((get({ProfileNameNode, '$class'})):getNodeName(ProfileNameNode)) =:= 0) of
-                true ->
-                GenericProfile = 'GenericProfile':new(ProfileNameNode),
-                (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), (get({GenericProfile, '$class'})):getName(GenericProfile), GenericProfile),
-                (fun(Target_N67657) -> (get({Target_N67657, '$class'})):add(Target_N67657, (get({GenericProfile, '$class'})):getName(GenericProfile)) end)((get({This, '$class'})):getDefaultListModelHelper(This));
-                false -> ok
+  def jinit(this, p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :fileName, p_fileName)
+        JR.rput(this, :profilesDefaultListModelHelper, DefaultListModelHelper.jnew())
+        JR.rput(this, :hashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+        if JR.call(J.File.jnew(p_fileName), :jm_isFile, []) do
+            l_bytes = JR.anew(100000, 0, "B")
+            l_idFile = FileInputStream.jnew(p_fileName)
+            l_length = JR.call(l_idFile, :jm_read, [l_bytes])
+            l_data = JR.new_string(l_bytes)
+            l_endIndex = JR.call(l_data, :jm_lastIndexOf, [?>])
+            l_document = DomDocumentHelper.jm_create(JR.substring(l_data, 0, JR.int32(l_endIndex + 1)))
+            l_nodeList = JR.call(l_document, :jm_getElementsByTagName, [GenericProfilesData.jstatic_NAME()])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Profiles Specified: " <> JR.str(JR.call(l_nodeList, :jm_getLength, [])), this, "Contructor"])
+            if (l_nodeList != nil) do
+                __MODULE__.jm_initProfiles(this, JR.call(l_nodeList, :jm_item, [0]))
+            else
+                throw({:jexception, JR.exception("Exception", JR.str(GenericProfileActionData.jstatic_NAME()) <> " Name Node Node Children")})
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Loaded: " <> JR.str(JR.call(JR.get(this, :hashMap), :jm_size, [])) <> " Configuration Profile Actions", this, "Contructor"])
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["No Generic Profile: " <> JR.str(p_fileName), this, "Contructor"])
+        end
+        JR.call(JR.call(this, :jm_getDefaultListModelHelper, []), :jm_initDefaultModelList, [])
+    end)
+  end
 
-getDefaultListModelHelper(This) ->
-        get({This, profilesDefaultListModelHelper}).
 
-% throws Exception
-get(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        GenericProfile = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), Name),
-        case (GenericProfile =:= undefined) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["No Generic Profile Named: ", Name]), " availability was: "]), get({This, hashMap})]), This, get({CommonStrings, 'GET'}));
-            false -> ok
-        end,
-        GenericProfile.
+  def jm_initProfiles(this, p_node) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_nodeList = JR.call(p_node, :jm_getChildNodes, [])
+        (jloop_n73268 = fn jloop_n73268, l_index ->
+          if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+            l_profileNameNode = JR.call(l_nodeList, :jm_item, [l_index])
+            if (JR.call(JR.call(l_profileNameNode, :jm_getNodeName, []), :jm_compareTo, [GenericProfileData.jstatic_NAME()]) == 0) do
+                l_genericProfile = GenericProfile.jnew(l_profileNameNode)
+                JR.call(JR.get(this, :hashMap), :jm_put, [JR.call(l_genericProfile, :jm_getName, []), l_genericProfile])
+                JR.call(JR.call(this, :jm_getDefaultListModelHelper, []), :jm_add, [JR.call(l_genericProfile, :jm_getName, [])])
+            end
+            jloop_n73268.(jloop_n73268, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73268.(jloop_n73268, 0))
+    end)
+  end
 
-% throws Exception
-add(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), Name, 'GenericProfile':new(Name)),
-        (fun(Target_N68240) -> (get({Target_N68240, '$class'})):add(Target_N68240, Name) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (fun(Target_N68274) -> (get({Target_N68274, '$class'})):initDefaultModelList(Target_N68274) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (get({This, '$class'})):save(This).
 
-% throws Exception
-remove(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, hashMap}), '$class'})):remove(get({This, hashMap}), Name),
-        (fun(Target_N68402) -> (get({Target_N68402, '$class'})):remove(Target_N68402, Name) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (fun(Target_N68436) -> (get({Target_N68436, '$class'})):initDefaultModelList(Target_N68436) end)((get({This, '$class'})):getDefaultListModelHelper(This)),
-        (get({This, '$class'})):save(This).
+  def jm_getDefaultListModelHelper(this) do
+    _ = this
+    JR.get(this, :profilesDefaultListModelHelper)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfilesData', 'NAME'})),
-        Set = (get({get({This, hashMap}), '$class'})):keySet(get({This, hashMap})),
-        NameArray = (get({Set, '$class'})):toArray(Set),
-        Size = array:size(NameArray),
-        lists:foreach(fun(Index) ->
-            GenericProfile = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), array:get(Index, NameArray)),
-            (get({Node, '$class'})):appendChild(Node, (get({GenericProfile, '$class'})):toXmlNode(GenericProfile, Document))
-        end, lists:seq(0, Size - 1)),
-        Node.
 
-% throws Exception
-toXmlDoc(This) ->
-        Document = 'DomDocumentHelper':create(),
-        Node = (get({This, '$class'})):toXmlNode(This, Document),
-        (get({Document, '$class'})):appendChild(Document, Node),
-        Document.
+  def jm_get(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_genericProfile = JR.call(JR.get(this, :hashMap), :jm_get, [p_name])
+        if (l_genericProfile == nil) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["No Generic Profile Named: " <> JR.str(p_name) <> " availability was: " <> JR.str(JR.get(this, :hashMap)), this, JR.get(l_commonStrings, :GET)])
+        end
+        throw({:jreturn, l_genericProfile})
+    end)
+  end
 
-% throws Exception
-save(This) ->
-        IdFile = 'FileOutputStream':new(get({This, fileName})),
-        IdOutData = 'DataOutputStream':new(IdFile),
-        DocumentString = 'XmlDocumentHelper':toString((get({This, '$class'})):toXmlDoc(This)),
-        (get({IdOutData, '$class'})):writeBytes(IdOutData, DocumentString).
+
+  def jm_add(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :hashMap), :jm_put, [p_name, GenericProfile.jnew(p_name)])
+        JR.call(JR.call(this, :jm_getDefaultListModelHelper, []), :jm_add, [p_name])
+        JR.call(JR.call(this, :jm_getDefaultListModelHelper, []), :jm_initDefaultModelList, [])
+        JR.call(this, :jm_save, [])
+    end)
+  end
+
+
+  def jm_remove(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :hashMap), :jm_remove, [p_name])
+        JR.call(JR.call(this, :jm_getDefaultListModelHelper, []), :jm_remove, [p_name])
+        JR.call(JR.call(this, :jm_getDefaultListModelHelper, []), :jm_initDefaultModelList, [])
+        JR.call(this, :jm_save, [])
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [GenericProfilesData.jstatic_NAME()])
+        l_set = JR.call(JR.get(this, :hashMap), :jm_keySet, [])
+        l_nameArray = JR.call(l_set, :jm_toArray, [])
+        l_size = JR.alength(l_nameArray)
+        (jloop_n74572 = fn jloop_n74572, l_index ->
+          if (l_index < l_size) do
+            l_genericProfile = JR.call(JR.get(this, :hashMap), :jm_get, [JR.aget(l_nameArray, l_index)])
+            JR.call(l_node, :jm_appendChild, [JR.call(l_genericProfile, :jm_toXmlNode, [p_document])])
+            jloop_n74572.(jloop_n74572, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n74572.(jloop_n74572, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_document = DomDocumentHelper.jm_create()
+        l_node = JR.call(this, :jm_toXmlNode, [l_document])
+        JR.call(l_document, :jm_appendChild, [l_node])
+        throw({:jreturn, l_document})
+    end)
+  end
+
+
+  def jm_save(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_idFile = FileOutputStream.jnew(JR.get(this, :fileName))
+        l_idOutData = DataOutputStream.jnew(l_idFile)
+        l_documentString = XmlDocumentHelper.jm_toString(JR.call(this, :jm_toXmlDoc, []))
+        JR.call(l_idOutData, :jm_writeBytes, [l_documentString])
+    end)
+  end
+end
+
 

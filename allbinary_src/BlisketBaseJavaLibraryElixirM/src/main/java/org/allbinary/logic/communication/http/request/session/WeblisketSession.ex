@@ -1,160 +1,296 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.request.session
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.http.HttpSession
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.commerce.inventory.basket.Basket
-% import org.allbinary.business.user.commerce.inventory.order.Order
-% import org.allbinary.business.user.commerce.inventory.order.OrderInterface
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData
-% import org.allbinary.business.user.role.UserRole
-% import org.allbinary.business.user.role.UserRoleB
-% import org.allbinary.business.user.role.UserRoleData
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.logic.string.StringValidationUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request.session
 
--module('WeblisketSession').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements WeblisketSessionInterface
+defmodule WeblisketSession do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, session}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [WeblisketSessionInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(:jm_setUserName), do: String
+  def jparam_type(:jm_setPaymentMethod), do: String
+  def jparam_type(:jm_setRole), do: UserRole
+  def jparam_type(:jm_setAttempts), do: J.Integer
+  def jparam_type(:jm_setTimeout), do: String
+  def jparam_type(:jm_setStoreName), do: String
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :session, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-        '$init'(This, HashMap, (get({PageContext, '$class'})):getRequest(PageContext))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
 
-getId(This) ->
-        (get({get({This, session}), '$class'})):getId(get({This, session})).
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-setPassword(This, Password) when (is_list(Password) orelse Password =:= undefined) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'UserData', 'PASSWORD'}), Password).
+  def jinit(this, p_hashMap, p_pageContext) do
+    cond do
+      JR.instance_of(p_pageContext, PageContext) -> jctor_N70708(this, p_hashMap, p_pageContext)
+      true -> jctor_N70815(this, p_hashMap, p_pageContext)
+    end
+  end
+  def jctors_2(), do: [{:jctor_N70708, [J.HashMap, PageContext]}, {:jctor_N70815, [J.HashMap, HttpServletRequest]}]
 
-setUserName(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'UserData', 'USERNAME'}), UserName).
 
-setPaymentMethod(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), Value).
+  def jctor_N70708(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        WeblisketSession.jinit(this, p_hashMap, JR.call(p_pageContext, :jm_getRequest, []))
+    end)
+  end
 
-setAuthenticated(This) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'WeblisketSessionData', 'AUTHENTICATED'}), get({'BooleanFactory':getInstance(), 'TRUE_STRING'})).
-
-setRole(This, ARole) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'})), ARole).
-
-setAttempts(This, Value) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'WeblisketSessionData', 'ATTEMPTS'}), Value).
-
-setTimeout(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'WeblisketSessionData', 'TIMEOUT'}), Value).
-
-setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'StoreFrontData':getInstance(), 'NAME'}), Value).
-
-getWebAppPath(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'WEBAPPPATH'})).
-
-getUserName(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({'UserData', 'USERNAME'})).
-
-getPassword(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({'UserData', 'PASSWORD'})).
-
-getPaymentMethod(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'}))).
-
-getAuthentication(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({'WeblisketSessionData', 'AUTHENTICATED'})).
-
-getAttempts(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({'WeblisketSessionData', 'ATTEMPTS'})).
-
-getTimeout(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({'WeblisketSessionData', 'TIMEOUT'})).
-
-getStoreName(This) ->
-        (get({get({This, session}), '$class'})):getAttribute(get({This, session}), get({'StoreFrontData':getInstance(), 'NAME'})).
-
-% throws Exception
-getRole(This) ->
-        try
-        UserRole = (get({get({This, session}), '$class'})):getAttribute(get({This, session}), (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))),
-        case (UserRole =/= undefined) of
-            true ->
-            throw({'$return', 'UserRoleB':getRole((fun(Target_N68329) -> (get({Target_N68329, '$class'})):getRole(Target_N68329) end)((get({UserRole, '$class'})):getBasicUserRole(UserRole)))});
-            false ->
-            throw({'$return', undefined})
+  def jctor_N70815(this, p_hashMap, p_httpServletRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_propertiesHashMap = p_hashMap
+        l_request = p_httpServletRequest
+        JR.rput(this, :session, JR.call(l_request, :jm_getSession, [true]))
+        if (JR.call(this, :jm_getStoreName, []) == nil) do
+            JR.call(this, :jm_setStoreName, [JR.call(l_propertiesHashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-getOrder(This) ->
-        try
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((get({This, '$class'})):getStoreName(This)),
-        BasketName = (get({StoreFrontInterface, '$class'})):getBasketName(StoreFrontInterface),
-        case (not (fun(Target_N68507) -> (get({Target_N68507, '$class'})):isEmpty(Target_N68507, BasketName) end)('StringValidationUtil':getInstance())) of
-            true ->
-            put({local, orderInterface}, (get({get({This, session}), '$class'})):getAttribute(get({This, session}), BasketName)),
-            case (get({local, orderInterface}) =:= undefined) of
-                true ->
-                put({local, orderInterface}, 'Order':new('Basket':new()));
-                false -> ok
-            end,
-            (get({get({This, session}), '$class'})):setAttribute(get({This, session}), BasketName, get({local, orderInterface})),
-            throw({'$return', get({local, orderInterface})});
-            false ->
-            erlang:error({'Exception', "Basket Name Not Found"})
+
+
+  def jm_getId(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getId, [])
+  end
+
+
+  def jm_setPassword(this, p_password) when (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [UserData.jstatic_PASSWORD(), p_password])
+    end)
+  end
+
+
+  def jm_setUserName(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [UserData.jstatic_USERNAME(), p_userName])
+    end)
+  end
+
+
+  def jm_setPaymentMethod(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [JR.call(PaymentGatewayData.jstatic_NAME(), :jm_toString, []), p_value])
+    end)
+  end
+
+
+  def jm_setAuthenticated(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [WeblisketSessionData.jstatic_AUTHENTICATED(), JR.get(BooleanFactory.jm_getInstance(), :TRUE_STRING)])
+    end)
+  end
+
+
+  def jm_setRole(this, p_aRole) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, []), p_aRole])
+    end)
+  end
+
+
+  def jm_setAttempts(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [WeblisketSessionData.jstatic_ATTEMPTS(), p_value])
+    end)
+  end
+
+
+  def jm_setTimeout(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [WeblisketSessionData.jstatic_TIMEOUT(), p_value])
+    end)
+  end
+
+
+  def jm_setStoreName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [JR.get(StoreFrontData.jm_getInstance(), :NAME), p_value])
+    end)
+  end
+
+
+  def jm_getWebAppPath(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [GLOBALS2.jstatic_WEBAPPPATH()])
+  end
+
+
+  def jm_getUserName(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [UserData.jstatic_USERNAME()])
+  end
+
+
+  def jm_getPassword(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [UserData.jstatic_PASSWORD()])
+  end
+
+
+  def jm_getPaymentMethod(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [JR.call(PaymentGatewayData.jstatic_NAME(), :jm_toString, [])])
+  end
+
+
+  def jm_getAuthentication(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [WeblisketSessionData.jstatic_AUTHENTICATED()])
+  end
+
+
+  def jm_getAttempts(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [WeblisketSessionData.jstatic_ATTEMPTS()])
+  end
+
+
+  def jm_getTimeout(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [WeblisketSessionData.jstatic_TIMEOUT()])
+  end
+
+
+  def jm_getStoreName(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getAttribute, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])
+  end
+
+
+  def jm_getRole(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_userRole = JR.call(JR.get(this, :session), :jm_getAttribute, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, [])])
+        if (l_userRole != nil) do
+            throw({:jreturn, UserRoleB.jm_getRole(JR.call(JR.call(l_userRole, :jm_getBasicUserRole, []), :jm_getRole, []))})
+        else
+            throw({:jreturn, nil})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-setAuthenticated(This, Value) when is_boolean(Value) ->
-        (get({get({This, session}), '$class'})):setAttribute(get({This, session}), get({'WeblisketSessionData', 'AUTHENTICATED'}), get({'BooleanFactory':getInstance(), 'FALSE_STRING'})).
 
-clear(This) ->
-        (get({get({This, session}), '$class'})):removeAttribute(get({This, session}), get({'WeblisketSessionData', 'AUTHENTICATED'})),
-        (get({get({This, session}), '$class'})):removeAttribute(get({This, session}), get({'WeblisketSessionData', 'TIMEOUT'})),
-        (get({get({This, session}), '$class'})):removeAttribute(get({This, session}), (get({get({'UserRoleData', 'NAME'}), '$class'})):toString(get({'UserRoleData', 'NAME'}))),
-        (get({get({This, session}), '$class'})):removeAttribute(get({This, session}), get({'UserData', 'USERNAME'})).
+  def jm_getOrder(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(this, :jm_getStoreName, []))
+        l_basketName = JR.call(l_storeFrontInterface, :jm_getBasketName, [])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_basketName]) do
+            JR.lset(f, :orderInterface, JR.call(JR.get(this, :session), :jm_getAttribute, [l_basketName]))
+            if (JR.lget(f, :orderInterface) == nil) do
+                JR.lset(f, :orderInterface, Order.jnew(Basket.jnew()))
+            end
+            JR.call(JR.get(this, :session), :jm_setAttribute, [l_basketName, JR.lget(f, :orderInterface)])
+            throw({:jreturn, JR.lget(f, :orderInterface)})
+        else
+            throw({:jexception, JR.exception("Exception", "Basket Name Not Found")})
+        end
+    end)
+  end
 
-getCreationTime(This) ->
-        (get({get({This, session}), '$class'})):getCreationTime(get({This, session})).
 
-getLastAccessedTime(This) ->
-        (get({get({This, session}), '$class'})):getLastAccessedTime(get({This, session})).
+  def jm_setAuthenticated(this, p_value) when is_boolean(p_value) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_setAttribute, [WeblisketSessionData.jstatic_AUTHENTICATED(), JR.get(BooleanFactory.jm_getInstance(), :FALSE_STRING)])
+    end)
+  end
 
-removeBasket(This) ->
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((get({This, '$class'})):getStoreName(This)),
-        BasketName = (get({StoreFrontInterface, '$class'})):getBasketName(StoreFrontInterface),
-        case (not (fun(Target_N69353) -> (get({Target_N69353, '$class'})):isEmpty(Target_N69353, BasketName) end)('StringValidationUtil':getInstance())) of
-            true ->
-            (get({get({This, session}), '$class'})):removeAttribute(get({This, session}), BasketName);
-            false -> ok
-        end.
+
+  def jm_clear(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :session), :jm_removeAttribute, [WeblisketSessionData.jstatic_AUTHENTICATED()])
+        JR.call(JR.get(this, :session), :jm_removeAttribute, [WeblisketSessionData.jstatic_TIMEOUT()])
+        JR.call(JR.get(this, :session), :jm_removeAttribute, [JR.call(UserRoleData.jstatic_NAME(), :jm_toString, [])])
+        JR.call(JR.get(this, :session), :jm_removeAttribute, [UserData.jstatic_USERNAME()])
+    end)
+  end
+
+
+  def jm_getCreationTime(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getCreationTime, [])
+  end
+
+
+  def jm_getLastAccessedTime(this) do
+    _ = this
+    JR.call(JR.get(this, :session), :jm_getLastAccessedTime, [])
+  end
+
+
+  def jm_removeBasket(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(this, :jm_getStoreName, []))
+        l_basketName = JR.call(l_storeFrontInterface, :jm_getBasketName, [])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_basketName]) do
+            JR.call(JR.get(this, :session), :jm_removeAttribute, [l_basketName])
+        end
+    end)
+  end
+end
+
 

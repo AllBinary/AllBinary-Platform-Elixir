@@ -14,9 +14,32 @@
 # package org.allbinary.media.image
 
 defmodule ImageToRotationImageArrayUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageToRotationImageArrayUtil.jnew() end)
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImageToRotationImageArrayUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -27,11 +50,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageToRo
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageToRotationImageArrayUtil.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    ImageToRotationImageArrayUtil.jstatic_instance()
   end
 
 
@@ -55,20 +75,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ImageToRo
   def jm_generate(this, p_image, p_angleIncrement, p_totalAngle) when is_integer(p_angleIncrement) and is_integer(p_totalAngle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :angleIncrement, p_angleIncrement)
-      JR.lset(f, :totalAngle, p_totalAngle)
-        JR.lset(f, :imageRotationUtil, ImageRotationUtil.jm_getInstance())
-        JR.lset(f, :totalFrames, div(JR.lget(f, :totalAngle), JR.lget(f, :angleIncrement)))
-        JR.lset(f, :imageArray, JR.anew(JR.lget(f, :totalFrames), nil))
-        JR.aset(JR.lget(f, :imageArray), 0, JR.lget(f, :image))
-        JR.lset(f, :index, 1)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :totalFrames)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.aset(JR.lget(f, :imageArray), JR.lget(f, :index), JR.call(JR.lget(f, :imageRotationUtil), :jm_createRotatedImage, [JR.lget(f, :image), JR.int32(JR.lget(f, :index) * JR.lget(f, :angleIncrement))]))
-        end)
-        throw({:jreturn, JR.lget(f, :imageArray)})
+      _ = nil
+        l_imageRotationUtil = ImageRotationUtil.jm_getInstance()
+        l_totalFrames = JR.idiv(p_totalAngle, p_angleIncrement)
+        l_imageArray = JR.anew(l_totalFrames, nil)
+        JR.aset(l_imageArray, 0, p_image)
+        (jloop_n67487 = fn jloop_n67487, l_index ->
+          if (l_index < l_totalFrames) do
+            JR.aset(l_imageArray, l_index, JR.call(l_imageRotationUtil, :jm_createRotatedImage, [p_image, JR.int32(l_index * p_angleIncrement)]))
+            jloop_n67487.(jloop_n67487, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67487.(jloop_n67487, 1))
+        throw({:jreturn, l_imageArray})
     end)
   end
 end

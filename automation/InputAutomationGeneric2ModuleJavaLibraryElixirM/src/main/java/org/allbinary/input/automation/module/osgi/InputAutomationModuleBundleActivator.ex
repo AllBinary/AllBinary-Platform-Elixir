@@ -1,131 +1,224 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.osgi
-% import org.osgi.framework.BundleActivator
-% import org.osgi.framework.BundleContext
-% import org.osgi.framework.ServiceFactory
-% import org.osgi.framework.ServiceReference
-% import bundle.input.automation.module.InputAutomationModuleServiceInterface
-% import bundle.input.automation.module.configuration.InputAutomationConfigurationModuleChangeListener
-% import org.allbinary.input.automation.configuration.InputAutomationConfigurationModuleChangeEvent
-% import org.allbinary.input.automation.configuration.InputAutomationConfigurationUtil
-% import org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.osgi.OSGIActivatorUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.osgi
 
--module('InputAutomationModuleBundleActivator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements BundleActivator
+defmodule InputAutomationModuleBundleActivator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, inputAutomationModuleInterface}, undefined),
-    put({This, serviceFactory}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BundleActivator]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getInputAutomationConfigurationModuleChangeListener), do: BundleContext
+  def jparam_type(:jm_addModules), do: BundleContext
+  def jparam_type(:jm_registerAsService), do: BundleContext
+  def jparam_type(:jm_removeModules), do: BundleContext
+  def jparam_type(:jm_start), do: BundleContext
+  def jparam_type(:jm_stop), do: BundleContext
+  def jparam_type(:jm_setServiceFactory), do: ServiceFactory
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :inputAutomationModuleInterface, nil)
+    JR.put(this, :serviceFactory, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
 
-% throws Exception
-init(This) ->
-        erlang:error({'RuntimeException'}).
 
-% throws Exception
-getInputAutomationConfigurationModuleChangeListener(This, Context) ->
-        try
-        ServiceReference = (get({Context, '$class'})):getServiceReference(Context, (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')),
-        case (ServiceReference =/= undefined) of
-            true ->
-            InputAutomationConfigurationModuleChangeListener = (get({Context, '$class'})):getService(Context, ServiceReference),
-            case (InputAutomationConfigurationModuleChangeListener =:= undefined) of
-                true ->
-                erlang:error({'Exception', "No Service For ServiceReference"});
-                false -> ok
-            end,
-            throw({'$return', InputAutomationConfigurationModuleChangeListener});
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["No ServiceReference: ", (get({'InputAutomationConfigurationModuleChangeListener', '$class'})):getName('InputAutomationConfigurationModuleChangeListener')]), This, "addModules"),
-            throw({'$return', undefined})
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_init, [])
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jexception, JR.exception("RuntimeException", "")})
+    end)
+  end
+
+
+  def jm_getInputAutomationConfigurationModuleChangeListener(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_serviceReference = JR.call(p_context, :jm_getServiceReference, [JR.call("InputAutomationConfigurationModuleChangeListener", :jm_getName, [])])
+        if (l_serviceReference != nil) do
+            l_inputAutomationConfigurationModuleChangeListener = JR.call(p_context, :jm_getService, [l_serviceReference])
+            if (l_inputAutomationConfigurationModuleChangeListener == nil) do
+                throw({:jexception, JR.exception("Exception", "No Service For ServiceReference")})
+            end
+            throw({:jreturn, l_inputAutomationConfigurationModuleChangeListener})
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["No ServiceReference: " <> JR.str(JR.call("InputAutomationConfigurationModuleChangeListener", :jm_getName, [])), this, "addModules"])
+            throw({:jreturn, nil})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-addModules(This, Context) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addModules"),
-            InputAutomationConfigurationModuleChangeListener = (get({This, '$class'})):getInputAutomationConfigurationModuleChangeListener(This, Context),
-            case (InputAutomationConfigurationModuleChangeListener =/= undefined) of
-                true ->
-                lists:foreach(fun(Index) ->
-                    InputAutomationConfigurationModuleChangeEvent = 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, (get({This, '$class'})):getInputAutomationModuleInterface(This))),
-                    (get({InputAutomationConfigurationModuleChangeListener, '$class'})):onAdd(InputAutomationConfigurationModuleChangeListener, InputAutomationConfigurationModuleChangeEvent)
-                end, lists:seq(0, array:size((get({This, '$class'})):getInputAutomationModuleInterface(This)) - 1));
-                false -> ok
+
+  def jm_addModules(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "addModules"])
+            l_inputAutomationConfigurationModuleChangeListener = __MODULE__.jm_getInputAutomationConfigurationModuleChangeListener(this, p_context)
+            if (l_inputAutomationConfigurationModuleChangeListener != nil) do
+                (jloop_n68953 = fn jloop_n68953, l_index ->
+                  if (l_index < JR.alength(JR.call(this, :jm_getInputAutomationModuleInterface, []))) do
+                    l_inputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.jm_getChangeEvent(JR.aget(JR.call(this, :jm_getInputAutomationModuleInterface, []), l_index))
+                    JR.call(l_inputAutomationConfigurationModuleChangeListener, :jm_onAdd, [l_inputAutomationConfigurationModuleChangeEvent])
+                    jloop_n68953.(jloop_n68953, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n68953.(jloop_n68953, 0))
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "addModules")
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "addModules"])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-registerAsService(This, BundleContext) ->
-        'OSGIActivatorUtil':registerAsService(BundleContext, (get({This, '$class'})):getServiceFactory(This), (get({'InputAutomationModuleServiceInterface', '$class'})):getName('InputAutomationModuleServiceInterface')).
 
-removeModules(This, Context) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeModules"),
-            InputAutomationConfigurationModuleChangeListener = (get({This, '$class'})):getInputAutomationConfigurationModuleChangeListener(This, Context),
-            case (InputAutomationConfigurationModuleChangeListener =/= undefined) of
-                true ->
-                lists:foreach(fun(Index) ->
-                    InputAutomationConfigurationModuleChangeEvent = 'InputAutomationConfigurationUtil':getChangeEvent(array:get(Index, (get({This, '$class'})):getInputAutomationModuleInterface(This))),
-                    (get({InputAutomationConfigurationModuleChangeListener, '$class'})):onRemove(InputAutomationConfigurationModuleChangeListener, InputAutomationConfigurationModuleChangeEvent)
-                end, lists:seq(0, array:size((get({This, '$class'})):getInputAutomationModuleInterface(This)) - 1));
-                false -> ok
+  def jm_registerAsService(this, p_bundleContext) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        OSGIActivatorUtil.jm_registerAsService(p_bundleContext, JR.implicit(this, __MODULE__, :jm_getServiceFactory, []), JR.call("InputAutomationModuleServiceInterface", :jm_getName, []))
+    end)
+  end
+
+
+  def jm_removeModules(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "removeModules"])
+            l_inputAutomationConfigurationModuleChangeListener = __MODULE__.jm_getInputAutomationConfigurationModuleChangeListener(this, p_context)
+            if (l_inputAutomationConfigurationModuleChangeListener != nil) do
+                (jloop_n69520 = fn jloop_n69520, l_index ->
+                  if (l_index < JR.alength(JR.call(this, :jm_getInputAutomationModuleInterface, []))) do
+                    l_inputAutomationConfigurationModuleChangeEvent = InputAutomationConfigurationUtil.jm_getChangeEvent(JR.aget(JR.call(this, :jm_getInputAutomationModuleInterface, []), l_index))
+                    JR.call(l_inputAutomationConfigurationModuleChangeListener, :jm_onRemove, [l_inputAutomationConfigurationModuleChangeEvent])
+                    jloop_n69520.(jloop_n69520, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n69520.(jloop_n69520, 0))
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "removeModules")
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "removeModules"])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-start(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'START'})),
-        (get({This, '$class'})):addModules(This, Context),
-        (get({This, '$class'})):registerAsService(This, Context).
 
-% throws Exception
-stop(This, Context) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "stop"),
-        (get({This, '$class'})):removeModules(This, Context).
+  def jm_start(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :START)])
+        __MODULE__.jm_addModules(this, p_context)
+        JR.call(this, :jm_registerAsService, [p_context])
+    end)
+  end
 
-getInputAutomationModuleInterface(This) ->
-        get({This, inputAutomationModuleInterface}).
 
-setInputAutomationModuleInterface(This, InputAutomationModuleInterface) when (is_tuple(InputAutomationModuleInterface) orelse InputAutomationModuleInterface =:= undefined) ->
-        put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface).
+  def jm_stop(this, p_context) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "stop"])
+        __MODULE__.jm_removeModules(this, p_context)
+    end)
+  end
 
-getServiceFactory(This) ->
-        get({This, serviceFactory}).
 
-setServiceFactory(This, ServiceObject) ->
-        put({This, serviceFactory}, ServiceObject).
+  def jm_getInputAutomationModuleInterface(this) do
+    _ = this
+    JR.get(this, :inputAutomationModuleInterface)
+  end
+
+
+  def jm_setInputAutomationModuleInterface(this, p_inputAutomationModuleInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :inputAutomationModuleInterface, p_inputAutomationModuleInterface)
+    end)
+  end
+
+
+  def jm_getServiceFactory(this) do
+    _ = this
+    JR.get(this, :serviceFactory)
+  end
+
+
+  def jm_setServiceFactory(this, p_serviceObject) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :serviceFactory, p_serviceObject)
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule AllBinarySpriteRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HackRotationSpriteIndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -48,7 +49,7 @@ defmodule AllBinarySpriteRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        HackRotationSpriteIndexedAnimation.jinit(this, p_sprite, p_image, AngleInfo.jm_getInstance(JR.int16((JR.divide(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(p_sprite, :jm_getRawFrameCount, []))))), p_animationBehavior)
+        HackRotationSpriteIndexedAnimation.jinit(this, p_sprite, p_image, AngleInfo.jm_getInstance(JR.int16((JR.idiv(JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)), JR.call(p_sprite, :jm_getRawFrameCount, []))))), p_animationBehavior)
         AllBinarySpriteRotationAnimation.jinitfields(this)
         JR.call(JR.get(this, :angleInfo), :jm_adjustAngle, [JR.call(JR.get(this, :sprite), :jm_getFrame, [])])
     end)

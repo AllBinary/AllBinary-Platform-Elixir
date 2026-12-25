@@ -1,59 +1,77 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData
-% import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler
-% import org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.info.AdminEmailInfo
-% import org.allbinary.logic.communication.smtp.info.BasicEmailInfo
-% import org.allbinary.logic.communication.smtp.info.EmailInfo
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('BasicTextEmailHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicTextEmailHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TagHelper', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TagHelper
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, hashMap}, undefined),
-    put({This, pageContext}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :hashMap, nil)
+    JR.put(this, :pageContext, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'TagHelper':'$init'(This),
-    init_fields(This),
-        put({This, pageContext}, PageContext),
-        put({This, hashMap}, HashMap).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        
+        
+    nil
+  end
 
-% throws Exception
-send(This) ->
-        AdminEmailSubject = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), "Subject"),
-        AdminEmailTextBody = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), "Body"),
-        AdminBasicEmailInfo = 'AdminEmailInfo':new(AdminEmailSubject, AdminEmailTextBody),
-        AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-        AdminUserEmailEventHandler = (fun(Target_N66469) -> (get({Target_N66469, '$class'})):getInstance(Target_N66469, get({This, abeClientInformation}), get({'UserEmailEventNameData', 'INSTALLER'})) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-        (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, get({'UserEmailEventNameData', 'INSTALLER'}), AdminEmailInfo).
+
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :pageContext, p_pageContext)
+        JR.rput(this, :hashMap, p_hashMap)
+    end)
+  end
+
+
+  def jm_send(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_adminEmailSubject = JR.call(JR.get(this, :hashMap), :jm_get, ["Subject"])
+        l_adminEmailTextBody = JR.call(JR.get(this, :hashMap), :jm_get, ["Body"])
+        l_adminBasicEmailInfo = AdminEmailInfo.jnew(l_adminEmailSubject, l_adminEmailTextBody)
+        l_adminEmailInfo = EmailInfo.jnew(l_adminBasicEmailInfo)
+        l_adminUserEmailEventHandler = JR.call(AdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), UserEmailEventNameData.jstatic_INSTALLER()])
+        JR.call(l_adminUserEmailEventHandler, :jm_receiveEmailInfo, [UserEmailEventNameData.jstatic_INSTALLER(), l_adminEmailInfo])
+    end)
+  end
+end
+
 

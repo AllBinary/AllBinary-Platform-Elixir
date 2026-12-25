@@ -1,48 +1,90 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.util.queue
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.util.queue
 
--module('BasicQueue').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicQueue do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, queueVector}, 'BasicArrayListD':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_offer), do: JObject
+  def jparam_type(:jm_remove), do: JObject
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :queueVector, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :queueVector, BasicArrayListD.jnew())
+    nil
+  end
 
-% throws Exception
-offer(This, AnyType) ->
-        (get({get({This, queueVector}), '$class'})):add(get({This, queueVector}), AnyType),
-        true.
 
-remove(This, AnyType) ->
-        (get({get({This, queueVector}), '$class'})):remove(get({This, queueVector}), AnyType).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-removeLast(This) ->
-        AnyType = (get({get({This, queueVector}), '$class'})):get(get({This, queueVector}), ((get({get({This, queueVector}), '$class'})):size(get({This, queueVector})) - 1)),
-        (get({get({This, queueVector}), '$class'})):remove(get({This, queueVector}), AnyType),
-        AnyType.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_offer(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :queueVector), :jm_add, [p_anyType])
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_remove(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :queueVector), :jm_remove, [p_anyType])
+    end)
+  end
+
+
+  def jm_removeLast(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_anyType = JR.call(JR.get(this, :queueVector), :jm_get, [JR.int32(JR.call(JR.get(this, :queueVector), :jm_size, []) - 1)])
+        JR.call(JR.get(this, :queueVector), :jm_remove, [l_anyType])
+        throw({:jreturn, l_anyType})
+    end)
+  end
+end
+
 

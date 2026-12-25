@@ -1,177 +1,331 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file
-% import java.io.File
-% import java.io.FileFilter
-% import java.io.FilenameFilter
-% import java.io.IOException
-% import java.net.URI
-% import org.allbinary.TsUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file
 
--module('AbFile').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements AbFileInterface
+defmodule AbFile do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'NULL_FILE'}, 'AbFile':createAbFileFromRawPath(get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AbFileInterface]
+  def jstatic_method?(:jm_createAbFileWithChild, 2), do: true
+  def jstatic_method?(:jm_createAbFile, 1), do: true
+  def jstatic_method?(:jm_createAbFilePathAndName, 2), do: true
+  def jstatic_method?(:jm_createAbFileFromAbPath, 1), do: true
+  def jstatic_method?(:jm_createAbFileFromRawPath, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, file}, undefined),
-    ok.
+  def jparam_type(:jm_listWithFilter), do: FilenameFilter
+  def jparam_type(:jm_listFilesFileNameFilter), do: FilenameFilter
+  def jparam_type(:jm_listFilesFileFilter), do: FileFilter
+  def jparam_type(:jm_renameTo), do: AbFile
+  def jparam_type(:jm_compareTo), do: J.File
+  def jparam_type(:jm_equals), do: JObject
+  def jparam_type(_), do: nil
+
+def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> nil end)
+  def jstatic_set_NULL_FILE(value), do: JR.static_put(__MODULE__, :NULL_FILE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_FILE, fn -> jstatic_set_NULL_FILE(AbFile.jm_createAbFileFromRawPath(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :file, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
 
-% throws Exception
-createAbFileWithChild(File, ChildPathName) when (is_list(ChildPathName) orelse ChildPathName =:= undefined) ->
-        'AbFile':new('File':new((get({File, '$class'})):getFile(File), ChildPathName)).
+  def jm_createAbFileWithChild(p_file, p_childPathName) when (is_binary(p_childPathName) or is_nil(p_childPathName)) do
+    JR.class_init(__MODULE__)
+    AbFile.jnew(J.File.jnew(JR.call(p_file, :jm_getFile, []), p_childPathName))
+  end
 
-% throws Exception
-createAbFile(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        'AbFile':new('File':new((fun(Target_N66042) -> (get({Target_N66042, '$class'})):toFileSystemString(Target_N66042) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))))).
 
-% throws Exception
-createAbFilePathAndName(FilePath, FileName) when (is_list(FilePath) orelse FilePath =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        'AbFile':new('File':new((fun(Target_N66196) -> (get({Target_N66196, '$class'})):toFileSystemString(Target_N66196) end)('AbPath':new(FilePath, get({'StringUtil':getInstance(), 'EMPTY_STRING'}))), FileName)).
+  def jm_createAbFile(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.class_init(__MODULE__)
+    AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(p_filePath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, [])))
+  end
 
-createAbFileFromAbPath(AbPath) ->
-        'AbFile':new('File':new((get({AbPath, '$class'})):toFileSystemString(AbPath))).
 
-createAbFileFromRawPath(FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        'AbFile':new('File':new(FilePath)).
+  def jm_createAbFilePathAndName(p_filePath, p_fileName) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.class_init(__MODULE__)
+    AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(p_filePath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, []), p_fileName))
+  end
 
-new(File) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, File),
-    This.
 
-'$init'(This, File) ->
-    init_fields(This),
-        put({This, file}, File).
+  def jm_createAbFileFromAbPath(p_abPath) do
+    JR.class_init(__MODULE__)
+    AbFile.jnew(J.File.jnew(JR.call(p_abPath, :jm_toFileSystemString, [])))
+  end
 
-getFile(This) ->
-        get({This, file}).
 
-getName(This) ->
-        (get({get({This, file}), '$class'})):getName(get({This, file})).
+  def jm_createAbFileFromRawPath(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.class_init(__MODULE__)
+    AbFile.jnew(J.File.jnew(p_filePath))
+  end
 
-getParent(This) ->
-        (get({get({This, file}), '$class'})):getParent(get({This, file})).
 
-getParentFile(This) ->
-        (get({get({This, file}), '$class'})):getParentFile(get({This, file})).
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
 
-getPath(This) ->
-        (get({get({This, file}), '$class'})):getPath(get({This, file})).
+  def jinit(this, p_file) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :file, p_file)
+    end)
+  end
 
-isAbsolute(This) ->
-        (get({get({This, file}), '$class'})):isAbsolute(get({This, file})).
 
-getAbsolutePath(This) ->
-        (get({get({This, file}), '$class'})):getAbsolutePath(get({This, file})).
+  def jm_getFile(this) do
+    _ = this
+    JR.get(this, :file)
+  end
 
-getAbsoluteFile(This) ->
-        (get({get({This, file}), '$class'})):getAbsoluteFile(get({This, file})).
 
-% throws IOException
-getCanonicalPath(This) ->
-        (get({get({This, file}), '$class'})):getCanonicalPath(get({This, file})).
+  def jm_getName(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getName, [])
+  end
 
-% throws IOException
-getCanonicalFile(This) ->
-        (get({get({This, file}), '$class'})):getCanonicalFile(get({This, file})).
 
-toURI(This) ->
-        (get({get({This, file}), '$class'})):toURI(get({This, file})).
+  def jm_getParent(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getParent, [])
+  end
 
-canRead(This) ->
-        (get({get({This, file}), '$class'})):canRead(get({This, file})).
 
-canWrite(This) ->
-        (get({get({This, file}), '$class'})):canWrite(get({This, file})).
+  def jm_getParentFile(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getParentFile, [])
+  end
 
-exists(This) ->
-        (get({get({This, file}), '$class'})):exists(get({This, file})).
 
-isDirectory(This) ->
-        (get({get({This, file}), '$class'})):isDirectory(get({This, file})).
+  def jm_getPath(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getPath, [])
+  end
 
-isFile(This) ->
-        (get({get({This, file}), '$class'})):isFile(get({This, file})).
 
-isHidden(This) ->
-        (get({get({This, file}), '$class'})):isHidden(get({This, file})).
+  def jm_isAbsolute(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isAbsolute, [])
+  end
 
-lastModified(This) ->
-        (get({get({This, file}), '$class'})):lastModified(get({This, file})).
 
-length(This) ->
-        (get({get({This, file}), '$class'})):length(get({This, file})).
+  def jm_getAbsolutePath(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getAbsolutePath, [])
+  end
 
-% throws IOException
-createNewFile(This) ->
-        (get({get({This, file}), '$class'})):createNewFile(get({This, file})).
 
-% throws IOException
-delete(This) ->
-        (get({get({This, file}), '$class'})):delete(get({This, file})).
+  def jm_getAbsoluteFile(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getAbsoluteFile, [])
+  end
 
-deleteOnExit(This) ->
-        (get({get({This, file}), '$class'})):deleteOnExit(get({This, file})).
 
-list(This) ->
-        (get({get({This, file}), '$class'})):list(get({This, file})).
+  def jm_getCanonicalPath(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getCanonicalPath, [])
+  end
 
-listWithFilter(This, Filter) ->
-        (get({get({This, file}), '$class'})):list(get({This, file}), Filter).
 
-listFiles(This) ->
-        (get({get({This, file}), '$class'})):listFiles(get({This, file})).
+  def jm_getCanonicalFile(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getCanonicalFile, [])
+  end
 
-listFilesFileNameFilter(This, Filter) ->
-        (get({get({This, file}), '$class'})):listFiles(get({This, file}), Filter).
 
-listFilesFileFilter(This, Filter) ->
-        (get({get({This, file}), '$class'})):listFiles(get({This, file}), Filter).
+  def jm_toURI(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_toURI, [])
+  end
 
-mkdir(This) ->
-        (get({get({This, file}), '$class'})):mkdir(get({This, file})).
 
-mkdirs(This) ->
-        (get({get({This, file}), '$class'})):mkdirs(get({This, file})).
+  def jm_canRead(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_canRead, [])
+  end
 
-renameTo(This, Dest) ->
-        (get({get({This, file}), '$class'})):renameTo(get({This, file}), (get({Dest, '$class'})):getFile(Dest)).
 
-setLastModified(This, Time) when is_integer(Time) ->
-        (get({get({This, file}), '$class'})):setLastModified(get({This, file}), Time).
+  def jm_canWrite(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_canWrite, [])
+  end
 
-setReadOnly(This) ->
-        (get({get({This, file}), '$class'})):setReadOnly(get({This, file})).
 
-compareTo(This, Pathname) ->
-        (get({get({This, file}), '$class'})):compareTo(get({This, file}), Pathname).
+  def jm_exists(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_exists, [])
+  end
 
-equals(This, Obj) ->
-        (fun(Target_N68945) -> (get({Target_N68945, '$class'})):equalsNotstring(Target_N68945, get({This, file}), Obj) end)('TsUtil':getInstance()).
 
-hashCode(This) ->
-        (get({get({This, file}), '$class'})):hashCode(get({This, file})).
+  def jm_isDirectory(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isDirectory, [])
+  end
 
-toString(This) ->
-        (get({get({This, file}), '$class'})):toString(get({This, file})).
+
+  def jm_isFile(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isFile, [])
+  end
+
+
+  def jm_isHidden(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_isHidden, [])
+  end
+
+
+  def jm_lastModified(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_lastModified, [])
+  end
+
+
+  def jm_length(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_length, [])
+  end
+
+
+  def jm_createNewFile(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_createNewFile, [])
+  end
+
+
+  def jm_delete(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_delete, [])
+  end
+
+
+  def jm_deleteOnExit(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :file), :jm_deleteOnExit, [])
+    end)
+  end
+
+
+  def jm_list(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_list, [])
+  end
+
+
+  def jm_listWithFilter(this, p_filter) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_list, [p_filter])
+  end
+
+
+  def jm_listFiles(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_listFiles, [])
+  end
+
+
+  def jm_listFilesFileNameFilter(this, p_filter) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_listFiles, [p_filter])
+  end
+
+
+  def jm_listFilesFileFilter(this, p_filter) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_listFiles, [p_filter])
+  end
+
+
+  def jm_mkdir(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_mkdir, [])
+  end
+
+
+  def jm_mkdirs(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_mkdirs, [])
+  end
+
+
+  def jm_renameTo(this, p_dest) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_renameTo, [JR.call(p_dest, :jm_getFile, [])])
+  end
+
+
+  def jm_setLastModified(this, p_time) when is_integer(p_time) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setLastModified, [p_time])
+  end
+
+
+  def jm_setReadOnly(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_setReadOnly, [])
+  end
+
+
+  def jm_compareTo(this, p_pathname) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_compareTo, [p_pathname])
+  end
+
+
+  def jm_equals(this, p_obj) do
+    _ = this
+    JR.call(TsUtil.jm_getInstance(), :jm_equalsNotstring, [JR.get(this, :file), p_obj])
+  end
+
+
+  def jm_hashCode(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_hashCode, [])
+  end
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_toString, [])
+  end
+end
+
 

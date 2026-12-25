@@ -16,14 +16,25 @@
 defmodule VelocityProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicVelocityProperties
   def jinterfaces(), do: [VelocityInterface]
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELOCITY_PROPERTIES, fn -> VelocityProperties.jnew(0, 0) end)
+def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELOCITY_PROPERTIES, fn -> nil end)
   def jstatic_set_NULL_VELOCITY_PROPERTIES(value), do: JR.static_put(__MODULE__, :NULL_VELOCITY_PROPERTIES, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_VELOCITY_PROPERTIES, fn -> jstatic_set_NULL_VELOCITY_PROPERTIES(VelocityProperties.jnew(0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -199,8 +210,8 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
     JR.method(fn ->
       _ = this
       _ = nil
-        if (JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getUnscaled, []) < -p_maxVelocity) do
-            JR.call(JR.get(this, :velocityYBasicDecimal), :jm_setint, [-p_maxVelocity])
+        if (JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getUnscaled, []) < JR.int32(-p_maxVelocity)) do
+            JR.call(JR.get(this, :velocityYBasicDecimal), :jm_setint, [JR.int32(-p_maxVelocity)])
         end
     end)
   end
@@ -227,8 +238,8 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
         if (JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getUnscaled, []) > p_maxVelocity) do
             JR.call(JR.get(this, :velocityXBasicDecimal), :jm_setint, [p_maxVelocity])
         end
-        if (JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getUnscaled, []) < -p_maxVelocity) do
-            JR.call(JR.get(this, :velocityXBasicDecimal), :jm_setint, [-p_maxVelocity])
+        if (JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getUnscaled, []) < JR.int32(-p_maxVelocity)) do
+            JR.call(JR.get(this, :velocityXBasicDecimal), :jm_setint, [JR.int32(-p_maxVelocity)])
         end
     end)
   end
@@ -243,13 +254,13 @@ def jstatic_NULL_VELOCITY_PROPERTIES(), do: JR.static_get(__MODULE__, :NULL_VELO
         if (JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getUnscaled, []) > p_maxVelocity) do
             throw({:jreturn, true})
         end
-        if (JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getUnscaled, []) < -p_maxVelocity) do
+        if (JR.call(JR.get(this, :velocityXBasicDecimal), :jm_getUnscaled, []) < JR.int32(-p_maxVelocity)) do
             throw({:jreturn, true})
         end
         if (JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getUnscaled, []) > p_maxVelocity) do
             throw({:jreturn, true})
         end
-        if (JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getUnscaled, []) < -p_maxVelocity) do
+        if (JR.call(JR.get(this, :velocityYBasicDecimal), :jm_getUnscaled, []) < JR.int32(-p_maxVelocity)) do
             throw({:jreturn, true})
         end
         throw({:jreturn, false})

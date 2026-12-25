@@ -16,13 +16,24 @@
 defmodule BasicGameResources do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> StringMaker.jnew() end)
+def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> nil end)
   def jstatic_set_stringBuffer(value), do: JR.static_put(__MODULE__, :stringBuffer, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :stringBuffer, fn -> jstatic_set_stringBuffer(StringMaker.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -36,9 +47,9 @@ def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> S
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :RESOURCE, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :RESOURCE_DESTROY, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :RESOURCE, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :RESOURCE_DESTROY, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -73,10 +84,15 @@ def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> S
                 throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Invalid Value: "]), :jm_appendint, [l_scale]), :jm_toString, []))})
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -92,13 +108,13 @@ def jstatic_stringBuffer(), do: JR.static_get(__MODULE__, :stringBuffer, fn -> S
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_ROOT])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [l_string])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_sizeString])
-        JR.put(this, :RESOURCE, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
+        JR.rput(this, :RESOURCE, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_delete, [0, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_length, [])])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_ROOT])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [l_DESTROY])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [l_string])
         JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_append, [p_sizeString])
-        JR.put(this, :RESOURCE_DESTROY, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
+        JR.rput(this, :RESOURCE_DESTROY, JR.call(BasicGameResources.jstatic_stringBuffer(), :jm_toString, []))
     end)
   end
 

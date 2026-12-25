@@ -17,6 +17,7 @@
 defmodule PathUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -35,8 +36,18 @@ defmodule PathUtil do
   def jparam_type(:jm_removeNameFromPath), do: String
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PathUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -49,13 +60,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :abPathData, AbPathData.jm_getInstance())
-        JR.put(this, :filePathData, FilePathData.jm_getInstance())
+        JR.rput(this, :abPathData, AbPathData.jm_getInstance())
+        JR.rput(this, :filePathData, FilePathData.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     PathUtil.jstatic_instance()
   end
 
@@ -167,7 +179,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       _ = f
       JR.lset(f, :path, p_path)
         if !__MODULE__.jm_isValidStart(this, JR.lget(f, :path)) do
-            JR.lset(f, :path, JR.str(JR.get(JR.get(this, :abPathData), :SEPARATOR)) <> JR.lget(f, :path))
+            JR.lset(f, :path, JR.str(JR.get(JR.get(this, :abPathData), :SEPARATOR)) <> JR.str(JR.lget(f, :path)))
         end
         throw({:jreturn, JR.lget(f, :path)})
     end)
@@ -181,7 +193,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PathUtil.
       _ = f
       JR.lset(f, :path, p_path)
         if !__MODULE__.jm_isValidEnd(this, JR.lget(f, :path)) do
-            JR.lset(f, :path, JR.lget(f, :path) <> JR.str(JR.get(JR.get(this, :abPathData), :SEPARATOR)))
+            JR.lset(f, :path, JR.str(JR.lget(f, :path)) <> JR.str(JR.get(JR.get(this, :abPathData), :SEPARATOR)))
         end
         throw({:jreturn, JR.lget(f, :path)})
     end)

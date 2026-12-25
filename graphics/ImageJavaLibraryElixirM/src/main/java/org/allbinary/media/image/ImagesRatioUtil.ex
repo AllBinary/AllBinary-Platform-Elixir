@@ -1,135 +1,201 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonLabels
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImagesRatioUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ImagesRatioUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ImagesRatioUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, imageUtil}, 'ImageUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ImagesRatioUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :imageUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :imageUtil, ImageUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'ImagesRatioUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ImagesRatioUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-isEqual(This, BufferedImageArray, TotalImages) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(TotalImages) ->
-        try
-        put({local, 'end'}, TotalImages),
-        case (array:size(BufferedImageArray) < TotalImages) of
-            true ->
-            put({local, 'end'}, array:size(BufferedImageArray));
-            false -> ok
-        end,
-        Ratio = ((float((fun(Target_N66042) -> (get({Target_N66042, '$class'})):getWidth(Target_N66042) end)(array:get(0, BufferedImageArray))) / (fun(Target_N66071) -> (get({Target_N66071, '$class'})):getHeight(Target_N66071) end)(array:get(0, BufferedImageArray)))),
-        lists:foreach(fun(Index) ->
-            case (Ratio /= ((float((fun(Target_N66142) -> (get({Target_N66142, '$class'})):getWidth(Target_N66142) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66175) -> (get({Target_N66175, '$class'})):getHeight(Target_N66175) end)(array:get(Index, BufferedImageArray))))) of
-                true ->
-                throw({'$return', false});
-                false -> ok
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_isEqual(this, p_bufferedImageArray, p_totalImages) when is_integer(p_totalImages) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :end, p_totalImages)
+        if (JR.alength(p_bufferedImageArray) < p_totalImages) do
+            JR.lset(f, :end, JR.alength(p_bufferedImageArray))
+        end
+        l_ratio = (JR.fdiv((JR.call(JR.aget(p_bufferedImageArray, 0), :jm_getWidth, []) * 1.0), (JR.call(JR.aget(p_bufferedImageArray, 0), :jm_getHeight, []) * 1.0)))
+        (jloop_n69580 = fn jloop_n69580, l_index ->
+          if (l_index < JR.lget(f, :end)) do
+            if (l_ratio != (JR.fdiv((JR.call(JR.aget(p_bufferedImageArray, l_index), :jm_getWidth, []) * 1.0), (JR.call(JR.aget(p_bufferedImageArray, l_index), :jm_getHeight, []) * 1.0)))) do
+                throw({:jreturn, false})
             end
-        end, lists:seq(1, get({local, 'end'}) - 1)),
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n69580.(jloop_n69580, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69580.(jloop_n69580, 1))
+        throw({:jreturn, true})
+    end)
+  end
 
-getAverage(This, BufferedImageArray, TotalImages) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(TotalImages) ->
-        put({local, ratio}, 0.0),
-        put({local, 'end'}, TotalImages),
-        case (array:size(BufferedImageArray) < TotalImages) of
-            true ->
-            put({local, 'end'}, array:size(BufferedImageArray));
-            false -> ok
-        end,
-        lists:foreach(fun(Index) ->
-            put({local, ratio}, (get({local, ratio}) + ((float((fun(Target_N66531) -> (get({Target_N66531, '$class'})):getWidth(Target_N66531) end)(array:get(Index, BufferedImageArray))) / (fun(Target_N66564) -> (get({Target_N66564, '$class'})):getHeight(Target_N66564) end)(array:get(Index, BufferedImageArray))))))
-        end, lists:seq(0, get({local, 'end'}) - 1)),
-        ((get({local, ratio}) / float(get({local, 'end'})))).
 
-% throws Exception
-fudge(This, BufferedImage, Ratio) when is_number(Ratio) ->
-        ImageRatio = ((float((get({BufferedImage, '$class'})):getWidth(BufferedImage)) / (get({BufferedImage, '$class'})):getHeight(BufferedImage))),
-        Point = 'Point':new(),
-        put({local, newHeight}, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-        put({local, newWidth}, (get({BufferedImage, '$class'})):getWidth(BufferedImage)),
-        case (Ratio > ImageRatio) of
-            true ->
-            put({local, newWidth}, trunc(((float((get({BufferedImage, '$class'})):getHeight(BufferedImage)) * Ratio)))),
-            put({Point, x}, (((get({local, newWidth}) - (get({BufferedImage, '$class'})):getWidth(BufferedImage))) / 2));
-            false ->
-            put({local, newHeight}, trunc(((float((get({BufferedImage, '$class'})):getWidth(BufferedImage)) / Ratio)))),
-            put({Point, y}, (((get({local, newHeight}) - (get({BufferedImage, '$class'})):getHeight(BufferedImage))) / 2))
-        end,
-        CommonLabels = 'CommonLabels':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([(get({CommonLabels, 'WIDTH_LABEL'}) + (get({BufferedImage, '$class'})):getWidth(BufferedImage)), " newWidth: "]), get({local, newWidth})]), get({CommonLabels, 'HEIGHT_LABEL'})]), (get({BufferedImage, '$class'})):getHeight(BufferedImage)]), " newHeight: "]), get({local, newHeight})]), " needed ratio: "]), ((float(get({local, newWidth})) / float(get({local, newHeight}))))]), This, "fudge"),
-        NewBufferedImage = (get({get({This, imageUtil}), '$class'})):create(get({This, imageUtil}), get({local, newWidth}), get({local, newHeight})),
-        G = (get({NewBufferedImage, '$class'})):createGraphics(NewBufferedImage),
-        case (get({Point, x}) > 0) of
-            true ->
-            FirstColumnBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, 0, 1, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-            LastColumnBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, ((get({BufferedImage, '$class'})):getWidth(BufferedImage) - 1), 0, 1, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Draw some columns to fill in gap", This, "fudge"),
-            lists:foreach(fun(Index) ->
-                (get({G, '$class'})):drawImage(G, FirstColumnBufferedImage, Index, 0, undefined),
-                (get({G, '$class'})):drawImage(G, LastColumnBufferedImage, (get({local, newWidth}) - Index), 0, undefined)
-            end, lists:seq(0, get({Point, x}) - 1));
-            false -> ok
-        end,
-        case (get({Point, y}) > 0) of
-            true ->
-            FirstRowBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, 0, (get({BufferedImage, '$class'})):getWidth(BufferedImage), 1),
-            LastRowBufferedImage = (get({BufferedImage, '$class'})):getSubimage(BufferedImage, 0, ((get({BufferedImage, '$class'})):getHeight(BufferedImage) - 1), (get({BufferedImage, '$class'})):getWidth(BufferedImage), 1),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Draw some rows to fill in gap", This, "fudge"),
-            lists:foreach(fun(Index) ->
-                (get({G, '$class'})):drawImage(G, FirstRowBufferedImage, 0, Index, undefined),
-                (get({G, '$class'})):drawImage(G, LastRowBufferedImage, 0, (get({local, newHeight}) - Index), undefined)
-            end, lists:seq(0, get({Point, y}) - 1));
-            false -> ok
-        end,
-        (get({G, '$class'})):drawImage(G, BufferedImage, get({Point, x}), get({Point, y}), (get({BufferedImage, '$class'})):getWidth(BufferedImage), (get({BufferedImage, '$class'})):getHeight(BufferedImage), undefined),
-        NewBufferedImage.
+  def jm_getAverage(this, p_bufferedImageArray, p_totalImages) when is_integer(p_totalImages) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :ratio, 0.0)
+        JR.lset(f, :end, p_totalImages)
+        if (JR.alength(p_bufferedImageArray) < p_totalImages) do
+            JR.lset(f, :end, JR.alength(p_bufferedImageArray))
+        end
+        (jloop_n69969 = fn jloop_n69969, l_index ->
+          if (l_index < JR.lget(f, :end)) do
+            JR.lset(f, :ratio, (JR.lget(f, :ratio) + (JR.fdiv((JR.call(JR.aget(p_bufferedImageArray, l_index), :jm_getWidth, []) * 1.0), (JR.call(JR.aget(p_bufferedImageArray, l_index), :jm_getHeight, []) * 1.0)))))
+            jloop_n69969.(jloop_n69969, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69969.(jloop_n69969, 0))
+        throw({:jreturn, (JR.fdiv(JR.lget(f, :ratio), (JR.lget(f, :end) * 1.0)))})
+    end)
+  end
 
-% throws Exception
-fudge(This, BufferedImageArray, TotalImages, Ratio) when (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined), is_integer(TotalImages), is_number(Ratio) ->
-        put({local, 'end'}, TotalImages),
-        case (array:size(BufferedImageArray) < TotalImages) of
-            true ->
-            put({local, 'end'}, array:size(BufferedImageArray));
-            false -> ok
-        end,
-        FudgedBufferedImageArray = array:new(get({local, 'end'}), {default, undefined}),
-        lists:foreach(fun(Index) ->
-            array:set(Index, (get({This, '$class'})):fudge(This, array:get(Index, BufferedImageArray), Ratio), FudgedBufferedImageArray)
-        end, lists:seq(0, get({local, 'end'}) - 1)),
-        FudgedBufferedImageArray.
+
+  def jm_fudge(this, p_bufferedImage, p_ratio) when is_number(p_ratio) do
+    p_ratio = p_ratio * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_imageRatio = (JR.fdiv((JR.call(p_bufferedImage, :jm_getWidth, []) * 1.0), (JR.call(p_bufferedImage, :jm_getHeight, []) * 1.0)))
+        l_point = J.Point.jnew()
+        JR.lset(f, :newHeight, JR.call(p_bufferedImage, :jm_getHeight, []))
+        JR.lset(f, :newWidth, JR.call(p_bufferedImage, :jm_getWidth, []))
+        if (p_ratio > l_imageRatio) do
+            JR.lset(f, :newWidth, JR.int32(JR.d2i((((JR.call(p_bufferedImage, :jm_getHeight, []) * 1.0) * p_ratio)))))
+            JR.put(l_point, :x, div((JR.int32(JR.lget(f, :newWidth) - JR.call(p_bufferedImage, :jm_getWidth, []))), 2))
+        else
+            JR.lset(f, :newHeight, JR.int32(JR.d2i((JR.fdiv((JR.call(p_bufferedImage, :jm_getWidth, []) * 1.0), p_ratio)))))
+            JR.put(l_point, :y, div((JR.int32(JR.lget(f, :newHeight) - JR.call(p_bufferedImage, :jm_getHeight, []))), 2))
+        end
+        l_commonLabels = CommonLabels.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(l_commonLabels, :WIDTH_LABEL)) <> JR.str(JR.call(p_bufferedImage, :jm_getWidth, [])) <> " newWidth: " <> JR.str(JR.lget(f, :newWidth)) <> JR.str(JR.get(l_commonLabels, :HEIGHT_LABEL)) <> JR.str(JR.call(p_bufferedImage, :jm_getHeight, [])) <> " newHeight: " <> JR.str(JR.lget(f, :newHeight)) <> " needed ratio: " <> JR.str((JR.fdiv((JR.lget(f, :newWidth) * 1.0), (JR.lget(f, :newHeight) * 1.0)))), this, "fudge"])
+        l_newBufferedImage = JR.call(JR.get(this, :imageUtil), :jm_create, [JR.lget(f, :newWidth), JR.lget(f, :newHeight)])
+        l_g = JR.call(l_newBufferedImage, :jm_createGraphics, [])
+        if (JR.get(l_point, :x) > 0) do
+            l_firstColumnBufferedImage = JR.call(p_bufferedImage, :jm_getSubimage, [0, 0, 1, JR.call(p_bufferedImage, :jm_getHeight, [])])
+            l_lastColumnBufferedImage = JR.call(p_bufferedImage, :jm_getSubimage, [JR.int32(JR.call(p_bufferedImage, :jm_getWidth, []) - 1), 0, 1, JR.call(p_bufferedImage, :jm_getHeight, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Draw some columns to fill in gap", this, "fudge"])
+            (jloop_n71358 = fn jloop_n71358, l_index ->
+              if (l_index < JR.get(l_point, :x)) do
+                JR.call(l_g, :jm_drawImage, [l_firstColumnBufferedImage, l_index, 0, nil])
+                JR.call(l_g, :jm_drawImage, [l_lastColumnBufferedImage, JR.int32(JR.lget(f, :newWidth) - l_index), 0, nil])
+                jloop_n71358.(jloop_n71358, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n71358.(jloop_n71358, 0))
+        end
+        if (JR.get(l_point, :y) > 0) do
+            l_firstRowBufferedImage = JR.call(p_bufferedImage, :jm_getSubimage, [0, 0, JR.call(p_bufferedImage, :jm_getWidth, []), 1])
+            l_lastRowBufferedImage = JR.call(p_bufferedImage, :jm_getSubimage, [0, JR.int32(JR.call(p_bufferedImage, :jm_getHeight, []) - 1), JR.call(p_bufferedImage, :jm_getWidth, []), 1])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Draw some rows to fill in gap", this, "fudge"])
+            (jloop_n71799 = fn jloop_n71799, l_index ->
+              if (l_index < JR.get(l_point, :y)) do
+                JR.call(l_g, :jm_drawImage, [l_firstRowBufferedImage, 0, l_index, nil])
+                JR.call(l_g, :jm_drawImage, [l_lastRowBufferedImage, 0, JR.int32(JR.lget(f, :newHeight) - l_index), nil])
+                jloop_n71799.(jloop_n71799, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n71799.(jloop_n71799, 0))
+        end
+        JR.call(l_g, :jm_drawImage, [p_bufferedImage, JR.get(l_point, :x), JR.get(l_point, :y), JR.call(p_bufferedImage, :jm_getWidth, []), JR.call(p_bufferedImage, :jm_getHeight, []), nil])
+        throw({:jreturn, l_newBufferedImage})
+    end)
+  end
+
+
+  def jm_fudge(this, p_bufferedImageArray, p_totalImages, p_ratio) when is_integer(p_totalImages) and is_number(p_ratio) do
+    p_ratio = p_ratio * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :end, p_totalImages)
+        if (JR.alength(p_bufferedImageArray) < p_totalImages) do
+            JR.lset(f, :end, JR.alength(p_bufferedImageArray))
+        end
+        l_fudgedBufferedImageArray = JR.anew(JR.lget(f, :end), nil)
+        (jloop_n72344 = fn jloop_n72344, l_index ->
+          if (l_index < JR.lget(f, :end)) do
+            JR.aset(l_fudgedBufferedImageArray, l_index, JR.implicit(this, __MODULE__, :jm_fudge, [JR.aget(p_bufferedImageArray, l_index), p_ratio]))
+            jloop_n72344.(jloop_n72344, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72344.(jloop_n72344, 0))
+        throw({:jreturn, l_fudgedBufferedImageArray})
+    end)
+  end
+end
+
 

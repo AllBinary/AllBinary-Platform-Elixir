@@ -16,6 +16,7 @@
 defmodule AbFile do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AbFileInterface]
   def jstatic_method?(:jm_createAbFileWithChild, 2), do: true
@@ -33,8 +34,18 @@ defmodule AbFile do
   def jparam_type(:jm_equals), do: JObject
   def jparam_type(_), do: nil
 
-def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.jm_createAbFileFromRawPath(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)) end)
+def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> nil end)
   def jstatic_set_NULL_FILE(value), do: JR.static_put(__MODULE__, :NULL_FILE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_FILE, fn -> jstatic_set_NULL_FILE(AbFile.jm_createAbFileFromRawPath(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -52,26 +63,31 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
 
 
   def jm_createAbFileWithChild(p_file, p_childPathName) when (is_binary(p_childPathName) or is_nil(p_childPathName)) do
+    JR.class_init(__MODULE__)
     AbFile.jnew(J.File.jnew(JR.call(p_file, :jm_getFile, []), p_childPathName))
   end
 
 
   def jm_createAbFile(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.class_init(__MODULE__)
     AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(p_filePath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, [])))
   end
 
 
   def jm_createAbFilePathAndName(p_filePath, p_fileName) when (is_binary(p_filePath) or is_nil(p_filePath)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.class_init(__MODULE__)
     AbFile.jnew(J.File.jnew(JR.call(AbPath.jnew(p_filePath, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)), :jm_toFileSystemString, []), p_fileName))
   end
 
 
   def jm_createAbFileFromAbPath(p_abPath) do
+    JR.class_init(__MODULE__)
     AbFile.jnew(J.File.jnew(JR.call(p_abPath, :jm_toFileSystemString, [])))
   end
 
 
   def jm_createAbFileFromRawPath(p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.class_init(__MODULE__)
     AbFile.jnew(J.File.jnew(p_filePath))
   end
 
@@ -88,7 +104,7 @@ def jstatic_NULL_FILE(), do: JR.static_get(__MODULE__, :NULL_FILE, fn -> AbFile.
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :file, p_file)
+        JR.rput(this, :file, p_file)
     end)
   end
 

@@ -16,6 +16,7 @@
 defmodule ImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule ImageAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         ImageAnimation.jinitfields(this)
-        JR.put(this, :image, p_image)
+        JR.rput(this, :image, p_image)
     end)
   end
 

@@ -1,74 +1,110 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway.processor
-% import org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterface
-% import org.allbinary.business.user.commerce.money.payment.gateway.transaction.PaymentTransactionInterfaceRequestFactory
-% import org.allbinary.business.user.commerce.money.payment.types.PaymentType
-% import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.processor
 
--module('PaymentProcessorInterfaceFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PaymentProcessorInterfaceFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'PaymentProcessorInterfaceFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_getInstance), do: TransformInfoInterface
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PaymentProcessorInterfaceFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'PaymentProcessorInterfaceFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    PaymentProcessorInterfaceFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getInstance(This, TransformInfoInterface) ->
-        try
-        try
-            PaymentTransactionInterface = (fun(Target_N66147) -> (get({Target_N66147, '$class'})):getInstance(Target_N66147, TransformInfoInterface) end)('PaymentTransactionInterfaceRequestFactory':getInstance()),
-            GatewayName = (fun(Target_N66209) -> (get({Target_N66209, '$class'})):getPaymentMethod(Target_N66209) end)((get({PaymentTransactionInterface, '$class'})):getOrderHistory(PaymentTransactionInterface)),
-            case (not (fun(Target_N66260) -> (get({Target_N66260, '$class'})):isEmpty(Target_N66260, GatewayName) end)('StringValidationUtil':getInstance())) of
-                true ->
-                PaymentType = (fun(Target_N66312) -> (get({Target_N66312, '$class'})):get(Target_N66312, GatewayName) end)('PaymentTypeUtil':getInstance()),
-                PaymentProcessorInterfaceFactoryInterface = (get({PaymentType, '$class'})):getPaymentProcessorInterfaceFactoryInterface(PaymentType),
-                throw({'$return', (get({PaymentProcessorInterfaceFactoryInterface, '$class'})):getInstance(PaymentProcessorInterfaceFactoryInterface, TransformInfoInterface, PaymentTransactionInterface)});
-                false -> ok
-            end,
-            erlang:error({'Exception', "Error Getting PaymentProcessorInterface"})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
-                true ->
-                CommonStrings = 'CommonStrings':getInstance(),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({CommonStrings, 'EXCEPTION'}), This, get({CommonStrings, 'GET_INSTANCE'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_paymentTransactionInterface = JR.call(PaymentTransactionInterfaceRequestFactory.jm_getInstance(), :jm_getInstance, [p_transformInfoInterface])
+            l_gatewayName = JR.call(JR.call(l_paymentTransactionInterface, :jm_getOrderHistory, []), :jm_getPaymentMethod, [])
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_gatewayName]) do
+                l_paymentType = JR.call(PaymentTypeUtil.jm_getInstance(), :jm_get, [l_gatewayName])
+                l_paymentProcessorInterfaceFactoryInterface = JR.call(l_paymentType, :jm_getPaymentProcessorInterfaceFactoryInterface, [])
+                throw({:jreturn, JR.call(l_paymentProcessorInterfaceFactoryInterface, :jm_getInstance, [p_transformInfoInterface, l_paymentTransactionInterface])})
+            end
+            throw({:jexception, JR.exception("Exception", "Error Getting PaymentProcessorInterface")})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENTERROR)]) do
+                l_commonStrings = CommonStrings.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

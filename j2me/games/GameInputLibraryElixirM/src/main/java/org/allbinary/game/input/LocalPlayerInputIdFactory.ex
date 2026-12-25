@@ -16,14 +16,25 @@
 defmodule LocalPlayerInputIdFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlayerInputIdFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LocalPlayerInputIdFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,12 +52,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.put(this, :MAX_NUMBER_OF_PLAYERS, 6)
         JR.put(this, :MAX_FAST_DEVICEID, 65)
-        JR.put(this, :deviceIdToplayerId, JR.anew(JR.get(this, :MAX_FAST_DEVICEID), 0, "I"))
-        JR.put(this, :playerIdToDeviceId, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), 0, "I"))
-        JR.put(this, :playersInPlay, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), false, "Z"))
+        JR.rput(this, :deviceIdToplayerId, JR.anew(JR.get(this, :MAX_FAST_DEVICEID), 0, "I"))
+        JR.rput(this, :playerIdToDeviceId, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), 0, "I"))
+        JR.rput(this, :playersInPlay, JR.anew(JR.get(this, :MAX_NUMBER_OF_PLAYERS), false, "Z"))
         JR.put(this, :totalDevicesMapped, 0)
     nil
   end
@@ -64,18 +75,19 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        (jloop_n66072 = fn jloop_n66072, l_index ->
+        (jloop_n67710 = fn jloop_n67710, l_index ->
           if (l_index >= 0) do
             JR.aset(JR.get(this, :deviceIdToplayerId), l_index, -1)
-            jloop_n66072.(jloop_n66072, JR.int32(l_index - 1))
+            jloop_n67710.(jloop_n67710, JR.int32(l_index - 1))
           end
         end
-        jloop_n66072.(jloop_n66072, JR.int32(JR.alength(JR.get(this, :deviceIdToplayerId)) - 1)))
+        jloop_n67710.(jloop_n67710, JR.int32(JR.alength(JR.get(this, :deviceIdToplayerId)) - 1)))
     end)
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     LocalPlayerInputIdFactory.jstatic_instance()
   end
 
@@ -99,7 +111,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
             end
         else
             JR.lset(f, :index, JR.int32(JR.get(this, :totalDevicesMapped) - 1))
-            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1, :int32) end, fn ->
                 if (JR.aget(JR.get(this, :playerIdToDeviceId), JR.lget(f, :index)) == p_deviceId) do
                     throw({:jreturn, JR.lget(f, :index)})
                 end
@@ -113,7 +125,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
         end
         JR.aset(JR.get(this, :playerIdToDeviceId), JR.lget(f, :index), p_deviceId)
         JR.call(AnalogLocationInputFactory.jm_getInstance(), :jm_addPlayer, [JR.get(this, :totalDevicesMapped)])
-        JR.postinc(this, :totalDevicesMapped, 1)
+        JR.postinc(this, :totalDevicesMapped, 1, :int32)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Added DeviceId: "]), :jm_appendint, [p_deviceId]), :jm_append, [" at: "]), :jm_appendint, [JR.lget(f, :index)]), :jm_append, [" Total: "]), :jm_appendint, [JR.get(this, :totalDevicesMapped)]), :jm_toString, []), this, "getPlayerForDevice"])
         throw({:jreturn, JR.lget(f, :index)})
     end)
@@ -126,15 +138,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LocalPlay
       f = JR.frame()
       _ = f
         JR.lset(f, :total, 0)
-        (jloop_n67216 = fn jloop_n67216, l_index ->
+        (jloop_n68854 = fn jloop_n68854, l_index ->
           if (l_index >= 0) do
             if (JR.aget(JR.get(this, :playersInPlay), l_index) == true) do
-                JR.lpostinc(f, :total, 1)
+                JR.lpostinc(f, :total, 1, :int32)
             end
-            jloop_n67216.(jloop_n67216, JR.int32(l_index - 1))
+            jloop_n68854.(jloop_n68854, JR.int32(l_index - 1))
           end
         end
-        jloop_n67216.(jloop_n67216, JR.int32(JR.get(this, :totalDevicesMapped) - 1)))
+        jloop_n68854.(jloop_n68854, JR.int32(JR.get(this, :totalDevicesMapped) - 1)))
         throw({:jreturn, JR.lget(f, :total)})
     end)
   end

@@ -1,120 +1,156 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.user.commerce.inventory.order.OrderData
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistory
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData
-% import org.allbinary.business.user.commerce.inventory.order.status.OrderStatusEmail
-% import org.allbinary.business.user.commerce.shipping.ShippingMethodData
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderItemsEntityFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
-% import org.allbinary.string.CommonPhoneStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('OrderHistoryRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OrderHistoryRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TagHelper', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TagHelper
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abeClientInformation}, 'ServiceClientInformationInterfaceFactory':getInstance()),
-    put({This, request}, undefined),
-    put({This, id}, undefined),
-    put({This, groupId}, undefined),
-    put({This, status}, undefined),
-    ok.
+  def jparam_type(:jm_setOrderStatus), do: String
+  def jparam_type(_), do: nil
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :groupId, nil)
+    JR.put(this, :status, nil)
+    nil
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'TagHelper':'$init'(This),
-    init_fields(This),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :abeClientInformation, ServiceClientInformationInterfaceFactory.jm_getInstance())
+        
+        
+        
+        
+    nil
+  end
 
-getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderData', 'ID'}))),
-        put({This, groupId}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'ShippingMethodData', 'GROUP'}))),
-        put({This, status}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({'OrderHistoryData', 'STATUS'}))).
 
-setOrderStatus(This) ->
-        try
-            case ((get({get({This, groupId}), '$class'})):compareTo(get({This, groupId}), get({'CommonPhoneStrings':getInstance(), 'ZERO'})) =/= 0) of
-                true ->
-                case (fun(Target_N66754) -> (get({Target_N66754, '$class'})):isEverythingShipped(Target_N66754, get({This, id})) end)('OrderItemsEntityFactory':getInstance()) of
-                    true ->
-                    put({This, status}, get({'OrderHistoryData', 'SHIPPED'}));
-                    false ->
-                    put({This, status}, get({'OrderHistoryData', 'PARTIALLYSHIPPED'}))
-                end;
-                false -> ok
-            end,
-            Success = lists:concat(["Status successfully set to: ", get({This, status})]),
-            (fun(Target_N66936) -> (get({Target_N66936, '$class'})):setStatus(Target_N66936, get({This, id}), get({This, status})) end)('OrderHistoryEntityFactory':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Success", This, "setOrderStatus()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to set order status",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-setOrderStatus(This, NewStatus) when (is_list(NewStatus) orelse NewStatus =:= undefined) ->
-        put({local, newStatus}, NewStatus),
-        try
-            case (get({local, newStatus}) =:= undefined) of
-                true ->
-                put({local, newStatus}, get({This, status}));
-                false -> ok
-            end,
-            Success = lists:concat(["Status successfully set to: ", get({local, newStatus})]),
-            (fun(Target_N67653) -> (get({Target_N67653, '$class'})):setStatus(Target_N67653, get({This, id}), get({local, newStatus})) end)('OrderHistoryEntityFactory':getInstance()),
-            OrderHistory = (fun(Target_N67718) -> (get({Target_N67718, '$class'})):getOrder(Target_N67718, get({This, id})) end)('OrderHistoryEntityFactory':getInstance()),
-            (fun(Target_N67775) -> (get({Target_N67775, '$class'})):process(Target_N67775) end)('OrderStatusEmail':new(get({This, abeClientInformation}), OrderHistory)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Success", This, "setOrderStatus()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to view order table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "setOrderStatus(newStatus)", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        __MODULE__.jm_getFormData(this)
+    end)
+  end
+
+
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :id, JR.call(JR.get(this, :request), :jm_getParameter, [OrderData.jstatic_ID()]))
+        JR.rput(this, :groupId, JR.call(JR.get(this, :request), :jm_getParameter, [ShippingMethodData.jstatic_GROUP()]))
+        JR.rput(this, :status, JR.call(JR.get(this, :request), :jm_getParameter, [OrderHistoryData.jstatic_STATUS()]))
+    end)
+  end
+
+
+  def jm_setOrderStatus(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.call(JR.get(this, :groupId), :jm_compareTo, [JR.get(CommonPhoneStrings.jm_getInstance(), :ZERO)]) != 0) do
+                if JR.call(OrderItemsEntityFactory.jm_getInstance(), :jm_isEverythingShipped, [JR.get(this, :id)]) do
+                    JR.rput(this, :status, OrderHistoryData.jstatic_SHIPPED())
+                else
+                    JR.rput(this, :status, OrderHistoryData.jstatic_PARTIALLYSHIPPED())
+                end
+            end
+            l_success = "Status successfully set to: " <> JR.str(JR.get(this, :status))
+            JR.call(OrderHistoryEntityFactory.jm_getInstance(), :jm_setStatus, [JR.get(this, :id), JR.get(this, :status)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Success", this, "setOrderStatus()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to set order status"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setOrderStatus()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_setOrderStatus(this, p_newStatus) when (is_binary(p_newStatus) or is_nil(p_newStatus)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :newStatus, p_newStatus)
+        try do
+            if (JR.lget(f, :newStatus) == nil) do
+                JR.lset(f, :newStatus, JR.get(this, :status))
+            end
+            l_success = "Status successfully set to: " <> JR.str(JR.lget(f, :newStatus))
+            JR.call(OrderHistoryEntityFactory.jm_getInstance(), :jm_setStatus, [JR.get(this, :id), JR.lget(f, :newStatus)])
+            l_orderHistory = JR.call(OrderHistoryEntityFactory.jm_getInstance(), :jm_getOrder, [JR.get(this, :id)])
+            JR.call(OrderStatusEmail.jnew(JR.get(this, :abeClientInformation), l_orderHistory), :jm_process, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Success", this, "setOrderStatus()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view order table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setOrderStatus(newStatus)", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_setOrderStatus(this, a1), do: JR.scall(TagHelper, :jm_setOrderStatus, [this, a1])
+end
+
 

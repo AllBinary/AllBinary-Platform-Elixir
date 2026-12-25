@@ -16,6 +16,7 @@
 defmodule LayerInterfaceFactoryImageItem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ABCustomImageItem
   def jstatic_method?(_, _), do: false
 
@@ -49,28 +50,17 @@ defmodule LayerInterfaceFactoryImageItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :img, p_img)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :animationArray, p_animationArray)
-      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
-        ABCustomImageItem.jinit(this, JR.lget(f, :label), JR.lget(f, :img), JR.lget(f, :layout), JR.lget(f, :altText), JR.lget(f, :basicColor), 0)
+        ABCustomImageItem.jinit(this, p_label, p_img, p_layout, p_altText, p_basicColor, 0)
         LayerInterfaceFactoryImageItem.jinitfields(this)
-        JR.put(this, :animationArray, JR.lget(f, :animationArray))
-        JR.put(this, :layerInterfaceFactoryInterface, JR.lget(f, :layerInterfaceFactoryInterface))
+        JR.rput(this, :animationArray, p_animationArray)
+        JR.rput(this, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
     end)
   end
 
 
   def jm_getLayerInterfaceFactoryInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :layerInterfaceFactoryInterface)})
-    end)
+    _ = this
+    JR.get(this, :layerInterfaceFactoryInterface)
   end
 
 
@@ -79,13 +69,10 @@ defmodule LayerInterfaceFactoryImageItem do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        JR.scall(ABCustomImageItem, :jm_paintXY, [this, JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+        JR.scall(ABCustomImageItem, :jm_paintXY, [this, p_graphics, p_x, p_y])
         JR.lset(f, :index, JR.alength(JR.get(this, :animationArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.call(JR.aget(JR.get(this, :animationArray), JR.lget(f, :index)), :jm_paintXY, [JR.lget(f, :graphics), JR.lget(f, :x), JR.lget(f, :y)])
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            JR.call(JR.aget(JR.get(this, :animationArray), JR.lget(f, :index)), :jm_paintXY, [p_graphics, p_x, p_y])
         end)
     end)
   end

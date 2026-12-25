@@ -1,56 +1,78 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.media.image.capture
-% import java.awt.Dimension
-% import java.awt.Rectangle
-% import java.awt.Toolkit
-% import java.awt.image.BufferedImage
-% import org.allbinary.input.automation.robot.InputRobotFactory
-% import org.allbinary.input.automation.robot.InputRobotInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
--module('ScreenScavangerRobot').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ScreenScavangerRobot do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
-% throws Exception
-getScreenAsBufferedImages(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getScreenAsBufferedImages"),
-        DimScreenSize = (fun(Target_N66040) -> (get({Target_N66040, '$class'})):getScreenSize(Target_N66040) end)('Toolkit':getDefaultToolkit()),
-        RectScreenSize = 'Rectangle':new(DimScreenSize),
-        RobotHashtable = (fun(Target_N66155) -> (get({Target_N66155, '$class'})):get(Target_N66155) end)('InputRobotFactory':getInstance()),
-        BufferedImageArray = array:new(1, {default, undefined}),
-        Index = 0,
-        InputRobotInterface = (get({RobotHashtable, '$class'})):get(RobotHashtable, "Java Robot"),
-        array:set(Index, (get({InputRobotInterface, '$class'})):createScreenCapture(InputRobotInterface, RectScreenSize), BufferedImageArray),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Finish", This, "getScreenAsBufferedImages"),
-        BufferedImageArray.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getScreenAsBufferedImages(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "getScreenAsBufferedImages"])
+        l_dimScreenSize = JR.call(J.Toolkit.jm_getDefaultToolkit(), :jm_getScreenSize, [])
+        l_rectScreenSize = J.Rectangle.jnew(l_dimScreenSize)
+        l_robotHashtable = JR.call(InputRobotFactory.jm_getInstance(), :jm_get, [])
+        l_bufferedImageArray = JR.anew(1, nil)
+        l_index = 0
+        l_inputRobotInterface = JR.call(l_robotHashtable, :jm_get, ["Java Robot"])
+        JR.aset(l_bufferedImageArray, l_index, JR.call(l_inputRobotInterface, :jm_createScreenCapture, [l_rectScreenSize]))
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Finish", this, "getScreenAsBufferedImages"])
+        throw({:jreturn, l_bufferedImageArray})
+    end)
+  end
+end
+
 

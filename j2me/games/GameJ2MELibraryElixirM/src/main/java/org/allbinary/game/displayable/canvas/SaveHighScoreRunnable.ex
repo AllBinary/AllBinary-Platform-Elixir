@@ -16,6 +16,7 @@
 defmodule SaveHighScoreRunnable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Runnable]
   def jstatic_method?(_, _), do: false
@@ -35,7 +36,7 @@ defmodule SaveHighScoreRunnable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
+        JR.rput(this, :progressCanvas, ProgressCanvasFactory.jm_getInstance())
         
         
     nil
@@ -55,7 +56,7 @@ defmodule SaveHighScoreRunnable do
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :isLast, p_isLast)
-        JR.put(this, :textBox, p_textBox)
+        JR.rput(this, :textBox, p_textBox)
     end)
   end
 
@@ -73,11 +74,16 @@ defmodule SaveHighScoreRunnable do
                 JR.call(JR.get(this, :textBox), :jm_saveHighScore, [])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "run", JR.lget(f, :e)])
             JR.call(JR.get(this, :progressCanvas), :jm_end, [])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

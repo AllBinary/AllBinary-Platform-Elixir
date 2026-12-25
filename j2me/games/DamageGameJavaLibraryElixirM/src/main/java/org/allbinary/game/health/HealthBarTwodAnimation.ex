@@ -16,6 +16,7 @@
 defmodule HealthBarTwodAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HealthBarAnimation
   def jstatic_method?(_, _), do: false
 
@@ -57,7 +58,7 @@ defmodule HealthBarTwodAnimation do
       _ = nil
         l_ax = JR.call(JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, []), :jm_getX, [])
         JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.get(this, :basicColor), JR.get(this, :colorP)])
-        JR.call(p_graphics, :jm_fillRect, [l_ax, (JR.call(this, :jm_getY, []) - 1), JR.get(this, :x2), JR.get(this, :thickness)])
+        JR.call(p_graphics, :jm_fillRect, [l_ax, JR.int32(JR.call(this, :jm_getY, []) - 1), JR.get(this, :x2), JR.get(this, :thickness)])
     end)
   end
 

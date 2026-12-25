@@ -1,86 +1,148 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.osgi.service
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.osgi.framework.BundleContext
-% import org.osgi.framework.ServiceReference
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.osgi.OSGIServiceInterface
-% import org.allbinary.osgi.OSGIServiceVisitorInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.osgi.service
 
--module('InputAutomationServiceConsumer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationServiceConsumer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, osgiServiceUtil}, 'OSGIServiceUtil':getInstance()),
-    put({This, registryName}, undefined),
-    put({This, bundleContext}, undefined),
-    put({This, osgiServiceVisitorInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setBundleContext), do: BundleContext
+  def jparam_type(:jm_setRegistryName), do: String
+  def jparam_type(:jm_setOsgiServiceVisitorInterface), do: OSGIServiceVisitorInterface
+  def jparam_type(_), do: nil
 
 
-new(RegistryName, BundleContext, OsgiServiceVisitorInterface) when (is_list(RegistryName) orelse RegistryName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, RegistryName, BundleContext, OsgiServiceVisitorInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :osgiServiceUtil, nil)
+    JR.put(this, :registryName, nil)
+    JR.put(this, :bundleContext, nil)
+    JR.put(this, :osgiServiceVisitorInterface, nil)
+    nil
+  end
 
-'$init'(This, RegistryName, BundleContext, OsgiServiceVisitorInterface) when (is_list(RegistryName) orelse RegistryName =:= undefined) ->
-    init_fields(This),
-        (get({This, '$class'})):setRegistryName(This, RegistryName),
-        (get({This, '$class'})):setBundleContext(This, BundleContext),
-        (get({This, '$class'})):setOsgiServiceVisitorInterface(This, OsgiServiceVisitorInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :osgiServiceUtil, OSGIServiceUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-process(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'})),
-        Vector = (get({get({This, osgiServiceUtil}), '$class'})):getServicesObjectVector(get({This, osgiServiceUtil}), (get({This, '$class'})):getBundleContext(This), (get({This, '$class'})):getServiceReferences(This)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Processing ", (get({Vector, '$class'})):size(Vector)]), " Services"]), This, get({get({This, commonStrings}), 'PROCESS'})),
-        Size = (get({Vector, '$class'})):size(Vector),
-        put({local, osgiServiceInterface}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, osgiServiceInterface}, (get({Vector, '$class'})):get(Vector, Index)),
-            case (not (fun(Target_N66587) -> (get({Target_N66587, '$class'})):visit(Target_N66587, get({local, osgiServiceInterface})) end)((get({This, '$class'})):getOsgiServiceVisitorInterface(This))) of
-                true ->
-                erlang:error({'Exception', lists:concat(["Unable to process service: ", get({local, osgiServiceInterface})])});
-                false -> ok
+
+  def jnew(p_registryName, p_bundleContext, p_osgiServiceVisitorInterface) when (is_binary(p_registryName) or is_nil(p_registryName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_registryName, p_bundleContext, p_osgiServiceVisitorInterface)
+    this
+  end
+
+  def jinit(this, p_registryName, p_bundleContext, p_osgiServiceVisitorInterface) when (is_binary(p_registryName) or is_nil(p_registryName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setRegistryName, [p_registryName])
+        JR.call(this, :jm_setBundleContext, [p_bundleContext])
+        JR.call(this, :jm_setOsgiServiceVisitorInterface, [p_osgiServiceVisitorInterface])
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        l_vector = JR.call(JR.get(this, :osgiServiceUtil), :jm_getServicesObjectVector, [JR.call(this, :jm_getBundleContext, []), __MODULE__.jm_getServiceReferences(this)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing " <> JR.str(JR.call(l_vector, :jm_size, [])) <> " Services", this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        l_size = JR.call(l_vector, :jm_size, [])
+        JR.lset(f, :osgiServiceInterface, nil)
+        (jloop_n68796 = fn jloop_n68796, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :osgiServiceInterface, JR.call(l_vector, :jm_get, [l_index]))
+            if !JR.call(JR.implicit(this, __MODULE__, :jm_getOsgiServiceVisitorInterface, []), :jm_visit, [JR.lget(f, :osgiServiceInterface)]) do
+                throw({:jexception, JR.exception("Exception", "Unable to process service: " <> JR.str(JR.lget(f, :osgiServiceInterface)))})
             end
-        end, lists:seq(0, Size - 1)).
+            jloop_n68796.(jloop_n68796, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68796.(jloop_n68796, 0))
+    end)
+  end
 
-% throws Exception
-getServiceReferences(This) ->
-        (fun(Target_N66764) -> (get({Target_N66764, '$class'})):getServiceReferences(Target_N66764, (get({This, '$class'})):getRegistryName(This), undefined) end)((get({This, '$class'})):getBundleContext(This)).
 
-getBundleContext(This) ->
-        get({This, bundleContext}).
+  def jm_getServiceReferences(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getBundleContext, []), :jm_getServiceReferences, [JR.call(this, :jm_getRegistryName, []), nil])
+  end
 
-setBundleContext(This, ABundleContext) ->
-        put({This, bundleContext}, ABundleContext).
 
-getRegistryName(This) ->
-        get({This, registryName}).
+  def jm_getBundleContext(this) do
+    _ = this
+    JR.get(this, :bundleContext)
+  end
 
-setRegistryName(This, RegistryName) when (is_list(RegistryName) orelse RegistryName =:= undefined) ->
-        put({This, registryName}, RegistryName).
 
-getOsgiServiceVisitorInterface(This) ->
-        get({This, osgiServiceVisitorInterface}).
+  def jm_setBundleContext(this, p_aBundleContext) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :bundleContext, p_aBundleContext)
+    end)
+  end
 
-setOsgiServiceVisitorInterface(This, OsgiServiceVisitorInterface) ->
-        put({This, osgiServiceVisitorInterface}, OsgiServiceVisitorInterface).
+
+  def jm_getRegistryName(this) do
+    _ = this
+    JR.get(this, :registryName)
+  end
+
+
+  def jm_setRegistryName(this, p_registryName) when (is_binary(p_registryName) or is_nil(p_registryName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :registryName, p_registryName)
+    end)
+  end
+
+
+  def jm_getOsgiServiceVisitorInterface(this) do
+    _ = this
+    JR.get(this, :osgiServiceVisitorInterface)
+  end
+
+
+  def jm_setOsgiServiceVisitorInterface(this, p_osgiServiceVisitorInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :osgiServiceVisitorInterface, p_osgiServiceVisitorInterface)
+    end)
+  end
+end
+
 

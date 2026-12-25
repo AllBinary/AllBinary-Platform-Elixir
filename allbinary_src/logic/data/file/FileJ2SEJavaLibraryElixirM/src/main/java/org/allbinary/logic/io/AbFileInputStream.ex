@@ -16,6 +16,7 @@
 defmodule AbFileInputStream do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: FileInputStream
   def jstatic_method?(:jm_createFromAbFile, 1), do: true
   def jstatic_method?(:jm_createFromFile, 1), do: true

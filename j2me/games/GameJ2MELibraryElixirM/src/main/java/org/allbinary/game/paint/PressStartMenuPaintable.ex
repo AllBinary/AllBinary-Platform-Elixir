@@ -16,6 +16,7 @@
 defmodule PressStartMenuPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -45,13 +46,13 @@ defmodule PressStartMenuPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :PRESS_START, "Press Screen To Start")
-        JR.put(this, :KEY_START, "Press or Click F2 To Begin")
-        JR.put(this, :MENU_START, "Press Start From The Menu To Begin")
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :startString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(1100))
+        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :PRESS_START, "Press Screen To Start")
+        JR.rput(this, :KEY_START, "Press or Click F2 To Begin")
+        JR.rput(this, :MENU_START, "Press Start From The Menu To Begin")
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :startString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(1100))
         
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         
@@ -73,12 +74,12 @@ defmodule PressStartMenuPaintable do
       Paintable.jinit(this)
       jinitfields(this)
         if JR.call(TouchScreenFactory.jm_getInstance(), :jm_isTouch, []) do
-            JR.put(this, :startString, JR.get(this, :PRESS_START))
+            JR.rput(this, :startString, JR.get(this, :PRESS_START))
         else
             if AppletUtil.jm_isAppletLoader(this) do
-            JR.put(this, :startString, JR.get(this, :KEY_START))
+            JR.rput(this, :startString, JR.get(this, :KEY_START))
         else
-            JR.put(this, :startString, JR.get(this, :MENU_START))
+            JR.rput(this, :startString, JR.get(this, :MENU_START))
         end
         end
     end)
@@ -91,8 +92,8 @@ defmodule PressStartMenuPaintable do
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :beginWidth, (Bitwise.bsr(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :startString)]), 1)))
-        JR.put(this, :line, JR.add(((4 * MyFontProcessor.jm_defaultCharWidth(l_font))), (Bitwise.bsr(JR.call(l_font, :jm_getHeight, []), 1))))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.put(this, :line, JR.int32((JR.int32(4 * MyFontProcessor.jm_defaultCharWidth(l_font))) + (Bitwise.bsr(JR.call(l_font, :jm_getHeight, []), 1))))
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -110,7 +111,7 @@ defmodule PressStartMenuPaintable do
         end
         if __MODULE__.jm_isFlash(this) do
             JR.call(JR.get(this, :myFontProcessor), :jm_process, [p_graphics])
-            JR.call(p_graphics, :jm_drawString, [JR.get(this, :startString), (JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []) - JR.get(this, :beginWidth)), (JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) - JR.get(this, :line)), JR.get(this, :anchor)])
+            JR.call(p_graphics, :jm_drawString, [JR.get(this, :startString), JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastHalfWidth, []) - JR.get(this, :beginWidth)), JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []) - JR.get(this, :line)), JR.get(this, :anchor)])
         end
     end)
   end

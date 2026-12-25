@@ -1,59 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageUnifierProperties').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageUnifierProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, rows}, undefined),
-    put({This, columns}, undefined),
-    put({This, imageUnifierCell}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setRows), do: J.Integer
+  def jparam_type(:jm_setColumns), do: J.Integer
+  def jparam_type(:jm_setImageUnifierCell), do: ImageUnifierCell
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rows, nil)
+    JR.put(this, :columns, nil)
+    JR.put(this, :imageUnifierCell, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-getWidth(This) ->
-        ((fun(Target_N65703) -> (get({Target_N65703, '$class'})):intValue(Target_N65703) end)((get({This, '$class'})):getColumns(This)) * (fun(Target_N65722) -> (get({Target_N65722, '$class'})):intValue(Target_N65722) end)((fun(Target_N65729) -> (get({Target_N65729, '$class'})):getWidth(Target_N65729) end)((get({This, '$class'})):getImageUnifierCell(This)))).
 
-getHeight(This) ->
-        ((fun(Target_N65784) -> (get({Target_N65784, '$class'})):intValue(Target_N65784) end)((get({This, '$class'})):getRows(This)) * (fun(Target_N65803) -> (get({Target_N65803, '$class'})):intValue(Target_N65803) end)((fun(Target_N65810) -> (get({Target_N65810, '$class'})):getHeight(Target_N65810) end)((get({This, '$class'})):getImageUnifierCell(This)))).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getRows(This) ->
-        get({This, rows}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-setRows(This, Rows) ->
-        put({This, rows}, Rows).
 
-getColumns(This) ->
-        get({This, columns}).
+  def jm_getWidth(this) do
+    _ = this
+    JR.int32(JR.call(JR.call(this, :jm_getColumns, []), :jm_intValue, []) * JR.call(JR.call(JR.call(this, :jm_getImageUnifierCell, []), :jm_getWidth, []), :jm_intValue, []))
+  end
 
-setColumns(This, Columns) ->
-        put({This, columns}, Columns).
 
-getImageUnifierCell(This) ->
-        get({This, imageUnifierCell}).
+  def jm_getHeight(this) do
+    _ = this
+    JR.int32(JR.call(JR.call(this, :jm_getRows, []), :jm_intValue, []) * JR.call(JR.call(JR.call(this, :jm_getImageUnifierCell, []), :jm_getHeight, []), :jm_intValue, []))
+  end
 
-setImageUnifierCell(This, ImageUnifierCell) ->
-        put({This, imageUnifierCell}, ImageUnifierCell).
+
+  def jm_getRows(this) do
+    _ = this
+    JR.get(this, :rows)
+  end
+
+
+  def jm_setRows(this, p_rows) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :rows, p_rows)
+    end)
+  end
+
+
+  def jm_getColumns(this) do
+    _ = this
+    JR.get(this, :columns)
+  end
+
+
+  def jm_setColumns(this, p_columns) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :columns, p_columns)
+    end)
+  end
+
+
+  def jm_getImageUnifierCell(this) do
+    _ = this
+    JR.get(this, :imageUnifierCell)
+  end
+
+
+  def jm_setImageUnifierCell(this, p_imageUnifierCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageUnifierCell, p_imageUnifierCell)
+    end)
+  end
+end
+
 

@@ -1,93 +1,148 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io
-% import java.io.DataInputStream
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
--module('LineReader').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule LineReader do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, fileName}, undefined),
-    put({This, string}, undefined),
-    put({This, index}, 0),
-    put({This, idFile}, undefined),
-    put({This, idData}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FileName),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :fileName, nil)
+    JR.put(this, :string, nil)
+    JR.put(this, :index, 0)
+    JR.put(this, :idFile, nil)
+    JR.put(this, :idData, nil)
+    nil
+  end
 
-'$init'(This, FileName) when (is_list(FileName) orelse FileName =:= undefined) ->
-    init_fields(This),
-        try
-            Bytes = array:new(100000, {default, 0}),
-            put({This, fileName}, FileName),
-            put({This, idFile}, 'AbFileInputStream':new(FileName)),
-            (get({get({This, idFile}), '$class'})):read(get({This, idFile}), Bytes),
-            put({This, string}, allbinary_java:to_string(Bytes))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["File: ", FileName]), This, "LineReader", E),
-            begin
-                ok
-            end
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        JR.put(this, :index, 0)
+        
+        
+    nil
+  end
 
-hasNext(This) ->
-        try
-        try
-            NextIndex = (get({get({This, string}), '$class'})):indexOf(get({This, string}), get({'CommonSeps':getInstance(), 'NEW_LINE'}), get({This, index})),
-            case (NextIndex =:= (-1)) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "hasNext", E),
-            begin
-                ok
-            end,
-            false
+
+  def jnew(p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_fileName)
+    this
+  end
+
+  def jinit(this, p_fileName) when (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            l_bytes = JR.anew(100000, 0, "B")
+            JR.rput(this, :fileName, p_fileName)
+            JR.rput(this, :idFile, AbFileInputStream.jnew(p_fileName))
+            JR.call(JR.get(this, :idFile), :jm_read, [l_bytes])
+            JR.rput(this, :string, JR.new_string(l_bytes))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, ["File: " <> JR.str(p_fileName), this, "LineReader", JR.lget(f, :e)])
+            (
+                nil
+            )
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-next(This) ->
-        try
-            NextIndex = (get({get({This, string}), '$class'})):indexOf(get({This, string}), get({'CommonSeps':getInstance(), 'NEW_LINE'}), get({This, index})),
-            case (NextIndex =:= (-1)) of
-                true ->
-                erlang:error({'Exception', "next() should have been called first"});
-                false -> ok
-            end,
-            Temp = string:slice(get({This, string}), get({This, index}), (NextIndex) - (get({This, index}))),
-            put({This, index}, (NextIndex + 1)),
-            Temp
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "next", E),
-            begin
-                ok
-            end,
-            erlang:error(E)
-        end.
+
+  def jm_hasNext(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_nextIndex = JR.index_of(JR.get(this, :string), JR.get(CommonSeps.jm_getInstance(), :NEW_LINE))
+            if (l_nextIndex == -1) do
+                throw({:jreturn, false})
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "hasNext", JR.lget(f, :e)])
+            (
+                nil
+            )
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_next(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_nextIndex = JR.index_of(JR.get(this, :string), JR.get(CommonSeps.jm_getInstance(), :NEW_LINE))
+            if (l_nextIndex == -1) do
+                throw({:jexception, JR.exception("Exception", "next() should have been called first")})
+            end
+            l_temp = JR.substring(JR.get(this, :string), JR.get(this, :index), l_nextIndex)
+            JR.put(this, :index, JR.int32(l_nextIndex + 1))
+            throw({:jreturn, l_temp})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "next", JR.lget(f, :e)])
+            (
+                nil
+            )
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule HighScores do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [HighScoresInterface]
   def jstatic_method?(_, _), do: false
@@ -40,10 +41,10 @@ defmodule HighScores do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :orderedHighScoresList, BasicArrayListD.jnew())
+        JR.rput(this, :orderedHighScoresList, BasicArrayListD.jnew())
         
         
-        JR.put(this, :columnOneHeading, "Name")
+        JR.rput(this, :columnOneHeading, "Name")
         
     nil
   end
@@ -61,9 +62,9 @@ defmodule HighScores do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, p_name)
-        JR.put(this, :heading, p_heading)
-        JR.put(this, :columnTwoHeading, p_columnTwoHeading)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :heading, p_heading)
+        JR.rput(this, :columnTwoHeading, p_columnTwoHeading)
     end)
   end
 
@@ -72,7 +73,7 @@ defmodule HighScores do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :orderedHighScoresList, p_orderedHighScoresList)
+        JR.rput(this, :orderedHighScoresList, p_orderedHighScoresList)
     end)
   end
 

@@ -1,32 +1,50 @@
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.media
-% import java.awt.image.BufferedImage
-% import java.awt.image.RenderedImage
-% import javax.imageio.ImageIO
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.AbFileNativeUtil
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.media
 
--module('ImageIOUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageIOUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_read, 1), do: true
+  def jstatic_method?(:jm_write, 3), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-read(File) ->
-        'ImageIO':read('AbFileNativeUtil':get(File)).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-write(RenderedImage, Name, File) when (is_list(Name) orelse Name =:= undefined) ->
-        'ImageIO':write(RenderedImage, Name, 'AbFileNativeUtil':get(File)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_read(p_file) do
+    ImageIO.jm_read(AbFileNativeUtil.jm_get(p_file))
+  end
+
+
+  def jm_write(p_renderedImage, p_name, p_file) when (is_binary(p_name) or is_nil(p_name)) do
+    ImageIO.jm_write(p_renderedImage, p_name, AbFileNativeUtil.jm_get(p_file))
+  end
+end
+
 

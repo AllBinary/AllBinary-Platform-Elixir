@@ -1,90 +1,158 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.file.upload
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.anyType.clazz.ClassUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonSeps
-% import org.apache.commons.fileupload.FileItem
-% import org.apache.commons.fileupload.FileItemStream
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.file.upload
 
--module('HttpFileUploadUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule HttpFileUploadUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'HttpFileUploadUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_log, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(:jm_isValid), do: JObject
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(HttpFileUploadUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'HttpFileUploadUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    HttpFileUploadUtil.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-isValid(This, AnyType) ->
-        try
-        case ((AnyType =/= undefined) andalso (not (allbinary_java:instance_of(AnyType, 'String')))) of
-            true ->
-            case allbinary_java:instance_of(AnyType, 'FileItem') of
-                true ->
-                throw({'$return', true});
-                false ->
-                erlang:error({'Exception', lists:concat(["Object Not Instance Of FileItem but is: ", 'ClassUtil':viewAll(AnyType, get({'CommonSeps':getInstance(), 'NEW_LINE'}))])})
-            end;
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-% throws Exception
-log(FileItem) ->
-        LogUtil = 'LogUtil':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        CommonSeps = 'CommonSeps':getInstance(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "FileItem Log:"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Content Type:"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({FileItem, '$class'})):getContentType(FileItem)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Field Name:"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({FileItem, '$class'})):getFieldName(FileItem)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Name:"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({FileItem, '$class'})):getName(FileItem)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({CommonSeps, 'NEW_LINE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "Size:"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " Not Calculated Yet"),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTP'})) of
-            true ->
-            (get({LogUtil, '$class'})):putF(LogUtil, (get({StringBuffer, '$class'})):toString(StringBuffer), getInstance(), "log()");
-            false -> ok
+
+  def jm_isValid(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if ((p_anyType != nil) && !(JR.instance_of(p_anyType, String))) do
+            if JR.instance_of(p_anyType, FileItem) do
+                throw({:jreturn, true})
+            else
+                throw({:jexception, JR.exception("Exception", "Object Not Instance Of FileItem but is: " <> JR.str(ClassUtil.jm_viewAll(p_anyType, JR.get(CommonSeps.jm_getInstance(), :NEW_LINE))))})
+            end
         end
-% unreachable Java overload log(FileItem fileItem) has the same guards as an earlier clause
-.
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_log(p_fileItem) do
+    cond do
+      JR.instance_of(p_fileItem, FileItemStream) -> jm_log__LFileItemStream_2(p_fileItem)
+      true -> jm_log__LFileItem_2(p_fileItem)
+    end
+  end
+
+  # Java overload log(FileItem fileItem) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_log__LFileItemStream_2(p_fileItem) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, ["FileItem Log:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Content Type:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getContentType, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Field Name:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getFieldName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Name:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Size:"])
+        JR.call(l_stringBuffer, :jm_append, [" Not Calculated Yet"])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTP)]) do
+            JR.call(l_logUtil, :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), HttpFileUploadUtil.jm_getInstance(), "log()"])
+        end
+    end)
+  end
+
+  def jm_log__LFileItem_2(p_fileItem) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        l_commonSeps = CommonSeps.jm_getInstance()
+        JR.call(l_stringBuffer, :jm_append, ["FileItem Log:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Content Type:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getContentType, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Field Name:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getFieldName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Name:"])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_fileItem, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_commonSeps, :NEW_LINE)])
+        JR.call(l_stringBuffer, :jm_append, ["Size:"])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.call(p_fileItem, :jm_getSize, [])])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(l_logUtil, :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), HttpFileUploadUtil.jm_getInstance(), "log()"])
+        end
+    end)
+  end
+
+end
 
 

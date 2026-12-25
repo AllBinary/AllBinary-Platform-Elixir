@@ -1,145 +1,230 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.configuration
-% import javax.xml.bind.annotation.XmlAccessType
-% import javax.xml.bind.annotation.XmlAccessorType
-% import javax.xml.bind.annotation.XmlElement
-% import javax.xml.bind.annotation.XmlRootElement
-% import javax.xml.bind.annotation.XmlType
-% import org.allbinary.business.DynamicObjectData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.input.automation.InputAutomationData
-% import org.allbinary.input.automation.module.InputAutomationModuleData
-% import org.allbinary.input.automation.module.InputAutomationModuleFactoryInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.loader.AbeFactory
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.configuration
 
--module('InputAutomationModuleConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationModuleConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, className}, undefined),
-    put({This, name}, undefined),
-    put({This, inputAutomationModuleInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_init), do: AbeClientInformationInterface
+  def jparam_type(:jm_toDomNode), do: Document
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setClassName), do: String
+  def jparam_type(:jm_setInputAutomationModuleInterface), do: InputAutomationModuleFactoryInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :className, nil)
+    JR.put(this, :name, nil)
+    JR.put(this, :inputAutomationModuleInterface, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-new(AbeClientInformation, Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, Node),
-    This.
 
-'$init'(This, AbeClientInformation, Node) ->
-    init_fields(This),
-        (get({This, '$class'})):init(This, AbeClientInformation, Node).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new(AbeClientInformation, Name, ClassName) when (is_list(Name) orelse Name =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, Name, ClassName),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-'$init'(This, AbeClientInformation, Name, ClassName) when (is_list(Name) orelse Name =:= undefined), (is_list(ClassName) orelse ClassName =:= undefined) ->
-    init_fields(This),
-        (get({This, '$class'})):setName(This, Name),
-        (get({This, '$class'})):setClassName(This, ClassName),
-        (get({This, '$class'})):init(This, AbeClientInformation).
 
-new(InputAutomationModuleInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationModuleInterface),
-    This.
+  def jnew(p_abeClientInformation, p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_node)
+    this
+  end
 
-'$init'(This, InputAutomationModuleInterface) ->
-    init_fields(This),
-        (get({This, '$class'})):setInputAutomationModuleInterface(This, InputAutomationModuleInterface),
-        (get({This, '$class'})):setClassName(This, atom_to_list(get({get({This, inputAutomationModuleInterface}), '$class'}))).
+  def jinit(this, p_abeClientInformation, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_init, [p_abeClientInformation, p_node])
+    end)
+  end
 
-% throws Exception
-init(This, AbeClientInformation, Node) ->
-        NodeList = (get({Node, '$class'})):getChildNodes(Node),
-        case (NodeList =/= undefined) of
-            true ->
-            ClassNameNode = 'DomSearchHelper':getNode(get({'DynamicObjectData', 'NAME'}), NodeList),
-            case (ClassNameNode =/= undefined) of
-                true ->
-                (get({This, '$class'})):setClassName(This, 'DomNodeHelper':getTextNodeValue(ClassNameNode)),
-                (get({This, '$class'})):init(This, AbeClientInformation);
-                false ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Class Node Null", This, get({get({This, commonStrings}), 'INIT'}))
-            end;
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'InputAutomationData', 'NAME'}), " Node Has No Children"]), This, "Contructor")
-        end.
 
-init(This, AbeClientInformation) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Name: ", (get({This, '$class'})):getName(This)]), This, get({get({This, commonStrings}), 'INIT'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["ClassName: ", get({This, className})]), This, get({get({This, commonStrings}), 'INIT'})),
-            (get({This, '$class'})):setInputAutomationModuleInterface(This, (fun(Target_N67473) -> (get({Target_N67473, '$class'})):getInstance(Target_N67473, AbeClientInformation, (get({This, '$class'})):getClassName(This)) end)((fun(Target_N67480) -> (get({Target_N67480, '$class'})):getInstance(Target_N67480) end)('AbeFactory':getInstance())))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E),
-            erlang:error({'RuntimeException'})
-        end.
+  def jnew(p_abeClientInformation, p_name, p_className) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_className) or is_nil(p_className)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_name, p_className)
+    this
+  end
 
-% throws Exception
-toDomNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'InputAutomationModuleData', 'NAME'})),
-        ClassNameNode = 'ModDomHelper':createTextNode(Document, get({'DynamicObjectData', 'NAME'}), (get({This, '$class'})):getClassName(This)),
-        (get({Node, '$class'})):appendChild(Node, ClassNameNode),
-        Node.
+  def jinit(this, p_abeClientInformation, p_name, p_className) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_className) or is_nil(p_className)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setName, [p_name])
+        JR.call(this, :jm_setClassName, [p_className])
+        JR.call(this, :jm_init, [p_abeClientInformation])
+    end)
+  end
 
-getName(This) ->
-        get({This, name}).
 
-setName(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Name: ", Name]), This, "setName"),
-        put({This, name}, Name).
+  def jnew(p_inputAutomationModuleInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationModuleInterface)
+    this
+  end
 
-getClassName(This) ->
-        get({This, className}).
+  def jinit(this, p_inputAutomationModuleInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setInputAutomationModuleInterface, [p_inputAutomationModuleInterface])
+        JR.call(this, :jm_setClassName, [JR.class_name(JR.get(this, :inputAutomationModuleInterface))])
+    end)
+  end
 
-setClassName(This, ClassName) when (is_list(ClassName) orelse ClassName =:= undefined) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["ClassName : ", ClassName]), This, "setClassName"),
-        put({This, className}, ClassName).
 
-getInputAutomationModuleInterface(This) ->
-        get({This, inputAutomationModuleInterface}).
+  def jm_init(this, p_abeClientInformation, p_node) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_nodeList = JR.call(p_node, :jm_getChildNodes, [])
+        if (l_nodeList != nil) do
+            l_classNameNode = DomSearchHelper.jm_getNode(DynamicObjectData.jstatic_NAME(), l_nodeList)
+            if (l_classNameNode != nil) do
+                JR.call(this, :jm_setClassName, [DomNodeHelper.jm_getTextNodeValue(l_classNameNode)])
+                JR.call(this, :jm_init, [p_abeClientInformation])
+            else
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Class Node Null", this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            end
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(InputAutomationData.jstatic_NAME()) <> " Node Has No Children", this, "Contructor"])
+        end
+    end)
+  end
 
-setInputAutomationModuleInterface(This, InputAutomationModuleInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["InputAutomationModuleFactoryInterface : ", InputAutomationModuleInterface]), This, "setInputAutomationModuleInterface"),
-        put({This, inputAutomationModuleInterface}, InputAutomationModuleInterface),
-        (get({This, '$class'})):setName(This, (get({get({This, inputAutomationModuleInterface}), '$class'})):getName(get({This, inputAutomationModuleInterface}))).
+
+  def jm_init(this, p_abeClientInformation) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Name: " <> JR.str(JR.implicit(this, __MODULE__, :jm_getName, [])), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["ClassName: " <> JR.str(JR.get(this, :className)), this, JR.get(JR.get(this, :commonStrings), :INIT)])
+            JR.call(this, :jm_setInputAutomationModuleInterface, [JR.call(JR.call(AbeFactory.jm_getInstance(), :jm_getInstance, []), :jm_getInstance, [p_abeClientInformation, JR.implicit(this, __MODULE__, :jm_getClassName, [])])])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e)])
+            throw({:jexception, JR.exception("RuntimeException", "")})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toDomNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [InputAutomationModuleData.jstatic_NAME()])
+        l_classNameNode = ModDomHelper.jm_createTextNode(p_document, DynamicObjectData.jstatic_NAME(), JR.call(this, :jm_getClassName, []))
+        JR.call(l_node, :jm_appendChild, [l_classNameNode])
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+
+
+  def jm_setName(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Name: " <> JR.str(p_name), this, "setName"])
+        JR.rput(this, :name, p_name)
+    end)
+  end
+
+
+  def jm_getClassName(this) do
+    _ = this
+    JR.get(this, :className)
+  end
+
+
+  def jm_setClassName(this, p_className) when (is_binary(p_className) or is_nil(p_className)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["ClassName : " <> JR.str(p_className), this, "setClassName"])
+        JR.rput(this, :className, p_className)
+    end)
+  end
+
+
+  def jm_getInputAutomationModuleInterface(this) do
+    _ = this
+    JR.get(this, :inputAutomationModuleInterface)
+  end
+
+
+  def jm_setInputAutomationModuleInterface(this, p_inputAutomationModuleInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["InputAutomationModuleFactoryInterface : " <> JR.str(p_inputAutomationModuleInterface), this, "setInputAutomationModuleInterface"])
+        JR.rput(this, :inputAutomationModuleInterface, p_inputAutomationModuleInterface)
+        JR.call(this, :jm_setName, [JR.call(JR.get(this, :inputAutomationModuleInterface), :jm_getName, [])])
+    end)
+  end
+end
+
 

@@ -1,39 +1,63 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http
 
--module('AcceptableResponse').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AcceptableResponse do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Candidate, TagName, Index) when (is_list(Candidate) orelse Candidate =:= undefined), (is_list(TagName) orelse TagName =:= undefined), is_integer(Index) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Candidate, TagName, Index),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
-'$init'(This, Candidate, TagName, Index) when (is_list(Candidate) orelse Candidate =:= undefined), (is_list(TagName) orelse TagName =:= undefined), is_integer(Index) ->
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), TagName, This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        AcceptableResponseUtil = 'AcceptableResponseUtil':getInstance(),
-        (get({get({AcceptableResponseUtil, candidateVector}), '$class'})):addAt(get({AcceptableResponseUtil, candidateVector}), Index, Candidate),
-        (get({get({AcceptableResponseUtil, tagNameVector}), '$class'})):addAt(get({AcceptableResponseUtil, tagNameVector}), Index, TagName).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
+
+
+  def jnew(p_candidate, p_tagName, p_index) when (is_binary(p_candidate) or is_nil(p_candidate)) and (is_binary(p_tagName) or is_nil(p_tagName)) and is_integer(p_index) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_candidate, p_tagName, p_index)
+    this
+  end
+
+  def jinit(this, p_candidate, p_tagName, p_index) when (is_binary(p_candidate) or is_nil(p_candidate)) and (is_binary(p_tagName) or is_nil(p_tagName)) and is_integer(p_index) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [p_tagName, this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        l_acceptableResponseUtil = AcceptableResponseUtil.jm_getInstance()
+        JR.call(JR.get(l_acceptableResponseUtil, :candidateVector), :jm_addAt, [p_index, p_candidate])
+        JR.call(JR.get(l_acceptableResponseUtil, :tagNameVector), :jm_addAt, [p_index, p_tagName])
+    end)
+  end
+end
+
 

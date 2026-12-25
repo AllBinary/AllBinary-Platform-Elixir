@@ -17,6 +17,7 @@
 defmodule OpenGLImageCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(:jm_init, 0), do: true
@@ -24,8 +25,18 @@ defmodule OpenGLImageCacheFactory do
 
   def jparam_type(_), do: nil
 
-def jstatic_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :IMAGE_CACHE, fn -> OpenGLImageCache.jnew() end)
+def jstatic_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :IMAGE_CACHE, fn -> nil end)
   def jstatic_set_IMAGE_CACHE(value), do: JR.static_put(__MODULE__, :IMAGE_CACHE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :IMAGE_CACHE, fn -> jstatic_set_IMAGE_CACHE(OpenGLImageCache.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -52,12 +63,14 @@ def jstatic_IMAGE_CACHE(), do: JR.static_get(__MODULE__, :IMAGE_CACHE, fn -> Ope
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     OpenGLImageCacheFactory.jstatic_IMAGE_CACHE()
   end
 
 
   def jm_init() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         nil
     end)

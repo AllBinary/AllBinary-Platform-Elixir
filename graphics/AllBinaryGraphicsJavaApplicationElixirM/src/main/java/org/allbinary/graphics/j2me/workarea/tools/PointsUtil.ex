@@ -1,47 +1,75 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools
-% import org.allbinary.animation.VectorRotationGenerator
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
--module('PointsUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PointsUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'PointsUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PointsUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'PointsUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    PointsUtil.jstatic_instance()
+  end
 
-% throws Exception
-doTransforms(This, PointVector, Angle, FulcrumPoint) ->
-        (fun(Target_N65816) -> (get({Target_N65816, '$class'})):getListAtAngle(Target_N65816, (get({FulcrumPoint, '$class'})):getX(FulcrumPoint), (get({FulcrumPoint, '$class'})):getY(FulcrumPoint), PointVector, (fun(Target_N65881) -> (get({Target_N65881, '$class'})):getAt(Target_N65881, (get({Angle, '$class'})):intValue(Angle)) end)('AngleFactory':getInstance())) end)('VectorRotationGenerator':getInstance()).
+
+  def jm_doTransforms(this, p_pointVector, p_angle, p_fulcrumPoint) do
+    _ = this
+    JR.call(VectorRotationGenerator.jm_getInstance(), :jm_getListAtAngle, [JR.call(p_fulcrumPoint, :jm_getX, []), JR.call(p_fulcrumPoint, :jm_getY, []), p_pointVector, JR.call(AngleFactory.jm_getInstance(), :jm_getAt, [JR.call(p_angle, :jm_intValue, [])])])
+  end
+end
+
 

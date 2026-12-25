@@ -1,134 +1,217 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.log.config
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.globals.PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.config.type.LogConfigType
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeData
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypesData
-% import org.allbinary.logic.io.AbFileLocalInputStream
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.java.bool.BooleanUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.log.config
 
--module('LogConfig').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule LogConfig do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, isEnabled}, false),
-    put({This, name}, undefined),
-    put({This, description}, undefined),
-    put({This, path}, undefined),
-    put({This, fileName}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setName), do: String
+  def jparam_type(:jm_setDescription), do: String
+  def jparam_type(:jm_setPath), do: String
+  def jparam_type(:jm_setFileName), do: String
+  def jparam_type(_), do: nil
 
 
-new(AName, ADescription, APath, AFileName) when (is_list(AName) orelse AName =:= undefined), (is_list(ADescription) orelse ADescription =:= undefined), (is_list(APath) orelse APath =:= undefined), (is_list(AFileName) orelse AFileName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AName, ADescription, APath, AFileName),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :isEnabled, false)
+    JR.put(this, :name, nil)
+    JR.put(this, :description, nil)
+    JR.put(this, :path, nil)
+    JR.put(this, :fileName, nil)
+    nil
+  end
 
-'$init'(This, AName, ADescription, APath, AFileName) when (is_list(AName) orelse AName =:= undefined), (is_list(ADescription) orelse ADescription =:= undefined), (is_list(APath) orelse APath =:= undefined), (is_list(AFileName) orelse AFileName =:= undefined) ->
-    init_fields(This),
-        put({This, isEnabled}, false),
-        put({This, name}, AName),
-        put({This, description}, ADescription),
-        put({This, path}, APath),
-        put({This, fileName}, AFileName).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+    nil
+  end
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
 
-'$init'(This, Node) ->
-    init_fields(This),
-        EnabledValueNode = 'DomSearchHelper':getNode(get({'EntryData':getInstance(), 'ENABLE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        IsEnabledString = 'DomNodeHelper':getTextNodeValue(EnabledValueNode),
-        put({This, isEnabled}, (fun(Target_N66759) -> (get({Target_N66759, '$class'})):getFromString(Target_N66759, IsEnabledString) end)('BooleanUtil':getInstance())),
-        LogConfigData = 'LogConfigData':getInstance(),
-        NameValueNode = 'DomSearchHelper':getNode(get({LogConfigData, 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, name}, 'DomNodeHelper':getTextNodeValue(NameValueNode)),
-        DescriptionValueNode = 'DomSearchHelper':getNode(get({LogConfigData, 'DESCRIPTION'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, description}, 'DomNodeHelper':getTextNodeValue(DescriptionValueNode)),
-        FileValueNode = 'DomSearchHelper':getNode(get({LogConfigData, 'FILE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, fileName}, 'DomNodeHelper':getTextNodeValue(FileValueNode)).
+  def jnew(p_aName, p_aDescription, p_aPath, p_aFileName) when (is_binary(p_aName) or is_nil(p_aName)) and (is_binary(p_aDescription) or is_nil(p_aDescription)) and (is_binary(p_aPath) or is_nil(p_aPath)) and (is_binary(p_aFileName) or is_nil(p_aFileName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_aName, p_aDescription, p_aPath, p_aFileName)
+    this
+  end
 
-getName(This) ->
-        get({This, name}).
+  def jinit(this, p_aName, p_aDescription, p_aPath, p_aFileName) when (is_binary(p_aName) or is_nil(p_aName)) and (is_binary(p_aDescription) or is_nil(p_aDescription)) and (is_binary(p_aPath) or is_nil(p_aPath)) and (is_binary(p_aFileName) or is_nil(p_aFileName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.put(this, :isEnabled, false)
+        JR.rput(this, :name, p_aName)
+        JR.rput(this, :description, p_aDescription)
+        JR.rput(this, :path, p_aPath)
+        JR.rput(this, :fileName, p_aFileName)
+    end)
+  end
 
-isEnabled(This) ->
-        get({This, isEnabled}).
 
-enable(This) ->
-        put({This, isEnabled}, true).
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-disable(This) ->
-        put({This, isEnabled}, false).
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_enabledValueNode = DomSearchHelper.jm_getNode(JR.get(EntryData.jm_getInstance(), :ENABLE), JR.call(p_node, :jm_getChildNodes, []))
+        l_isEnabledString = DomNodeHelper.jm_getTextNodeValue(l_enabledValueNode)
+        JR.put(this, :isEnabled, JR.call(BooleanUtil.jm_getInstance(), :jm_getFromString, [l_isEnabledString]))
+        l_logConfigData = LogConfigData.jm_getInstance()
+        l_nameValueNode = DomSearchHelper.jm_getNode(JR.get(l_logConfigData, :NAME), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :name, DomNodeHelper.jm_getTextNodeValue(l_nameValueNode))
+        l_descriptionValueNode = DomSearchHelper.jm_getNode(JR.get(l_logConfigData, :DESCRIPTION), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :description, DomNodeHelper.jm_getTextNodeValue(l_descriptionValueNode))
+        l_fileValueNode = DomSearchHelper.jm_getNode(JR.get(l_logConfigData, :FILE), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :fileName, DomNodeHelper.jm_getTextNodeValue(l_fileValueNode))
+    end)
+  end
 
-getDescription(This) ->
-        get({This, description}).
 
-getFileName(This) ->
-        get({This, fileName}).
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
 
-setName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, name}, Value).
 
-setDescription(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, description}, Value).
+  def jm_isEnabled(this) do
+    _ = this
+    JR.get(this, :isEnabled)
+  end
 
-setPath(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, path}, Value).
 
-setFileName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, fileName}, Value).
+  def jm_enable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :isEnabled, true)
+    end)
+  end
 
-% throws Exception
-getDoc(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'LogConfig', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'LogConfig', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'LogConfig', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'LogConfig', 'PATH_GLOBALS'})), 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getFileName(This)),
-        File = 'AbFile':createAbFile((get({StringBuffer, '$class'})):toString(StringBuffer)),
-        Document = 'DomDocumentHelper':create('AbFileLocalInputStream':new(File)),
-        Document.
 
-% throws Exception
-getTypeVector(This) ->
-        LogKeyVector = 'BasicArrayListD':new(),
-        Document = (get({This, '$class'})):getDoc(This),
-        LogConfigTypesNodeList = (get({Document, '$class'})):getElementsByTagName(Document, get({'LogConfigTypesData':getInstance(), 'NAME'})),
-        LogConfigTypesNode = (get({LogConfigTypesNodeList, '$class'})):item(LogConfigTypesNodeList, 0),
-        LogConfigTypeNodeVector = 'DomSearchHelper':getAllNodes(get({'LogConfigTypeData':getInstance(), 'NAME'}), (get({LogConfigTypesNode, '$class'})):getChildNodes(LogConfigTypesNode)),
-        Size = (get({LogConfigTypeNodeVector, '$class'})):size(LogConfigTypeNodeVector),
-        lists:foreach(fun(I) ->
-            Node = (get({LogConfigTypeNodeVector, '$class'})):get(LogConfigTypeNodeVector, I),
-            LogType = 'LogConfigTypes':getInstance(Node),
-            (get({LogKeyVector, '$class'})):add(LogKeyVector, LogType)
-        end, lists:seq(0, Size - 1)),
-        LogKeyVector.
+  def jm_disable(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :isEnabled, false)
+    end)
+  end
+
+
+  def jm_getDescription(this) do
+    _ = this
+    JR.get(this, :description)
+  end
+
+
+  def jm_getFileName(this) do
+    _ = this
+    JR.get(this, :fileName)
+  end
+
+
+  def jm_setName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :name, p_value)
+    end)
+  end
+
+
+  def jm_setDescription(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :description, p_value)
+    end)
+  end
+
+
+  def jm_setPath(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :path, p_value)
+    end)
+  end
+
+
+  def jm_setFileName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :fileName, p_value)
+    end)
+  end
+
+
+  def jm_getDoc(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :INIT_PATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getFileName, [])])
+        l_file = AbFile.jm_createAbFile(JR.call(l_stringBuffer, :jm_toString, []))
+        l_document = DomDocumentHelper.jm_create(AbFileLocalInputStream.jnew(l_file))
+        throw({:jreturn, l_document})
+    end)
+  end
+
+
+  def jm_getTypeVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_logKeyVector = BasicArrayListD.jnew()
+        l_document = __MODULE__.jm_getDoc(this)
+        l_logConfigTypesNodeList = JR.call(l_document, :jm_getElementsByTagName, [JR.get(LogConfigTypesData.jm_getInstance(), :NAME)])
+        l_logConfigTypesNode = JR.call(l_logConfigTypesNodeList, :jm_item, [0])
+        l_logConfigTypeNodeVector = DomSearchHelper.jm_getAllNodes(JR.get(LogConfigTypeData.jm_getInstance(), :NAME), JR.call(l_logConfigTypesNode, :jm_getChildNodes, []))
+        l_size = JR.call(l_logConfigTypeNodeVector, :jm_size, [])
+        (jloop_n74428 = fn jloop_n74428, l_i ->
+          if (l_i < l_size) do
+            l_node = JR.call(l_logConfigTypeNodeVector, :jm_get, [l_i])
+            l_logType = LogConfigTypes.jm_getInstance(l_node)
+            JR.call(l_logKeyVector, :jm_add, [l_logType])
+            jloop_n74428.(jloop_n74428, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n74428.(jloop_n74428, 0))
+        throw({:jreturn, l_logKeyVector})
+    end)
+  end
+end
+
 

@@ -1,128 +1,162 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.basket
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.user.commerce.inventory.basket.BasketData
-% import org.allbinary.business.user.commerce.inventory.basket.BasketInterface
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemView
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchData
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.basket
 
--module('BasketView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule BasketView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, request}, undefined),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :request, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        put({This, request}, (fun(Target_N66433) -> (get({Target_N66433, '$class'})):getRequest(Target_N66433) end)((get({This, '$class'})):getPageContext(This))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        try
-            InventoryEntity = (fun(Target_N66539) -> (get({Target_N66539, '$class'})):getInventoryEntityInstance(Target_N66539) end)('InventoryEntityFactory':getInstance()),
-            BasketInterface = (fun(Target_N66590) -> (get({Target_N66590, '$class'})):getBasket(Target_N66590) end)((fun(Target_N66597) -> (get({Target_N66597, '$class'})):getOrder(Target_N66597) end)((get({This, '$class'})):getWeblisketSession(This))),
-            BasketNode = (get({Document, '$class'})):createElement(Document, get({'BasketData', 'BASKET'})),
-            ItemsAndNumberInBasket = (get({BasketInterface, '$class'})):getItems(BasketInterface),
-            put({local, numberOfResults}, 1),
-            Items = (get({ItemsAndNumberInBasket, '$class'})):keySet(ItemsAndNumberInBasket),
-            ProductArray = (get({Items, '$class'})):toArray(Items),
-            Size = array:size(ProductArray),
-            lists:foreach(fun(Index) ->
-                Product = allbinary_java:to_string(array:get(Index, ProductArray)),
-                ItemInterface = (get({InventoryEntity, '$class'})):getItem(InventoryEntity, Product),
-                case (ItemInterface =/= undefined) of
-                    true ->
-                    BasicItemView = 'BasicItemView':new(ItemInterface, 'BasicArrayListD':new()),
-                    Node = (get({BasicItemView, '$class'})):toXmlNode(BasicItemView, Document),
-                    NumberInBasket = (fun(Target_N67253) -> (get({Target_N67253, '$class'})):toString(Target_N67253) end)((get({BasketInterface, '$class'})):getNumberOf(BasketInterface, Product)),
-                    (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'BasketData', 'ITEMTOTALINBASKET'}), NumberInBasket)),
-                    ItemPrice = (get({ItemInterface, '$class'})):getPrice(ItemInterface),
-                    ItemTotal = 'Money':new(ItemPrice),
-                    (get({ItemTotal, '$class'})):multiply(ItemTotal, (fun(Target_N67495) -> (get({Target_N67495, '$class'})):intValue(Target_N67495) end)((get({BasketInterface, '$class'})):getNumberOf(BasketInterface, Product))),
-                    (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'BasketData', 'ITEMTOTAL'}), (get({ItemTotal, '$class'})):toString(ItemTotal))),
-                    (get({BasketNode, '$class'})):appendChild(BasketNode, Node);
-                    false ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Product Failed: ", Product]), This, "toXmlNode")
-                end,
-                put({local, numberOfResults}, get({local, numberOfResults}) + 1)
-            end, lists:seq(0, Size - 1)),
-            TotalNumberNode = (get({Document, '$class'})):createElement(Document, get({'SearchData', 'TOTAL_NUMBER_ITEMS'})),
-            TotalNumberTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N67822) -> (get({Target_N67822, '$class'})):toString(Target_N67822) end)((get({BasketInterface, '$class'})):getNumberOfItems(BasketInterface))),
-            (get({TotalNumberNode, '$class'})):appendChild(TotalNumberNode, TotalNumberTextNode),
-            TotalWeightNode = (get({Document, '$class'})):createElement(Document, get({'BasketData', 'TOTALWEIGHT'})),
-            TotalWeightTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N67985) -> (get({Target_N67985, '$class'})):toString(Target_N67985) end)((get({BasketInterface, '$class'})):getTotalWeight(BasketInterface))),
-            (get({TotalWeightNode, '$class'})):appendChild(TotalWeightNode, TotalWeightTextNode),
-            SubTotalNode = (get({Document, '$class'})):createElement(Document, get({'BasketData', 'SUBTOTAL'})),
-            SubTotalTextNode = (get({Document, '$class'})):createTextNode(Document, (fun(Target_N68148) -> (get({Target_N68148, '$class'})):toString(Target_N68148) end)((get({BasketInterface, '$class'})):getSubTotal(BasketInterface))),
-            (get({SubTotalNode, '$class'})):appendChild(SubTotalNode, SubTotalTextNode),
-            (get({BasketNode, '$class'})):appendChild(BasketNode, TotalNumberNode),
-            (get({BasketNode, '$class'})):appendChild(BasketNode, TotalWeightNode),
-            (get({BasketNode, '$class'})):appendChild(BasketNode, SubTotalNode),
-            BasketNode
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
 
-addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-% throws Exception
-view(This) ->
-        try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        BasketView.jinitfields(this)
+        JR.rput(this, :request, JR.call(JR.call(this, :jm_getPageContext, []), :jm_getRequest, []))
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_inventoryEntity = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+            l_basketInterface = JR.call(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getOrder, []), :jm_getBasket, [])
+            l_basketNode = JR.call(p_document, :jm_createElement, [BasketData.jstatic_BASKET()])
+            l_itemsAndNumberInBasket = JR.call(l_basketInterface, :jm_getItems, [])
+            JR.lset(f, :numberOfResults, 1)
+            l_items = JR.call(l_itemsAndNumberInBasket, :jm_keySet, [])
+            l_productArray = JR.call(l_items, :jm_toArray, [])
+            l_size = JR.alength(l_productArray)
+            (jloop_n76534 = fn jloop_n76534, l_index ->
+              if (l_index < l_size) do
+                l_product = JR.new_string(JR.aget(l_productArray, l_index))
+                l_itemInterface = JR.call(l_inventoryEntity, :jm_getItem, [l_product])
+                if (l_itemInterface != nil) do
+                    l_basicItemView = BasicItemView.jnew(l_itemInterface, BasicArrayListD.jnew())
+                    l_node = JR.call(l_basicItemView, :jm_toXmlNode, [p_document])
+                    l_numberInBasket = JR.call(JR.call(l_basketInterface, :jm_getNumberOf, [l_product]), :jm_toString, [])
+                    JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, BasketData.jstatic_ITEMTOTALINBASKET(), l_numberInBasket)])
+                    l_itemPrice = JR.call(l_itemInterface, :jm_getPrice, [])
+                    l_itemTotal = Money.jnew(l_itemPrice)
+                    JR.call(l_itemTotal, :jm_multiply, [JR.call(JR.call(l_basketInterface, :jm_getNumberOf, [l_product]), :jm_intValue, [])])
+                    JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, BasketData.jstatic_ITEMTOTAL(), JR.call(l_itemTotal, :jm_toString, []))])
+                    JR.call(l_basketNode, :jm_appendChild, [l_node])
+                else
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Product Failed: " <> JR.str(l_product), this, "toXmlNode"])
+                end
+                JR.lpostinc(f, :numberOfResults, 1, :int32)
+                jloop_n76534.(jloop_n76534, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76534.(jloop_n76534, 0))
+            l_totalNumberNode = JR.call(p_document, :jm_createElement, [SearchData.jstatic_TOTAL_NUMBER_ITEMS()])
+            l_totalNumberTextNode = JR.call(p_document, :jm_createTextNode, [JR.call(JR.call(l_basketInterface, :jm_getNumberOfItems, []), :jm_toString, [])])
+            JR.call(l_totalNumberNode, :jm_appendChild, [l_totalNumberTextNode])
+            l_totalWeightNode = JR.call(p_document, :jm_createElement, [BasketData.jstatic_TOTALWEIGHT()])
+            l_totalWeightTextNode = JR.call(p_document, :jm_createTextNode, [JR.call(JR.call(l_basketInterface, :jm_getTotalWeight, []), :jm_toString, [])])
+            JR.call(l_totalWeightNode, :jm_appendChild, [l_totalWeightTextNode])
+            l_subTotalNode = JR.call(p_document, :jm_createElement, [BasketData.jstatic_SUBTOTAL()])
+            l_subTotalTextNode = JR.call(p_document, :jm_createTextNode, [JR.call(JR.call(l_basketInterface, :jm_getSubTotal, []), :jm_toString, [])])
+            JR.call(l_subTotalNode, :jm_appendChild, [l_subTotalTextNode])
+            JR.call(l_basketNode, :jm_appendChild, [l_totalNumberNode])
+            JR.call(l_basketNode, :jm_appendChild, [l_totalWeightNode])
+            JR.call(l_basketNode, :jm_appendChild, [l_subTotalNode])
+            throw({:jreturn, l_basketNode})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XSLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "toXmlNode", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addDomNodeInterfaces(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_addDomNodeInterface, [this])
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_addDomNodeInterfaces, [])
+            throw({:jreturn, JR.scall(HttpStoreComponentView, :jm_view, [this])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

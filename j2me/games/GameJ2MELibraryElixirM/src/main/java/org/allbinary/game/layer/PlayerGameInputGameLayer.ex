@@ -16,6 +16,7 @@
 defmodule PlayerGameInputGameLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [PlayerGameInputCompositeInterface]
   def jstatic_method?(_, _), do: false
@@ -52,7 +53,7 @@ defmodule PlayerGameInputGameLayer do
       _ = f
         AllBinaryGameLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), 0, 0), StaticViewPosition.jnew(0, 0, 0))
         PlayerGameInputGameLayer.jinitfields(this)
-        JR.put(this, :playerGameInput, PlayerGameInput.jnew(JR.call(this, :jm_getGameKeyEventList, []), BasicArrayListD.jnew(), p_playerInputId))
+        JR.rput(this, :playerGameInput, PlayerGameInput.jnew(JR.call(this, :jm_getGameKeyEventList, []), BasicArrayListD.jnew(), p_playerInputId))
         l_canvasStrings = CanvasStrings.jm_getInstance()
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Danger Danger Danger: Should Not Be Called Except For Testing Input", this, JR.get(l_canvasStrings, :PAINT)])
     end)

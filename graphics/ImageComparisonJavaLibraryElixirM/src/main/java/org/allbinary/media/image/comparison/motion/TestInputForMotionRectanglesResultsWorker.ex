@@ -1,125 +1,180 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.motion
-% import java.awt.Rectangle
-% import java.awt.event.InputEvent
-% import java.awt.event.KeyEvent
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.robot.InputRobotFactory
-% import org.allbinary.input.automation.robot.InputRobotInterface
-% import org.allbinary.input.automation.robot.TempInputRobotNames
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.util.event.AllBinaryEventObject
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.time.TimeDelayHelper
-% import org.allbinary.util.ABHashtable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
--module('TestInputForMotionRectanglesResultsWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements MotionRectanglesResultsListener
+defmodule TestInputForMotionRectanglesResultsWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, index}, 0),
-    put({This, running}, false),
-    put({This, motionRectanglesVector}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [MotionRectanglesResultsListener]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_onMotionRectanglesImageComparisonResultsEvent), do: MotionRectanglesResultsEvent
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :index, 0)
+    JR.put(this, :running, false)
+    JR.put(this, :motionRectanglesVector, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, motionRectanglesVector}, 'BasicArrayListD':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-getMotionRectanglesVector(This) ->
-        get({This, motionRectanglesVector}).
 
-onMotionRectanglesImageComparisonResultsEvent(This, MotionRectanglesImageComparisonResultsEvent) ->
-        (fun(Target_N66302) -> (get({Target_N66302, '$class'})):add(Target_N66302, (get({MotionRectanglesImageComparisonResultsEvent, '$class'})):getMotionRectangles(MotionRectanglesImageComparisonResultsEvent)) end)((get({This, '$class'})):getMotionRectanglesVector(This)),
-        (get({This, '$class'})):run(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-onEvent(This, AllBinaryEventObject) ->
-        (get({This, '$class'})):onMotionRectanglesImageComparisonResultsEvent(This, AllBinaryEventObject).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :motionRectanglesVector, BasicArrayListD.jnew())
+    end)
+  end
 
-isRunning(This) ->
-        get({This, running}).
 
-setRunning(This, Running) when is_boolean(Running) ->
-        put({This, running}, Running).
+  def jm_getMotionRectanglesVector(this) do
+    _ = this
+    JR.get(this, :motionRectanglesVector)
+  end
 
-run(This) ->
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({This, '$class'})):setRunning(This, true),
-            TimeHelper = 'TimeDelayHelper':new(1000),
-            (get({TimeHelper, '$class'})):setStartTimeTNT(TimeHelper),
-            MotionRectangles = (fun(Target_N66779) -> (get({Target_N66779, '$class'})):get(Target_N66779, 0) end)((get({This, '$class'})):getMotionRectanglesVector(This)),
-            MotionRectangleVector = (get({MotionRectangles, '$class'})):getVector(MotionRectangles),
-            case ((get({MotionRectangleVector, '$class'})):size(MotionRectangleVector) > 0) of
-                true ->
-                Rectangle = (get({MotionRectangleVector, '$class'})):get(MotionRectangleVector, 0),
-                RobotHashtable = (fun(Target_N66993) -> (get({Target_N66993, '$class'})):get(Target_N66993) end)('InputRobotFactory':getInstance()),
-                InputTypeNameArray = (fun(Target_N67070) -> (get({Target_N67070, '$class'})):toArray(Target_N67070) end)((get({RobotHashtable, '$class'})):keySet(RobotHashtable)),
-                Size = array:size(InputTypeNameArray),
-                lists:foreach(fun(Index) ->
-                    InputTypeNameString = array:get(Index, InputTypeNameArray),
-                    InputRobotInterface = (get({RobotHashtable, '$class'})):get(RobotHashtable, InputTypeNameString),
-                    (get({InputRobotInterface, '$class'})):mouseMoveToTarget(InputRobotInterface, Rectangle),
-                    case ((fun(Target_N67332) -> (get({Target_N67332, '$class'})):compareTo(Target_N67332, get({'TempInputRobotNames', 'DX_NAME'})) end)((get({InputRobotInterface, '$class'})):getName(InputRobotInterface)) =:= 0) of
-                        true ->
-                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get({'InputEvent', 'BUTTON1_MASK'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get({'InputEvent', 'BUTTON1_MASK'})),
-                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get({'InputEvent', 'BUTTON2_MASK'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get({'InputEvent', 'BUTTON2_MASK'})),
-                        (get({InputRobotInterface, '$class'})):mousePress(InputRobotInterface, get({'InputEvent', 'BUTTON3_MASK'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):mouseRelease(InputRobotInterface, get({'InputEvent', 'BUTTON3_MASK'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_1'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_1'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_2'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_2'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_3'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_3'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_4'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_4'})),
-                        (get({InputRobotInterface, '$class'})):keyPress(InputRobotInterface, get({'KeyEvent', 'VK_F1'})),
-                        timer:sleep(300),
-                        (get({InputRobotInterface, '$class'})):keyRelease(InputRobotInterface, get({'KeyEvent', 'VK_F1'}));
-                        false -> ok
+
+  def jm_onMotionRectanglesImageComparisonResultsEvent(this, p_motionRectanglesImageComparisonResultsEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(this, :jm_getMotionRectanglesVector, []), :jm_add, [JR.call(p_motionRectanglesImageComparisonResultsEvent, :jm_getMotionRectangles, [])])
+        JR.call(this, :jm_run, [])
+    end)
+  end
+
+
+  def jm_onEvent(this, p_allBinaryEventObject) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_onMotionRectanglesImageComparisonResultsEvent, [p_allBinaryEventObject])
+    end)
+  end
+
+
+  def jm_isRunning(this) do
+    _ = this
+    JR.get(this, :running)
+  end
+
+
+  def jm_setRunning(this, p_running) when is_boolean(p_running) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :running, p_running)
+    end)
+  end
+
+
+  def jm_run(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(this, :jm_setRunning, [true])
+            l_timeHelper = TimeDelayHelper.jnew(1000)
+            JR.call(l_timeHelper, :jm_setStartTimeTNT, [])
+            l_motionRectangles = JR.call(JR.call(this, :jm_getMotionRectanglesVector, []), :jm_get, [0])
+            l_motionRectangleVector = JR.call(l_motionRectangles, :jm_getVector, [])
+            if (JR.call(l_motionRectangleVector, :jm_size, []) > 0) do
+                l_rectangle = JR.call(l_motionRectangleVector, :jm_get, [0])
+                l_robotHashtable = JR.call(InputRobotFactory.jm_getInstance(), :jm_get, [])
+                l_inputTypeNameArray = JR.call(JR.call(l_robotHashtable, :jm_keySet, []), :jm_toArray, [])
+                l_size = JR.alength(l_inputTypeNameArray)
+                (jloop_n76738 = fn jloop_n76738, l_index ->
+                  if (l_index < l_size) do
+                    l_inputTypeNameString = JR.aget(l_inputTypeNameArray, l_index)
+                    l_inputRobotInterface = JR.call(l_robotHashtable, :jm_get, [l_inputTypeNameString])
+                    JR.call(l_inputRobotInterface, :jm_mouseMoveToTarget, [l_rectangle])
+                    if (JR.call(JR.call(l_inputRobotInterface, :jm_getName, []), :jm_compareTo, [TempInputRobotNames.jstatic_DX_NAME()]) == 0) do
+                        JR.call(l_inputRobotInterface, :jm_mousePress, [InputEvent.jstatic_BUTTON1_MASK()])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_mouseRelease, [InputEvent.jstatic_BUTTON1_MASK()])
+                        JR.call(l_inputRobotInterface, :jm_mousePress, [InputEvent.jstatic_BUTTON2_MASK()])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_mouseRelease, [InputEvent.jstatic_BUTTON2_MASK()])
+                        JR.call(l_inputRobotInterface, :jm_mousePress, [InputEvent.jstatic_BUTTON3_MASK()])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_mouseRelease, [InputEvent.jstatic_BUTTON3_MASK()])
+                        JR.call(l_inputRobotInterface, :jm_keyPress, [49])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_keyRelease, [49])
+                        JR.call(l_inputRobotInterface, :jm_keyPress, [50])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_keyRelease, [50])
+                        JR.call(l_inputRobotInterface, :jm_keyPress, [51])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_keyRelease, [51])
+                        JR.call(l_inputRobotInterface, :jm_keyPress, [52])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_keyRelease, [52])
+                        JR.call(l_inputRobotInterface, :jm_keyPress, [112])
+                        J.Thread.jm_sleep(300)
+                        JR.call(l_inputRobotInterface, :jm_keyRelease, [112])
                     end
-                end, lists:seq(0, Size - 1));
-                false -> ok
-            end,
-            put({This, index}, get({This, index}) + 1),
-            (fun(Target_N68320) -> (get({Target_N68320, '$class'})):remove(Target_N68320, MotionRectangles) end)((get({This, '$class'})):getMotionRectanglesVector(This)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'CommonLabels':getInstance(), 'ELAPSED'}) + (get({TimeHelper, '$class'})):getElapsedTNT(TimeHelper)), This, get({get({This, commonStrings}), 'RUN'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'END'}), This, get({get({This, commonStrings}), 'RUN'}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'RUN'}), E)
-        end.
+                    jloop_n76738.(jloop_n76738, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n76738.(jloop_n76738, 0))
+            end
+            JR.postinc(this, :index, 1, :int64)
+            JR.call(JR.call(this, :jm_getMotionRectanglesVector, []), :jm_remove, [l_motionRectangles])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :ELAPSED)) <> JR.str(JR.call(l_timeHelper, :jm_getElapsedTNT, [])), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, JR.get(JR.get(this, :commonStrings), :RUN)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

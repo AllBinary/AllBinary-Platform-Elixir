@@ -1,162 +1,276 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.search
-% import java.util.HashMap
-% import java.util.Set
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.data.tree.dom.ToDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
 
--module('SearchParams').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule SearchParams do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, columnsAndSearchValues}, undefined),
-    put({This, order}, undefined),
-    put({This, sortBy}, undefined),
-    put({This, listLength}, undefined),
-    put({This, startPage}, undefined),
-    put({This, endPage}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setOrder), do: String
+  def jparam_type(:jm_setSortBy), do: String
+  def jparam_type(:jm_setLength), do: String
+  def jparam_type(:jm_setStartPage), do: String
+  def jparam_type(:jm_setEndPage), do: String
+  def jparam_type(:jm_getParamsNode), do: Document
+  def jparam_type(:jm_getFieldsNode), do: Document
+  def jparam_type(:jm_getOrderNode), do: Document
+  def jparam_type(:jm_getSortByNode), do: Document
+  def jparam_type(:jm_getLengthNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Request) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Request),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :columnsAndSearchValues, nil)
+    JR.put(this, :order, nil)
+    JR.put(this, :sortBy, nil)
+    JR.put(this, :listLength, nil)
+    JR.put(this, :startPage, nil)
+    JR.put(this, :endPage, nil)
+    nil
+  end
 
-'$init'(This, Request) ->
-    init_fields(This),
-        put({This, columnsAndSearchValues}, (fun(Target_N66004) -> (get({Target_N66004, '$class'})):createHashMap(Target_N66004) end)('StdUtil':getInstance())),
-        (get({This, '$class'})):setLength(This, (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'LENGTH'}))),
-        (get({This, '$class'})):setOrder(This, (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'ORDER'}))),
-        Page = (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'PAGE'})),
-        (get({This, '$class'})):setStartPage(This, Page),
-        (get({This, '$class'})):setEndPage(This, Page),
-        (get({This, '$class'})):setSortBy(This, (get({Request, '$class'})):getParameter(Request, get({'SearchData', 'SORTBY'}))),
-        put({local, index}, 0),
-        put({local, columnName}, (get({Request, '$class'})):getParameter(Request, lists:concat([get({'SearchData', 'COLUMNNAME'}), "[0]"]))),
-        put({local, columnValue}, (get({Request, '$class'})):getParameter(Request, lists:concat([get({'SearchData', 'COLUMNVALUE'}), "[0]"]))),
-        (fun Loop() -> case (get({local, columnName}) =/= undefined) of true ->
-            (get({This, '$class'})):add(This, get({local, columnName}), get({local, columnValue})),
-            put({local, index}, get({local, index}) + 1),
-            put({local, columnName}, (get({Request, '$class'})):getParameter(Request, lists:concat([lists:concat([lists:concat([get({'SearchData', 'COLUMNNAME'}), "["]), get({local, index})]), "]"]))),
-            put({local, columnValue}, (get({Request, '$class'})):getParameter(Request, lists:concat([lists:concat([lists:concat([get({'SearchData', 'COLUMNVALUE'}), "["]), get({local, index})]), "]"]))),
-            Loop();
-        false -> ok end end)().
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-add(This, Column, Value) when (is_list(Column) orelse Column =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        (get({get({This, columnsAndSearchValues}), '$class'})):put(get({This, columnsAndSearchValues}), Column, Value).
 
-setOrder(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, order}, Value).
+  def jnew(p_request) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_request)
+    this
+  end
 
-setSortBy(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, sortBy}, Value).
+  def jinit(this, p_request) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :columnsAndSearchValues, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+        JR.call(this, :jm_setLength, [JR.call(p_request, :jm_getParameter, [SearchData.jstatic_LENGTH()])])
+        JR.call(this, :jm_setOrder, [JR.call(p_request, :jm_getParameter, [SearchData.jstatic_ORDER()])])
+        l_page = JR.call(p_request, :jm_getParameter, [SearchData.jstatic_PAGE()])
+        JR.call(this, :jm_setStartPage, [l_page])
+        JR.call(this, :jm_setEndPage, [l_page])
+        JR.call(this, :jm_setSortBy, [JR.call(p_request, :jm_getParameter, [SearchData.jstatic_SORTBY()])])
+        JR.lset(f, :index, 0)
+        JR.lset(f, :columnName, JR.call(p_request, :jm_getParameter, [JR.str(SearchData.jstatic_COLUMNNAME()) <> "[0]"]))
+        JR.lset(f, :columnValue, JR.call(p_request, :jm_getParameter, [JR.str(SearchData.jstatic_COLUMNVALUE()) <> "[0]"]))
+        JR.jwhile(fn -> (JR.lget(f, :columnName) != nil) end, fn ->
+            JR.call(this, :jm_add, [JR.lget(f, :columnName), JR.lget(f, :columnValue)])
+            JR.lpostinc(f, :index, 1, :int32)
+            JR.lset(f, :columnName, JR.call(p_request, :jm_getParameter, [JR.str(SearchData.jstatic_COLUMNNAME()) <> "[" <> JR.str(JR.lget(f, :index)) <> "]"]))
+            JR.lset(f, :columnValue, JR.call(p_request, :jm_getParameter, [JR.str(SearchData.jstatic_COLUMNVALUE()) <> "[" <> JR.str(JR.lget(f, :index)) <> "]"]))
+        end)
+    end)
+  end
 
-setLength(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, listLength}, Value).
 
-setStartPage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, startPage}, Value).
+  def jm_add(this, p_column, p_value) when (is_binary(p_column) or is_nil(p_column)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :columnsAndSearchValues), :jm_put, [p_column, p_value])
+    end)
+  end
 
-setEndPage(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, endPage}, Value).
 
-get(This) ->
-        get({This, columnsAndSearchValues}).
+  def jm_setOrder(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :order, p_value)
+    end)
+  end
 
-getOrder(This) ->
-        get({This, order}).
 
-getSortBy(This) ->
-        get({This, sortBy}).
+  def jm_setSortBy(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :sortBy, p_value)
+    end)
+  end
 
-getLength(This) ->
-        get({This, listLength}).
 
-getLengthInt(This) ->
-        try
-        case (get({This, listLength}) =/= undefined) of
-            true ->
-            throw({'$return', get({This, listLength})});
-            false ->
-            0
+  def jm_setLength(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :listLength, p_value)
+    end)
+  end
+
+
+  def jm_setStartPage(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :startPage, p_value)
+    end)
+  end
+
+
+  def jm_setEndPage(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :endPage, p_value)
+    end)
+  end
+
+
+  def jm_get(this) do
+    _ = this
+    JR.get(this, :columnsAndSearchValues)
+  end
+
+
+  def jm_getOrder(this) do
+    _ = this
+    JR.get(this, :order)
+  end
+
+
+  def jm_getSortBy(this) do
+    _ = this
+    JR.get(this, :sortBy)
+  end
+
+
+  def jm_getLength(this) do
+    _ = this
+    JR.get(this, :listLength)
+  end
+
+
+  def jm_getLengthInt(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :listLength) != nil) do
+            throw({:jreturn, JR.get(this, :listLength)})
+        else
+            throw({:jreturn, 0})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getStartPage(This) ->
-        get({This, startPage}).
 
-getEndPage(This) ->
-        get({This, endPage}).
+  def jm_getStartPage(this) do
+    _ = this
+    JR.get(this, :startPage)
+  end
 
-getStartPageInt(This) ->
-        try
-        case (get({This, startPage}) =/= undefined) of
-            true ->
-            throw({'$return', get({This, startPage})});
-            false ->
-            0
+
+  def jm_getEndPage(this) do
+    _ = this
+    JR.get(this, :endPage)
+  end
+
+
+  def jm_getStartPageInt(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :startPage) != nil) do
+            throw({:jreturn, JR.get(this, :startPage)})
+        else
+            throw({:jreturn, 0})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getEndPageInt(This) ->
-        try
-        case (get({This, endPage}) =/= undefined) of
-            true ->
-            throw({'$return', get({This, endPage})});
-            false ->
-            0
+
+  def jm_getEndPageInt(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :endPage) != nil) do
+            throw({:jreturn, JR.get(this, :endPage)})
+        else
+            throw({:jreturn, 0})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-getParamsNode(This, Document) ->
-        ParamsNode = 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'PARAMS'}), get({'SearchData', 'PARAMS'})),
-        (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getFieldsNode(This, Document)),
-        (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getOrderNode(This, Document)),
-        (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getSortByNode(This, Document)),
-        (get({ParamsNode, '$class'})):appendChild(ParamsNode, (get({This, '$class'})):getLengthNode(This, Document)),
-        ParamsNode.
 
-% throws Exception
-getFieldsNode(This, Document) ->
-        FieldsNode = 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FIELDS'}), (fun(Target_N68243) -> (get({Target_N68243, '$class'})):toString(Target_N68243) end)((get({get({This, columnsAndSearchValues}), '$class'})):size(get({This, columnsAndSearchValues})))),
-        Set = (get({get({This, columnsAndSearchValues}), '$class'})):keySet(get({This, columnsAndSearchValues})),
-        SearchValueArray = (get({Set, '$class'})):toArray(Set),
-        Size = array:size(SearchValueArray),
-        lists:foreach(fun(Index) ->
-            Key = array:get(Index, SearchValueArray),
-            SearchValue = (get({get({This, columnsAndSearchValues}), '$class'})):get(get({This, columnsAndSearchValues}), Key),
-            (get({FieldsNode, '$class'})):appendChild(FieldsNode, 'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FIELD'}), Key, 'ToDomHelper':convertNull(SearchValue)))
-        end, lists:seq(0, Size - 1)),
-        FieldsNode.
+  def jm_getParamsNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_paramsNode = ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_PARAMS(), SearchData.jstatic_PARAMS())
+        JR.call(l_paramsNode, :jm_appendChild, [__MODULE__.jm_getFieldsNode(this, p_document)])
+        JR.call(l_paramsNode, :jm_appendChild, [__MODULE__.jm_getOrderNode(this, p_document)])
+        JR.call(l_paramsNode, :jm_appendChild, [__MODULE__.jm_getSortByNode(this, p_document)])
+        JR.call(l_paramsNode, :jm_appendChild, [__MODULE__.jm_getLengthNode(this, p_document)])
+        throw({:jreturn, l_paramsNode})
+    end)
+  end
 
-% throws Exception
-getOrderNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'ORDER'}), 'ToDomHelper':convertNull((get({This, '$class'})):getOrder(This))).
 
-% throws Exception
-getSortByNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'SORTBY'}), 'ToDomHelper':convertNull((get({This, '$class'})):getSortBy(This))).
+  def jm_getFieldsNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_fieldsNode = ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_FIELDS(), JR.call(JR.call(JR.get(this, :columnsAndSearchValues), :jm_size, []), :jm_toString, []))
+        l_set = JR.call(JR.get(this, :columnsAndSearchValues), :jm_keySet, [])
+        l_searchValueArray = JR.call(l_set, :jm_toArray, [])
+        l_size = JR.alength(l_searchValueArray)
+        (jloop_n72220 = fn jloop_n72220, l_index ->
+          if (l_index < l_size) do
+            l_key = JR.aget(l_searchValueArray, l_index)
+            l_searchValue = JR.call(JR.get(this, :columnsAndSearchValues), :jm_get, [l_key])
+            JR.call(l_fieldsNode, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_FIELD(), l_key, ToDomHelper.jm_convertNull(l_searchValue))])
+            jloop_n72220.(jloop_n72220, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72220.(jloop_n72220, 0))
+        throw({:jreturn, l_fieldsNode})
+    end)
+  end
 
-% throws Exception
-getLengthNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'LENGTH'}), 'ToDomHelper':convertNull((get({This, '$class'})):getLength(This))).
+
+  def jm_getOrderNode(this, p_document) do
+    _ = this
+    ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_ORDER(), ToDomHelper.jm_convertNull(JR.call(this, :jm_getOrder, [])))
+  end
+
+
+  def jm_getSortByNode(this, p_document) do
+    _ = this
+    ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_SORTBY(), ToDomHelper.jm_convertNull(JR.call(this, :jm_getSortBy, [])))
+  end
+
+
+  def jm_getLengthNode(this, p_document) do
+    _ = this
+    ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_LENGTH(), ToDomHelper.jm_convertNull(JR.call(this, :jm_getLength, [])))
+  end
+end
+
 

@@ -1,55 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.layer.hud.basic
-% import javax.microedition.lcdui.Graphics
-% import javax.microedition.lcdui.Image
-% import org.allbinary.animation.AnimationInterface
-% import org.allbinary.game.health.HealthInterface
-% import org.allbinary.graphics.Anchor
-% import org.allbinary.image.ImageCacheFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.layer.hud.basic
 
--module('ImageHealthGraphic').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageHealthGraphic do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HealthGraphic', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HealthGraphic
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, image}, undefined),
-    ok.
+  def jparam_type(:jm_paint), do: Graphics
+  def jparam_type(_), do: nil
 
 
-new(AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AnimationInterface, HealthInterface, Location, Direction),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :image, nil)
+    nil
+  end
 
-'$init'(This, AnimationInterface, HealthInterface, Location, Direction) when is_integer(Location), is_integer(Direction) ->
-        'HealthGraphic':'$init'(This, AnimationInterface, HealthInterface, Location, Direction),
-        init_fields(This),
-        put({This, image}, array:new((get({get({This, healthInterface}), '$class'})):getMaxHealth(get({This, healthInterface})), {default, undefined})),
-        ImageCacheFactory = 'ImageCacheFactory':getInstance(),
-        lists:foreach(fun(NumOfHealth) ->
-            put({This, image}, array:set(NumOfHealth, (get({ImageCacheFactory, '$class'})):get(ImageCacheFactory, This, (NumOfHealth + (1 * 10)), 10), get({This, image})))
-        end, lists:seq(0, get({This, max}))),
-        lists:foreach(fun(NumOfHealth) ->
-            lists:foreach(fun(Index) ->
-                (get({get({This, animationInterface}), '$class'})):paint(get({This, animationInterface}), (fun(Target_N66140) -> (get({Target_N66140, '$class'})):getGraphics(Target_N66140) end)(array:get(NumOfHealth, get({This, image}))), (NumOfHealth * 10), 0)
-            end, lists:seq(0, NumOfHealth - 1))
-        end, lists:seq(0, get({This, max}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-paint(This, Graphics) ->
-        (get({Graphics, '$class'})):drawImage(Graphics, array:get(get({This, max}), get({This, image})), get({This, x}), get({This, y}), get({'Anchor', 'TOP_LEFT'})).
+
+  def jnew(p_animationInterface, p_healthInterface, p_location, p_direction) when is_integer(p_location) and is_integer(p_direction) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_animationInterface, p_healthInterface, p_location, p_direction)
+    this
+  end
+
+  def jinit(this, p_animationInterface, p_healthInterface, p_location, p_direction) when is_integer(p_location) and is_integer(p_direction) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HealthGraphic.jinit(this, p_animationInterface, p_healthInterface, p_location, p_direction)
+        ImageHealthGraphic.jinitfields(this)
+        JR.rput(this, :image, JR.anew(JR.call(JR.get(this, :healthInterface), :jm_getMaxHealth, []), nil))
+        l_imageCacheFactory = ImageCacheFactory.jm_getInstance()
+        (jloop_n68168 = fn jloop_n68168, l_numOfHealth ->
+          if (l_numOfHealth <= JR.get(this, :max)) do
+            JR.aset(JR.get(this, :image), l_numOfHealth, JR.call(l_imageCacheFactory, :jm_get, [this, JR.int32(l_numOfHealth + JR.int32(1 * 10)), 10]))
+            jloop_n68168.(jloop_n68168, JR.int32(l_numOfHealth + 1))
+          end
+        end
+        jloop_n68168.(jloop_n68168, 0))
+        (jloop_n68326 = fn jloop_n68326, l_numOfHealth ->
+          if (l_numOfHealth <= JR.get(this, :max)) do
+            (jloop_n68334 = fn jloop_n68334, l_index ->
+              if (l_index < l_numOfHealth) do
+                JR.call(JR.get(this, :animationInterface), :jm_paint, [JR.call(JR.aget(JR.get(this, :image), l_numOfHealth), :jm_getGraphics, []), JR.int32(l_numOfHealth * 10), 0])
+                jloop_n68334.(jloop_n68334, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n68334.(jloop_n68334, 0))
+            jloop_n68326.(jloop_n68326, JR.int32(l_numOfHealth + 1))
+          end
+        end
+        jloop_n68326.(jloop_n68326, 0))
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_graphics, :jm_drawImage, [JR.aget(JR.get(this, :image), JR.get(this, :max)), JR.get(this, :x), JR.get(this, :y), Anchor.jstatic_TOP_LEFT()])
+    end)
+  end
+end
+
 

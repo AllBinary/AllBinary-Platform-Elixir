@@ -16,6 +16,7 @@
 defmodule GameMidlet do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ProgressMidlet
   def jinterfaces(), do: [CommandListener]
   def jstatic_method?(_, _), do: false
@@ -63,30 +64,30 @@ defmodule GameMidlet do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
-        JR.put(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.put(this, :features, Features.jm_getInstance())
-        JR.put(this, :midletStrings, MidletStrings.jm_getInstance())
-        JR.put(this, :myCommandsFactory, MyCommandsFactory.jm_getInstance())
-        JR.put(this, :gameStrings, GameStrings.jm_getInstance())
-        JR.put(this, :gameAdStateFactory, GameAdStateFactory.jm_getInstance())
-        JR.put(this, :gameStateFactory, GameStateFactory.jm_getInstance())
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :DISPLAYABLE, " Displayable: ")
-        JR.put(this, :COMMAND_NAME, "command Name/Label: ")
-        JR.put(this, :NO_COMMAND, "No Command")
-        JR.put(this, :NO_DISPLAYABLE, "No Displayable")
-        JR.put(this, :COMMAND_ACTION, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["GameMidlet::"]), :jm_append, [JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION)]), :jm_toString, []))
-        JR.put(this, :PAUSE_APP_BACKGROUND, "pauseAppBackground")
-        JR.put(this, :UN_PAUSE_APP_BACKGROUND, "unPauseAppBackground")
-        JR.put(this, :aboutCommandProcessor, AboutCommandProcessor.jm_getInstance())
-        JR.put(this, :webCommandProcessor, WebCommandProcessor.jm_getInstance())
-        JR.put(this, :gameMidletStateFactory, GameMidletStateFactory.jm_getInstance())
-        JR.put(this, :gameStartTimeHelper, TimeDelayHelper.jnew(240))
-        JR.put(this, :fullScreenUtil, FullScreenUtil.jm_getInstance())
+        JR.rput(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
+        JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.rput(this, :features, Features.jm_getInstance())
+        JR.rput(this, :midletStrings, MidletStrings.jm_getInstance())
+        JR.rput(this, :myCommandsFactory, MyCommandsFactory.jm_getInstance())
+        JR.rput(this, :gameStrings, GameStrings.jm_getInstance())
+        JR.rput(this, :gameAdStateFactory, GameAdStateFactory.jm_getInstance())
+        JR.rput(this, :gameStateFactory, GameStateFactory.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :DISPLAYABLE, " Displayable: ")
+        JR.rput(this, :COMMAND_NAME, "command Name/Label: ")
+        JR.rput(this, :NO_COMMAND, "No Command")
+        JR.rput(this, :NO_DISPLAYABLE, "No Displayable")
+        JR.rput(this, :COMMAND_ACTION, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["GameMidlet::"]), :jm_append, [JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION)]), :jm_toString, []))
+        JR.rput(this, :PAUSE_APP_BACKGROUND, "pauseAppBackground")
+        JR.rput(this, :UN_PAUSE_APP_BACKGROUND, "unPauseAppBackground")
+        JR.rput(this, :aboutCommandProcessor, AboutCommandProcessor.jm_getInstance())
+        JR.rput(this, :webCommandProcessor, WebCommandProcessor.jm_getInstance())
+        JR.rput(this, :gameMidletStateFactory, GameMidletStateFactory.jm_getInstance())
+        JR.rput(this, :gameStartTimeHelper, TimeDelayHelper.jnew(240))
+        JR.rput(this, :fullScreenUtil, FullScreenUtil.jm_getInstance())
         
-        JR.put(this, :allbinaryGameCanvasRunnableInterface, NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE())
-        JR.put(this, :thread, NullThread.jstatic_NULL_THREAD())
+        JR.rput(this, :allbinaryGameCanvasRunnableInterface, NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE())
+        JR.rput(this, :thread, NullThread.jstatic_NULL_THREAD())
         
         
         
@@ -108,12 +109,12 @@ defmodule GameMidlet do
         ProgressMidlet.jinit(this, p_clientInformationFactory)
         GameMidlet.jinitfields(this)
         JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_initWithRange, [JR.int32(0x291), 6])
-        JR.put(this, :loadGameForm, CommandForm.jm_getNullCommandForm())
+        JR.rput(this, :loadGameForm, CommandForm.jm_getNullCommandForm())
         l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
         JR.call(l_progressCanvas, :jm_init, [this])
         JR.call(GameFeatureEventHandler.jm_getInstance(), :jm_addListenerInterface, [ChangedGameFeatureListener.jm_getInstance()])
         JR.call(GamePersistanceSingleton.jm_getInstance(), :jm_clear, [])
-        JR.put(this, :debugInterface, DebugFactory.jm_getInstance())
+        JR.rput(this, :debugInterface, DebugFactory.jm_getInstance())
         JR.call(this, :jm_init, [])
     end)
   end
@@ -260,9 +261,14 @@ defmodule GameMidlet do
             JR.scall(ProgressMidlet, :jm_destroyApp, [this, true])
             PreLogUtil.jm_put(JR.get(JR.get(this, :commonStrings), :END), this, l_METHOD_NAME)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, l_METHOD_NAME, JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, l_METHOD_NAME])
     end)
@@ -294,11 +300,16 @@ defmodule GameMidlet do
                 end
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "startApp", JR.lget(f, :e)])
             JR.call(this, :jm_destroyApp, [false])
             JR.call(this, :jm_notifyDestroyed, [])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -597,12 +608,17 @@ defmodule GameMidlet do
             end
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(p_command, :jm_getLabel, [])]), :jm_toString, []), this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION), JR.lget(f, :e)])
             if (p_command != JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND)) do
                 JR.call(this, :jm_exitProgress, [false])
             end
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -673,8 +689,8 @@ defmodule GameMidlet do
       _ = this
       _ = nil
         l_threadFactoryUtil = ThreadFactoryUtil.jm_getInstance()
-        JR.put(this, :thread, JR.call(l_threadFactoryUtil, :jm_getInstanceGameCanvasRunnable, [JR.get(this, :allbinaryGameCanvasRunnableInterface)]))
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Thread Priority: "]), :jm_appendint, [JR.int32(JR.call(JR.get(this, :thread), :jm_getPriority, []))]), :jm_toString, []), this, "startGameCanvasRunnableInterface"])
+        JR.rput(this, :thread, JR.call(l_threadFactoryUtil, :jm_getInstanceGameCanvasRunnable, [JR.get(this, :allbinaryGameCanvasRunnableInterface)]))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Thread Priority: "]), :jm_appendint, [JR.call(JR.get(this, :thread), :jm_getPriority, [])]), :jm_toString, []), this, "startGameCanvasRunnableInterface"])
         JR.call(JR.get(this, :allbinaryGameCanvasRunnableInterface), :jm_setThread, [JR.get(this, :thread)])
         JR.call(l_threadFactoryUtil, :jm_start, [JR.get(this, :thread)])
     end)
@@ -718,7 +734,7 @@ defmodule GameMidlet do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :allbinaryGameCanvasRunnableInterface, p_gameCanvasRunnableInterface)
+        JR.rput(this, :allbinaryGameCanvasRunnableInterface, p_gameCanvasRunnableInterface)
     end)
   end
 
@@ -779,7 +795,7 @@ defmodule GameMidlet do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :loadGameForm, p_loadGameForm)
+        JR.rput(this, :loadGameForm, p_loadGameForm)
     end)
   end
 

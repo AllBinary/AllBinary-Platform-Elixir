@@ -1,87 +1,103 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.category
-% import org.allbinary.business.category.CategoryComponent
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.business.category.CategoryFactoryInterface
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.crypt.file.CryptFileWriter
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.category
 
--module('CategoryPrivateTree').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CategoryPrivateTree do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, categoryFactoryInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_save), do: CategoryInterface
+  def jparam_type(:jm_delete), do: CategoryInterface
+  def jparam_type(_), do: nil
 
 
-new(CategoryFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryFactoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :categoryFactoryInterface, nil)
+    nil
+  end
 
-'$init'(This, CategoryFactoryInterface) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)");
-            false -> ok
-        end,
-        put({This, categoryFactoryInterface}, CategoryFactoryInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-save(This, CategoryInterface) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Saving Category File: ", (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)]), This, "save()");
-            false -> ok
-        end,
-        Document = (fun(Target_N66542) -> (get({Target_N66542, '$class'})):toXmlDoc(Target_N66542) end)('CategoryComponent':new(CategoryInterface)),
-        CryptFileWriter = 'CryptFileWriter':new(get({'CategoryData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'CategoryData':getInstance(), 'ENCRYPTED_EXTENSION'})),
-        (get({CryptFileWriter, '$class'})):write(CryptFileWriter, (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface), Document),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "end", This, "save()");
-            false -> ok
-        end.
 
-% throws Exception
-delete(This, CategoryInterface) ->
-        case (get({CategoryInterface, '$class'})):isLeaf(CategoryInterface) of
-            true ->
-            CategoryFile = 'AbFile':createAbFileFromAbPath((get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)),
-            case (get({CategoryFile, '$class'})):delete(CategoryFile) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Removed: ", (get({CategoryInterface, '$class'})):getFilePath(CategoryInterface)]), This, "delete(CategoryInterface)");
-                    false -> ok
-                end;
-                false -> ok
-            end;
-            false ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Not a leaf unable to remove", This, "delete(CategoryInterface)");
-                false -> ok
+  def jnew(p_categoryFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryFactoryInterface)
+    this
+  end
+
+  def jinit(this, p_categoryFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, "CategoryPrivateTree(CategoryFactoryInterface categoryFactoryInterface)"])
+        end
+        JR.rput(this, :categoryFactoryInterface, p_categoryFactoryInterface)
+    end)
+  end
+
+
+  def jm_save(this, p_categoryInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Saving Category File: " <> JR.str(JR.call(p_categoryInterface, :jm_getFilePath, [])), this, "save()"])
+        end
+        l_document = JR.call(CategoryComponent.jnew(p_categoryInterface), :jm_toXmlDoc, [])
+        l_cryptFileWriter = CryptFileWriter.jnew(JR.get(CategoryData.jm_getInstance(), :UNCRYPTED_EXTENSION), JR.get(CategoryData.jm_getInstance(), :ENCRYPTED_EXTENSION))
+        JR.call(l_cryptFileWriter, :jm_write, [JR.call(p_categoryInterface, :jm_getFilePath, []), l_document])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["end", this, "save()"])
+        end
+    end)
+  end
+
+
+  def jm_delete(this, p_categoryInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(p_categoryInterface, :jm_isLeaf, []) do
+            l_categoryFile = AbFile.jm_createAbFileFromAbPath(JR.call(p_categoryInterface, :jm_getFilePath, []))
+            if JR.call(l_categoryFile, :jm_delete, []) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Removed: " <> JR.str(JR.call(p_categoryInterface, :jm_getFilePath, [])), this, "delete(CategoryInterface)"])
+                end
             end
-        end.
+        else
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Not a leaf unable to remove", this, "delete(CategoryInterface)"])
+            end
+        end
+    end)
+  end
+end
+
 

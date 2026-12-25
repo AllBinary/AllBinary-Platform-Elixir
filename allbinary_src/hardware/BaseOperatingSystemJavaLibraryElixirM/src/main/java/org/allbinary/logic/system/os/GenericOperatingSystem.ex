@@ -16,6 +16,7 @@
 defmodule GenericOperatingSystem do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [OperatingSystemInterface]
   def jstatic_method?(_, _), do: false
@@ -40,7 +41,7 @@ defmodule GenericOperatingSystem do
         
         
         
-        JR.put(this, :characterSet, CharacterSet.jnew())
+        JR.rput(this, :characterSet, CharacterSet.jnew())
         JR.put(this, :scalable, false)
     nil
   end
@@ -62,19 +63,19 @@ defmodule GenericOperatingSystem do
         l_stringValidationUtil = StringValidationUtil.jm_getInstance()
         l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
         if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.call(l_systemProperties, :jm_getName, [])]) do
-            JR.put(this, :osName, l_EMPTY_STRING)
+            JR.rput(this, :osName, l_EMPTY_STRING)
         else
-            JR.put(this, :osName, JR.call(l_systemProperties, :jm_getName, []))
+            JR.rput(this, :osName, JR.call(l_systemProperties, :jm_getName, []))
         end
         if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.call(l_systemProperties, :jm_getArch, [])]) do
-            JR.put(this, :osArch, l_EMPTY_STRING)
+            JR.rput(this, :osArch, l_EMPTY_STRING)
         else
-            JR.put(this, :osArch, JR.call(l_systemProperties, :jm_getArch, []))
+            JR.rput(this, :osArch, JR.call(l_systemProperties, :jm_getArch, []))
         end
         if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.call(l_systemProperties, :jm_getVersion, [])]) do
-            JR.put(this, :osVersion, l_EMPTY_STRING)
+            JR.rput(this, :osVersion, l_EMPTY_STRING)
         else
-            JR.put(this, :osVersion, JR.call(l_systemProperties, :jm_getVersion, []))
+            JR.rput(this, :osVersion, JR.call(l_systemProperties, :jm_getVersion, []))
         end
     end)
   end

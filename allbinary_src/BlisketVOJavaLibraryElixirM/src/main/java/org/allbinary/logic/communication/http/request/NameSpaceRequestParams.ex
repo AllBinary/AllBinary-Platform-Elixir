@@ -1,387 +1,415 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.request
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.data.tree.dom.DomData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonSeps
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
--module('NameSpaceRequestParams').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#containing string values and other hashmaps of the like
+defmodule NameSpaceRequestParams do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('RequestParams', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: RequestParams
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'RequestParams':'$init'(This),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Constructing empty", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-new(HttpServletRequest) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HttpServletRequest),
-    This.
 
-'$init'(This, HttpServletRequest) ->
-        'RequestParams':'$init'(This, HttpServletRequest),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Constructing from HttpServletRequest", This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RequestParams.jinit(this)
+        NameSpaceRequestParams.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Constructing empty", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+    end)
+  end
 
 
-% throws Exception
-createPackageNode(This, Document, PackageName, PackagePropertiesHashMap) when (is_list(PackageName) orelse PackageName =:= undefined) ->
-        Node = (get({Document, '$class'})):createElement(Document, PackageName),
-        PropertyKeySet = (get({PackagePropertiesHashMap, '$class'})):keySet(PackagePropertiesHashMap),
-        PropertyKeySetArray = (get({PropertyKeySet, '$class'})):toArray(PropertyKeySet),
-        Size = array:size(PropertyKeySetArray),
-        lists:foreach(fun(Index) ->
-            PropertyName = array:get(Index, PropertyKeySetArray),
-            PropertyValue = (get({PackagePropertiesHashMap, '$class'})):get(PackagePropertiesHashMap, PropertyName),
-            PropertyNode = 'ModDomHelper':createTextNode(Document, PropertyName, PropertyValue),
-            (get({Node, '$class'})):appendChild(Node, PropertyNode)
-        end, lists:seq(0, Size - 1)),
-        Node.
+  def jnew(p_httpServletRequest) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_httpServletRequest)
+    this
+  end
 
-% throws Exception
-createPackageMultiNode(This, Document, NameSpaceRequestParam, PackageName, PackagePropertiesHashMap) when (is_list(PackageName) orelse PackageName =:= undefined) ->
-        BeginIndex = allbinary_java:index_of(PackageName, $[),
-        IndexValue = string:slice(PackageName, (BeginIndex + 1), ((string:length(PackageName) - 1)) - ((BeginIndex + 1))),
-        MultiElementPackage = string:slice(PackageName, 0, (BeginIndex) - (0)),
-        put({local, selectedValue}, (get({NameSpaceRequestParam, '$class'})):getValue(NameSpaceRequestParam)),
-        PropertyValue = (get({PackagePropertiesHashMap, '$class'})):get(PackagePropertiesHashMap, get({'DomData', 'VALUE'})),
-        case ((get({PropertyValue, '$class'})):compareTo(PropertyValue, get({'NameSpaceRequestParamData', 'VALUE'})) =/= 0) of
-            true ->
-            put({local, selectedValue}, PropertyValue);
-            false -> ok
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["\nAppending Multinode Element: ", MultiElementPackage]), "["]), IndexValue]), "] "]), get({local, selectedValue})]), This, "createPackageMultiNode");
-            false -> ok
-        end,
-        NextNode = 'ModDomHelper':createNameValueNodes(Document, MultiElementPackage, get({local, selectedValue})),
-        IndexNode = 'ModDomHelper':createTextNode(Document, get({'DomData', 'INDEX'}), IndexValue),
-        (get({NextNode, '$class'})):appendChild(NextNode, IndexNode),
-        NextNode.
+  def jinit(this, p_httpServletRequest) do
+    cond do
+      JR.instance_of(p_httpServletRequest, HttpServletRequest) -> jctor_N72515(this, p_httpServletRequest)
+      true -> jctor_N72687(this, p_httpServletRequest)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N72515, [HttpServletRequest]}, {:jctor_N72687, [PageContext]}]
 
-% throws Exception
-getRootNode(This, RootElementPackage, PackagePropertiesHashMap, Document) when (is_list(RootElementPackage) orelse RootElementPackage =:= undefined) ->
-        try
-        RootNode = 'DomSearchHelper':getNodeNoThrow(RootElementPackage, (get({Document, '$class'})):getChildNodes(Document)),
-        case (RootNode =:= undefined) of
-            true ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat(["\nAppending Document Root: ", "\nElementName: "]), RootElementPackage]), "\nProperties: "]), (get({PackagePropertiesHashMap, '$class'})):toString(PackagePropertiesHashMap)]), This, "getRootNode");
-                false -> ok
-            end,
-            Node = (get({This, '$class'})):createPackageNode(This, Document, RootElementPackage, PackagePropertiesHashMap),
-            (get({Document, '$class'})):appendChild(Document, Node),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["\nAppended Document Created: ", 'XmlDocumentHelper':toString(Document)]), This, "getRootNode");
-                false -> ok
-            end,
-            throw({'$return', Node});
-            false ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "\nUsing Existing Root Node", This, "getRootNode");
-                false -> ok
-            end,
-            throw({'$return', RootNode})
+
+  def jctor_N72515(this, p_httpServletRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RequestParams.jinit(this, p_httpServletRequest)
+        NameSpaceRequestParams.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Constructing from HttpServletRequest", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-addNewProperties(This, Document, Node, NextPackagePropertiesHashMap) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69870) -> (get({Target_N69870, '$class'})):toString(Target_N69870) end)((fun(Target_N69877) -> (get({Target_N69877, '$class'})):append(Target_N69877, (get({Node, '$class'})):getNodeName(Node)) end)((fun(Target_N69884) -> (get({Target_N69884, '$class'})):append(Target_N69884, "\nto node: ") end)((fun(Target_N69891) -> (get({Target_N69891, '$class'})):append(Target_N69891, (get({NextPackagePropertiesHashMap, '$class'})):toString(NextPackagePropertiesHashMap)) end)((fun(Target_N69898) -> (get({Target_N69898, '$class'})):append(Target_N69898, "\nAdding Any New Properties: ") end)('StringMaker':new()))))), This, "addNewProperties");
-            false -> ok
-        end,
-        PropertyNameSet = (get({NextPackagePropertiesHashMap, '$class'})):keySet(NextPackagePropertiesHashMap),
-        PropertyNameSetArray = (get({PropertyNameSet, '$class'})):toArray(PropertyNameSet),
-        Size = array:size(PropertyNameSetArray),
-        lists:foreach(fun(Index) ->
-            NextPropertyName = array:get(Index, PropertyNameSetArray),
-            PropertyValue = (fun(Target_N70216) -> (get({Target_N70216, '$class'})):getNonNull(Target_N70216, (get({NextPackagePropertiesHashMap, '$class'})):get(NextPackagePropertiesHashMap, NextPropertyName)) end)('StringUtil':getInstance()),
-            ValueNode = 'DomSearchHelper':getNodeNoThrow(NextPropertyName, (get({Node, '$class'})):getChildNodes(Node)),
-            case (ValueNode =/= undefined) of
-                true ->
-                ExistingElementNodeTextNodeValue = 'DomNodeHelper':getTextNodeValue(ValueNode),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["\nIf property: \"", NextPropertyName]), " is the same as:\n"]), "Node: "]), (get({Node, '$class'})):getNodeName(Node)]), " then: "]), PropertyValue]), "=="]), ExistingElementNodeTextNodeValue]), This, "addNewProperties");
-                    false -> ok
-                end,
-                case ((get({PropertyValue, '$class'})):compareTo(PropertyValue, ExistingElementNodeTextNodeValue) =/= 0) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "At least one Property from NameSpaceRequest Package was different from Node", This, "addNewProperties");
-                        false -> ok
-                    end,
-                    erlang:error({'Exception', "Property Modifications Should Not Occur"});
-                    false -> ok
-                end;
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Adding a new Property: ", NextPropertyName]), "="]), PropertyValue]), This, "addNewProperties");
-                    false -> ok
-                end,
-                NewPropertyNode = 'ModDomHelper':createTextNode(Document, NextPropertyName, PropertyValue),
-                (get({Node, '$class'})):appendChild(Node, NewPropertyNode)
+  def jctor_N72687(this, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        RequestParams.jinit(this, p_pageContext)
+        NameSpaceRequestParams.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Constructing from PageContext", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
+
+
+
+  def jm_createPackageNode(this, p_document, p_packageName, p_packagePropertiesHashMap) when (is_binary(p_packageName) or is_nil(p_packageName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [p_packageName])
+        l_propertyKeySet = JR.call(p_packagePropertiesHashMap, :jm_keySet, [])
+        l_propertyKeySetArray = JR.call(l_propertyKeySet, :jm_toArray, [])
+        l_size = JR.alength(l_propertyKeySetArray)
+        (jloop_n73083 = fn jloop_n73083, l_index ->
+          if (l_index < l_size) do
+            l_propertyName = JR.aget(l_propertyKeySetArray, l_index)
+            l_propertyValue = JR.call(p_packagePropertiesHashMap, :jm_get, [l_propertyName])
+            l_propertyNode = ModDomHelper.jm_createTextNode(p_document, l_propertyName, l_propertyValue)
+            JR.call(l_node, :jm_appendChild, [l_propertyNode])
+            jloop_n73083.(jloop_n73083, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73083.(jloop_n73083, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+
+  def jm_createPackageNode(this, a1, a2, a3), do: JR.scall(RequestParams, :jm_createPackageNode, [this, a1, a2, a3])
+
+
+  def jm_createPackageMultiNode(this, p_document, p_nameSpaceRequestParam, p_packageName, p_packagePropertiesHashMap) when (is_binary(p_packageName) or is_nil(p_packageName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_beginIndex = JR.index_of(p_packageName, ?[)
+        l_indexValue = JR.substring(p_packageName, JR.int32(l_beginIndex + 1), JR.int32(JR.string_length(p_packageName) - 1))
+        l_multiElementPackage = JR.substring(p_packageName, 0, l_beginIndex)
+        JR.lset(f, :selectedValue, JR.call(p_nameSpaceRequestParam, :jm_getValue, []))
+        l_propertyValue = JR.call(p_packagePropertiesHashMap, :jm_get, [DomData.jstatic_VALUE()])
+        if (JR.call(l_propertyValue, :jm_compareTo, [NameSpaceRequestParamData.jstatic_VALUE()]) != 0) do
+            JR.lset(f, :selectedValue, l_propertyValue)
+        end
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["\nAppending Multinode Element: " <> JR.str(l_multiElementPackage) <> "[" <> JR.str(l_indexValue) <> "] " <> JR.str(JR.lget(f, :selectedValue)), this, "createPackageMultiNode"])
+        end
+        l_nextNode = ModDomHelper.jm_createNameValueNodes(p_document, l_multiElementPackage, JR.lget(f, :selectedValue))
+        l_indexNode = ModDomHelper.jm_createTextNode(p_document, DomData.jstatic_INDEX(), l_indexValue)
+        JR.call(l_nextNode, :jm_appendChild, [l_indexNode])
+        throw({:jreturn, l_nextNode})
+    end)
+  end
+
+  def jm_createPackageMultiNode(this, a1, a2, a3, a4), do: JR.scall(RequestParams, :jm_createPackageMultiNode, [this, a1, a2, a3, a4])
+
+
+  def jm_getRootNode(this, p_rootElementPackage, p_packagePropertiesHashMap, p_document) when (is_binary(p_rootElementPackage) or is_nil(p_rootElementPackage)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_rootNode = DomSearchHelper.jm_getNodeNoThrow(p_rootElementPackage, JR.call(p_document, :jm_getChildNodes, []))
+        if (l_rootNode == nil) do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["\nAppending Document Root: " <> "\nElementName: " <> JR.str(p_rootElementPackage) <> "\nProperties: " <> JR.str(JR.call(p_packagePropertiesHashMap, :jm_toString, [])), this, "getRootNode"])
             end
-        end, lists:seq(0, Size - 1)),
-        Node.
-
-% throws Exception
-isElementValueTextNodeEqual(This, NextPackagePropertiesHashMap, Node) ->
-        try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["\nComparing the value property in: ", (get({NextPackagePropertiesHashMap, '$class'})):toString(NextPackagePropertiesHashMap)]), "\nto node child leaves of node: "]), (get({Node, '$class'})):getNodeName(Node)]), This, "isElementValueTextNodeEqual");
-            false -> ok
-        end,
-        PropertyValue = (get({NextPackagePropertiesHashMap, '$class'})):get(NextPackagePropertiesHashMap, get({'DomData', 'VALUE'})),
-        ValueNode = 'DomSearchHelper':getNodeNoThrow(get({'DomData', 'VALUE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (ValueNode =/= undefined) of
-            true ->
-            ExistingElementNodeTextNodeValue = 'DomNodeHelper':getTextNodeValue(ValueNode),
-            case ((get({PropertyValue, '$class'})):compareTo(PropertyValue, ExistingElementNodeTextNodeValue) =:= 0) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Value Node is the same", This, "isElementValueTextNodeEqual");
-                    false -> ok
-                end,
-                throw({'$return', true});
-                false -> ok
-            end;
-            false ->
-            throw({'$return', true})
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
-
-% throws Exception
-isElementValueTextNodeUnique(This, NextPackagePropertiesHashMap, ElementNodeVector) ->
-        try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["\nComparing Properties of: ", (get({ElementNodeVector, '$class'})):size(ElementNodeVector)]), " Nodes"]), This, "isElementValueTextNodeUnique");
-            false -> ok
-        end,
-        Size = (get({ElementNodeVector, '$class'})):size(ElementNodeVector),
-        lists:foreach(fun(Index) ->
-            ExistingElementNode = (get({ElementNodeVector, '$class'})):get(ElementNodeVector, Index),
-            case (get({This, '$class'})):isElementValueTextNodeEqual(This, NextPackagePropertiesHashMap, ExistingElementNode) of
-                true ->
-                throw({'$return', Index});
-                false -> ok
+            l_node = __MODULE__.jm_createPackageNode(this, p_document, p_rootElementPackage, p_packagePropertiesHashMap)
+            JR.call(p_document, :jm_appendChild, [l_node])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["\nAppended Document Created: " <> JR.str(XmlDocumentHelper.jm_toString(p_document)), this, "getRootNode"])
             end
-        end, lists:seq(0, Size - 1)),
-        (-1)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            throw({:jreturn, l_node})
+        else
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["\nUsing Existing Root Node", this, "getRootNode"])
+            end
+            throw({:jreturn, l_rootNode})
+        end
+    end)
+  end
 
-% throws Exception
-addChildren(This, Document, RootNode, NameSpaceRequestParam) ->
-        put({local, node}, RootNode),
-        PackageVector = (get({NameSpaceRequestParam, '$class'})):getPackages(NameSpaceRequestParam),
-        Size = (get({PackageVector, '$class'})):size(PackageVector),
-        lists:foreach(fun(Index) ->
-            NextPackageName = (get({PackageVector, '$class'})):get(PackageVector, Index),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N73424) -> (get({Target_N73424, '$class'})):toString(Target_N73424) end)((fun(Target_N73431) -> (get({Target_N73431, '$class'})):append(Target_N73431, NextPackageName) end)((fun(Target_N73438) -> (get({Target_N73438, '$class'})):append(Target_N73438, "\nwith new PackageName: ") end)((fun(Target_N73445) -> (get({Target_N73445, '$class'})):append(Target_N73445, (get({get({local, node}), '$class'})):getNodeName(get({local, node}))) end)((fun(Target_N73452) -> (get({Target_N73452, '$class'})):append(Target_N73452, "\nTrying to Add Child to Node: ") end)('StringMaker':new()))))), This, "addChildren");
-                false -> ok
-            end,
-            NextPackagePropertiesHashMap = (get({NameSpaceRequestParam, '$class'})):getPackageProperties(NameSpaceRequestParam, Index),
-            ElementNodeVector = 'DomSearchHelper':getAllNodesNoThrow(NextPackageName, (get({get({local, node}), '$class'})):getChildNodes(get({local, node}))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["\nDocument Contains ", (get({ElementNodeVector, '$class'})):size(ElementNodeVector)]), " Node(s) With Same Name"]), This, "addChildren");
-                false -> ok
-            end,
-            IsElementValueTextNodeUniqueIndex = (get({This, '$class'})):isElementValueTextNodeUnique(This, NextPackagePropertiesHashMap, ElementNodeVector),
-            case (((((get({ElementNodeVector, '$class'})):size(ElementNodeVector) =:= 0) orelse (IsElementValueTextNodeUniqueIndex =:= (-1)))) andalso (not lists:suffix(get({'CommonSeps':getInstance(), 'BRACKET_CLOSE'}), NextPackageName))) of
-                true ->
-                put({local, nextNode}, (get({This, '$class'})):createPackageNode(This, Document, NextPackageName, NextPackagePropertiesHashMap)),
-                (get({get({local, node}), '$class'})):appendChild(get({local, node}), get({local, nextNode})),
-                put({local, node}, get({local, nextNode})),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["\nAppended Package: ", (get({get({local, node}), '$class'})):getNodeName(get({local, node}))]), This, "addChildren"),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["\nAppended Document Created: ", 'XmlDocumentHelper':toString(Document)]), This, "addChildren");
-                    false -> ok
-                end;
-                false ->
-                case lists:suffix(get({'CommonSeps':getInstance(), 'BRACKET_CLOSE'}), NextPackageName) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Package is MultiNode: just append", This, "addChildren");
-                    false -> ok
-                end,
-                put({local, nextNode}, (get({This, '$class'})):createPackageMultiNode(This, Document, NameSpaceRequestParam, NextPackageName, NextPackagePropertiesHashMap)),
-                (get({get({local, node}), '$class'})):appendChild(get({local, node}), get({local, nextNode})),
-                put({local, node}, get({local, nextNode})),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["\nAppended Multinode Element: ", 'XmlDocumentHelper':toString(Document)]), This, "addChildren");
-                    false -> ok
-                end;
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Value Node already exists: Now compare (properties to leaf nodes)", This, "addChildren");
-                    false -> ok
-                end,
-                NodeNameDuplicateNode = (get({ElementNodeVector, '$class'})):get(ElementNodeVector, IsElementValueTextNodeUniqueIndex),
-                put({local, node}, (get({This, '$class'})):addNewProperties(This, Document, NodeNameDuplicateNode, NextPackagePropertiesHashMap)),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "\nDuplicate Node Found: Moving to next child ^", This, "addChildre");
-                    false -> ok
+  def jm_getRootNode(this, a1, a2, a3), do: JR.scall(RequestParams, :jm_getRootNode, [this, a1, a2, a3])
+
+
+  def jm_addNewProperties(this, p_document, p_node, p_nextPackagePropertiesHashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["\nAdding Any New Properties: "]), :jm_append, [JR.call(p_nextPackagePropertiesHashMap, :jm_toString, [])]), :jm_append, ["\nto node: "]), :jm_append, [JR.call(p_node, :jm_getNodeName, [])]), :jm_toString, []), this, "addNewProperties"])
+        end
+        l_propertyNameSet = JR.call(p_nextPackagePropertiesHashMap, :jm_keySet, [])
+        l_propertyNameSetArray = JR.call(l_propertyNameSet, :jm_toArray, [])
+        l_size = JR.alength(l_propertyNameSetArray)
+        (jloop_n75404 = fn jloop_n75404, l_index ->
+          if (l_index < l_size) do
+            l_nextPropertyName = JR.aget(l_propertyNameSetArray, l_index)
+            l_propertyValue = JR.call(StringUtil.jm_getInstance(), :jm_getNonNull, [JR.call(p_nextPackagePropertiesHashMap, :jm_get, [l_nextPropertyName])])
+            l_valueNode = DomSearchHelper.jm_getNodeNoThrow(l_nextPropertyName, JR.call(p_node, :jm_getChildNodes, []))
+            if (l_valueNode != nil) do
+                l_existingElementNodeTextNodeValue = DomNodeHelper.jm_getTextNodeValue(l_valueNode)
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["\nIf property: \"" <> JR.str(l_nextPropertyName) <> " is the same as:\n" <> "Node: " <> JR.str(JR.call(p_node, :jm_getNodeName, [])) <> " then: " <> JR.str(l_propertyValue) <> "==" <> JR.str(l_existingElementNodeTextNodeValue), this, "addNewProperties"])
+                end
+                if (JR.call(l_propertyValue, :jm_compareTo, [l_existingElementNodeTextNodeValue]) != 0) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["At least one Property from NameSpaceRequest Package was different from Node", this, "addNewProperties"])
+                    end
+                    throw({:jexception, JR.exception("Exception", "Property Modifications Should Not Occur")})
+                end
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Adding a new Property: " <> JR.str(l_nextPropertyName) <> "=" <> JR.str(l_propertyValue), this, "addNewProperties"])
+                end
+                l_newPropertyNode = ModDomHelper.jm_createTextNode(p_document, l_nextPropertyName, l_propertyValue)
+                JR.call(p_node, :jm_appendChild, [l_newPropertyNode])
+            end
+            jloop_n75404.(jloop_n75404, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n75404.(jloop_n75404, 0))
+        throw({:jreturn, p_node})
+    end)
+  end
+
+
+  def jm_isElementValueTextNodeEqual(this, p_nextPackagePropertiesHashMap, p_node) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["\nComparing the value property in: " <> JR.str(JR.call(p_nextPackagePropertiesHashMap, :jm_toString, [])) <> "\nto node child leaves of node: " <> JR.str(JR.call(p_node, :jm_getNodeName, [])), this, "isElementValueTextNodeEqual"])
+        end
+        l_propertyValue = JR.call(p_nextPackagePropertiesHashMap, :jm_get, [DomData.jstatic_VALUE()])
+        l_valueNode = DomSearchHelper.jm_getNodeNoThrow(DomData.jstatic_VALUE(), JR.call(p_node, :jm_getChildNodes, []))
+        if (l_valueNode != nil) do
+            l_existingElementNodeTextNodeValue = DomNodeHelper.jm_getTextNodeValue(l_valueNode)
+            if (JR.call(l_propertyValue, :jm_compareTo, [l_existingElementNodeTextNodeValue]) == 0) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Value Node is the same", this, "isElementValueTextNodeEqual"])
+                end
+                throw({:jreturn, true})
+            end
+        else
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_isElementValueTextNodeUnique(this, p_nextPackagePropertiesHashMap, p_elementNodeVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["\nComparing Properties of: " <> JR.str(JR.call(p_elementNodeVector, :jm_size, [])) <> " Nodes", this, "isElementValueTextNodeUnique"])
+        end
+        l_size = JR.call(p_elementNodeVector, :jm_size, [])
+        (jloop_n77331 = fn jloop_n77331, l_index ->
+          if (l_index < l_size) do
+            l_existingElementNode = JR.call(p_elementNodeVector, :jm_get, [l_index])
+            if __MODULE__.jm_isElementValueTextNodeEqual(this, p_nextPackagePropertiesHashMap, l_existingElementNode) do
+                throw({:jreturn, l_index})
+            end
+            jloop_n77331.(jloop_n77331, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n77331.(jloop_n77331, 0))
+        throw({:jreturn, -1})
+    end)
+  end
+
+
+  def jm_addChildren(this, p_document, p_rootNode, p_nameSpaceRequestParam) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :node, p_rootNode)
+        l_packageVector = JR.call(p_nameSpaceRequestParam, :jm_getPackages, [])
+        l_size = JR.call(l_packageVector, :jm_size, [])
+        (jloop_n77750 = fn jloop_n77750, l_index ->
+          if (l_index < l_size) do
+            l_nextPackageName = JR.call(l_packageVector, :jm_get, [l_index])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["\nTrying to Add Child to Node: "]), :jm_append, [JR.call(JR.lget(f, :node), :jm_getNodeName, [])]), :jm_append, ["\nwith new PackageName: "]), :jm_append, [l_nextPackageName]), :jm_toString, []), this, "addChildren"])
+            end
+            l_nextPackagePropertiesHashMap = JR.call(p_nameSpaceRequestParam, :jm_getPackageProperties, [l_index])
+            l_elementNodeVector = DomSearchHelper.jm_getAllNodesNoThrow(l_nextPackageName, JR.call(JR.lget(f, :node), :jm_getChildNodes, []))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["\nDocument Contains " <> JR.str(JR.call(l_elementNodeVector, :jm_size, [])) <> " Node(s) With Same Name", this, "addChildren"])
+            end
+            l_isElementValueTextNodeUniqueIndex = __MODULE__.jm_isElementValueTextNodeUnique(this, l_nextPackagePropertiesHashMap, l_elementNodeVector)
+            if ((((JR.call(l_elementNodeVector, :jm_size, []) == 0) || (l_isElementValueTextNodeUniqueIndex == -1))) && !String.ends_with?(l_nextPackageName, JR.get(CommonSeps.jm_getInstance(), :BRACKET_CLOSE))) do
+                JR.lset(f, :nextNode, __MODULE__.jm_createPackageNode(this, p_document, l_nextPackageName, l_nextPackagePropertiesHashMap))
+                JR.call(JR.lget(f, :node), :jm_appendChild, [JR.lget(f, :nextNode)])
+                JR.lset(f, :node, JR.lget(f, :nextNode))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["\nAppended Package: " <> JR.str(JR.call(JR.lget(f, :node), :jm_getNodeName, [])), this, "addChildren"])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["\nAppended Document Created: " <> JR.str(XmlDocumentHelper.jm_toString(p_document)), this, "addChildren"])
+                end
+            else
+                if String.ends_with?(l_nextPackageName, JR.get(CommonSeps.jm_getInstance(), :BRACKET_CLOSE)) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Package is MultiNode: just append", this, "addChildren"])
+                end
+                JR.lset(f, :nextNode, __MODULE__.jm_createPackageMultiNode(this, p_document, p_nameSpaceRequestParam, l_nextPackageName, l_nextPackagePropertiesHashMap))
+                JR.call(JR.lget(f, :node), :jm_appendChild, [JR.lget(f, :nextNode)])
+                JR.lset(f, :node, JR.lget(f, :nextNode))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["\nAppended Multinode Element: " <> JR.str(XmlDocumentHelper.jm_toString(p_document)), this, "addChildren"])
+                end
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Value Node already exists: Now compare (properties to leaf nodes)", this, "addChildren"])
+                end
+                l_nodeNameDuplicateNode = JR.call(l_elementNodeVector, :jm_get, [l_isElementValueTextNodeUniqueIndex])
+                JR.lset(f, :node, __MODULE__.jm_addNewProperties(this, p_document, l_nodeNameDuplicateNode, l_nextPackagePropertiesHashMap))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["\nDuplicate Node Found: Moving to next child ^", this, "addChildre"])
                 end
             end
             end
-        end, lists:seq(1, Size - 1)),
-        Document.
+            jloop_n77750.(jloop_n77750, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n77750.(jloop_n77750, 1))
+        throw({:jreturn, p_document})
+    end)
+  end
 
-% throws Exception
-addNameSpace(This, Key, Value, Document) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        try
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N76067) -> (get({Target_N76067, '$class'})):toString(Target_N76067) end)((fun(Target_N76074) -> (get({Target_N76074, '$class'})):append(Target_N76074, Value) end)((fun(Target_N76081) -> (get({Target_N76081, '$class'})):append(Target_N76081, " Value: ") end)((fun(Target_N76088) -> (get({Target_N76088, '$class'})):append(Target_N76088, Key) end)((fun(Target_N76095) -> (get({Target_N76095, '$class'})):append(Target_N76095, "NameSpace key: ") end)('StringMaker':new()))))), This, "addNameSpace");
-            false -> ok
-        end,
-        NameSpaceRequestParam = 'NameSpaceRequestParam':new(Key, Value),
-        PackageVector = (get({NameSpaceRequestParam, '$class'})):getPackages(NameSpaceRequestParam),
-        Size = (get({PackageVector, '$class'})):size(PackageVector),
-        lists:foreach(fun(Index) ->
-            PackageName = (get({PackageVector, '$class'})):get(PackageVector, Index),
-            PackagePropertiesHashMap = (get({NameSpaceRequestParam, '$class'})):getPackageProperties(NameSpaceRequestParam, (get({PackageVector, '$class'})):indexOf(PackageVector, PackageName)),
-            RootNode = (get({This, '$class'})):getRootNode(This, PackageName, PackagePropertiesHashMap, Document),
-            case (Index < (Size - 1)) of
-                true ->
-                throw({'$return', (get({This, '$class'})):addChildren(This, Document, RootNode, NameSpaceRequestParam)});
-                false -> ok
-            end
-        end, lists:seq(0, Size - 1)),
-        Document
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-toHashMap(This) ->
-        put({local, document}, 'DomDocumentHelper':create()),
-        HashMap = (fun(Target_N76878) -> (get({Target_N76878, '$class'})):createHashMap(Target_N76878) end)('StdUtil':getInstance()),
-        Keys = (fun(Target_N76936) -> (get({Target_N76936, '$class'})):keySet(Target_N76936) end)((get({This, '$class'})):getMap(This)),
-        KeyArray = (get({Keys, '$class'})):toArray(Keys),
-        KeySize = array:size(KeyArray),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["NameSpace Request Size: ", (get({Keys, '$class'})):size(Keys)]), This, "toHashMap");
-            false -> ok
-        end,
-        lists:foreach(fun(I) ->
-            Key = array:get(I, KeyArray),
-            AnyType = (fun(Target_N77382) -> (get({Target_N77382, '$class'})):get(Target_N77382, Key) end)((get({This, '$class'})):getMap(This)),
-            ClassName = atom_to_list(get({AnyType, '$class'})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Request Param Class: ", ClassName]), This, "toHashMap");
-                false -> ok
-            end,
-            case allbinary_java:instance_of((fun(Target_N77721) -> (get({Target_N77721, '$class'})):get(Target_N77721, Key) end)((get({This, '$class'})):getMap(This)), 'String') of
-                true ->
-                Value = (fun(Target_N78402) -> (get({Target_N78402, '$class'})):get(Target_N78402, Key) end)((get({This, '$class'})):getMap(This)),
-                case (allbinary_java:index_of(Key, get({'NameSpaceRequestParamData', 'NAME'})) < 0) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Not NameSpace key: ", Key]), " Value: "]), Value]), This, "toHashMap()");
-                        false -> ok
-                    end,
-                    (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(Value));
-                    false ->
-                    put({local, document}, (get({This, '$class'})):addNameSpace(This, allbinary_java:to_string(Key), allbinary_java:to_string(Value), get({local, document})))
-                end;
-                false ->
-                case allbinary_java:instance_of((fun(Target_N77766) -> (get({Target_N77766, '$class'})):get(Target_N77766, Key) end)((get({This, '$class'})):getMap(This)), '') of
-                true ->
-                Values = (fun(Target_N77829) -> (get({Target_N77829, '$class'})):get(Target_N77829, Key) end)((get({This, '$class'})):getMap(This)),
-                case (allbinary_java:index_of(Key, get({'NameSpaceRequestParamData', 'NAME'})) < 0) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Not NameSpace key: ", Key]), " Value: "]), array:get(0, Values)]), This, "toHashMap()");
-                        false -> ok
-                    end,
-                    (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)));
-                    false ->
-                    put({local, document}, (get({This, '$class'})):addNameSpace(This, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)), get({local, document})))
-                end;
-                false -> ok
+  def jm_addNameSpace(this, p_key, p_value, p_document) when (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["NameSpace key: "]), :jm_append, [p_key]), :jm_append, [" Value: "]), :jm_append, [p_value]), :jm_toString, []), this, "addNameSpace"])
+        end
+        l_nameSpaceRequestParam = NameSpaceRequestParam.jnew(p_key, p_value)
+        l_packageVector = JR.call(l_nameSpaceRequestParam, :jm_getPackages, [])
+        l_size = JR.call(l_packageVector, :jm_size, [])
+        (jloop_n80031 = fn jloop_n80031, l_index ->
+          if (l_index < l_size) do
+            l_packageName = JR.call(l_packageVector, :jm_get, [l_index])
+            l_packagePropertiesHashMap = JR.call(l_nameSpaceRequestParam, :jm_getPackageProperties, [JR.call(l_packageVector, :jm_indexOf, [l_packageName])])
+            l_rootNode = __MODULE__.jm_getRootNode(this, l_packageName, l_packagePropertiesHashMap, p_document)
+            if (l_index < JR.int32(l_size - 1)) do
+                throw({:jreturn, __MODULE__.jm_addChildren(this, p_document, l_rootNode, l_nameSpaceRequestParam)})
+            end
+            jloop_n80031.(jloop_n80031, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n80031.(jloop_n80031, 0))
+        throw({:jreturn, p_document})
+    end)
+  end
+
+  def jm_addNameSpace(this, a1, a2, a3), do: JR.scall(RequestParams, :jm_addNameSpace, [this, a1, a2, a3])
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :document, DomDocumentHelper.jm_create())
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_keys = JR.call(JR.call(this, :jm_getMap, []), :jm_keySet, [])
+        l_keyArray = JR.call(l_keys, :jm_toArray, [])
+        l_keySize = JR.alength(l_keyArray)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["NameSpace Request Size: " <> JR.str(JR.call(l_keys, :jm_size, [])), this, "toHashMap"])
+        end
+        (jloop_n80890 = fn jloop_n80890, l_i ->
+          if (l_i < l_keySize) do
+            l_key = JR.aget(l_keyArray, l_i)
+            l_anyType = JR.call(JR.call(this, :jm_getMap, []), :jm_get, [l_key])
+            l_className = JR.class_name(l_anyType)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Request Param Class: " <> JR.str(l_className), this, "toHashMap"])
+            end
+            if JR.instance_of(JR.call(JR.call(this, :jm_getMap, []), :jm_get, [l_key]), String) do
+                l_value = JR.call(JR.call(this, :jm_getMap, []), :jm_get, [l_key])
+                if (JR.index_of(l_key, NameSpaceRequestParamData.jstatic_NAME()) < 0) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Not NameSpace key: " <> JR.str(l_key) <> " Value: " <> JR.str(l_value), this, "toHashMap()"])
+                    end
+                    JR.call(l_hashMap, :jm_put, [JR.new_string(l_key), JR.new_string(l_value)])
+                else
+                    JR.lset(f, :document, __MODULE__.jm_addNameSpace(this, JR.new_string(l_key), JR.new_string(l_value), JR.lget(f, :document)))
+                end
+            else
+                if JR.instance_of(JR.call(JR.call(this, :jm_getMap, []), :jm_get, [l_key]), JArray) do
+                l_values = JR.call(JR.call(this, :jm_getMap, []), :jm_get, [l_key])
+                if (JR.index_of(l_key, NameSpaceRequestParamData.jstatic_NAME()) < 0) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Not NameSpace key: " <> JR.str(l_key) <> " Value: " <> JR.str(JR.aget(l_values, 0)), this, "toHashMap()"])
+                    end
+                    JR.call(l_hashMap, :jm_put, [JR.new_string(l_key), JR.new_string(JR.aget(l_values, 0))])
+                else
+                    JR.lset(f, :document, __MODULE__.jm_addNameSpace(this, JR.new_string(l_key), JR.new_string(JR.aget(l_values, 0)), JR.lget(f, :document)))
+                end
             end
             end
-        end, lists:seq(0, KeySize - 1)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'HTTPREQUEST'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["NameSpaceRequestParams: ", (fun(Target_N79206) -> (get({Target_N79206, '$class'})):toString(Target_N79206) end)((get({This, '$class'})):getMap(This))]), "\ntoHashMap(): "]), (get({HashMap, '$class'})):toString(HashMap)]), "\nDocument Created: "]), 'XmlDocumentHelper':toString(get({local, document}))]), This, "toHashMap()");
-            false -> ok
-        end,
-        (get({HashMap, '$class'})):put(HashMap, get({'NameSpaceRequestParamData', 'DOCUMENT'}), get({local, document})),
-        HashMap.
+            jloop_n80890.(jloop_n80890, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n80890.(jloop_n80890, 0))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :HTTPREQUEST)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["NameSpaceRequestParams: " <> JR.str(JR.call(JR.call(this, :jm_getMap, []), :jm_toString, [])) <> "\ntoHashMap(): " <> JR.str(JR.call(l_hashMap, :jm_toString, [])) <> "\nDocument Created: " <> JR.str(XmlDocumentHelper.jm_toString(JR.lget(f, :document))), this, "toHashMap()"])
+        end
+        JR.call(l_hashMap, :jm_put, [NameSpaceRequestParamData.jstatic_DOCUMENT(), JR.lget(f, :document)])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+end
+
 

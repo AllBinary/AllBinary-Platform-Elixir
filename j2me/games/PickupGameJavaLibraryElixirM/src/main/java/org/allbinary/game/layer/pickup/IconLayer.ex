@@ -16,6 +16,7 @@
 defmodule IconLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryLayer
   def jstatic_method?(_, _), do: false
 
@@ -23,8 +24,18 @@ defmodule IconLayer do
   def jparam_type(:jm_paintThreed), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, fn -> IconLayer.jnew(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), 0, 0) end)
+def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, fn -> nil end)
   def jstatic_set_NULL_ICON_LAYER(value), do: JR.static_put(__MODULE__, :NULL_ICON_LAYER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_ICON_LAYER, fn -> jstatic_set_NULL_ICON_LAYER(IconLayer.jnew(JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]), 0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -53,7 +64,7 @@ def jstatic_NULL_ICON_LAYER(), do: JR.static_get(__MODULE__, :NULL_ICON_LAYER, f
       _ = f
         AllBinaryLayer.jinit(this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), p_width, p_height), ViewPosition.jm_getInstanceD())
         IconLayer.jinitfields(this)
-        JR.put(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
     end)
   end
 

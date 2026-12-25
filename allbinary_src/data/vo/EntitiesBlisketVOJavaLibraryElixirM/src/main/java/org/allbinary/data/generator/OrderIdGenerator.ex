@@ -1,45 +1,63 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.generator
-% import org.allbinary.globals.PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.string.StringMaker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.generator
 
--module('OrderIdGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OrderIdGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('UniqueIdGenerator', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: UniqueIdGenerator
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'IDFILE'}, "orderId"),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :IDFILE, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'UniqueIdGenerator':'$init'(This),
-    init_fields(This),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'OrderIdGenerator', 'URLGLOBALS'}), '$class'})):getMainPath(get({'OrderIdGenerator', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'OrderIdGenerator', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'OrderIdGenerator', 'PATH_GLOBALS'})), 'INIT_PATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'IDFILE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UniqueIdGenerator', 'EXT'})),
-        'UniqueIdGenerator':setFile(This, (get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'IDFILE'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :IDFILE, "orderId")
+    nil
+  end
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      UniqueIdGenerator.jinit(this)
+      jinitfields(this)
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(PATH_GLOBALS.jm_getInstance(), :INIT_PATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :IDFILE)])
+        JR.call(l_stringBuffer, :jm_append, [UniqueIdGenerator.jstatic_EXT()])
+        JR.scall(UniqueIdGenerator, :jm_setFile, [this, JR.call(l_stringBuffer, :jm_toString, []), JR.get(this, :IDFILE)])
+    end)
+  end
+end
+
 

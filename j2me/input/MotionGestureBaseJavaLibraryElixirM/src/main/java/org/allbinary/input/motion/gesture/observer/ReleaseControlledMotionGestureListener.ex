@@ -16,6 +16,7 @@
 defmodule ReleaseControlledMotionGestureListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [MotionGestureEventListener]
   def jstatic_method?(_, _), do: false
@@ -51,11 +52,11 @@ defmodule ReleaseControlledMotionGestureListener do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :currentMotionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :currentMotionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
         JR.put(this, :isMouseGestureOccurring, false)
-        JR.put(this, :motionGestureCollection, BasicArrayListD.jnew())
+        JR.rput(this, :motionGestureCollection, BasicArrayListD.jnew())
         
     nil
   end
@@ -74,7 +75,7 @@ defmodule ReleaseControlledMotionGestureListener do
       JObject.jinit(this)
       jinitfields(this)
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
-        JR.put(this, :signed, p_signed)
+        JR.rput(this, :signed, p_signed)
     end)
   end
 
@@ -165,7 +166,7 @@ defmodule ReleaseControlledMotionGestureListener do
       _ = this
       _ = nil
         JR.put(this, :isMouseGestureOccurring, true)
-        JR.put(this, :currentMotionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
+        JR.rput(this, :currentMotionGesture, JR.get(TouchMotionGestureFactory.jm_getInstance(), :NO_MOTION))
         JR.call(this, :jm_onMotionGestureEvent, [p_ev])
     end)
   end
@@ -193,9 +194,14 @@ defmodule ReleaseControlledMotionGestureListener do
             JR.call(JR.get(this, :signed), :jm_onMotionGestureCompleted, [JR.get(this, :motionGestureCollection)])
             JR.call(JR.get(this, :motionGestureCollection), :jm_clear, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.call(p_ev, :jm_getMotionGesture, [])])]), :jm_toString, []), this, "release", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -216,7 +222,7 @@ defmodule ReleaseControlledMotionGestureListener do
             JR.call(this, :jm_released, [p_ev])
         else
             if (JR.get(this, :currentMotionGesture) != l_motionGestureInput) do
-                JR.put(this, :currentMotionGesture, l_motionGestureInput)
+                JR.rput(this, :currentMotionGesture, l_motionGestureInput)
                 JR.call(JR.get(this, :motionGestureCollection), :jm_add, [JR.call(p_ev, :jm_getMotionGesture, [])])
             end
         end

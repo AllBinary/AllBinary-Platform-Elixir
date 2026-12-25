@@ -16,6 +16,7 @@
 defmodule AllBinaryRendererBase3 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule AllBinaryRendererBase3 do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 

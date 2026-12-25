@@ -1,38 +1,68 @@
-% Generated Code Do Not Modify
-% package org.allbinary.android
-% import android.content.Context
-% import android.view.View
-% import android.widget.Toast
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+# Generated Code Do Not Modify
+# package org.allbinary.android
 
--module('ToastUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ToastUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ToastUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ToastUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ToastUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ToastUtil.jstatic_instance()
+  end
 
-makeToast(This, View, Context, Message, Time) when (is_list(Message) orelse Message =:= undefined), is_integer(Time) ->
-        ok % Java nested type MakeToast: move it to its own module
-,
-        (get({View, '$class'})):post(View, 'MakeToast':new(Message)).
+
+  def jm_makeToast(this, p_view, p_context, p_message, p_time) when (is_binary(p_message) or is_nil(p_message)) and is_integer(p_time) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(p_view, :jm_post, [MakeToast.jnew(p_context, p_message, p_time)])
+    end)
+  end
+end
+
 

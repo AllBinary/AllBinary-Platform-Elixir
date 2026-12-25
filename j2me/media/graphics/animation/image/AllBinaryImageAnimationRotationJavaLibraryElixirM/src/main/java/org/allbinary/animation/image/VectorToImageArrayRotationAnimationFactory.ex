@@ -14,16 +14,29 @@
 # package org.allbinary.animation.image
 
 defmodule VectorToImageArrayRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BaseImageAnimationFactory
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setInitialScale), do: ScaleProperties
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageArray, nil)
+    JR.put(this, :angleIncrement, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :imageArray, nil)
-    JR.put(this, :angleIncrement, 0)
-        JR.put(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
-        JR.put(this, :angleIncrement, 0)
+        JR.rput(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
+        
     nil
   end
 
@@ -38,10 +51,7 @@ defmodule VectorToImageArrayRotationAnimationFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :vectorInfo, p_vectorInfo)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :animationBehaviorFactory, p_animationBehaviorFactory)
-        BaseImageAnimationFactory.jinit(this, JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceTranslate, [JR.call(JR.lget(f, :vectorInfo), :jm_getWidth, []), JR.call(JR.lget(f, :vectorInfo), :jm_getHeight, []), VectorAnimation.jm_createVectorAnimation(JR.call(JR.lget(f, :vectorInfo), :jm_getPoints, []), JR.lget(f, :basicColor), JR.call(JR.lget(f, :animationBehaviorFactory), :jm_getOrCreateInstance, []))]), PrimitiveIntUtil.jm_getArrayInstance(), 0, 0, 0, 0, JR.lget(f, :animationBehaviorFactory))
+        BaseImageAnimationFactory.jinit(this, JR.call(AnimationFrameToImageUtil.jm_getInstance(), :jm_getInstanceTranslate, [JR.call(p_vectorInfo, :jm_getWidth, []), JR.call(p_vectorInfo, :jm_getHeight, []), VectorAnimation.jm_createVectorAnimation(JR.call(p_vectorInfo, :jm_getPoints, []), p_basicColor, JR.call(p_animationBehaviorFactory, :jm_getOrCreateInstance, []))]), PrimitiveIntUtil.jm_getArrayInstance(), 0, 0, 0, 0, p_animationBehaviorFactory)
         VectorToImageArrayRotationAnimationFactory.jinitfields(this)
         JR.call(this, :jm_init, [])
     end)
@@ -51,11 +61,10 @@ defmodule VectorToImageArrayRotationAnimationFactory do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :angleFactory, AngleFactory.jm_getInstance())
-        JR.put(this, :angleIncrement, (JR.get(JR.lget(f, :angleFactory), :TOTAL_ANGLE) / JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))
-        JR.put(this, :imageArray, JR.call(ImageToRotationImageArrayUtil.jm_getInstance(), :jm_generate, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getAngleIncrement, []), JR.int32(JR.get(JR.lget(f, :angleFactory), :TOTAL_ANGLE))]))
+      _ = nil
+        l_angleFactory = AngleFactory.jm_getInstance()
+        JR.put(this, :angleIncrement, JR.idiv(JR.int32(JR.get(l_angleFactory, :TOTAL_ANGLE)), JR.call(GameConfigurationCentral.jm_getInstance(), :jm_getGameControlFidelity, [])))
+        JR.rput(this, :imageArray, JR.call(ImageToRotationImageArrayUtil.jm_getInstance(), :jm_generate, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getAngleIncrement, []), JR.int32(JR.get(l_angleFactory, :TOTAL_ANGLE))]))
     end)
   end
 
@@ -63,9 +72,7 @@ defmodule VectorToImageArrayRotationAnimationFactory do
   def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :instanceId, p_instanceId)
+      _ = nil
         if ((JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) != 0) || (JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy) != 0)) do
             throw({:jreturn, AdjustedImageArrayRotationAnimation.jnew(JR.get(this, :imageArray), AngleInfo.jm_getInstance(JR.int16(JR.call(this, :jm_getAngleIncrement, []))), JR.int32(JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE)), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
         else
@@ -78,21 +85,15 @@ defmodule VectorToImageArrayRotationAnimationFactory do
 
 
   def jm_getAngleIncrement(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :angleIncrement)})
-    end)
+    _ = this
+    JR.get(this, :angleIncrement)
   end
 
 
   def jm_setInitialScale(this, p_scaleProperties) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scaleProperties, p_scaleProperties)
+      _ = nil
         nil
     end)
   end

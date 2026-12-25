@@ -16,6 +16,7 @@
 defmodule SpriteIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [ColorCompositeInterface]
   def jstatic_method?(_, _), do: false
@@ -56,9 +57,9 @@ defmodule SpriteIndexedAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         SpriteIndexedAnimation.jinitfields(this)
-        JR.put(this, :sprite, p_sprite)
-        JR.put(this, :image, p_image)
-        JR.put(this, :basicColorArray, p_basicColorArray)
+        JR.rput(this, :sprite, p_sprite)
+        JR.rput(this, :image, p_image)
+        JR.rput(this, :basicColorArray, p_basicColorArray)
         if ((JR.alength(JR.get(this, :basicColorArray)) != 0) && (JR.call(this, :jm_getSize, []) != JR.alength(JR.get(this, :basicColorArray)))) do
             throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :TOTAL_LABEL)]), :jm_appendint, [JR.call(this, :jm_getSize, [])]), :jm_append, ["!="]), :jm_appendint, [JR.alength(JR.get(this, :basicColorArray))]), :jm_toString, []))})
         end
@@ -78,7 +79,7 @@ defmodule SpriteIndexedAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :basicColorArray))) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+        JR.jfor(fn -> (JR.lget(f, :index) < JR.alength(JR.get(this, :basicColorArray))) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
             if (p_basicColor == JR.aget(JR.get(this, :basicColorArray), JR.lget(f, :index))) do
                 JR.call(this, :jm_setFrame, [JR.lget(f, :index)])
                 throw(:jbreak)

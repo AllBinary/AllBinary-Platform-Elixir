@@ -17,6 +17,7 @@
 defmodule TsUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -27,8 +28,18 @@ defmodule TsUtil do
   def jparam_type(:jm_isItemListener), do: Displayable
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TsUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -55,56 +66,35 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, TsUtil.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    TsUtil.jstatic_instance()
   end
 
 
   def jm_longBitsToDouble(this, p_bits) when is_integer(p_bits) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bits, p_bits)
-        throw({:jreturn, J.Double.jm_longBitsToDouble(JR.lget(f, :bits))})
-    end)
+    _ = this
+    J.Double.jm_longBitsToDouble(p_bits)
   end
 
 
   def jm_intBitsToFloat(this, p_bits) when is_integer(p_bits) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :bits, p_bits)
-        throw({:jreturn, J.Float.jm_intBitsToFloat(JR.lget(f, :bits))})
-    end)
+    _ = this
+    J.Float.jm_intBitsToFloat(p_bits)
   end
 
 
   def jm_hashCode(this, p_anyType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, JR.call(JR.lget(f, :anyType), :jm_hashCode, [])})
-    end)
+    _ = this
+    JR.call(p_anyType, :jm_hashCode, [])
   end
 
 
   def jm_waitFor(this, p_any, p_timeoutMillis) when is_integer(p_timeoutMillis) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :any, p_any)
-      JR.lset(f, :timeoutMillis, p_timeoutMillis)
-        JR.lset(f, :anyType, JR.lget(f, :any))
-        JR.call(JR.lget(f, :anyType), :jm_wait, [JR.lget(f, :timeoutMillis)])
+      _ = nil
+        l_anyType = p_any
+        JR.call(l_anyType, :jm_wait, [p_timeoutMillis])
     end)
   end
 
@@ -114,106 +104,64 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :recordId, p_recordId)
-        JR.lset(f, :recordStore, JR.lget(f, :anyType))
+        l_recordStore = p_anyType
         JR.lset(f, :data, nil)
-        (
-            JR.lset(f, :data, JR.anew(JR.call(JR.lget(f, :recordStore), :jm_getRecordSize, [JR.lget(f, :recordId)]), 0, "B"))
-            JR.call(JR.lget(f, :recordStore), :jm_getRecord, [JR.lget(f, :recordId), JR.lget(f, :data), 0])
-        )
+        JR.synchronized(this, fn ->
+            JR.lset(f, :data, JR.anew(JR.call(l_recordStore, :jm_getRecordSize, [p_recordId]), 0, "B"))
+            JR.call(l_recordStore, :jm_getRecord, [p_recordId, JR.lget(f, :data), 0])
+        end)
         throw({:jreturn, (if (JR.alength(JR.lget(f, :data)) < 1), do: JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY), else: JR.lget(f, :data))})
     end)
   end
 
 
   def jm_compareTo(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :a, p_a)
-      JR.lset(f, :b, p_b)
-        throw({:jreturn, JR.call(JR.lget(f, :a), :jm_compareTo, [JR.lget(f, :b)])})
-    end)
+    _ = this
+    JR.call(p_a, :jm_compareTo, [p_b])
   end
 
 
   def jm_equalIgnoreCase(this, p_a, p_b) when (is_binary(p_a) or is_nil(p_a)) and (is_binary(p_b) or is_nil(p_b)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :a, p_a)
-      JR.lset(f, :b, p_b)
-        throw({:jreturn, JR.call(JR.lget(f, :a), :jm_equalsIgnoreCase, [JR.lget(f, :b)])})
-    end)
+    _ = this
+    JR.call(p_a, :jm_equalsIgnoreCase, [p_b])
   end
 
 
   def jm_equalsNotstring(this, p_anyType, p_object2) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-      JR.lset(f, :object2, p_object2)
-        throw({:jreturn, JR.call(JR.lget(f, :anyType), :jm_equals, [JR.lget(f, :object2)])})
-    end)
+    _ = this
+    JR.call(p_anyType, :jm_equals, [p_object2])
   end
 
 
   def jm_getClassClassLoader(this, p_anyType) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        throw({:jreturn, JR.call(JR.class_name(JR.lget(f, :anyType)), :jm_getClassLoader, [])})
-    end)
+    _ = this
+    JR.call(JR.class_name(p_anyType), :jm_getClassLoader, [])
   end
 
 
   def jm_toNumberFromChar(this, p_value) when is_integer(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, JR.int32(JR.lget(f, :value))})
-    end)
+    _ = this
+    JR.int32(p_value)
   end
 
 
   def jm_toNumber(this, p_value) when is_integer(p_value) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        throw({:jreturn, JR.lget(f, :value)})
-    end)
+    _ = this
+    p_value
   end
 
 
   def jm_getByteArray(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
-        throw({:jreturn, JR.call(JR.lget(f, :string), :jm_getBytes, [])})
-    end)
+    _ = this
+    JR.call(p_string, :jm_getBytes, [])
   end
 
 
   def jm_isItemListener(this, p_owner) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :owner, p_owner)
-        if JR.instance_of(JR.lget(f, :owner), Form) do
+      _ = nil
+        if JR.instance_of(p_owner, Form) do
             throw({:jreturn, true})
         else
             throw({:jreturn, false})
@@ -225,8 +173,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> TsUtil.jn
   def jm_gc(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         J.System.jm_gc()
     end)
   end

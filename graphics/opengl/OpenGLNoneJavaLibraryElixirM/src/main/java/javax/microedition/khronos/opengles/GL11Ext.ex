@@ -4,6 +4,7 @@
 defmodule GL11Ext do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GL]
   def jstatic_method?(_, _), do: false
@@ -14,37 +15,37 @@ defmodule GL11Ext do
   def jparam_type(:jm_glDrawTexxvOES), do: IntBuffer
   def jparam_type(_), do: nil
 
-def jstatic_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES, fn -> 35742 end)
+def jstatic_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES(), do: 35742
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_BUFFER_BINDING_OES, value)
-def jstatic_GL_MATRIX_INDEX_ARRAY_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_OES, fn -> 34884 end)
+def jstatic_GL_MATRIX_INDEX_ARRAY_OES(), do: 34884
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_OES, value)
-def jstatic_GL_MATRIX_INDEX_ARRAY_POINTER_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_POINTER_OES, fn -> 34889 end)
+def jstatic_GL_MATRIX_INDEX_ARRAY_POINTER_OES(), do: 34889
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_POINTER_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_POINTER_OES, value)
-def jstatic_GL_MATRIX_INDEX_ARRAY_SIZE_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_SIZE_OES, fn -> 34886 end)
+def jstatic_GL_MATRIX_INDEX_ARRAY_SIZE_OES(), do: 34886
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_SIZE_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_SIZE_OES, value)
-def jstatic_GL_MATRIX_INDEX_ARRAY_STRIDE_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_STRIDE_OES, fn -> 34888 end)
+def jstatic_GL_MATRIX_INDEX_ARRAY_STRIDE_OES(), do: 34888
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_STRIDE_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_STRIDE_OES, value)
-def jstatic_GL_MATRIX_INDEX_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_INDEX_ARRAY_TYPE_OES, fn -> 34887 end)
+def jstatic_GL_MATRIX_INDEX_ARRAY_TYPE_OES(), do: 34887
   def jstatic_set_GL_MATRIX_INDEX_ARRAY_TYPE_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_INDEX_ARRAY_TYPE_OES, value)
-def jstatic_GL_MATRIX_PALETTE_OES(), do: JR.static_get(__MODULE__, :GL_MATRIX_PALETTE_OES, fn -> 34880 end)
+def jstatic_GL_MATRIX_PALETTE_OES(), do: 34880
   def jstatic_set_GL_MATRIX_PALETTE_OES(value), do: JR.static_put(__MODULE__, :GL_MATRIX_PALETTE_OES, value)
-def jstatic_GL_MAX_PALETTE_MATRICES_OES(), do: JR.static_get(__MODULE__, :GL_MAX_PALETTE_MATRICES_OES, fn -> 34882 end)
+def jstatic_GL_MAX_PALETTE_MATRICES_OES(), do: 34882
   def jstatic_set_GL_MAX_PALETTE_MATRICES_OES(value), do: JR.static_put(__MODULE__, :GL_MAX_PALETTE_MATRICES_OES, value)
-def jstatic_GL_MAX_VERTEX_UNITS_OES(), do: JR.static_get(__MODULE__, :GL_MAX_VERTEX_UNITS_OES, fn -> 34468 end)
+def jstatic_GL_MAX_VERTEX_UNITS_OES(), do: 34468
   def jstatic_set_GL_MAX_VERTEX_UNITS_OES(value), do: JR.static_put(__MODULE__, :GL_MAX_VERTEX_UNITS_OES, value)
-def jstatic_GL_TEXTURE_CROP_RECT_OES(), do: JR.static_get(__MODULE__, :GL_TEXTURE_CROP_RECT_OES, fn -> 35741 end)
+def jstatic_GL_TEXTURE_CROP_RECT_OES(), do: 35741
   def jstatic_set_GL_TEXTURE_CROP_RECT_OES(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_CROP_RECT_OES, value)
-def jstatic_GL_WEIGHT_ARRAY_BUFFER_BINDING_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT_ARRAY_BUFFER_BINDING_OES, fn -> 34974 end)
+def jstatic_GL_WEIGHT_ARRAY_BUFFER_BINDING_OES(), do: 34974
   def jstatic_set_GL_WEIGHT_ARRAY_BUFFER_BINDING_OES(value), do: JR.static_put(__MODULE__, :GL_WEIGHT_ARRAY_BUFFER_BINDING_OES, value)
-def jstatic_GL_WEIGHT_ARRAY_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT_ARRAY_OES, fn -> 34477 end)
+def jstatic_GL_WEIGHT_ARRAY_OES(), do: 34477
   def jstatic_set_GL_WEIGHT_ARRAY_OES(value), do: JR.static_put(__MODULE__, :GL_WEIGHT_ARRAY_OES, value)
-def jstatic_GL_WEIGHT_ARRAY_POINTER_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT_ARRAY_POINTER_OES, fn -> 34476 end)
+def jstatic_GL_WEIGHT_ARRAY_POINTER_OES(), do: 34476
   def jstatic_set_GL_WEIGHT_ARRAY_POINTER_OES(value), do: JR.static_put(__MODULE__, :GL_WEIGHT_ARRAY_POINTER_OES, value)
-def jstatic_GL_WEIGHT_ARRAY_SIZE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT_ARRAY_SIZE_OES, fn -> 34475 end)
+def jstatic_GL_WEIGHT_ARRAY_SIZE_OES(), do: 34475
   def jstatic_set_GL_WEIGHT_ARRAY_SIZE_OES(value), do: JR.static_put(__MODULE__, :GL_WEIGHT_ARRAY_SIZE_OES, value)
-def jstatic_GL_WEIGHT_ARRAY_STRIDE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT_ARRAY_STRIDE_OES, fn -> 34474 end)
+def jstatic_GL_WEIGHT_ARRAY_STRIDE_OES(), do: 34474
   def jstatic_set_GL_WEIGHT_ARRAY_STRIDE_OES(value), do: JR.static_put(__MODULE__, :GL_WEIGHT_ARRAY_STRIDE_OES, value)
-def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT_ARRAY_TYPE_OES, fn -> 34473 end)
+def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: 34473
   def jstatic_set_GL_WEIGHT_ARRAY_TYPE_OES(value), do: JR.static_put(__MODULE__, :GL_WEIGHT_ARRAY_TYPE_OES, value)
 
 
@@ -69,6 +70,11 @@ def jstatic_GL_WEIGHT_ARRAY_TYPE_OES(), do: JR.static_get(__MODULE__, :GL_WEIGHT
 
 
   def jm_glDrawTexfOES(this, p_x, p_y, p_z, p_width, p_height) when is_number(p_x) and is_number(p_y) and is_number(p_z) and is_number(p_width) and is_number(p_height) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
+    p_z = JR.f32(p_z)
+    p_width = JR.f32(p_width)
+    p_height = JR.f32(p_height)
     JR.method(fn ->
       _ = this
       f = JR.frame()

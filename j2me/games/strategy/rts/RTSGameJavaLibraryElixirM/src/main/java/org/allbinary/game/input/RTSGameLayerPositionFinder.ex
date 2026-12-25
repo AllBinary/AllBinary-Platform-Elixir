@@ -16,6 +16,7 @@
 defmodule RTSGameLayerPositionFinder do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [LayerPositionFinderInterface]
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -24,8 +25,18 @@ defmodule RTSGameLayerPositionFinder do
   def jparam_type(:jm_getLayerInterface), do: GeographicMapCellPosition
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameLayerPositionFinder.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(RTSGameLayerPositionFinder.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,11 +52,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameLa
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RTSGameLayerPositionFinder.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    RTSGameLayerPositionFinder.jstatic_instance()
   end
 
 
@@ -67,13 +75,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RTSGameLa
 
 
   def jm_getLayerInterface(this, p_geographicMapCellPosition) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        throw({:jreturn, JR.call(DropCellPositionHistory.jm_getInstance(), :jm_getLayerInterface, [JR.lget(f, :geographicMapCellPosition)])})
-    end)
+    _ = this
+    JR.call(DropCellPositionHistory.jm_getInstance(), :jm_getLayerInterface, [p_geographicMapCellPosition])
   end
 end
 

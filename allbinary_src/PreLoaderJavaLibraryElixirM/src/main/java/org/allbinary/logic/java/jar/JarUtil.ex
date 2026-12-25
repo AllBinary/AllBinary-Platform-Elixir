@@ -1,81 +1,113 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.java.jar
-% import java.io.IOException
-% import java.net.URL
-% import java.net.URLConnection
-% import java.util.jar.JarEntry
-% import java.util.jar.JarInputStream
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.jar
 
--module('JarUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule JarUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, jarURL}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(JarURL) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, JarURL),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :jarURL, nil)
+    nil
+  end
 
-'$init'(This, JarURL) ->
-    init_fields(This),
-        put({This, jarURL}, JarURL).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-show(This) ->
-        put({local, cache}, array:new(1024, {default, 0})),
-        try
-            Conn = (get({get({This, jarURL}), '$class'})):openConnection(get({This, jarURL})),
-            Jis = 'JarInputStream':new((get({Conn, '$class'})):getInputStream(Conn)),
-            (fun Loop() -> case true of true ->
-                Entry = (get({Jis, '$class'})):getNextJarEntry(Jis),
-                case (Entry =/= undefined) of
-                    true ->
-                    case (not (get({Entry, '$class'})):isDirectory(Entry)) of
-                        true ->
-                        put({local, offset}, 0),
-                        put({local, i}, 0),
-                        (fun Loop() -> case ((begin put({local, i}, (get({Jis, '$class'})):read(Jis, get({local, cache}), get({local, offset}), (array:size(get({local, cache})) - get({local, offset})))), get({local, i}) end) =/= (-1)) of true ->
-                            put({local, offset}, (get({local, offset}) + get({local, i}))),
-                            case (get({local, offset}) >= array:size(get({local, cache}))) of
-                                true ->
-                                Newcache = array:new((array:size(get({local, cache})) + 1024), {default, 0}),
-                                allbinary_java:array_copy(get({local, cache}), 0, Newcache, 0, array:size(get({local, cache}))),
-                                put({local, cache}, Newcache);
-                                false -> ok
-                            end,
-                            Loop();
-                        false -> ok end end)(),
-                        Tmp = array:new(get({local, offset}), {default, 0}),
-                        allbinary_java:array_copy(get({local, cache}), 0, Tmp, 0, get({local, offset})),
-                        io:format("~ts~n", [allbinary_java:to_string((get({Entry, '$class'})):getName(Entry))]);
-                        false -> ok
-                    end;
-                    false ->
-                    throw('$break')
-                end,
-                Loop();
-            false -> ok end end)()
-        catch _:Ex when Ex =/= '$break', Ex =/= '$continue', (not is_tuple(Ex) orelse element(1, Ex) =/= '$return') ->
-            io:format("~ts~n", [allbinary_java:to_string(Ex)]),
-            io:format("~p~n", [Ex])
-        end.
 
-% throws Exception
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        (fun(Target_N66755) -> (get({Target_N66755, '$class'})):show(Target_N66755) end)('JarUtil':new('URL':new("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar"))).
+  def jnew(p_jarURL) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_jarURL)
+    this
+  end
+
+  def jinit(this, p_jarURL) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :jarURL, p_jarURL)
+    end)
+  end
+
+
+  def jm_show(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :cache, JR.anew(1024, 0, "B"))
+        try do
+            l_conn = JR.call(JR.get(this, :jarURL), :jm_openConnection, [])
+            l_jis = JarInputStream.jnew(JR.call(l_conn, :jm_getInputStream, []))
+            JR.jwhile(fn -> true end, fn ->
+                l_entry = JR.call(l_jis, :jm_getNextJarEntry, [])
+                if (l_entry != nil) do
+                    if !JR.call(l_entry, :jm_isDirectory, []) do
+                        JR.lset(f, :offset, 0)
+                        JR.lset(f, :i, 0)
+                        JR.jwhile(fn -> ((JR.lset(f, :i, JR.call(l_jis, :jm_read, [JR.lget(f, :cache), JR.lget(f, :offset), JR.int32(JR.alength(JR.lget(f, :cache)) - JR.lget(f, :offset))]))) != -1) end, fn ->
+                            JR.lset(f, :offset, JR.int32(JR.lget(f, :offset) + JR.lget(f, :i)))
+                            if (JR.lget(f, :offset) >= JR.alength(JR.lget(f, :cache))) do
+                                l_newcache = JR.anew(JR.int32(JR.alength(JR.lget(f, :cache)) + 1024), 0, "B")
+                                JR.arraycopy(JR.lget(f, :cache), 0, l_newcache, 0, JR.alength(JR.lget(f, :cache)))
+                                JR.lset(f, :cache, l_newcache)
+                            end
+                        end)
+                        l_tmp = JR.anew(JR.lget(f, :offset), 0, "B")
+                        JR.arraycopy(JR.lget(f, :cache), 0, l_tmp, 0, JR.lget(f, :offset))
+                        IO.puts(JR.str(JR.call(l_entry, :jm_getName, [])))
+                    end
+                else
+                    throw(:jbreak)
+                end
+            end)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "IOException", J.IOException) ->
+                        JR.lset(f, :ex, jexception)
+            IO.puts(:stderr, JR.str(JR.lget(f, :ex)))
+            JR.call(JR.lget(f, :ex), :jm_printStackTrace, [])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      _ = nil
+        JR.call(JarUtil.jnew(URL.jnew("file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")), :jm_show, [])
+    end)
+  end
+end
+
 

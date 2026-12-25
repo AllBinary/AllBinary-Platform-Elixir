@@ -16,6 +16,7 @@
 defmodule InputToGameKeyMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: InputMapping
   def jstatic_method?(:jm_getNullInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -25,8 +26,18 @@ defmodule InputToGameKeyMapping do
   def jparam_type(:jm_init), do: MidpCanvas
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,16 +52,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())
-        JR.put(this, :mappedGameKeys, JR.afrom([JR.get(JR.get(this, :gameKeyFactory), :UP), JR.get(JR.get(this, :gameKeyFactory), :DOWN), JR.get(JR.get(this, :gameKeyFactory), :LEFT), JR.get(JR.get(this, :gameKeyFactory), :RIGHT)]))
-        JR.put(this, :platformToGameKeyMapping, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
-        JR.put(this, :negativePlatformToGameKeyMapping, JR.anew(0, nil))
+        JR.rput(this, :gameKeyFactory, GameKeyFactory.jm_getInstance())
+        JR.rput(this, :mappedGameKeys, JR.afrom([JR.get(JR.get(this, :gameKeyFactory), :UP), JR.get(JR.get(this, :gameKeyFactory), :DOWN), JR.get(JR.get(this, :gameKeyFactory), :LEFT), JR.get(JR.get(this, :gameKeyFactory), :RIGHT)]))
+        JR.rput(this, :platformToGameKeyMapping, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
+        JR.rput(this, :negativePlatformToGameKeyMapping, JR.anew(0, nil))
     nil
   end
 
 
   def jm_getNullInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (InputToGameKeyMapping.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             InputToGameKeyMapping.jstatic_set_instance(InputToGameKeyMapping.jnew())
@@ -82,13 +94,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n66640 = fn jloop_n66640, l_index ->
+        (jloop_n69266 = fn jloop_n69266, l_index ->
           if (l_index >= 0) do
             JR.aset(JR.get(this, :platformToGameKeyMapping), l_index, JR.get(JR.get(this, :gameKeyFactory), :NONE))
-            jloop_n66640.(jloop_n66640, JR.int32(l_index - 1))
+            jloop_n69266.(jloop_n69266, JR.int32(l_index - 1))
           end
         end
-        jloop_n66640.(jloop_n66640, JR.int32(JR.alength(JR.get(this, :platformToGameKeyMapping)) - 1)))
+        jloop_n69266.(jloop_n69266, JR.int32(JR.alength(JR.get(this, :platformToGameKeyMapping)) - 1)))
     end)
   end
 
@@ -107,16 +119,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n66876 = fn jloop_n66876, l_index ->
+        (jloop_n69502 = fn jloop_n69502, l_index ->
           if (l_index >= 0) do
             l_input = JR.call(p_inputToGameKeyMapping, :jm_getInstance, [l_index])
             if (l_input != JR.get(JR.get(this, :gameKeyFactory), :NONE)) do
                 __MODULE__.jm_addAll(this, l_input, JR.call(p_inputToGameKeyMapping, :jm_getMappedInput, [l_input]))
             end
-            jloop_n66876.(jloop_n66876, JR.int32(l_index - 1))
+            jloop_n69502.(jloop_n69502, JR.int32(l_index - 1))
           end
         end
-        jloop_n66876.(jloop_n66876, JR.int32(JR.call(p_inputToGameKeyMapping, :jm_getMaxMappable, []) - 1)))
+        jloop_n69502.(jloop_n69502, JR.int32(JR.call(p_inputToGameKeyMapping, :jm_getMaxMappable, []) - 1)))
     end)
   end
 
@@ -125,14 +137,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n67195 = fn jloop_n67195, l_index ->
+        (jloop_n69821 = fn jloop_n69821, l_index ->
           if (l_index >= 0) do
             l_mappedToInput = JR.aget(JR.get(p_list, :objectArray), l_index)
             JR.call(this, :jm_add, [p_input, l_mappedToInput])
-            jloop_n67195.(jloop_n67195, JR.int32(l_index - 1))
+            jloop_n69821.(jloop_n69821, JR.int32(l_index - 1))
           end
         end
-        jloop_n67195.(jloop_n67195, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
+        jloop_n69821.(jloop_n69821, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 
@@ -182,7 +194,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = nil
         l_list = BasicArrayListD.jnew()
         l_inputFactory = InputFactory.jm_getInstance()
-        (jloop_n68309 = fn jloop_n68309, l_index ->
+        (jloop_n70935 = fn jloop_n70935, l_index ->
           if (l_index < JR.alength(JR.get(this, :platformToGameKeyMapping))) do
             if (JR.call(JR.aget(JR.get(this, :platformToGameKeyMapping), l_index), :jm_getId, []) == p_id) do
                 l_input = JR.call(l_inputFactory, :jm_getInstanceById, [l_index])
@@ -190,10 +202,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
                     JR.call(l_list, :jm_add, [l_input])
                 end
             end
-            jloop_n68309.(jloop_n68309, JR.int32(l_index + 1))
+            jloop_n70935.(jloop_n70935, JR.int32(l_index + 1))
           end
         end
-        jloop_n68309.(jloop_n68309, 0))
+        jloop_n70935.(jloop_n70935, 0))
         throw({:jreturn, l_list})
     end)
   end
@@ -206,8 +218,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
       _ = this
       _ = nil
         l_key = JR.call(p_canvas, :jm_getKeyCode, [JR.call(p_gameKey, :jm_getId, [])])
-        if ((l_key < 0) && (-l_key < JR.alength(JR.get(this, :negativePlatformToGameKeyMapping)))) do
-            JR.aset(JR.get(this, :negativePlatformToGameKeyMapping), -l_key, p_gameKey)
+        if ((l_key < 0) && (JR.int32(-l_key) < JR.alength(JR.get(this, :negativePlatformToGameKeyMapping)))) do
+            JR.aset(JR.get(this, :negativePlatformToGameKeyMapping), JR.int32(-l_key), p_gameKey)
         else
             if (l_key > 0) do
             if (JR.aget(JR.get(this, :platformToGameKeyMapping), l_key) == JR.get(JR.get(this, :gameKeyFactory), :NONE)) do
@@ -229,7 +241,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         JR.lset(f, :nextKey, 0)
         JR.lset(f, :smallestKey, 0)
         JR.lset(f, :index, JR.alength(JR.get(this, :mappedGameKeys)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :nextKey, JR.call(p_canvas, :jm_getKeyCode, [JR.call(JR.aget(JR.get(this, :mappedGameKeys), JR.lget(f, :index)), :jm_getId, [])]))
             if (JR.lget(f, :nextKey) < JR.lget(f, :smallestKey)) do
                 JR.lset(f, :smallestKey, JR.lget(f, :nextKey))
@@ -249,25 +261,29 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
             JR.lset(f, :negativePlatformToGameKeyMapping, JR.anew(0, nil))
             JR.lset(f, :smallestKey, __MODULE__.jm_getSmallestCanvasGameKeyCode(this, p_canvas))
             if (JR.lget(f, :smallestKey) < 0) do
-                JR.lpostinc(f, :smallestKey, -1)
+                JR.lpostinc(f, :smallestKey, -1, :int32)
                 if (JR.lget(f, :smallestKey) < -256) do
                     JR.lset(f, :smallestKey, -256)
                 end
-                JR.lset(f, :negativePlatformToGameKeyMapping, JR.anew(-JR.lget(f, :smallestKey), nil))
+                JR.lset(f, :negativePlatformToGameKeyMapping, JR.anew(JR.int32(-JR.lget(f, :smallestKey)), nil))
                 JR.lset(f, :index, JR.alength(JR.lget(f, :negativePlatformToGameKeyMapping)))
-                JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+                JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
                     JR.aset(JR.lget(f, :negativePlatformToGameKeyMapping), JR.lget(f, :index), JR.get(JR.get(this, :gameKeyFactory), :NONE))
                 end)
-                JR.put(this, :negativePlatformToGameKeyMapping, JR.lget(f, :negativePlatformToGameKeyMapping))
+                JR.rput(this, :negativePlatformToGameKeyMapping, JR.lget(f, :negativePlatformToGameKeyMapping))
             end
             JR.lset(f, :index, JR.alength(JR.get(this, :mappedGameKeys)))
-            JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+            JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
                 __MODULE__.jm_initGameKey(this, p_canvas, JR.aget(JR.get(this, :mappedGameKeys), JR.lget(f, :index)))
             end)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :t, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    true ->
+                        JR.lset(f, :t, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :t)])
+                end
         end
     end)
   end
@@ -280,8 +296,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         if ((p_id >= 0) && (p_id < JR.alength(JR.get(this, :platformToGameKeyMapping)))) do
             throw({:jreturn, JR.aget(JR.get(this, :platformToGameKeyMapping), p_id)})
         else
-            if ((p_id < 0) && (-p_id < JR.alength(JR.get(this, :negativePlatformToGameKeyMapping)))) do
-            throw({:jreturn, JR.aget(JR.get(this, :negativePlatformToGameKeyMapping), -p_id)})
+            if ((p_id < 0) && (JR.int32(-p_id) < JR.alength(JR.get(this, :negativePlatformToGameKeyMapping)))) do
+            throw({:jreturn, JR.aget(JR.get(this, :negativePlatformToGameKeyMapping), JR.int32(-p_id))})
         else
             throw({:jreturn, JR.get(JR.get(this, :gameKeyFactory), :NONE)})
         end
@@ -299,8 +315,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(Nu
         if ((p_id >= 0) && (p_id < JR.alength(JR.get(this, :platformToGameKeyMapping)))) do
             throw({:jreturn, JR.aget(JR.get(this, :platformToGameKeyMapping), p_id)})
         else
-            if ((p_id < 0) && (-p_id < JR.alength(JR.get(this, :negativePlatformToGameKeyMapping)))) do
-            throw({:jreturn, JR.aget(JR.get(this, :negativePlatformToGameKeyMapping), -p_id)})
+            if ((p_id < 0) && (JR.int32(-p_id) < JR.alength(JR.get(this, :negativePlatformToGameKeyMapping)))) do
+            throw({:jreturn, JR.aget(JR.get(this, :negativePlatformToGameKeyMapping), JR.int32(-p_id))})
         else
             throw({:jreturn, JR.get(JR.get(this, :gameKeyFactory), :NONE)})
         end

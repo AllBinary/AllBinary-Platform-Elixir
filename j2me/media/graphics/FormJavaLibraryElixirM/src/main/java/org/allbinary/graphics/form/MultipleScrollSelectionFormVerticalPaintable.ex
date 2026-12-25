@@ -16,6 +16,7 @@
 defmodule MultipleScrollSelectionFormVerticalPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ItemIndexPaintable
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule MultipleScrollSelectionFormVerticalPaintable do
       _ = f
       ItemIndexPaintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :multipleScrollSelectionForm, p_multipleScrollSelectionForm)
+        JR.rput(this, :multipleScrollSelectionForm, p_multipleScrollSelectionForm)
     end)
   end
 

@@ -16,6 +16,7 @@
 defmodule GameScrollMenuPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicGameDemoPaintable
   def jinterfaces(), do: [ColorChangeListener]
   def jstatic_method?(_, _), do: false
@@ -88,17 +89,17 @@ defmodule GameScrollMenuPaintable do
         JR.call(l_scrollSelectionForm, :jm_setButtonBasicColor, [p_basicColor])
         JR.lset(f, :item, nil)
         JR.lset(f, :stringComponent, nil)
-        (jloop_n66621 = fn jloop_n66621, l_index ->
+        (jloop_n74714 = fn jloop_n74714, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :item, JR.call(l_scrollSelectionForm, :jm_get, [l_index]))
             JR.lset(f, :stringComponent, JR.call(JR.lget(f, :item), :jm_getLabelStringComponent, []))
             if (JR.lget(f, :stringComponent) != nil) do
                 JR.call(JR.lget(f, :stringComponent), :jm_setForegroundBasicColor, [p_basicColor])
             end
-            jloop_n66621.(jloop_n66621, JR.int32(l_index - 1))
+            jloop_n74714.(jloop_n74714, JR.int32(l_index - 1))
           end
         end
-        jloop_n66621.(jloop_n66621, JR.int32(JR.call(l_scrollSelectionForm, :jm_size, []) - 1)))
+        jloop_n74714.(jloop_n74714, JR.int32(JR.call(l_scrollSelectionForm, :jm_size, []) - 1)))
     end)
   end
 end

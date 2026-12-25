@@ -16,6 +16,7 @@
 defmodule BasicRandomAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -40,8 +41,8 @@ defmodule BasicRandomAI do
         JR.put(this, :i_random, 0)
         
         
-        JR.put(this, :keyArray, JR.afrom([MidpCanvas.jstatic_UP(), MidpCanvas.jstatic_DOWN(), MidpCanvas.jstatic_LEFT(), MidpCanvas.jstatic_RIGHT(), MidpCanvas.jstatic_KEY_NUM1(), MidpCanvas.jstatic_KEY_NUM7(), MidpCanvas.jstatic_KEY_NUM9()]))
-        JR.put(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
+        JR.rput(this, :keyArray, JR.afrom([MidpCanvas.jstatic_UP(), MidpCanvas.jstatic_DOWN(), MidpCanvas.jstatic_LEFT(), MidpCanvas.jstatic_RIGHT(), MidpCanvas.jstatic_KEY_NUM1(), MidpCanvas.jstatic_KEY_NUM7(), MidpCanvas.jstatic_KEY_NUM9()]))
+        JR.rput(this, :myRandomFactory, MyRandomFactory.jm_getInstance())
     nil
   end
 
@@ -58,8 +59,8 @@ defmodule BasicRandomAI do
       _ = f
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         BasicRandomAI.jinitfields(this)
-        JR.put(this, :inputProbability, p_inputProbability)
-        JR.put(this, :visitor, p_visitor)
+        JR.rput(this, :inputProbability, p_inputProbability)
+        JR.rput(this, :visitor, p_visitor)
     end)
   end
 
@@ -82,7 +83,7 @@ defmodule BasicRandomAI do
                 l_size = JR.alength(JR.get(this, :keyArray))
                 JR.lset(f, :likelyhoodIntegerKeyArray, nil)
                 JR.lset(f, :index, 0)
-                JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+                JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
                     l_key = JR.aget(JR.get(this, :keyArray), JR.lget(f, :index))
                     JR.lset(f, :likelyhoodIntegerKeyArray, JR.aget(l_likelyhoodIntegerArray, l_key))
                     if ((JR.alength(l_likelyhoodIntegerArray) >= l_key) && (JR.aget(JR.lget(f, :likelyhoodIntegerKeyArray), 0) != nil)) do

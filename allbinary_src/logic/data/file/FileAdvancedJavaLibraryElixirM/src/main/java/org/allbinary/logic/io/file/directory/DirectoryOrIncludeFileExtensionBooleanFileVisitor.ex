@@ -1,66 +1,92 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.directory
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.visitor.IncludeFileExtensionsBooleanFileVisitor
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.directory
 
--module('DirectoryOrIncludeFileExtensionBooleanFileVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DirectoryOrIncludeFileExtensionBooleanFileVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('IncludeFileExtensionsBooleanFileVisitor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: IncludeFileExtensionsBooleanFileVisitor
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, includesString}, undefined),
-    ok.
+  def jparam_type(:jm_visit), do: AbFile
+  def jparam_type(_), do: nil
 
 
-new(FilterStringBasicArrayList) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilterStringBasicArrayList),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :includesString, nil)
+    nil
+  end
 
-'$init'(This, FilterStringBasicArrayList) ->
-        'IncludeFileExtensionsBooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
-        init_fields(This),
-        put({This, includesString}, undefined).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-new(FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilterStringBasicArrayList, IncludesString),
-    This.
 
-'$init'(This, FilterStringBasicArrayList, IncludesString) when (is_list(IncludesString) orelse IncludesString =:= undefined) ->
-        'IncludeFileExtensionsBooleanFileVisitor':'$init'(This, FilterStringBasicArrayList),
-        init_fields(This),
-        put({This, includesString}, IncludesString).
+  def jnew(p_filterStringBasicArrayList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filterStringBasicArrayList)
+    this
+  end
 
-visit(This, File) ->
-        try
-        case (get({File, '$class'})):isDirectory(File) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        case ((get({This, includesString}) =:= undefined) orelse ((fun(Target_N66028) -> (get({Target_N66028, '$class'})):indexOf(Target_N66028, get({This, includesString})) end)((get({File, '$class'})):getAbsolutePath(File)) >= 0)) of
-            true ->
-            throw({'$return', 'IncludeFileExtensionsBooleanFileVisitor':visit(This, File)});
-            false ->
-            throw({'$return', false})
+  def jinit(this, p_filterStringBasicArrayList) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        IncludeFileExtensionsBooleanFileVisitor.jinit(this, p_filterStringBasicArrayList)
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor.jinitfields(this)
+        JR.rput(this, :includesString, nil)
+    end)
+  end
+
+
+  def jnew(p_filterStringBasicArrayList, p_includesString) when (is_binary(p_includesString) or is_nil(p_includesString)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filterStringBasicArrayList, p_includesString)
+    this
+  end
+
+  def jinit(this, p_filterStringBasicArrayList, p_includesString) when (is_binary(p_includesString) or is_nil(p_includesString)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        IncludeFileExtensionsBooleanFileVisitor.jinit(this, p_filterStringBasicArrayList)
+        DirectoryOrIncludeFileExtensionBooleanFileVisitor.jinitfields(this)
+        JR.rput(this, :includesString, p_includesString)
+    end)
+  end
+
+
+  def jm_visit(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(p_file, :jm_isDirectory, []) do
+            throw({:jreturn, true})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        if ((JR.get(this, :includesString) == nil) || (JR.call(JR.call(p_file, :jm_getAbsolutePath, []), :jm_indexOf, [JR.get(this, :includesString)]) >= 0)) do
+            throw({:jreturn, JR.scall(IncludeFileExtensionsBooleanFileVisitor, :jm_visit, [this, p_file])})
+        else
+            throw({:jreturn, false})
+        end
+    end)
+  end
+end
+
 

@@ -1,51 +1,71 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.thread
-% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvas
-% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
-% import org.allbinary.image.ImageCache
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.thread
 
--module('ConcurrentImageLoadingProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ConcurrentImageLoadingProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseImageLoadingProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BaseImageLoadingProcessor
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, runnable}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(ImageCache) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageCache),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :runnable, nil)
+    nil
+  end
 
-'$init'(This, ImageCache) ->
-    'BaseImageLoadingProcessor':'$init'(This),
-    init_fields(This),
-        put({This, runnable}, 'ImageCacheRunnable':new(ImageCache)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-runTask(This) ->
-        case (not (get({get({This, runnable}), '$class'})):isRunning(get({This, runnable}))) of
-            true ->
-            (fun(Target_N66600) -> (get({Target_N66600, '$class'})):runTask(Target_N66600, get({This, runnable})) end)('ImageThreadPool':getInstance());
-            false -> ok
-        end.
-% Java nested class ImageCacheRunnable: move it to its own module 'ImageCacheRunnable'
+
+  def jnew(p_imageCache) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageCache)
+    this
+  end
+
+  def jinit(this, p_imageCache) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BaseImageLoadingProcessor.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :runnable, ImageCacheRunnable.jnew(this, p_imageCache))
+    end)
+  end
+
+
+  def jm_runTask(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !JR.call(JR.get(this, :runnable), :jm_isRunning, []) do
+            JR.call(ImageThreadPool.jm_getInstance(), :jm_runTask, [JR.get(this, :runnable)])
+        end
+    end)
+  end
+end
+
 

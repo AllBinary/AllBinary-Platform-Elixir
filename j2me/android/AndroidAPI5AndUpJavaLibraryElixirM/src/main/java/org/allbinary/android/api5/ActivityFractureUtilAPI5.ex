@@ -1,74 +1,121 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.api5
-% import android.app.Activity
-% import org.allbinary.input.motion.button.TouchScreenTypeFactory
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.android.api1.ActivityFractureUtilAPI1
-% import org.allbinary.input.motion.button.TouchScreenFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.api5
 
--module('ActivityFractureUtilAPI5').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ActivityFractureUtilAPI5 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ActivityFractureUtilAPI1', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ActivityFractureUtilAPI1
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, instance5}, 'ActivityFractureUtilAPI5':new()),
-    ok.
+  def jparam_type(:jm_process), do: Activity
+  def jparam_type(:jm_isTouch), do: Activity
+  def jparam_type(:jm_isMultiTouch), do: Activity
+  def jparam_type(:jm_isMultiTouchDistinct), do: Activity
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH'}, "android.hardware.touchscreen.multitouch"),
-    put({This, 'FEATURE_TOUCHSCREEN'}, "android.hardware.touchscreen"),
-    put({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'}, "android.hardware.touchscreen.multitouch.distinct"),
-    ok.
+def jstatic_instance5(), do: JR.static_get(__MODULE__, :instance5, fn -> nil end)
+  def jstatic_set_instance5(value), do: JR.static_put(__MODULE__, :instance5, value)
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance5, fn -> jstatic_set_instance5(ActivityFractureUtilAPI5.jnew()) end)
+    end)
+    nil
+  end
 
-'$init'(This) ->
-    'ActivityFractureUtilAPI1':'$init'(This),
-    init_fields(This).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :FEATURE_TOUCHSCREEN_MULTITOUCH, nil)
+    JR.put(this, :FEATURE_TOUCHSCREEN, nil)
+    JR.put(this, :FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :FEATURE_TOUCHSCREEN_MULTITOUCH, "android.hardware.touchscreen.multitouch")
+        JR.rput(this, :FEATURE_TOUCHSCREEN, "android.hardware.touchscreen")
+        JR.rput(this, :FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT, "android.hardware.touchscreen.multitouch.distinct")
+    nil
+  end
+
+  def jinit(this) do
+    ActivityFractureUtilAPI1.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ActivityFractureUtilAPI5', instance5}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ActivityFractureUtilAPI5.jstatic_instance5()
+  end
 
-process(This, Activity) ->
-        TouchScreenFactory = 'TouchScreenFactory':getInstance(),
-        TouchScreenTypeFactory = 'TouchScreenTypeFactory':getInstance(),
-        (get({TouchScreenFactory, '$class'})):setTouch(TouchScreenFactory, (get({This, '$class'})):isTouch(This, Activity)),
-        (get({TouchScreenFactory, '$class'})):setMultiTouch(TouchScreenFactory, (get({This, '$class'})):isMultiTouch(This, Activity)),
-        (get({TouchScreenFactory, '$class'})):setMultiTouchDistinct(TouchScreenFactory, (get({This, '$class'})):isMultiTouchDistinct(This, Activity)),
-        (get({TouchScreenTypeFactory, '$class'})):update(TouchScreenTypeFactory, Activity),
-        CommonStrings = 'CommonStrings':getInstance(),
-        'PreLogUtil':put((get({TouchScreenFactory, '$class'})):toString(TouchScreenFactory), This, get({CommonStrings, 'PROCESS'})).
 
-isTouch(This, Activity) ->
-        (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN'})).
+  def jm_process(this, p_activity) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_touchScreenFactory = TouchScreenFactory.jm_getInstance()
+        l_touchScreenTypeFactory = TouchScreenTypeFactory.jm_getInstance()
+        JR.call(l_touchScreenFactory, :jm_setTouch, [__MODULE__.jm_isTouch(this, p_activity)])
+        JR.call(l_touchScreenFactory, :jm_setMultiTouch, [__MODULE__.jm_isMultiTouch(this, p_activity)])
+        JR.call(l_touchScreenFactory, :jm_setMultiTouchDistinct, [__MODULE__.jm_isMultiTouchDistinct(this, p_activity)])
+        JR.call(l_touchScreenTypeFactory, :jm_update, [p_activity])
+        l_commonStrings = CommonStrings.jm_getInstance()
+        PreLogUtil.jm_put(JR.call(l_touchScreenFactory, :jm_toString, []), this, JR.get(l_commonStrings, :PROCESS))
+    end)
+  end
 
-isMultiTouch(This, Activity) ->
-        (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH'})).
 
-isMultiTouchDistinct(This, Activity) ->
-        (get({This, '$class'})):isFeature(This, Activity, get({This, 'FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT'})).
+  def jm_isTouch(this, p_activity) do
+    _ = this
+    __MODULE__.jm_isFeature(this, p_activity, JR.get(this, :FEATURE_TOUCHSCREEN))
+  end
 
-isFeature(This, Activity, Property) when (is_list(Property) orelse Property =:= undefined) ->
-        (fun(Target_N66730) -> (get({Target_N66730, '$class'})):hasSystemFeature(Target_N66730, Property) end)((get({Activity, '$class'})):getPackageManager(Activity)).
+
+  def jm_isMultiTouch(this, p_activity) do
+    _ = this
+    __MODULE__.jm_isFeature(this, p_activity, JR.get(this, :FEATURE_TOUCHSCREEN_MULTITOUCH))
+  end
+
+
+  def jm_isMultiTouchDistinct(this, p_activity) do
+    _ = this
+    __MODULE__.jm_isFeature(this, p_activity, JR.get(this, :FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT))
+  end
+
+
+  def jm_isFeature(this, p_activity, p_property) when (is_binary(p_property) or is_nil(p_property)) do
+    _ = this
+    JR.call(JR.call(p_activity, :jm_getPackageManager, []), :jm_hasSystemFeature, [p_property])
+  end
+
+  def jm_isFeature(this, a1, a2), do: JR.scall(ActivityFractureUtilAPI1, :jm_isFeature, [this, a1, a2])
+end
+
 

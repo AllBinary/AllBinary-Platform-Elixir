@@ -16,6 +16,7 @@
 defmodule CollidableCompositeLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryGameLayer
   def jinterfaces(), do: [CollidableInterfaceCompositeInterface]
   def jstatic_method?(:jm_getNullInstance, 0), do: true
@@ -25,8 +26,18 @@ defmodule CollidableCompositeLayer do
   def jparam_type(:jm_toStringAppend), do: StringMaker
   def jparam_type(_), do: nil
 
-def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, fn -> nil end)
   def jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER(value), do: JR.static_put(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_COLLIDABLE_COMPOSITE_LAYER, fn -> jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,13 +49,14 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :collidableInferface, JR.call(CollidableNeverCollideBehaviorFactory.jm_getInstance(), :jm_createBehavior, []))
+        JR.rput(this, :collidableInferface, JR.call(CollidableNeverCollideBehaviorFactory.jm_getInstance(), :jm_createBehavior, []))
     nil
   end
 
 
   def jm_getNullInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (CollidableCompositeLayer.jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             CollidableCompositeLayer.jstatic_set_NULL_COLLIDABLE_COMPOSITE_LAYER(CollidableCompositeLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION(), CollidableNeverCollideBehaviorFactory.jm_getInstance()))
@@ -93,7 +105,7 @@ def jstatic_NULL_COLLIDABLE_COMPOSITE_LAYER(), do: JR.static_get(__MODULE__, :NU
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :collidableInferface, p_collidableInferface)
+        JR.rput(this, :collidableInferface, p_collidableInferface)
     end)
   end
 

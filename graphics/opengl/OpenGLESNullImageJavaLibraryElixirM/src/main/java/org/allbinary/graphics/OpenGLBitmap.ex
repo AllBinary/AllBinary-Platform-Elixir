@@ -4,6 +4,7 @@
 defmodule OpenGLBitmap do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PlatformBitmapBase
   def jstatic_method?(_, _), do: false
 
@@ -37,7 +38,7 @@ defmodule OpenGLBitmap do
       _ = f
       PlatformBitmapBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :bitmap, p_bitmap)
+        JR.rput(this, :bitmap, p_bitmap)
     end)
   end
 

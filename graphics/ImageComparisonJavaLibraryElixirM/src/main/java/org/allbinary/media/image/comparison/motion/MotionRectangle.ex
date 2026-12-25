@@ -1,57 +1,105 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.motion
-% import java.awt.Rectangle
-% import java.util.Vector
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
--module('MotionRectangle').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements Cloneable
+defmodule MotionRectangle do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, rectangle}, undefined),
-    put({This, pixelDeltaVector}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [Cloneable]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setRectangle), do: J.Rectangle
+  def jparam_type(:jm_setPixelDeltaVector), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-new(Rectangle) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Rectangle),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rectangle, nil)
+    JR.put(this, :pixelDeltaVector, nil)
+    nil
+  end
 
-'$init'(This, Rectangle) ->
-    init_fields(This),
-        (get({This, '$class'})):setRectangle(This, Rectangle),
-        (get({This, '$class'})):setPixelDeltaVector(This, 'BasicArrayListD':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getRectangle(This) ->
-        get({This, rectangle}).
 
-setRectangle(This, Rectangle) ->
-        put({This, rectangle}, Rectangle).
+  def jnew(p_rectangle) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_rectangle)
+    this
+  end
 
-getPixelDeltaVector(This) ->
-        get({This, pixelDeltaVector}).
+  def jinit(this, p_rectangle) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setRectangle, [p_rectangle])
+        JR.call(this, :jm_setPixelDeltaVector, [BasicArrayListD.jnew()])
+    end)
+  end
 
-setPixelDeltaVector(This, PixelDeltaVector) ->
-        put({This, pixelDeltaVector}, PixelDeltaVector).
 
-clone(This) ->
-        MotionRectangle = 'MotionRectangle':new((fun(Target_N66123) -> (get({Target_N66123, '$class'})):clone(Target_N66123) end)((get({This, '$class'})):getRectangle(This))),
-        (get({MotionRectangle, '$class'})):setPixelDeltaVector(MotionRectangle, (fun(Target_N66192) -> (get({Target_N66192, '$class'})):clone(Target_N66192) end)((get({This, '$class'})):getPixelDeltaVector(This))),
-        MotionRectangle.
+  def jm_getRectangle(this) do
+    _ = this
+    JR.get(this, :rectangle)
+  end
+
+
+  def jm_setRectangle(this, p_rectangle) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :rectangle, p_rectangle)
+    end)
+  end
+
+
+  def jm_getPixelDeltaVector(this) do
+    _ = this
+    JR.get(this, :pixelDeltaVector)
+  end
+
+
+  def jm_setPixelDeltaVector(this, p_pixelDeltaVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :pixelDeltaVector, p_pixelDeltaVector)
+    end)
+  end
+
+
+  def jm_clone(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_motionRectangle = MotionRectangle.jnew(JR.call(JR.call(this, :jm_getRectangle, []), :jm_clone, []))
+        JR.call(l_motionRectangle, :jm_setPixelDeltaVector, [JR.call(JR.call(this, :jm_getPixelDeltaVector, []), :jm_clone, [])])
+        throw({:jreturn, l_motionRectangle})
+    end)
+  end
+end
+
 

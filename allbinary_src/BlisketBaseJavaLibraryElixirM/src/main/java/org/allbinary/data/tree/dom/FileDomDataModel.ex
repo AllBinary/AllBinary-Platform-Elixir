@@ -1,45 +1,71 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.dom
-% import java.util.HashMap
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.io.file.AbFile
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
--module('FileDomDataModel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule FileDomDataModel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, file}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(File) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, File),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :file, nil)
+    nil
+  end
 
-'$init'(This, File) ->
-    init_fields(This),
-        put({This, file}, File).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        TableMappingInterface = 'FileTableMapping':new(get({This, file})),
-        HashMap = (get({TableMappingInterface, '$class'})):toHashMap(TableMappingInterface),
-        'ModDomHelper':createNodeWithValueNodes(Document, "file", HashMap).
+
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
+
+  def jinit(this, p_file) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :file, p_file)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_tableMappingInterface = FileTableMapping.jnew(JR.get(this, :file))
+        l_hashMap = JR.call(l_tableMappingInterface, :jm_toHashMap, [])
+        throw({:jreturn, ModDomHelper.jm_createNodeWithValueNodes(p_document, "file", l_hashMap)})
+    end)
+  end
+end
+
 

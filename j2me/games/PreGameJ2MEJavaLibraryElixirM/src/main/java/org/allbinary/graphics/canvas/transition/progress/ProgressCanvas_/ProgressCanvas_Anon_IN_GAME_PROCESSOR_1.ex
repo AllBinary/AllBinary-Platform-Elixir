@@ -16,6 +16,7 @@
 defmodule ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Processor
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule ProgressCanvas_Anon_IN_GAME_PROCESSOR_1 do
       _ = f
         Processor.jinit(this)
         ProgressCanvas_Anon_IN_GAME_PROCESSOR_1.jinitfields(this)
-        JR.put(this, :pathFindingThreadPool, PathFindingThreadPool.jm_getInstance())
+        JR.rput(this, :pathFindingThreadPool, PathFindingThreadPool.jm_getInstance())
     end)
   end
 

@@ -1,362 +1,621 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.tools
-% import java.awt
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.swing.tree.DefaultMutableTreeNode
-% import javax.swing.tree.MutableTreeNode
-% import org.allbinary.dom.DomHelper
-% import org.allbinary.game.input.GameInputStrings
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.graphics.j2me.StatusFactory
-% import org.allbinary.graphics.j2me.workarea.canvas.CanvasDom
-% import org.allbinary.graphics.j2me.workarea.canvas.IntegerDimension
-% import org.allbinary.graphics.pipeline.BasicGraphicsPipeline
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.math.PositionStrings
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.tools
 
--module('LinesGraphicItem').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements GraphicItemInterface
+defmodule LinesGraphicItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'RECT'}, "rect"),
-    put({?MODULE, 'ARC'}, "arc"),
-    put({?MODULE, 'STRING'}, "string"),
-    put({?MODULE, 'CHAR'}, "char"),
-    put({?MODULE, 'IMAGE'}, "image"),
-    put({?MODULE, item}, 0),
-    put({?MODULE, 'NAME'}, "Line Tool"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [GraphicItemInterface]
+  def jstatic_method?(:jm_getStaticName, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameInputStrings}, 'GameInputStrings':getInstance()),
-    put({This, treeNode}, undefined),
-    put({This, pointTreeNodeVector}, undefined),
-    put({This, currentMousePoint}, undefined),
-    put({This, fulcrumPoint}, undefined),
-    put({This, active}, false),
-    put({This, theta}, 0.0),
-    put({This, color}, 'Color':new((fun(Target_N66789) -> (get({Target_N66789, '$class'})):intValue(Target_N66789) end)(get({'BasicColorFactory':getInstance(), 'WHITE'})))),
-    put({This, points}, undefined),
-    ok.
+  def jparam_type(:jm_duplicatePoints), do: BasicArrayList
+  def jparam_type(:jm_setFulcrumPoint), do: GPoint
+  def jparam_type(:jm_toDom), do: CanvasDom
+  def jparam_type(:jm_setPointsInterface), do: Points
+  def jparam_type(:jm_setColor), do: J.Color
+  def jparam_type(:jm_mouseEntered), do: J.MouseEvent
+  def jparam_type(:jm_mouseExited), do: J.MouseEvent
+  def jparam_type(:jm_keyPressed), do: J.KeyEvent
+  def jparam_type(:jm_keyReleased), do: J.KeyEvent
+  def jparam_type(:jm_keyTyped), do: J.KeyEvent
+  def jparam_type(_), do: nil
+
+def jstatic_RECT(), do: "rect"
+  def jstatic_set_RECT(value), do: JR.static_put(__MODULE__, :RECT, value)
+def jstatic_ARC(), do: "arc"
+  def jstatic_set_ARC(value), do: JR.static_put(__MODULE__, :ARC, value)
+def jstatic_STRING(), do: "string"
+  def jstatic_set_STRING(value), do: JR.static_put(__MODULE__, :STRING, value)
+def jstatic_CHAR(), do: "char"
+  def jstatic_set_CHAR(value), do: JR.static_put(__MODULE__, :CHAR, value)
+def jstatic_IMAGE(), do: "image"
+  def jstatic_set_IMAGE(value), do: JR.static_put(__MODULE__, :IMAGE, value)
+def jstatic_item(), do: JR.static_get(__MODULE__, :item, fn -> 0 end)
+  def jstatic_set_item(value), do: JR.static_put(__MODULE__, :item, value)
+def jstatic_NAME(), do: "Line Tool"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :gameInputStrings, nil)
+    JR.put(this, :treeNode, nil)
+    JR.put(this, :pointTreeNodeVector, nil)
+    JR.put(this, :currentMousePoint, nil)
+    JR.put(this, :fulcrumPoint, nil)
+    JR.put(this, :active, false)
+    JR.put(this, :theta, 0.0)
+    JR.put(this, :color, nil)
+    JR.put(this, :points, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :gameInputStrings, GameInputStrings.jm_getInstance())
+        
+        
+        
+        
+        JR.put(this, :active, false)
+        JR.put(this, :theta, 0.0)
+        JR.rput(this, :color, J.Color.jnew(JR.call(JR.get(BasicColorFactory.jm_getInstance(), :WHITE), :jm_intValue, [])))
+        
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, points}, 'Points':new()),
-        try
-            (get({This, '$class'})):init(This),
-            put({This, active}, true)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :points, Points.jnew())
+        try do
+            JR.call(this, :jm_init, [])
+            JR.put(this, :active, true)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-new(LinesNode) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, LinesNode),
-    This.
 
-'$init'(This, LinesNode) ->
-    init_fields(This),
-        put({This, points}, 'Points':new()),
-        (get({This, '$class'})):init(This),
-        put({This, active}, false),
-        LineNodes = (fun(Target_N67173) -> (get({Target_N67173, '$class'})):getWithoutTextNodes(Target_N67173, (get({LinesNode, '$class'})):getChildNodes(LinesNode)) end)('DomHelper':getInstance()),
-        NumberOfLines = (get({LineNodes, '$class'})):size(LineNodes),
-        lists:foreach(fun(Index) ->
-            LineNode = (get({LineNodes, '$class'})):get(LineNodes, Index),
-            PointNodes = (fun(Target_N67356) -> (get({Target_N67356, '$class'})):getWithoutTextNodes(Target_N67356, (get({LineNode, '$class'})):getChildNodes(LineNode)) end)('DomHelper':getInstance()),
-            PointOneNode = (fun(Target_N67426) -> (get({Target_N67426, '$class'})):searchNodeList(Target_N67426, get({'PointsDomUtil':getInstance(), 'POINTONE'}), PointNodes) end)('DomHelper':getInstance()),
-            (get({This, '$class'})):addPoint(This, (get({PointOneNode, '$class'})):getChildNodes(PointOneNode)),
-            case (Index =:= (NumberOfLines - 1)) of
-                true ->
-                PointTwoNode = (fun(Target_N67584) -> (get({Target_N67584, '$class'})):searchNodeList(Target_N67584, get({'PointsDomUtil':getInstance(), 'POINTTWO'}), PointNodes) end)('DomHelper':getInstance()),
-                (get({This, '$class'})):addPoint(This, (get({PointTwoNode, '$class'})):getChildNodes(PointTwoNode));
-                false -> ok
+  def jnew(p_linesNode) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_linesNode)
+    this
+  end
+
+  def jinit(this, p_linesNode) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :points, Points.jnew())
+        JR.call(this, :jm_init, [])
+        JR.put(this, :active, false)
+        l_lineNodes = JR.call(DomHelper.jm_getInstance(), :jm_getWithoutTextNodes, [JR.call(p_linesNode, :jm_getChildNodes, [])])
+        l_numberOfLines = JR.call(l_lineNodes, :jm_size, [])
+        (jloop_n79260 = fn jloop_n79260, l_index ->
+          if (l_index < l_numberOfLines) do
+            l_lineNode = JR.call(l_lineNodes, :jm_get, [l_index])
+            l_pointNodes = JR.call(DomHelper.jm_getInstance(), :jm_getWithoutTextNodes, [JR.call(l_lineNode, :jm_getChildNodes, [])])
+            l_pointOneNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [JR.get(PointsDomUtil.jm_getInstance(), :POINTONE), l_pointNodes])
+            __MODULE__.jm_addPoint(this, JR.call(l_pointOneNode, :jm_getChildNodes, []))
+            if (l_index == JR.int32(l_numberOfLines - 1)) do
+                l_pointTwoNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [JR.get(PointsDomUtil.jm_getInstance(), :POINTTWO), l_pointNodes])
+                __MODULE__.jm_addPoint(this, JR.call(l_pointTwoNode, :jm_getChildNodes, []))
             end
-        end, lists:seq(0, NumberOfLines - 1)),
-        case (NumberOfLines =:= 0) of
-            true ->
-            erlang:error({'Exception', "Lines node does not contain a line"});
-            false -> ok
-        end.
-
-% throws Exception
-init(This) ->
-        put({This, treeNode}, 'DefaultMutableTreeNode':new((get({'PointsDomUtil':getInstance(), 'LINES'}) + get({'LinesGraphicItem', item})))),
-        put({'LinesGraphicItem', item}, get({'LinesGraphicItem', item}) + 1),
-        (get({get({This, points}), '$class'})):init(get({This, points})),
-        put({This, pointTreeNodeVector}, 'BasicArrayListD':new()),
-        put({This, fulcrumPoint}, (fun(Target_N68044) -> (get({Target_N68044, '$class'})):createXY(Target_N68044, 0, 0) end)('PointFactory':getInstance())).
-
-% throws Exception
-translate(This, X, Y) when is_integer(X), is_integer(Y) ->
-        (fun(Target_N68120) -> (get({Target_N68120, '$class'})):setStatus(Target_N68120, lists:concat(["Translating: ", (get({get({This, points}), '$class'})):getPoints(get({This, points}))])) end)('StatusFactory':getInstance()),
-        BasicGraphicsPipeline = 'BasicGraphicsPipeline':new((get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-        (get({BasicGraphicsPipeline, '$class'})):translate(BasicGraphicsPipeline, X, Y),
-        put({This, points}, 'Points':new()),
-        (get({get({This, points}), '$class'})):addPoints(get({This, points}), (get({BasicGraphicsPipeline, '$class'})):getMatrix(BasicGraphicsPipeline)).
-
-setRotate(This, Theta) when is_number(Theta) ->
-        put({local, theta}, Theta),
-        (fun Loop() -> case (get({local, theta}) > (2 * get({'Math', 'PI'}))) of true ->
-            put({local, theta}, (get({local, theta}) - (2 * get({'Math', 'PI'})))),
-            Loop();
-        false -> ok end end)(),
-        (fun Loop() -> case (get({local, theta}) < 0.0) of true ->
-            put({local, theta}, (get({local, theta}) + (2 * get({'Math', 'PI'})))),
-            Loop();
-        false -> ok end end)(),
-        put({This, theta}, get({local, theta})).
-
-addRotate(This, Theta) when is_number(Theta) ->
-        (get({This, '$class'})):setRotate(This, (get({This, theta}) + Theta)).
-
-setAngle(This, Angle) when is_number(Angle) ->
-        (get({This, '$class'})):setRotate(This, ((Angle) * math:pi() / 180)).
-
-addAngle(This, Angle) when is_number(Angle) ->
-        (get({This, '$class'})):setRotate(This, (get({This, theta}) + ((Angle) * math:pi() / 180))).
-
-getTreeNode(This) ->
-        get({This, treeNode}).
-
-getName(This) ->
-        get({'LinesGraphicItem', 'NAME'}).
-
-getStaticName() ->
-        get({'LinesGraphicItem', 'NAME'}).
-
-% throws Exception
-addPoint(This, PointNodes) ->
-        List = (fun(Target_N69130) -> (get({Target_N69130, '$class'})):getWithoutTextNodes(Target_N69130, PointNodes) end)('DomHelper':getInstance()),
-        XNode = (fun(Target_N69192) -> (get({Target_N69192, '$class'})):searchNodeList(Target_N69192, get({'PositionStrings':getInstance(), 'X'}), List) end)('DomHelper':getInstance()),
-        XTextNode = (get({XNode, '$class'})):getFirstChild(XNode),
-        XInteger = (get({XTextNode, '$class'})):getNodeValue(XTextNode),
-        YNode = (fun(Target_N69379) -> (get({Target_N69379, '$class'})):searchNodeList(Target_N69379, get({'PositionStrings':getInstance(), 'Y'}), List) end)('DomHelper':getInstance()),
-        YTextNode = (get({YNode, '$class'})):getFirstChild(YNode),
-        YInteger = (get({YTextNode, '$class'})):getNodeValue(YTextNode),
-        Point = (fun(Target_N69566) -> (get({Target_N69566, '$class'})):createXY(Target_N69566, (get({XInteger, '$class'})):intValue(XInteger), (get({YInteger, '$class'})):intValue(YInteger)) end)('PointFactory':getInstance()),
-        (get({This, '$class'})):addPoint(This, Point)
-% unreachable Java overload addPoint(GPoint point) has the same guards as an earlier clause
-.
+            jloop_n79260.(jloop_n79260, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n79260.(jloop_n79260, 0))
+        if (l_numberOfLines == 0) do
+            throw({:jexception, JR.exception("Exception", "Lines node does not contain a line")})
+        end
+    end)
+  end
 
 
-removePoint(This) ->
-        put({local, point}, undefined),
-        case ((get({get({This, points}), '$class'})):getSize(get({This, points})) > 0) of
-            true ->
-            LastPoint = ((get({get({This, points}), '$class'})):getSize(get({This, points})) - 1),
-            put({local, point}, (fun(Target_N70147) -> (get({Target_N70147, '$class'})):removeAt(Target_N70147, LastPoint) end)((get({get({This, points}), '$class'})):getPoints(get({This, points})))),
-            Index = ((get({get({This, pointTreeNodeVector}), '$class'})):size(get({This, pointTreeNodeVector})) - 1),
-            case (Index > 0) of
-                true ->
-                (get({get({This, treeNode}), '$class'})):remove(get({This, treeNode}), (get({get({This, pointTreeNodeVector}), '$class'})):get(get({This, pointTreeNodeVector}), Index)),
-                (get({get({This, pointTreeNodeVector}), '$class'})):remove(get({This, pointTreeNodeVector}), Index);
-                false -> ok
-            end;
-            false -> ok
-        end,
-        get({local, point}).
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :treeNode, DefaultMutableTreeNode.jnew(JR.str(JR.get(PointsDomUtil.jm_getInstance(), :LINES)) <> JR.str(LinesGraphicItem.jstatic_item())))
+        JR.postinc(LinesGraphicItem, :item, 1, :int32)
+        JR.call(JR.get(this, :points), :jm_init, [])
+        JR.rput(this, :pointTreeNodeVector, BasicArrayListD.jnew())
+        JR.rput(this, :fulcrumPoint, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [0, 0]))
+    end)
+  end
 
-isActive(This) ->
-        get({This, active}).
 
-deactivate(This) ->
-        put({This, active}, false).
+  def jm_translate(this, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(StatusFactory.jm_getInstance(), :jm_setStatus, ["Translating: " <> JR.str(JR.call(JR.get(this, :points), :jm_getPoints, []))])
+        l_basicGraphicsPipeline = BasicGraphicsPipeline.jnew(JR.call(JR.get(this, :points), :jm_getPoints, []))
+        JR.call(l_basicGraphicsPipeline, :jm_translate, [p_x, p_y])
+        JR.rput(this, :points, Points.jnew())
+        JR.call(JR.get(this, :points), :jm_addPoints, [JR.call(l_basicGraphicsPipeline, :jm_getMatrix, [])])
+    end)
+  end
 
-activate(This) ->
-        put({This, active}, true).
 
-% throws Exception
-duplicatePoints(This, List) ->
-        Size = (get({List, '$class'})):size(List),
-        lists:foreach(fun(Index) ->
-            Point = (get({List, '$class'})):get(List, Index),
-            case (Point =/= undefined) of
-                true ->
-                (fun(Target_N70705) -> (get({Target_N70705, '$class'})):add(Target_N70705, (fun(Target_N70733) -> (get({Target_N70733, '$class'})):createXY(Target_N70733, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)('PointFactory':getInstance())) end)((get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-                (get({get({This, pointTreeNodeVector}), '$class'})):add(get({This, pointTreeNodeVector}), 'DefaultMutableTreeNode':new((get({Point, '$class'})):toString(Point))),
-                (get({get({This, treeNode}), '$class'})):add(get({This, treeNode}), (get({get({This, pointTreeNodeVector}), '$class'})):get(get({This, pointTreeNodeVector}), ((get({get({This, pointTreeNodeVector}), '$class'})):size(get({This, pointTreeNodeVector})) - 1)));
-                false -> ok
+  def jm_setRotate(this, p_theta) when is_number(p_theta) do
+    p_theta = p_theta * 1.0
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      JR.lset(f, :theta, p_theta)
+        JR.jwhile(fn -> (JR.lget(f, :theta) > (2.0 * J.Math.jstatic_PI())) end, fn ->
+            JR.lset(f, :theta, (JR.lget(f, :theta) - (2.0 * J.Math.jstatic_PI())))
+        end)
+        JR.jwhile(fn -> (JR.lget(f, :theta) < 0.0) end, fn ->
+            JR.lset(f, :theta, (JR.lget(f, :theta) + (2.0 * J.Math.jstatic_PI())))
+        end)
+        JR.put(this, :theta, JR.lget(f, :theta))
+    end)
+  end
+
+
+  def jm_addRotate(this, p_theta) when is_number(p_theta) do
+    p_theta = p_theta * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setRotate, [(JR.get(this, :theta) + p_theta)])
+    end)
+  end
+
+
+  def jm_setAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setRotate, [:math.toRadians(p_angle)])
+    end)
+  end
+
+
+  def jm_addAngle(this, p_angle) when is_number(p_angle) do
+    p_angle = p_angle * 1.0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setRotate, [(JR.get(this, :theta) + :math.toRadians(p_angle))])
+    end)
+  end
+
+
+  def jm_getTreeNode(this) do
+    _ = this
+    JR.get(this, :treeNode)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    LinesGraphicItem.jstatic_NAME()
+  end
+
+
+  def jm_getStaticName() do
+    LinesGraphicItem.jstatic_NAME()
+  end
+
+
+  def jm_addPoint(this, p_pointNodes) do
+    cond do
+      JR.instance_of(p_pointNodes, NodeList) -> jm_addPoint__LNodeList_2(this, p_pointNodes)
+      true -> jm_addPoint__LGPoint_2(this, p_pointNodes)
+    end
+  end
+
+  # Java overload addPoint(GPoint point) has the guards of an earlier clause: that clause picks it by the argument classes
+
+  def jm_addPoint__LNodeList_2(this, p_pointNodes) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_list = JR.call(DomHelper.jm_getInstance(), :jm_getWithoutTextNodes, [p_pointNodes])
+        l_xNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [JR.get(PositionStrings.jm_getInstance(), :X), l_list])
+        l_xTextNode = JR.call(l_xNode, :jm_getFirstChild, [])
+        l_xInteger = JR.call(l_xTextNode, :jm_getNodeValue, [])
+        l_yNode = JR.call(DomHelper.jm_getInstance(), :jm_searchNodeList, [JR.get(PositionStrings.jm_getInstance(), :Y), l_list])
+        l_yTextNode = JR.call(l_yNode, :jm_getFirstChild, [])
+        l_yInteger = JR.call(l_yTextNode, :jm_getNodeValue, [])
+        l_point = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(l_xInteger, :jm_intValue, []), JR.call(l_yInteger, :jm_intValue, [])])
+        __MODULE__.jm_addPoint(this, l_point)
+    end)
+  end
+
+  def jm_addPoint__LGPoint_2(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(JR.get(this, :points), :jm_getPoints, []), :jm_add, [p_point])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(p_point, :jm_toString, []), this, "addPoint"])
+        JR.call(JR.get(this, :pointTreeNodeVector), :jm_add, [DefaultMutableTreeNode.jnew(JR.call(p_point, :jm_toString, []))])
+        JR.call(JR.get(this, :treeNode), :jm_add, [JR.call(JR.get(this, :pointTreeNodeVector), :jm_get, [JR.int32(JR.call(JR.get(this, :pointTreeNodeVector), :jm_size, []) - 1)])])
+    end)
+  end
+
+
+
+  def jm_removePoint(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :point, nil)
+        if (JR.call(JR.get(this, :points), :jm_getSize, []) > 0) do
+            l_lastPoint = JR.int32(JR.call(JR.get(this, :points), :jm_getSize, []) - 1)
+            JR.lset(f, :point, JR.call(JR.call(JR.get(this, :points), :jm_getPoints, []), :jm_removeAt, [l_lastPoint]))
+            l_index = JR.int32(JR.call(JR.get(this, :pointTreeNodeVector), :jm_size, []) - 1)
+            if (l_index > 0) do
+                JR.call(JR.get(this, :treeNode), :jm_remove, [JR.call(JR.get(this, :pointTreeNodeVector), :jm_get, [l_index])])
+                JR.call(JR.get(this, :pointTreeNodeVector), :jm_remove, [l_index])
             end
-        end, lists:seq(0, Size - 1)).
+        end
+        throw({:jreturn, JR.lget(f, :point)})
+    end)
+  end
 
-% throws Exception
-duplicate(This) ->
-        LinesGraphicItem = 'LinesGraphicItem':new(),
-        (get({LinesGraphicItem, '$class'})):duplicatePoints(LinesGraphicItem, (get({get({This, points}), '$class'})):getPoints(get({This, points}))),
-        (get({LinesGraphicItem, '$class'})):deactivate(LinesGraphicItem),
-        LinesGraphicItem.
 
-getAngle(This) ->
-        ((get({This, theta})) * 180 / math:pi()).
+  def jm_isActive(this) do
+    _ = this
+    JR.get(this, :active)
+  end
 
-setFulcrumPoint(This, Point) ->
-        put({This, fulcrumPoint}, Point).
 
-paint(This, G, CanvasAngle, Dimension, X, Y) when is_integer(X), is_integer(Y) ->
-        try
-            Graphics = G,
-            (get({Graphics, '$class'})):setColor(Graphics, (get({This, '$class'})):getColor(This)),
-            (get({Graphics, '$class'})):setStroke(Graphics, 'BasicStroke':new(X)),
-            case ((get({This, '$class'})):isActive(This) andalso (get({This, currentMousePoint}) =/= undefined)) of
-                true ->
-                (fun(Target_N71530) -> (get({Target_N71530, '$class'})):add(Target_N71530, get({This, currentMousePoint})) end)((get({get({This, points}), '$class'})):getPoints(get({This, points})));
-                false -> ok
-            end,
-            TempPointVector = (fun(Target_N71586) -> (get({Target_N71586, '$class'})):doTransforms(Target_N71586, (get({get({This, points}), '$class'})):getPoints(get({This, points})), CanvasAngle, (fun(Target_N71638) -> (get({Target_N71638, '$class'})):createXY(Target_N71638, (get({Dimension, '$class'})):getWidth(Dimension), (get({Dimension, '$class'})):getHeight(Dimension)) end)('PointFactory':getInstance())) end)('PointsUtil':getInstance()),
-            case ((get({This, '$class'})):isActive(This) andalso (get({This, currentMousePoint}) =/= undefined)) of
-                true ->
-                put({This, currentMousePoint}, (fun(Target_N71779) -> (get({Target_N71779, '$class'})):removeAt(Target_N71779, ((get({get({This, points}), '$class'})):getSize(get({This, points})) - 1)) end)((get({get({This, points}), '$class'})):getPoints(get({This, points}))));
-                false -> ok
-            end,
-            Size = (get({TempPointVector, '$class'})):size(TempPointVector),
-            put({local, firstPoint}, undefined),
-            case (Size > 0) of
-                true ->
-                put({local, firstPoint}, (get({TempPointVector, '$class'})):get(TempPointVector, 0));
-                false -> ok
-            end,
-            lists:foreach(fun(Index) ->
-                SecondPoint = (get({TempPointVector, '$class'})):get(TempPointVector, Index),
-                (get({Graphics, '$class'})):drawLine(Graphics, ((((get({get({local, firstPoint}), '$class'})):getX(get({local, firstPoint})) * X)) - ((X div 4))), ((((get({get({local, firstPoint}), '$class'})):getY(get({local, firstPoint})) * Y)) - ((Y div 4))), ((((get({SecondPoint, '$class'})):getX(SecondPoint) * X)) - ((X div 4))), ((((get({SecondPoint, '$class'})):getY(SecondPoint) * Y)) - ((Y div 4)))),
-                put({local, firstPoint}, SecondPoint)
-            end, lists:seq(1, Size - 1))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E)
-        end.
+  def jm_deactivate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :active, false)
+    end)
+  end
 
-% throws Exception
-toDom(This, CanvasDom) ->
-        (fun(Target_N72626) -> (get({Target_N72626, '$class'})):toDom(Target_N72626, CanvasDom, (get({get({This, points}), '$class'})):getPoints(get({This, points}))) end)('PointsDomUtil':getInstance()).
 
-isValid(This) ->
-        (get({get({This, points}), '$class'})):isValid(get({This, points})).
+  def jm_activate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :active, true)
+    end)
+  end
 
-getPointsInterface(This) ->
-        get({This, points}).
 
-setPointsInterface(This, Points) ->
-        put({This, points}, Points).
-
-getColor(This) ->
-        get({This, color}).
-
-setColor(This, Color) ->
-        put({This, color}, Color).
-
-mouseClicked(This, MouseEvent, X, Y) when is_integer(X), is_integer(Y) ->
-        try
-            MousePoint = (fun(Target_N73046) -> (get({Target_N73046, '$class'})):createXY(Target_N73046, get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), x}), get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), y})) end)('PointFactory':getInstance()),
-            case ((((get({MouseEvent, '$class'})):getModifiers(MouseEvent) band get({MouseEvent, 'BUTTON1_MASK'}))) =:= get({MouseEvent, 'BUTTON1_MASK'})) of
-                true ->
-                Point = (fun(Target_N73341) -> (get({Target_N73341, '$class'})):createXY(Target_N73341, ((get({MousePoint, '$class'})):getX(MousePoint) / X), ((get({MousePoint, '$class'})):getY(MousePoint) / Y)) end)('PointFactory':getInstance()),
-                (fun(Target_N73445) -> (get({Target_N73445, '$class'})):setStatus(Target_N73445, lists:concat(["Line Point Added: ", (get({Point, '$class'})):toString(Point)])) end)('StatusFactory':getInstance()),
-                (get({This, '$class'})):addPoint(This, Point);
-                false ->
-                case ((((get({MouseEvent, '$class'})):getModifiers(MouseEvent) band get({MouseEvent, 'BUTTON3_MASK'}))) =:= get({MouseEvent, 'BUTTON3_MASK'})) of
-                true ->
-                (fun(Target_N73275) -> (get({Target_N73275, '$class'})):setStatus(Target_N73275, "Line Point Removed") end)('StatusFactory':getInstance()),
-                (get({This, '$class'})):removePoint(This);
-                false -> ok
+  def jm_duplicatePoints(this, p_list) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_size = JR.call(p_list, :jm_size, [])
+        (jloop_n82593 = fn jloop_n82593, l_index ->
+          if (l_index < l_size) do
+            l_point = JR.call(p_list, :jm_get, [l_index])
+            if (l_point != nil) do
+                JR.call(JR.call(JR.get(this, :points), :jm_getPoints, []), :jm_add, [JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(l_point, :jm_getX, []), JR.call(l_point, :jm_getY, [])])])
+                JR.call(JR.get(this, :pointTreeNodeVector), :jm_add, [DefaultMutableTreeNode.jnew(JR.call(l_point, :jm_toString, []))])
+                JR.call(JR.get(this, :treeNode), :jm_add, [JR.call(JR.get(this, :pointTreeNodeVector), :jm_get, [JR.int32(JR.call(JR.get(this, :pointTreeNodeVector), :jm_size, []) - 1)])])
             end
-            end,
-            put({This, currentMousePoint}, MousePoint)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E)
-        end.
+            jloop_n82593.(jloop_n82593, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n82593.(jloop_n82593, 0))
+    end)
+  end
 
-mouseEntered(This, MouseEvent) ->
-        ok.
 
-mouseExited(This, MouseEvent) ->
-        ok.
+  def jm_duplicate(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_linesGraphicItem = LinesGraphicItem.jnew()
+        JR.call(l_linesGraphicItem, :jm_duplicatePoints, [JR.call(JR.get(this, :points), :jm_getPoints, [])])
+        JR.call(l_linesGraphicItem, :jm_deactivate, [])
+        throw({:jreturn, l_linesGraphicItem})
+    end)
+  end
 
-mousePressed(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        ok.
 
-mouseReleased(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        ok.
+  def jm_getAngle(this) do
+    _ = this
+    :math.toDegrees(JR.get(this, :theta))
+  end
 
-mouseDragged(This, MouseEvent, XPixelsPerCell, YPixelsPerCell) when is_integer(XPixelsPerCell), is_integer(YPixelsPerCell) ->
-        ok.
 
-mouseMoved(This, MouseEvent, X, Y) when is_integer(X), is_integer(Y) ->
-        try
-            MousePoint = (fun(Target_N74170) -> (get({Target_N74170, '$class'})):createXY(Target_N74170, get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), x}), get({(get({MouseEvent, '$class'})):getPoint(MouseEvent), y})) end)('PointFactory':getInstance()),
-            Point = (fun(Target_N74272) -> (get({Target_N74272, '$class'})):createXY(Target_N74272, ((get({MousePoint, '$class'})):getX(MousePoint) / X), ((get({MousePoint, '$class'})):getY(MousePoint) / Y)) end)('PointFactory':getInstance()),
-            put({This, currentMousePoint}, Point)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "mouseMoved", E)
-        end.
+  def jm_setFulcrumPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :fulcrumPoint, p_point)
+    end)
+  end
 
-keyPressed(This, KeyEvent) ->
-        try
-            KeyCode = (get({KeyEvent, '$class'})):getKeyCode(KeyEvent),
-            case (KeyCode =:= get({KeyEvent, 'VK_ESCAPE'})) of
-                true ->
-                (fun(Target_N74951) -> (get({Target_N74951, '$class'})):setStatus(Target_N74951, "Deactivated") end)('StatusFactory':getInstance()),
-                (get({This, '$class'})):deactivate(This);
-                false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_UP'})) of
-                true ->
-                (get({This, '$class'})):translate(This, 0, (-1));
-                false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_DOWN'})) of
-                true ->
-                (get({This, '$class'})):translate(This, 0, 1);
-                false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_LEFT'})) of
-                true ->
-                (get({This, '$class'})):translate(This, (-1), 0);
-                false ->
-                case (KeyCode =:= get({KeyEvent, 'VK_RIGHT'})) of
-                true ->
-                (get({This, '$class'})):translate(This, 1, 0);
-                false -> ok
+
+  def jm_paint(this, p_g, p_canvasAngle, p_dimension, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_graphics = p_g
+            JR.call(l_graphics, :jm_setColor, [JR.implicit(this, __MODULE__, :jm_getColor, [])])
+            JR.call(l_graphics, :jm_setStroke, [BasicStroke.jnew(p_x)])
+            if (JR.call(this, :jm_isActive, []) && (JR.get(this, :currentMousePoint) != nil)) do
+                JR.call(JR.call(JR.get(this, :points), :jm_getPoints, []), :jm_add, [JR.get(this, :currentMousePoint)])
+            end
+            l_tempPointVector = JR.call(PointsUtil.jm_getInstance(), :jm_doTransforms, [JR.call(JR.get(this, :points), :jm_getPoints, []), p_canvasAngle, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.call(p_dimension, :jm_getWidth, []), JR.call(p_dimension, :jm_getHeight, [])])])
+            if (JR.call(this, :jm_isActive, []) && (JR.get(this, :currentMousePoint) != nil)) do
+                JR.rput(this, :currentMousePoint, JR.call(JR.call(JR.get(this, :points), :jm_getPoints, []), :jm_removeAt, [JR.int32(JR.call(JR.get(this, :points), :jm_getSize, []) - 1)]))
+            end
+            l_size = JR.call(l_tempPointVector, :jm_size, [])
+            JR.lset(f, :firstPoint, nil)
+            if (l_size > 0) do
+                JR.lset(f, :firstPoint, JR.call(l_tempPointVector, :jm_get, [0]))
+            end
+            (jloop_n83989 = fn jloop_n83989, l_index ->
+              if (l_index < l_size) do
+                l_secondPoint = JR.call(l_tempPointVector, :jm_get, [l_index])
+                JR.call(l_graphics, :jm_drawLine, [JR.int32((JR.int32(JR.call(JR.lget(f, :firstPoint), :jm_getX, []) * p_x)) - (div(p_x, 4))), JR.int32((JR.int32(JR.call(JR.lget(f, :firstPoint), :jm_getY, []) * p_y)) - (div(p_y, 4))), JR.int32((JR.int32(JR.call(l_secondPoint, :jm_getX, []) * p_x)) - (div(p_x, 4))), JR.int32((JR.int32(JR.call(l_secondPoint, :jm_getY, []) * p_y)) - (div(p_y, 4)))])
+                JR.lset(f, :firstPoint, l_secondPoint)
+                jloop_n83989.(jloop_n83989, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n83989.(jloop_n83989, 1))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "mouseMoved", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toDom(this, p_canvasDom) do
+    _ = this
+    JR.call(PointsDomUtil.jm_getInstance(), :jm_toDom, [p_canvasDom, JR.call(JR.get(this, :points), :jm_getPoints, [])])
+  end
+
+
+  def jm_isValid(this) do
+    _ = this
+    JR.call(JR.get(this, :points), :jm_isValid, [])
+  end
+
+
+  def jm_getPointsInterface(this) do
+    _ = this
+    JR.get(this, :points)
+  end
+
+
+  def jm_setPointsInterface(this, p_points) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :points, p_points)
+    end)
+  end
+
+
+  def jm_getColor(this) do
+    _ = this
+    JR.get(this, :color)
+  end
+
+
+  def jm_setColor(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :color, p_color)
+    end)
+  end
+
+
+  def jm_mouseClicked(this, p_mouseEvent, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_mousePoint = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.get(JR.call(p_mouseEvent, :jm_getPoint, []), :x), JR.get(JR.call(p_mouseEvent, :jm_getPoint, []), :y)])
+            if ((JR.bit_and(JR.call(p_mouseEvent, :jm_getModifiers, []), JR.get(p_mouseEvent, :BUTTON1_MASK))) == JR.get(p_mouseEvent, :BUTTON1_MASK)) do
+                l_point = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.idiv(JR.call(l_mousePoint, :jm_getX, []), p_x), JR.idiv(JR.call(l_mousePoint, :jm_getY, []), p_y)])
+                JR.call(StatusFactory.jm_getInstance(), :jm_setStatus, ["Line Point Added: " <> JR.str(JR.call(l_point, :jm_toString, []))])
+                __MODULE__.jm_addPoint(this, l_point)
+            else
+                if ((JR.bit_and(JR.call(p_mouseEvent, :jm_getModifiers, []), JR.get(p_mouseEvent, :BUTTON3_MASK))) == JR.get(p_mouseEvent, :BUTTON3_MASK)) do
+                JR.call(StatusFactory.jm_getInstance(), :jm_setStatus, ["Line Point Removed"])
+                JR.call(this, :jm_removePoint, [])
+            end
+            end
+            JR.rput(this, :currentMousePoint, l_mousePoint)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "mouseMoved", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_mouseEntered(this, p_mouseEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseExited(this, p_mouseEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mousePressed(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseReleased(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseDragged(this, p_mouseEvent, p_xPixelsPerCell, p_yPixelsPerCell) when is_integer(p_xPixelsPerCell) and is_integer(p_yPixelsPerCell) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_mouseMoved(this, p_mouseEvent, p_x, p_y) when is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_mousePoint = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.get(JR.call(p_mouseEvent, :jm_getPoint, []), :x), JR.get(JR.call(p_mouseEvent, :jm_getPoint, []), :y)])
+            l_point = JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.idiv(JR.call(l_mousePoint, :jm_getX, []), p_x), JR.idiv(JR.call(l_mousePoint, :jm_getY, []), p_y)])
+            JR.rput(this, :currentMousePoint, l_point)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "mouseMoved", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_keyPressed(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_keyCode = JR.call(p_keyEvent, :jm_getKeyCode, [])
+            if (l_keyCode == JR.get(p_keyEvent, :VK_ESCAPE)) do
+                JR.call(StatusFactory.jm_getInstance(), :jm_setStatus, ["Deactivated"])
+                JR.call(this, :jm_deactivate, [])
+            else
+                if (l_keyCode == JR.get(p_keyEvent, :VK_UP)) do
+                JR.call(this, :jm_translate, [0, -1])
+            else
+                if (l_keyCode == JR.get(p_keyEvent, :VK_DOWN)) do
+                JR.call(this, :jm_translate, [0, 1])
+            else
+                if (l_keyCode == JR.get(p_keyEvent, :VK_LEFT)) do
+                JR.call(this, :jm_translate, [-1, 0])
+            else
+                if (l_keyCode == JR.get(p_keyEvent, :VK_RIGHT)) do
+                JR.call(this, :jm_translate, [1, 0])
             end
             end
             end
             end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, gameInputStrings}), 'KEY_PRESSED'}), E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :KEY_PRESSED), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-keyReleased(This, KeyEvent) ->
-        ok.
 
-keyTyped(This, KeyEvent) ->
-        ok.
+  def jm_keyReleased(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_keyTyped(this, p_keyEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

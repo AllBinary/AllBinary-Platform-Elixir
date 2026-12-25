@@ -16,14 +16,25 @@
 defmodule BasicColorFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColorFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BasicColorFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -63,35 +74,35 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :NULL_COLOR, JR.call(this, :jm_createInstanceARGB, [255, 255, 255, 255, "null color"]))
-        JR.put(this, :TAN, JR.call(this, :jm_createInstance, [JR.int32(0xE9D8B5)]))
-        JR.put(this, :SKIN_PINK, JR.call(this, :jm_createInstance, [JR.int32(0xFDCECE)]))
-        JR.put(this, :RED, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xFF0000), "red"]))
-        JR.put(this, :LIGHT_RED, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xFFA0A0), "light red"]))
-        JR.put(this, :DARK_GREEN, JR.call(this, :jm_createInstance, [JR.int32(0x00FF00)]))
-        JR.put(this, :GREEN, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x00DD00), "green"]))
-        JR.put(this, :LIGHT_GREEN, JR.call(this, :jm_createInstance, [JR.int32(0x007700)]))
-        JR.put(this, :PURPLE, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x400040), "purple"]))
-        JR.put(this, :BLUE, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x0000FF), "blue"]))
-        JR.put(this, :LIGHT_BLUE, JR.call(this, :jm_createInstance, [JR.int32(0x00aaff)]))
-        JR.put(this, :VERY_LIGHT_BLUE, JR.call(this, :jm_createInstance, [JR.int32(0x000033)]))
-        JR.put(this, :PUCE, JR.call(this, :jm_createInstance, [JR.int32(0xFF00AA)]))
-        JR.put(this, :AQUA, JR.call(this, :jm_createInstance, [JR.int32(0x00FFFF)]))
-        JR.put(this, :YELLOW, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xFFFF00), "yellow"]))
-        JR.put(this, :PINK, JR.call(this, :jm_createInstance, [JR.int32(0xFF00FF)]))
-        JR.put(this, :BLACK, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x000000), "black"]))
-        JR.put(this, :GREY, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xAAAAAA), "grey"]))
-        JR.put(this, :LIGHT_GREY, JR.call(this, :jm_createInstance, [JR.int32(0xC0C0C0)]))
-        JR.put(this, :DARK_GREY, JR.call(this, :jm_createInstance, [JR.int32(0x404040)]))
-        JR.put(this, :ORANGE, JR.call(this, :jm_createInstance, [JR.int32(0xe07718)]))
-        JR.put(this, :BROWN, JR.call(this, :jm_createInstance, [JR.int32(0x956B00)]))
-        JR.put(this, :WHITE, JR.call(this, :jm_createInstance, [JR.int32(0xFFFFFF)]))
-        JR.put(this, :TRANSPARENT_COLOR, JR.call(this, :jm_createInstanceAN, [JR.int32(0x00000000), JR.int32(0x000000), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
-        JR.put(this, :TRANSPARENT_GREY, JR.call(this, :jm_createInstanceAN, [JR.int32(0x52000000), JR.int32(0xECECEC), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
-        JR.put(this, :TRANSPARENT_BLACK, JR.call(this, :jm_createInstanceAN, [JR.int32(0x52000000), JR.int32(0x000000), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
-        JR.put(this, :TRANSPARENT_RED, JR.call(this, :jm_createInstanceAN, [JR.int32(0x52000000), JR.int32(0xFF0000), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
-        JR.put(this, :CLEAR_COLOR, JR.get(this, :BLACK))
-        JR.put(this, :BORDER_COLOR, JR.get(this, :WHITE))
+        JR.rput(this, :NULL_COLOR, JR.call(this, :jm_createInstanceARGB, [255, 255, 255, 255, "null color"]))
+        JR.rput(this, :TAN, JR.call(this, :jm_createInstance, [JR.int32(0xE9D8B5)]))
+        JR.rput(this, :SKIN_PINK, JR.call(this, :jm_createInstance, [JR.int32(0xFDCECE)]))
+        JR.rput(this, :RED, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xFF0000), "red"]))
+        JR.rput(this, :LIGHT_RED, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xFFA0A0), "light red"]))
+        JR.rput(this, :DARK_GREEN, JR.call(this, :jm_createInstance, [JR.int32(0x00FF00)]))
+        JR.rput(this, :GREEN, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x00DD00), "green"]))
+        JR.rput(this, :LIGHT_GREEN, JR.call(this, :jm_createInstance, [JR.int32(0x007700)]))
+        JR.rput(this, :PURPLE, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x400040), "purple"]))
+        JR.rput(this, :BLUE, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x0000FF), "blue"]))
+        JR.rput(this, :LIGHT_BLUE, JR.call(this, :jm_createInstance, [JR.int32(0x00aaff)]))
+        JR.rput(this, :VERY_LIGHT_BLUE, JR.call(this, :jm_createInstance, [JR.int32(0x000033)]))
+        JR.rput(this, :PUCE, JR.call(this, :jm_createInstance, [JR.int32(0xFF00AA)]))
+        JR.rput(this, :AQUA, JR.call(this, :jm_createInstance, [JR.int32(0x00FFFF)]))
+        JR.rput(this, :YELLOW, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xFFFF00), "yellow"]))
+        JR.rput(this, :PINK, JR.call(this, :jm_createInstance, [JR.int32(0xFF00FF)]))
+        JR.rput(this, :BLACK, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0x000000), "black"]))
+        JR.rput(this, :GREY, JR.call(this, :jm_createInstanceAN, [JR.get(BasicColorUtil.jm_getInstance(), :ALPHA), JR.int32(0xAAAAAA), "grey"]))
+        JR.rput(this, :LIGHT_GREY, JR.call(this, :jm_createInstance, [JR.int32(0xC0C0C0)]))
+        JR.rput(this, :DARK_GREY, JR.call(this, :jm_createInstance, [JR.int32(0x404040)]))
+        JR.rput(this, :ORANGE, JR.call(this, :jm_createInstance, [JR.int32(0xe07718)]))
+        JR.rput(this, :BROWN, JR.call(this, :jm_createInstance, [JR.int32(0x956B00)]))
+        JR.rput(this, :WHITE, JR.call(this, :jm_createInstance, [JR.int32(0xFFFFFF)]))
+        JR.rput(this, :TRANSPARENT_COLOR, JR.call(this, :jm_createInstanceAN, [JR.int32(0x00000000), JR.int32(0x000000), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
+        JR.rput(this, :TRANSPARENT_GREY, JR.call(this, :jm_createInstanceAN, [JR.int32(0x52000000), JR.int32(0xECECEC), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
+        JR.rput(this, :TRANSPARENT_BLACK, JR.call(this, :jm_createInstanceAN, [JR.int32(0x52000000), JR.int32(0x000000), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
+        JR.rput(this, :TRANSPARENT_RED, JR.call(this, :jm_createInstanceAN, [JR.int32(0x52000000), JR.int32(0xFF0000), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]))
+        JR.rput(this, :CLEAR_COLOR, JR.get(this, :BLACK))
+        JR.rput(this, :BORDER_COLOR, JR.get(this, :WHITE))
     nil
   end
 
@@ -108,6 +119,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicColo
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     BasicColorFactory.jstatic_instance()
   end
 

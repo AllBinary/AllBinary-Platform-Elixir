@@ -1,70 +1,101 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.address.billing
-% import org.allbinary.data.tables.user.address.billing.BillingAddressesEntity
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.billing
 
--module('ValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule ValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BillingAddressesView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BillingAddressesView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'BillingAddressesView':'$init'(This, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isValid(This) ->
-        try
-        BillingAddressesEntity = 'BillingAddressesEntity':new((fun(Target_N65876) -> (get({Target_N65876, '$class'})):getUserName(Target_N65876) end)((get({This, '$class'})):getWeblisketSession(This))),
-        put({This, streetAddresses}, (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity)),
-        case (get({This, streetAddresses}) =:= undefined) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        case ((get({get({This, streetAddresses}), '$class'})):size(get({This, streetAddresses})) < 1) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-validationInfo(This) ->
-        "No Billing Addresses to display.<br />".
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BillingAddressesView.jinit(this, p_transformInfoInterface)
+        ValidationView.jinitfields(this)
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'BillingAddressesView':getTransformInfoInterface(This).
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_billingAddressesEntity = BillingAddressesEntity.jnew(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getUserName, []))
+        JR.rput(this, :streetAddresses, JR.call(l_billingAddressesEntity, :jm_get, []))
+        if (JR.get(this, :streetAddresses) == nil) do
+            throw({:jreturn, false})
+        end
+        if (JR.call(JR.get(this, :streetAddresses), :jm_size, []) < 1) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "No Billing Addresses to display.<br />"})
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(BillingAddressesView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

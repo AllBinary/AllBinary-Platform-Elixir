@@ -16,6 +16,7 @@
 defmodule ResolveCompleteMotionGestureListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [CompleteMotionGestureListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -34,7 +35,7 @@ defmodule ResolveCompleteMotionGestureListener do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
@@ -67,7 +68,7 @@ defmodule ResolveCompleteMotionGestureListener do
         l_commandActionsList = JR.call(l_configuration, :jm_getAssociateCommandActionsList, [])
         l_size = JR.call(l_commandActionsList, :jm_size, [])
         JR.lset(f, :index, JR.int32(l_size - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
+        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1, :int32) end, fn ->
             l_association = JR.aget(JR.get(l_commandActionsList, :objectArray), JR.lget(f, :index))
             if (JR.call(l_association, :jm_isMotionGestureArrayEquals, [p_list]) == true) do
                 l_completeMotionGestureInputEvent = JR.call(l_association, :jm_getCommandAction, [])

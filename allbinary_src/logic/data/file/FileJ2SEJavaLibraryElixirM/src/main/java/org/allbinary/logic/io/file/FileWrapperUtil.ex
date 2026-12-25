@@ -16,6 +16,7 @@
 defmodule FileWrapperUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_wrapFiles, 1), do: true
   def jstatic_method?(:jm_wrapFile, 1), do: true
@@ -54,19 +55,24 @@ defmodule FileWrapperUtil do
       _ = f
         try do
             l_abFileArray = JR.anew(JR.alength(p_files), nil)
-            (jloop_n65763 = fn jloop_n65763, l_index ->
+            (jloop_n67363 = fn jloop_n67363, l_index ->
               if (l_index >= 0) do
                 JR.aset(l_abFileArray, l_index, AbFile.jnew(JR.aget(p_files, l_index)))
-                jloop_n65763.(jloop_n65763, JR.int32(l_index - 1))
+                jloop_n67363.(jloop_n67363, JR.int32(l_index - 1))
               end
             end
-            jloop_n65763.(jloop_n65763, JR.int32(JR.alength(p_files) - 1)))
+            jloop_n67363.(jloop_n67363, JR.int32(JR.alength(p_files) - 1)))
             throw({:jreturn, l_abFileArray})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putSE("Exception Wrapping Files", "FileWrapperUtil", "wrapFiles", JR.lget(f, :e))
             throw({:jreturn, JR.anew(0, nil)})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -79,10 +85,15 @@ defmodule FileWrapperUtil do
         try do
             throw({:jreturn, AbFile.jnew(p_file)})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putSE("Exception Wrapping File", "FileWrapperUtil", "wrapFile", JR.lget(f, :e))
             throw({:jreturn, AbFile.jstatic_NULL_FILE()})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

@@ -16,12 +16,13 @@
 defmodule CaptionResources do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_RESOURCE(), do: JR.static_get(__MODULE__, :RESOURCE, fn -> "/character_message_bubbled_box.png" end)
+def jstatic_RESOURCE(), do: "/character_message_bubbled_box.png"
   def jstatic_set_RESOURCE(value), do: JR.static_put(__MODULE__, :RESOURCE, value)
 
   def jdefaults(this) do

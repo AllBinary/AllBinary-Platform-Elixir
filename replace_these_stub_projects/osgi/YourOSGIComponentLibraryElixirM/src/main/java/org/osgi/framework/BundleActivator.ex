@@ -1,8 +1,15 @@
-% Generated Code Do Not Modify
-% package org.osgi.framework
+# Generated Code Do Not Modify
+# package org.osgi.framework
 
--module('BundleActivator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule BundleActivator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+end
 
 

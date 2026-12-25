@@ -1,118 +1,248 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.installer
-% import java.lang.reflect.Method
-% import org.allbinary.business.init.db.DbConnectionInfo
-% import org.allbinary.logic.system.security.licensing.LicensingException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.installer
 
--module('InitDb').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#Warning you must have sql root access
+defmodule InitDb do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, anyType}, undefined),
-    put({This, 'METHOD_CALL_GET_HOST_NAME'}, "getHostName"),
-    put({This, 'METHOD_CALL_ADD_USERS'}, "addUsers"),
-    put({This, 'METHOD_CALL_ADD_DATABASES'}, "addDatabases"),
-    put({This, 'METHOD_CALL_ADD_TABLES'}, "addTables"),
-    put({This, 'METHOD_CALL_TEMP_MAIN_PATH'}, "useTemporaryMainPath"),
-    put({This, 'METHOD_CALL_MAIN_PATH'}, "useNormalMainPath"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setHelper), do: JObject
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :anyType, nil)
+    JR.put(this, :METHOD_CALL_GET_HOST_NAME, nil)
+    JR.put(this, :METHOD_CALL_ADD_USERS, nil)
+    JR.put(this, :METHOD_CALL_ADD_DATABASES, nil)
+    JR.put(this, :METHOD_CALL_ADD_TABLES, nil)
+    JR.put(this, :METHOD_CALL_TEMP_MAIN_PATH, nil)
+    JR.put(this, :METHOD_CALL_MAIN_PATH, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        JR.rput(this, :METHOD_CALL_GET_HOST_NAME, "getHostName")
+        JR.rput(this, :METHOD_CALL_ADD_USERS, "addUsers")
+        JR.rput(this, :METHOD_CALL_ADD_DATABASES, "addDatabases")
+        JR.rput(this, :METHOD_CALL_ADD_TABLES, "addTables")
+        JR.rput(this, :METHOD_CALL_TEMP_MAIN_PATH, "useTemporaryMainPath")
+        JR.rput(this, :METHOD_CALL_MAIN_PATH, "useNormalMainPath")
+    nil
+  end
 
-new(DbConnectionInfo) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DbConnectionInfo),
-    This.
 
-'$init'(This, DbConnectionInfo) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setHelper(This, AnyType) ->
-        put({This, anyType}, AnyType).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getHelper(This) ->
-        get({This, anyType}).
 
-getHostName(This) ->
-        try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = (get({DynamicClass, '$class'})):getMethod(DynamicClass, get({This, 'METHOD_CALL_GET_HOST_NAME'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            undefined
-        end.
+  def jnew(p_dbConnectionInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_dbConnectionInfo)
+    this
+  end
 
-addUsers(This) ->
-        try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = (get({DynamicClass, '$class'})):getMethod(DynamicClass, get({This, 'METHOD_CALL_ADD_USERS'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+  def jinit(this, p_dbConnectionInfo) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-addDatabases(This) ->
-        try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = (get({DynamicClass, '$class'})):getMethod(DynamicClass, get({This, 'METHOD_CALL_ADD_DATABASES'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
 
-addTables(This) ->
-        try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = (get({DynamicClass, '$class'})):getMethod(DynamicClass, get({This, 'METHOD_CALL_ADD_TABLES'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+  def jm_setHelper(this, p_anyType) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :anyType, p_anyType)
+    end)
+  end
 
-useTemporaryMainPath(This) ->
-        try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = (get({DynamicClass, '$class'})):getMethod(DynamicClass, get({This, 'METHOD_CALL_TEMP_MAIN_PATH'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
 
-useNormalMainPath(This) ->
-        try
-            DynamicClass = get({get({This, anyType}), '$class'}),
-            Method = (get({DynamicClass, '$class'})):getMethod(DynamicClass, get({This, 'METHOD_CALL_MAIN_PATH'}), undefined),
-            Result = (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined),
-            (get({Result, '$class'})):booleanValue(Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            false
-        end.
+  def jm_getHelper(this) do
+    _ = this
+    JR.get(this, :anyType)
+  end
+
+
+  def jm_getHostName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_dynamicClass = JR.class_name(JR.get(this, :anyType))
+            l_method = JR.call(l_dynamicClass, :jm_getMethod, [JR.get(this, :METHOD_CALL_GET_HOST_NAME), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addUsers(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_dynamicClass = JR.class_name(JR.get(this, :anyType))
+            l_method = JR.call(l_dynamicClass, :jm_getMethod, [JR.get(this, :METHOD_CALL_ADD_USERS), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addDatabases(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_dynamicClass = JR.class_name(JR.get(this, :anyType))
+            l_method = JR.call(l_dynamicClass, :jm_getMethod, [JR.get(this, :METHOD_CALL_ADD_DATABASES), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addTables(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_dynamicClass = JR.class_name(JR.get(this, :anyType))
+            l_method = JR.call(l_dynamicClass, :jm_getMethod, [JR.get(this, :METHOD_CALL_ADD_TABLES), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_useTemporaryMainPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_dynamicClass = JR.class_name(JR.get(this, :anyType))
+            l_method = JR.call(l_dynamicClass, :jm_getMethod, [JR.get(this, :METHOD_CALL_TEMP_MAIN_PATH), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_useNormalMainPath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_dynamicClass = JR.class_name(JR.get(this, :anyType))
+            l_method = JR.call(l_dynamicClass, :jm_getMethod, [JR.get(this, :METHOD_CALL_MAIN_PATH), nil])
+            l_result = JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+            throw({:jreturn, JR.call(l_result, :jm_booleanValue, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

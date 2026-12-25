@@ -16,6 +16,7 @@
 defmodule AllBinaryLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Layer
   def jinterfaces(), do: [LayerInterface]
   def jstatic_method?(_, _), do: false
@@ -27,10 +28,20 @@ defmodule AllBinaryLayer do
   def jparam_type(:jm_toStringAppend), do: StringMaker
   def jparam_type(_), do: nil
 
-def jstatic_NULL_ALLBINARY_LAYER(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_LAYER, fn -> AllBinaryLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION()) end)
+def jstatic_NULL_ALLBINARY_LAYER(), do: JR.static_get(__MODULE__, :NULL_ALLBINARY_LAYER, fn -> nil end)
   def jstatic_set_NULL_ALLBINARY_LAYER(value), do: JR.static_put(__MODULE__, :NULL_ALLBINARY_LAYER, value)
-def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
+def jstatic_TYPE(), do: "Type: "
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_ALLBINARY_LAYER, fn -> jstatic_set_NULL_ALLBINARY_LAYER(AllBinaryLayer.jnew(JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), RectangleFactory.jstatic_SINGLETON(), ViewPositionBase.jstatic_NULL_VIEW_POSITION())) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -46,11 +57,11 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :viewPositionEvent, ViewPositionEvent.jnew(this))
+        JR.rput(this, :viewPositionEvent, ViewPositionEvent.jnew(this))
         
         
         
-        JR.put(this, :viewPosition, ViewPositionBase.jstatic_NULL_VIEW_POSITION())
+        JR.rput(this, :viewPosition, ViewPositionBase.jstatic_NULL_VIEW_POSITION())
     nil
   end
 
@@ -69,12 +80,12 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
         AllBinaryLayer.jinitfields(this)
         JR.lset(f, :localName, nil)
         JR.lset(f, :localName, JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [p_name]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COLON)]), :jm_append, [J.Integer.jm_toHexString(JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]))]), :jm_toString, []))
-        JR.put(this, :name, JR.lget(f, :localName))
+        JR.rput(this, :name, JR.lget(f, :localName))
         l_point = JR.call(p_rectangle, :jm_getPoint, [])
         JR.call(this, :jm_setPosition, [JR.call(l_point, :jm_getX, []), JR.call(l_point, :jm_getY, []), JR.call(l_point, :jm_getZ, [])])
         JR.call(this, :jm_setHalfWidth, [(Bitwise.bsr(JR.call(this, :jm_getWidth, []), 1))])
         JR.call(this, :jm_setHalfHeight, [(Bitwise.bsr(JR.call(this, :jm_getHeight, []), 1))])
-        JR.put(this, :viewPosition, p_viewPosition)
+        JR.rput(this, :viewPosition, p_viewPosition)
         JR.call(JR.get(this, :viewPosition), :jm_setAllbinaryLayer, [this])
     end)
   end
@@ -176,6 +187,15 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
   end
 
 
+  def jm_release(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
   def jm_getX2(this) do
     _ = this
     JR.int32(JR.call(this, :jm_getXP, []) + JR.call(this, :jm_getWidth, []))
@@ -190,7 +210,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
 
   def jm_getZ2(this) do
     _ = this
-    JR.int32((JR.add(JR.call(this, :jm_getZP, []), JR.call(this, :jm_getDepth, []))))
+    JR.int32((JR.int64(JR.call(this, :jm_getZP, []) + JR.call(this, :jm_getDepth, []))))
   end
 
 
@@ -250,7 +270,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> "Type: " end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :viewPosition, p_viewPosition)
+        JR.rput(this, :viewPosition, p_viewPosition)
     end)
   end
 

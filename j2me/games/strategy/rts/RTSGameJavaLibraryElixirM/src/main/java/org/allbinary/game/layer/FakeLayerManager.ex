@@ -15,6 +15,7 @@
 defmodule FakeLayerManager do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryGameLayerManager
   def jinterfaces(), do: [GeographicMapCompositeInterface]
   def jstatic_method?(_, _), do: false
@@ -33,8 +34,8 @@ defmodule FakeLayerManager do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :geographicMapInterfaceArray, BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY())
-        JR.put(this, :cachedGeographicMapCellTypes, GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY())
+        JR.rput(this, :geographicMapInterfaceArray, BasicGeographicMap.jstatic_NULL_BASIC_GEOGRAPHIC_MAP_ARRAY())
+        JR.rput(this, :cachedGeographicMapCellTypes, GeographicMapCellType.jstatic_NULL_GEOGRAPHIC_MAP_CELL_TYPE_ARRAY())
     nil
   end
 
@@ -49,42 +50,31 @@ defmodule FakeLayerManager do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameInfo, p_gameInfo)
-        AllBinaryGameLayerManager.jinit(this, JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE), JR.lget(f, :gameInfo))
+        AllBinaryGameLayerManager.jinit(this, JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE), p_gameInfo)
         FakeLayerManager.jinitfields(this)
     end)
   end
 
 
   def jm_getGeographicMapInterface(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :geographicMapInterfaceArray)})
-    end)
+    _ = this
+    JR.get(this, :geographicMapInterfaceArray)
   end
 
 
   def jm_setGeographicMapInterface(this, p_geographicMapInterfaceArray) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
-        JR.put(this, :geographicMapInterfaceArray, JR.lget(f, :geographicMapInterfaceArray))
-        JR.put(this, :cachedGeographicMapCellTypes, JR.anew(JR.alength(JR.get(this, :geographicMapInterfaceArray)), nil))
+      _ = nil
+        JR.rput(this, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
+        JR.rput(this, :cachedGeographicMapCellTypes, JR.anew(JR.alength(JR.get(this, :geographicMapInterfaceArray)), nil))
     end)
   end
 
 
   def jm_geographicMapCellTypeArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :cachedGeographicMapCellTypes)})
-    end)
+    _ = this
+    JR.get(this, :cachedGeographicMapCellTypes)
   end
 end
 

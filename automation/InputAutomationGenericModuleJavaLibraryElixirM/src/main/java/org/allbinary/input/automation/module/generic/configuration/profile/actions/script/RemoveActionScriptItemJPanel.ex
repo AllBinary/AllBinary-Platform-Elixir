@@ -1,68 +1,95 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
-% import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
--module('RemoveActionScriptItemJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule RemoveActionScriptItemJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Panel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Panel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, genericProfileActionJPanel}, undefined),
-    put({This, profileActionScriptConditionInterface}, undefined),
-    put({This, removeJButton}, undefined),
-    ok.
+  def jparam_type(:jm_removeJButtonActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(GenericProfileActionJPanel, ProfileActionScriptConditionInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GenericProfileActionJPanel, ProfileActionScriptConditionInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :genericProfileActionJPanel, nil)
+    JR.put(this, :profileActionScriptConditionInterface, nil)
+    JR.put(this, :removeJButton, nil)
+    nil
+  end
 
-'$init'(This, GenericProfileActionJPanel, ProfileActionScriptConditionInterface) ->
-    'Panel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
-        put({This, profileActionScriptConditionInterface}, ProfileActionScriptConditionInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-initComponents(This) ->
-        put({This, removeJButton}, 'JButton':new()),
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new()),
-        (get({get({This, removeJButton}), '$class'})):setText(get({This, removeJButton}), "Remove"),
-        (get({get({This, removeJButton}), '$class'})):addActionListener(get({This, removeJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({This, '$class'})):add(This, get({This, removeJButton})).
 
-removeJButtonActionPerformed(This, Evt) ->
-        try
-        GenericProfileAction = (get({get({This, genericProfileActionJPanel}), '$class'})):getGenericProfileAction(get({This, genericProfileActionJPanel})),
-        case (GenericProfileAction =:= undefined) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "GenericProfileAction was null", This, "removeJButtonActionPerformed"),
-            throw({'$return', ok});
-            false -> ok
-        end,
-        (fun(Target_N66546) -> (get({Target_N66546, '$class'})):removeCondition(Target_N66546, get({This, profileActionScriptConditionInterface})) end)((get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction)),
-        (get({get({This, genericProfileActionJPanel}), '$class'})):updateProfileActionUI(get({This, genericProfileActionJPanel}))
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jnew(p_genericProfileActionJPanel, p_profileActionScriptConditionInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_genericProfileActionJPanel, p_profileActionScriptConditionInterface)
+    this
+  end
+
+  def jinit(this, p_genericProfileActionJPanel, p_profileActionScriptConditionInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Panel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :genericProfileActionJPanel, p_genericProfileActionJPanel)
+        JR.rput(this, :profileActionScriptConditionInterface, p_profileActionScriptConditionInterface)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :removeJButton, JButton.jnew())
+        JR.implicit(this, __MODULE__, :jm_setLayout, [J.GridLayout.jnew()])
+        JR.call(JR.get(this, :removeJButton), :jm_setText, ["Remove"])
+        JR.call(JR.get(this, :removeJButton), :jm_addActionListener, [RemoveActionScriptItemJPanel_Anon_initComponents_1.jnew(this)])
+        JR.implicit(this, __MODULE__, :jm_add, [JR.get(this, :removeJButton)])
+    end)
+  end
+
+
+  def jm_removeJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_genericProfileAction = JR.call(JR.get(this, :genericProfileActionJPanel), :jm_getGenericProfileAction, [])
+        if (l_genericProfileAction == nil) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["GenericProfileAction was null", this, "removeJButtonActionPerformed"])
+            throw({:jreturn, nil})
+        end
+        JR.call(JR.call(l_genericProfileAction, :jm_getGenericProfileActionScript, []), :jm_removeCondition, [JR.get(this, :profileActionScriptConditionInterface)])
+        JR.call(JR.get(this, :genericProfileActionJPanel), :jm_updateProfileActionUI, [])
+    end)
+  end
+end
+
 

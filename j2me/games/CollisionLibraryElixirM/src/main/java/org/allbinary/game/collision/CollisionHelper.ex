@@ -16,6 +16,7 @@
 defmodule CollisionHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -51,7 +52,7 @@ defmodule CollisionHelper do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :sourceLayerInterface, p_sourceLayerInterface)
+        JR.rput(this, :sourceLayerInterface, p_sourceLayerInterface)
     end)
   end
 
@@ -72,7 +73,7 @@ defmodule CollisionHelper do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :sourceLayerInterface, p_sourceLayerInterface)
+        JR.rput(this, :sourceLayerInterface, p_sourceLayerInterface)
     end)
   end
 end

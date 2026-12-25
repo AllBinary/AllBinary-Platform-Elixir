@@ -1,135 +1,219 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category.store.theme
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.category.Category
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.business.category.properties.CategoryPropertiesFactoryInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.visual.theme.ThemeData
-% import org.allbinary.logic.visual.theme.ThemeValidation
-% import org.allbinary.logic.visual.theme.ThemesData
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category.store.theme
 
--module('StoreThemeCategory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements StoreThemeCategoryInterface
+defmodule StoreThemeCategory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Category', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Category
+  def jinterfaces(), do: [StoreThemeCategoryInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, transformInfoInterface}, undefined),
-    put({This, themeVector}, undefined),
-    ok.
+  def jparam_type(:jm_addThemes), do: Node
+  def jparam_type(:jm_addTheme), do: ThemeValidation
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, CategoryPropertiesFactoryInterface, Level),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :transformInfoInterface, nil)
+    JR.put(this, :themeVector, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
-        'Category':'$init'(This, CategoryPropertiesFactoryInterface, Level),
-        init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()).
-
-new(TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level),
-    This;
-new(TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
-    This.
-
-'$init'(This, TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, Level) when is_integer(Level) ->
-        'Category':'$init'(This, CategoryPropertiesFactoryInterface, Level),
-        init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):addThemes(This, Node);
-'$init'(This, TransformInfoInterface, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
-        'Category':'$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
-        init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
 
-new(TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
-    This.
+  def jnew(p_transformInfoInterface, p_categoryPropertiesFactoryInterface, p_level) when is_integer(p_level) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_categoryPropertiesFactoryInterface, p_level)
+    this
+  end
 
-'$init'(This, TransformInfoInterface, Node, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface) ->
-        'Category':'$init'(This, RootCategoryInterface, ParentCategoryInterface, CategoryPropertiesFactoryInterface),
-        init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface),
-        put({This, themeVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):addThemes(This, Node).
+  def jinit(this, p_transformInfoInterface, p_categoryPropertiesFactoryInterface, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Category.jinit(this, p_categoryPropertiesFactoryInterface, p_level)
+        StoreThemeCategory.jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :themeVector, BasicArrayListD.jnew())
+    end)
+  end
 
-getTransformInfoInterface(This) ->
-        get({This, transformInfoInterface}).
 
-% throws Exception
-addThemes(This, Node) ->
-        ThemesNode = 'DomSearchHelper':getNode(get({'ThemesData':getInstance(), 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        NodeList = (get({ThemesNode, '$class'})):getChildNodes(ThemesNode),
-        lists:foreach(fun(Index) ->
-            ThemeNode = (get({NodeList, '$class'})):item(NodeList, Index),
-            case ((fun(Target_N67174) -> (get({Target_N67174, '$class'})):compareTo(Target_N67174, get({'ThemeData':getInstance(), 'NAME'})) end)((get({ThemeNode, '$class'})):getNodeName(ThemeNode)) =:= 0) of
-                true ->
-                (get({get({This, themeVector}), '$class'})):add(get({This, themeVector}), 'ThemeValidation':new(This, ThemeNode));
-                false -> ok
+  def jnew(p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level) when is_integer(p_level) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level)
+    this
+  end
+
+  def jnew(p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Category.jinit(this, p_categoryPropertiesFactoryInterface, p_level)
+        StoreThemeCategory.jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :themeVector, BasicArrayListD.jnew())
+        JR.call(this, :jm_addThemes, [p_node])
+    end)
+  end
+
+  def jinit(this, p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Category.jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
+        StoreThemeCategory.jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :themeVector, BasicArrayListD.jnew())
+    end)
+  end
+  def jctors_4(), do: [{:jctor_N71854, [TransformInfoInterface, CategoryInterface, CategoryInterface, CategoryPropertiesFactoryInterface]}, {:jctor_N72054, [TransformInfoInterface, Node, CategoryPropertiesFactoryInterface, nil]}]
+
+
+  def jctor_N71854(this, p_transformInfoInterface, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Category.jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
+        StoreThemeCategory.jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :themeVector, BasicArrayListD.jnew())
+    end)
+  end
+
+  def jctor_N72054(this, p_transformInfoInterface, p_node, p_categoryPropertiesFactoryInterface, p_level) when is_integer(p_level) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Category.jinit(this, p_categoryPropertiesFactoryInterface, p_level)
+        StoreThemeCategory.jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :themeVector, BasicArrayListD.jnew())
+        JR.call(this, :jm_addThemes, [p_node])
+    end)
+  end
+
+
+
+  def jnew(p_transformInfoInterface, p_node, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_node, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface, p_node, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        Category.jinit(this, p_rootCategoryInterface, p_parentCategoryInterface, p_categoryPropertiesFactoryInterface)
+        StoreThemeCategory.jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+        JR.rput(this, :themeVector, BasicArrayListD.jnew())
+        JR.call(this, :jm_addThemes, [p_node])
+    end)
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.get(this, :transformInfoInterface)
+  end
+
+
+  def jm_addThemes(this, p_node) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_themesNode = DomSearchHelper.jm_getNode(JR.get(ThemesData.jm_getInstance(), :NAME), JR.call(p_node, :jm_getChildNodes, []))
+        l_nodeList = JR.call(l_themesNode, :jm_getChildNodes, [])
+        (jloop_n72689 = fn jloop_n72689, l_index ->
+          if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+            l_themeNode = JR.call(l_nodeList, :jm_item, [l_index])
+            if (JR.call(JR.call(l_themeNode, :jm_getNodeName, []), :jm_compareTo, [JR.get(ThemeData.jm_getInstance(), :NAME)]) == 0) do
+                JR.call(JR.get(this, :themeVector), :jm_add, [ThemeValidation.jnew(this, l_themeNode)])
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)).
+            jloop_n72689.(jloop_n72689, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72689.(jloop_n72689, 0))
+    end)
+  end
 
-addTheme(This, ThemeValidation) ->
-        (get({get({This, themeVector}), '$class'})):add(get({This, themeVector}), ThemeValidation).
 
-getThemes(This) ->
-        get({This, themeVector}).
+  def jm_addTheme(this, p_themeValidation) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :themeVector), :jm_add, [p_themeValidation])
+    end)
+  end
 
-% throws Exception
-isValid(This) ->
-        try
-        case (not (fun(Target_N67559) -> (get({Target_N67559, '$class'})):booleanValue(Target_N67559) end)('Category':isValid(This))) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-% throws Exception
-toHashMap(This) ->
-        CategoryHashMap = 'Category':toHashMap(This),
-        (get({CategoryHashMap, '$class'})):put(CategoryHashMap, get({'ThemesData':getInstance(), 'NAME'}), get({This, themeVector})),
-        CategoryHashMap.
+  def jm_getThemes(this) do
+    _ = this
+    JR.get(this, :themeVector)
+  end
 
-% throws Exception
-toVector(This) ->
-        CategoryVector = 'Category':toVector(This),
-        CategoryVector.
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !JR.call(JR.scall(Category, :jm_isValid, [this]), :jm_booleanValue, []) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_categoryHashMap = JR.scall(Category, :jm_toHashMap, [this])
+        JR.call(l_categoryHashMap, :jm_put, [JR.get(ThemesData.jm_getInstance(), :NAME), JR.get(this, :themeVector)])
+        throw({:jreturn, l_categoryHashMap})
+    end)
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_categoryVector = JR.scall(Category, :jm_toVector, [this])
+        throw({:jreturn, l_categoryVector})
+    end)
+  end
+end
+
 

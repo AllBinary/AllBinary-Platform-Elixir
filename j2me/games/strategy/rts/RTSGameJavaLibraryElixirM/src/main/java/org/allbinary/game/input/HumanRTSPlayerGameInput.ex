@@ -16,6 +16,7 @@
 defmodule HumanRTSPlayerGameInput do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RTSPlayerGameInput
   def jinterfaces(), do: [BaseMotionGestureEventListener]
   def jstatic_method?(_, _), do: false
@@ -60,22 +61,22 @@ defmodule HumanRTSPlayerGameInput do
     _ = f
     _ = this
         JR.put(this, :isDragging, false)
-        JR.put(this, :gameStateFactory, GameStateFactory.jm_getInstance())
-        JR.put(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
-        JR.put(this, :touchMotionGestureFactory, TouchMotionGestureFactory.jm_getInstance())
-        JR.put(this, :PRESSED, JR.get(JR.get(this, :touchMotionGestureFactory), :PRESSED))
-        JR.put(this, :RELEASED, JR.get(JR.get(this, :touchMotionGestureFactory), :RELEASED))
+        JR.rput(this, :gameStateFactory, GameStateFactory.jm_getInstance())
+        JR.rput(this, :rectangleCollisionUtil, RectangleCollisionUtil.jm_getInstance())
+        JR.rput(this, :touchMotionGestureFactory, TouchMotionGestureFactory.jm_getInstance())
+        JR.rput(this, :PRESSED, JR.get(JR.get(this, :touchMotionGestureFactory), :PRESSED))
+        JR.rput(this, :RELEASED, JR.get(JR.get(this, :touchMotionGestureFactory), :RELEASED))
         
         
-        JR.put(this, :selectedRtsLayer, CollidableDestroyableDamageableLayer.jm_getNullInstance())
-        JR.put(this, :startPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
-        JR.put(this, :endPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
-        JR.put(this, :POSSIBLE, "Possible: ")
-        JR.put(this, :AT, "At: ")
-        JR.put(this, :METHOD, "makeSelection")
-        JR.put(this, :ADDING, "Adding: ")
-        JR.put(this, :SPACE, JR.get(CommonSeps.jm_getInstance(), :SPACE))
-        JR.put(this, :multiSelectPaintable, MultiSelectPaintable.jnew())
+        JR.rput(this, :selectedRtsLayer, CollidableDestroyableDamageableLayer.jm_getNullInstance())
+        JR.rput(this, :startPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :endPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :POSSIBLE, "Possible: ")
+        JR.rput(this, :AT, "At: ")
+        JR.rput(this, :METHOD, "makeSelection")
+        JR.rput(this, :ADDING, "Adding: ")
+        JR.rput(this, :SPACE, JR.get(CommonSeps.jm_getInstance(), :SPACE))
+        JR.rput(this, :multiSelectPaintable, MultiSelectPaintable.jnew())
     nil
   end
 
@@ -90,19 +91,11 @@ defmodule HumanRTSPlayerGameInput do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :gameCanvas, p_gameCanvas)
-      JR.lset(f, :inputList, p_inputList)
-      JR.lset(f, :playerInputId, p_playerInputId)
-      JR.lset(f, :towerInfoPaintable, p_towerInfoPaintable)
-      JR.lset(f, :rtsPlayerLayerInterface, p_rtsPlayerLayerInterface)
-      JR.lset(f, :layerPositionFinderInterface, p_layerPositionFinderInterface)
-      JR.lset(f, :selectRTSLayerVisitorFactoryInterface, p_selectRTSLayerVisitorFactoryInterface)
-      JR.lset(f, :touchButtonsBuilderFactory, p_touchButtonsBuilderFactory)
-        RTSPlayerGameInput.jinit(this, JR.lget(f, :gameCanvas), JR.lget(f, :inputList), JR.lget(f, :playerInputId), JR.lget(f, :towerInfoPaintable), JR.lget(f, :rtsPlayerLayerInterface), JR.lget(f, :layerPositionFinderInterface), JR.lget(f, :selectRTSLayerVisitorFactoryInterface))
+        RTSPlayerGameInput.jinit(this, p_gameCanvas, p_inputList, p_playerInputId, p_towerInfoPaintable, p_rtsPlayerLayerInterface, p_layerPositionFinderInterface, p_selectRTSLayerVisitorFactoryInterface)
         HumanRTSPlayerGameInput.jinitfields(this)
-        JR.put(this, :touchButtonsBuilderFactory, JR.lget(f, :touchButtonsBuilderFactory))
-        JR.lset(f, :basicColorFactory, BasicColorFactory.jm_getInstance())
-        JR.put(this, :notYoursGameNotificationEvent, GameNotificationEvent.jnew(this, JR.get(RTSGameStrings.jm_getInstance(), :NOT_YOURS), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]), JR.get(JR.lget(f, :basicColorFactory), :PINK), JR.get(BooleanFactory.jm_getInstance(), :FALSE)))
+        JR.rput(this, :touchButtonsBuilderFactory, p_touchButtonsBuilderFactory)
+        l_basicColorFactory = BasicColorFactory.jm_getInstance()
+        JR.rput(this, :notYoursGameNotificationEvent, GameNotificationEvent.jnew(this, JR.get(RTSGameStrings.jm_getInstance(), :NOT_YOURS), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [2]), JR.get(l_basicColorFactory, :PINK), JR.get(BooleanFactory.jm_getInstance(), :FALSE)))
         JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_addListenerInterface, [this])
     end)
   end
@@ -111,12 +104,10 @@ defmodule HumanRTSPlayerGameInput do
   def jm_setAllBinaryGameLayerManager(this, p_allBinaryGameLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-        JR.lset(f, :geographicMapCompositeInterface, JR.lget(f, :allBinaryGameLayerManager))
-        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-        JR.call(JR.get(this, :notYoursGameNotificationEvent), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
+      _ = nil
+        l_geographicMapCompositeInterface = p_allBinaryGameLayerManager
+        l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
+        JR.call(JR.get(this, :notYoursGameNotificationEvent), :jm_setBasicColorP, [JR.call(l_geographicMapInterface, :jm_getForegroundBasicColor, [])])
     end)
   end
 
@@ -126,34 +117,33 @@ defmodule HumanRTSPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-        JR.lset(f, :motionGestureEvent, JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_get, [JR.int32(JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_size, []) - 1)]))
-        JR.lset(f, :motionGestureInput, JR.call(JR.lget(f, :motionGestureEvent), :jm_getMotionGesture, []))
-        JR.lset(f, :rtsFormInput, JR.call(this, :jm_getSelectedRtsFormInput, []))
-        if (JR.lget(f, :motionGestureInput) == JR.get(this, :PRESSED)) do
-            JR.lset(f, :point, JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []))
+        l_motionGestureEvent = JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_get, [JR.int32(JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_size, []) - 1)])
+        l_motionGestureInput = JR.call(l_motionGestureEvent, :jm_getMotionGesture, [])
+        l_rtsFormInput = JR.call(this, :jm_getSelectedRtsFormInput, [])
+        if (l_motionGestureInput == JR.get(this, :PRESSED)) do
+            JR.lset(f, :point, JR.call(l_motionGestureEvent, :jm_getCurrentPoint, []))
             if JR.call(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getCurrentScrollSelectionForm, []), :jm_isInForm, [JR.lget(f, :point)]) do
-                JR.put(this, :isDragging, JR.call(JR.lget(f, :rtsFormInput), :jm_processSticky, [JR.call(this, :jm_getSelectedRtsLayer, []), JR.call(this, :jm_getRtsPlayerLayerInterface, []), JR.lget(f, :layerManager), JR.lget(f, :point)]))
+                JR.put(this, :isDragging, JR.call(l_rtsFormInput, :jm_processSticky, [__MODULE__.jm_getSelectedRtsLayer(this), JR.call(this, :jm_getRtsPlayerLayerInterface, []), p_layerManager, JR.lget(f, :point)]))
             end
         else
-            if (JR.lget(f, :motionGestureInput) == JR.get(this, :RELEASED)) do
-            JR.lset(f, :point, JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []))
+            if (l_motionGestureInput == JR.get(this, :RELEASED)) do
+            JR.lset(f, :point, JR.call(l_motionGestureEvent, :jm_getCurrentPoint, []))
             if JR.call(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getCurrentScrollSelectionForm, []), :jm_isInForm, [JR.lget(f, :point)]) do
-                JR.call(JR.lget(f, :rtsFormInput), :jm_processAtPoint, [JR.call(this, :jm_getSelectedRtsLayer, []), JR.call(this, :jm_getRtsPlayerLayerInterface, []), JR.lget(f, :layerManager), JR.lget(f, :point)])
+                JR.call(l_rtsFormInput, :jm_processAtPoint, [__MODULE__.jm_getSelectedRtsLayer(this), JR.call(this, :jm_getRtsPlayerLayerInterface, []), p_layerManager, JR.lget(f, :point)])
             else
-                if JR.call(JR.lget(f, :rtsFormInput), :jm_isStickyItemSelected, []) do
-                JR.lset(f, :previousRtsFormInput, JR.lget(f, :rtsFormInput))
-                JR.call(this, :jm_select, [JR.lget(f, :motionGestureEvent)])
+                if JR.call(l_rtsFormInput, :jm_isStickyItemSelected, []) do
+                l_previousRtsFormInput = l_rtsFormInput
+                JR.call(this, :jm_select, [l_motionGestureEvent])
                 JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_selectAllPreselected, [])
-                JR.call(JR.lget(f, :previousRtsFormInput), :jm_processAtPoint, [JR.call(this, :jm_getSelectedRtsLayer, []), JR.call(this, :jm_getRtsPlayerLayerInterface, []), JR.lget(f, :layerManager), JR.lget(f, :point)])
+                JR.call(l_previousRtsFormInput, :jm_processAtPoint, [__MODULE__.jm_getSelectedRtsLayer(this), JR.call(this, :jm_getRtsPlayerLayerInterface, []), p_layerManager, JR.lget(f, :point)])
                 JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_deselectAllPreselected, [])
             else
-                JR.call(this, :jm_select, [JR.lget(f, :motionGestureEvent)])
+                JR.call(this, :jm_select, [l_motionGestureEvent])
             end
             end
-            JR.call(JR.lget(f, :rtsFormInput), :jm_setStickyItemSelected, [false])
-            JR.call(JR.lget(f, :rtsFormInput), :jm_setSelectedStickyItem, [ABCustomItem.jm_getNullInstance()])
-            JR.call(JR.lget(f, :rtsFormInput), :jm_setSelectedStickyItemIndex, [-1])
+            JR.call(l_rtsFormInput, :jm_setStickyItemSelected, [false])
+            JR.call(l_rtsFormInput, :jm_setSelectedStickyItem, [ABCustomItem.jm_getNullInstance()])
+            JR.call(l_rtsFormInput, :jm_setSelectedStickyItemIndex, [-1])
             throw({:jreturn, true})
         end
         end
@@ -167,7 +157,7 @@ defmodule HumanRTSPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :rtsLayerList, JR.get(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getPlayerOwnedRTSLayers, []), :rtsLayerList))
+        l_rtsLayerList = JR.get(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getPlayerOwnedRTSLayers, []), :rtsLayerList)
         JR.lset(f, :rectX1, JR.call(JR.get(this, :startPoint), :jm_getX, []))
         JR.lset(f, :rectY1, JR.call(JR.get(this, :startPoint), :jm_getY, []))
         JR.lset(f, :rectX2, JR.call(JR.get(this, :endPoint), :jm_getX, []))
@@ -180,42 +170,45 @@ defmodule HumanRTSPlayerGameInput do
             JR.lset(f, :rectY2, JR.lget(f, :rectY1))
             JR.lset(f, :rectY1, JR.call(JR.get(this, :endPoint), :jm_getY, []))
         end
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :AT)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :rectX1)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :rectY1)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :rectX2)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPACE)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.lget(f, :rectY2)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(this, :METHOD)])
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :AT)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :rectX1)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPACE)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :rectY1)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPACE)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :rectX2)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPACE)])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.lget(f, :rectY2)])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :METHOD)])
         JR.lset(f, :rtsLayer, nil)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :rtsLayerList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :rtsLayer, JR.call(JR.lget(f, :rtsLayerList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
-            JR.lset(f, :viewPosition, JR.call(JR.lget(f, :rtsLayer), :jm_getViewPosition, []))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :POSSIBLE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :rtsLayer), :jm_getName, [])])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPACE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :AT)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32((JR.add(JR.call(JR.lget(f, :viewPosition), :jm_getX, []), JR.call(JR.lget(f, :rtsLayer), :jm_getHalfWidth, []))))])
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :SPACE)])
-            JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.int32((JR.add(JR.call(JR.lget(f, :viewPosition), :jm_getY, []), JR.call(JR.lget(f, :rtsLayer), :jm_getHalfHeight, []))))])
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, JR.get(this, :METHOD)])
-            if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.lget(f, :rectX1), JR.lget(f, :rectY1), JR.lget(f, :rectX2), JR.lget(f, :rectY2), JR.add(JR.call(JR.lget(f, :viewPosition), :jm_getX, []), JR.call(JR.lget(f, :rtsLayer), :jm_getHalfWidth, [])), JR.add(JR.call(JR.lget(f, :viewPosition), :jm_getY, []), JR.call(JR.lget(f, :rtsLayer), :jm_getHalfHeight, []))]) do
+        (jloop_n101433 = fn jloop_n101433, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :rtsLayer, JR.call(l_rtsLayerList, :jm_get, [l_index]))
+            JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+            l_viewPosition = JR.call(JR.lget(f, :rtsLayer), :jm_getViewPosition, [])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :POSSIBLE)])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.lget(f, :rtsLayer), :jm_getName, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPACE)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :AT)])
+            JR.call(l_stringBuffer, :jm_appendint, [(JR.int32(JR.call(l_viewPosition, :jm_getX, []) + JR.call(JR.lget(f, :rtsLayer), :jm_getHalfWidth, [])))])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SPACE)])
+            JR.call(l_stringBuffer, :jm_appendint, [(JR.int32(JR.call(l_viewPosition, :jm_getY, []) + JR.call(JR.lget(f, :rtsLayer), :jm_getHalfHeight, [])))])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :METHOD)])
+            if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.lget(f, :rectX1), JR.lget(f, :rectY1), JR.lget(f, :rectX2), JR.lget(f, :rectY2), JR.int32(JR.call(l_viewPosition, :jm_getX, []) + JR.call(JR.lget(f, :rtsLayer), :jm_getHalfWidth, [])), JR.int32(JR.call(l_viewPosition, :jm_getY, []) + JR.call(JR.lget(f, :rtsLayer), :jm_getHalfHeight, []))]) do
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :ADDING)]), :jm_append, [JR.call(JR.lget(f, :rtsLayer), :jm_getName, [])]), :jm_toString, []), this, JR.get(this, :METHOD)])
                 JR.call(JR.lget(f, :rtsLayer), :jm_select, [])
                 JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_addSelectedRTSLayer, [JR.lget(f, :rtsLayer)])
             end
-        end)
-        JR.lset(f, :gameLayer, JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_getLastSelectedRtsLayer, []))
-        if (JR.lget(f, :gameLayer) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
-            JR.lset(f, :lastRTSLayer, JR.lget(f, :gameLayer))
-            if (JR.call(JR.lget(f, :lastRTSLayer), :jm_getScrollSelectionForm, []) != ScrollSelectionForm.jm_getNullScrollSelectionForm()) do
-                JR.call(this, :jm_updateForm, [JR.call(JR.lget(f, :lastRTSLayer), :jm_getScrollSelectionForm, []), JR.call(JR.lget(f, :lastRTSLayer), :jm_getRTSFormInput, [])])
-                JR.call(this, :jm_setSelectedRtsLayer, [JR.lget(f, :lastRTSLayer)])
+            jloop_n101433.(jloop_n101433, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n101433.(jloop_n101433, JR.int32(JR.call(l_rtsLayerList, :jm_size, []) - 1)))
+        l_gameLayer = JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_getLastSelectedRtsLayer, [])
+        if (l_gameLayer != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
+            l_lastRTSLayer = l_gameLayer
+            if (JR.call(l_lastRTSLayer, :jm_getScrollSelectionForm, []) != ScrollSelectionForm.jm_getNullScrollSelectionForm()) do
+                __MODULE__.jm_updateForm(this, JR.call(l_lastRTSLayer, :jm_getScrollSelectionForm, []), JR.call(l_lastRTSLayer, :jm_getRTSFormInput, []))
+                __MODULE__.jm_setSelectedRtsLayer(this, l_lastRTSLayer)
             end
         end
         JR.call(this, :jm_updatePaintable, [])
@@ -226,28 +219,29 @@ defmodule HumanRTSPlayerGameInput do
   def jm_processSelectionBoxMotionInput(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
-        JR.lset(f, :index, JR.int32(JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :motionGestureEvent, JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_get, [JR.lget(f, :index)]))
-            JR.lset(f, :motionGestureInput, JR.call(JR.lget(f, :motionGestureEvent), :jm_getMotionGesture, []))
-            JR.lset(f, :point, JR.call(JR.lget(f, :motionGestureEvent), :jm_getCurrentPoint, []))
-            if (JR.lget(f, :motionGestureInput) == JR.get(JR.get(this, :touchMotionGestureFactory), :PRESSED)) do
-                JR.put(this, :startPoint, JR.lget(f, :point))
-                JR.put(this, :endPoint, JR.lget(f, :point))
+      _ = nil
+        (jloop_n102649 = fn jloop_n102649, l_index ->
+          if (l_index >= 0) do
+            l_motionGestureEvent = JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_get, [l_index])
+            l_motionGestureInput = JR.call(l_motionGestureEvent, :jm_getMotionGesture, [])
+            l_point = JR.call(l_motionGestureEvent, :jm_getCurrentPoint, [])
+            if (l_motionGestureInput == JR.get(JR.get(this, :touchMotionGestureFactory), :PRESSED)) do
+                JR.rput(this, :startPoint, l_point)
+                JR.rput(this, :endPoint, l_point)
             else
-                if (JR.lget(f, :motionGestureInput) == JR.get(JR.get(this, :touchMotionGestureFactory), :RELEASED)) do
-                JR.put(this, :endPoint, JR.lget(f, :point))
-                JR.call(this, :jm_makeSelection, [])
-                JR.put(this, :startPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
-                JR.put(this, :endPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+                if (l_motionGestureInput == JR.get(JR.get(this, :touchMotionGestureFactory), :RELEASED)) do
+                JR.rput(this, :endPoint, l_point)
+                __MODULE__.jm_makeSelection(this)
+                JR.rput(this, :startPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+                JR.rput(this, :endPoint, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
             else
-                JR.put(this, :endPoint, JR.lget(f, :point))
+                JR.rput(this, :endPoint, l_point)
             end
             end
-        end)
+            jloop_n102649.(jloop_n102649, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n102649.(jloop_n102649, JR.int32(JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_size, []) - 1)))
     end)
   end
 
@@ -255,15 +249,13 @@ defmodule HumanRTSPlayerGameInput do
   def jm_processMotionInput(this, p_layerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerManager, p_layerManager)
+      _ = nil
         if (JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_size, []) > 0) do
-            JR.lset(f, :endDrag, JR.call(this, :jm_processDraggingMotionInput, [JR.lget(f, :layerManager)]))
+            l_endDrag = __MODULE__.jm_processDraggingMotionInput(this, p_layerManager)
             if !JR.get(this, :isDragging) do
-                JR.call(this, :jm_processSelectionBoxMotionInput, [JR.lget(f, :layerManager)])
+                __MODULE__.jm_processSelectionBoxMotionInput(this, p_layerManager)
             end
-            if JR.lget(f, :endDrag) do
+            if l_endDrag do
                 JR.put(this, :isDragging, false)
             end
         end
@@ -275,13 +267,11 @@ defmodule HumanRTSPlayerGameInput do
   def jm_setSelectedRtsFormInput(this, p_selectedRtsFormInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedRtsFormInput, p_selectedRtsFormInput)
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.lget(f, :selectedRtsFormInput)])]), :jm_toString, []), this, "setSelectedRtsFormInput"])
-        JR.scall(RTSPlayerGameInput, :jm_setSelectedRtsFormInput, [this, JR.lget(f, :selectedRtsFormInput)])
-        JR.call(this, :jm_setSelectedRtsLayer, [CollidableDestroyableDamageableLayer.jm_getNullInstance()])
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)]), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_selectedRtsFormInput])]), :jm_toString, []), this, "setSelectedRtsFormInput"])
+        JR.scall(RTSPlayerGameInput, :jm_setSelectedRtsFormInput, [this, p_selectedRtsFormInput])
+        __MODULE__.jm_setSelectedRtsLayer(this, CollidableDestroyableDamageableLayer.jm_getNullInstance())
     end)
   end
 
@@ -289,14 +279,12 @@ defmodule HumanRTSPlayerGameInput do
   def jm_updateFormForLayer(this, p_rtsLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsLayer, p_rtsLayer)
-        JR.lset(f, :scrollSelectionForm, JR.call(JR.lget(f, :rtsLayer), :jm_getScrollSelectionForm, []))
-        if ((JR.lget(f, :scrollSelectionForm) != ScrollSelectionForm.jm_getNullScrollSelectionForm()) && (JR.aget(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getGroupInterface, []), 0) == JR.aget(JR.call(JR.lget(f, :rtsLayer), :jm_getGroupInterface, []), 0))) do
-            JR.call(this, :jm_updateForm, [JR.lget(f, :scrollSelectionForm), JR.call(JR.lget(f, :rtsLayer), :jm_getRTSFormInput, [])])
+      _ = nil
+        l_scrollSelectionForm = JR.call(p_rtsLayer, :jm_getScrollSelectionForm, [])
+        if ((l_scrollSelectionForm != ScrollSelectionForm.jm_getNullScrollSelectionForm()) && (JR.aget(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getGroupInterface, []), 0) == JR.aget(JR.call(p_rtsLayer, :jm_getGroupInterface, []), 0))) do
+            __MODULE__.jm_updateForm(this, l_scrollSelectionForm, JR.call(p_rtsLayer, :jm_getRTSFormInput, []))
             JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_setSelectedRTSLayer, [CollidableDestroyableDamageableLayer.jm_getNullInstance()])
-            JR.call(this, :jm_setSelectedRtsLayer, [JR.lget(f, :rtsLayer)])
+            __MODULE__.jm_setSelectedRtsLayer(this, p_rtsLayer)
         else
             JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_setCurrentScrollSelectionForm, [JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getBuildingScrollSelectionForm, [])])
             JR.call(this, :jm_setSelectedRtsFormInput, [JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getRTSFormInput, [])])
@@ -309,12 +297,9 @@ defmodule HumanRTSPlayerGameInput do
   def jm_updateForm(this, p_scrollSelectionForm, p_rtfFormInput) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :scrollSelectionForm, p_scrollSelectionForm)
-      JR.lset(f, :rtfFormInput, p_rtfFormInput)
-        JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_setCurrentScrollSelectionForm, [JR.lget(f, :scrollSelectionForm)])
-        JR.call(this, :jm_setSelectedRtsFormInput, [JR.lget(f, :rtfFormInput)])
+      _ = nil
+        JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_setCurrentScrollSelectionForm, [p_scrollSelectionForm])
+        JR.call(this, :jm_setSelectedRtsFormInput, [p_rtfFormInput])
     end)
   end
 
@@ -322,51 +307,48 @@ defmodule HumanRTSPlayerGameInput do
   def jm_setSelectedRTSLayer(this, p_rtSLayer, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtSLayer, p_rtSLayer)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        if ((JR.lget(f, :rtSLayer) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.aget(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(JR.lget(f, :rtSLayer), :jm_getGroupInterface, []), 0))) do
+      _ = nil
+        if ((p_rtSLayer != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.aget(JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(p_rtSLayer, :jm_getGroupInterface, []), 0))) do
             JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_add, [ErrorSound.jm_getInstance()])
             JR.call(GameNotificationEventHandler.jm_getInstance(), :jm_fireEvent, [JR.get(this, :notYoursGameNotificationEvent)])
             throw({:jreturn, nil})
         end
-        JR.lset(f, :gameCanvas, JR.call(this, :jm_getGameCanvas, []))
-        if (JR.lget(f, :rtSLayer) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
+        l_gameCanvas = JR.call(this, :jm_getGameCanvas, [])
+        if (p_rtSLayer != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
             JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_add, [SelectBuildingSound.jm_getInstance()])
-            JR.lset(f, :rtsLayer, JR.lget(f, :rtSLayer))
-            JR.call(JR.lget(f, :rtsLayer), :jm_select, [])
-            JR.call(this, :jm_updateFormForLayer, [JR.lget(f, :rtsLayer)])
-            if (JR.call(JR.lget(f, :gameCanvas), :jm_getGameState, []) == JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)) do
-                if JR.call(JR.lget(f, :rtsLayer), :jm_isSelfUpgradeable, []) do
-                    JR.call(JR.lget(f, :gameCanvas), :jm_updateCurrentTouchInputFactory, [RTSTouchButtonsBuilder.jnew()])
+            l_rtsLayer = p_rtSLayer
+            JR.call(l_rtsLayer, :jm_select, [])
+            __MODULE__.jm_updateFormForLayer(this, l_rtsLayer)
+            if (JR.call(l_gameCanvas, :jm_getGameState, []) == JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)) do
+                if JR.call(l_rtsLayer, :jm_isSelfUpgradeable, []) do
+                    JR.call(l_gameCanvas, :jm_updateCurrentTouchInputFactory, [RTSTouchButtonsBuilder.jnew()])
                 else
-                    JR.call(JR.lget(f, :gameCanvas), :jm_updateCurrentTouchInputFactory, [NoBuildingSelectedTouchButtonsBuilder.jnew()])
+                    JR.call(l_gameCanvas, :jm_updateCurrentTouchInputFactory, [NoBuildingSelectedTouchButtonsBuilder.jnew()])
                 end
             else
-                JR.lset(f, :endLevelTouchButtonsBuilder, EndLevelTouchButtonsBuilder.jnew())
+                l_endLevelTouchButtonsBuilder = EndLevelTouchButtonsBuilder.jnew()
                 if (JR.get(this, :touchButtonsBuilderFactory) != nil) do
-                    JR.call(JR.lget(f, :endLevelTouchButtonsBuilder), :jm_add, [JR.call(JR.get(this, :touchButtonsBuilderFactory), :jm_getInstance, [])])
+                    JR.call(l_endLevelTouchButtonsBuilder, :jm_add, [JR.call(JR.get(this, :touchButtonsBuilderFactory), :jm_getInstance, [])])
                 end
-                JR.call(JR.lget(f, :gameCanvas), :jm_updateCurrentTouchInputFactory, [JR.lget(f, :endLevelTouchButtonsBuilder)])
+                JR.call(l_gameCanvas, :jm_updateCurrentTouchInputFactory, [l_endLevelTouchButtonsBuilder])
             end
         else
             JR.call(JR.get(this, :logUtil), :jm_putF, ["Set Player Default Form", this, "setSelectedRTSLayer"])
             JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_setCurrentScrollSelectionForm, [JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getBuildingScrollSelectionForm, [])])
             JR.call(this, :jm_setSelectedRtsFormInput, [JR.call(JR.call(this, :jm_getRtsPlayerLayerInterface, []), :jm_getRTSFormInput, [])])
             JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_setSelectedRTSLayer, [CollidableDestroyableDamageableLayer.jm_getNullInstance()])
-            if (JR.call(JR.lget(f, :gameCanvas), :jm_getGameState, []) == JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)) do
-                JR.call(JR.lget(f, :gameCanvas), :jm_updateCurrentTouchInputFactory, [NoBuildingSelectedTouchButtonsBuilder.jnew()])
+            if (JR.call(l_gameCanvas, :jm_getGameState, []) == JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)) do
+                JR.call(l_gameCanvas, :jm_updateCurrentTouchInputFactory, [NoBuildingSelectedTouchButtonsBuilder.jnew()])
             else
-                JR.lset(f, :endLevelNoBuildingSelectedTouchButtonsBuilder, EndLevelNoBuildingSelectedTouchButtonsBuilder.jnew())
+                l_endLevelNoBuildingSelectedTouchButtonsBuilder = EndLevelNoBuildingSelectedTouchButtonsBuilder.jnew()
                 if (JR.get(this, :touchButtonsBuilderFactory) != nil) do
-                    JR.call(JR.lget(f, :endLevelNoBuildingSelectedTouchButtonsBuilder), :jm_add, [JR.call(JR.get(this, :touchButtonsBuilderFactory), :jm_getInstance, [])])
+                    JR.call(l_endLevelNoBuildingSelectedTouchButtonsBuilder, :jm_add, [JR.call(JR.get(this, :touchButtonsBuilderFactory), :jm_getInstance, [])])
                 end
-                JR.call(JR.lget(f, :gameCanvas), :jm_updateCurrentTouchInputFactory, [JR.lget(f, :endLevelNoBuildingSelectedTouchButtonsBuilder)])
+                JR.call(l_gameCanvas, :jm_updateCurrentTouchInputFactory, [l_endLevelNoBuildingSelectedTouchButtonsBuilder])
             end
         end
-        JR.call(JR.call(this, :jm_getSelectedRtsFormInput, []), :jm_setSelectedGeographicCellPosition, [JR.lget(f, :geographicMapCellPosition)])
-        JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_setSelectedRTSLayer, [JR.lget(f, :rtSLayer)])
+        JR.call(JR.call(this, :jm_getSelectedRtsFormInput, []), :jm_setSelectedGeographicCellPosition, [p_geographicMapCellPosition])
+        JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_setSelectedRTSLayer, [p_rtSLayer])
         JR.call(this, :jm_updatePaintable, [])
     end)
   end
@@ -375,19 +357,18 @@ defmodule HumanRTSPlayerGameInput do
   def jm_updatePaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :list, JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_getSelectedBasicArrayList, []))
-        if (JR.call(JR.lget(f, :list), :jm_size, []) > 1) do
-            JR.lset(f, :geographicMapCompositeInterface, JR.call(this, :jm_getGameCanvas, []))
-            JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-            JR.call(JR.get(this, :multiSelectPaintable), :jm_setBasicColorP, [JR.call(JR.lget(f, :geographicMapInterface), :jm_getForegroundBasicColor, [])])
-            JR.call(JR.get(this, :multiSelectPaintable), :jm_update, [JR.lget(f, :list)])
+      _ = nil
+        l_list = JR.call(JR.call(this, :jm_getSelectedBuildingPlayerGameInput, []), :jm_getSelectedBasicArrayList, [])
+        if (JR.call(l_list, :jm_size, []) > 1) do
+            l_geographicMapCompositeInterface = JR.call(this, :jm_getGameCanvas, [])
+            l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
+            JR.call(JR.get(this, :multiSelectPaintable), :jm_setBasicColorP, [JR.call(l_geographicMapInterface, :jm_getForegroundBasicColor, [])])
+            JR.call(JR.get(this, :multiSelectPaintable), :jm_update, [l_list])
             JR.call(JR.call(this, :jm_getRTSLayerInfoPaintable, []), :jm_updateRTSLayerInfoSelection, [JR.get(this, :multiSelectPaintable)])
         else
-            if (JR.call(JR.lget(f, :list), :jm_size, []) == 1) do
-            JR.lset(f, :rtsLayer, JR.call(JR.lget(f, :list), :jm_get, [0]))
-            JR.call(JR.call(this, :jm_getRTSLayerInfoPaintable, []), :jm_updateRTSLayerInfoSelection, [JR.call(JR.lget(f, :rtsLayer), :jm_createHudPaintable, [])])
+            if (JR.call(l_list, :jm_size, []) == 1) do
+            l_rtsLayer = JR.call(l_list, :jm_get, [0])
+            JR.call(JR.call(this, :jm_getRTSLayerInfoPaintable, []), :jm_updateRTSLayerInfoSelection, [JR.call(l_rtsLayer, :jm_createHudPaintable, [])])
         else
             JR.call(JR.call(this, :jm_getRTSLayerInfoPaintable, []), :jm_updateRTSLayerInfoInit, [NullInitUpdatePaintable.jm_getInstance()])
         end
@@ -401,10 +382,9 @@ defmodule HumanRTSPlayerGameInput do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(RTSPlayerGameInput, :jm_paint, [this, JR.lget(f, :graphics)])
+        JR.scall(RTSPlayerGameInput, :jm_paint, [this, p_graphics])
         if ((JR.get(this, :startPoint) != JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO)) && (JR.get(this, :endPoint) != JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))) do
-            JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, [])])
+            JR.call(p_graphics, :jm_setColor, [JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, [])])
             JR.lset(f, :rectX1, JR.call(JR.get(this, :startPoint), :jm_getX, []))
             JR.lset(f, :rectY1, JR.call(JR.get(this, :startPoint), :jm_getY, []))
             JR.lset(f, :rectX2, JR.call(JR.get(this, :endPoint), :jm_getX, []))
@@ -417,7 +397,7 @@ defmodule HumanRTSPlayerGameInput do
                 JR.lset(f, :rectY2, JR.lget(f, :rectY1))
                 JR.lset(f, :rectY1, JR.call(JR.get(this, :endPoint), :jm_getY, []))
             end
-            JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.lget(f, :rectX1), JR.lget(f, :rectY1), JR.int32(JR.lget(f, :rectX2) - JR.lget(f, :rectX1)), JR.int32(JR.lget(f, :rectY2) - JR.lget(f, :rectY1))])
+            JR.call(p_graphics, :jm_drawRect, [JR.lget(f, :rectX1), JR.lget(f, :rectY1), JR.int32(JR.lget(f, :rectX2) - JR.lget(f, :rectX1)), JR.int32(JR.lget(f, :rectY2) - JR.lget(f, :rectY1))])
         end
     end)
   end
@@ -426,10 +406,8 @@ defmodule HumanRTSPlayerGameInput do
   def jm_onMotionGestureEvent(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
-        JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_add, [JR.lget(f, :motionGestureEvent)])
+      _ = nil
+        JR.call(JR.call(this, :jm_getMotionGestureInputList, []), :jm_add, [p_motionGestureEvent])
     end)
   end
 
@@ -437,31 +415,23 @@ defmodule HumanRTSPlayerGameInput do
   def jm_onScrolledMotionGestureEvent(this, p_motionGestureEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :motionGestureEvent, p_motionGestureEvent)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getSelectedRtsLayer(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :selectedRtsLayer)})
-    end)
+    _ = this
+    JR.get(this, :selectedRtsLayer)
   end
 
 
   def jm_setSelectedRtsLayer(this, p_selectedRtsLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :selectedRtsLayer, p_selectedRtsLayer)
-        JR.put(this, :selectedRtsLayer, JR.lget(f, :selectedRtsLayer))
+      _ = nil
+        JR.rput(this, :selectedRtsLayer, p_selectedRtsLayer)
     end)
   end
 end

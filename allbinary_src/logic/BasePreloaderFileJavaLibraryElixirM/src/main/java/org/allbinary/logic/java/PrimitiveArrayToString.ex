@@ -16,6 +16,7 @@
 defmodule PrimitiveArrayToString do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_toString, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -51,13 +52,13 @@ defmodule PrimitiveArrayToString do
     JR.method(fn ->
       _ = nil
         l_stringBuffer = StringMaker.jnew()
-        (jloop_n65667 = fn jloop_n65667, l_index ->
+        (jloop_n66072 = fn jloop_n66072, l_index ->
           if (l_index < JR.alength(p_floats)) do
             JR.call(l_stringBuffer, :jm_appendfloat, [JR.aget(p_floats, l_index)])
-            jloop_n65667.(jloop_n65667, JR.int32(l_index + 1))
+            jloop_n66072.(jloop_n66072, JR.int32(l_index + 1))
           end
         end
-        jloop_n65667.(jloop_n65667, 0))
+        jloop_n66072.(jloop_n66072, 0))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

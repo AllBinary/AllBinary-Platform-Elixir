@@ -16,6 +16,7 @@
 defmodule GeographicMapCellTypeFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule GeographicMapCellTypeFactory do
   def jparam_type(:jm_isPath), do: GeographicMapCellType
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GeographicMapCellTypeFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GeographicMapCellTypeFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,8 +48,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :geographicMapCellTypeArray, JR.anew(512, nil))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :geographicMapCellTypeArray, JR.anew(512, nil))
     nil
   end
 
@@ -55,40 +66,27 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, GeographicMapCellTypeFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    GeographicMapCellTypeFactory.jstatic_instance()
   end
 
 
   def jm_get(this, p_type) when is_integer(p_type) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :type, p_type)
-        throw({:jreturn, JR.aget(JR.get(this, :geographicMapCellTypeArray), JR.lget(f, :type))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :geographicMapCellTypeArray), p_type)
   end
 
 
   def jm_getGeographicMapCellTypeArray(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :geographicMapCellTypeArray)})
-    end)
+    _ = this
+    JR.get(this, :geographicMapCellTypeArray)
   end
 
 
   def jm_getStartType(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -97,8 +95,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
   def jm_getEndType(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -107,8 +104,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
   def jm_getEmptyType(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -117,9 +113,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Geographi
   def jm_isPath(this, p_cellType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cellType, p_cellType)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end

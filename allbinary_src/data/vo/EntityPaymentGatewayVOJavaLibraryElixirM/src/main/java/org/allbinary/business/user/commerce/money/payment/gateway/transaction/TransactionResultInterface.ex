@@ -1,91 +1,257 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway.transaction
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
--module('TransactionResultInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule TransactionResultInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-toString(This) ->
-    erlang:error({abstract_method, toString}).
 
-getValues(This) ->
-    erlang:error({abstract_method, getValues}).
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "toString")})
+    end)
+  end
 
-getResult(This) ->
-    erlang:error({abstract_method, getResult}).
 
-getPnRef(This) ->
-    erlang:error({abstract_method, getPnRef}).
+  def jm_getValues(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getValues")})
+    end)
+  end
 
-getRespMsg(This) ->
-    erlang:error({abstract_method, getRespMsg}).
 
-getAvsAddr(This) ->
-    erlang:error({abstract_method, getAvsAddr}).
+  def jm_getResult(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getResult")})
+    end)
+  end
 
-getAvsZip(This) ->
-    erlang:error({abstract_method, getAvsZip}).
 
-getOrigResult(This) ->
-    erlang:error({abstract_method, getOrigResult}).
+  def jm_getPnRef(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPnRef")})
+    end)
+  end
 
-getStatus(This) ->
-    erlang:error({abstract_method, getStatus}).
 
-getFraudCode(This) ->
-    erlang:error({abstract_method, getFraudCode}).
+  def jm_getRespMsg(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getRespMsg")})
+    end)
+  end
 
-getFraudMsg(This) ->
-    erlang:error({abstract_method, getFraudMsg}).
 
-getErrCode(This) ->
-    erlang:error({abstract_method, getErrCode}).
+  def jm_getAvsAddr(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAvsAddr")})
+    end)
+  end
 
-getScore(This) ->
-    erlang:error({abstract_method, getScore}).
 
-getReason1(This) ->
-    erlang:error({abstract_method, getReason1}).
+  def jm_getAvsZip(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAvsZip")})
+    end)
+  end
 
-getReason2(This) ->
-    erlang:error({abstract_method, getReason2}).
 
-getReason3(This) ->
-    erlang:error({abstract_method, getReason3}).
+  def jm_getOrigResult(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getOrigResult")})
+    end)
+  end
 
-getException1(This) ->
-    erlang:error({abstract_method, getException1}).
 
-getException2(This) ->
-    erlang:error({abstract_method, getException2}).
+  def jm_getStatus(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStatus")})
+    end)
+  end
 
-getException3(This) ->
-    erlang:error({abstract_method, getException3}).
 
-getException4(This) ->
-    erlang:error({abstract_method, getException4}).
+  def jm_getFraudCode(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFraudCode")})
+    end)
+  end
 
-getException5(This) ->
-    erlang:error({abstract_method, getException5}).
 
-getException6(This) ->
-    erlang:error({abstract_method, getException6}).
+  def jm_getFraudMsg(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getFraudMsg")})
+    end)
+  end
 
-getException7(This) ->
-    erlang:error({abstract_method, getException7}).
+
+  def jm_getErrCode(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getErrCode")})
+    end)
+  end
+
+
+  def jm_getScore(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getScore")})
+    end)
+  end
+
+
+  def jm_getReason1(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getReason1")})
+    end)
+  end
+
+
+  def jm_getReason2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getReason2")})
+    end)
+  end
+
+
+  def jm_getReason3(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getReason3")})
+    end)
+  end
+
+
+  def jm_getException1(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException1")})
+    end)
+  end
+
+
+  def jm_getException2(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException2")})
+    end)
+  end
+
+
+  def jm_getException3(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException3")})
+    end)
+  end
+
+
+  def jm_getException4(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException4")})
+    end)
+  end
+
+
+  def jm_getException5(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException5")})
+    end)
+  end
+
+
+  def jm_getException6(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException6")})
+    end)
+  end
+
+
+  def jm_getException7(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getException7")})
+    end)
+  end
+end
+
 

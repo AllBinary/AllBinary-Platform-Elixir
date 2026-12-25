@@ -1,231 +1,242 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform
-% import java.io.ByteArrayInputStream
-% import java.io.ByteArrayOutputStream
-% import java.io.InputStream
-% import javax.xml.transform.URIResolver
-% import org.allbinary.data.tree.dom.BasicUriResolver
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.crypt.jcehelper.AbCrypt
-% import org.allbinary.logic.control.crypt.jcehelper.KeySpecFactory
-% import org.allbinary.logic.io.AbFileInputStream
-% import org.allbinary.logic.io.StreamUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.io.path.PathUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.AbKeys
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.template.TransformInfoTemplateData
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
--module('BasicTransformer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicTransformer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbTransformer', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbTransformer
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, streamUtil}, 'StreamUtil':getInstance()),
-    put({This, abeClientInformation}, undefined),
-    ok.
+  def jparam_type(:jm_setEncryptedTemplateFileAsInputStream), do: AbFile
+  def jparam_type(_), do: nil
 
 
-new(AbeClientInformation, TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :streamUtil, nil)
+    JR.put(this, :abeClientInformation, nil)
+    nil
+  end
 
-'$init'(This, AbeClientInformation, TransformInfoInterface) ->
-        'AbTransformer':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        put({This, abeClientInformation}, AbeClientInformation),
-        (get({This, '$class'})):setTemplateAsInputStream(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :streamUtil, StreamUtil.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-setEncryptedTemplateFileAsInputStream(This, File) ->
-        put({local, outputStream}, undefined),
-        put({local, inputStream}, undefined),
-        try
-            put({local, outputStream}, 'ByteArrayOutputStream':new()),
-            put({local, inputStream}, 'AbFileInputStream':createFromAbFile(File)),
-            put({local, outputStream}, (get({get({This, streamUtil}), '$class'})):get(get({This, streamUtil}), get({local, inputStream}), get({local, outputStream}), array:new(16384, {default, 0}))),
-            AbCrypt = 'AbCrypt':new(get({'KeySpecFactory', 'DESEDE'}), (fun(Target_N66827) -> (get({Target_N66827, '$class'})):getKey(Target_N66827, get({This, abeClientInformation}), (get({File, '$class'})):getAbsolutePath(File)) end)('AbKeys':getInstance())),
-            Decrypted = (get({AbCrypt, '$class'})):decrypt(AbCrypt, (get({get({local, outputStream}), '$class'})):toByteArray(get({local, outputStream}))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Decrypted Template: \n", allbinary_java:to_string(Decrypted)]), This, "setEncryptedTemplateFileAsInputStream(file)");
-                false -> ok
-            end,
-            (get({This, '$class'})):setInputStream(This, 'ByteArrayInputStream':new(Decrypted)),
-            (get({This, '$class'})):setURIResolver(This, 'BasicUriResolver':new(get({'TransformInfoTemplateData':getInstance(), 'ENCRYPTED_EXTENSION'})))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Failed to get Encrypted File: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getPath(File)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, " \nName:"),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({File, '$class'})):getName(File)),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "setEncryptedTemplateFileAsInputStream()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        after
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, outputStream})),
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, inputStream}))
-        end.
 
-% throws Exception
-setEncryptedTemplateAsInputStream(This) ->
-        put({local, outputStream}, undefined),
-        put({local, inputStream}, undefined),
-        try
-            put({local, outputStream}, 'ByteArrayOutputStream':new()),
-            put({local, inputStream}, 'ByteArrayInputStream':new((fun(Target_N68045) -> (get({Target_N68045, '$class'})):getBytes(Target_N68045) end)((fun(Target_N68052) -> (get({Target_N68052, '$class'})):getTemplate(Target_N68052) end)((get({This, '$class'})):getTransformInfoInterface(This))))),
-            put({local, outputStream}, (get({get({This, streamUtil}), '$class'})):get(get({This, streamUtil}), get({local, inputStream}), get({local, outputStream}), array:new(16384, {default, 0}))),
-            AbCrypt = 'AbCrypt':new(get({'KeySpecFactory', 'DESEDE'}), (fun(Target_N68209) -> (get({Target_N68209, '$class'})):getKey(Target_N68209, get({This, abeClientInformation}), (fun(Target_N68245) -> (get({Target_N68245, '$class'})):getName(Target_N68245) end)((get({This, '$class'})):getTransformInfoInterface(This))) end)('AbKeys':getInstance())),
-            Decrypted = (get({AbCrypt, '$class'})):decrypt(AbCrypt, (get({get({local, outputStream}), '$class'})):toByteArray(get({local, outputStream}))),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Decrypted Template: \n", (get({Decrypted, '$class'})):toString(Decrypted)]), This, "setEncryptedTemplateAsInputStream()");
-                false -> ok
-            end,
-            (get({This, '$class'})):setInputStream(This, 'ByteArrayInputStream':new(Decrypted)),
-            (get({This, '$class'})):setURIResolver(This, 'BasicUriResolver':new(get({'TransformInfoTemplateData':getInstance(), 'ENCRYPTED_EXTENSION'})))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Failed to set with template: ", (fun(Target_N68922) -> (get({Target_N68922, '$class'})):getTemplateFilePath(Target_N68922) end)((get({This, '$class'})):getTransformInfoInterface(This))]), This, "setEncryptedTemplateFileAsInputStream()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        after
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, outputStream})),
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, inputStream}))
-        end.
+  def jnew(p_abeClientInformation, p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_transformInfoInterface)
+    this
+  end
 
-% throws Exception
-setTemplateAsInputStream(This) ->
-        try
-        put({local, inputStream}, undefined),
-        put({local, outputStream}, undefined),
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69370) -> (get({Target_N69370, '$class'})):log(Target_N69370) end)((get({This, '$class'})):getTransformInfoInterface(This)), This, "setTemplateAsInputStream()");
-                false -> ok
-            end,
-            TransformInfoTemplateData = 'TransformInfoTemplateData':getInstance(),
-            PathUtil = 'PathUtil':getInstance(),
-            case ((fun(Target_N69509) -> (get({Target_N69509, '$class'})):getTemplateFilePath(Target_N69509) end)((get({This, '$class'})):getTransformInfoInterface(This)) =/= undefined) of
-                true ->
-                Extension = (get({PathUtil, '$class'})):getExtensionWithAbPath(PathUtil, (fun(Target_N69594) -> (get({Target_N69594, '$class'})):getTemplateFilePath(Target_N69594) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-                FilePath = (get({PathUtil, '$class'})):getWithoutExtensionWithAbPath(PathUtil, (fun(Target_N69666) -> (get({Target_N69666, '$class'})):getTemplateFilePath(Target_N69666) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N69897) -> (get({Target_N69897, '$class'})):log(Target_N69897) end)((get({This, '$class'})):getTransformInfoInterface(This)), This, "setTemplateAsInputStream()");
-                    false -> ok
-                end,
-                case ((get({Extension, '$class'})):compareTo(Extension, get({TransformInfoTemplateData, 'UNCRYPTED_EXTENSION'})) =:= 0) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), FilePath),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({TransformInfoTemplateData, 'ENCRYPTED_EXTENSION'})),
-                    EncFile = 'AbFile':createAbFile((get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer}))),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N70798) -> (get({Target_N70798, '$class'})):log(Target_N70798) end)((get({This, '$class'})):getTransformInfoInterface(This)), This, "setTemplateAsInputStream()");
-                        false -> ok
-                    end,
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                        true ->
-                        put({local, stringBuffer}, 'StringMaker':new()),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "Encrypted Template File isFile="),
-                        (get({get({local, stringBuffer}), '$class'})):appendboolean(get({local, stringBuffer}), (get({EncFile, '$class'})):isFile(EncFile)),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), "\nEncTemplateFilePath: "),
-                        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({EncFile, '$class'})):getPath(EncFile)),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), This, "setTemplateAsInputStream()");
-                        false -> ok
-                    end,
-                    case (get({EncFile, '$class'})):isFile(EncFile) of
-                        true ->
-                        (get({This, '$class'})):setEncryptedTemplateFileAsInputStream(This, EncFile),
-                        throw({'$return', ok});
-                        false ->
-                        put({local, file}, 'AbFile':createAbFileFromAbPath((fun(Target_N71277) -> (get({Target_N71277, '$class'})):getTemplateFilePath(Target_N71277) end)((get({This, '$class'})):getTransformInfoInterface(This)))),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                            true ->
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (fun(Target_N71508) -> (get({Target_N71508, '$class'})):log(Target_N71508) end)((get({This, '$class'})):getTransformInfoInterface(This)), This, "setTemplateAsInputStream()");
-                            false -> ok
-                        end,
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                            true ->
-                            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Template File isFile=", (get({get({local, file}), '$class'})):isFile(get({local, file}))]), This, "setTemplateAsInputStream()");
-                            false -> ok
-                        end,
-                        case (get({get({local, file}), '$class'})):isFile(get({local, file})) of
-                            true ->
-                            put({local, inputStream}, 'AbFileInputStream':createFromAbFile(get({local, file}))),
-                            put({local, outputStream}, 'ByteArrayOutputStream':new()),
-                            put({local, outputStream}, (get({get({This, streamUtil}), '$class'})):get(get({This, streamUtil}), get({local, inputStream}), get({local, outputStream}), array:new(16384, {default, 0}))),
-                            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                                true ->
-                                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Template: ", (get({get({local, outputStream}), '$class'})):toString(get({local, outputStream}))]), This, "getTemplateAsInputStream()");
-                                false -> ok
-                            end,
-                            (get({This, '$class'})):setInputStream(This, 'ByteArrayInputStream':new((get({get({local, outputStream}), '$class'})):toByteArray(get({local, outputStream})))),
-                            (get({This, '$class'})):setURIResolver(This, 'BasicUriResolver':new(get({TransformInfoTemplateData, 'UNCRYPTED_EXTENSION'}))),
-                            throw({'$return', ok});
-                            false -> ok
-                        end
-                    end;
-                    false ->
-                    case ((get({Extension, '$class'})):compareTo(Extension, get({TransformInfoTemplateData, 'ENCRYPTED_EXTENSION'})) =:= 0) of
-                    true ->
-                    put({local, stringBuffer}, 'StringMaker':new()),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), FilePath),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-                    (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({TransformInfoTemplateData, 'ENCRYPTED_EXTENSION'})),
-                    put({local, file}, 'AbFile':createAbFile((get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})))),
-                    case (get({get({local, file}), '$class'})):isFile(get({local, file})) of
-                        true ->
-                        (get({This, '$class'})):setEncryptedTemplateFileAsInputStream(This, get({local, file}));
-                        false -> ok
-                    end;
-                    false ->
-                    erlang:error({'Exception', lists:concat(["View Template File Type Is Not Recognized: ", (fun(Target_N70052) -> (get({Target_N70052, '$class'})):getTemplateFilePath(Target_N70052) end)((get({This, '$class'})):getTransformInfoInterface(This))])})
-                end
-                end;
-                false ->
-                (get({This, '$class'})):setEncryptedTemplateAsInputStream(This)
+  def jinit(this, p_abeClientInformation, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbTransformer.jinit(this, p_transformInfoInterface)
+        BasicTransformer.jinitfields(this)
+        JR.rput(this, :abeClientInformation, p_abeClientInformation)
+        __MODULE__.jm_setTemplateAsInputStream(this)
+    end)
+  end
+
+
+  def jm_setEncryptedTemplateFileAsInputStream(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :outputStream, nil)
+        JR.lset(f, :inputStream, nil)
+        try do
+            JR.lset(f, :outputStream, J.ByteArrayOutputStream.jnew())
+            JR.lset(f, :inputStream, AbFileInputStream.jm_createFromAbFile(p_file))
+            JR.lset(f, :outputStream, JR.call(JR.get(this, :streamUtil), :jm_get, [JR.lget(f, :inputStream), JR.lget(f, :outputStream), JR.anew(16384, 0, "B")]))
+            l_abCrypt = AbCrypt.jnew(KeySpecFactory.jstatic_DESEDE(), JR.call(AbKeys.jm_getInstance(), :jm_getKey, [JR.get(this, :abeClientInformation), JR.call(p_file, :jm_getAbsolutePath, [])]))
+            l_decrypted = JR.call(l_abCrypt, :jm_decrypt, [JR.call(JR.lget(f, :outputStream), :jm_toByteArray, [])])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Decrypted Template: \n" <> JR.str(JR.new_string(l_decrypted)), this, "setEncryptedTemplateFileAsInputStream(file)"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to get Template Data", This, "setTemplateAsInputStream()", E);
-                false -> ok
-            end,
-            erlang:error(E)
+            JR.call(this, :jm_setInputStream, [ByteArrayInputStream.jnew(l_decrypted)])
+            JR.call(this, :jm_setURIResolver, [BasicUriResolver.jnew(JR.get(TransformInfoTemplateData.jm_getInstance(), :ENCRYPTED_EXTENSION))])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, ["Failed to get Encrypted File: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_file, :jm_getPath, [])])
+                JR.call(l_stringBuffer, :jm_append, [" \nName:"])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_file, :jm_getName, [])])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(l_stringBuffer, :jm_toString, []), this, "setEncryptedTemplateFileAsInputStream()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, outputStream})),
-            (get({get({This, streamUtil}), '$class'})):close(get({This, streamUtil}), get({local, inputStream}))
-        end,
-        erlang:error({'Exception', "Error setTemplateAsInputStream()"})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :outputStream)])
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :inputStream)])
+        end
+    end)
+  end
+
+
+  def jm_setEncryptedTemplateAsInputStream(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :outputStream, nil)
+        JR.lset(f, :inputStream, nil)
+        try do
+            JR.lset(f, :outputStream, J.ByteArrayOutputStream.jnew())
+            JR.lset(f, :inputStream, ByteArrayInputStream.jnew(JR.call(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplate, []), :jm_getBytes, [])))
+            JR.lset(f, :outputStream, JR.call(JR.get(this, :streamUtil), :jm_get, [JR.lget(f, :inputStream), JR.lget(f, :outputStream), JR.anew(16384, 0, "B")]))
+            l_abCrypt = AbCrypt.jnew(KeySpecFactory.jstatic_DESEDE(), JR.call(AbKeys.jm_getInstance(), :jm_getKey, [JR.get(this, :abeClientInformation), JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getName, [])]))
+            l_decrypted = JR.call(l_abCrypt, :jm_decrypt, [JR.call(JR.lget(f, :outputStream), :jm_toByteArray, [])])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Decrypted Template: \n" <> JR.str(JR.call(l_decrypted, :jm_toString, [])), this, "setEncryptedTemplateAsInputStream()"])
+            end
+            JR.call(this, :jm_setInputStream, [ByteArrayInputStream.jnew(l_decrypted)])
+            JR.call(this, :jm_setURIResolver, [BasicUriResolver.jnew(JR.get(TransformInfoTemplateData.jm_getInstance(), :ENCRYPTED_EXTENSION))])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to set with template: " <> JR.str(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplateFilePath, [])), this, "setEncryptedTemplateFileAsInputStream()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        after
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :outputStream)])
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :inputStream)])
+        end
+    end)
+  end
+
+
+  def jm_setTemplateAsInputStream(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :inputStream, nil)
+        JR.lset(f, :outputStream, nil)
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_log, []), this, "setTemplateAsInputStream()"])
+            end
+            l_transformInfoTemplateData = TransformInfoTemplateData.jm_getInstance()
+            l_pathUtil = PathUtil.jm_getInstance()
+            if (JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplateFilePath, []) != nil) do
+                l_extension = JR.call(l_pathUtil, :jm_getExtensionWithAbPath, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplateFilePath, [])])
+                l_filePath = JR.call(l_pathUtil, :jm_getWithoutExtensionWithAbPath, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplateFilePath, [])])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_log, []), this, "setTemplateAsInputStream()"])
+                end
+                if (JR.call(l_extension, :jm_compareTo, [JR.get(l_transformInfoTemplateData, :UNCRYPTED_EXTENSION)]) == 0) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_filePath])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(l_transformInfoTemplateData, :ENCRYPTED_EXTENSION)])
+                    l_encFile = AbFile.jm_createAbFile(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_log, []), this, "setTemplateAsInputStream()"])
+                    end
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                        JR.lset(f, :stringBuffer, StringMaker.jnew())
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["Encrypted Template File isFile="])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_appendboolean, [JR.call(l_encFile, :jm_isFile, [])])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["\nEncTemplateFilePath: "])
+                        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_encFile, :jm_getPath, [])])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), this, "setTemplateAsInputStream()"])
+                    end
+                    if JR.call(l_encFile, :jm_isFile, []) do
+                        __MODULE__.jm_setEncryptedTemplateFileAsInputStream(this, l_encFile)
+                        throw({:jreturn, nil})
+                    else
+                        JR.lset(f, :file, AbFile.jm_createAbFileFromAbPath(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplateFilePath, [])))
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_log, []), this, "setTemplateAsInputStream()"])
+                        end
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                            JR.call(JR.get(this, :logUtil), :jm_putF, ["Template File isFile=" <> JR.str(JR.call(JR.lget(f, :file), :jm_isFile, [])), this, "setTemplateAsInputStream()"])
+                        end
+                        if JR.call(JR.lget(f, :file), :jm_isFile, []) do
+                            JR.lset(f, :inputStream, AbFileInputStream.jm_createFromAbFile(JR.lget(f, :file)))
+                            JR.lset(f, :outputStream, J.ByteArrayOutputStream.jnew())
+                            JR.lset(f, :outputStream, JR.call(JR.get(this, :streamUtil), :jm_get, [JR.lget(f, :inputStream), JR.lget(f, :outputStream), JR.anew(16384, 0, "B")]))
+                            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                                JR.call(JR.get(this, :logUtil), :jm_putF, ["Template: " <> JR.str(JR.call(JR.lget(f, :outputStream), :jm_toString, [])), this, "getTemplateAsInputStream()"])
+                            end
+                            JR.call(this, :jm_setInputStream, [ByteArrayInputStream.jnew(JR.call(JR.lget(f, :outputStream), :jm_toByteArray, []))])
+                            JR.call(this, :jm_setURIResolver, [BasicUriResolver.jnew(JR.get(l_transformInfoTemplateData, :UNCRYPTED_EXTENSION))])
+                            throw({:jreturn, nil})
+                        end
+                    end
+                else
+                    if (JR.call(l_extension, :jm_compareTo, [JR.get(l_transformInfoTemplateData, :ENCRYPTED_EXTENSION)]) == 0) do
+                    JR.lset(f, :stringBuffer, StringMaker.jnew())
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_filePath])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+                    JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(l_transformInfoTemplateData, :ENCRYPTED_EXTENSION)])
+                    JR.lset(f, :file, AbFile.jm_createAbFile(JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])))
+                    if JR.call(JR.lget(f, :file), :jm_isFile, []) do
+                        __MODULE__.jm_setEncryptedTemplateFileAsInputStream(this, JR.lget(f, :file))
+                    end
+                else
+                    throw({:jexception, JR.exception("Exception", "View Template File Type Is Not Recognized: " <> JR.str(JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getTemplateFilePath, [])))})
+                end
+                end
+            else
+                __MODULE__.jm_setEncryptedTemplateAsInputStream(this)
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to get Template Data", this, "setTemplateAsInputStream()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        after
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :outputStream)])
+            JR.call(JR.get(this, :streamUtil), :jm_close, [JR.lget(f, :inputStream)])
+        end
+        throw({:jexception, JR.exception("Exception", "Error setTemplateAsInputStream()")})
+    end)
+  end
+end
+
 

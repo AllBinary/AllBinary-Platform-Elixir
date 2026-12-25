@@ -16,6 +16,7 @@
 defmodule PlayerOwnedRTSLayers do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule PlayerOwnedRTSLayers do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :rtsLayerList, BasicArrayListD.jnew())
+        JR.rput(this, :rtsLayerList, BasicArrayListD.jnew())
     nil
   end
 
@@ -51,12 +52,11 @@ defmodule PlayerOwnedRTSLayers do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["All: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.get(this, :rtsLayerList), :jm_size, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["All: "])
+        JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.get(this, :rtsLayerList), :jm_size, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

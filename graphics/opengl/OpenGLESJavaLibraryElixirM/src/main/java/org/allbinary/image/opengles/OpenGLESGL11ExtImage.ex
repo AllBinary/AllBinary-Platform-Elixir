@@ -17,6 +17,7 @@
 defmodule OpenGLESGL11ExtImage do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: OpenGLESImage
   def jstatic_method?(_, _), do: false
 
@@ -37,7 +38,7 @@ defmodule OpenGLESGL11ExtImage do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
     nil
@@ -57,7 +58,7 @@ defmodule OpenGLESGL11ExtImage do
         OpenGLESImage.jinit(this, p_image, p_bitmapFactory, p_textureFactory)
         OpenGLESGL11ExtImage.jinitfields(this)
         JR.call(this, :jm_onDisplayChangeEvent, [JR.get(DisplayInfoSingleton.jm_getInstance(), :displayChangeEvent)])
-        JR.put(this, :rectangle, JR.afrom([0, JR.call(this, :jm_getHeight, []), JR.call(this, :jm_getWidth, []), -JR.call(this, :jm_getHeight, [])]))
+        JR.rput(this, :rectangle, JR.afrom([0, JR.call(this, :jm_getHeight, []), JR.call(this, :jm_getWidth, []), JR.int32(-JR.call(this, :jm_getHeight, []))]))
     end)
   end
 
@@ -69,11 +70,16 @@ defmodule OpenGLESGL11ExtImage do
       _ = f
         try do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "onResize"])
-            JR.put(this, :a, (JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, []) - JR.call(this, :jm_getHeight, [])))
+            JR.put(this, :a, JR.int32(JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHeight, []) - JR.call(this, :jm_getHeight, [])))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "onResize", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -102,7 +108,7 @@ defmodule OpenGLESGL11ExtImage do
         JR.call(p_gl, :jm_glEnable, [GL10.jstatic_GL_TEXTURE_2D()])
         JR.call(p_gl, :jm_glBindTexture, [GL10.jstatic_GL_TEXTURE_2D(), JR.get(JR.get(this, :openGLESImageProperties), :textureID)])
         l_gl11Ext = p_gl
-        JR.call(l_gl11Ext, :jm_glDrawTexfOES, [(p_x * 1.0), ((JR.int32(JR.get(this, :a) - p_y)) * 1.0), (p_z * 1.0), (JR.call(this, :jm_getWidth, []) * 1.0), (JR.call(this, :jm_getHeight, []) * 1.0)])
+        JR.call(l_gl11Ext, :jm_glDrawTexfOES, [JR.i2f(p_x), JR.i2f((JR.int32(JR.get(this, :a) - p_y))), JR.i2f(p_z), JR.i2f(JR.call(this, :jm_getWidth, [])), JR.i2f(JR.call(this, :jm_getHeight, []))])
         JR.call(p_gl, :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
     end)
   end

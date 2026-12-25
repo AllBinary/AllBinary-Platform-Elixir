@@ -1,251 +1,258 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.inventory
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemValidation
-% import org.allbinary.business.user.commerce.money.MoneyException
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.globals.GLOBALS2
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.file.upload.HttpFileUploadUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FileData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import org.apache.commons.fileupload.FileItem
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.inventory
 
--module('UpdateFileValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements ValidationComponentInterface
+defmodule UpdateFileValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InventoryItemView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: InventoryItemView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'UPDATEPRODUCT'}, get({'CommonStrings':getInstance(), 'UPDATE'})),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+def jstatic_UPDATEPRODUCT(), do: JR.static_get(__MODULE__, :UPDATEPRODUCT, fn -> nil end)
+  def jstatic_set_UPDATEPRODUCT(value), do: JR.static_put(__MODULE__, :UPDATEPRODUCT, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :UPDATEPRODUCT, fn -> jstatic_set_UPDATEPRODUCT(JR.get(CommonStrings.jm_getInstance(), :UPDATE)) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'InventoryItemView':'$init'(This, TransformInfoInterface),
-        init_fields(This).
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        InventoryItemView.jinit(this, p_transformInfoInterface)
+        UpdateFileValidationView.jinitfields(this)
+    end)
+  end
 
-isValid(This) ->
-        try
-        try
-            Command = (fun(Target_N66590) -> (get({Target_N66590, '$class'})):get(Target_N66590, get({get({'UpdateFileValidationView', 'GLOBALS2'}), 'ADMINCOMMAND'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case ((Command =:= undefined) orelse ((get({Command, '$class'})):compareTo(Command, get({'UpdateFileValidationView', 'UPDATEPRODUCT'})) =/= 0)) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Invalid AdminCommand=", Command]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            case ((fun(Target_N66995) -> (get({Target_N66995, '$class'})):isValid(Target_N66995) end)('BasicItemValidation':new(get({This, itemInterface}))) =:= false) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "BasicItem is not valid", This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N67328) -> (get({Target_N67328, '$class'})):getStoreName(Target_N67328) end)((get({This, '$class'})):getWeblisketSession(This))),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'UpdateFileValidationView', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'UpdateFileValidationView', 'URLGLOBALS'}))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-            FullCategory = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            CategoryFile = 'AbFile':createAbFile(FullCategory),
-            case (not (get({CategoryFile, '$class'})):isDirectory(CategoryFile)) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Category Does Not Exist: ", FullCategory]), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false});
-                false -> ok
-            end,
-            InventoryEntity = (fun(Target_N67927) -> (get({Target_N67927, '$class'})):getInventoryEntityInstance(Target_N67927) end)('InventoryEntityFactory':getInstance()),
-            case ((get({InventoryEntity, '$class'})):getItem(InventoryEntity, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))) =:= undefined) of
-                true ->
-                throw({'$return', false});
-                false -> ok
-            end,
-            AnyType = (fun(Target_N68055) -> (get({Target_N68055, '$class'})):get(Target_N68055, get({get({This, basicItemData}), 'IMAGE'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-            case (fun(Target_N68112) -> (get({Target_N68112, '$class'})):isValid(Target_N68112, AnyType) end)('HttpFileUploadUtil':getInstance()) of
-                true ->
-                FileItem = AnyType,
-                Size = (get({FileItem, '$class'})):getSize(FileItem),
-                FileName = (get({FileItem, '$class'})):getName(FileItem),
-                'HttpFileUploadUtil':log(FileItem),
-                case ((get({This, '$class'})):isValid(This, FileName, Size) =:= false) of
-                    true ->
-                    throw({'$return', false});
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Exception in validation", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_command = JR.call(JR.call(this, :jm_getRequestHashMap, []), :jm_get, [GLOBALS2.jstatic_ADMINCOMMAND()])
+            if ((l_command == nil) || (JR.call(l_command, :jm_compareTo, [UpdateFileValidationView.jstatic_UPDATEPRODUCT()]) != 0)) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Invalid AdminCommand=" <> JR.str(l_command), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            if (JR.call(BasicItemValidation.jnew(JR.get(this, :itemInterface)), :jm_isValid, []) == false) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["BasicItem is not valid", this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getStoreName, []))
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getWebappPath()])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(l_storeFrontInterface, :jm_getCurrentHostNamePath, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :itemInterface), :jm_getCategory, [])])
+            l_fullCategory = JR.call(l_stringBuffer, :jm_toString, [])
+            l_categoryFile = AbFile.jm_createAbFile(l_fullCategory)
+            if !JR.call(l_categoryFile, :jm_isDirectory, []) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Category Does Not Exist: " <> JR.str(l_fullCategory), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            l_inventoryEntity = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+            if (JR.call(l_inventoryEntity, :jm_getItem, [JR.call(JR.get(this, :itemInterface), :jm_getId, [])]) == nil) do
+                throw({:jreturn, false})
+            end
+            l_anyType = JR.call(JR.call(this, :jm_getRequestHashMap, []), :jm_get, [JR.get(JR.get(this, :basicItemData), :IMAGE)])
+            if JR.call(HttpFileUploadUtil.jm_getInstance(), :jm_isValid, [l_anyType]) do
+                l_fileItem = l_anyType
+                l_size = JR.call(l_fileItem, :jm_getSize, [])
+                l_fileName = JR.call(l_fileItem, :jm_getName, [])
+                HttpFileUploadUtil.jm_log(l_fileItem)
+                if (__MODULE__.jm_isValid(this, l_fileName, l_size) == false) do
+                    throw({:jreturn, false})
+                end
+            end
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Exception in validation", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
 
-% throws Exception
-validationInfo(This) ->
-        try
-        StringBuffer = 'StringMaker':new(),
-        Command = (fun(Target_N68882) -> (get({Target_N68882, '$class'})):get(Target_N68882, get({get({'UpdateFileValidationView', 'GLOBALS2'}), 'ADMINCOMMAND'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-        case ((Command =:= undefined) orelse ((get({Command, '$class'})):compareTo(Command, get({'UpdateFileValidationView', 'UPDATEPRODUCT'})) =/= 0)) of
-            true ->
-            throw({'$return', get({'CommonSeps':getInstance(), 'SPACE'})});
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N69069) -> (get({Target_N69069, '$class'})):validationInfo(Target_N69069) end)('BasicItemValidation':new(get({This, itemInterface})))),
-        StoreFrontInterface = 'StoreFrontFactory':getInstance((fun(Target_N69134) -> (get({Target_N69134, '$class'})):getStoreName(Target_N69134) end)((get({This, '$class'})):getWeblisketSession(This))),
-        FullCategory = (((get({get({'UpdateFileValidationView', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'UpdateFileValidationView', 'URLGLOBALS'})) + (get({StoreFrontInterface, '$class'})):getCurrentHostNamePath(StoreFrontInterface)) + (get({get({This, itemInterface}), '$class'})):getCategory(get({This, itemInterface}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Category: ", FullCategory]), This, "validationInfo()");
-            false -> ok
-        end,
-        try
-            case ((fun(Target_N69514) -> (get({Target_N69514, '$class'})):getItem(Target_N69514, (get({get({This, itemInterface}), '$class'})):getId(get({This, itemInterface}))) end)((fun(Target_N69521) -> (get({Target_N69521, '$class'})):getInventoryEntityInstance(Target_N69521) end)('InventoryEntityFactory':getInstance())) =:= undefined) of
-                true ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Item does not exist.<br>");
-                false -> ok
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        l_command = JR.call(JR.call(this, :jm_getRequestHashMap, []), :jm_get, [GLOBALS2.jstatic_ADMINCOMMAND()])
+        if ((l_command == nil) || (JR.call(l_command, :jm_compareTo, [UpdateFileValidationView.jstatic_UPDATEPRODUCT()]) != 0)) do
+            throw({:jreturn, JR.get(CommonSeps.jm_getInstance(), :SPACE)})
+        end
+        JR.call(l_stringBuffer, :jm_append, [JR.call(BasicItemValidation.jnew(JR.get(this, :itemInterface)), :jm_validationInfo, [])])
+        l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getStoreName, []))
+        l_fullCategory = JR.str(URLGLOBALS.jm_getWebappPath()) <> JR.str(JR.call(l_storeFrontInterface, :jm_getCurrentHostNamePath, [])) <> JR.str(JR.call(JR.get(this, :itemInterface), :jm_getCategory, []))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Category: " <> JR.str(l_fullCategory), this, "validationInfo()"])
+        end
+        try do
+            if (JR.call(JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, []), :jm_getItem, [JR.call(JR.get(this, :itemInterface), :jm_getId, [])]) == nil) do
+                JR.call(l_stringBuffer, :jm_append, ["Item does not exist.<br>"])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Existing Item With MoneyException", This, "validationInfo()");
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "MoneyException", MoneyException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Existing Item With MoneyException", this, "validationInfo()"])
             end
-        end,
-        AnyType = (fun(Target_N69863) -> (get({Target_N69863, '$class'})):get(Target_N69863, get({get({This, basicItemData}), 'IMAGE'})) end)((get({This, '$class'})):getRequestHashMap(This)),
-        case (fun(Target_N69920) -> (get({Target_N69920, '$class'})):isValid(Target_N69920, AnyType) end)('HttpFileUploadUtil':getInstance()) of
-            true ->
-            FileItem = AnyType,
-            Size = (get({FileItem, '$class'})):getSize(FileItem),
-            FileName = (get({FileItem, '$class'})):getName(FileItem),
-            FileItemFieldName = (get({FileItem, '$class'})):getFieldName(FileItem),
-            (get({This, '$class'})):validationInfo(This, StringBuffer, FileName, FileItemFieldName, Size);
-            false -> ok
-        end,
-        (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+        l_anyType = JR.call(JR.call(this, :jm_getRequestHashMap, []), :jm_get, [JR.get(JR.get(this, :basicItemData), :IMAGE)])
+        if JR.call(HttpFileUploadUtil.jm_getInstance(), :jm_isValid, [l_anyType]) do
+            l_fileItem = l_anyType
+            l_size = JR.call(l_fileItem, :jm_getSize, [])
+            l_fileName = JR.call(l_fileItem, :jm_getName, [])
+            l_fileItemFieldName = JR.call(l_fileItem, :jm_getFieldName, [])
+            __MODULE__.jm_validationInfo(this, l_stringBuffer, l_fileName, l_fileItemFieldName, l_size)
+        end
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
 
-% throws Exception
-isValid(This, FileName, Size) when (is_list(FileName) orelse FileName =:= undefined), is_integer(Size) ->
-        try
-        FileData = 'FileData':getInstance(),
-        case (Size > get({FileData, 'MINIMAGEFILESIZE'})) of
-            true ->
-            case (Size < get({FileData, 'MAXIMAGEFILESIZE'})) of
-                true ->
-                case (not (fun(Target_N70802) -> (get({Target_N70802, '$class'})):isValidRequired(Target_N70802, FileName, get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-                    true ->
-                    throw({'$return', false});
-                    false -> ok
-                end;
-                false ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-                    true ->
-                    StringBuffer = 'StringMaker':new(),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "File Size To Large: "),
-                    (get({StringBuffer, '$class'})):appendlong(StringBuffer, Size),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, ">"),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXIMAGEFILESIZE'}))),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'IS_VALID'}));
-                    false -> ok
-                end,
-                throw({'$return', false})
-            end,
-            (get({This, '$class'})):processImageFiles(This);
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-validationInfo(This, StringBuffer, FileName, FileItemFieldName, Size) when (is_list(FileName) orelse FileName =:= undefined), (is_list(FileItemFieldName) orelse FileItemFieldName =:= undefined), is_integer(Size) ->
-        FileData = 'FileData':getInstance(),
-        case (Size > get({FileData, 'MINIMAGEFILESIZE'})) of
-            true ->
-            case ((get({FileItemFieldName, '$class'})):compareTo(FileItemFieldName, get({get({This, basicItemData}), 'IMAGE'})) =:= 0) of
-                true ->
-                case (Size < get({FileData, 'MAXIMAGEFILESIZE'})) of
-                    true ->
-                    case (not (fun(Target_N71355) -> (get({Target_N71355, '$class'})):isValidRequired(Target_N71355, FileName, get({FileData, 'MINLEN'}), get({FileData, 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-                        true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "FileName must be >"),
-                        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MINLEN'}))),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "and <"),
-                        (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXLEN'}))),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, "<br />");
-                        false -> ok
-                    end;
-                    false ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "Image File Is Not The Right Size. "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MINIMAGEFILESIZE'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "< > "),
-                    (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc(get({FileData, 'MAXIMAGEFILESIZE'}))),
-                    (get({StringBuffer, '$class'})):append(StringBuffer, "<br />")
-                end;
-                false -> ok
-            end;
-            false -> ok
-        end.
+  def jm_isValid(this, p_fileName, p_size) when (is_binary(p_fileName) or is_nil(p_fileName)) and is_integer(p_size) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_fileData = FileData.jm_getInstance()
+        if (p_size > JR.get(l_fileData, :MINIMAGEFILESIZE)) do
+            if (p_size < JR.get(l_fileData, :MAXIMAGEFILESIZE)) do
+                if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [p_fileName, JR.get(l_fileData, :MINLEN), JR.get(l_fileData, :MAXLEN)]) do
+                    throw({:jreturn, false})
+                end
+            else
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+                    l_stringBuffer = StringMaker.jnew()
+                    JR.call(l_stringBuffer, :jm_append, ["File Size To Large: "])
+                    JR.call(l_stringBuffer, :jm_appendlong, [p_size])
+                    JR.call(l_stringBuffer, :jm_append, [">"])
+                    JR.call(l_stringBuffer, :jm_appendint, [JR.get(l_fileData, :MAXIMAGEFILESIZE)])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :IS_VALID)])
+                end
+                throw({:jreturn, false})
+            end
+            JR.call(this, :jm_processImageFiles, [])
+        end
+        throw({:jreturn, true})
+    end)
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'InventoryItemView':getTransformInfoInterface(This).
+  def jm_isValid(this, a1, a2), do: JR.scall(InventoryItemView, :jm_isValid, [this, a1, a2])
+
+
+  def jm_validationInfo(this, p_stringBuffer, p_fileName, p_fileItemFieldName, p_size) when (is_binary(p_fileName) or is_nil(p_fileName)) and (is_binary(p_fileItemFieldName) or is_nil(p_fileItemFieldName)) and is_integer(p_size) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_fileData = FileData.jm_getInstance()
+        if (p_size > JR.get(l_fileData, :MINIMAGEFILESIZE)) do
+            if (JR.call(p_fileItemFieldName, :jm_compareTo, [JR.get(JR.get(this, :basicItemData), :IMAGE)]) == 0) do
+                if (p_size < JR.get(l_fileData, :MAXIMAGEFILESIZE)) do
+                    if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [p_fileName, JR.get(l_fileData, :MINLEN), JR.get(l_fileData, :MAXLEN)]) do
+                        JR.call(p_stringBuffer, :jm_append, ["FileName must be >"])
+                        JR.call(p_stringBuffer, :jm_appendint, [JR.get(l_fileData, :MINLEN)])
+                        JR.call(p_stringBuffer, :jm_append, ["and <"])
+                        JR.call(p_stringBuffer, :jm_appendint, [JR.get(l_fileData, :MAXLEN)])
+                        JR.call(p_stringBuffer, :jm_append, ["<br />"])
+                    end
+                else
+                    JR.call(p_stringBuffer, :jm_append, ["Image File Is Not The Right Size. "])
+                    JR.call(p_stringBuffer, :jm_appendint, [JR.get(l_fileData, :MINIMAGEFILESIZE)])
+                    JR.call(p_stringBuffer, :jm_append, ["< > "])
+                    JR.call(p_stringBuffer, :jm_appendint, [JR.get(l_fileData, :MAXIMAGEFILESIZE)])
+                    JR.call(p_stringBuffer, :jm_append, ["<br />"])
+                end
+            end
+        end
+    end)
+  end
+
+  def jm_validationInfo(this, a1, a2, a3, a4), do: JR.scall(InventoryItemView, :jm_validationInfo, [this, a1, a2, a3, a4])
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(InventoryItemView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

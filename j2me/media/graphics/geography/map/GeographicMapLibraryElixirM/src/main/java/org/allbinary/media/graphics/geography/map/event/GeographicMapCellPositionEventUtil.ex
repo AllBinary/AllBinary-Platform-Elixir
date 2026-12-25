@@ -16,6 +16,7 @@
 defmodule GeographicMapCellPositionEventUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -36,7 +37,7 @@ defmodule GeographicMapCellPositionEventUtil do
     _ = f
     _ = this
         
-        JR.put(this, :geographicMapCellPositionEventHandler, GeographicMapCellPositionEventHandler.jm_getInstance())
+        JR.rput(this, :geographicMapCellPositionEventHandler, GeographicMapCellPositionEventHandler.jm_getInstance())
     nil
   end
 
@@ -51,10 +52,9 @@ defmodule GeographicMapCellPositionEventUtil do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :geographicMapCellPositionEvent, GeographicMapCellPositionEvent.jnew(JR.lget(f, :anyType), JR.get(CellPositionFactory.jm_getInstance(), :NONE)))
+        JR.rput(this, :geographicMapCellPositionEvent, GeographicMapCellPositionEvent.jnew(p_anyType, JR.get(CellPositionFactory.jm_getInstance(), :NONE)))
     end)
   end
 
@@ -62,10 +62,8 @@ defmodule GeographicMapCellPositionEventUtil do
   def jm_update(this, p_geographicMapCellPositionTracking) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPositionTracking, p_geographicMapCellPositionTracking)
-        JR.call(JR.get(this, :geographicMapCellPositionEvent), :jm_setGeographicMapCellPosition, [JR.call(JR.lget(f, :geographicMapCellPositionTracking), :jm_getCurrentGeographicMapCellPosition, [])])
+      _ = nil
+        JR.call(JR.get(this, :geographicMapCellPositionEvent), :jm_setGeographicMapCellPosition, [JR.call(p_geographicMapCellPositionTracking, :jm_getCurrentGeographicMapCellPosition, [])])
         JR.call(JR.get(this, :geographicMapCellPositionEventHandler), :jm_fireEvent, [JR.get(this, :geographicMapCellPositionEvent)])
     end)
   end
@@ -74,10 +72,8 @@ defmodule GeographicMapCellPositionEventUtil do
   def jm_remove(this, p_geographicMapCellPositionTracking) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPositionTracking, p_geographicMapCellPositionTracking)
-        JR.call(JR.get(this, :geographicMapCellPositionEvent), :jm_setGeographicMapCellPosition, [JR.call(JR.lget(f, :geographicMapCellPositionTracking), :jm_getCurrentGeographicMapCellPosition, [])])
+      _ = nil
+        JR.call(JR.get(this, :geographicMapCellPositionEvent), :jm_setGeographicMapCellPosition, [JR.call(p_geographicMapCellPositionTracking, :jm_getCurrentGeographicMapCellPosition, [])])
         JR.call(JR.get(this, :geographicMapCellPositionEventHandler), :jm_fireRemoveEvent, [JR.get(this, :geographicMapCellPositionEvent)])
     end)
   end

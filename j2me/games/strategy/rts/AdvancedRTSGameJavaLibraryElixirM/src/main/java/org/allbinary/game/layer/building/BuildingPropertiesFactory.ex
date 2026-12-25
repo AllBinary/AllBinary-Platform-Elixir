@@ -16,6 +16,7 @@
 defmodule BuildingPropertiesFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -26,8 +27,18 @@ defmodule BuildingPropertiesFactory do
   def jparam_type(:jm_getTrackingEvent), do: BuildingLayer
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingPropertiesFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BuildingPropertiesFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,7 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingP
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :damageFloatersPaintableInterface, NullPaintable.jm_getInstance())
+        JR.rput(this, :damageFloatersPaintableInterface, NullPaintable.jm_getInstance())
     nil
   end
 
@@ -56,22 +67,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingP
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BuildingPropertiesFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    BuildingPropertiesFactory.jstatic_instance()
   end
 
 
   def jm_getEfficiencyPerLevel(this, p_buildingLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :buildingLayer, p_buildingLayer)
-        throw({:jreturn, JR.add(JR.divide(10000, JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])), JR.jrem(10000, JR.call(JR.lget(f, :buildingLayer), :jm_getMaxLevel, [])))})
-    end)
+    _ = this
+    JR.int32(JR.idiv(10000, JR.call(p_buildingLayer, :jm_getMaxLevel, [])) + rem(10000, JR.call(p_buildingLayer, :jm_getMaxLevel, [])))
   end
 
 
@@ -80,11 +83,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingP
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :buildingLayer, p_buildingLayer)
         JR.lset(f, :damageFloaters, DamageFloaters.jm_getInstance())
         if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :DAMAGE_FLOATERS)]) do
-            JR.lset(f, :damageFloaters, PtsDamageFloaters.jnew(JR.lget(f, :buildingLayer)))
-            JR.put(this, :damageFloatersPaintableInterface, JR.lget(f, :damageFloaters))
+            JR.lset(f, :damageFloaters, PtsDamageFloaters.jnew(p_buildingLayer))
+            JR.rput(this, :damageFloatersPaintableInterface, JR.lget(f, :damageFloaters))
         else
             JR.lset(f, :damageFloaters, DamageFloaters.jnew())
         end
@@ -98,10 +100,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingP
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :buildingLayer, p_buildingLayer)
         JR.lset(f, :healthBar, NullPaintable.jm_getInstance())
         if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :HEALTH_BARS)]) do
-            JR.lset(f, :healthBar, HealthBar.jnew(JR.lget(f, :buildingLayer), JR.call(JR.lget(f, :buildingLayer), :jm_getHealthInterface, []), HealthBarTwodAnimation.jnew(JR.lget(f, :buildingLayer), JR.get(BasicHudFactory.jm_getInstance(), :BOTTOMLEFT)), -1))
+            JR.lset(f, :healthBar, HealthBar.jnew(p_buildingLayer, JR.call(p_buildingLayer, :jm_getHealthInterface, []), HealthBarTwodAnimation.jnew(p_buildingLayer, JR.get(BasicHudFactory.jm_getInstance(), :BOTTOMLEFT)), -1))
         end
         throw({:jreturn, JR.lget(f, :healthBar)})
     end)
@@ -109,23 +110,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BuildingP
 
 
   def jm_getHashtable(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])})
-    end)
+    _ = this
+    JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])
   end
 
 
   def jm_getTrackingEvent(this, p_buildingLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :buildingLayer, p_buildingLayer)
-        throw({:jreturn, TrackingEvent.jnew(JR.lget(f, :buildingLayer))})
-    end)
+    _ = this
+    TrackingEvent.jnew(p_buildingLayer)
   end
 end
 

@@ -16,6 +16,7 @@
 defmodule GamePerformanceInitUpdatePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: InitUpdatePaintable
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -41,9 +42,9 @@ defmodule GamePerformanceInitUpdatePaintable do
     _ = f
     _ = this
         JR.put(this, :halfHeight, JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_getLastHalfHeight, []))
-        JR.put(this, :yArray, JR.afrom([JR.int32(JR.get(this, :halfHeight) + 30), JR.int32(JR.get(this, :halfHeight) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 15), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 15), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 45), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 45)]))
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :baseRefreshHelperCharArray, JR.anew_of(0, fn -> JR.anew(0, 0) end))
+        JR.rput(this, :yArray, JR.afrom([JR.int32(JR.get(this, :halfHeight) + 30), JR.int32(JR.get(this, :halfHeight) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 15), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 15), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 30), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 45), JR.int32(JR.int32(JR.get(this, :halfHeight) + 30) + 45)]))
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :baseRefreshHelperCharArray, JR.anew_of(0, fn -> JR.anew(0, 0) end))
         
         JR.put(this, :RED, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :RED), :jm_intValue, []))
     nil
@@ -67,7 +68,7 @@ defmodule GamePerformanceInitUpdatePaintable do
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :defaultStringWidth, MyFontProcessor.jm_defaultStringWidth(l_font, 2))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -85,7 +86,7 @@ defmodule GamePerformanceInitUpdatePaintable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :baseRefreshHelperCharArray, JR.call(GameStatisticsFactory.jm_getInstance(), :jm_to2DCharArray, []))
+        JR.rput(this, :baseRefreshHelperCharArray, JR.call(GameStatisticsFactory.jm_getInstance(), :jm_to2DCharArray, []))
     end)
   end
 

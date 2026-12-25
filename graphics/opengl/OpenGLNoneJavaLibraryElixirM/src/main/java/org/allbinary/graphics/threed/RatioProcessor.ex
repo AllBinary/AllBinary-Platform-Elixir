@@ -16,6 +16,7 @@
 defmodule RatioProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -47,6 +48,7 @@ defmodule RatioProcessor do
 
 
   def jm_setCustom(this, p_width, p_height, p_ratio) when is_integer(p_width) and is_integer(p_height) and is_number(p_ratio) do
+    p_ratio = JR.f32(p_ratio)
     JR.method(fn ->
       _ = this
       _ = nil

@@ -1,87 +1,114 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module
-% import java.util.Collection
-% import java.util.HashMap
-% import java.util.Iterator
-% import javax.help.HelpSet
-% import javax.help.event.HelpSetEvent
-% import javax.help.event.HelpSetListener
-% import javax.swing.ListModel
-% import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration
-% import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfigurations
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.help.JavaHelpSetNotifier
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module
 
--module('InputAutomationModuleFactoryFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationModuleFactoryFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, hashMap}, undefined),
-    put({This, defaultListModelHelper}, undefined),
-    put({This, helpSetListenerInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: InputAutomationModuleConfiguration
+  def jparam_type(:jm_getInstance), do: String
+  def jparam_type(_), do: nil
 
 
-new(InputAutomationModuleConfigurations, HelpSetListenerInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationModuleConfigurations, HelpSetListenerInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :hashMap, nil)
+    JR.put(this, :defaultListModelHelper, nil)
+    JR.put(this, :helpSetListenerInterface, nil)
+    nil
+  end
 
-'$init'(This, InputAutomationModuleConfigurations, HelpSetListenerInterface) ->
-    init_fields(This),
-        put({This, helpSetListenerInterface}, HelpSetListenerInterface),
-        put({This, defaultListModelHelper}, 'DefaultListModelHelper':new()),
-        put({This, hashMap}, (fun(Target_N66164) -> (get({Target_N66164, '$class'})):createHashMap(Target_N66164) end)('StdUtil':getInstance())),
-        Collection = (fun(Target_N66208) -> (get({Target_N66208, '$class'})):values(Target_N66208) end)((get({InputAutomationModuleConfigurations, '$class'})):getHashMap(InputAutomationModuleConfigurations)),
-        Iterator = (get({Collection, '$class'})):iterator(Collection),
-        put({local, inputAutomationModuleConfiguration}, undefined),
-        (fun Loop() -> case (get({Iterator, '$class'})):hasNext(Iterator) of true ->
-            put({local, inputAutomationModuleConfiguration}, (get({Iterator, '$class'})):next(Iterator)),
-            (get({This, '$class'})):add(This, get({local, inputAutomationModuleConfiguration})),
-            Loop();
-        false -> ok end end)(),
-        (get({get({This, defaultListModelHelper}), '$class'})):initDefaultModelList(get({This, defaultListModelHelper})),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat(["Loaded ", (get({get({This, hashMap}), '$class'})):size(get({This, hashMap}))]), "/"]), (fun(Target_N66514) -> (get({Target_N66514, '$class'})):getSize(Target_N66514) end)((get({get({This, defaultListModelHelper}), '$class'})):getListModel(get({This, defaultListModelHelper})))]), " Input Automation Modules"]), This, "Contructor").
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-add(This, InputAutomationModuleConfiguration) ->
-        InputAutomationModuleInterface = (get({InputAutomationModuleConfiguration, '$class'})):getInputAutomationModuleInterface(InputAutomationModuleConfiguration),
-        (get({get({This, hashMap}), '$class'})):put(get({This, hashMap}), (get({InputAutomationModuleConfiguration, '$class'})):getName(InputAutomationModuleConfiguration), InputAutomationModuleInterface),
-        (get({get({This, defaultListModelHelper}), '$class'})):add(get({This, defaultListModelHelper}), (get({InputAutomationModuleConfiguration, '$class'})):getName(InputAutomationModuleConfiguration)),
-        HelpSet = (get({InputAutomationModuleInterface, '$class'})):getHelpSet(InputAutomationModuleInterface),
-        case (not 'JavaHelpSetNotifier':isNotified(HelpSet)) of
-            true ->
-            HelpSetEvent = 'HelpSetEvent':new(This, HelpSet, get({'HelpSetEvent', 'HELPSET_ADDED'})),
-            (get({get({This, helpSetListenerInterface}), '$class'})):helpSetAdded(get({This, helpSetListenerInterface}), HelpSetEvent);
-            false -> ok
-        end.
 
-getListModel(This) ->
-        (get({get({This, defaultListModelHelper}), '$class'})):getListModel(get({This, defaultListModelHelper})).
+  def jnew(p_inputAutomationModuleConfigurations, p_helpSetListenerInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationModuleConfigurations, p_helpSetListenerInterface)
+    this
+  end
 
-getInstance(This, ModuleName) when (is_list(ModuleName) orelse ModuleName =:= undefined) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Getting Module: ", ModuleName]), This, get({CommonStrings, 'GET_INSTANCE'})),
-        InputAutomationModuleFactoryInterface = (get({get({This, hashMap}), '$class'})):get(get({This, hashMap}), ModuleName),
-        case (InputAutomationModuleFactoryInterface =:= undefined) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Module: ", ModuleName]), " was null"]), This, get({CommonStrings, 'GET_INSTANCE'}));
-            false -> ok
-        end,
-        InputAutomationModuleFactoryInterface.
+  def jinit(this, p_inputAutomationModuleConfigurations, p_helpSetListenerInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :helpSetListenerInterface, p_helpSetListenerInterface)
+        JR.rput(this, :defaultListModelHelper, DefaultListModelHelper.jnew())
+        JR.rput(this, :hashMap, JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, []))
+        l_collection = JR.call(JR.call(p_inputAutomationModuleConfigurations, :jm_getHashMap, []), :jm_values, [])
+        l_iterator = JR.call(l_collection, :jm_iterator, [])
+        JR.lset(f, :inputAutomationModuleConfiguration, nil)
+        JR.jwhile(fn -> JR.call(l_iterator, :jm_hasNext, []) end, fn ->
+            JR.lset(f, :inputAutomationModuleConfiguration, JR.call(l_iterator, :jm_next, []))
+            __MODULE__.jm_add(this, JR.lget(f, :inputAutomationModuleConfiguration))
+        end)
+        JR.call(JR.get(this, :defaultListModelHelper), :jm_initDefaultModelList, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Loaded " <> JR.str(JR.call(JR.get(this, :hashMap), :jm_size, [])) <> "/" <> JR.str(JR.call(JR.call(JR.get(this, :defaultListModelHelper), :jm_getListModel, []), :jm_getSize, [])) <> " Input Automation Modules", this, "Contructor"])
+    end)
+  end
+
+
+  def jm_add(this, p_inputAutomationModuleConfiguration) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_inputAutomationModuleInterface = JR.call(p_inputAutomationModuleConfiguration, :jm_getInputAutomationModuleInterface, [])
+        JR.call(JR.get(this, :hashMap), :jm_put, [JR.call(p_inputAutomationModuleConfiguration, :jm_getName, []), l_inputAutomationModuleInterface])
+        JR.call(JR.get(this, :defaultListModelHelper), :jm_add, [JR.call(p_inputAutomationModuleConfiguration, :jm_getName, [])])
+        l_helpSet = JR.call(l_inputAutomationModuleInterface, :jm_getHelpSet, [])
+        if !JavaHelpSetNotifier.jm_isNotified(l_helpSet) do
+            l_helpSetEvent = HelpSetEvent.jnew(this, l_helpSet, HelpSetEvent.jstatic_HELPSET_ADDED())
+            JR.call(JR.get(this, :helpSetListenerInterface), :jm_helpSetAdded, [l_helpSetEvent])
+        end
+    end)
+  end
+
+
+  def jm_getListModel(this) do
+    _ = this
+    JR.call(JR.get(this, :defaultListModelHelper), :jm_getListModel, [])
+  end
+
+
+  def jm_getInstance(this, p_moduleName) when (is_binary(p_moduleName) or is_nil(p_moduleName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Getting Module: " <> JR.str(p_moduleName), this, JR.get(l_commonStrings, :GET_INSTANCE)])
+        l_inputAutomationModuleFactoryInterface = JR.call(JR.get(this, :hashMap), :jm_get, [p_moduleName])
+        if (l_inputAutomationModuleFactoryInterface == nil) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Module: " <> JR.str(p_moduleName) <> " was null", this, JR.get(l_commonStrings, :GET_INSTANCE)])
+        end
+        throw({:jreturn, l_inputAutomationModuleFactoryInterface})
+    end)
+  end
+end
+
 

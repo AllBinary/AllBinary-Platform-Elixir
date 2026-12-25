@@ -1,93 +1,180 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.java.help
-% import java.awt
-% import java.awt.event.ActionEvent
-% import java.io.File
-% import java.net.URI
-% import java.net.URL
-% import javax.help.CSH
-% import javax.help.HelpBroker
-% import javax.help.HelpSet
-% import javax.swing
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.java.help
 
--module('JavaHelpUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule JavaHelpUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'JavaHelpUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, point}, 'Point':new(0, 0)),
-    put({This, dimension}, 'Dimension':new(640, 480)),
-    put({This, contextSensitiveHelpActionEvent}, 'ActionEvent':new('JLabel':new(), get({'ActionEvent', 'ACTION_FIRST'}), undefined)),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(:jm_show), do: HelpSet
+  def jparam_type(_), do: nil
 
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-getInstance() ->
-        get({'JavaHelpUtil', instance}).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JavaHelpUtil.jnew()) end)
+    end)
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :point, nil)
+    JR.put(this, :dimension, nil)
+    JR.put(this, :contextSensitiveHelpActionEvent, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
-
-getHelpSet(This, FilePath) when (is_list(FilePath) orelse FilePath =:= undefined) ->
-        try
-            HelpSetURI = (fun(Target_N66270) -> (get({Target_N66270, '$class'})):toURI(Target_N66270) end)('File':new(FilePath)),
-            HelpSetURL = (get({HelpSetURI, '$class'})):toURL(HelpSetURI),
-            (get({This, '$class'})):getHelpSet(This, HelpSetURL)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E),
-            undefined
-        end;
-getHelpSet(This, Url) ->
-        try
-            'HelpSet':new(undefined, Url)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "set", E),
-            undefined
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :point, J.Point.jnew(0, 0))
+        JR.rput(this, :dimension, Dimension.jnew(640, 480))
+        JR.rput(this, :contextSensitiveHelpActionEvent, ActionEvent.jnew(JLabel.jnew(), ActionEvent.jstatic_ACTION_FIRST(), nil))
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
 
-show(This, HelpSet) ->
-        try
-            HelpBroker = (get({HelpSet, '$class'})):createHelpBroker(HelpSet),
-            (get({HelpBroker, '$class'})):setLocation(HelpBroker, get({This, point})),
-            (get({HelpBroker, '$class'})):setSize(HelpBroker, get({This, dimension})),
-            (fun(Target_N66858) -> (get({Target_N66858, '$class'})):actionPerformed(Target_N66858, get({This, contextSensitiveHelpActionEvent})) end)('DisplayHelpFromSource':new(HelpBroker)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "CSH Action", getInstance(), "show")
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), getInstance(), "show", E)
-        end.
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    JavaHelpUtil.jstatic_instance()
+  end
 
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        try
-            JavaHelpUtil = 'JavaHelpUtil':getInstance(),
-            (get({JavaHelpUtil, '$class'})):show(JavaHelpUtil, (get({JavaHelpUtil, '$class'})):getHelpSet(JavaHelpUtil, "G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            ok
-        end.
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getHelpSet(this, p_filePath) when (is_binary(p_filePath) or is_nil(p_filePath)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_helpSetURI = JR.call(J.File.jnew(p_filePath), :jm_toURI, [])
+            l_helpSetURL = JR.call(l_helpSetURI, :jm_toURL, [])
+            throw({:jreturn, JR.call(this, :jm_getHelpSet, [l_helpSetURL])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), JavaHelpUtil.jm_getInstance(), "set", JR.lget(f, :e)])
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getHelpSet(this, p_url) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            throw({:jreturn, HelpSet.jnew(nil, p_url)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), JavaHelpUtil.jm_getInstance(), "set", JR.lget(f, :e)])
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+
+  def jm_show(this, p_helpSet) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_helpBroker = JR.call(p_helpSet, :jm_createHelpBroker, [])
+            JR.call(l_helpBroker, :jm_setLocation, [JR.get(this, :point)])
+            JR.call(l_helpBroker, :jm_setSize, [JR.get(this, :dimension)])
+            JR.call(DisplayHelpFromSource.jnew(l_helpBroker), :jm_actionPerformed, [JR.get(this, :contextSensitiveHelpActionEvent)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["CSH Action", JavaHelpUtil.jm_getInstance(), "show"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), JavaHelpUtil.jm_getInstance(), "show", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      f = JR.frame()
+      _ = f
+        try do
+            l_javaHelpUtil = JavaHelpUtil.jm_getInstance()
+            JR.call(l_javaHelpUtil, :jm_show, [JR.call(l_javaHelpUtil, :jm_getHelpSet, ["G:/mnt/bc/mydev/working/automation/InputAutomationJavaApplication/AllBinaryInputAutomationHelp/AllBinaryInputAutomation.hs"])])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            nil
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

@@ -4,6 +4,7 @@
 defmodule BasicGeographicMapExtractedPathsCacheFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseBasicArrayListCache
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -11,8 +12,18 @@ defmodule BasicGeographicMapExtractedPathsCacheFactory do
   def jparam_type(:jm_release), do: BasicArrayList
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeographicMapExtractedPathsCacheFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BasicGeographicMapExtractedPathsCacheFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -32,11 +43,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeog
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, BasicGeographicMapExtractedPathsCacheFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    BasicGeographicMapExtractedPathsCacheFactory.jstatic_instance()
   end
 
 
@@ -60,18 +68,18 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeog
   def jm_init(this, p_maxConcurrentPaths, p_maxPaths) when is_integer(p_maxConcurrentPaths) and is_integer(p_maxPaths) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :maxConcurrentPaths, p_maxConcurrentPaths)
-      JR.lset(f, :maxPaths, p_maxPaths)
-        if (JR.lget(f, :maxConcurrentPaths) != JR.get(this, :maxConcurrentPaths)) do
-            JR.lset(f, :index, JR.lget(f, :maxConcurrentPaths))
-            JR.jfor(fn -> (JR.lget(f, :index) >= JR.get(this, :maxConcurrentPaths)) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                JR.call(JR.get(this, :list), :jm_add, [BasicArrayListS.jnew(JR.lget(f, :maxPaths))])
-            end)
-            JR.put(this, :maxConcurrentPaths, JR.lget(f, :maxConcurrentPaths))
+      _ = nil
+        if (p_maxConcurrentPaths != JR.get(this, :maxConcurrentPaths)) do
+            (jloop_n66683 = fn jloop_n66683, l_index ->
+              if (l_index >= JR.get(this, :maxConcurrentPaths)) do
+                JR.call(JR.get(this, :list), :jm_add, [BasicArrayListS.jnew(p_maxPaths)])
+                jloop_n66683.(jloop_n66683, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n66683.(jloop_n66683, p_maxConcurrentPaths))
+            JR.put(this, :maxConcurrentPaths, p_maxConcurrentPaths)
         end
-        JR.put(this, :maxPaths, JR.lget(f, :maxPaths))
+        JR.put(this, :maxPaths, p_maxPaths)
     end)
   end
 
@@ -81,8 +89,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeog
   def jm_getPaths(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         if (JR.call(JR.get(this, :list), :jm_size, []) > 0) do
             throw({:jreturn, JR.call(JR.get(this, :list), :jm_removeAt, [0])})
         else
@@ -95,15 +102,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> BasicGeog
   def jm_release(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.call(BasicGeographicMapExtractedPathCacheFactory.jm_getInstance(), :jm_release, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)])])
-        end)
-        JR.call(JR.lget(f, :list), :jm_clear, [])
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :list)])
+      _ = nil
+        (jloop_n67078 = fn jloop_n67078, l_index ->
+          if (l_index >= 0) do
+            JR.call(BasicGeographicMapExtractedPathCacheFactory.jm_getInstance(), :jm_release, [JR.call(p_list, :jm_get, [l_index])])
+            jloop_n67078.(jloop_n67078, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n67078.(jloop_n67078, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
+        JR.call(p_list, :jm_clear, [])
+        JR.call(JR.get(this, :list), :jm_add, [p_list])
     end)
   end
 end

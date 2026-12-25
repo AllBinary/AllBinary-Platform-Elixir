@@ -16,14 +16,25 @@
 defmodule CommonSeps do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonSeps.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(CommonSeps.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -60,32 +71,32 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonSep
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :NEW_LINE, "\n")
-        JR.put(this, :SEMICOLON, ";")
-        JR.put(this, :EQUALS, "=")
-        JR.put(this, :SPACE, " ")
-        JR.put(this, :COMMA, ",")
-        JR.put(this, :COLON, ":")
-        JR.put(this, :PERIOD, ".")
-        JR.put(this, :UNDERSCORE, "_")
-        JR.put(this, :COLON_SEP, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :COLON)]), :jm_append, [JR.get(this, :SPACE)]), :jm_toString, []))
-        JR.put(this, :COMMA_SEP, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :COMMA)]), :jm_append, [JR.get(this, :SPACE)]), :jm_toString, []))
-        JR.put(this, :PARENTHESIS_OPEN, "(")
-        JR.put(this, :PARENTHESIS_CLOSE, ")")
-        JR.put(this, :BRACE_OPEN, "{")
-        JR.put(this, :BRACE_CLOSE, "}")
-        JR.put(this, :BRACKET_OPEN, "[")
-        JR.put(this, :BRACKET_CLOSE, "]")
-        JR.put(this, :DASH, "-")
-        JR.put(this, :PERCENT, "%")
-        JR.put(this, :AMPERSAND, "&")
-        JR.put(this, :FORWARD_SLASH, "/")
-        JR.put(this, :BACK_SLASH, "\\")
-        JR.put(this, :QUESTION, "?")
-        JR.put(this, :QUOTE, "\"")
-        JR.put(this, :QUOTE_END, "\",")
-        JR.put(this, :COMMENT, "//")
-        JR.put(this, :INDENT, "    ")
+        JR.rput(this, :NEW_LINE, "\n")
+        JR.rput(this, :SEMICOLON, ";")
+        JR.rput(this, :EQUALS, "=")
+        JR.rput(this, :SPACE, " ")
+        JR.rput(this, :COMMA, ",")
+        JR.rput(this, :COLON, ":")
+        JR.rput(this, :PERIOD, ".")
+        JR.rput(this, :UNDERSCORE, "_")
+        JR.rput(this, :COLON_SEP, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :COLON)]), :jm_append, [JR.get(this, :SPACE)]), :jm_toString, []))
+        JR.rput(this, :COMMA_SEP, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :COMMA)]), :jm_append, [JR.get(this, :SPACE)]), :jm_toString, []))
+        JR.rput(this, :PARENTHESIS_OPEN, "(")
+        JR.rput(this, :PARENTHESIS_CLOSE, ")")
+        JR.rput(this, :BRACE_OPEN, "{")
+        JR.rput(this, :BRACE_CLOSE, "}")
+        JR.rput(this, :BRACKET_OPEN, "[")
+        JR.rput(this, :BRACKET_CLOSE, "]")
+        JR.rput(this, :DASH, "-")
+        JR.rput(this, :PERCENT, "%")
+        JR.rput(this, :AMPERSAND, "&")
+        JR.rput(this, :FORWARD_SLASH, "/")
+        JR.rput(this, :BACK_SLASH, "\\")
+        JR.rput(this, :QUESTION, "?")
+        JR.rput(this, :QUOTE, "\"")
+        JR.rput(this, :QUOTE_END, "\",")
+        JR.rput(this, :COMMENT, "//")
+        JR.rput(this, :INDENT, "    ")
     nil
   end
 
@@ -102,6 +113,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> CommonSep
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     CommonSeps.jstatic_instance()
   end
 end

@@ -16,6 +16,7 @@
 defmodule ImageArrayBaseRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jstatic_method?(_, _), do: false
 
@@ -37,9 +38,9 @@ defmodule ImageArrayBaseRotationAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :imageModifierUtil, ImageModifierUtil.jm_getInstanceOrCreate())
+        JR.rput(this, :imageModifierUtil, ImageModifierUtil.jm_getInstanceOrCreate())
         
-        JR.put(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
+        JR.rput(this, :imageArray, NullImage.jstatic_NULL_IMAGE_ARRAY())
         
         
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
@@ -57,11 +58,11 @@ defmodule ImageArrayBaseRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
+        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.idiv(360, JR.int32(JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, [])))), p_animationBehavior)
         ImageArrayBaseRotationAnimation.jinitfields(this)
-        JR.put(this, :originalImageArray, p_originalImageArray)
+        JR.rput(this, :originalImageArray, p_originalImageArray)
         JR.call(this, :jm_setImageArray, [JR.call(JR.get(this, :imageModifierUtil), :jm_getImageArray, [p_originalImageArray])])
-        JR.put(this, :currentImage, JR.aget(JR.get(this, :imageArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
+        JR.rput(this, :currentImage, JR.aget(JR.get(this, :imageArray), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
     end)
   end
 
@@ -95,7 +96,7 @@ defmodule ImageArrayBaseRotationAnimation do
         JR.scall(RotationAnimation, :jm_nextRotation, [this])
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
         JR.call(JR.get(this, :imageModifierUtil), :jm_setAlpha, [JR.aget(JR.get(this, :originalImageArray), l_index), JR.aget(JR.get(this, :imageArray), l_index), l_index, JR.get(this, :alphaP)])
-        JR.put(this, :currentImage, JR.aget(JR.get(this, :imageArray), l_index))
+        JR.rput(this, :currentImage, JR.aget(JR.get(this, :imageArray), l_index))
     end)
   end
 
@@ -107,7 +108,7 @@ defmodule ImageArrayBaseRotationAnimation do
         JR.scall(RotationAnimation, :jm_previousRotation, [this])
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
         JR.call(JR.get(this, :imageModifierUtil), :jm_setAlpha, [JR.aget(JR.get(this, :originalImageArray), l_index), JR.aget(JR.get(this, :imageArray), l_index), l_index, JR.get(this, :alphaP)])
-        JR.put(this, :currentImage, JR.aget(JR.get(this, :imageArray), l_index))
+        JR.rput(this, :currentImage, JR.aget(JR.get(this, :imageArray), l_index))
     end)
   end
 
@@ -119,7 +120,7 @@ defmodule ImageArrayBaseRotationAnimation do
         JR.scall(RotationAnimation, :jm_setFrame, [this, p_index2])
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
         JR.call(JR.get(this, :imageModifierUtil), :jm_setAlpha, [JR.aget(JR.get(this, :originalImageArray), l_index), JR.aget(JR.get(this, :imageArray), l_index), l_index, JR.get(this, :alphaP)])
-        JR.put(this, :currentImage, JR.aget(JR.get(this, :imageArray), l_index))
+        JR.rput(this, :currentImage, JR.aget(JR.get(this, :imageArray), l_index))
     end)
   end
 
@@ -145,9 +146,9 @@ defmodule ImageArrayBaseRotationAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :imageArray, p_imageArray)
+        JR.rput(this, :imageArray, p_imageArray)
         JR.put(this, :totalFrames, JR.alength(p_imageArray))
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :totalFrames)))
     end)
   end
 
@@ -169,21 +170,21 @@ defmodule ImageArrayBaseRotationAnimation do
       _ = nil
         l_disposalUtil = DisposalUtil.jm_getInstance()
         l_size2 = JR.alength(JR.get(this, :imageArray))
-        (jloop_n68104 = fn jloop_n68104, l_index ->
+        (jloop_n72165 = fn jloop_n72165, l_index ->
           if (l_index < l_size2) do
             JR.call(l_disposalUtil, :jm_disposeImage, [JR.aget(JR.get(this, :imageArray), l_index)])
-            jloop_n68104.(jloop_n68104, JR.int32(l_index + 1))
+            jloop_n72165.(jloop_n72165, JR.int32(l_index + 1))
           end
         end
-        jloop_n68104.(jloop_n68104, 0))
+        jloop_n72165.(jloop_n72165, 0))
         l_size = JR.alength(JR.get(this, :originalImageArray))
-        (jloop_n68273 = fn jloop_n68273, l_index ->
+        (jloop_n72334 = fn jloop_n72334, l_index ->
           if (l_index < l_size) do
             JR.call(l_disposalUtil, :jm_disposeImage, [JR.aget(JR.get(this, :originalImageArray), l_index)])
-            jloop_n68273.(jloop_n68273, JR.int32(l_index + 1))
+            jloop_n72334.(jloop_n72334, JR.int32(l_index + 1))
           end
         end
-        jloop_n68273.(jloop_n68273, 0))
+        jloop_n72334.(jloop_n72334, 0))
         JR.call(l_disposalUtil, :jm_disposeImage, [JR.get(this, :currentImage)])
     end)
   end
@@ -195,21 +196,21 @@ defmodule ImageArrayBaseRotationAnimation do
       _ = nil
         l_disposalUtil = DisposalUtil.jm_getInstance()
         l_size2 = JR.alength(JR.get(this, :imageArray))
-        (jloop_n68562 = fn jloop_n68562, l_index ->
+        (jloop_n72623 = fn jloop_n72623, l_index ->
           if (l_index < l_size2) do
             JR.call(l_disposalUtil, :jm_disposeImage, [JR.aget(JR.get(this, :imageArray), l_index)])
-            jloop_n68562.(jloop_n68562, JR.int32(l_index + 1))
+            jloop_n72623.(jloop_n72623, JR.int32(l_index + 1))
           end
         end
-        jloop_n68562.(jloop_n68562, 0))
+        jloop_n72623.(jloop_n72623, 0))
         l_size = JR.alength(JR.get(this, :originalImageArray))
-        (jloop_n68731 = fn jloop_n68731, l_index ->
+        (jloop_n72792 = fn jloop_n72792, l_index ->
           if (l_index < l_size) do
             JR.call(l_disposalUtil, :jm_disposeImage, [JR.aget(JR.get(this, :originalImageArray), l_index)])
-            jloop_n68731.(jloop_n68731, JR.int32(l_index + 1))
+            jloop_n72792.(jloop_n72792, JR.int32(l_index + 1))
           end
         end
-        jloop_n68731.(jloop_n68731, 0))
+        jloop_n72792.(jloop_n72792, 0))
         JR.call(l_disposalUtil, :jm_disposeImage, [JR.get(this, :currentImage)])
     end)
   end

@@ -14,14 +14,28 @@
 # package org.allbinary.game.terrain
 
 defmodule TerrainEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setBasicTerrainInfo), do: BasicTerrainInfo
+  def jparam_type(:jm_setBasicTerrainInfoForCircularStaticPool), do: BasicTerrainInfo
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :basicTerrainInfo, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :basicTerrainInfo, nil)
-        JR.put(this, :basicTerrainInfo, BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO())
+        JR.rput(this, :basicTerrainInfo, BasicTerrainInfo.jstatic_NULL_BASIC_TERRAIN_INFO())
     nil
   end
 
@@ -36,8 +50,7 @@ defmodule TerrainEvent do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :basicTerrainInfo, p_basicTerrainInfo)
-        AllBinaryEventObject.jinit(this, JR.lget(f, :basicTerrainInfo))
+        AllBinaryEventObject.jinit(this, p_basicTerrainInfo)
         TerrainEvent.jinitfields(this)
         JR.call(this, :jm_setBasicTerrainInfo, [JR.get(this, :basicTerrainInfo)])
     end)
@@ -47,34 +60,27 @@ defmodule TerrainEvent do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["TerrainEvent: \n"])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["LayerInterface: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.get(this, :basicTerrainInfo), :jm_toString, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["TerrainEvent: \n"])
+        JR.call(l_stringBuffer, :jm_append, ["LayerInterface: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :basicTerrainInfo), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 
 
   def jm_getBasicTerrainInfo(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :basicTerrainInfo)})
-    end)
+    _ = this
+    JR.get(this, :basicTerrainInfo)
   end
 
 
   def jm_setBasicTerrainInfo(this, p_basicTerrainInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicTerrainInfo, p_basicTerrainInfo)
-        JR.put(this, :basicTerrainInfo, JR.lget(f, :basicTerrainInfo))
+      _ = nil
+        JR.rput(this, :basicTerrainInfo, p_basicTerrainInfo)
     end)
   end
 
@@ -82,10 +88,8 @@ defmodule TerrainEvent do
   def jm_setBasicTerrainInfoForCircularStaticPool(this, p_basicTerrainInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicTerrainInfo, p_basicTerrainInfo)
-        JR.put(this, :basicTerrainInfo, JR.lget(f, :basicTerrainInfo))
+      _ = nil
+        JR.rput(this, :basicTerrainInfo, p_basicTerrainInfo)
     end)
   end
 end

@@ -1,36 +1,57 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.loader
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
 
--module('NativeLibraryClassLoader').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule NativeLibraryClassLoader do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ClassLoader', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ClassLoader
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, message}, "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries"),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Parent) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Parent),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :message, nil)
+    nil
+  end
 
-'$init'(This, Parent) ->
-        'ClassLoader':'$init'(This, Parent),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :message, "This Class Loader Does Not Load Classes - Only For Loading and Unloading of Native Libraries")
+    nil
+  end
+
+
+  def jnew(p_parent) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parent)
+    this
+  end
+
+  def jinit(this, p_parent) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ClassLoader.jinit(this, p_parent)
+        NativeLibraryClassLoader.jinitfields(this)
+    end)
+  end
+end
+
 

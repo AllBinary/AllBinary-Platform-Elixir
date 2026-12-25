@@ -1,106 +1,159 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.security.licensing
-% import java.io.File
-% import java.io.FileReader
-% import java.io.LineNumberReader
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.business.init.LicenseInitInfo
-% import org.allbinary.business.init.LicenseInitInfoUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.client.XmlRpcAbeLicenseRetrievalClient
-% import org.allbinary.globals.PATH_GLOBALS
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing
 
--module('LicenseClientAndServerTest').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule LicenseClientAndServerTest do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, vector}, 'BasicArrayListD':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Options) when (is_tuple(Options) orelse Options =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Options),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :vector, nil)
+    nil
+  end
 
-'$init'(This, Options) when (is_tuple(Options) orelse Options =:= undefined) ->
-    init_fields(This),
-        (fun(Target_N66001) -> (get({Target_N66001, '$class'})):setFilePath(Target_N66001, (get({'PrintLicenseInitInfo', 'PATH'}) + get({(get({get({'LicenseClientAndServerTest', 'PATH_GLOBALS'}), '$class'})):getInstance(get({'LicenseClientAndServerTest', 'PATH_GLOBALS'})), 'INIT_PATH'}))) end)('LicenseInitInfoUtil':getInstance()),
-        lists:foreach(fun(Index) ->
-            (get({get({This, vector}), '$class'})):add(get({This, vector}), array:get(Index, Options))
-        end, lists:seq(1, array:size(Options) - 1)),
-        case (array:size(Options) < 2) of
-            true ->
-            File = 'File':new(lists:concat([get({'PrintLicenseInitInfo', 'PATH'}), "testlicenseservers.txt"])),
-            Reader = 'FileReader':new(File),
-            LineNumberReader = 'LineNumberReader':new(Reader),
-            (fun Loop() -> case (get({LineNumberReader, '$class'})):ready(LineNumberReader) of true ->
-                (get({get({This, vector}), '$class'})):add(get({This, vector}), (get({LineNumberReader, '$class'})):readLine(LineNumberReader)),
-                Loop();
-            false -> ok end end)();
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :vector, BasicArrayListD.jnew())
+    nil
+  end
 
-test(This) ->
-        StringBuffer = 'StringMaker':new(),
-        try
-            List = 'BasicArrayListD':new(),
-            TESTING = "Testing with new licence:<br/>",
-            PROCESSING = "Processing: <br/>",
-            END = "<br/>End<br/>",
-            RESULT = "Test Result: ",
-            Size = (get({get({This, vector}), '$class'})):size(get({This, vector})),
-            lists:foreach(fun(Index) ->
-                (get({StringBuffer, '$class'})):append(StringBuffer, TESTING),
-                ServerName = (get({get({This, vector}), '$class'})):get(get({This, vector}), Index),
-                try
-                    LicenseInitInfo = 'LicenseInitInfo':new(),
-                    (get({LicenseInitInfo, '$class'})):addServer(LicenseInitInfo, ServerName),
-                    (fun(Target_N67016) -> (get({Target_N67016, '$class'})):write(Target_N67016, LicenseInitInfo) end)('LicenseInitInfoUtil':getInstance()),
-                    AbeClientInformation = 'AbeClientInformationInterfaceFactory':getInstance(),
-                    XmlRpcAbeLicenseClient = 'XmlRpcAbeLicenseRetrievalClient':new(AbeClientInformation),
-                    AbeLicenseInterface = (get({XmlRpcAbeLicenseClient, '$class'})):get(XmlRpcAbeLicenseClient, undefined),
-                    case (AbeLicenseInterface =/= undefined) of
-                        true ->
-                        (get({StringBuffer, '$class'})):append(StringBuffer, PROCESSING),
-                        (get({StringBuffer, '$class'})):append(StringBuffer, (get({AbeLicenseInterface, '$class'})):toString(AbeLicenseInterface));
-                        false -> ok
-                    end,
-                    (get({StringBuffer, '$class'})):append(StringBuffer, END),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([RESULT, (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test"),
-                    (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer))
-                catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                    (get({List, '$class'})):add(List, ServerName),
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Test Error: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test", E)
+
+  def jnew(p_options) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_options)
+    this
+  end
+
+  def jinit(this, p_options) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(LicenseInitInfoUtil.jm_getInstance(), :jm_setFilePath, [JR.str(PrintLicenseInitInfo.jstatic_PATH()) <> JR.str(JR.get(PATH_GLOBALS.jm_getInstance(), :INIT_PATH))])
+        (jloop_n69640 = fn jloop_n69640, l_index ->
+          if (l_index < JR.alength(p_options)) do
+            JR.call(JR.get(this, :vector), :jm_add, [JR.aget(p_options, l_index)])
+            jloop_n69640.(jloop_n69640, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n69640.(jloop_n69640, 1))
+        if (JR.alength(p_options) < 2) do
+            l_file = J.File.jnew(JR.str(PrintLicenseInitInfo.jstatic_PATH()) <> "testlicenseservers.txt")
+            l_reader = FileReader.jnew(l_file)
+            l_lineNumberReader = LineNumberReader.jnew(l_reader)
+            JR.jwhile(fn -> JR.call(l_lineNumberReader, :jm_ready, []) end, fn ->
+                JR.call(JR.get(this, :vector), :jm_add, [JR.call(l_lineNumberReader, :jm_readLine, [])])
+            end)
+        end
+    end)
+  end
+
+
+  def jm_test(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        try do
+            l_list = BasicArrayListD.jnew()
+            l_TESTING = "Testing with new licence:<br/>"
+            l_PROCESSING = "Processing: <br/>"
+            l_END = "<br/>End<br/>"
+            l_RESULT = "Test Result: "
+            l_size = JR.call(JR.get(this, :vector), :jm_size, [])
+            (jloop_n70389 = fn jloop_n70389, l_index ->
+              if (l_index < l_size) do
+                JR.call(l_stringBuffer, :jm_append, [l_TESTING])
+                l_serverName = JR.call(JR.get(this, :vector), :jm_get, [l_index])
+                try do
+                    l_licenseInitInfo = LicenseInitInfo.jnew()
+                    JR.call(l_licenseInitInfo, :jm_addServer, [l_serverName])
+                    JR.call(LicenseInitInfoUtil.jm_getInstance(), :jm_write, [l_licenseInitInfo])
+                    l_abeClientInformation = AbeClientInformationInterfaceFactory.jm_getInstance()
+                    l_xmlRpcAbeLicenseClient = XmlRpcAbeLicenseRetrievalClient.jnew(l_abeClientInformation)
+                    l_abeLicenseInterface = JR.call(l_xmlRpcAbeLicenseClient, :jm_get, [nil])
+                    if (l_abeLicenseInterface != nil) do
+                        JR.call(l_stringBuffer, :jm_append, [l_PROCESSING])
+                        JR.call(l_stringBuffer, :jm_append, [JR.call(l_abeLicenseInterface, :jm_toString, [])])
+                    end
+                    JR.call(l_stringBuffer, :jm_append, [l_END])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(l_RESULT) <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, "test"])
+                    JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                catch
+                    jkind, jreason ->
+                        jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                        cond do
+                            JR.exception_is(jexception, "Exception", J.Exception) ->
+                                JR.lset(f, :e, jexception)
+                    JR.call(l_list, :jm_add, [l_serverName])
+                    JR.call(JR.get(this, :logUtil), :jm_put, ["Test Error: " <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, "test", JR.lget(f, :e)])
+                            true -> throw({:jexception, jexception})
+                        end
                 end
-            end, lists:seq(0, Size - 1)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat(["Total Servers Failed: ", (get({List, '$class'})):size(List)]), " Failed Servers: "]), (get({List, '$class'})):toString(List)]), This, "test")
-        catch _:E_N67732 when E_N67732 =/= '$break', E_N67732 =/= '$continue', (not is_tuple(E_N67732) orelse element(1, E_N67732) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Test Error: ", (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, "test", E_N67732)
-        end.
+                jloop_n70389.(jloop_n70389, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n70389.(jloop_n70389, 0))
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Total Servers Failed: " <> JR.str(JR.call(l_list, :jm_size, [])) <> " Failed Servers: " <> JR.str(JR.call(l_list, :jm_toString, [])), this, "test"])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, ["Test Error: " <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, "test", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        try
-            LicensingTest = 'LicenseClientAndServerTest':new(Args),
-            (get({LicensingTest, '$class'})):test(LicensingTest)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            LogUtil = 'LogUtil':getInstance(),
-            (get({LogUtil, '$class'})):put(LogUtil, get({'CommonStrings':getInstance(), 'EXCEPTION'}), "main()", "main()", E)
-        end.
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        try do
+            l_licensingTest = LicenseClientAndServerTest.jnew(p_args)
+            JR.call(l_licensingTest, :jm_test, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_logUtil = LogUtil.jm_getInstance()
+            JR.call(l_logUtil, :jm_put, [JR.get(CommonStrings.jm_getInstance(), :EXCEPTION), "main()", "main()", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

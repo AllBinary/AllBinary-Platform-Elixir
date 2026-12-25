@@ -1,96 +1,117 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.security.licensing.client
-% import org.allbinary.logic.string.StringUtil
-% import java.io.IOException
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.init.crypt.jcehelper.CryptInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.xmlrpc.XmlRpcAbeClient
-% import org.allbinary.logic.java.exception.ExceptionUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.AbeClientLicense
-% import org.allbinary.logic.system.security.licensing.AbeLicenseInterface
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.util.ABHashtable
-% import org.apache.xmlrpc.XmlRpcClient
-% import org.apache.xmlrpc.XmlRpcException
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.licensing.client
 
--module('XmlRpcAbeLicenseRetrievalClient').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule XmlRpcAbeLicenseRetrievalClient do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('XmlRpcAbeClient', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: XmlRpcAbeClient
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(ClientInfo) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ClientInfo),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, ClientInfo) ->
-        'XmlRpcAbeClient':'$init'(This, ClientInfo, "LicServ.getLicense"),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws Exception
-get(This, AnyType, CryptInterface) ->
-        try
-        try
-            Server = (fun(Target_N66245) -> (get({Target_N66245, '$class'})):getLicenseServer(Target_N66245, (get({This, '$class'})):getServer(This)) end)((get({This, '$class'})):getClientInfo(This)),
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({'XmlRpcAbeLicenseRetrievalClient', 'TRYING'})),
-            (get({StringBuffer, '$class'})):appendint(StringBuffer, trunc((get({This, '$class'})):getServer(This))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, 'SEP'),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Server),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'CommonLabels':getInstance(), 'START_LABEL'}), (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, get({get({This, commonStrings}), 'GET'})),
-            Param = 'BasicArrayListD':new(),
-            XmlRpcClient = 'XmlRpcClient':new(Server),
-            (get({This, '$class'})):setClient(This, XmlRpcClient),
-            (get({XmlRpcClient, '$class'})):setBasicAuthentication(XmlRpcClient, get({'StringUtil':getInstance(), 'EMPTY_STRING'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            Hashtable = (fun(Target_N66783) -> (get({Target_N66783, '$class'})):toHashtable(Target_N66783) end)((get({This, '$class'})):getClientInfo(This)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'XmlRpcAbeLicenseRetrievalClient', 'CLIENT_INFO'}), (get({Hashtable, '$class'})):toString(Hashtable)]), This, get({get({This, commonStrings}), 'GET'})),
-            (get({Param, '$class'})):add(Param, Hashtable),
-            Result = (get({XmlRpcClient, '$class'})):executeWithCrypt(XmlRpcClient, (get({This, '$class'})):getRemoteMethod(This), Param, CryptInterface),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({'XmlRpcAbeLicenseRetrievalClient', 'RESULT'}), (get({Result, '$class'})):toString(Result)]), This, get({get({This, commonStrings}), 'GET'})),
-            ResultHashtable = Result,
-            case (not 'AbeClientLicense':hasRequiredKeys(ResultHashtable)) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({'XmlRpcAbeLicenseRetrievalClient', 'INVALID'}), This, get({get({This, commonStrings}), 'GET'})),
-                throw({'$return', (get({This, '$class'})):tryAnother(This, AnyType)});
-                false -> ok
-            end,
-            AbeLicenseInterface = 'AbeClientLicense':new(ResultHashtable),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([get({get({This, commonStrings}), 'END'}), (get({StringBuffer, '$class'})):toString(StringBuffer)]), This, get({get({This, commonStrings}), 'GET'})),
-            put({This, isOnline}, true),
-            AbeLicenseInterface
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({'XmlRpcAbeLicenseRetrievalClient', 'EXCEPTION_IN_CLIENT'}), This, get({get({This, commonStrings}), 'GET'}), E),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({'XmlRpcAbeLicenseRetrievalClient', 'TRYING_OTHER_SERVERS'}) + (fun(Target_N67648) -> (get({Target_N67648, '$class'})):getStackTrace(Target_N67648, E) end)('ExceptionUtil':getInstance())), This, get({get({This, commonStrings}), 'GET'})),
-            case (not (fun(Target_N67720) -> (get({Target_N67720, '$class'})):startsWith(Target_N67720, get({'XmlRpcAbeLicenseRetrievalClient', 'HOST_NOT_RESOLVED'})) end)(allbinary_java:to_string(E))) of
-                true ->
-                throw({'$return', (get({This, '$class'})):tryAnother(This, AnyType)});
-                false ->
-                put({This, isOnline}, false),
-                erlang:error({'Exception', get({'XmlRpcAbeLicenseRetrievalClient', 'HOST_NOT_RESOLVED_MSG'})})
+
+  def jnew(p_clientInfo) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_clientInfo)
+    this
+  end
+
+  def jinit(this, p_clientInfo) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        XmlRpcAbeClient.jinit(this, p_clientInfo, "LicServ.getLicense")
+        XmlRpcAbeLicenseRetrievalClient.jinitfields(this)
+    end)
+  end
+
+
+  def jm_get(this, p_anyType, p_cryptInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_server = JR.call(JR.implicit(this, __MODULE__, :jm_getClientInfo, []), :jm_getLicenseServer, [JR.call(this, :jm_getServer, [])])
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :TRYING)])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getServer, [])])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :SEP)])
+            JR.call(l_stringBuffer, :jm_append, [l_server])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(CommonLabels.jm_getInstance(), :START_LABEL)) <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :GET)])
+            l_param = BasicArrayListD.jnew()
+            l_xmlRpcClient = XmlRpcClient.jnew(l_server)
+            JR.call(this, :jm_setClient, [l_xmlRpcClient])
+            JR.call(l_xmlRpcClient, :jm_setBasicAuthentication, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+            l_hashtable = JR.call(JR.call(this, :jm_getClientInfo, []), :jm_toHashtable, [])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :CLIENT_INFO)) <> JR.str(JR.call(l_hashtable, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :GET)])
+            JR.call(l_param, :jm_add, [l_hashtable])
+            l_result = JR.call(l_xmlRpcClient, :jm_executeWithCrypt, [JR.call(this, :jm_getRemoteMethod, []), l_param, p_cryptInterface])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :RESULT)) <> JR.str(JR.call(l_result, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :GET)])
+            l_resultHashtable = l_result
+            if !AbeClientLicense.jm_hasRequiredKeys(l_resultHashtable) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :INVALID), this, JR.get(JR.get(this, :commonStrings), :GET)])
+                throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
             end
+            l_abeLicenseInterface = AbeClientLicense.jnew(l_resultHashtable)
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(JR.get(this, :commonStrings), :END)) <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :GET)])
+            XmlRpcAbeLicenseRetrievalClient.jstatic_set_isOnline(true)
+            throw({:jreturn, l_abeLicenseInterface})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "IOException", J.IOException) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :EXCEPTION_IN_CLIENT), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.str(JR.get(this, :TRYING_OTHER_SERVERS)) <> JR.str(JR.call(ExceptionUtil.jm_getInstance(), :jm_getStackTrace, [JR.lget(f, :e)])), this, JR.get(JR.get(this, :commonStrings), :GET)])
+            if !JR.call(JR.call(JR.lget(f, :e), :jm_getMessage, []), :jm_startsWith, [JR.get(this, :HOST_NOT_RESOLVED)]) do
+                throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
+            else
+                XmlRpcAbeLicenseRetrievalClient.jstatic_set_isOnline(false)
+                throw({:jexception, JR.exception("Exception", JR.get(this, :HOST_NOT_RESOLVED_MSG))})
+            end
+                    JR.exception_is(jexception, "XmlRpcException", XmlRpcException) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :SERVER_REPORTED_ERROR), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
+            throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(this, :UNKNOWN_ERROR), this, JR.get(JR.get(this, :commonStrings), :GET), JR.lget(f, :e)])
+            throw({:jreturn, JR.call(this, :jm_tryAnother, [p_anyType])})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

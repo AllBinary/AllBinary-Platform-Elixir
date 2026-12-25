@@ -16,6 +16,7 @@
 defmodule IndexedBasicArrayListCache do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseBasicArrayListCache
   def jinterfaces(), do: [CacheInterface]
   def jstatic_method?(:jm_createCache, 1), do: true
@@ -38,7 +39,7 @@ defmodule IndexedBasicArrayListCache do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.put(this, :size, 0)
         JR.put(this, :index, 0)
     nil
@@ -80,13 +81,13 @@ defmodule IndexedBasicArrayListCache do
       _ = nil
         if (JR.get(this, :size) < p_size) do
             JR.call(JR.get(this, :list), :jm_ensureCapacity, [p_size])
-            (jloop_n66205 = fn jloop_n66205, l_index ->
+            (jloop_n67259 = fn jloop_n67259, l_index ->
               if (l_index >= JR.get(this, :size)) do
                 JR.call(this, :jm_addDefault, [])
-                jloop_n66205.(jloop_n66205, JR.int32(l_index - 1))
+                jloop_n67259.(jloop_n67259, JR.int32(l_index - 1))
               end
             end
-            jloop_n66205.(jloop_n66205, JR.int32(p_size - 1)))
+            jloop_n67259.(jloop_n67259, JR.int32(p_size - 1)))
             JR.put(this, :size, p_size)
         end
     end)

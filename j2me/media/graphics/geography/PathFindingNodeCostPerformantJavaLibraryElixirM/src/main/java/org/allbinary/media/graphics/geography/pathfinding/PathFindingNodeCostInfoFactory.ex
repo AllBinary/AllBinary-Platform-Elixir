@@ -16,6 +16,7 @@
 defmodule PathFindingNodeCostInfoFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PathFindingNodeCostInfoFactoryBase
   def jstatic_method?(_, _), do: false
 
@@ -45,7 +46,6 @@ defmodule PathFindingNodeCostInfoFactory do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :max, p_max)
       PathFindingNodeCostInfoFactoryBase.jinit(this)
       jinitfields(this)
         nil
@@ -56,13 +56,7 @@ defmodule PathFindingNodeCostInfoFactory do
   def jm_create(this, p_geographicMapInterface, p_goingToGeographicMapCellPosition, p_geographicMapCellPosition, p_costFromStart, p_costToEnd) when is_integer(p_costFromStart) and is_integer(p_costToEnd) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :goingToGeographicMapCellPosition, p_goingToGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-      JR.lset(f, :costFromStart, p_costFromStart)
-      JR.lset(f, :costToEnd, p_costToEnd)
+      _ = nil
         nil
     end)
   end
@@ -73,16 +67,12 @@ defmodule PathFindingNodeCostInfoFactory do
   def jm_getTotalCost(this, p_geographicMapInterface, p_comingFromGeographicMapCellPosition, p_geographicMapCellPosition) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :comingFromGeographicMapCellPosition, p_comingFromGeographicMapCellPosition)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        JR.lset(f, :geographicMapCellType, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellTypeAt, [JR.lget(f, :comingFromGeographicMapCellPosition)]))
-        JR.lset(f, :geographicMapCellType2, JR.call(JR.lget(f, :geographicMapInterface), :jm_getCellTypeAt, [JR.lget(f, :geographicMapCellPosition)]))
-        JR.lset(f, :raceTrackGeographicMapCellType, JR.lget(f, :geographicMapCellType))
-        JR.lset(f, :raceTrackGeographicMapCellType2, JR.lget(f, :geographicMapCellType2))
-        throw({:jreturn, JR.add(JR.call(JR.lget(f, :raceTrackGeographicMapCellType), :jm_getTravelCost, []), JR.call(JR.lget(f, :raceTrackGeographicMapCellType2), :jm_getTravelCost, []))})
+      _ = nil
+        l_geographicMapCellType = JR.call(p_geographicMapInterface, :jm_getCellTypeAt, [p_comingFromGeographicMapCellPosition])
+        l_geographicMapCellType2 = JR.call(p_geographicMapInterface, :jm_getCellTypeAt, [p_geographicMapCellPosition])
+        l_raceTrackGeographicMapCellType = l_geographicMapCellType
+        l_raceTrackGeographicMapCellType2 = l_geographicMapCellType2
+        throw({:jreturn, JR.int64(JR.call(l_raceTrackGeographicMapCellType, :jm_getTravelCost, []) + JR.call(l_raceTrackGeographicMapCellType2, :jm_getTravelCost, []))})
     end)
   end
 end

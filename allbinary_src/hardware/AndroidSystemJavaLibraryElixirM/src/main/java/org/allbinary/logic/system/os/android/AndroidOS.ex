@@ -1,137 +1,170 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.os.android
-% import org.allbinary.android.AndroidInfoFactory
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.os.GenericOperatingSystem
-% import org.allbinary.string.CommonSeps
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.os.android
 
--module('AndroidOS').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AndroidOS do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GenericOperatingSystem', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: GenericOperatingSystem
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, stringBuffer}, 'StringMaker':new()),
-    put({This, 'DEVICE_ID'}, "DeviceId"),
-    put({This, 'DEVICE_SOFTWARE_VERSION'}, "DeviceSoftwareVersion"),
-    put({This, 'LINE_1_NUMBER'}, "Line1Number"),
-    put({This, 'OUYA'}, "ouya"),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :stringBuffer, nil)
+    JR.put(this, :DEVICE_ID, nil)
+    JR.put(this, :DEVICE_SOFTWARE_VERSION, nil)
+    JR.put(this, :LINE_1_NUMBER, nil)
+    JR.put(this, :OUYA, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'GenericOperatingSystem':'$init'(This),
-    init_fields(This),
-        SDK_VERSION = (fun(Target_N65905) -> (get({Target_N65905, '$class'})):getVersion(Target_N65905) end)('AndroidInfoFactory':getInstance()),
-        case (SDK_VERSION > 10) of
-            true ->
-            put({This, scalable}, true);
-            false -> ok
-        end,
-        Properties = 'AndroidSystemProperties':getInstance(),
-        CommonStrings = 'CommonSeps':getInstance(),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({This, 'DEVICE_ID'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getDeviceId(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({This, 'DEVICE_SOFTWARE_VERSION'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getDeviceSoftwareVersion(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({This, 'LINE_1_NUMBER'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getLine1Number(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "NetworkCountryIso"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getNetworkCountryIso(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "NetworkOperator"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getNetworkOperator(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "NetworkOperatorName"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getNetworkOperatorName(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "NetworkType"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):appendint(get({This, stringBuffer}), trunc((get({Properties, '$class'})):getNetworkType(Properties))),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "PhoneType"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):appendint(get({This, stringBuffer}), trunc((get({Properties, '$class'})):getPhoneType(Properties))),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "SimCountryIso"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getSimCountryIso(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "SimOperator"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getSimOperator(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "SimOperatorName"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getSimOperatorName(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "SimSerialNumber"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getSimSerialNumber(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "SubscriberId"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getSubscriberId(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "VoiceMailAlphaTag"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getVoiceMailAlphaTag(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), "VoiceMailNumber"),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'EQUALS'})),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), (get({Properties, '$class'})):getVoiceMailNumber(Properties)),
-        (get({get({This, stringBuffer}), '$class'})):append(get({This, stringBuffer}), get({CommonStrings, 'SPACE'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :stringBuffer, StringMaker.jnew())
+        JR.rput(this, :DEVICE_ID, "DeviceId")
+        JR.rput(this, :DEVICE_SOFTWARE_VERSION, "DeviceSoftwareVersion")
+        JR.rput(this, :LINE_1_NUMBER, "Line1Number")
+        JR.rput(this, :OUYA, "ouya")
+    nil
+  end
 
-isOverScan(This) ->
-        try
-        Properties = 'AndroidSystemProperties':getInstance(),
-        case (allbinary_java:index_of((fun(Target_N68582) -> (get({Target_N68582, '$class'})):toLowerCase(Target_N68582) end)((get({Properties, '$class'})):getDevice(Properties)), get({This, 'OUYA'})) >= 0) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-getOverScanXPercent(This) ->
-        90.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getOverScanYPercent(This) ->
-        90.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      GenericOperatingSystem.jinit(this)
+      jinitfields(this)
+        l_SDK_VERSION = JR.call(AndroidInfoFactory.jm_getInstance(), :jm_getVersion, [])
+        if (l_SDK_VERSION > 10) do
+            JR.rput(this, :scalable, true)
+        end
+        l_properties = AndroidSystemProperties.jm_getInstance()
+        l_commonStrings = CommonSeps.jm_getInstance()
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(this, :DEVICE_ID)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getDeviceId, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(this, :DEVICE_SOFTWARE_VERSION)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getDeviceSoftwareVersion, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(this, :LINE_1_NUMBER)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getLine1Number, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["NetworkCountryIso"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getNetworkCountryIso, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["NetworkOperator"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getNetworkOperator, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["NetworkOperatorName"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getNetworkOperatorName, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["NetworkType"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_appendint, [JR.call(l_properties, :jm_getNetworkType, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["PhoneType"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_appendint, [JR.call(l_properties, :jm_getPhoneType, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["SimCountryIso"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getSimCountryIso, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["SimOperator"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getSimOperator, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["SimOperatorName"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getSimOperatorName, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["SimSerialNumber"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getSimSerialNumber, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["SubscriberId"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getSubscriberId, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["VoiceMailAlphaTag"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getVoiceMailAlphaTag, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, ["VoiceMailNumber"])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :EQUALS)])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.call(l_properties, :jm_getVoiceMailNumber, [])])
+        JR.call(JR.get(this, :stringBuffer), :jm_append, [JR.get(l_commonStrings, :SPACE)])
+    end)
+  end
 
-toString(This) ->
-        OsBuffer = 'StringMaker':new(),
-        (get({OsBuffer, '$class'})):append(OsBuffer, 'GenericOperatingSystem':toString(This)),
-        (get({OsBuffer, '$class'})):append(OsBuffer, get({'CommonSeps':getInstance(), 'SPACE'})),
-        (get({OsBuffer, '$class'})):append(OsBuffer, "Other System Info: \n"),
-        (get({OsBuffer, '$class'})):append(OsBuffer, (get({get({This, stringBuffer}), '$class'})):toString(get({This, stringBuffer}))),
-        (get({OsBuffer, '$class'})):toString(OsBuffer).
+
+  def jm_isOverScan(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_properties = AndroidSystemProperties.jm_getInstance()
+        if (JR.index_of(JR.call(JR.call(l_properties, :jm_getDevice, []), :jm_toLowerCase, []), JR.get(this, :OUYA)) >= 0) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+
+  def jm_getOverScanXPercent(this) do
+    _ = this
+    90
+  end
+
+
+  def jm_getOverScanYPercent(this) do
+    _ = this
+    90
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_osBuffer = StringMaker.jnew()
+        JR.call(l_osBuffer, :jm_append, [JR.scall(GenericOperatingSystem, :jm_toString, [this])])
+        JR.call(l_osBuffer, :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
+        JR.call(l_osBuffer, :jm_append, ["Other System Info: \n"])
+        JR.call(l_osBuffer, :jm_append, [JR.call(JR.get(this, :stringBuffer), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_osBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

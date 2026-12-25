@@ -1,68 +1,106 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp
-% import java.util.HashMap
-% import javax.mail.internet.MimeMessage
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp
 
--module('AbEmail').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements EmailInterface
+defmodule AbEmail do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, email}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [EmailInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase) when (is_list(Server) orelse Server =:= undefined), (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :email, nil)
+    nil
+  end
 
-'$init'(This, Server, From, To, Subject, TextBody, HtmlAttachment, ContentBase) when (is_list(Server) orelse Server =:= undefined), (is_list(From) orelse From =:= undefined), (is_list(To) orelse To =:= undefined), (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined), (is_list(HtmlAttachment) orelse HtmlAttachment =:= undefined), (is_list(ContentBase) orelse ContentBase =:= undefined) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
-            true ->
-            put({This, email}, 'Email':new(From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase, true));
-            false ->
-            put({This, email}, 'Email':new(From, To, Subject, Server, TextBody, HtmlAttachment, ContentBase))
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getMimeMessage(This) ->
-        (get({get({This, email}), '$class'})):getMimeMessage(get({This, email})).
 
-getDebugInfo(This) ->
-        (get({get({This, email}), '$class'})):getDebugInfo(get({This, email})).
+  def jnew(p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase) when (is_binary(p_server) or is_nil(p_server)) and (is_binary(p_from) or is_nil(p_from)) and (is_binary(p_to) or is_nil(p_to)) and (is_binary(p_subject) or is_nil(p_subject)) and (is_binary(p_textBody) or is_nil(p_textBody)) and (is_binary(p_htmlAttachment) or is_nil(p_htmlAttachment)) and (is_binary(p_contentBase) or is_nil(p_contentBase)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase)
+    this
+  end
 
-% throws Exception
-log(This) ->
-        (get({get({This, email}), '$class'})):log(get({This, email})).
+  def jinit(this, p_server, p_from, p_to, p_subject, p_textBody, p_htmlAttachment, p_contentBase) when (is_binary(p_server) or is_nil(p_server)) and (is_binary(p_from) or is_nil(p_from)) and (is_binary(p_to) or is_nil(p_to)) and (is_binary(p_subject) or is_nil(p_subject)) and (is_binary(p_textBody) or is_nil(p_textBody)) and (is_binary(p_htmlAttachment) or is_nil(p_htmlAttachment)) and (is_binary(p_contentBase) or is_nil(p_contentBase)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGINGERROR)]) do
+            JR.rput(this, :email, Email.jnew(p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase, true))
+        else
+            JR.rput(this, :email, Email.jnew(p_from, p_to, p_subject, p_server, p_textBody, p_htmlAttachment, p_contentBase))
+        end
+    end)
+  end
 
-% throws Exception
-toHashMap(This) ->
-        (get({get({This, email}), '$class'})):toHashMap(get({This, email})).
 
-% throws Exception
-toXmlNode(This, Document) ->
-        (get({get({This, email}), '$class'})):toXmlNode(get({This, email}), Document).
+  def jm_getMimeMessage(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_getMimeMessage, [])
+  end
 
-getEmail(This) ->
-        get({This, email}).
 
-% throws Exception
-toXmlDoc(This) ->
-        (get({get({This, email}), '$class'})):toXmlDoc(get({This, email})).
+  def jm_getDebugInfo(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_getDebugInfo, [])
+  end
+
+
+  def jm_log(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_log, [])
+  end
+
+
+  def jm_toHashMap(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_toHashMap, [])
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_toXmlNode, [p_document])
+  end
+
+
+  def jm_getEmail(this) do
+    _ = this
+    JR.get(this, :email)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_toXmlDoc, [])
+  end
+end
+
 

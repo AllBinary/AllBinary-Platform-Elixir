@@ -16,6 +16,7 @@
 defmodule Capital do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -55,22 +56,16 @@ defmodule Capital do
 
 
   def jm_getTotalMoney(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :value)})
-    end)
+    _ = this
+    JR.get(this, :value)
   end
 
 
   def jm_removeMoney(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.put(this, :value, JR.int32(JR.get(this, :value) - JR.lget(f, :points)))
+      _ = nil
+        JR.put(this, :value, JR.int32(JR.get(this, :value) - p_points))
     end)
   end
 
@@ -78,10 +73,8 @@ defmodule Capital do
   def jm_addMoney(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.put(this, :value, JR.int32(JR.get(this, :value) + JR.lget(f, :points)))
+      _ = nil
+        JR.put(this, :value, JR.int32(JR.get(this, :value) + p_points))
     end)
   end
 end

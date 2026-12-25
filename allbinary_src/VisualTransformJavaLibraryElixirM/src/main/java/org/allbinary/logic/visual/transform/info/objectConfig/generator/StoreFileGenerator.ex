@@ -1,138 +1,132 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info.objectConfig.generator
-% import java.io.ByteArrayInputStream
-% import java.io.InputStream
-% import java.util.HashMap
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.InputOutputTypeData
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FileUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.string.regex.replace.Replace
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpStoreInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfosData
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info.objectConfig.generator
 
--module('StoreFileGenerator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule StoreFileGenerator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformInfoObjectConfigGenerator', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformInfoObjectConfigGenerator
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, output}, undefined),
-    put({This, fileAbPath}, undefined),
-    put({This, file}, undefined),
-    ok.
+  def jparam_type(:jm_process), do: String
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :output, nil)
+    JR.put(this, :fileAbPath, nil)
+    JR.put(this, :file, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-    'TransformInfoObjectConfigGenerator':'$init'(This),
-    init_fields(This),
-        HttpTransformInfoInterface = TransformInfoInterface,
-        WeblisketSession = 'WeblisketSession':new((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface), (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface)),
-        put({local, stringBuffer}, 'StringMaker':new()),
-        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({get({'StoreFileGenerator', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'StoreFileGenerator', 'URLGLOBALS'}))),
-        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), (get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
-        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        put({local, abPath}, 'AbPath':new((get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})), get({'StringUtil':getInstance(), 'EMPTY_STRING'}))),
-        put({local, fileName}, (fun(Target_N66909) -> (get({Target_N66909, '$class'})):get(Target_N66909, get({'InputOutputTypeData':getInstance(), 'FILE'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))),
-        StringValidationUtil = 'StringValidationUtil':getInstance(),
-        case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, fileName})) of
-            true ->
-            TransformInfoHttpStoreInterface = TransformInfoInterface,
-            put({local, fileName}, (fun(Target_N67133) -> (get({Target_N67133, '$class'})):substring(Target_N67133, ((fun(Target_N67162) -> (get({Target_N67162, '$class'})):length(Target_N67162) end)((get({TransformInfoHttpStoreInterface, '$class'})):getStoreName(TransformInfoHttpStoreInterface)) + 1)) end)((get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface))),
-            OutputMappingHashMap = (fun(Target_N67210) -> (get({Target_N67210, '$class'})):createHashMap(Target_N67210) end)('StdUtil':getInstance()),
-            (get({OutputMappingHashMap, '$class'})):put(OutputMappingHashMap, get({'TransformInfosData':getInstance(), 'PREVIEW'}), "Preview"),
-            (get({OutputMappingHashMap, '$class'})):put(OutputMappingHashMap, get({'TransformInfosData':getInstance(), 'SMALL_PREVIEW'}), "SmallPreview"),
-            (get({OutputMappingHashMap, '$class'})):put(OutputMappingHashMap, get({'CommonSeps':getInstance(), 'SPACE'}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            Replace = 'Replace':new(OutputMappingHashMap),
-            put({local, fileName}, (get({Replace, '$class'})):all(Replace, get({local, fileName})));
-            false -> ok
-        end,
-        case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, fileName})) of
-            true ->
-            erlang:error({'Exception', "TransformInfoObjectConfigGenerator FileName Not Specified"});
-            false -> ok
-        end,
-        put({local, tempOutput}, (fun(Target_N67599) -> (get({Target_N67599, '$class'})):get(Target_N67599, get({'InputOutputTypeData':getInstance(), 'NAME'})) end)((get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface))),
-        case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({local, tempOutput})) of
-            true ->
-            put({local, tempOutput}, get({'InputOutputTypeData':getInstance(), 'DEFAULT'}));
-            false -> ok
-        end,
-        put({This, output}, get({local, tempOutput})),
-        case (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, get({This, output})) of
-            true ->
-            erlang:error({'Exception', "TransformInfoObjectConfigGenerator Output=extension Not Specified"});
-            false -> ok
-        end,
-        put({local, stringBuffer}, 'StringMaker':new()),
-        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({local, fileName})),
-        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-        (get({get({local, stringBuffer}), '$class'})):append(get({local, stringBuffer}), get({This, output})),
-        put({local, abPath}, 'AbPath':new((get({get({local, abPath}), '$class'})):toString(get({local, abPath})), (get({get({local, stringBuffer}), '$class'})):toString(get({local, stringBuffer})))),
-        put({This, fileAbPath}, get({local, abPath})),
-        put({This, file}, 'AbFile':createAbFileFromAbPath(get({This, fileAbPath}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["File: ", (get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-process(This, Input) when (is_list(Input) orelse Input =:= undefined) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processing", This, get({get({This, commonStrings}), 'PROCESS'}));
-            false -> ok
-        end,
-        case (not (get({get({This, file}), '$class'})):exists(get({This, file}))) of
-            true ->
-            (get({get({This, file}), '$class'})):createNewFile(get({This, file}));
-            false -> ok
-        end,
-        case (get({get({This, file}), '$class'})):exists(get({This, file})) of
-            true ->
-            InputStream = 'ByteArrayInputStream':new((get({Input, '$class'})):getBytes(Input)),
-            (fun(Target_N68862) -> (get({Target_N68862, '$class'})):write(Target_N68862, InputStream, get({This, file})) end)('FileUtil':getInstance());
-            false ->
-            erlang:error({'Exception', lists:concat(["Could Not Create: ", (get({get({This, fileAbPath}), '$class'})):toString(get({This, fileAbPath}))])})
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Processed", This, get({get({This, commonStrings}), 'PROCESS'}));
-            false -> ok
-        end,
-        get({'StringUtil':getInstance(), 'EMPTY_STRING'}).
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TransformInfoObjectConfigGenerator.jinit(this)
+      jinitfields(this)
+        l_httpTransformInfoInterface = p_transformInfoInterface
+        l_weblisketSession = WeblisketSession.jnew(JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, []), JR.call(l_httpTransformInfoInterface, :jm_getPageContext, []))
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [URLGLOBALS.jm_getWebappPath()])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(l_weblisketSession, :jm_getStoreName, [])])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        JR.lset(f, :abPath, AbPath.jnew(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)))
+        JR.lset(f, :fileName, JR.call(JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, []), :jm_get, [JR.get(InputOutputTypeData.jm_getInstance(), :FILE)]))
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.lget(f, :fileName)]) do
+            l_transformInfoHttpStoreInterface = p_transformInfoInterface
+            JR.lset(f, :fileName, JR.call(JR.call(p_transformInfoInterface, :jm_getName, []), :jm_substring, [JR.int32(JR.call(JR.call(l_transformInfoHttpStoreInterface, :jm_getStoreName, []), :jm_length, []) + 1)]))
+            l_outputMappingHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_outputMappingHashMap, :jm_put, [JR.get(TransformInfosData.jm_getInstance(), :PREVIEW), "Preview"])
+            JR.call(l_outputMappingHashMap, :jm_put, [JR.get(TransformInfosData.jm_getInstance(), :SMALL_PREVIEW), "SmallPreview"])
+            JR.call(l_outputMappingHashMap, :jm_put, [JR.get(CommonSeps.jm_getInstance(), :SPACE), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+            l_replace = Replace.jnew(l_outputMappingHashMap)
+            JR.lset(f, :fileName, JR.call(l_replace, :jm_all, [JR.lget(f, :fileName)]))
+        end
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.lget(f, :fileName)]) do
+            throw({:jexception, JR.exception("Exception", "TransformInfoObjectConfigGenerator FileName Not Specified")})
+        end
+        JR.lset(f, :tempOutput, JR.call(JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, []), :jm_get, [JR.get(InputOutputTypeData.jm_getInstance(), :NAME)]))
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.lget(f, :tempOutput)]) do
+            JR.lset(f, :tempOutput, JR.get(InputOutputTypeData.jm_getInstance(), :DEFAULT))
+        end
+        JR.rput(this, :output, JR.lget(f, :tempOutput))
+        if JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.get(this, :output)]) do
+            throw({:jexception, JR.exception("Exception", "TransformInfoObjectConfigGenerator Output=extension Not Specified")})
+        end
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :fileName)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(this, :output)])
+        JR.lset(f, :abPath, AbPath.jnew(JR.call(JR.lget(f, :abPath), :jm_toString, []), JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])))
+        JR.rput(this, :fileAbPath, JR.lget(f, :abPath))
+        JR.rput(this, :file, AbFile.jm_createAbFileFromAbPath(JR.get(this, :fileAbPath)))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["File: " <> JR.str(JR.call(JR.get(this, :fileAbPath), :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
+
+
+  def jm_process(this, p_input) when (is_binary(p_input) or is_nil(p_input)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing", this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        end
+        if !JR.call(JR.get(this, :file), :jm_exists, []) do
+            JR.call(JR.get(this, :file), :jm_createNewFile, [])
+        end
+        if JR.call(JR.get(this, :file), :jm_exists, []) do
+            l_inputStream = ByteArrayInputStream.jnew(JR.call(p_input, :jm_getBytes, []))
+            JR.call(FileUtil.jm_getInstance(), :jm_write, [l_inputStream, JR.get(this, :file)])
+        else
+            throw({:jexception, JR.exception("Exception", "Could Not Create: " <> JR.str(JR.call(JR.get(this, :fileAbPath), :jm_toString, [])))})
+        end
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Processed", this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        end
+        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
+    end)
+  end
+
+  def jm_process(this, a1), do: JR.scall(TransformInfoObjectConfigGenerator, :jm_process, [this, a1])
+end
+
 

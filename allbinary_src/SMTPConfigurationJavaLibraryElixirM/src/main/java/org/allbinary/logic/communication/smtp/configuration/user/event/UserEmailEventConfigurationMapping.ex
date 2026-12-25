@@ -1,56 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.configuration.user.event
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.user.event
 
--module('UserEmailEventConfigurationMapping').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TableMappingInterface
+defmodule UserEmailEventConfigurationMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, userEmailEventConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(UserEmailEventConfigurationInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UserEmailEventConfigurationInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :userEmailEventConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This, UserEmailEventConfigurationInterface) ->
-    init_fields(This),
-        put({This, userEmailEventConfigurationInterface}, UserEmailEventConfigurationInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N65858) -> (get({Target_N65858, '$class'})):createHashMap(Target_N65858) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserEmailEventConfigurationData', 'NAME'}), (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getName(get({This, userEmailEventConfigurationInterface}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'UserEmailEventConfigurationData', 'LISTENER_CLASSPATH'}), (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getEventListenerClassPath(get({This, userEmailEventConfigurationInterface}))),
-        HashMap.
 
-% throws Exception
-getKey(This) ->
-        get({'UserEmailEventConfigurationData', 'NAME'}).
+  def jnew(p_userEmailEventConfigurationInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_userEmailEventConfigurationInterface)
+    this
+  end
 
-% throws Exception
-toVector(This) ->
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getName(get({This, userEmailEventConfigurationInterface}))),
-        (get({Vector, '$class'})):add(Vector, (get({get({This, userEmailEventConfigurationInterface}), '$class'})):getEventListenerClassPath(get({This, userEmailEventConfigurationInterface}))),
-        Vector.
+  def jinit(this, p_userEmailEventConfigurationInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userEmailEventConfigurationInterface, p_userEmailEventConfigurationInterface)
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [UserEmailEventConfigurationData.jstatic_NAME(), JR.call(JR.get(this, :userEmailEventConfigurationInterface), :jm_getName, [])])
+        JR.call(l_hashMap, :jm_put, [UserEmailEventConfigurationData.jstatic_LISTENER_CLASSPATH(), JR.call(JR.get(this, :userEmailEventConfigurationInterface), :jm_getEventListenerClassPath, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    UserEmailEventConfigurationData.jstatic_NAME()
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_add, [JR.call(JR.get(this, :userEmailEventConfigurationInterface), :jm_getName, [])])
+        JR.call(l_vector, :jm_add, [JR.call(JR.get(this, :userEmailEventConfigurationInterface), :jm_getEventListenerClassPath, [])])
+        throw({:jreturn, l_vector})
+    end)
+  end
+end
+
 

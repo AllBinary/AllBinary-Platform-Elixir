@@ -16,6 +16,7 @@
 defmodule HighScoresCanvasLevelChangeInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HighScoresCanvasInputProcessor
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -39,9 +40,9 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :INSTRUCTIONS, "(Right = Next Track, Left = Previous Track)")
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :displayInfoSingleton, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :INSTRUCTIONS, "(Right = Next Track, Left = Previous Track)")
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
         JR.put(this, :fontHeight, 0)
     nil
@@ -70,7 +71,7 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -99,7 +100,7 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
       _ = nil
         l_list = JR.call(this, :jm_getGameKeyEventList, [])
         l_size = JR.call(l_list, :jm_size, [])
-        (jloop_n66700 = fn jloop_n66700, l_index ->
+        (jloop_n79952 = fn jloop_n79952, l_index ->
           if (l_index < l_size) do
             l_anyType = JR.aget(JR.get(l_list, :objectArray), l_index)
             l_key = GameKeyEventUtil.jm_getKey(l_anyType)
@@ -111,10 +112,10 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
             end
             end
             JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_executeUpdate, [])
-            jloop_n66700.(jloop_n66700, JR.int32(l_index + 1))
+            jloop_n79952.(jloop_n79952, JR.int32(l_index + 1))
           end
         end
-        jloop_n66700.(jloop_n66700, 0))
+        jloop_n79952.(jloop_n79952, 0))
         JR.call(l_list, :jm_clear, [])
     end)
   end

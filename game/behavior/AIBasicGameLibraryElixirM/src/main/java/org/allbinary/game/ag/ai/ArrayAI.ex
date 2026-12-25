@@ -16,6 +16,7 @@
 defmodule ArrayAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -50,7 +51,7 @@ defmodule ArrayAI do
       _ = f
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         ArrayAI.jinitfields(this)
-        JR.put(this, :artificialIntelligenceInterfaceArray, p_artificialIntelligenceInterface)
+        JR.rput(this, :artificialIntelligenceInterfaceArray, p_artificialIntelligenceInterface)
     end)
   end
 
@@ -60,13 +61,13 @@ defmodule ArrayAI do
       _ = this
       _ = nil
         l_size = JR.alength(JR.get(this, :artificialIntelligenceInterfaceArray))
-        (jloop_n65956 = fn jloop_n65956, l_index ->
+        (jloop_n70263 = fn jloop_n70263, l_index ->
           if (l_index < l_size) do
             JR.call(JR.aget(JR.get(this, :artificialIntelligenceInterfaceArray), l_index), :jm_processAI, [p_allBinaryLayerManager])
-            jloop_n65956.(jloop_n65956, JR.int32(l_index + 1))
+            jloop_n70263.(jloop_n70263, JR.int32(l_index + 1))
           end
         end
-        jloop_n65956.(jloop_n65956, 0))
+        jloop_n70263.(jloop_n70263, 0))
     end)
   end
 

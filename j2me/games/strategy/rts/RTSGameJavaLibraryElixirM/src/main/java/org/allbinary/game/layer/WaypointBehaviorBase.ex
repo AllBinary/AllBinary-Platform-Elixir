@@ -16,6 +16,7 @@
 defmodule WaypointBehaviorBase do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [TickableInterface]
   def jstatic_method?(_, _), do: false
@@ -43,8 +44,8 @@ defmodule WaypointBehaviorBase do
     _ = this
         
         JR.put(this, :waypointOverridesAttacking, true)
-        JR.put(this, :waypoint, WaypointBase.jstatic_NULL_WAYPOINT_BASE())
-        JR.put(this, :steeringVisitorList, BasicArrayListD.jnew())
+        JR.rput(this, :waypoint, WaypointBase.jstatic_NULL_WAYPOINT_BASE())
+        JR.rput(this, :steeringVisitorList, BasicArrayListD.jnew())
     nil
   end
 
@@ -61,88 +62,63 @@ defmodule WaypointBehaviorBase do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownedWaypointList, BasicArrayListS.jnew(1))
+        JR.rput(this, :ownedWaypointList, BasicArrayListS.jnew(1))
     end)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 
 
   def jm_isRunning(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getOwnedWaypointList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :ownedWaypointList)})
-    end)
+    _ = this
+    JR.get(this, :ownedWaypointList)
   end
 
 
   def jm_getWaypoint(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :waypoint)})
-    end)
+    _ = this
+    JR.get(this, :waypoint)
   end
 
 
   def jm_setWaypoint(this, p_waypoint) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :waypoint, p_waypoint)
-        JR.put(this, :waypoint, JR.lget(f, :waypoint))
+      _ = nil
+        JR.rput(this, :waypoint, p_waypoint)
     end)
   end
 
 
   def jm_getSteeringVisitorList(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :steeringVisitorList)})
-    end)
+    _ = this
+    JR.get(this, :steeringVisitorList)
   end
 
 
   def jm_getMovementLogicAsString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -151,8 +127,7 @@ defmodule WaypointBehaviorBase do
   def jm_isWaypointListEmptyOrOnlyTargets(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -161,10 +136,7 @@ defmodule WaypointBehaviorBase do
   def jm_isInSensorRange(this, p_layerInterface, p_targetDistance) when is_integer(p_targetDistance) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :targetDistance, p_targetDistance)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -173,8 +145,7 @@ defmodule WaypointBehaviorBase do
   def jm_getCurrentTargetLayerInterface(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -183,8 +154,7 @@ defmodule WaypointBehaviorBase do
   def jm_getCurrentTargetingStateString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -193,8 +163,7 @@ defmodule WaypointBehaviorBase do
   def jm_isTrackingWaypoint(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -203,8 +172,7 @@ defmodule WaypointBehaviorBase do
   def jm_getCurrentPathGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -213,28 +181,22 @@ defmodule WaypointBehaviorBase do
   def jm_getCurrentGeographicMapCellHistory(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
 
 
   def jm_isWaypointOverridesAttacking(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :waypointOverridesAttacking)})
-    end)
+    _ = this
+    JR.get(this, :waypointOverridesAttacking)
   end
 
 
   def jm_getNextUnvisitedPathGeographicMapCellPosition(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -243,8 +205,7 @@ defmodule WaypointBehaviorBase do
   def jm_needToMove(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -253,9 +214,7 @@ defmodule WaypointBehaviorBase do
   def jm_setWaypointPathsList(this, p_waypointPathsList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :waypointPathsList, p_waypointPathsList)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -264,8 +223,7 @@ defmodule WaypointBehaviorBase do
   def jm_getWaypointPathsList(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -274,9 +232,7 @@ defmodule WaypointBehaviorBase do
   def jm_setTarget(this, p_layerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -285,10 +241,7 @@ defmodule WaypointBehaviorBase do
   def jm_setTargetWithDistance(this, p_layerInterface, p_anotherTargetDistance) when is_integer(p_anotherTargetDistance) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterface, p_layerInterface)
-      JR.lset(f, :anotherTargetDistance, p_anotherTargetDistance)
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -297,8 +250,7 @@ defmodule WaypointBehaviorBase do
   def jm_clearTarget(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -307,9 +259,7 @@ defmodule WaypointBehaviorBase do
   def jm_updatePathOnTargetMove(this, p_reason) when (is_binary(p_reason) or is_nil(p_reason)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :reason, p_reason)
+      _ = nil
         nil
     end)
   end

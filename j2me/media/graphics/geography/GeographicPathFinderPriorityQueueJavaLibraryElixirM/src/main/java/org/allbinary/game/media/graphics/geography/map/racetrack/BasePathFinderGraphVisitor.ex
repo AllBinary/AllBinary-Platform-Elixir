@@ -17,6 +17,7 @@
 defmodule BasePathFinderGraphVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PathFinderGraphVisitorBase
   def jstatic_method?(_, _), do: false
 
@@ -56,16 +57,12 @@ defmodule BasePathFinderGraphVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
-      JR.lset(f, :edgeMinimum, p_edgeMinimum)
-      JR.lset(f, :minPathWeight, p_minPathWeight)
-      JR.lset(f, :maxPathWeight, p_maxPathWeight)
       PathFinderGraphVisitorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :geographicMapInterface, JR.lget(f, :geographicMapInterface))
-        JR.put(this, :edgeMinimum, JR.lget(f, :edgeMinimum))
-        JR.put(this, :minPathWeight, JR.lget(f, :minPathWeight))
-        JR.put(this, :maxPathWeight, JR.lget(f, :maxPathWeight))
+        JR.rput(this, :geographicMapInterface, p_geographicMapInterface)
+        JR.put(this, :edgeMinimum, p_edgeMinimum)
+        JR.put(this, :minPathWeight, p_minPathWeight)
+        JR.put(this, :maxPathWeight, p_maxPathWeight)
     end)
   end
 
@@ -73,11 +70,7 @@ defmodule BasePathFinderGraphVisitor do
   def jm_visit(this, p_graph, p_startPathFindingNodeList, p_endPathFindingNodeList) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graph, p_graph)
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
+      _ = nil
         nil
     end)
   end
@@ -88,39 +81,29 @@ defmodule BasePathFinderGraphVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :startPathFindingNodeList, p_startPathFindingNodeList)
-      JR.lset(f, :endPathFindingNodeList, p_endPathFindingNodeList)
-      JR.lset(f, :pathList, p_pathList)
         JR.lset(f, :startPathFindingNode, nil)
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :startPathFindingNodeList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :startPathFindingNode, JR.call(JR.lget(f, :startPathFindingNodeList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :pathList), :jm_remove, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
-            JR.call(JR.lget(f, :pathList), :jm_addAt, [0, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
-        end)
+        (jloop_n69010 = fn jloop_n69010, l_index ->
+          if (l_index >= 0) do
+            JR.lset(f, :startPathFindingNode, JR.call(p_startPathFindingNodeList, :jm_get, [l_index]))
+            JR.call(p_pathList, :jm_remove, [JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
+            JR.call(p_pathList, :jm_addAt, [0, JR.get(JR.lget(f, :startPathFindingNode), :geographicMapCellPosition)])
+            jloop_n69010.(jloop_n69010, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n69010.(jloop_n69010, JR.int32(JR.call(p_startPathFindingNodeList, :jm_size, []) - 1)))
     end)
   end
 
 
   def jm_isValid(this, p_graphPath) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_getInvalidReason(this, p_graphPath) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphPath, p_graphPath)
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 end
 

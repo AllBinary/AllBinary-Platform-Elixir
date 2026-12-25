@@ -16,14 +16,25 @@
 defmodule LinePathAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LinePathAnimation.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LinePathAnimation.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,24 +61,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LinePathA
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, LinePathAnimation.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    LinePathAnimation.jstatic_instance()
   end
 
 
   def jm_paint(this, p_graphics, p_point, p_nextPoint, p_tiledLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-      JR.lset(f, :point, p_point)
-      JR.lset(f, :nextPoint, p_nextPoint)
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-        JR.call(JR.lget(f, :graphics), :jm_drawLine, [JR.call(JR.lget(f, :nextPoint), :jm_getX, []), JR.call(JR.lget(f, :nextPoint), :jm_getY, []), JR.call(JR.lget(f, :point), :jm_getX, []), JR.call(JR.lget(f, :point), :jm_getY, [])])
+      _ = nil
+        JR.call(p_graphics, :jm_drawLine, [JR.call(p_nextPoint, :jm_getX, []), JR.call(p_nextPoint, :jm_getY, []), JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, [])])
     end)
   end
 end

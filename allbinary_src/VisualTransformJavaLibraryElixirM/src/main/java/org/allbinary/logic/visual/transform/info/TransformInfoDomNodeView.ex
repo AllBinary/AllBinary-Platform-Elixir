@@ -1,82 +1,165 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.w3c.dom.Attr
-% import org.w3c.dom.Document
-% import org.w3c.dom.NamedNodeMap
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
--module('TransformInfoDomNodeView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule TransformInfoDomNodeView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformInfoDomNode', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformInfoDomNode
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Name, MappedName) when (is_list(Name) orelse Name =:= undefined), (is_list(MappedName) orelse MappedName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, MappedName),
-    This;
-new(TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, Mapping),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Name, MappedName) when (is_list(Name) orelse Name =:= undefined), (is_list(MappedName) orelse MappedName =:= undefined) ->
-        'TransformInfoDomNode':'$init'(This, Name, MappedName);
-'$init'(This, TransformInfoInterface, Mapping) when (is_list(Mapping) orelse Mapping =:= undefined) ->
-        'TransformInfoDomNode':'$init'(This, TransformInfoInterface, Mapping).
-
-new(Name) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name),
-    This;
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
-
-'$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-        'TransformInfoDomNode':'$init'(This, Name, undefined);
-'$init'(This, TransformInfoInterface) ->
-        'TransformInfoDomNode':'$init'(This, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
+  def jnew(p_name, p_mappedName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_mappedName) or is_nil(p_mappedName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_mappedName)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        TransformInfoData = 'TransformInfoData':getInstance(),
-        SubViewNode = (get({Document, '$class'})):createElement(Document, get({TransformInfoData, 'NAME'})),
-        ViewNameAttr = (get({Document, '$class'})):createAttribute(Document, get({TransformInfoData, 'NAME'})),
-        (get({ViewNameAttr, '$class'})):setValue(ViewNameAttr, (fun(Target_N66252) -> (get({Target_N66252, '$class'})):getName(Target_N66252) end)((get({This, '$class'})):getTransformInfoInterface(This))),
-        ComponentNodeAttributes = (get({SubViewNode, '$class'})):getAttributes(SubViewNode),
-        (get({ComponentNodeAttributes, '$class'})):setNamedItem(ComponentNodeAttributes, ViewNameAttr),
-        case ((get({This, '$class'})):getMappedName(This) =/= undefined) of
-            true ->
-            MappedNameAttr = (get({Document, '$class'})):createAttribute(Document, get({TransformInfoData, 'MAPPED'})),
-            (get({MappedNameAttr, '$class'})):setValue(MappedNameAttr, (get({This, '$class'})):getMappedName(This)),
-            (get({ComponentNodeAttributes, '$class'})):setNamedItem(ComponentNodeAttributes, MappedNameAttr);
-            false -> ok
-        end,
-        SubViewNode.
+  def jnew(p_transformInfoInterface, p_mapping) when (is_binary(p_mapping) or is_nil(p_mapping)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_mapping)
+    this
+  end
+
+  def jinit(this, p_name, p_mappedName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_mappedName) or is_nil(p_mappedName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_name, p_mappedName)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+
+  def jinit(this, p_transformInfoInterface, p_mapping) when (is_binary(p_mapping) or is_nil(p_mapping)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_transformInfoInterface, p_mapping)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+  def jctors_2(), do: [{:jctor_N68916, [TransformInfoInterface, String]}, {:jctor_N69057, [String, String]}]
+
+
+  def jctor_N68916(this, p_transformInfoInterface, p_mapping) when (is_binary(p_mapping) or is_nil(p_mapping)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_transformInfoInterface, p_mapping)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+
+  def jctor_N69057(this, p_name, p_mappedName) when (is_binary(p_name) or is_nil(p_name)) and (is_binary(p_mappedName) or is_nil(p_mappedName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_name, p_mappedName)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+
+
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_name, nil)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_transformInfoInterface)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+  def jctors_1(), do: [{:jctor_N68999, [TransformInfoInterface]}, {:jctor_N69151, [String]}]
+
+
+  def jctor_N68999(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_transformInfoInterface)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+
+  def jctor_N69151(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoDomNode.jinit(this, p_name, nil)
+        TransformInfoDomNodeView.jinitfields(this)
+    end)
+  end
+
+
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_transformInfoData = TransformInfoData.jm_getInstance()
+        l_subViewNode = JR.call(p_document, :jm_createElement, [JR.get(l_transformInfoData, :NAME)])
+        l_viewNameAttr = JR.call(p_document, :jm_createAttribute, [JR.get(l_transformInfoData, :NAME)])
+        JR.call(l_viewNameAttr, :jm_setValue, [JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getName, [])])
+        l_componentNodeAttributes = JR.call(l_subViewNode, :jm_getAttributes, [])
+        JR.call(l_componentNodeAttributes, :jm_setNamedItem, [l_viewNameAttr])
+        if (JR.call(this, :jm_getMappedName, []) != nil) do
+            l_mappedNameAttr = JR.call(p_document, :jm_createAttribute, [JR.get(l_transformInfoData, :MAPPED)])
+            JR.call(l_mappedNameAttr, :jm_setValue, [JR.call(this, :jm_getMappedName, [])])
+            JR.call(l_componentNodeAttributes, :jm_setNamedItem, [l_mappedNameAttr])
+        end
+        throw({:jreturn, l_subViewNode})
+    end)
+  end
+end
+
 

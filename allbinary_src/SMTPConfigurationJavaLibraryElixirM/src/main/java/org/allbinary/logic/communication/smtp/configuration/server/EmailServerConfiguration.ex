@@ -1,113 +1,185 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.configuration.server
-% import java.util.HashMap
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.configuration.server
 
--module('EmailServerConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements EmailServerConfigurationInterface
+defmodule EmailServerConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, accountName}, undefined),
-    put({This, password}, undefined),
-    put({This, smtpServer}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [EmailServerConfigurationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setSmtpServer), do: String
+  def jparam_type(:jm_setAccountName), do: String
+  def jparam_type(:jm_setPassword), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :accountName, nil)
+    JR.put(this, :password, nil)
+    JR.put(this, :smtpServer, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):setSmtpServer(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
 
-'$init'(This, HashMap) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, "EmailServerConfiguration(HashMap)");
-            false -> ok
-        end,
-        (get({This, '$class'})):setAccountName(This, (get({HashMap, '$class'})):get(HashMap, get({'EmailServerConfigurationData', 'ACCOUNT'}))),
-        (get({This, '$class'})):setPassword(This, (get({HashMap, '$class'})):get(HashMap, get({'EmailServerConfigurationData', 'PASSWORD'}))),
-        (get({This, '$class'})):setSmtpServer(This, (get({HashMap, '$class'})):get(HashMap, get({'EmailServerConfigurationData', 'SERVER'}))),
-        (get({This, '$class'})):log(This).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-new(Account, Password, Server) when (is_list(Account) orelse Account =:= undefined), (is_list(Password) orelse Password =:= undefined), (is_list(Server) orelse Server =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Account, Password, Server),
-    This.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, JR.get(l_commonStrings, :CONSTRUCTOR)])
+        end
+        JR.call(this, :jm_setSmtpServer, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+    end)
+  end
 
-'$init'(This, Account, Password, Server) when (is_list(Account) orelse Account =:= undefined), (is_list(Password) orelse Password =:= undefined), (is_list(Server) orelse Server =:= undefined) ->
-    init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, "EmailServerConfiguration(HashMap)");
-            false -> ok
-        end,
-        (get({This, '$class'})):setAccountName(This, Account),
-        (get({This, '$class'})):setPassword(This, Password),
-        (get({This, '$class'})):setSmtpServer(This, Server),
-        (get({This, '$class'})):log(This).
 
-setSmtpServer(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, smtpServer}, Value).
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-getSmtpServer(This) ->
-        get({This, smtpServer}).
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, "EmailServerConfiguration(HashMap)"])
+        end
+        JR.call(this, :jm_setAccountName, [JR.call(p_hashMap, :jm_get, [EmailServerConfigurationData.jstatic_ACCOUNT()])])
+        JR.call(this, :jm_setPassword, [JR.call(p_hashMap, :jm_get, [EmailServerConfigurationData.jstatic_PASSWORD()])])
+        JR.call(this, :jm_setSmtpServer, [JR.call(p_hashMap, :jm_get, [EmailServerConfigurationData.jstatic_SERVER()])])
+        JR.call(this, :jm_log, [])
+    end)
+  end
 
-getAccountName(This) ->
-        get({This, accountName}).
 
-setAccountName(This, AccountName) when (is_list(AccountName) orelse AccountName =:= undefined) ->
-        put({This, accountName}, AccountName).
+  def jnew(p_account, p_password, p_server) when (is_binary(p_account) or is_nil(p_account)) and (is_binary(p_password) or is_nil(p_password)) and (is_binary(p_server) or is_nil(p_server)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_account, p_password, p_server)
+    this
+  end
 
-getPassword(This) ->
-        get({This, password}).
+  def jinit(this, p_account, p_password, p_server) when (is_binary(p_account) or is_nil(p_account)) and (is_binary(p_password) or is_nil(p_password)) and (is_binary(p_server) or is_nil(p_server)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, "EmailServerConfiguration(HashMap)"])
+        end
+        JR.call(this, :jm_setAccountName, [p_account])
+        JR.call(this, :jm_setPassword, [p_password])
+        JR.call(this, :jm_setSmtpServer, [p_server])
+        JR.call(this, :jm_log, [])
+    end)
+  end
 
-setPassword(This, Password) when (is_list(Password) orelse Password =:= undefined) ->
-        put({This, password}, Password).
 
-log(This) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):toString(This), This, "EmailServerConfiguration");
-            false -> ok
-        end.
+  def jm_setSmtpServer(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :smtpServer, p_value)
+    end)
+  end
 
-toString(This) ->
-        lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["Email Server Configuration:\n", "Smtp Server: \n"]), (get({This, '$class'})):getSmtpServer(This)]), "\nAccount Name: "]), (get({This, '$class'})):getAccountName(This)]), "\nPassword: "]), (get({This, '$class'})):getPassword(This)]).
+
+  def jm_getSmtpServer(this) do
+    _ = this
+    JR.get(this, :smtpServer)
+  end
+
+
+  def jm_getAccountName(this) do
+    _ = this
+    JR.get(this, :accountName)
+  end
+
+
+  def jm_setAccountName(this, p_accountName) when (is_binary(p_accountName) or is_nil(p_accountName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :accountName, p_accountName)
+    end)
+  end
+
+
+  def jm_getPassword(this) do
+    _ = this
+    JR.get(this, :password)
+  end
+
+
+  def jm_setPassword(this, p_password) when (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :password, p_password)
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(this, :jm_toString, []), this, "EmailServerConfiguration"])
+        end
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "Email Server Configuration:\n" <> "Smtp Server: \n" <> JR.str(JR.call(this, :jm_getSmtpServer, [])) <> "\nAccount Name: " <> JR.str(JR.call(this, :jm_getAccountName, [])) <> "\nPassword: " <> JR.str(JR.call(this, :jm_getPassword, []))})
+    end)
+  end
+end
+
 

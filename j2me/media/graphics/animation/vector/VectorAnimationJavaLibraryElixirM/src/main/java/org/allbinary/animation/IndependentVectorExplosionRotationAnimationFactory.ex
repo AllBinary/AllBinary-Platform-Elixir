@@ -16,6 +16,7 @@
 defmodule IndependentVectorExplosionRotationAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -38,11 +39,11 @@ defmodule IndependentVectorExplosionRotationAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :framePoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
+        JR.rput(this, :framePoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
         
         
         
-        JR.put(this, :vectorExplosionGenerator, VectorExplosionGenerator.jm_getInstance())
+        JR.rput(this, :vectorExplosionGenerator, VectorExplosionGenerator.jm_getInstance())
     nil
   end
 
@@ -59,9 +60,9 @@ defmodule IndependentVectorExplosionRotationAnimationFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :vectorInfo, p_vectorInfo)
-        JR.put(this, :basicColor, p_basicColor)
-        JR.put(this, :vectorAnimationFactoryInterface, p_vectorAnimationFactoryInterface)
+        JR.rput(this, :vectorInfo, p_vectorInfo)
+        JR.rput(this, :basicColor, p_basicColor)
+        JR.rput(this, :vectorAnimationFactoryInterface, p_vectorAnimationFactoryInterface)
         JR.call(this, :jm_init, [])
     end)
   end
@@ -71,7 +72,7 @@ defmodule IndependentVectorExplosionRotationAnimationFactory do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :framePoints, JR.call(VectorRotationGenerator.jm_getInstance(), :jm_getInstance, [JR.get(this, :vectorInfo)]))
+        JR.rput(this, :framePoints, JR.call(VectorRotationGenerator.jm_getInstance(), :jm_getInstance, [JR.get(this, :vectorInfo)]))
     end)
   end
 

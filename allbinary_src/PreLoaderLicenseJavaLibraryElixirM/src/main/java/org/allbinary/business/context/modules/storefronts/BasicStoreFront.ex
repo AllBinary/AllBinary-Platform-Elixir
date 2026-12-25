@@ -1,238 +1,407 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.modules.storefronts
-% import java.util.HashMap
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.logic.string.tokens.Tokenizer
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.modules.storefronts
 
--module('BasicStoreFront').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements BasicStoreFrontInterface
+defmodule BasicStoreFront do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, userName}, undefined),
-    put({This, basketName}, undefined),
-    put({This, homeHostName}, undefined),
-    put({This, homeHostNamePath}, undefined),
-    put({This, hostName}, undefined),
-    put({This, hostNamePath}, undefined),
-    put({This, testHomeHostName}, undefined),
-    put({This, testHomeHostNamePath}, undefined),
-    put({This, testHostName}, undefined),
-    put({This, testHostNamePath}, undefined),
-    put({This, imagePath}, undefined),
-    put({This, staticPath}, undefined),
-    put({This, categoryPath}, undefined),
-    put({This, inventoryControl}, undefined),
-    put({This, subStores}, undefined),
-    put({This, tagLocation}, undefined),
-    put({This, packageLocation}, undefined),
-    put({This, ftp}, undefined),
-    put({This, ftpPath}, undefined),
-    put({This, ftpUserName}, undefined),
-    put({This, ftpPassword}, undefined),
-    put({This, testFtp}, undefined),
-    put({This, testFtpPath}, undefined),
-    put({This, testFtpUserName}, undefined),
-    put({This, testFtpPassword}, undefined),
-    put({This, timeCreated}, undefined),
-    put({This, lastModified}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicStoreFrontInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :userName, nil)
+    JR.put(this, :basketName, nil)
+    JR.put(this, :homeHostName, nil)
+    JR.put(this, :homeHostNamePath, nil)
+    JR.put(this, :hostName, nil)
+    JR.put(this, :hostNamePath, nil)
+    JR.put(this, :testHomeHostName, nil)
+    JR.put(this, :testHomeHostNamePath, nil)
+    JR.put(this, :testHostName, nil)
+    JR.put(this, :testHostNamePath, nil)
+    JR.put(this, :imagePath, nil)
+    JR.put(this, :staticPath, nil)
+    JR.put(this, :categoryPath, nil)
+    JR.put(this, :inventoryControl, nil)
+    JR.put(this, :subStores, nil)
+    JR.put(this, :tagLocation, nil)
+    JR.put(this, :packageLocation, nil)
+    JR.put(this, :ftp, nil)
+    JR.put(this, :ftpPath, nil)
+    JR.put(this, :ftpUserName, nil)
+    JR.put(this, :ftpPassword, nil)
+    JR.put(this, :testFtp, nil)
+    JR.put(this, :testFtpPath, nil)
+    JR.put(this, :testFtpUserName, nil)
+    JR.put(this, :testFtpPassword, nil)
+    JR.put(this, :timeCreated, nil)
+    JR.put(this, :lastModified, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-new(StoreHashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreHashMap),
-    This.
 
-'$init'(This, StoreHashMap) ->
-    init_fields(This),
-        StoreFrontData = 'StoreFrontData':getInstance(),
-        put({This, name}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, userName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'UserData', 'USERNAME'}))),
-        put({This, basketName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'NAME'}))),
-        put({This, homeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAME'}))),
-        put({This, homeHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOMEHOSTNAMEPATH'}))),
-        put({This, hostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOSTNAME'}))),
-        put({This, hostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'HOSTNAMEPATH'}))),
-        put({This, testHomeHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAME'}))),
-        put({This, testHomeHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOMEHOSTNAMEPATH'}))),
-        put({This, testHostName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOSTNAME'}))),
-        put({This, testHostNamePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTHOSTNAMEPATH'}))),
-        put({This, imagePath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'IMAGEPATH'}))),
-        put({This, staticPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'STATICPATH'}))),
-        put({This, categoryPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'CATEGORYPATH'}))),
-        put({This, inventoryControl}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'INVENTORYCONTROL'}))),
-        put({This, subStores}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'SUBSTORES'}))),
-        put({This, tagLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TAGLOCATION'}))),
-        put({This, packageLocation}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'PACKAGELOCATION'}))),
-        put({This, ftp}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTP'}))),
-        put({This, ftpPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPPATH'}))),
-        put({This, ftpUserName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPUSERNAME'}))),
-        put({This, ftpPassword}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'FTPPASSWORD'}))),
-        put({This, testFtp}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTP'}))),
-        put({This, testFtpPath}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPPATH'}))),
-        put({This, testFtpUserName}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPUSERNAME'}))),
-        put({This, testFtpPassword}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({StoreFrontData, 'TESTFTPPASSWORD'}))),
-        put({This, timeCreated}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'TIMECREATED'}))),
-        put({This, lastModified}, (get({StoreHashMap, '$class'})):get(StoreHashMap, get({'EntryData':getInstance(), 'LASTMODIFIED'}))).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getTestHtmlPath(This) ->
-        ((get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):getTestHtmlPath(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) + (get({This, '$class'})):getCurrentHostNamePath(This)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getCurrentHostName(This) ->
-        put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
-            true ->
-            put({local, location}, (get({This, '$class'})):getTestHostName(This));
-            false ->
-            put({local, location}, (get({This, '$class'})):getHostName(This))
-        end,
-        get({local, location}).
 
-getCurrentHostNamePath(This) ->
-        put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
-            true ->
-            put({local, location}, (get({This, '$class'})):getTestHostNamePath(This));
-            false ->
-            put({local, location}, (get({This, '$class'})):getHostNamePath(This))
-        end,
-        get({local, location}).
+  def jnew(p_storeHashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeHashMap)
+    this
+  end
 
-getCurrentHomeHostName(This) ->
-        put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
-            true ->
-            put({local, location}, (get({This, '$class'})):getTestHomeHostName(This));
-            false ->
-            put({local, location}, (get({This, '$class'})):getHomeHostName(This))
-        end,
-        get({local, location}).
+  def jinit(this, p_storeHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_storeFrontData = StoreFrontData.jm_getInstance()
+        JR.rput(this, :name, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :NAME)]))
+        JR.rput(this, :userName, JR.call(p_storeHashMap, :jm_get, [UserData.jstatic_USERNAME()]))
+        JR.rput(this, :basketName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :NAME)]))
+        JR.rput(this, :homeHostName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :HOMEHOSTNAME)]))
+        JR.rput(this, :homeHostNamePath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :HOMEHOSTNAMEPATH)]))
+        JR.rput(this, :hostName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :HOSTNAME)]))
+        JR.rput(this, :hostNamePath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :HOSTNAMEPATH)]))
+        JR.rput(this, :testHomeHostName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTHOMEHOSTNAME)]))
+        JR.rput(this, :testHomeHostNamePath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTHOMEHOSTNAMEPATH)]))
+        JR.rput(this, :testHostName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTHOSTNAME)]))
+        JR.rput(this, :testHostNamePath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTHOSTNAMEPATH)]))
+        JR.rput(this, :imagePath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :IMAGEPATH)]))
+        JR.rput(this, :staticPath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :STATICPATH)]))
+        JR.rput(this, :categoryPath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :CATEGORYPATH)]))
+        JR.rput(this, :inventoryControl, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :INVENTORYCONTROL)]))
+        JR.rput(this, :subStores, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :SUBSTORES)]))
+        JR.rput(this, :tagLocation, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TAGLOCATION)]))
+        JR.rput(this, :packageLocation, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :PACKAGELOCATION)]))
+        JR.rput(this, :ftp, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :FTP)]))
+        JR.rput(this, :ftpPath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :FTPPATH)]))
+        JR.rput(this, :ftpUserName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :FTPUSERNAME)]))
+        JR.rput(this, :ftpPassword, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :FTPPASSWORD)]))
+        JR.rput(this, :testFtp, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTFTP)]))
+        JR.rput(this, :testFtpPath, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTFTPPATH)]))
+        JR.rput(this, :testFtpUserName, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTFTPUSERNAME)]))
+        JR.rput(this, :testFtpPassword, JR.call(p_storeHashMap, :jm_get, [JR.get(l_storeFrontData, :TESTFTPPASSWORD)]))
+        JR.rput(this, :timeCreated, JR.call(p_storeHashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :TIMECREATED)]))
+        JR.rput(this, :lastModified, JR.call(p_storeHashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED)]))
+    end)
+  end
 
-getCurrentHomeHostNamePath(This) ->
-        put({local, location}, undefined),
-        case (get({get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'}), '$class'})):isTestingMode(get({get({get({'org', allbinary}), globals}), 'URLGLOBALS'})) of
-            true ->
-            put({local, location}, (get({This, '$class'})):getTestHomeHostNamePath(This));
-            false ->
-            put({local, location}, (get({This, '$class'})):getHomeHostNamePath(This))
-        end,
-        get({local, location}).
 
-getName(This) ->
-        get({This, name}).
+  def jm_getTestHtmlPath(this) do
+    _ = this
+    JR.add(URLGLOBALS.jm_getTestHtmlPath(), JR.call(this, :jm_getCurrentHostNamePath, []))
+  end
 
-getUserName(This) ->
-        get({This, userName}).
 
-getBasketName(This) ->
-        get({This, basketName}).
+  def jm_getCurrentHostName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :location, nil)
+        if URLGLOBALS.jm_isTestingMode() do
+            JR.lset(f, :location, JR.call(this, :jm_getTestHostName, []))
+        else
+            JR.lset(f, :location, JR.call(this, :jm_getHostName, []))
+        end
+        throw({:jreturn, JR.lget(f, :location)})
+    end)
+  end
 
-getHomeHostName(This) ->
-        get({This, homeHostName}).
 
-getHomeHostNamePath(This) ->
-        get({This, homeHostNamePath}).
+  def jm_getCurrentHostNamePath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :location, nil)
+        if URLGLOBALS.jm_isTestingMode() do
+            JR.lset(f, :location, JR.call(this, :jm_getTestHostNamePath, []))
+        else
+            JR.lset(f, :location, JR.call(this, :jm_getHostNamePath, []))
+        end
+        throw({:jreturn, JR.lget(f, :location)})
+    end)
+  end
 
-getHostName(This) ->
-        get({This, hostName}).
 
-getHostNamePath(This) ->
-        get({This, hostNamePath}).
+  def jm_getCurrentHomeHostName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :location, nil)
+        if URLGLOBALS.jm_isTestingMode() do
+            JR.lset(f, :location, JR.call(this, :jm_getTestHomeHostName, []))
+        else
+            JR.lset(f, :location, JR.call(this, :jm_getHomeHostName, []))
+        end
+        throw({:jreturn, JR.lget(f, :location)})
+    end)
+  end
 
-getTestHomeHostName(This) ->
-        get({This, testHomeHostName}).
 
-getTestHomeHostNamePath(This) ->
-        get({This, testHomeHostNamePath}).
+  def jm_getCurrentHomeHostNamePath(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :location, nil)
+        if URLGLOBALS.jm_isTestingMode() do
+            JR.lset(f, :location, JR.call(this, :jm_getTestHomeHostNamePath, []))
+        else
+            JR.lset(f, :location, JR.call(this, :jm_getHomeHostNamePath, []))
+        end
+        throw({:jreturn, JR.lget(f, :location)})
+    end)
+  end
 
-getTestHostName(This) ->
-        get({This, testHostName}).
 
-getTestHostNamePath(This) ->
-        get({This, testHostNamePath}).
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
 
-getStaticPath(This) ->
-        get({This, staticPath}).
 
-getCategoryPath(This) ->
-        get({This, categoryPath}).
+  def jm_getUserName(this) do
+    _ = this
+    JR.get(this, :userName)
+  end
 
-getInventoryControl(This) ->
-        get({This, inventoryControl}).
 
-% throws Exception
-getSubStores(This) ->
-        try
-            Tokenizer = 'Tokenizer':new(get({'CommonSeps':getInstance(), 'SEMICOLON'})),
-            SubStoreVector = (get({Tokenizer, '$class'})):getTokensFromString(Tokenizer, get({This, subStores}), 'BasicArrayListD':new()),
-            SubStoreVector
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jm_getBasketName(this) do
+    _ = this
+    JR.get(this, :basketName)
+  end
 
-getTagLocation(This) ->
-        get({This, tagLocation}).
 
-getPackageLocation(This) ->
-        get({This, packageLocation}).
+  def jm_getHomeHostName(this) do
+    _ = this
+    JR.get(this, :homeHostName)
+  end
 
-getFtp(This) ->
-        get({This, ftp}).
 
-getFtpUserName(This) ->
-        get({This, ftpUserName}).
+  def jm_getHomeHostNamePath(this) do
+    _ = this
+    JR.get(this, :homeHostNamePath)
+  end
 
-getFtpPassword(This) ->
-        get({This, ftpPassword}).
 
-getTestFtp(This) ->
-        get({This, testFtp}).
+  def jm_getHostName(this) do
+    _ = this
+    JR.get(this, :hostName)
+  end
 
-getTestFtpUserName(This) ->
-        get({This, testFtpUserName}).
 
-getTestFtpPassword(This) ->
-        get({This, testFtpPassword}).
+  def jm_getHostNamePath(this) do
+    _ = this
+    JR.get(this, :hostNamePath)
+  end
 
-getFtpPath(This) ->
-        get({This, ftpPath}).
 
-getTestFtpPath(This) ->
-        get({This, testFtpPath}).
+  def jm_getTestHomeHostName(this) do
+    _ = this
+    JR.get(this, :testHomeHostName)
+  end
 
-getTimeCreated(This) ->
-        get({This, timeCreated}).
 
-getLastModified(This) ->
-        get({This, lastModified}).
+  def jm_getTestHomeHostNamePath(this) do
+    _ = this
+    JR.get(this, :testHomeHostNamePath)
+  end
+
+
+  def jm_getTestHostName(this) do
+    _ = this
+    JR.get(this, :testHostName)
+  end
+
+
+  def jm_getTestHostNamePath(this) do
+    _ = this
+    JR.get(this, :testHostNamePath)
+  end
+
+
+  def jm_getStaticPath(this) do
+    _ = this
+    JR.get(this, :staticPath)
+  end
+
+
+  def jm_getCategoryPath(this) do
+    _ = this
+    JR.get(this, :categoryPath)
+  end
+
+
+  def jm_getInventoryControl(this) do
+    _ = this
+    JR.get(this, :inventoryControl)
+  end
+
+
+  def jm_getSubStores(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_tokenizer = Tokenizer.jnew(JR.get(CommonSeps.jm_getInstance(), :SEMICOLON))
+            l_subStoreVector = JR.call(l_tokenizer, :jm_getTokensFromString, [JR.get(this, :subStores), BasicArrayListD.jnew()])
+            throw({:jreturn, l_subStoreVector})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getTagLocation(this) do
+    _ = this
+    JR.get(this, :tagLocation)
+  end
+
+
+  def jm_getPackageLocation(this) do
+    _ = this
+    JR.get(this, :packageLocation)
+  end
+
+
+  def jm_getFtp(this) do
+    _ = this
+    JR.get(this, :ftp)
+  end
+
+
+  def jm_getFtpUserName(this) do
+    _ = this
+    JR.get(this, :ftpUserName)
+  end
+
+
+  def jm_getFtpPassword(this) do
+    _ = this
+    JR.get(this, :ftpPassword)
+  end
+
+
+  def jm_getTestFtp(this) do
+    _ = this
+    JR.get(this, :testFtp)
+  end
+
+
+  def jm_getTestFtpUserName(this) do
+    _ = this
+    JR.get(this, :testFtpUserName)
+  end
+
+
+  def jm_getTestFtpPassword(this) do
+    _ = this
+    JR.get(this, :testFtpPassword)
+  end
+
+
+  def jm_getFtpPath(this) do
+    _ = this
+    JR.get(this, :ftpPath)
+  end
+
+
+  def jm_getTestFtpPath(this) do
+    _ = this
+    JR.get(this, :testFtpPath)
+  end
+
+
+  def jm_getTimeCreated(this) do
+    _ = this
+    JR.get(this, :timeCreated)
+  end
+
+
+  def jm_getLastModified(this) do
+    _ = this
+    JR.get(this, :lastModified)
+  end
+end
+
 

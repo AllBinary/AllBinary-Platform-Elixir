@@ -1,80 +1,112 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.address.shipping
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.data.tables.user.address.shipping.ShippingAddressesEntity
-% import org.allbinary.logic.control.validate.ValidationComponentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.address.shipping
 
--module('ValidationView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ValidationComponentInterface
+defmodule ValidationView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ShippingAddressesView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ShippingAddressesView
+  def jinterfaces(), do: [ValidationComponentInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-        'ShippingAddressesView':'$init'(This, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-isValid(This) ->
-        try
-        BillingAddressesEntity = 'ShippingAddressesEntity':new((fun(Target_N65911) -> (get({Target_N65911, '$class'})):getUserName(Target_N65911) end)((get({This, '$class'})):getWeblisketSession(This))),
-        put({This, streetAddressList}, (get({BillingAddressesEntity, '$class'})):get(BillingAddressesEntity)),
-        case (get({This, streetAddressList}) =:= undefined) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        Size = (get({get({This, streetAddressList}), '$class'})):size(get({This, streetAddressList})),
-        lists:foreach(fun(Index) ->
-            StreetAddress = (get({get({This, streetAddressList}), '$class'})):get(get({This, streetAddressList}), Index),
-            case ((get({StreetAddress, '$class'})):isValid(StreetAddress) =:= false) of
-                true ->
-                (get({get({This, streetAddressList}), '$class'})):remove(get({This, streetAddressList}), StreetAddress);
-                false -> ok
+
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        ShippingAddressesView.jinit(this, p_transformInfoInterface)
+        ValidationView.jinitfields(this)
+    end)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_billingAddressesEntity = ShippingAddressesEntity.jnew(JR.call(JR.call(this, :jm_getWeblisketSession, []), :jm_getUserName, []))
+        JR.rput(this, :streetAddressList, JR.call(l_billingAddressesEntity, :jm_get, []))
+        if (JR.get(this, :streetAddressList) == nil) do
+            throw({:jreturn, false})
+        end
+        l_size = JR.call(JR.get(this, :streetAddressList), :jm_size, [])
+        (jloop_n73498 = fn jloop_n73498, l_index ->
+          if (l_index < l_size) do
+            l_streetAddress = JR.call(JR.get(this, :streetAddressList), :jm_get, [l_index])
+            if (JR.call(l_streetAddress, :jm_isValid, []) == false) do
+                JR.call(JR.get(this, :streetAddressList), :jm_remove, [l_streetAddress])
             end
-        end, lists:seq(0, Size - 1)),
-        case ((get({get({This, streetAddressList}), '$class'})):size(get({This, streetAddressList})) < 1) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+            jloop_n73498.(jloop_n73498, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73498.(jloop_n73498, 0))
+        if (JR.call(JR.get(this, :streetAddressList), :jm_size, []) < 1) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, true})
+    end)
+  end
 
-validationInfo(This) ->
-        "No Shipping Addresses to display.<br />".
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "No Shipping Addresses to display.<br />"})
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        'ShippingAddressesView':getTransformInfoInterface(This).
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.scall(ShippingAddressesView, :jm_getTransformInfoInterface, [this])
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule CustomTextBoxIndexedAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [AnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -36,7 +37,7 @@ defmodule CustomTextBoxIndexedAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
     nil
@@ -55,7 +56,7 @@ defmodule CustomTextBoxIndexedAnimationFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :scaleProperties, ScaleProperties.jnew())
+        JR.rput(this, :scaleProperties, ScaleProperties.jnew())
         JR.put(JR.get(this, :scaleProperties), :scaleHeight, p_fontSize)
         JR.put(this, :maxLength, p_maxLength)
     end)
@@ -80,7 +81,7 @@ defmodule CustomTextBoxIndexedAnimationFactory do
       _ = this
       _ = nil
         l_fontSize = JR.get(JR.get(this, :scaleProperties), :scaleHeight)
-        JR.put(this, :scaleProperties, p_scaleProperties)
+        JR.rput(this, :scaleProperties, p_scaleProperties)
         if (JR.get(JR.get(this, :scaleProperties), :scaleHeight) < 6) do
             JR.put(JR.get(this, :scaleProperties), :scaleHeight, l_fontSize)
         end

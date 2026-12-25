@@ -1,45 +1,64 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2009 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.motion
-% import org.allbinary.android.AndroidInfoFactory
-% import org.allbinary.android.input.motion.api1.GameInputMotionEventProcessorAPI1
-% import org.allbinary.android.input.motion.api5.GameInputMotionEventProcessorAPI5
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2009 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
--module('GameInputMotionEventProcessorFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GameInputMotionEventProcessorFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-getInstance() ->
-        try
-        SDK_VERSION = (fun(Target_N65712) -> (get({Target_N65712, '$class'})):getVersion(Target_N65712) end)('AndroidInfoFactory':getInstance()),
-        case (SDK_VERSION =< 4) of
-            true ->
-            throw({'$return', 'GameInputMotionEventProcessorAPI1':getInstance()});
-            false ->
-            throw({'$return', 'GameInputMotionEventProcessorAPI5':getInstance()})
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_getInstance() do
+    JR.method(fn ->
+      _ = nil
+        l_SDK_VERSION = JR.call(AndroidInfoFactory.jm_getInstance(), :jm_getVersion, [])
+        if (l_SDK_VERSION <= 4) do
+            throw({:jreturn, GameInputMotionEventProcessorAPI1.jm_getInstance()})
+        else
+            throw({:jreturn, GameInputMotionEventProcessorAPI5.jm_getInstance()})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

@@ -1,84 +1,133 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.dom
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.directory.Directory
-% import org.allbinary.logic.visual.transform.TransformInterface
-% import org.allbinary.logic.visual.transform.data.TransformDocumentFactory
-% import org.allbinary.logic.visual.transform.data.TransformDocumentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.util.BasicArrayList
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
--module('DirectoryDataModel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
-% implements TransformInterface
+defmodule DirectoryDataModel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, fileBasicArrayList}, undefined),
-    put({This, transformDocumentInterface}, undefined),
-    put({This, 'NO_TYPE'}, 0),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface, TransformInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTransformDocumentInterface), do: TransformDocumentInterface
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(File) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, File),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :fileBasicArrayList, nil)
+    JR.put(this, :transformDocumentInterface, nil)
+    JR.put(this, :NO_TYPE, 0)
+    nil
+  end
 
-'$init'(This, File) ->
-    init_fields(This),
-        put({This, fileBasicArrayList}, (fun(Target_N66042) -> (get({Target_N66042, '$class'})):search(Target_N66042, File) end)('Directory':getInstance())),
-        put({This, transformDocumentInterface}, 'TransformDocumentFactory':getInstance()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        JR.put(this, :NO_TYPE, 0)
+    nil
+  end
 
-getTypeId(This) ->
-        get({This, 'NO_TYPE'}).
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        undefined.
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
 
-setTransformDocumentInterface(This, TransformDocumentInterface) ->
-        put({This, transformDocumentInterface}, TransformDocumentInterface).
+  def jinit(this, p_file) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :fileBasicArrayList, JR.call(Directory.jm_getInstance(), :jm_search, [p_file]))
+        JR.rput(this, :transformDocumentInterface, TransformDocumentFactory.jm_getInstance())
+    end)
+  end
 
-getTransformDocumentInterface(This) ->
-        get({This, transformDocumentInterface}).
 
-% throws Exception
-toXmlNode(This, Document) ->
-        DirNode = (get({Document, '$class'})):createElement(Document, "dir"),
-        Size = (get({get({This, fileBasicArrayList}), '$class'})):size(get({This, fileBasicArrayList})),
-        put({local, nextFile}, undefined),
-        put({local, fileNode}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, nextFile}, (get({get({This, fileBasicArrayList}), '$class'})):get(get({This, fileBasicArrayList}), Index)),
-            put({local, fileNode}, (fun(Target_N66666) -> (get({Target_N66666, '$class'})):toXmlNode(Target_N66666, Document) end)('FileDomDataModel':new(get({local, nextFile})))),
-            (get({DirNode, '$class'})):appendChild(DirNode, get({local, fileNode}))
-        end, lists:seq(0, Size - 1)),
-        DirNode.
+  def jm_getTypeId(this) do
+    _ = this
+    JR.get(this, :NO_TYPE)
+  end
 
-% throws Exception
-toXmlDoc(This) ->
-        (fun(Target_N66894) -> (get({Target_N66894, '$class'})):getDoc(Target_N66894) end)((get({This, '$class'})):getTransformDocumentInterface(This)).
 
-% throws Exception
-view(This) ->
-        Node = (get({This, '$class'})):toXmlNode(This, (fun(Target_N66978) -> (get({Target_N66978, '$class'})):getDoc(Target_N66978) end)((get({This, '$class'})):getTransformDocumentInterface(This))),
-        (fun(Target_N67018) -> (get({Target_N67018, '$class'})):appendChild(Target_N67018, Node) end)((fun(Target_N67025) -> (get({Target_N67025, '$class'})):getBaseNode(Target_N67025) end)((get({This, '$class'})):getTransformDocumentInterface(This))),
-        'XmlDocumentHelper':toString((fun(Target_N67077) -> (get({Target_N67077, '$class'})):getDoc(Target_N67077) end)((get({This, '$class'})):getTransformDocumentInterface(This))).
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_setTransformDocumentInterface(this, p_transformDocumentInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :transformDocumentInterface, p_transformDocumentInterface)
+    end)
+  end
+
+
+  def jm_getTransformDocumentInterface(this) do
+    _ = this
+    JR.get(this, :transformDocumentInterface)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_dirNode = JR.call(p_document, :jm_createElement, ["dir"])
+        l_size = JR.call(JR.get(this, :fileBasicArrayList), :jm_size, [])
+        JR.lset(f, :nextFile, nil)
+        JR.lset(f, :fileNode, nil)
+        (jloop_n71052 = fn jloop_n71052, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :nextFile, JR.call(JR.get(this, :fileBasicArrayList), :jm_get, [l_index]))
+            JR.lset(f, :fileNode, JR.call(FileDomDataModel.jnew(JR.lget(f, :nextFile)), :jm_toXmlNode, [p_document]))
+            JR.call(l_dirNode, :jm_appendChild, [JR.lget(f, :fileNode)])
+            jloop_n71052.(jloop_n71052, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71052.(jloop_n71052, 0))
+        throw({:jreturn, l_dirNode})
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getTransformDocumentInterface, []), :jm_getDoc, [])
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(this, :jm_toXmlNode, [JR.call(JR.call(this, :jm_getTransformDocumentInterface, []), :jm_getDoc, [])])
+        JR.call(JR.call(JR.call(this, :jm_getTransformDocumentInterface, []), :jm_getBaseNode, []), :jm_appendChild, [l_node])
+        throw({:jreturn, XmlDocumentHelper.jm_toString(JR.call(JR.call(this, :jm_getTransformDocumentInterface, []), :jm_getDoc, []))})
+    end)
+  end
+end
+
 

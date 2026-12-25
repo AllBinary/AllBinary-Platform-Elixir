@@ -16,6 +16,7 @@
 defmodule ScrollMapDownGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ScrollMapGameInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -45,8 +46,7 @@ defmodule ScrollMapDownGameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :scrollMapPlayerGameInput, p_scrollMapPlayerGameInput)
-        ScrollMapGameInputProcessor.jinit(this, JR.lget(f, :scrollMapPlayerGameInput))
+        ScrollMapGameInputProcessor.jinit(this, p_scrollMapPlayerGameInput)
         ScrollMapDownGameInputProcessor.jinitfields(this)
     end)
   end
@@ -55,10 +55,7 @@ defmodule ScrollMapDownGameInputProcessor do
   def jm_processEvent(this, p_allbinaryLayerManager, p_gameKeyEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allbinaryLayerManager, p_allbinaryLayerManager)
-      JR.lset(f, :gameKeyEvent, p_gameKeyEvent)
+      _ = nil
         JR.call(JR.get(this, :scrollMapPlayerGameInput), :jm_down, [])
     end)
   end

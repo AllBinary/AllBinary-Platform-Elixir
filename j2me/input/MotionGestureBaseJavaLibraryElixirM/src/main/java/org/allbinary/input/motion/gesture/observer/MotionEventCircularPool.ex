@@ -16,6 +16,7 @@
 defmodule MotionEventCircularPool do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createPool, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -36,7 +37,7 @@ defmodule MotionEventCircularPool do
     _ = f
     _ = this
         JR.put(this, :MIN, JR.call(JR.get(TouchMotionGestureFactory.jm_getInstance(), :LAST_MOTION), :jm_getId, []))
-        JR.put(this, :eventPool, AllBinaryEventCircularPool.jnew((((JR.get(InputFactory.jm_getInstance(), :MAX) - 1)) - JR.get(this, :MIN))))
+        JR.rput(this, :eventPool, AllBinaryEventCircularPool.jnew(JR.int32((JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 1)) - JR.get(this, :MIN))))
     nil
   end
 
@@ -65,7 +66,7 @@ defmodule MotionEventCircularPool do
 
   def jm_getInstance(this, p_motionGestureInput) do
     _ = this
-    JR.call(JR.get(this, :eventPool), :jm_getInstance, [(JR.call(p_motionGestureInput, :jm_getId, []) - JR.get(this, :MIN))])
+    JR.call(JR.get(this, :eventPool), :jm_getInstance, [JR.int32(JR.call(p_motionGestureInput, :jm_getId, []) - JR.get(this, :MIN))])
   end
 end
 

@@ -16,6 +16,7 @@
 defmodule RotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [RotationAnimationInterface]
   def jstatic_method?(_, _), do: false
@@ -39,8 +40,8 @@ defmodule RotationAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :frameUtil, FrameUtil.jm_getInstance())
-        JR.put(this, :directionUtil, DirectionUtil.jm_getInstance())
+        JR.rput(this, :frameUtil, FrameUtil.jm_getInstance())
+        JR.rput(this, :directionUtil, DirectionUtil.jm_getInstance())
         
         
     nil
@@ -59,8 +60,8 @@ defmodule RotationAnimation do
       _ = f
         IndexedAnimation.jinit(this, p_animationBehavior)
         RotationAnimation.jinitfields(this)
-        JR.put(this, :angleInfo, p_angleInfo)
-        JR.put(this, :circularIndexUtil, p_circularIndexUtil)
+        JR.rput(this, :angleInfo, p_angleInfo)
+        JR.rput(this, :circularIndexUtil, p_circularIndexUtil)
     end)
   end
 

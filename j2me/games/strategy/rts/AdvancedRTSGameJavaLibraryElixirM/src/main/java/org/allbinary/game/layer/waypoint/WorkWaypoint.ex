@@ -16,14 +16,25 @@
 defmodule WorkWaypoint do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Waypoint
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_visit), do: UnitLayer
   def jparam_type(_), do: nil
 
-def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [25]) end)
+def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> nil end)
   def jstatic_set_ID(value), do: JR.static_put(__MODULE__, :ID, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :ID, fn -> jstatic_set_ID(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [25])) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -48,8 +59,7 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-        Waypoint.jinit(this, JR.lget(f, :ownerLayer), WorkSound.jm_getInstance())
+        Waypoint.jinit(this, p_ownerLayer, WorkSound.jm_getInstance())
         WorkWaypoint.jinitfields(this)
     end)
   end
@@ -60,40 +70,39 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :unitLayer, p_unitLayer)
-        if (JR.aget(JR.call(JR.lget(f, :unitLayer), :jm_getGroupInterface, []), 0) != JR.aget(JR.call(JR.get(this, :ownerLayer), :jm_getGroupInterface, []), 0)) do
+        if (JR.aget(JR.call(p_unitLayer, :jm_getGroupInterface, []), 0) != JR.aget(JR.call(JR.get(this, :ownerLayer), :jm_getGroupInterface, []), 0)) do
             throw({:jreturn, nil})
         end
-        JR.lset(f, :size, JR.call(JR.call(this, :jm_getConnectedWaypointList, []), :jm_size, []))
-        if (JR.lget(f, :size) > 0) do
-            JR.lset(f, :occupyList, JR.call(JR.call(JR.get(this, :ownerLayer), :jm_getGeographicMapCellPositionArea, []), :jm_getOccupyingGeographicMapCellPositionList, []))
+        l_size = JR.call(JR.call(this, :jm_getConnectedWaypointList, []), :jm_size, [])
+        if (l_size > 0) do
+            l_occupyList = JR.call(JR.call(JR.get(this, :ownerLayer), :jm_getGeographicMapCellPositionArea, []), :jm_getOccupyingGeographicMapCellPositionList, [])
             JR.lset(f, :outOfResources, true)
             JR.lset(f, :geologicalGeographicMapCellPosition, nil)
             JR.lset(f, :geologicalResource, nil)
-            JR.lset(f, :index, JR.call(JR.lget(f, :occupyList), :jm_size, []))
-            JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-                JR.lset(f, :geologicalGeographicMapCellPosition, JR.call(JR.lget(f, :occupyList), :jm_get, [JR.lget(f, :index)]))
+            JR.lset(f, :index, JR.call(l_occupyList, :jm_size, []))
+            JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+                JR.lset(f, :geologicalGeographicMapCellPosition, JR.call(l_occupyList, :jm_get, [JR.lget(f, :index)]))
                 JR.lset(f, :geologicalResource, JR.call(JR.lget(f, :geologicalGeographicMapCellPosition), :jm_getGeologicalResource, []))
                 if (JR.call(JR.lget(f, :geologicalResource), :jm_getTotal, []) >= 1) do
                     JR.lset(f, :outOfResources, false)
-                    JR.lset(f, :maxResourceLoad, JR.int32(JR.call(JR.lget(f, :unitLayer), :jm_getMaxResourceLoad, [])))
-                    JR.call(JR.lget(f, :geologicalResource), :jm_remove, [JR.lget(f, :maxResourceLoad)])
-                    JR.call(JR.lget(f, :unitLayer), :jm_setLoad, [JR.lget(f, :maxResourceLoad)])
+                    l_maxResourceLoad = JR.int32(JR.call(p_unitLayer, :jm_getMaxResourceLoad, []))
+                    JR.call(JR.lget(f, :geologicalResource), :jm_remove, [l_maxResourceLoad])
+                    JR.call(p_unitLayer, :jm_setLoad, [l_maxResourceLoad])
                 end
             end)
-            JR.lset(f, :waypointInfoHudPaintable, JR.call(JR.get(this, :ownerLayer), :jm_getHudPaintable, []))
-            if (JR.get(this, :ownerLayer) == JR.call(JR.lget(f, :waypointInfoHudPaintable), :jm_getRtsLayer, [])) do
-                JR.call(JR.lget(f, :waypointInfoHudPaintable), :jm_updateSelectionInfo, [])
+            l_waypointInfoHudPaintable = JR.call(JR.get(this, :ownerLayer), :jm_getHudPaintable, [])
+            if (JR.get(this, :ownerLayer) == JR.call(l_waypointInfoHudPaintable, :jm_getRtsLayer, [])) do
+                JR.call(l_waypointInfoHudPaintable, :jm_updateSelectionInfo, [])
             end
             if !JR.lget(f, :outOfResources) do
-                JR.lset(f, :unitWaypointBehavior, JR.call(JR.lget(f, :unitLayer), :jm_getWaypointBehavior, []))
+                l_unitWaypointBehavior = JR.call(p_unitLayer, :jm_getWaypointBehavior, [])
                 JR.lset(f, :rtsLayer, nil)
                 JR.jwhile(fn -> (JR.call(JR.call(this, :jm_getConnectedWaypointList, []), :jm_size, []) > 0) end, fn ->
                     JR.lset(f, :rtsLayer, JR.call(JR.call(this, :jm_getConnectedWaypointList, []), :jm_get, [0]))
                     if JR.call(JR.lget(f, :rtsLayer), :jm_isDestroyed, []) do
                         JR.call(JR.call(this, :jm_getConnectedWaypointList, []), :jm_remove, [JR.lget(f, :rtsLayer)])
                     else
-                        JR.call(JR.lget(f, :unitWaypointBehavior), :jm_insertWaypoint, [0, JR.lget(f, :rtsLayer)])
+                        JR.call(l_unitWaypointBehavior, :jm_insertWaypoint, [0, JR.lget(f, :rtsLayer)])
                         throw(:jbreak)
                     end
                 end)
@@ -104,12 +113,8 @@ def jstatic_ID(), do: JR.static_get(__MODULE__, :ID, fn -> JR.call(SmallIntegerS
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, 2})
-    end)
+    _ = this
+    2
   end
 end
 

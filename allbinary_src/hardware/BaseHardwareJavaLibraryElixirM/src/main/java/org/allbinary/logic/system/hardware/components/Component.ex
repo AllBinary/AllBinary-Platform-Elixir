@@ -16,6 +16,7 @@
 defmodule Component do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule Component do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :name, p_componentName)
+        JR.rput(this, :name, p_componentName)
     end)
   end
 

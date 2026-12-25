@@ -1,182 +1,210 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.money.payment.gateway.transaction
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.business.user.commerce.inventory.basket.Basket
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistory
-% import org.allbinary.business.user.commerce.inventory.order.OrderInterface
-% import org.allbinary.business.user.commerce.money.Money
-% import org.allbinary.business.user.commerce.money.payment.Payment
-% import org.allbinary.business.user.commerce.money.payment.PaymentData
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData
-% import org.allbinary.business.user.commerce.money.payment.types.TenderTypeFactory
-% import org.allbinary.business.user.commerce.money.payment.types.TransactionTypeFactory
-% import org.allbinary.data.generator.OrderIdGenerator
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityFactory
-% import org.allbinary.data.tables.user.commerce.inventory.order.OrderHistoryEntityInterface
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.money.payment.gateway.transaction
 
--module('PaymentTransactionInterfaceRequestFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule PaymentTransactionInterfaceRequestFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'PaymentTransactionInterfaceRequestFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(:jm_getInstance), do: TransformInfoInterface
+  def jparam_type(:jm_generateFromTestData), do: TransformInfoInterface
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PaymentTransactionInterfaceRequestFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
 
-getInstance() ->
-        get({'PaymentTransactionInterfaceRequestFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    PaymentTransactionInterfaceRequestFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-getInstance(This, TransformInfoInterface) ->
-        try
-        try
-            HttpTransformInfoInterface = TransformInfoInterface,
-            PageContext = (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface),
-            HttpServletRequest = (get({PageContext, '$class'})):getRequest(PageContext),
-            Command = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'ADMINCOMMAND'})),
-            case ((Command =/= undefined) andalso ((get({Command, '$class'})):compareTo(Command, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'AUTHORIZEFORMEVALBODYONERROR'})) =:= 0)) of
-                true ->
-                throw({'$return', (get({This, '$class'})):generateFromTestData(This, TransformInfoInterface)});
-                false ->
-                PropertiesHashMap = (get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface),
-                WeblisketSession = 'WeblisketSession':new(PropertiesHashMap, PageContext),
-                StoreFrontInterface = 'StoreFrontFactory':getInstance((get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
-                Order = (get({WeblisketSession, '$class'})):getOrder(WeblisketSession),
-                OrderId = (get({Order, '$class'})):getId(Order),
-                OrderHistoryEntityInterface = 'OrderHistoryEntityFactory':getInstance(),
-                OrderReview = (get({OrderHistoryEntityInterface, '$class'})):getOrder(OrderHistoryEntityInterface, OrderId),
-                OrderPaymentInfo = (get({OrderReview, '$class'})):getPaymentInfo(OrderReview),
-                (get({OrderPaymentInfo, '$class'})):setTransactionType(OrderPaymentInfo, (fun(Target_N67558) -> (get({Target_N67558, '$class'})):toString(Target_N67558) end)(get({'TransactionTypeFactory':getInstance(), 'SALE'}))),
-                (get({OrderPaymentInfo, '$class'})):setTenderType(OrderPaymentInfo, (fun(Target_N67613) -> (get({Target_N67613, '$class'})):toString(Target_N67613) end)(get({'TenderTypeFactory':getInstance(), 'CREDITCARD'}))),
-                (get({OrderReview, '$class'})):setPaymentInfo(OrderReview, OrderPaymentInfo),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENT'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({OrderReview, '$class'})):getId(OrderReview), This, "getPaymentTransactionInterface()");
-                    false -> ok
-                end,
-                PaymentTransactionInterface = (fun(Target_N67913) -> (get({Target_N67913, '$class'})):getInstance(Target_N67913, OrderReview) end)('PaymentTransactionInterfaceFactory':getInstance()),
-                throw({'$return', PaymentTransactionInterface})
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_httpTransformInfoInterface = p_transformInfoInterface
+            l_pageContext = JR.call(l_httpTransformInfoInterface, :jm_getPageContext, [])
+            l_httpServletRequest = JR.call(l_pageContext, :jm_getRequest, [])
+            l_command = JR.call(l_httpServletRequest, :jm_getParameter, [GLOBALS2.jstatic_ADMINCOMMAND()])
+            if ((l_command != nil) && (JR.call(l_command, :jm_compareTo, [GLOBALS2.jstatic_AUTHORIZEFORMEVALBODYONERROR()]) == 0)) do
+                throw({:jreturn, __MODULE__.jm_generateFromTestData(this, p_transformInfoInterface)})
+            else
+                l_propertiesHashMap = JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, [])
+                l_weblisketSession = WeblisketSession.jnew(l_propertiesHashMap, l_pageContext)
+                l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(l_weblisketSession, :jm_getStoreName, []))
+                l_order = JR.call(l_weblisketSession, :jm_getOrder, [])
+                l_orderId = JR.call(l_order, :jm_getId, [])
+                l_orderHistoryEntityInterface = OrderHistoryEntityFactory.jm_getInstance()
+                l_orderReview = JR.call(l_orderHistoryEntityInterface, :jm_getOrder, [l_orderId])
+                l_orderPaymentInfo = JR.call(l_orderReview, :jm_getPaymentInfo, [])
+                JR.call(l_orderPaymentInfo, :jm_setTransactionType, [JR.call(JR.get(TransactionTypeFactory.jm_getInstance(), :SALE), :jm_toString, [])])
+                JR.call(l_orderPaymentInfo, :jm_setTenderType, [JR.call(JR.get(TenderTypeFactory.jm_getInstance(), :CREDITCARD), :jm_toString, [])])
+                JR.call(l_orderReview, :jm_setPaymentInfo, [l_orderPaymentInfo])
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENT)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_orderReview, :jm_getId, []), this, "getPaymentTransactionInterface()"])
+                end
+                l_paymentTransactionInterface = JR.call(PaymentTransactionInterfaceFactory.jm_getInstance(), :jm_getInstance, [l_orderReview])
+                throw({:jreturn, l_paymentTransactionInterface})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getPaymentTransactionInterface()", E);
-                false -> ok
-            end,
-            erlang:error(E)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENTERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getPaymentTransactionInterface()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-generateFromTestData(This, TransformInfoInterface) ->
-        try
-            HttpTransformInfoInterface = TransformInfoInterface,
-            PropertiesHashMap = (get({HttpTransformInfoInterface, '$class'})):getPropertiesHashMap(HttpTransformInfoInterface),
-            PageContext = (get({HttpTransformInfoInterface, '$class'})):getPageContext(HttpTransformInfoInterface),
-            WeblisketSession = 'WeblisketSession':new(PropertiesHashMap, PageContext),
-            StoreFrontInterface = 'StoreFrontFactory':getInstance((get({WeblisketSession, '$class'})):getStoreName(WeblisketSession)),
-            HttpServletRequest = (get({PageContext, '$class'})):getRequest(PageContext),
-            put({local, gatewayName}, (get({WeblisketSession, '$class'})):getPaymentMethod(WeblisketSession)),
-            case (fun(Target_N68735) -> (get({Target_N68735, '$class'})):isEmpty(Target_N68735, get({local, gatewayName})) end)('StringValidationUtil':getInstance()) of
-                true ->
-                put({local, gatewayName}, (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'}))));
-                false -> ok
-            end,
-            TransactionType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get({'PaymentData', 'TRANSACTIONTYPE'})),
-            TenderType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, get({'PaymentData', 'TENDERTYPE'})),
-            Payment = 'Payment':new(),
-            (get({Payment, '$class'})):setTransactionType(Payment, TransactionType),
-            (get({Payment, '$class'})):setTenderType(Payment, TenderType),
-            OrderReview = 'OrderHistory':new('Basket':new()),
-            (get({OrderReview, '$class'})):setStoreName(OrderReview, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-            (get({OrderReview, '$class'})):setPaymentMethod(OrderReview, get({local, gatewayName})),
-            (get({OrderReview, '$class'})):setUserName(OrderReview, "testing"),
-            put({local, orderId}, (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "orderNumber")),
-            case ((get({local, orderId}) =:= undefined) orelse ((get({get({local, orderId}), '$class'})):compareTo(get({local, orderId}), get({'StringUtil':getInstance(), 'EMPTY_STRING'})) =:= 0)) of
-                true ->
-                put({local, orderId}, (fun(Target_N69398) -> (get({Target_N69398, '$class'})):getNext(Target_N69398) end)('OrderIdGenerator':new())),
-                (get({OrderReview, '$class'})):setId(OrderReview, get({local, orderId})),
-                Account = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "account"),
-                ExpirationDate = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "expirationDate"),
-                CheckNumber = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "checkNumber"),
-                DriversLicense = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "driversLicense"),
-                MagneticInkCheckReader = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "magneticInkCheckReader"),
-                Aba = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "aba"),
-                AccountType = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "accountType"),
-                Name = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "name"),
-                (get({Payment, '$class'})):setName(Payment, Name),
-                (get({Payment, '$class'})):setNumber(Payment, Account),
-                (get({Payment, '$class'})):setExpiration(Payment, ExpirationDate),
-                (get({Payment, '$class'})):setCheckNumber(Payment, CheckNumber),
-                (get({Payment, '$class'})):setDriversLicense(Payment, DriversLicense),
-                (get({Payment, '$class'})):setMagneticInkCheckReader(Payment, MagneticInkCheckReader),
-                (get({Payment, '$class'})):setAba(Payment, Aba),
-                (get({Payment, '$class'})):setAccountType(Payment, AccountType),
-                Street = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "street"),
-                City = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "city"),
-                State = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "state"),
-                Zip = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "zip"),
-                StreetAddress = 'StreetAddress':new(),
-                (get({StreetAddress, '$class'})):setName(StreetAddress, Name),
-                (get({StreetAddress, '$class'})):setStreet(StreetAddress, Street),
-                (get({StreetAddress, '$class'})):setCity(StreetAddress, City),
-                (get({StreetAddress, '$class'})):setState(StreetAddress, State),
-                (get({StreetAddress, '$class'})):setCode(StreetAddress, Zip),
-                Email = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "email"),
-                Amount = (get({HttpServletRequest, '$class'})):getParameter(HttpServletRequest, "amount"),
-                (get({OrderReview, '$class'})):setTotal(OrderReview, 'Money':new(Amount)),
-                (get({OrderReview, '$class'})):setBillingAddress(OrderReview, StreetAddress);
-                false ->
-                (get({OrderReview, '$class'})):setId(OrderReview, get({local, orderId}))
-            end,
-            (get({OrderReview, '$class'})):setPaymentInfo(OrderReview, Payment),
-            PaymentTransactionInterface = (fun(Target_N70723) -> (get({Target_N70723, '$class'})):getInstance(Target_N70723, OrderReview) end)('PaymentTransactionInterfaceFactory':getInstance()),
-            PaymentTransactionInterface
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PAYMENTERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "generatePaymentTransactionInterfaceFromTestData()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+
+  def jm_generateFromTestData(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_httpTransformInfoInterface = p_transformInfoInterface
+            l_propertiesHashMap = JR.call(l_httpTransformInfoInterface, :jm_getPropertiesHashMap, [])
+            l_pageContext = JR.call(l_httpTransformInfoInterface, :jm_getPageContext, [])
+            l_weblisketSession = WeblisketSession.jnew(l_propertiesHashMap, l_pageContext)
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(JR.call(l_weblisketSession, :jm_getStoreName, []))
+            l_httpServletRequest = JR.call(l_pageContext, :jm_getRequest, [])
+            JR.lset(f, :gatewayName, JR.call(l_weblisketSession, :jm_getPaymentMethod, []))
+            if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.lget(f, :gatewayName)]) do
+                JR.lset(f, :gatewayName, JR.call(l_httpServletRequest, :jm_getParameter, [JR.call(PaymentGatewayData.jstatic_NAME(), :jm_toString, [])]))
+            end
+            l_transactionType = JR.call(l_httpServletRequest, :jm_getParameter, [PaymentData.jstatic_TRANSACTIONTYPE()])
+            l_tenderType = JR.call(l_httpServletRequest, :jm_getParameter, [PaymentData.jstatic_TENDERTYPE()])
+            l_payment = Payment.jnew()
+            JR.call(l_payment, :jm_setTransactionType, [l_transactionType])
+            JR.call(l_payment, :jm_setTenderType, [l_tenderType])
+            l_orderReview = OrderHistory.jnew(Basket.jnew())
+            JR.call(l_orderReview, :jm_setStoreName, [JR.call(l_storeFrontInterface, :jm_getName, [])])
+            JR.call(l_orderReview, :jm_setPaymentMethod, [JR.lget(f, :gatewayName)])
+            JR.call(l_orderReview, :jm_setUserName, ["testing"])
+            JR.lset(f, :orderId, JR.call(l_httpServletRequest, :jm_getParameter, ["orderNumber"]))
+            if ((JR.lget(f, :orderId) == nil) || (JR.call(JR.lget(f, :orderId), :jm_compareTo, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)]) == 0)) do
+                JR.lset(f, :orderId, JR.call(OrderIdGenerator.jnew(), :jm_getNext, []))
+                JR.call(l_orderReview, :jm_setId, [JR.lget(f, :orderId)])
+                l_account = JR.call(l_httpServletRequest, :jm_getParameter, ["account"])
+                l_expirationDate = JR.call(l_httpServletRequest, :jm_getParameter, ["expirationDate"])
+                l_checkNumber = JR.call(l_httpServletRequest, :jm_getParameter, ["checkNumber"])
+                l_driversLicense = JR.call(l_httpServletRequest, :jm_getParameter, ["driversLicense"])
+                l_magneticInkCheckReader = JR.call(l_httpServletRequest, :jm_getParameter, ["magneticInkCheckReader"])
+                l_aba = JR.call(l_httpServletRequest, :jm_getParameter, ["aba"])
+                l_accountType = JR.call(l_httpServletRequest, :jm_getParameter, ["accountType"])
+                l_name = JR.call(l_httpServletRequest, :jm_getParameter, ["name"])
+                JR.call(l_payment, :jm_setName, [l_name])
+                JR.call(l_payment, :jm_setNumber, [l_account])
+                JR.call(l_payment, :jm_setExpiration, [l_expirationDate])
+                JR.call(l_payment, :jm_setCheckNumber, [l_checkNumber])
+                JR.call(l_payment, :jm_setDriversLicense, [l_driversLicense])
+                JR.call(l_payment, :jm_setMagneticInkCheckReader, [l_magneticInkCheckReader])
+                JR.call(l_payment, :jm_setAba, [l_aba])
+                JR.call(l_payment, :jm_setAccountType, [l_accountType])
+                l_street = JR.call(l_httpServletRequest, :jm_getParameter, ["street"])
+                l_city = JR.call(l_httpServletRequest, :jm_getParameter, ["city"])
+                l_state = JR.call(l_httpServletRequest, :jm_getParameter, ["state"])
+                l_zip = JR.call(l_httpServletRequest, :jm_getParameter, ["zip"])
+                l_streetAddress = StreetAddress.jnew()
+                JR.call(l_streetAddress, :jm_setName, [l_name])
+                JR.call(l_streetAddress, :jm_setStreet, [l_street])
+                JR.call(l_streetAddress, :jm_setCity, [l_city])
+                JR.call(l_streetAddress, :jm_setState, [l_state])
+                JR.call(l_streetAddress, :jm_setCode, [l_zip])
+                l_email = JR.call(l_httpServletRequest, :jm_getParameter, ["email"])
+                l_amount = JR.call(l_httpServletRequest, :jm_getParameter, ["amount"])
+                JR.call(l_orderReview, :jm_setTotal, [Money.jnew(l_amount)])
+                JR.call(l_orderReview, :jm_setBillingAddress, [l_streetAddress])
+            else
+                JR.call(l_orderReview, :jm_setId, [JR.lget(f, :orderId)])
+            end
+            JR.call(l_orderReview, :jm_setPaymentInfo, [l_payment])
+            l_paymentTransactionInterface = JR.call(PaymentTransactionInterfaceFactory.jm_getInstance(), :jm_getInstance, [l_orderReview])
+            throw({:jreturn, l_paymentTransactionInterface})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PAYMENTERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generatePaymentTransactionInterfaceFromTestData()", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

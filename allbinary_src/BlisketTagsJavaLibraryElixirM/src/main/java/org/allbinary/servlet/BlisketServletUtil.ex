@@ -1,50 +1,82 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.servlet
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.globals.AppUrlGlobals
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.system.loader.WebappClassLoaderInfo
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.servlet
 
--module('BlisketServletUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule BlisketServletUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'BlisketServletUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_init), do: HttpServletRequest
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(BlisketServletUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'BlisketServletUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    BlisketServletUtil.jstatic_instance()
+  end
 
-init(This, Request) ->
-        UrlGlobals = 'AppUrlGlobals':new(),
-        (get({UrlGlobals, '$class'})):setWebappPath(UrlGlobals, (fun(Target_N65894) -> (get({Target_N65894, '$class'})):getRealPath(Target_N65894, get({'AbPathData':getInstance(), 'SEPARATOR'})) end)((get({Request, '$class'})):getServletContext(Request))),
-        (get({get({'BlisketServletUtil', 'URLGLOBALS'}), '$class'})):init(get({'BlisketServletUtil', 'URLGLOBALS'}), UrlGlobals),
-        'WebappClassLoaderInfo':setLoader((fun(Target_N66003) -> (get({Target_N66003, '$class'})):getClassLoader(Target_N66003) end)((get({This, '$class'})):getClass(This))).
+
+  def jm_init(this, p_request) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_urlGlobals = AppUrlGlobals.jnew()
+        JR.call(l_urlGlobals, :jm_setWebappPath, [JR.call(JR.call(p_request, :jm_getServletContext, []), :jm_getRealPath, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])])
+        URLGLOBALS.jm_init(l_urlGlobals)
+        WebappClassLoaderInfo.jm_setLoader(JR.call(JR.implicit(this, __MODULE__, :jm_getClass, []), :jm_getClassLoader, []))
+    end)
+  end
+end
+
 

@@ -1,51 +1,81 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2009 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.motion
-% import android.view.MotionEvent
-% import org.allbinary.input.motion.gesture.observer.BasicMotionGesturesHandler
-% import org.allbinary.input.motion.gesture.observer.GameMotionGestureListener
-% import org.allbinary.input.motion.gesture.observer.MotionGestureReceiveInterfaceFactory
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2009 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.motion
 
--module('BaseGameInputMotionEventProcessor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BaseGameInputMotionEventProcessor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MotionEventProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MotionEventProcessor
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, gameMotionGestureListener}, undefined),
-    ok.
+  def jparam_type(:jm_process), do: MotionEvent
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :gameMotionGestureListener, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'MotionEventProcessor':'$init'(This),
-    init_fields(This),
-        put({This, gameMotionGestureListener}, 'GameMotionGestureListener':new('MotionGestureReceiveInterfaceFactory':getInstance())),
-        (get({This, '$class'})):addListener(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
-process(This, MotionEvent) ->
-        ok.
 
-addListener(This) ->
-        MotionGesturesHandler = 'BasicMotionGesturesHandler':getInstance(),
-        (get({MotionGesturesHandler, '$class'})):addListenerInterface(MotionGesturesHandler, get({This, gameMotionGestureListener})).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      MotionEventProcessor.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :gameMotionGestureListener, GameMotionGestureListener.jnew(MotionGestureReceiveInterfaceFactory.jm_getInstance()))
+        JR.call(this, :jm_addListener, [])
+    end)
+  end
+
+
+  def jm_process(this, p_motionEvent) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_addListener(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_motionGesturesHandler = BasicMotionGesturesHandler.jm_getInstance()
+        JR.call(l_motionGesturesHandler, :jm_addListenerInterface, [JR.get(this, :gameMotionGestureListener)])
+    end)
+  end
+end
+
 

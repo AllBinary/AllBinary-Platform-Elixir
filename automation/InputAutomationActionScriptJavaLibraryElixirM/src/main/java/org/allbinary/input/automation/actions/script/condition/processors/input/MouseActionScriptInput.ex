@@ -1,166 +1,229 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
-% import java.awt
-% import java.awt.event.InputEvent
-% import java.util.HashMap
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.bool.BooleanFactory
-% import org.allbinary.logic.string.StringMaker
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('MouseActionScriptInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements MouseActionScriptInputInterface
+defmodule MouseActionScriptInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicProfileActionScriptInput', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicProfileActionScriptInput
+  def jinterfaces(), do: [MouseActionScriptInputInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "Mouse"),
-    ok.
+  def jparam_type(:jm_setPoint), do: J.Point
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(:jm_process), do: J.Long
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, point}, undefined),
-    put({This, buttons}, 0),
-    put({This, mouseActionScriptInputJPanel}, undefined),
-    ok.
+def jstatic_NAME(), do: "Mouse"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :point, nil)
+    JR.put(this, :buttons, 0)
+    JR.put(this, :mouseActionScriptInputJPanel, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-'$init'(This, Node) ->
-        'BasicProfileActionScriptInput':'$init'(This, get({'MouseActionScriptInput', 'NAME'}), Node),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, point}, 'Point':new()),
-        ActionNode = 'DomSearchHelper':getNode(get({'MouseActionScriptInputData', 'NAME'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (ActionNode =/= undefined) of
-            true ->
-            NodeList = (get({ActionNode, '$class'})):getChildNodes(ActionNode),
-            lists:foreach(fun(Index) ->
-                ChildNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((fun(Target_N66548) -> (get({Target_N66548, '$class'})):compareTo(Target_N66548, get({'MouseActionScriptInputData', 'BUTTONS'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                    true ->
-                    Buttons = 'DomNodeHelper':getTextNodeValue(ChildNode),
-                    (get({This, '$class'})):setButtonClicks(This, (fun(Target_N67235) -> (get({Target_N67235, '$class'})):intValue(Target_N67235) end)(allbinary_java:to_string(Buttons)));
-                    false ->
-                    case ((fun(Target_N66603) -> (get({Target_N66603, '$class'})):compareTo(Target_N66603, get({'MouseActionScriptInputData', 'MOVE'})) end)((get({ChildNode, '$class'})):getNodeName(ChildNode)) =:= 0) of
-                    true ->
-                    MouseXNode = 'DomSearchHelper':getNode(get({'MouseActionScriptInputData', 'MOVE_X'}), (get({ChildNode, '$class'})):getChildNodes(ChildNode)),
-                    MouseXString = 'DomNodeHelper':getTextNodeValue(MouseXNode),
-                    MouseXInteger = allbinary_java:to_string(MouseXString),
-                    MouseYNode = 'DomSearchHelper':getNode(get({'MouseActionScriptInputData', 'MOVE_Y'}), (get({ChildNode, '$class'})):getChildNodes(ChildNode)),
-                    MouseYString = 'DomNodeHelper':getTextNodeValue(MouseYNode),
-                    MouseYInteger = allbinary_java:to_string(MouseYString),
-                    NewPoint = 'Point':new((get({MouseXInteger, '$class'})):intValue(MouseXInteger), (get({MouseYInteger, '$class'})):intValue(MouseYInteger)),
-                    (get({This, '$class'})):setPoint(This, NewPoint);
-                    false ->
-                    erlang:error({'Exception', "Action Script Input Unknown Node"})
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptInput.jinit(this, MouseActionScriptInput.jstatic_NAME(), p_node)
+        MouseActionScriptInput.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.rput(this, :point, J.Point.jnew())
+        l_actionNode = DomSearchHelper.jm_getNode(MouseActionScriptInputData.jstatic_NAME(), JR.call(p_node, :jm_getChildNodes, []))
+        if (l_actionNode != nil) do
+            l_nodeList = JR.call(l_actionNode, :jm_getChildNodes, [])
+            (jloop_n72549 = fn jloop_n72549, l_index ->
+              if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+                l_childNode = JR.call(l_nodeList, :jm_item, [l_index])
+                if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [MouseActionScriptInputData.jstatic_BUTTONS()]) == 0) do
+                    l_buttons = DomNodeHelper.jm_getTextNodeValue(l_childNode)
+                    JR.call(this, :jm_setButtonClicks, [JR.call(l_buttons, :jm_intValue, [])])
+                else
+                    if (JR.call(JR.call(l_childNode, :jm_getNodeName, []), :jm_compareTo, [MouseActionScriptInputData.jstatic_MOVE()]) == 0) do
+                    l_mouseXNode = DomSearchHelper.jm_getNode(MouseActionScriptInputData.jstatic_MOVE_X(), JR.call(l_childNode, :jm_getChildNodes, []))
+                    l_mouseXString = DomNodeHelper.jm_getTextNodeValue(l_mouseXNode)
+                    l_mouseXInteger = l_mouseXString
+                    l_mouseYNode = DomSearchHelper.jm_getNode(MouseActionScriptInputData.jstatic_MOVE_Y(), JR.call(l_childNode, :jm_getChildNodes, []))
+                    l_mouseYString = DomNodeHelper.jm_getTextNodeValue(l_mouseYNode)
+                    l_mouseYInteger = l_mouseYString
+                    l_newPoint = J.Point.jnew(JR.call(l_mouseXInteger, :jm_intValue, []), JR.call(l_mouseYInteger, :jm_intValue, []))
+                    JR.call(this, :jm_setPoint, [l_newPoint])
+                else
+                    throw({:jexception, JR.exception("Exception", "Action Script Input Unknown Node")})
                 end
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
-            false ->
-            erlang:error({'Exception', "Action Script Input Node Null"})
-        end,
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        put({This, mouseActionScriptInputJPanel}, 'MouseActionScriptInputJPanel':new(This)).
+                jloop_n72549.(jloop_n72549, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n72549.(jloop_n72549, 0))
+        else
+            throw({:jexception, JR.exception("Exception", "Action Script Input Node Null")})
+        end
+        JR.call(this, :jm_setAllowsChildren, [false])
+        JR.rput(this, :mouseActionScriptInputJPanel, MouseActionScriptInputJPanel.jnew(this))
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-        'BasicProfileActionScriptInput':'$init'(This, get({'MouseActionScriptInput', 'NAME'})),
-        init_fields(This),
-        put({This, point}, 'Point':new()),
-        (get({This, '$class'})):setAllowsChildren(This, false),
-        put({This, mouseActionScriptInputJPanel}, 'MouseActionScriptInputJPanel':new(This)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setPoint(This, Point) ->
-        put({This, point}, Point).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicProfileActionScriptInput.jinit(this, MouseActionScriptInput.jstatic_NAME())
+        MouseActionScriptInput.jinitfields(this)
+        JR.rput(this, :point, J.Point.jnew())
+        JR.call(this, :jm_setAllowsChildren, [false])
+        JR.rput(this, :mouseActionScriptInputJPanel, MouseActionScriptInputJPanel.jnew(this))
+    end)
+  end
 
-getPoint(This) ->
-        get({This, point}).
 
-getButtonClicks(This) ->
-        get({This, buttons}).
+  def jm_setPoint(this, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :point, p_point)
+    end)
+  end
 
-setButtonClicks(This, Buttons) when is_integer(Buttons) ->
-        put({This, buttons}, Buttons).
 
-showDialog(This) ->
-        (fun(Target_N67838) -> (get({Target_N67838, '$class'})):setVisible(Target_N67838, true) end)((get({get({This, mouseActionScriptInputJPanel}), '$class'})):getMouseActionJDialog(get({This, mouseActionScriptInputJPanel}))).
+  def jm_getPoint(this) do
+    _ = this
+    JR.get(this, :point)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N67909) -> (get({Target_N67909, '$class'})):createHashMap(Target_N67909) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'MouseActionScriptInputData', 'BUTTONS'}), allbinary_java:to_string((get({This, '$class'})):getButtonClicks(This))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
-        HashMap.
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = 'BasicProfileActionScriptInput':toXmlNode(This, Document),
-        MouseNode = 'ModDomHelper':createNodeWithValueNodes(Document, get({'MouseActionScriptInputData', 'NAME'}), (get({This, '$class'})):toHashMap(This)),
-        (get({Node, '$class'})):appendChild(Node, MouseNode),
-        HashMap = (fun(Target_N68294) -> (get({Target_N68294, '$class'})):createHashMap(Target_N68294) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'MouseActionScriptInputData', 'MOVE_X'}), allbinary_java:to_string(get({(get({This, '$class'})):getPoint(This), x}))),
-        (get({HashMap, '$class'})):put(HashMap, get({'MouseActionScriptInputData', 'MOVE_Y'}), allbinary_java:to_string(get({(get({This, '$class'})):getPoint(This), y}))),
-        (get({MouseNode, '$class'})):appendChild(MouseNode, 'ModDomHelper':createNodeWithValueNodes(Document, get({'MouseActionScriptInputData', 'MOVE'}), HashMap)),
-        Node.
+  def jm_getButtonClicks(this) do
+    _ = this
+    JR.get(this, :buttons)
+  end
 
-% throws Exception
-process(This, Frame) ->
-        'MouseInputAutomationProcessor':process(This).
 
-log(This) ->
-        ButtonStringBuffer = 'StringMaker':new(),
-        (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, "1: "),
-        BooleanFactory = 'BooleanFactory':getInstance(),
-        case ((((get({This, '$class'})):getButtonClicks(This) band get({'InputEvent', 'BUTTON1_MASK'}))) =/= 0) of
-            true ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'TRUE_STRING'}));
-            false ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'FALSE_STRING'}))
-        end,
-        (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, " 2: "),
-        case ((((get({This, '$class'})):getButtonClicks(This) band get({'InputEvent', 'BUTTON2_MASK'}))) =/= 0) of
-            true ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'TRUE_STRING'}));
-            false ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'FALSE_STRING'}))
-        end,
-        (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, " 3: "),
-        case ((((get({This, '$class'})):getButtonClicks(This) band get({'InputEvent', 'BUTTON3_MASK'}))) =/= 0) of
-            true ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'TRUE_STRING'}));
-            false ->
-            (get({ButtonStringBuffer, '$class'})):append(ButtonStringBuffer, get({BooleanFactory, 'FALSE_STRING'}))
-        end,
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["Input Type: ", (fun(Target_N69357) -> (get({Target_N69357, '$class'})):getName(Target_N69357) end)((get({This, '$class'})):getInputRobotInterface(This))]), " Point: "]), (get({This, '$class'})):getPoint(This)]), " Buttons Clicked: "]), (get({ButtonStringBuffer, '$class'})):toString(ButtonStringBuffer)]), This, "log").
+  def jm_setButtonClicks(this, p_buttons) when is_integer(p_buttons) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :buttons, p_buttons)
+    end)
+  end
+
+  def jm_setButtonClicks(this, a1), do: JR.scall(BasicProfileActionScriptInput, :jm_setButtonClicks, [this, a1])
+
+
+  def jm_showDialog(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.call(JR.get(this, :mouseActionScriptInputJPanel), :jm_getMouseActionJDialog, []), :jm_setVisible, [true])
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [MouseActionScriptInputData.jstatic_BUTTONS(), JR.str(JR.call(this, :jm_getButtonClicks, []))])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toHashMap()"])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.scall(BasicProfileActionScriptInput, :jm_toXmlNode, [this, p_document])
+        l_mouseNode = ModDomHelper.jm_createNodeWithValueNodes(p_document, MouseActionScriptInputData.jstatic_NAME(), JR.call(this, :jm_toHashMap, []))
+        JR.call(l_node, :jm_appendChild, [l_mouseNode])
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [MouseActionScriptInputData.jstatic_MOVE_X(), JR.str(JR.get(JR.call(this, :jm_getPoint, []), :x))])
+        JR.call(l_hashMap, :jm_put, [MouseActionScriptInputData.jstatic_MOVE_Y(), JR.str(JR.get(JR.call(this, :jm_getPoint, []), :y))])
+        JR.call(l_mouseNode, :jm_appendChild, [ModDomHelper.jm_createNodeWithValueNodes(p_document, MouseActionScriptInputData.jstatic_MOVE(), l_hashMap)])
+        throw({:jreturn, l_node})
+    end)
+  end
+
+
+  def jm_process(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        MouseInputAutomationProcessor.jm_process(this)
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_buttonStringBuffer = StringMaker.jnew()
+        JR.call(l_buttonStringBuffer, :jm_append, ["1: "])
+        l_booleanFactory = BooleanFactory.jm_getInstance()
+        if ((JR.bit_and(JR.call(this, :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON1_MASK())) != 0) do
+            JR.call(l_buttonStringBuffer, :jm_append, [JR.get(l_booleanFactory, :TRUE_STRING)])
+        else
+            JR.call(l_buttonStringBuffer, :jm_append, [JR.get(l_booleanFactory, :FALSE_STRING)])
+        end
+        JR.call(l_buttonStringBuffer, :jm_append, [" 2: "])
+        if ((JR.bit_and(JR.call(this, :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON2_MASK())) != 0) do
+            JR.call(l_buttonStringBuffer, :jm_append, [JR.get(l_booleanFactory, :TRUE_STRING)])
+        else
+            JR.call(l_buttonStringBuffer, :jm_append, [JR.get(l_booleanFactory, :FALSE_STRING)])
+        end
+        JR.call(l_buttonStringBuffer, :jm_append, [" 3: "])
+        if ((JR.bit_and(JR.call(this, :jm_getButtonClicks, []), InputEvent.jstatic_BUTTON3_MASK())) != 0) do
+            JR.call(l_buttonStringBuffer, :jm_append, [JR.get(l_booleanFactory, :TRUE_STRING)])
+        else
+            JR.call(l_buttonStringBuffer, :jm_append, [JR.get(l_booleanFactory, :FALSE_STRING)])
+        end
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Input Type: " <> JR.str(JR.call(JR.call(this, :jm_getInputRobotInterface, []), :jm_getName, [])) <> " Point: " <> JR.str(JR.call(this, :jm_getPoint, [])) <> " Buttons Clicked: " <> JR.str(JR.call(l_buttonStringBuffer, :jm_toString, [])), this, "log"])
+    end)
+  end
+end
+
 

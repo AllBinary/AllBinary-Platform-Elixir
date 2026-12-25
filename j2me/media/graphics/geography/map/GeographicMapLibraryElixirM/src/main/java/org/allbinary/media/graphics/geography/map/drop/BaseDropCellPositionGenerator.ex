@@ -16,6 +16,7 @@
 defmodule BaseDropCellPositionGenerator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [DropCellPositionGeneratorInterface]
   def jstatic_method?(_, _), do: false
@@ -50,44 +51,30 @@ defmodule BaseDropCellPositionGenerator do
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.class_name(this)})
-    end)
+    _ = this
+    JR.class_name(this)
   end
 
 
   def jm_update(this, p_allBinaryGameLayerManager, p_geographicMapInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryGameLayerManager, p_allBinaryGameLayerManager)
-      JR.lset(f, :geographicMapInterface, p_geographicMapInterface)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isDropAllowedAt(this, p_geographicMapCellPosition) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
-        throw({:jreturn, true})
-    end)
+    _ = this
+    true
   end
 
 
   def jm_processTick(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         nil
     end)
   end

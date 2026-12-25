@@ -16,6 +16,7 @@
 defmodule BasicProjectileWeaponPart do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicWeaponPart
   def jstatic_method?(:jm_createBasicProjectileWeaponPart, 2), do: true
   def jstatic_method?(_, _), do: false
@@ -55,7 +56,7 @@ defmodule BasicProjectileWeaponPart do
       _ = f
         BasicWeaponPart.jinit(this, p_animationInterface, p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship)
         BasicProjectileWeaponPart.jinitfields(this)
-        JR.put(this, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
+        JR.rput(this, :weaponLayerCircularStaticPool, p_weaponLayerCircularStaticPool)
     end)
   end
 

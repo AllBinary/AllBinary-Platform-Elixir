@@ -1,110 +1,156 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.password
-% import java.util.HashMap
-% import java.util.Random
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.UserData
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.crypt.SuperCrypt
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.password
 
--module('Password').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule Password do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, password}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_set), do: String
+  def jparam_type(:jm_toVector), do: String
+  def jparam_type(:jm_toHashMap), do: String
+  def jparam_type(_), do: nil
 
 
-new(Password) when (is_list(Password) orelse Password =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Password),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :password, nil)
+    nil
+  end
 
-'$init'(This, Password) when (is_list(Password) orelse Password =:= undefined) ->
-    init_fields(This),
-        put({This, password}, Password).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-set(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, password}, Value).
 
-get(This) ->
-        get({This, password}).
+  def jnew(p_password) when (is_binary(p_password) or is_nil(p_password)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_password)
+    this
+  end
 
-isValid(This) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        try
-            put({local, valid}, true),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATION'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Password: ", get({This, password})]), This, get({CommonStrings, 'IS_VALID'}));
-                false -> ok
-            end,
-            case (not (fun(Target_N66545) -> (get({Target_N66545, '$class'})):isValidRequired(Target_N66545, get({This, password}), 6, get({'UserData', 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-                true ->
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATION'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Password is invalid", This, get({CommonStrings, 'IS_VALID'}));
-                    false -> ok
-                end,
-                put({local, valid}, false);
-                false -> ok
-            end,
-            get({local, valid})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VALIDATIONERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", "Password", get({CommonStrings, 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+  def jinit(this, p_password) when (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :password, p_password)
+    end)
+  end
 
-getValidationInfo(This) ->
-        try
-        case (not (fun(Target_N67203) -> (get({Target_N67203, '$class'})):isValidRequired(Target_N67203, get({This, password}), 6, get({'UserData', 'MAXLEN'})) end)('StringValidationUtil':getInstance())) of
-            true ->
-            throw({'$return', "Please enter a Password with more than 6 characters.<br />"});
-            false -> ok
-        end,
-        StringUtil = 'StringUtil':getInstance(),
-        get({StringUtil, 'EMPTY_STRING'})
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-toVector(This, Secret) when (is_list(Secret) orelse Secret =:= undefined) ->
-        put({This, password}, (fun(Target_N67396) -> (get({Target_N67396, '$class'})):getNonNull(Target_N67396, get({This, password})) end)('StringUtil':getInstance())),
-        Random = (fun(Target_N67447) -> (get({Target_N67447, '$class'})):nextInt(Target_N67447, get({'SuperCrypt', 'KEYMAX'})) end)('Random':new()),
-        Vector = 'BasicArrayListD':new(),
-        (get({Vector, '$class'})):add(Vector, (get({Random, '$class'})):toString(Random)),
-        (get({Vector, '$class'})):add(Vector, Secret),
-        (get({Vector, '$class'})):add(Vector, (fun(Target_N67642) -> (get({Target_N67642, '$class'})):encrypt(Target_N67642, get({This, password})) end)('SuperCrypt':new(Random))),
-        Vector.
+  def jm_set(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :password, p_value)
+    end)
+  end
 
-toHashMap(This, Secret) when (is_list(Secret) orelse Secret =:= undefined) ->
-        put({This, password}, (fun(Target_N67770) -> (get({Target_N67770, '$class'})):getNonNull(Target_N67770, get({This, password})) end)('StringUtil':getInstance())),
-        Values = (fun(Target_N67821) -> (get({Target_N67821, '$class'})):createHashMap(Target_N67821) end)('StdUtil':getInstance()),
-        Random = (fun(Target_N67872) -> (get({Target_N67872, '$class'})):nextInt(Target_N67872, get({'SuperCrypt', 'KEYMAX'})) end)('Random':new()),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'ENCRYPTION'}), (get({Random, '$class'})):toString(Random)),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'SECRET'}), Secret),
-        (get({Values, '$class'})):put(Values, get({'UserData', 'PASSWORD'}), (fun(Target_N68084) -> (get({Target_N68084, '$class'})):encrypt(Target_N68084, get({This, password})) end)('SuperCrypt':new(Random))),
-        Values.
+
+  def jm_get(this) do
+    _ = this
+    JR.get(this, :password)
+  end
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_commonStrings = CommonStrings.jm_getInstance()
+        try do
+            JR.lset(f, :valid, true)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VALIDATION)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Password: " <> JR.str(JR.get(this, :password)), this, JR.get(l_commonStrings, :IS_VALID)])
+            end
+            if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [JR.get(this, :password), 6, UserData.jstatic_MAXLEN()]) do
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VALIDATION)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Password is invalid", this, JR.get(l_commonStrings, :IS_VALID)])
+                end
+                JR.lset(f, :valid, false)
+            end
+            throw({:jreturn, JR.lget(f, :valid)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VALIDATIONERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", "Password", JR.get(l_commonStrings, :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getValidationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isValidRequired, [JR.get(this, :password), 6, UserData.jstatic_MAXLEN()]) do
+            throw({:jreturn, "Please enter a Password with more than 6 characters.<br />"})
+        end
+        l_stringUtil = StringUtil.jm_getInstance()
+        throw({:jreturn, JR.get(l_stringUtil, :EMPTY_STRING)})
+    end)
+  end
+
+
+  def jm_toVector(this, p_secret) when (is_binary(p_secret) or is_nil(p_secret)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :password, JR.call(StringUtil.jm_getInstance(), :jm_getNonNull, [JR.get(this, :password)]))
+        l_random = JR.call(J.Random.jnew(), :jm_nextInt, [SuperCrypt.jstatic_KEYMAX()])
+        l_vector = BasicArrayListD.jnew()
+        JR.call(l_vector, :jm_add, [JR.call(l_random, :jm_toString, [])])
+        JR.call(l_vector, :jm_add, [p_secret])
+        JR.call(l_vector, :jm_add, [JR.call(SuperCrypt.jnew(l_random), :jm_encrypt, [JR.get(this, :password)])])
+        throw({:jreturn, l_vector})
+    end)
+  end
+
+
+  def jm_toHashMap(this, p_secret) when (is_binary(p_secret) or is_nil(p_secret)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :password, JR.call(StringUtil.jm_getInstance(), :jm_getNonNull, [JR.get(this, :password)]))
+        l_values = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_random = JR.call(J.Random.jnew(), :jm_nextInt, [SuperCrypt.jstatic_KEYMAX()])
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :ENCRYPTION), JR.call(l_random, :jm_toString, [])])
+        JR.call(l_values, :jm_put, [UserData.jstatic_SECRET(), p_secret])
+        JR.call(l_values, :jm_put, [UserData.jstatic_PASSWORD(), JR.call(SuperCrypt.jnew(l_random), :jm_encrypt, [JR.get(this, :password)])])
+        throw({:jreturn, l_values})
+    end)
+  end
+end
+
 

@@ -1,60 +1,95 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.color
-% import java.awt
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.color
 
--module('ColorUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ColorUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'ColorUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_isGreyishOrWhiteLike), do: J.Color
+  def jparam_type(:jm_isDark), do: J.Color
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ColorUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'ColorUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    ColorUtil.jstatic_instance()
+  end
 
-isGreyishOrWhiteLike(This, Color) ->
-        try
-        case (((erlang:abs(((get({Color, '$class'})):getRed(Color) - (get({Color, '$class'})):getGreen(Color))) > 20) orelse (erlang:abs(((get({Color, '$class'})):getRed(Color) - (get({Color, '$class'})):getBlue(Color))) > 20)) orelse (erlang:abs(((get({Color, '$class'})):getGreen(Color) - (get({Color, '$class'})):getBlue(Color))) > 20)) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        true
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-isDark(This, Color) ->
-        try
-        case ((((get({Color, '$class'})):getRed(Color) < 16#77) andalso ((get({Color, '$class'})):getRed(Color) < 16#77)) andalso ((get({Color, '$class'})):getRed(Color) < 16#77)) of
-            true ->
-            throw({'$return', true});
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jm_isGreyishOrWhiteLike(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (((JR.jabs(JR.int32(JR.call(p_color, :jm_getRed, []) - JR.call(p_color, :jm_getGreen, []))) > 20) || (JR.jabs(JR.int32(JR.call(p_color, :jm_getRed, []) - JR.call(p_color, :jm_getBlue, []))) > 20)) || (JR.jabs(JR.int32(JR.call(p_color, :jm_getGreen, []) - JR.call(p_color, :jm_getBlue, []))) > 20)) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, true})
+    end)
+  end
+
+
+  def jm_isDark(this, p_color) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (((JR.call(p_color, :jm_getRed, []) < JR.int32(0x77)) && (JR.call(p_color, :jm_getRed, []) < JR.int32(0x77))) && (JR.call(p_color, :jm_getRed, []) < JR.int32(0x77))) do
+            throw({:jreturn, true})
+        end
+        throw({:jreturn, false})
+    end)
+  end
+end
+
 

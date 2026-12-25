@@ -16,6 +16,7 @@
 defmodule AutoCompoundRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jinterfaces(), do: [CompoundAnimationInterface]
   def jstatic_method?(_, _), do: false
@@ -54,8 +55,8 @@ defmodule AutoCompoundRotationAnimation do
       _ = f
         RotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.get(AngleFactory.jm_getInstance(), :QUARTER_TOTAL_ANGLE)), CircularIndexUtil.jm_createInstance(4), p_animationBehavior)
         AutoCompoundRotationAnimation.jinitfields(this)
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :animationInterfaceArray))))
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :animationInterfaceArray))))
     end)
   end
 
@@ -259,7 +260,7 @@ defmodule AutoCompoundRotationAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 
@@ -270,7 +271,7 @@ defmodule AutoCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_set, [p_gl])
         end)
     end)

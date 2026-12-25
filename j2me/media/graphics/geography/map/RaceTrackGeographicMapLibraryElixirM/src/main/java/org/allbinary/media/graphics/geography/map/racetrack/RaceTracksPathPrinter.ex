@@ -16,6 +16,7 @@
 defmodule RaceTracksPathPrinter do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -51,15 +52,16 @@ defmodule RaceTracksPathPrinter do
   def jm_printPath(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            JR.lset(f, :anyType, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["pathList.add(cellPositionFactory.getInstance"]), :jm_append, [JR.call(JR.lget(f, :anyType), :jm_toString, [])]), :jm_append, [");"]), :jm_toString, []), this, "printPath")
-        end)
+      _ = nil
+        l_size = JR.call(p_list, :jm_size, [])
+        (jloop_n67066 = fn jloop_n67066, l_index ->
+          if (l_index < l_size) do
+            l_anyType = JR.call(p_list, :jm_get, [l_index])
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["pathList.add(cellPositionFactory.getInstance"]), :jm_append, [JR.call(l_anyType, :jm_toString, [])]), :jm_append, [");"]), :jm_toString, []), this, "printPath")
+            jloop_n67066.(jloop_n67066, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67066.(jloop_n67066, 0))
     end)
   end
 
@@ -67,15 +69,16 @@ defmodule RaceTracksPathPrinter do
   def jm_printPaths(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
-            IO.puts(JR.str(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [" Path "]), :jm_appendint, [JR.lget(f, :index)]), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)]), :jm_toString, [])))
-            JR.call(this, :jm_printPath, [JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)])])
-        end)
+      _ = nil
+        l_size = JR.call(p_list, :jm_size, [])
+        (jloop_n67396 = fn jloop_n67396, l_index ->
+          if (l_index < l_size) do
+            IO.puts(JR.str(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [" Path "]), :jm_appendint, [l_index]), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)]), :jm_toString, [])))
+            __MODULE__.jm_printPath(this, JR.call(p_list, :jm_get, [l_index]))
+            jloop_n67396.(jloop_n67396, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67396.(jloop_n67396, 0))
     end)
   end
 end

@@ -1,80 +1,141 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.modules.admin.configuration
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import org.allbinary.business.context.configuration.ContextConfiguration
-% import org.allbinary.business.context.configuration.ContextConfigurationData
-% import org.allbinary.business.context.configuration.ContextConfigurationDomDocumentMapping
-% import org.allbinary.business.context.configuration.ContextConfigurationInterface
-% import org.allbinary.business.context.configuration.ContextConfigurationInterfaceFactory
-% import org.allbinary.business.context.configuration.ContextConfigurationPathUtil
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.crypt.file.CryptFileWriter
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.admin.configuration
 
--module('AdminConfiguration').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AdminConfigurationInterface
+defmodule AdminConfiguration do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, contextConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AdminConfigurationInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_setContextConfigurationInterface), do: ContextConfigurationInterface
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :contextConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        put({This, contextConfigurationInterface}, (fun(Target_N66227) -> (get({Target_N66227, '$class'})):getInstance(Target_N66227, get({'AdminConfigurationData', 'CONTEXTNAME'})) end)('ContextConfigurationInterfaceFactory':getInstance())).
-
-new(Request) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Request),
-    This.
-
-'$init'(This, Request) ->
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):getFormData(This, (fun(Target_N66387) -> (get({Target_N66387, '$class'})):toHashMap(Target_N66387) end)('RequestParams':new(Request)))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
 
-% throws Exception
-getFormData(This, StoreHashMap) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "getFormData"),
-        (get({This, '$class'})):setContextConfigurationInterface(This, 'ContextConfiguration':new(StoreHashMap)).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-write(This) ->
-        ContextConfigurationDomDocumentMapping = 'ContextConfigurationDomDocumentMapping':new((get({This, '$class'})):getContextConfigurationInterface(This)),
-        CryptFileWriter = 'CryptFileWriter':new(get({'ContextConfigurationData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'ContextConfigurationData':getInstance(), 'ENCRYPTED_EXTENSION'})),
-        (get({CryptFileWriter, '$class'})):write(CryptFileWriter, 'ContextConfigurationPathUtil':getAbPath(get({'AdminConfigurationData', 'CONTEXTNAME'})), (get({ContextConfigurationDomDocumentMapping, '$class'})):toXmlDoc(ContextConfigurationDomDocumentMapping)).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.rput(this, :contextConfigurationInterface, JR.call(ContextConfigurationInterfaceFactory.jm_getInstance(), :jm_getInstance, [AdminConfigurationData.jstatic_CONTEXTNAME()]))
+    end)
+  end
 
-getContextConfigurationInterface(This) ->
-        get({This, contextConfigurationInterface}).
 
-setContextConfigurationInterface(This, ContextConfigurationInterface) ->
-        put({This, contextConfigurationInterface}, ContextConfigurationInterface).
+  def jnew(p_request) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_request)
+    this
+  end
+
+  def jinit(this, p_request) do
+    cond do
+      JR.instance_of(p_request, HttpServletRequest) -> jctor_N69583(this, p_request)
+      true -> jctor_N69752(this, p_request)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N69583, [HttpServletRequest]}, {:jctor_N69752, [J.HashMap]}]
+
+
+  def jctor_N69583(this, p_request) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_getFormData(this, JR.call(RequestParams.jnew(p_request), :jm_toHashMap, []))
+    end)
+  end
+
+  def jctor_N69752(this, p_storeHashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_getFormData(this, p_storeHashMap)
+    end)
+  end
+
+
+
+  def jm_getFormData(this, p_storeHashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "getFormData"])
+        JR.call(this, :jm_setContextConfigurationInterface, [ContextConfiguration.jnew(p_storeHashMap)])
+    end)
+  end
+
+
+  def jm_write(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_contextConfigurationDomDocumentMapping = ContextConfigurationDomDocumentMapping.jnew(JR.call(this, :jm_getContextConfigurationInterface, []))
+        l_cryptFileWriter = CryptFileWriter.jnew(JR.get(ContextConfigurationData.jm_getInstance(), :UNCRYPTED_EXTENSION), JR.get(ContextConfigurationData.jm_getInstance(), :ENCRYPTED_EXTENSION))
+        JR.call(l_cryptFileWriter, :jm_write, [ContextConfigurationPathUtil.jm_getAbPath(AdminConfigurationData.jstatic_CONTEXTNAME()), JR.call(l_contextConfigurationDomDocumentMapping, :jm_toXmlDoc, [])])
+    end)
+  end
+
+
+  def jm_getContextConfigurationInterface(this) do
+    _ = this
+    JR.get(this, :contextConfigurationInterface)
+  end
+
+
+  def jm_setContextConfigurationInterface(this, p_contextConfigurationInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :contextConfigurationInterface, p_contextConfigurationInterface)
+    end)
+  end
+end
+
 

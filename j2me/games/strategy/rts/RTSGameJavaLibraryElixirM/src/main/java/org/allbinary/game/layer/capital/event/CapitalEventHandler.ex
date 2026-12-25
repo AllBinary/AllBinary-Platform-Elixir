@@ -15,6 +15,7 @@
 defmodule CapitalEventHandler do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicEventHandler
   def jstatic_method?(_, _), do: false
 
@@ -54,12 +55,9 @@ defmodule CapitalEventHandler do
   def jm_process(this, p_eventObject, p_eventListenerInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
-      JR.lset(f, :eventListenerInterface, p_eventListenerInterface)
-        JR.lset(f, :capitalEventListenerInterface, (JR.lget(f, :eventListenerInterface)))
-        JR.call(JR.lget(f, :capitalEventListenerInterface), :jm_onCapitalChangeEvent, [JR.lget(f, :eventObject)])
+      _ = nil
+        l_capitalEventListenerInterface = (p_eventListenerInterface)
+        JR.call(l_capitalEventListenerInterface, :jm_onCapitalChangeEvent, [p_eventObject])
     end)
   end
 end

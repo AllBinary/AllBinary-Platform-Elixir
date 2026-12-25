@@ -16,6 +16,7 @@
 defmodule CommandForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Form
   def jinterfaces(), do: [MyCommandInterface, GameMenuListener]
   def jstatic_method?(:jm_getNullCommandForm, 0), do: true
@@ -25,8 +26,18 @@ defmodule CommandForm do
   def jparam_type(:jm_addCommand), do: Command
   def jparam_type(_), do: nil
 
-def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FORM, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FORM, fn -> nil end)
   def jstatic_set_NULL_COMMAND_FORM(value), do: JR.static_put(__MODULE__, :NULL_COMMAND_FORM, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_COMMAND_FORM, fn -> jstatic_set_NULL_COMMAND_FORM(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,9 +52,9 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :repaintProcessor, JR.call(ScreenRepaintProcessorFactory.jm_getInstance(), :jm_create, [this]))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :repaintProcessor, JR.call(ScreenRepaintProcessorFactory.jm_getInstance(), :jm_create, [this]))
         
     nil
   end
@@ -51,6 +62,7 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
 
   def jm_getNullCommandForm() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (CommandForm.jstatic_NULL_COMMAND_FORM() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             CommandForm.jstatic_set_NULL_COMMAND_FORM(CommandForm.jnew(NullCommandListener.jstatic_NULL_COMMAND_LISTENER(), JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING), JR.get(BasicColorFactory.jm_getInstance(), :BLACK), JR.get(BasicColorFactory.jm_getInstance(), :WHITE)))
@@ -72,13 +84,18 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
       _ = f
         Form.jinit(this, p_formTitle)
         CommandForm.jinitfields(this)
-        JR.put(this, :commandStack, JR.call(StdUtil.jm_getInstance(), :jm_createStack, []))
+        JR.rput(this, :commandStack, JR.call(StdUtil.jm_getInstance(), :jm_createStack, []))
         try do
             JR.call(JR.get(this, :repaintProcessor), :jm_process, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -141,13 +158,13 @@ def jstatic_NULL_COMMAND_FORM(), do: JR.static_get(__MODULE__, :NULL_COMMAND_FOR
       _ = this
       _ = nil
         l_size = JR.call(JR.get(this, :commandStack), :jm_size, [])
-        (jloop_n67373 = fn jloop_n67373, l_index ->
+        (jloop_n78784 = fn jloop_n78784, l_index ->
           if (l_index < l_size) do
             JR.scall(Form, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
-            jloop_n67373.(jloop_n67373, JR.int32(l_index + 1))
+            jloop_n78784.(jloop_n78784, JR.int32(l_index + 1))
           end
         end
-        jloop_n67373.(jloop_n67373, 0))
+        jloop_n78784.(jloop_n78784, 0))
     end)
   end
 end

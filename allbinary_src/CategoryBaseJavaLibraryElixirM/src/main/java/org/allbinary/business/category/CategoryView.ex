@@ -1,79 +1,105 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.category.properties.CategoryPropertiesInterface
-% import org.allbinary.business.category.properties.CategoryPropertiesView
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.anyType.InterfaceUtil
-% import org.allbinary.string.CommonSeps
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category
 
--module('CategoryView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule CategoryView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, categoryInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(CategoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :categoryInterface, nil)
+    nil
+  end
 
-'$init'(This, CategoryInterface) ->
-    init_fields(This),
-        put({This, categoryInterface}, CategoryInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-getCategoryInterface(This) ->
-        get({This, categoryInterface}).
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'CategoryData':getInstance(), 'NAME'})),
-        ChildCategoryVector = (get({get({This, categoryInterface}), '$class'})):getChildNodes(get({This, categoryInterface})),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'CATEGORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Number Of Children: ", (get({ChildCategoryVector, '$class'})):size(ChildCategoryVector)]), This, "toXmlNode");
-            false -> ok
-        end,
-        Size = (get({ChildCategoryVector, '$class'})):size(ChildCategoryVector),
-        lists:foreach(fun(I) ->
-            AnyType = (get({ChildCategoryVector, '$class'})):get(ChildCategoryVector, I),
-            put({local, categoryPropertiesInterface}, undefined),
-            case 'InterfaceUtil':isImplemented("CategoryPropertiesInterface", AnyType) of
-                true ->
-                put({local, categoryPropertiesInterface}, AnyType);
-                false ->
-                case 'InterfaceUtil':isImplemented("CategoryInterface", AnyType) of
-                true ->
-                CategoryInterface = AnyType,
-                put({local, categoryPropertiesInterface}, (get({CategoryInterface, '$class'})):getProperties(CategoryInterface));
-                false ->
-                IsImpl = 'InterfaceUtil':viewAll(get({AnyType, '$class'}), get({'CommonSeps':getInstance(), 'NEW_LINE'})),
-                erlang:error({'Exception', lists:concat([lists:concat(["CategoryView found unknown object.\n", "Show Testing:"]), IsImpl])})
+  def jnew(p_categoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryInterface)
+    this
+  end
+
+  def jinit(this, p_categoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :categoryInterface, p_categoryInterface)
+    end)
+  end
+
+
+  def jm_getCategoryInterface(this) do
+    _ = this
+    JR.get(this, :categoryInterface)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_node = JR.call(p_document, :jm_createElement, [JR.get(CategoryData.jm_getInstance(), :NAME)])
+        l_childCategoryVector = JR.call(JR.get(this, :categoryInterface), :jm_getChildNodes, [])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :CATEGORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Number Of Children: " <> JR.str(JR.call(l_childCategoryVector, :jm_size, [])), this, "toXmlNode"])
+        end
+        l_size = JR.call(l_childCategoryVector, :jm_size, [])
+        (jloop_n71171 = fn jloop_n71171, l_i ->
+          if (l_i < l_size) do
+            l_anyType = JR.call(l_childCategoryVector, :jm_get, [l_i])
+            JR.lset(f, :categoryPropertiesInterface, nil)
+            if InterfaceUtil.jm_isImplemented("CategoryPropertiesInterface", l_anyType) do
+                JR.lset(f, :categoryPropertiesInterface, l_anyType)
+            else
+                if InterfaceUtil.jm_isImplemented("CategoryInterface", l_anyType) do
+                l_categoryInterface = l_anyType
+                JR.lset(f, :categoryPropertiesInterface, JR.call(l_categoryInterface, :jm_getProperties, []))
+            else
+                l_isImpl = InterfaceUtil.jm_viewAll(JR.class_name(l_anyType), JR.get(CommonSeps.jm_getInstance(), :NEW_LINE))
+                throw({:jexception, JR.exception("Exception", "CategoryView found unknown object.\n" <> "Show Testing:" <> JR.str(l_isImpl))})
             end
-            end,
-            ChildCategoryNode = (fun(Target_N66934) -> (get({Target_N66934, '$class'})):toXmlNode(Target_N66934, Document) end)('CategoryPropertiesView':new(get({local, categoryPropertiesInterface}))),
-            (get({Node, '$class'})):appendChild(Node, ChildCategoryNode)
-        end, lists:seq(0, Size - 1)),
-        Node.
+            end
+            l_childCategoryNode = JR.call(CategoryPropertiesView.jnew(JR.lget(f, :categoryPropertiesInterface)), :jm_toXmlNode, [p_document])
+            JR.call(l_node, :jm_appendChild, [l_childCategoryNode])
+            jloop_n71171.(jloop_n71171, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n71171.(jloop_n71171, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

@@ -1,66 +1,106 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media
-% import java.awt.Dimension
-% import java.awt.DisplayMode
-% import java.awt.GraphicsDevice
-% import java.awt.GraphicsEnvironment
-% import java.awt.Toolkit
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.Rectangle
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media
 
--module('DisplaysUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule DisplaysUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'DisplaysUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(DisplaysUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'DisplaysUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    DisplaysUtil.jstatic_instance()
+  end
 
-getPrimaryScreenSize(This) ->
-        Dimension = (fun(Target_N65866) -> (get({Target_N65866, '$class'})):getScreenSize(Target_N65866) end)('Toolkit':getDefaultToolkit()),
-        'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), get({Dimension, width}), get({Dimension, height})).
 
-getScreenSizesAsRectangleArray(This) ->
-        GraphicsEnvironment = 'GraphicsEnvironment':getLocalGraphicsEnvironment(),
-        GraphicsDeviceArray = (get({GraphicsEnvironment, '$class'})):getScreenDevices(GraphicsEnvironment),
-        put({local, graphicsDevice}, undefined),
-        put({local, displayMode}, undefined),
-        put({local, rectangle}, undefined),
-        Size = array:size(GraphicsDeviceArray),
-        RectangleArray = array:new(Size, {default, undefined}),
-        lists:foreach(fun(Index) ->
-            put({local, graphicsDevice}, array:get(Index, GraphicsDeviceArray)),
-            put({local, displayMode}, (get({get({local, graphicsDevice}), '$class'})):getDisplayMode(get({local, graphicsDevice}))),
-            put({local, rectangle}, 'Rectangle':new(get({'PointFactory':getInstance(), 'ZERO_ZERO'}), (get({get({local, displayMode}), '$class'})):getWidth(get({local, displayMode})), (get({get({local, displayMode}), '$class'})):getHeight(get({local, displayMode})))),
-            array:set(Index, get({local, rectangle}), RectangleArray)
-        end, lists:seq(0, Size - 1)),
-        RectangleArray.
+  def jm_getPrimaryScreenSize(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_dimension = JR.call(J.Toolkit.jm_getDefaultToolkit(), :jm_getScreenSize, [])
+        throw({:jreturn, GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.get(l_dimension, :width), JR.get(l_dimension, :height))})
+    end)
+  end
+
+
+  def jm_getScreenSizesAsRectangleArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_graphicsEnvironment = GraphicsEnvironment.jm_getLocalGraphicsEnvironment()
+        l_graphicsDeviceArray = JR.call(l_graphicsEnvironment, :jm_getScreenDevices, [])
+        JR.lset(f, :graphicsDevice, nil)
+        JR.lset(f, :displayMode, nil)
+        JR.lset(f, :rectangle, nil)
+        l_size = JR.alength(l_graphicsDeviceArray)
+        l_rectangleArray = JR.anew(l_size, nil)
+        (jloop_n67224 = fn jloop_n67224, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :graphicsDevice, JR.aget(l_graphicsDeviceArray, l_index))
+            JR.lset(f, :displayMode, JR.call(JR.lget(f, :graphicsDevice), :jm_getDisplayMode, []))
+            JR.lset(f, :rectangle, GameRectangle.jnew(JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO), JR.call(JR.lget(f, :displayMode), :jm_getWidth, []), JR.call(JR.lget(f, :displayMode), :jm_getHeight, [])))
+            JR.aset(l_rectangleArray, l_index, JR.lget(f, :rectangle))
+            jloop_n67224.(jloop_n67224, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67224.(jloop_n67224, 0))
+        throw({:jreturn, l_rectangleArray})
+    end)
+  end
+end
+
 

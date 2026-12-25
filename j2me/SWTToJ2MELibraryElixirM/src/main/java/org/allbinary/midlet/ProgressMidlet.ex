@@ -17,6 +17,7 @@
 defmodule ProgressMidlet do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryMidlet
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule ProgressMidlet do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
     nil
   end
@@ -50,11 +51,10 @@ defmodule ProgressMidlet do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :clientInformationFactory, p_clientInformationFactory)
       AllBinaryMidlet.jinit(this)
       jinitfields(this)
         JR.call(this, :jm_preInit, [])
-        JR.put(this, :abeClientInformation, JR.call(JR.lget(f, :clientInformationFactory), :jm_getInstance, []))
+        JR.rput(this, :abeClientInformation, JR.call(p_clientInformationFactory, :jm_getInstance, []))
     end)
   end
 
@@ -62,8 +62,7 @@ defmodule ProgressMidlet do
   def jm_preInit(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -74,23 +73,32 @@ defmodule ProgressMidlet do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :isProgress, p_isProgress)
-        JR.lset(f, :processor, JR.call(MidletExitProcessorFactory.jm_getInstance(), :jm_getExitInstance, [this]))
+        l_processor = JR.call(MidletExitProcessorFactory.jm_getInstance(), :jm_getExitInstance, [this])
         try do
-            JR.lset(f, :primaryThreadPool, PrimaryThreadPool.jm_getInstance())
-            JR.lset(f, :runnable, ExitRunnable.jnew(this, JR.lget(f, :processor), JR.lget(f, :isProgress)))
-            JR.call(JR.lget(f, :primaryThreadPool), :jm_runTask, [JR.lget(f, :runnable)])
+            l_primaryThreadPool = PrimaryThreadPool.jm_getInstance()
+            l_runnable = ExitRunnable.jnew(this, l_processor, p_isProgress)
+            JR.call(l_primaryThreadPool, :jm_runTask, [l_runnable])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "exit", JR.lget(f, :e)])
             try do
-                JR.call(JR.lget(f, :processor), :jm_process, [])
+                JR.call(l_processor, :jm_process, [])
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e2, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e2, jexception)
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "exit", JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
             end
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

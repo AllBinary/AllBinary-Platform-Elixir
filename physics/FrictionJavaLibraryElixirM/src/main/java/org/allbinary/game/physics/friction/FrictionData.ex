@@ -14,9 +14,22 @@
 # package org.allbinary.game.physics.friction
 
 defmodule FrictionData do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_FRICTION_DENOMINATOR(), do: JR.static_get(__MODULE__, :FRICTION_DENOMINATOR, fn -> 100 end)
+  def jstatic_method?(:jm_getFrictionDenominator, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_FRICTION_DENOMINATOR(), do: 100
   def jstatic_set_FRICTION_DENOMINATOR(value), do: JR.static_put(__MODULE__, :FRICTION_DENOMINATOR, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -44,11 +57,7 @@ def jstatic_FRICTION_DENOMINATOR(), do: JR.static_get(__MODULE__, :FRICTION_DENO
 
 
   def jm_getFrictionDenominator() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, FrictionData.jstatic_FRICTION_DENOMINATOR()})
-    end)
+    FrictionData.jstatic_FRICTION_DENOMINATOR()
   end
 end
 

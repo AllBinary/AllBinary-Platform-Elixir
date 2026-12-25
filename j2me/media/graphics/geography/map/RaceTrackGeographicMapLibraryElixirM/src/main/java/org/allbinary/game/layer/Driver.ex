@@ -16,6 +16,7 @@
 defmodule Driver do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -24,8 +25,18 @@ defmodule Driver do
   def jparam_type(:jm_setAggression), do: Aggression
   def jparam_type(_), do: nil
 
-def jstatic_NULL_DRIVER(), do: JR.static_get(__MODULE__, :NULL_DRIVER, fn -> Driver.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), Aggression.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))) end)
+def jstatic_NULL_DRIVER(), do: JR.static_get(__MODULE__, :NULL_DRIVER, fn -> nil end)
   def jstatic_set_NULL_DRIVER(value), do: JR.static_put(__MODULE__, :NULL_DRIVER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_DRIVER, fn -> jstatic_set_NULL_DRIVER(Driver.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), Aggression.jnew(JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]), JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0])))) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,8 +50,8 @@ def jstatic_NULL_DRIVER(), do: JR.static_get(__MODULE__, :NULL_DRIVER, fn -> Dri
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :turnSpeed, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
-        JR.put(this, :trackPathSelectionSkill, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.rput(this, :turnSpeed, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
+        JR.rput(this, :trackPathSelectionSkill, JR.call(SmallIntegerSingletonFactory.jm_getInstance(), :jm_getAt, [0]))
         
     nil
   end
@@ -56,77 +67,56 @@ def jstatic_NULL_DRIVER(), do: JR.static_get(__MODULE__, :NULL_DRIVER, fn -> Dri
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :turnSpeed, p_turnSpeed)
-      JR.lset(f, :trackPathSelectionSkill, p_trackPathSelectionSkill)
-      JR.lset(f, :aggression, p_aggression)
       JObject.jinit(this)
       jinitfields(this)
-        JR.call(this, :jm_setTurnSpeed, [JR.lget(f, :turnSpeed)])
-        JR.call(this, :jm_setTrackPathSelectionSkill, [JR.lget(f, :trackPathSelectionSkill)])
-        JR.put(this, :aggression, JR.lget(f, :aggression))
+        JR.call(this, :jm_setTurnSpeed, [p_turnSpeed])
+        JR.call(this, :jm_setTrackPathSelectionSkill, [p_trackPathSelectionSkill])
+        JR.rput(this, :aggression, p_aggression)
     end)
   end
 
 
   def jm_getTurnSpeed(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :turnSpeed)})
-    end)
+    _ = this
+    JR.get(this, :turnSpeed)
   end
 
 
   def jm_setTurnSpeed(this, p_turnSpeed) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :turnSpeed, p_turnSpeed)
-        JR.put(this, :turnSpeed, JR.lget(f, :turnSpeed))
+      _ = nil
+        JR.rput(this, :turnSpeed, p_turnSpeed)
     end)
   end
 
 
   def jm_getTrackPathSelectionSkill(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :trackPathSelectionSkill)})
-    end)
+    _ = this
+    JR.get(this, :trackPathSelectionSkill)
   end
 
 
   def jm_setTrackPathSelectionSkill(this, p_trackPathSelectionSkill) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :trackPathSelectionSkill, p_trackPathSelectionSkill)
-        JR.put(this, :trackPathSelectionSkill, JR.lget(f, :trackPathSelectionSkill))
+      _ = nil
+        JR.rput(this, :trackPathSelectionSkill, p_trackPathSelectionSkill)
     end)
   end
 
 
   def jm_getAggression(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :aggression)})
-    end)
+    _ = this
+    JR.get(this, :aggression)
   end
 
 
   def jm_setAggression(this, p_aggression) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :aggression, p_aggression)
-        JR.put(this, :aggression, JR.lget(f, :aggression))
+      _ = nil
+        JR.rput(this, :aggression, p_aggression)
     end)
   end
 end

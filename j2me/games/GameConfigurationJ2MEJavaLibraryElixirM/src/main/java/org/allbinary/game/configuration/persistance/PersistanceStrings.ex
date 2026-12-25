@@ -16,14 +16,25 @@
 defmodule PersistanceStrings do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PersistanceStrings.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PersistanceStrings.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -45,17 +56,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Persistan
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :SAVING, "Saving: ")
-        JR.put(this, :NUMBER_OF_RECORDS, "Number of records: ")
-        JR.put(this, :LOADING_ID, "Loading data with id: ")
-        JR.put(this, :LOAD_ALL, "loadAll")
-        JR.put(this, :DELETING_WITH_ID, "Deleting data with id: ")
-        JR.put(this, :CLOSING_RECORDSTORE, "Closing RecordStore")
-        JR.put(this, :NOT_SAVING, "Not Saving: ")
-        JR.put(this, :ERROR_LOADING, "Error Loading gameActionInput: ")
-        JR.put(this, :ERROR_LOADING_ID, "Error Loading id: ")
-        JR.put(this, :ID, " id: ")
-        JR.put(this, :GAME_ACTION_INPUT, " GameActionInput: ")
+        JR.rput(this, :SAVING, "Saving: ")
+        JR.rput(this, :NUMBER_OF_RECORDS, "Number of records: ")
+        JR.rput(this, :LOADING_ID, "Loading data with id: ")
+        JR.rput(this, :LOAD_ALL, "loadAll")
+        JR.rput(this, :DELETING_WITH_ID, "Deleting data with id: ")
+        JR.rput(this, :CLOSING_RECORDSTORE, "Closing RecordStore")
+        JR.rput(this, :NOT_SAVING, "Not Saving: ")
+        JR.rput(this, :ERROR_LOADING, "Error Loading gameActionInput: ")
+        JR.rput(this, :ERROR_LOADING_ID, "Error Loading id: ")
+        JR.rput(this, :ID, " id: ")
+        JR.rput(this, :GAME_ACTION_INPUT, " GameActionInput: ")
     nil
   end
 
@@ -72,6 +83,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> Persistan
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     PersistanceStrings.jstatic_instance()
   end
 end

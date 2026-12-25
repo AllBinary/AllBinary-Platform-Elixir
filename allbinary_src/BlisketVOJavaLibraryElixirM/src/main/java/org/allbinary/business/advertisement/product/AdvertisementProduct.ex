@@ -1,50 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.advertisement.product
-% import org.allbinary.logic.control.contraints.size.TwoDimensionalConstraintInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.advertisement.product
 
--module('AdvertisementProduct').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements AdvertisementProductInterface
+defmodule AdvertisementProduct do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, type}, undefined),
-    put({This, link}, undefined),
-    put({This, number}, 0),
-    put({This, constraint}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [AdvertisementProductInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :type, nil)
+    JR.put(this, :link, nil)
+    JR.put(this, :number, 0)
+    JR.put(this, :constraint, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+    nil
+  end
 
-getType(This) ->
-        get({This, type}).
 
-getLink(This) ->
-        get({This, link}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getNumber(This) ->
-        get({This, number}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-getTwoDimensionalConstraint(This) ->
-        get({This, constraint}).
+
+  def jm_getType(this) do
+    _ = this
+    JR.get(this, :type)
+  end
+
+
+  def jm_getLink(this) do
+    _ = this
+    JR.get(this, :link)
+  end
+
+
+  def jm_getNumber(this) do
+    _ = this
+    JR.get(this, :number)
+  end
+
+
+  def jm_getTwoDimensionalConstraint(this) do
+    _ = this
+    JR.get(this, :constraint)
+  end
+end
+
 

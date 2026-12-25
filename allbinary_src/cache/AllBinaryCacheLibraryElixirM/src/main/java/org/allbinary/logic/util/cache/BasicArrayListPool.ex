@@ -14,7 +14,22 @@
 # package org.allbinary.logic.util.cache
 
 defmodule BasicArrayListPool do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: AbstractArrayListPool
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_remove), do: JObject
+  def jparam_type(:jm_addAll), do: BasicArrayList
+  def jparam_type(:jm_releaseUsedBackToPool), do: BasicArrayList
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,8 +49,7 @@ defmodule BasicArrayListPool do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :cacheableInterfaceFactoryInterface, p_cacheableInterfaceFactoryInterface)
-        AbstractArrayListPool.jinit(this, JR.lget(f, :cacheableInterfaceFactoryInterface))
+        AbstractArrayListPool.jinit(this, p_cacheableInterfaceFactoryInterface)
         BasicArrayListPool.jinitfields(this)
     end)
   end
@@ -44,8 +58,7 @@ defmodule BasicArrayListPool do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :buffers), :jm_clear, [])
     end)
   end
@@ -54,14 +67,12 @@ defmodule BasicArrayListPool do
   def jm_remove(this, p_key) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :key, p_key)
-        JR.lset(f, :size, JR.call(JR.get(this, :buffers), :jm_size, []))
-        if (JR.lget(f, :size) > 0) do
-            throw({:jreturn, JR.call(JR.get(this, :buffers), :jm_removeAt, [JR.int32(JR.lget(f, :size) - 1)])})
+      _ = nil
+        l_size = JR.call(JR.get(this, :buffers), :jm_size, [])
+        if (l_size > 0) do
+            throw({:jreturn, JR.call(JR.get(this, :buffers), :jm_removeAt, [JR.int32(l_size - 1)])})
         else
-            throw({:jreturn, JR.call(JR.get(this, :cacheableInterfaceFactoryInterface), :jm_getInstance, [JR.lget(f, :key)])})
+            throw({:jreturn, JR.call(JR.get(this, :cacheableInterfaceFactoryInterface), :jm_getInstance, [p_key])})
         end
     end)
   end
@@ -72,13 +83,12 @@ defmodule BasicArrayListPool do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :usedList, p_usedList)
-        JR.lset(f, :index, JR.call(JR.lget(f, :usedList), :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :anyType, JR.aget(JR.get(JR.lget(f, :usedList), :objectArray), JR.lget(f, :index)))
-            JR.call(this, :jm_add, [JR.lget(f, :anyType)])
+        JR.lset(f, :index, JR.call(p_usedList, :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            l_anyType = JR.aget(JR.get(p_usedList, :objectArray), JR.lget(f, :index))
+            JR.call(this, :jm_add, [l_anyType])
         end)
-        JR.call(JR.lget(f, :usedList), :jm_clear, [])
+        JR.call(p_usedList, :jm_clear, [])
     end)
   end
 
@@ -88,13 +98,12 @@ defmodule BasicArrayListPool do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :usedList, p_usedList)
-        JR.lset(f, :index, JR.call(JR.lget(f, :usedList), :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :list, JR.aget(JR.get(JR.lget(f, :usedList), :objectArray), JR.lget(f, :index)))
-            if (JR.call(JR.lget(f, :list), :jm_size, []) == 0) do
-                JR.call(JR.lget(f, :usedList), :jm_removeAt, [JR.lget(f, :index)])
-                JR.call(this, :jm_add, [JR.lget(f, :list)])
+        JR.lset(f, :index, JR.call(p_usedList, :jm_size, []))
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            l_list = JR.aget(JR.get(p_usedList, :objectArray), JR.lget(f, :index))
+            if (JR.call(l_list, :jm_size, []) == 0) do
+                JR.call(p_usedList, :jm_removeAt, [JR.lget(f, :index)])
+                JR.call(this, :jm_add, [l_list])
             end
         end)
     end)

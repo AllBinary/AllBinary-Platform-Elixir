@@ -1,84 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.configuration
-% import java.io.File
-% import java.io.FileInputStream
-% import java.util.List
-% import javax.xml.bind.JAXBContext
-% import javax.xml.bind.JAXBElement
-% import javax.xml.bind.Unmarshaller
-% import javax.xml.transform.stream.StreamSource
-% import org.allbinary.input.automation.module.configuration.InputAutomationModuleConfiguration
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.configuration
 
--module('InputAutomationConfigurationFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule InputAutomationConfigurationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'InputAutomationConfigurationFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, inputAutomationConfiguration}, undefined),
-    ok.
+  def jparam_type(:jm_init), do: AbeClientInformationInterface
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(InputAutomationConfigurationFactory.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :inputAutomationConfiguration, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :inputAutomationConfiguration, nil)
+    nil
+  end
 
 
-getInstance() ->
-        get({'InputAutomationConfigurationFactory', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    InputAutomationConfigurationFactory.jstatic_instance()
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws Exception
-init(This, AbeClientInformation) ->
-        LogUtil = 'LogUtil':getInstance(),
-        CommonStrings = 'CommonStrings':getInstance(),
-        INPUT_AUTOMATION_CONFIGURATION = "InputAutomationConfiguration",
-        File = 'InputAutomationConfiguration':getFile(),
-        case (get({File, '$class'})):isFile(File) of
-            true ->
-            (get({LogUtil, '$class'})):putF(LogUtil, "LoadingConfiguration", INPUT_AUTOMATION_CONFIGURATION, get({CommonStrings, 'INIT'})),
-            JaxbContext = 'JAXBContext':newInstance('InputAutomationConfiguration'),
-            Unmarshaller = (get({JaxbContext, '$class'})):createUnmarshaller(JaxbContext),
-            Root = (get({Unmarshaller, '$class'})):unmarshal(Unmarshaller, 'StreamSource':new('FileInputStream':new(File)), 'InputAutomationConfiguration'),
-            put({This, inputAutomationConfiguration}, (get({Root, '$class'})):getValue(Root)),
-            InputAutomationModuleConfigurationList = (get({get({This, inputAutomationConfiguration}), '$class'})):getInputAutomationModuleConfigurationList(get({This, inputAutomationConfiguration})),
-            (get({LogUtil, '$class'})):putF(LogUtil, lists:concat([lists:concat([lists:concat(["isInstalled: ", (get({get({This, inputAutomationConfiguration}), '$class'})):isInstalled(get({This, inputAutomationConfiguration}))]), " inputAutomationModuleConfigurationList: "]), InputAutomationModuleConfigurationList]), INPUT_AUTOMATION_CONFIGURATION, get({CommonStrings, 'INIT'})),
-            case (InputAutomationModuleConfigurationList =/= undefined) of
-                true ->
-                Size = (get({InputAutomationModuleConfigurationList, '$class'})):size(InputAutomationModuleConfigurationList),
-                put({local, inputAutomationModuleConfiguration}, undefined),
-                lists:foreach(fun(Index) ->
-                    put({local, inputAutomationModuleConfiguration}, (get({InputAutomationModuleConfigurationList, '$class'})):get(InputAutomationModuleConfigurationList, Index)),
-                    (get({get({local, inputAutomationModuleConfiguration}), '$class'})):init(get({local, inputAutomationModuleConfiguration}), AbeClientInformation)
-                end, lists:seq(0, Size - 1));
-                false -> ok
-            end,
-            (get({LogUtil, '$class'})):putF(LogUtil, "LoadedConfiguration", INPUT_AUTOMATION_CONFIGURATION, get({CommonStrings, 'INIT'}));
-            false ->
-            (get({LogUtil, '$class'})):putF(LogUtil, "New Configuration", INPUT_AUTOMATION_CONFIGURATION, get({CommonStrings, 'INIT'})),
-            put({This, inputAutomationConfiguration}, 'InputAutomationConfiguration':new())
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_init(this, p_abeClientInformation) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_INPUT_AUTOMATION_CONFIGURATION = "InputAutomationConfiguration"
+        l_file = InputAutomationConfiguration.jm_getFile()
+        if JR.call(l_file, :jm_isFile, []) do
+            JR.call(l_logUtil, :jm_putF, ["LoadingConfiguration", l_INPUT_AUTOMATION_CONFIGURATION, JR.get(l_commonStrings, :INIT)])
+            l_jaxbContext = JAXBContext.jm_newInstance("InputAutomationConfiguration")
+            l_unmarshaller = JR.call(l_jaxbContext, :jm_createUnmarshaller, [])
+            l_root = JR.call(l_unmarshaller, :jm_unmarshal, [StreamSource.jnew(FileInputStream.jnew(l_file)), "InputAutomationConfiguration"])
+            JR.rput(this, :inputAutomationConfiguration, JR.call(l_root, :jm_getValue, []))
+            l_inputAutomationModuleConfigurationList = JR.call(JR.get(this, :inputAutomationConfiguration), :jm_getInputAutomationModuleConfigurationList, [])
+            JR.call(l_logUtil, :jm_putF, ["isInstalled: " <> JR.str(JR.call(JR.get(this, :inputAutomationConfiguration), :jm_isInstalled, [])) <> " inputAutomationModuleConfigurationList: " <> JR.str(l_inputAutomationModuleConfigurationList), l_INPUT_AUTOMATION_CONFIGURATION, JR.get(l_commonStrings, :INIT)])
+            if (l_inputAutomationModuleConfigurationList != nil) do
+                l_size = JR.call(l_inputAutomationModuleConfigurationList, :jm_size, [])
+                JR.lset(f, :inputAutomationModuleConfiguration, nil)
+                (jloop_n71245 = fn jloop_n71245, l_index ->
+                  if (l_index < l_size) do
+                    JR.lset(f, :inputAutomationModuleConfiguration, JR.call(l_inputAutomationModuleConfigurationList, :jm_get, [l_index]))
+                    JR.call(JR.lget(f, :inputAutomationModuleConfiguration), :jm_init, [p_abeClientInformation])
+                    jloop_n71245.(jloop_n71245, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n71245.(jloop_n71245, 0))
+            end
+            JR.call(l_logUtil, :jm_putF, ["LoadedConfiguration", l_INPUT_AUTOMATION_CONFIGURATION, JR.get(l_commonStrings, :INIT)])
+        else
+            JR.call(l_logUtil, :jm_putF, ["New Configuration", l_INPUT_AUTOMATION_CONFIGURATION, JR.get(l_commonStrings, :INIT)])
+            JR.rput(this, :inputAutomationConfiguration, InputAutomationConfiguration.jnew())
+        end
+    end)
+  end
+end
+
 

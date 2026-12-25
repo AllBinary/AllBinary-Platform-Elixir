@@ -14,7 +14,19 @@
 # package org.allbinary.game.input
 
 defmodule LaptopGameInputMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: PCGameInputMapping
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -36,12 +48,8 @@ defmodule LaptopGameInputMapping do
 
 
   def jm_getDefault(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(LaptopDefaultGameInputMapping.jnew(), :jm_getInputMapping, [])})
-    end)
+    _ = this
+    JR.call(LaptopDefaultGameInputMapping.jnew(), :jm_getInputMapping, [])
   end
 end
 

@@ -1,91 +1,126 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.game.test
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.module.AbstractInputAutomationWorker
-% import org.allbinary.input.automation.module.InputAutomationActionInterface
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActions
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript
-% import org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.util.cache.J2SECacheInterface
-% import org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface
-% import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.game.test
 
--module('TestInputAutomationCaptureWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TestInputAutomationCaptureWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbstractInputAutomationWorker', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbstractInputAutomationWorker
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, genericProfileActions}, undefined),
-    put({This, 'MESSAGE'}, "GenericInputAutomationCaptureWorker"),
-    put({This, 'PROCESS_DATA_WORKER_RESULTS'}, "processDataWorkerResults"),
-    put({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}, "Image Available so processing"),
-    put({This, 'IMAGE_NOT_AVAILABLE'}, "Image Not Available"),
-    ok.
+  def jparam_type(:jm_setGenericProfileActions), do: GenericProfileActions
+  def jparam_type(_), do: nil
 
 
-new(InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :genericProfileActions, nil)
+    JR.put(this, :MESSAGE, nil)
+    JR.put(this, :PROCESS_DATA_WORKER_RESULTS, nil)
+    JR.put(this, :IMAGE_AVAILABLE_SO_PROCESSING, nil)
+    JR.put(this, :IMAGE_NOT_AVAILABLE, nil)
+    nil
+  end
 
-'$init'(This, InputAutomationActionInterface, GenericProfileActions, ImageComparatorConstraintsInterface, MotionRectangleConstraintsInterface) ->
-        'AbstractInputAutomationWorker':'$init'(This, InputAutomationActionInterface),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'MESSAGE'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):setGenericProfileActions(This, GenericProfileActions).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        JR.rput(this, :MESSAGE, "GenericInputAutomationCaptureWorker")
+        JR.rput(this, :PROCESS_DATA_WORKER_RESULTS, "processDataWorkerResults")
+        JR.rput(this, :IMAGE_AVAILABLE_SO_PROCESSING, "Image Available so processing")
+        JR.rput(this, :IMAGE_NOT_AVAILABLE, "Image Not Available")
+    nil
+  end
 
-% throws Exception
-processDataWorkerResults(This) ->
-        CacheInterface = 'CapturedBufferedImagesCacheSingleton':getInstance(),
-        case ((fun(Target_N66642) -> (get({Target_N66642, '$class'})):size(Target_N66642) end)((get({CacheInterface, '$class'})):keySet(CacheInterface)) > 0) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'IMAGE_AVAILABLE_SO_PROCESSING'}), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-            AnyType = array:get(0, (fun(Target_N66803) -> (get({Target_N66803, '$class'})):toArray(Target_N66803) end)((get({CacheInterface, '$class'})):keySet(CacheInterface))),
-            HashMap = (fun(Target_N66855) -> (get({Target_N66855, '$class'})):getHashMap(Target_N66855) end)((get({This, '$class'})):getGenericProfileActions(This)),
-            Set = (get({HashMap, '$class'})):keySet(HashMap),
-            ActionNameArray = (get({Set, '$class'})):toArray(Set),
-            Size = array:size(ActionNameArray),
-            lists:foreach(fun(Index) ->
-                ActionNameString = array:get(Index, ActionNameArray),
-                GenericProfileAction = (get({HashMap, '$class'})):get(HashMap, ActionNameString),
-                GenericProfileActionScript = (get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction),
-                Vector = (get({GenericProfileActionScript, '$class'})):getProfileActionConditionInterfaceVector(GenericProfileActionScript)
-            end, lists:seq(0, Size - 1)),
-            (get({CacheInterface, '$class'})):get(CacheInterface, AnyType);
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({This, 'IMAGE_NOT_AVAILABLE'}), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'}))
-        end.
 
-% throws Exception
-process(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'})),
-        (get({This, '$class'})):startDataWorkers(This),
-        (get({This, '$class'})):processDataWorkerResults(This).
+  def jnew(p_inputAutomationActionInterface, p_genericProfileActions, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationActionInterface, p_genericProfileActions, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface)
+    this
+  end
 
-getGenericProfileActions(This) ->
-        get({This, genericProfileActions}).
+  def jinit(this, p_inputAutomationActionInterface, p_genericProfileActions, p_imageComparatorConstraintsInterface, p_motionRectangleConstraintsInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbstractInputAutomationWorker.jinit(this, p_inputAutomationActionInterface)
+        TestInputAutomationCaptureWorker.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :MESSAGE), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.call(this, :jm_setGenericProfileActions, [p_genericProfileActions])
+    end)
+  end
 
-setGenericProfileActions(This, GenericProfileActions) ->
-        put({This, genericProfileActions}, GenericProfileActions).
+
+  def jm_processDataWorkerResults(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_cacheInterface = CapturedBufferedImagesCacheSingleton.jm_getInstance()
+        if (JR.call(JR.call(l_cacheInterface, :jm_keySet, []), :jm_size, []) > 0) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :IMAGE_AVAILABLE_SO_PROCESSING), this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+            l_anyType = JR.aget(JR.call(JR.call(l_cacheInterface, :jm_keySet, []), :jm_toArray, []), 0)
+            l_hashMap = JR.call(JR.call(this, :jm_getGenericProfileActions, []), :jm_getHashMap, [])
+            l_set = JR.call(l_hashMap, :jm_keySet, [])
+            l_actionNameArray = JR.call(l_set, :jm_toArray, [])
+            l_size = JR.alength(l_actionNameArray)
+            (jloop_n72144 = fn jloop_n72144, l_index ->
+              if (l_index < l_size) do
+                l_actionNameString = JR.aget(l_actionNameArray, l_index)
+                l_genericProfileAction = JR.call(l_hashMap, :jm_get, [l_actionNameString])
+                l_genericProfileActionScript = JR.call(l_genericProfileAction, :jm_getGenericProfileActionScript, [])
+                l_vector = JR.call(l_genericProfileActionScript, :jm_getProfileActionConditionInterfaceVector, [])
+                jloop_n72144.(jloop_n72144, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n72144.(jloop_n72144, 0))
+            JR.call(l_cacheInterface, :jm_get, [l_anyType])
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(this, :IMAGE_NOT_AVAILABLE), this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+        end
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        JR.call(this, :jm_startDataWorkers, [])
+        JR.call(this, :jm_processDataWorkerResults, [])
+    end)
+  end
+
+
+  def jm_getGenericProfileActions(this) do
+    _ = this
+    JR.get(this, :genericProfileActions)
+  end
+
+
+  def jm_setGenericProfileActions(this, p_genericProfileActions) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfileActions, p_genericProfileActions)
+    end)
+  end
+end
+
 

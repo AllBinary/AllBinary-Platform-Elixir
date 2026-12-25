@@ -1,55 +1,97 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.cache
-% import java.awt.image.BufferedImage
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.util.cache.CacheableInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.cache
 
--module('BufferedImageCacheable').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CacheableInterface
+defmodule BufferedImageCacheable do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, key}, undefined),
-    put({This, bufferedImage}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CacheableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setBufferedImage), do: BufferedImage
+  def jparam_type(_), do: nil
 
 
-new(Key) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Key),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :key, nil)
+    JR.put(this, :bufferedImage, nil)
+    nil
+  end
 
-'$init'(This, Key) ->
-    init_fields(This),
-        put({This, key}, Key),
-        (get({This, '$class'})):setBufferedImage(This, 'BufferedImage':new((get({Key, '$class'})):getWidth(Key), (get({Key, '$class'})):getHeight(Key), (get({Key, '$class'})):getType(Key))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getKey(This) ->
-        get({This, key}).
 
-getBufferedImage(This) ->
-        get({This, bufferedImage}).
+  def jnew(p_key) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_key)
+    this
+  end
 
-setBufferedImage(This, BufferedImage) ->
-        put({This, bufferedImage}, BufferedImage).
+  def jinit(this, p_key) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :key, p_key)
+        __MODULE__.jm_setBufferedImage(this, BufferedImage.jnew(JR.call(p_key, :jm_getWidth, []), JR.call(p_key, :jm_getHeight, []), JR.call(p_key, :jm_getType, [])))
+    end)
+  end
 
-toString(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, atom_to_list(get({This, '$class'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N66199) -> (get({Target_N66199, '$class'})):toString(Target_N66199) end)((get({This, '$class'})):getKey(This))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_getKey(this) do
+    _ = this
+    JR.get(this, :key)
+  end
+
+
+  def jm_getBufferedImage(this) do
+    _ = this
+    JR.get(this, :bufferedImage)
+  end
+
+
+  def jm_setBufferedImage(this, p_bufferedImage) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :bufferedImage, p_bufferedImage)
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.class_name(this)])
+        JR.call(l_stringBuffer, :jm_append, [" "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(this, :jm_getKey, []), :jm_toString, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

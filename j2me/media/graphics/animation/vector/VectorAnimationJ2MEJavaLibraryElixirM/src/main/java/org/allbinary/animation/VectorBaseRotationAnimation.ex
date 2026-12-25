@@ -16,6 +16,7 @@
 defmodule VectorBaseRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jinterfaces(), do: [VectorAnimationInterface]
   def jstatic_method?(_, _), do: false
@@ -34,7 +35,7 @@ defmodule VectorBaseRotationAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
+        JR.rput(this, :currentPoints, JR.get(NullUtil.jm_getInstance(), :NULL_INT_ARRAY_ARRAY_ARRAY))
     nil
   end
 
@@ -49,7 +50,7 @@ defmodule VectorBaseRotationAnimation do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.divide(360, JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, []))), p_animationBehavior)
+        RotationAnimation.jinit(this, p_angleInfo, CircularIndexUtil.jm_createInstance(JR.idiv(360, JR.int32(JR.call(JR.call(p_angleInfo, :jm_getAngleIncrementInfo, []), :jm_getAngleIncrement, [])))), p_animationBehavior)
         VectorBaseRotationAnimation.jinitfields(this)
         JR.call(this, :jm_setPoints, [p_currentPoints])
         JR.call(this, :jm_setBasicColorP, [p_basicColor])
@@ -133,7 +134,7 @@ defmodule VectorBaseRotationAnimation do
             l_currentPointsFrame = JR.aget(JR.get(this, :currentPoints), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
             l_size = JR.alength(l_currentPointsFrame)
             JR.lset(f, :index, JR.int32(l_size - 2))
-            JR.jwhile(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn ->
+            JR.jwhile(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn ->
                 JR.lset(f, :nextPoint, JR.aget(l_currentPointsFrame, JR.lget(f, :index)))
                 JR.lset(f, :point, JR.aget(l_currentPointsFrame, JR.int32(JR.lget(f, :index) + 1)))
                 JR.lset(f, :nextPointX, JR.aget(JR.lget(f, :nextPoint), 0))
@@ -141,13 +142,18 @@ defmodule VectorBaseRotationAnimation do
                 if (JR.lget(f, :nextPointX) != 1000) do
                     JR.call(p_graphics, :jm_drawLine, [JR.int32(JR.aget(JR.lget(f, :point), 0) + p_x), JR.int32(JR.aget(JR.lget(f, :point), 1) + p_y), JR.int32(JR.lget(f, :nextPointX) + p_x), JR.int32(JR.lget(f, :nextPointY) + p_y)])
                 else
-                    JR.lpostinc(f, :index, -1)
+                    JR.lpostinc(f, :index, -1, :int32)
                 end
             end)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "paintVectors", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -167,8 +173,8 @@ defmodule VectorBaseRotationAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentPoints, p_currentPoints)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :currentPoints))))
+        JR.rput(this, :currentPoints, p_currentPoints)
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.alength(JR.get(this, :currentPoints))))
     end)
   end
 

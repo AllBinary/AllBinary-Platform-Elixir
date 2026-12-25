@@ -14,9 +14,32 @@
 # package org.allbinary.media.audio
 
 defmodule AllBinaryMediaManagerShutdown do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AllBinaryMediaManagerShutdown.jnew() end)
+  def jstatic_method?(:jm_shutdown, 1), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(AllBinaryMediaManagerShutdown.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,13 +62,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> AllBinary
 
   def jm_shutdown(p_soundsFactoryInterface) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :soundsFactoryInterface, p_soundsFactoryInterface)
-        JR.lset(f, :logUtil, LogUtil.jm_getInstance())
-        JR.lset(f, :commonStrings, CommonStrings.jm_getInstance())
-        JR.call(JR.lget(f, :logUtil), :jm_putF, [JR.get(JR.lget(f, :commonStrings), :START), AllBinaryMediaManagerShutdown.jstatic_instance(), "shutdown"])
-        AllBinaryMediaManager.jm_shutdown(JR.lget(f, :soundsFactoryInterface))
+      JR.class_init(__MODULE__)
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonStrings = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.get(l_commonStrings, :START), AllBinaryMediaManagerShutdown.jstatic_instance(), "shutdown"])
+        AllBinaryMediaManager.jm_shutdown(p_soundsFactoryInterface)
     end)
   end
 end

@@ -1,52 +1,85 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.context.configuration
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.StdUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.context.configuration
 
--module('ContextConfigurationTableMapping').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TableMappingInterface
+defmodule ContextConfigurationTableMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, contextConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(ContextConfigurationInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ContextConfigurationInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :contextConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This, ContextConfigurationInterface) ->
-    init_fields(This),
-        put({This, contextConfigurationInterface}, ContextConfigurationInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N65843) -> (get({Target_N65843, '$class'})):createHashMap(Target_N65843) end)('StdUtil':getInstance()),
-        HashMap.
 
-% throws Exception
-getKey(This) ->
-        get({'ContextConfigurationData':getInstance(), 'NAME'}).
+  def jnew(p_contextConfigurationInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_contextConfigurationInterface)
+    this
+  end
 
-% throws Exception
-toVector(This) ->
-        Vector = 'BasicArrayListD':new(),
-        Vector.
+  def jinit(this, p_contextConfigurationInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :contextConfigurationInterface, p_contextConfigurationInterface)
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JR.get(ContextConfigurationData.jm_getInstance(), :NAME)
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_vector = BasicArrayListD.jnew()
+        throw({:jreturn, l_vector})
+    end)
+  end
+end
+
 

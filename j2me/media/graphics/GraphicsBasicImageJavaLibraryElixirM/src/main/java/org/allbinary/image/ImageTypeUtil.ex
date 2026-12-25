@@ -14,22 +14,46 @@
 # package org.allbinary.image
 
 defmodule ImageTypeUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ImageTypeUtil.jnew() end)
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_isSupported), do: String
+  def jparam_type(_), do: nil
+
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(ImageTypeUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :PNG, nil)
     JR.put(this, :JPG, nil)
     JR.put(this, :GIF, nil)
     JR.put(this, :list, nil)
-        JR.put(this, :PNG, "png")
-        JR.put(this, :JPG, "jpg")
-        JR.put(this, :GIF, "gif")
-        JR.put(this, :list, BasicArrayListD.jnew())
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :PNG, "png")
+        JR.rput(this, :JPG, "jpg")
+        JR.rput(this, :GIF, "gif")
+        JR.rput(this, :list, BasicArrayListD.jnew())
     nil
   end
 
@@ -60,24 +84,24 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> ImageTy
       _ = f
       JR.lset(f, :mediaFileType, p_mediaFileType)
         JR.lset(f, :mediaFileType, String.downcase(JR.lget(f, :mediaFileType)))
-        JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :name, JR.call(JR.get(this, :list), :jm_get, [JR.lget(f, :index)]))
-            if (JR.call(JR.lget(f, :mediaFileType), :jm_compareTo, [JR.lget(f, :name)]) == 0) do
+        (jloop_n66679 = fn jloop_n66679, l_index ->
+          if (l_index >= 0) do
+            l_name = JR.call(JR.get(this, :list), :jm_get, [l_index])
+            if (JR.call(JR.lget(f, :mediaFileType), :jm_compareTo, [l_name]) == 0) do
                 throw({:jreturn, true})
             end
-        end)
+            jloop_n66679.(jloop_n66679, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n66679.(jloop_n66679, JR.int32(JR.call(JR.get(this, :list), :jm_size, []) - 1)))
         throw({:jreturn, false})
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ImageTypeUtil.jstatic_SINGLETON()})
-    end)
+    JR.class_init(__MODULE__)
+    ImageTypeUtil.jstatic_SINGLETON()
   end
 end
 

@@ -1,17 +1,37 @@
-% Generated Code Do Not Modify
-% package org.osgi.framework
+# Generated Code Do Not Modify
+# package org.osgi.framework
 
--module('ServiceReference').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule ServiceReference do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Comparable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [Comparable]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getProperty), do: String
+  def jparam_type(_), do: nil
 
 
-getProperty(This, Key) when (is_list(Key) orelse Key =:= undefined) ->
-    erlang:error({abstract_method, getProperty}).
 
-getPropertyKeys(This) ->
-    erlang:error({abstract_method, getPropertyKeys}).
+  def jm_getProperty(this, p_key) when (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getProperty")})
+    end)
+  end
+
+
+  def jm_getPropertyKeys(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPropertyKeys")})
+    end)
+  end
+end
+
 

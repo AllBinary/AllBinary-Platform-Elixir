@@ -1,99 +1,141 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.health
-% import javax.microedition.khronos.opengles.GL10
-% import javax.microedition.lcdui.Graphics
-% import min3d.core.ColorBufferList
-% import min3d.core.Number3dBufferList
-% import min3d.objectPrimitives.Rectangle
-% import min3d.vos.Number3d
-% import org.allbinary.device.OpenGLESGraphics
-% import org.allbinary.graphics.threed.min3d.renderer.Object3dProcessor
-% import org.allbinary.graphics.threed.min3d.renderer.Object3dProcessorUtil
-% import org.allbinary.graphics.color.BasicColorFactory
-% import org.allbinary.layer.AllBinaryLayer
-% import org.allbinary.view.ViewPositionBase
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.health
 
--module('HealthBarThreedAnimation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule HealthBarThreedAnimation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HealthBarAnimation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HealthBarAnimation
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, rectangle}, undefined),
-    put({This, basicColorFactory}, 'BasicColorFactory':getInstance()),
-    put({This, object3dProcessor}, (fun(Target_N67382) -> (get({Target_N67382, '$class'})):getInstanceObject3dProcessor(Target_N67382) end)('Object3dProcessorUtil':getInstance())),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(LayerInterface, Location) when is_integer(Location) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, LayerInterface, Location),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :rectangle, nil)
+    JR.put(this, :basicColorFactory, nil)
+    JR.put(this, :object3dProcessor, nil)
+    nil
+  end
 
-'$init'(This, LayerInterface, Location) when is_integer(Location) ->
-        'HealthBarAnimation':'$init'(This, LayerInterface, Location),
-        init_fields(This),
-        put({This, basicColor}, get({get({This, basicColorFactory}), 'GREEN'})),
-        put({This, colorP}, (get({get({This, basicColor}), '$class'})):intValue(get({This, basicColor}))),
-        put({This, rectangle}, 'Rectangle':new(0, 0, 1, 1, get({This, basicColor}))),
-        (get({get({This, rectangle}), '$class'})):setDoubleSidedEnabled(get({This, rectangle}), true),
-        (get({get({This, rectangle}), '$class'})):setNormalsEnabled(get({This, rectangle}), false),
-        (get({get({This, rectangle}), '$class'})):setTexturesEnabled(get({This, rectangle}), false).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.rput(this, :object3dProcessor, JR.call(Object3dProcessorUtil.jm_getInstance(), :jm_getInstanceObject3dProcessor, []))
+    nil
+  end
 
-updateColor(This) ->
-        ColorBufferList = (fun(Target_N66337) -> (get({Target_N66337, '$class'})):getColor4BufferList(Target_N66337) end)((get({get({This, rectangle}), '$class'})):getVertices(get({This, rectangle}))),
-        Size = (get({ColorBufferList, '$class'})):size(ColorBufferList),
-        put({local, index}, Size),
-        (fun Loop() -> case (begin put({local, index}, get({local, index}) - 1), get({local, index}) end >= 0) of true ->
-            (get({ColorBufferList, '$class'})):set(ColorBufferList, get({local, index}), get({This, basicColor})),
-            Loop();
-        false -> ok end end)().
 
-updateSize(This) ->
-        Number3dBufferList = (fun(Target_N66567) -> (get({Target_N66567, '$class'})):getPointsOnFacesNumber3dBufferList(Target_N66567) end)((get({get({This, rectangle}), '$class'})):getVertices(get({This, rectangle}))),
-        Width = get({This, x2}),
-        Height = (get({This, thickness}) * 2),
-        SegsH = 1,
-        SegsW = 1,
-        put({local, row}, 0),
-        put({local, col}, 0),
-        W = float((Width div SegsW)),
-        H = float((Height div SegsH)),
-        Width5 = (float(Width) / 2.0),
-        Height5 = (float(Height) / 2.0),
-        put({local, index}, 0),
-        lists:foreach(fun(Row) ->
-            lists:foreach(fun(Col) ->
-                (get({Number3dBufferList, '$class'})):set(Number3dBufferList, allbinary_java:first(get({local, index}), put({local, index}, get({local, index}) + 1)), ((float(get({local, col})) * W) - Width5), ((float(get({local, row})) * H) - Height5), 0.0)
-            end, lists:seq(0, SegsW))
-        end, lists:seq(0, SegsH)).
+  def jnew(p_layerInterface, p_location) when is_integer(p_location) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_layerInterface, p_location)
+    this
+  end
 
-onHealthChange(This, NewX2) when is_integer(NewX2) ->
-        'HealthBarAnimation':onHealthChange(This, NewX2),
-        (get({This, '$class'})):updateColor(This),
-        (get({This, '$class'})):updateSize(This).
+  def jinit(this, p_layerInterface, p_location) when is_integer(p_location) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HealthBarAnimation.jinit(this, p_layerInterface, p_location)
+        HealthBarThreedAnimation.jinitfields(this)
+        JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :GREEN))
+        JR.rput(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
+        JR.rput(this, :rectangle, Rectangle.jnew(0, 0, 1, 1, JR.get(this, :basicColor)))
+        JR.call(JR.get(this, :rectangle), :jm_setDoubleSidedEnabled, [true])
+        JR.call(JR.get(this, :rectangle), :jm_setNormalsEnabled, [false])
+        JR.call(JR.get(this, :rectangle), :jm_setTexturesEnabled, [false])
+    end)
+  end
 
-paintThreedXYZ(This, Graphics, X, Y, Z) when is_integer(X), is_integer(Y), is_integer(Z) ->
-        OpenGLESGraphics = Graphics,
-        Gl = (get({OpenGLESGraphics, '$class'})):getGl10(OpenGLESGraphics),
-        ViewPosition = (get({get({This, allbinaryLayer}), '$class'})):getViewPosition(get({This, allbinaryLayer})),
-        PositionNumber3d = (get({get({This, rectangle}), '$class'})):getPosition(get({This, rectangle})),
-        put({PositionNumber3d, x}, (-(float((get({ViewPosition, '$class'})):getX(ViewPosition))))),
-        put({PositionNumber3d, z}, (-(float((get({ViewPosition, '$class'})):getY(ViewPosition))))),
-        put({PositionNumber3d, y}, ((get({ViewPosition, '$class'})):getZ(ViewPosition) + (get({get({This, allbinaryLayer}), '$class'})):getHeight(get({This, allbinaryLayer})))),
-        (get({get({This, object3dProcessor}), '$class'})):drawObject(get({This, object3dProcessor}), Gl, get({This, rectangle})).
+
+  def jm_updateColor(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_colorBufferList = JR.call(JR.call(JR.get(this, :rectangle), :jm_getVertices, []), :jm_getColor4BufferList, [])
+        l_size = JR.call(l_colorBufferList, :jm_size, [])
+        JR.lset(f, :index, l_size)
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+            JR.call(l_colorBufferList, :jm_set, [JR.lget(f, :index), JR.get(this, :basicColor)])
+        end)
+    end)
+  end
+
+
+  def jm_updateSize(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_number3dBufferList = JR.call(JR.call(JR.get(this, :rectangle), :jm_getVertices, []), :jm_getPointsOnFacesNumber3dBufferList, [])
+        l_width = JR.get(this, :x2)
+        l_height = (JR.get(this, :thickness) * 2)
+        l_segsH = 1
+        l_segsW = 1
+        JR.lset(f, :row, 0)
+        JR.lset(f, :col, 0)
+        l_w = JR.f32(JR.i2f(JR.idiv(l_width, l_segsW)))
+        l_h = JR.f32(JR.i2f(JR.idiv(l_height, l_segsH)))
+        l_width5 = JR.f32((JR.i2f(l_width) / 2.0))
+        l_height5 = JR.f32((JR.i2f(l_height) / 2.0))
+        JR.lset(f, :index, 0)
+        JR.lset(f, :row, 0)
+        JR.jfor(fn -> (JR.lget(f, :row) <= l_segsH) end, fn -> JR.lpostinc(f, :row, 1, :int32) end, fn ->
+            JR.lset(f, :col, 0)
+            JR.jfor(fn -> (JR.lget(f, :col) <= l_segsW) end, fn -> JR.lpostinc(f, :col, 1, :int32) end, fn ->
+                JR.call(l_number3dBufferList, :jm_set, [JR.lpostinc(f, :index, 1, :int32), ((JR.i2f(JR.lget(f, :col)) * l_w) - l_width5), ((JR.i2f(JR.lget(f, :row)) * l_h) - l_height5), 0.0])
+            end)
+        end)
+    end)
+  end
+
+
+  def jm_onHealthChange(this, p_newX2) when is_integer(p_newX2) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(HealthBarAnimation, :jm_onHealthChange, [this, p_newX2])
+        __MODULE__.jm_updateColor(this)
+        __MODULE__.jm_updateSize(this)
+    end)
+  end
+
+  def jm_onHealthChange(this, a1), do: JR.scall(HealthBarAnimation, :jm_onHealthChange, [this, a1])
+
+
+  def jm_paintThreedXYZ(this, p_graphics, p_x, p_y, p_z) when is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_openGLESGraphics = p_graphics
+        l_gl = JR.call(l_openGLESGraphics, :jm_getGl10, [])
+        l_viewPosition = JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, [])
+        l_positionNumber3d = JR.call(JR.get(this, :rectangle), :jm_getPosition, [])
+        JR.put(l_positionNumber3d, :x, JR.f32(-(JR.i2f(JR.call(l_viewPosition, :jm_getX, [])))))
+        JR.put(l_positionNumber3d, :z, JR.f32(-(JR.i2f(JR.call(l_viewPosition, :jm_getY, [])))))
+        JR.put(l_positionNumber3d, :y, JR.f32(JR.i2f(JR.int32(JR.call(l_viewPosition, :jm_getZ, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, [])))))
+        JR.call(JR.get(this, :object3dProcessor), :jm_drawObject, [l_gl, JR.get(this, :rectangle)])
+    end)
+  end
+
+  def jm_paintThreedXYZ(this, a1, a2, a3, a4), do: JR.scall(HealthBarAnimation, :jm_paintThreedXYZ, [this, a1, a2, a3, a4])
+end
+
 

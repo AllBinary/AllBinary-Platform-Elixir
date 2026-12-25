@@ -1,85 +1,131 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.bundle.logic.system.loader
-% import java.io.ByteArrayInputStream
-% import java.io.InputStream
-% import org.allbinary.globals.Globals
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.gui.dialog.BasicTextJDialog
-% import org.allbinary.gui.dialog.ExitCloseListener
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.system.security.AbCryptUtil
-% import org.allbinary.logic.system.security.AbKeys
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.AbeLicenseInterface
-% import org.allbinary.logic.system.security.licensing.AbeLicenseInterfaceFactory
-% import org.allbinary.logic.system.security.licensing.AbeNoLicense
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.bundle.logic.system.loader
 
--module('CryptService').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule CryptService do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abCryptUtil}, 'AbCryptUtil':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :abCryptUtil, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (fun(Target_N66234) -> (get({Target_N66234, '$class'})):init(Target_N66234, (get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})), "./") end)('Globals':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Set Globals: ", (get({get({'CryptService', 'URLGLOBALS'}), '$class'})):getWebappPath(get({'CryptService', 'URLGLOBALS'}))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :abCryptUtil, AbCryptUtil.jm_getInstance())
+    nil
+  end
 
-getDecryptedInputStream(This, AbeClientInformation, Name, InputStream) when (is_list(Name) orelse Name =:= undefined) ->
-        try
-            Key = (fun(Target_N66406) -> (get({Target_N66406, '$class'})):getKey(Target_N66406, AbeClientInformation, Name) end)('AbKeys':getInstance()),
-            Decrypted = (get({get({This, abCryptUtil}), '$class'})):decrypt(get({This, abCryptUtil}), InputStream, Key),
-            'ByteArrayInputStream':new(Decrypted)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({This, '$class'})):showLicenseDialog(This, AbeClientInformation, E)
-        end,
-        undefined.
 
-showLicenseDialog(This, AbeClientInformation, E) ->
-        try
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E),
-            BasicTextJDialog = 'BasicTextJDialog':new(allbinary_java:to_string(E)),
-            try
-                AbeLicenseInterface = (fun(Target_N66985) -> (get({Target_N66985, '$class'})):getLicenseInstance(Target_N66985, AbeClientInformation) end)('AbeLicenseInterfaceFactory':getInstance()),
-                case (AbeLicenseInterface =/= 'AbeNoLicense':getInstance()) of
-                    true ->
-                    case (get({AbeLicenseInterface, '$class'})):isValid(AbeLicenseInterface) of
-                        true ->
-                        (get({BasicTextJDialog, '$class'})):setText(BasicTextJDialog, "Subscription Invalid");
-                        false -> ok
-                    end;
-                    false -> ok
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(Globals.jm_getInstance(), :jm_init, [JR.call(JR.class_name(this), :jm_getClassLoader, []), "./"])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Set Globals: " <> JR.str(URLGLOBALS.jm_getWebappPath()), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+    end)
+  end
+
+
+  def jm_getDecryptedInputStream(this, p_abeClientInformation, p_name, p_inputStream) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_key = JR.call(AbKeys.jm_getInstance(), :jm_getKey, [p_abeClientInformation, p_name])
+            l_decrypted = JR.call(JR.get(this, :abCryptUtil), :jm_decrypt, [p_inputStream, l_key])
+            throw({:jreturn, ByteArrayInputStream.jnew(l_decrypted)})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            __MODULE__.jm_showLicenseDialog(this, p_abeClientInformation, JR.lget(f, :e))
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            __MODULE__.jm_showLicenseDialog(this, p_abeClientInformation, JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
                 end
-            catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E2)
-            end,
-            (get({BasicTextJDialog, '$class'})):addCloseListener(BasicTextJDialog, 'ExitCloseListener':new()),
-            (get({BasicTextJDialog, '$class'})):setVisible(BasicTextJDialog, true)
-        catch _:E3 when E3 =/= '$break', E3 =/= '$continue', (not is_tuple(E3) orelse element(1, E3) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E3)
-        end.
+        end
+        throw({:jreturn, nil})
+    end)
+  end
+
+
+  def jm_showLicenseDialog(this, p_abeClientInformation, p_e) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), p_e])
+            l_basicTextJDialog = BasicTextJDialog.jnew(JR.call(p_e, :jm_getMessage, []))
+            try do
+                l_abeLicenseInterface = JR.call(AbeLicenseInterfaceFactory.jm_getInstance(), :jm_getLicenseInstance, [p_abeClientInformation])
+                if (l_abeLicenseInterface != AbeNoLicense.jm_getInstance()) do
+                    if JR.call(l_abeLicenseInterface, :jm_isValid, []) do
+                        JR.call(l_basicTextJDialog, :jm_setText, ["Subscription Invalid"])
+                    end
+                end
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                            JR.lset(f, :e2, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e2)])
+                        true -> throw({:jexception, jexception})
+                    end
+            end
+            JR.call(l_basicTextJDialog, :jm_addCloseListener, [ExitCloseListener.jnew()])
+            JR.call(l_basicTextJDialog, :jm_setVisible, [true])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e3, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e3)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

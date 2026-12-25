@@ -16,6 +16,7 @@
 defmodule UpDownVectorAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -53,7 +54,7 @@ defmodule UpDownVectorAI do
         BasicAI.jinit(this, p_ownerLayerInterface, p_gameInput)
         UpDownVectorAI.jinitfields(this)
         l_velocityInterfaceCompositeInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
-        JR.put(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
+        JR.rput(this, :velocityInterface, JR.call(l_velocityInterfaceCompositeInterface, :jm_getVelocityProperties, []))
         JR.call(JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
     end)
   end
@@ -64,18 +65,18 @@ defmodule UpDownVectorAI do
       _ = this
       f = JR.frame()
       _ = f
-        l_y = (JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getHeight, []) * 270)
+        l_y = JR.int32(JR.call(JR.call(this, :jm_getOwnerLayerInterface, []), :jm_getHeight, []) * 270)
         if (JR.get(this, :index) < 5) do
             JR.lset(f, :basicDecimal, JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []))
             JR.call(JR.lget(f, :basicDecimal), :jm_setint, [0])
             JR.call(JR.lget(f, :basicDecimal), :jm_addint, [l_y])
-            JR.postinc(this, :index, 1)
+            JR.postinc(this, :index, 1, :int32)
         else
             if (JR.get(this, :index) < 10) do
             JR.lset(f, :basicDecimal, JR.call(JR.get(this, :velocityInterface), :jm_getVelocityYBasicDecimalP, []))
             JR.call(JR.lget(f, :basicDecimal), :jm_setint, [0])
             JR.call(JR.lget(f, :basicDecimal), :jm_subtractint, [l_y])
-            JR.postinc(this, :index, 1)
+            JR.postinc(this, :index, 1, :int32)
         else
             JR.put(this, :index, 0)
             JR.call(this, :jm_processAI, [p_allBinaryLayerManager])

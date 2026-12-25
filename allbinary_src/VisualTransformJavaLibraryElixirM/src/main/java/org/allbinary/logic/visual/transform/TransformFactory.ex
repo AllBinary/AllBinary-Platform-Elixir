@@ -1,149 +1,191 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.data.tables.transform.info.TransformInfoEntity
-% import org.allbinary.data.tables.transform.info.TransformInfoEntityBuilder
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpFactory
-% import org.allbinary.logic.visual.transform.info.TransformInfoHttpInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoObjectFactory
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
--module('TransformFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule TransformFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'TransformFactory':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-getInstance() ->
-        get({'TransformFactory', instance}).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(TransformFactory.jnew()) end)
+    end)
+    nil
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
-
-% throws Exception
-getInstance(This, AbeClientInformation, ViewName, OwnerTransformInfoInterface) when (is_list(ViewName) orelse ViewName =:= undefined) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Creating Transform: ", ViewName]), This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
-                false -> ok
-            end,
-            OwnerTransformInfoHttpInterface = OwnerTransformInfoInterface,
-            TransformInfoEntity = 'TransformInfoEntityBuilder':getInstance(),
-            TransformInfoInterface = (get({TransformInfoEntity, '$class'})):get(TransformInfoEntity, ViewName, (get({OwnerTransformInfoHttpInterface, '$class'})):getPropertiesHashMap(OwnerTransformInfoHttpInterface), (get({OwnerTransformInfoHttpInterface, '$class'})):getPageContext(OwnerTransformInfoHttpInterface)),
-            case (TransformInfoInterface =:= undefined) of
-                true ->
-                erlang:error({'Exception', lists:concat(["No Such View In DB: ", ViewName])});
-                false -> ok
-            end,
-            (get({TransformInfoInterface, '$class'})):setChild(TransformInfoInterface),
-            AnyType = (fun(Target_N66797) -> (get({Target_N66797, '$class'})):getInstance(Target_N66797, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectFactory':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created Transform: ", ViewName]), This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
-                false -> ok
-            end,
-            AnyType
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end;
-% throws Exception
-getInstance(This, AbeClientInformation, PropertiesHashMap, PageContext) ->
-        try
-            TransformInfoData = 'TransformInfoData':getInstance(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Creating Transform: ", (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({TransformInfoData, 'NAME'}))]), This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
-                false -> ok
-            end,
-            TransformInfoEntity = 'TransformInfoEntityBuilder':getInstance(),
-            put({local, transformInfoInterface}, (get({TransformInfoEntity, '$class'})):get(TransformInfoEntity, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({TransformInfoData, 'NAME'})), PropertiesHashMap, PageContext)),
-            case (get({local, transformInfoInterface}) =/= undefined) of
-                true ->
-                (get({get({local, transformInfoInterface}), '$class'})):override(get({local, transformInfoInterface}), PropertiesHashMap);
-                false ->
-                put({local, transformInfoInterface}, 'TransformInfoHttpFactory':getInstance(PropertiesHashMap, PageContext))
-            end,
-            AnyType = (fun(Target_N68169) -> (get({Target_N68169, '$class'})):getInstance(Target_N68169, AbeClientInformation, get({local, transformInfoInterface})) end)('TransformInfoObjectFactory':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created Transform: ", (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({TransformInfoData, 'NAME'}))]), This, get({get({This, commonStrings}), 'GET_INSTANCE'}));
-                false -> ok
-            end,
-            AnyType
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "Failed To Get Instance: "),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'TransformInfoData':getInstance(), 'NAME'}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, "->TransformFactory"),
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'GET_INSTANCE'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
 
 
-% throws Exception
-getInstance(This, AbeClientInformation, TransformInfoInterface) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Creating Transform: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getInstance(TransformInfoInterface)");
-                false -> ok
-            end,
-            AnyType = (fun(Target_N69363) -> (get({Target_N69363, '$class'})):getInstance(Target_N69363, AbeClientInformation, TransformInfoInterface) end)('TransformInfoObjectFactory':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Created Transform: ", (get({TransformInfoInterface, '$class'})):getName(TransformInfoInterface)]), This, "getInstance(TransformInfoInterface)");
-                false -> ok
-            end,
-            AnyType
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORYERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getInstance(TransformInfoInterface)", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    TransformFactory.jstatic_instance()
+  end
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_getInstance(this, p_abeClientInformation, p_viewName, p_ownerTransformInfoInterface) when (is_binary(p_viewName) or is_nil(p_viewName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Creating Transform: " <> JR.str(p_viewName), this, JR.get(JR.get(this, :commonStrings), :GET_INSTANCE)])
+            end
+            l_ownerTransformInfoHttpInterface = p_ownerTransformInfoInterface
+            l_transformInfoEntity = TransformInfoEntityBuilder.jm_getInstance()
+            l_transformInfoInterface = JR.call(l_transformInfoEntity, :jm_get, [p_viewName, JR.call(l_ownerTransformInfoHttpInterface, :jm_getPropertiesHashMap, []), JR.call(l_ownerTransformInfoHttpInterface, :jm_getPageContext, [])])
+            if (l_transformInfoInterface == nil) do
+                throw({:jexception, JR.exception("Exception", "No Such View In DB: " <> JR.str(p_viewName))})
+            end
+            JR.call(l_transformInfoInterface, :jm_setChild, [])
+            l_anyType = JR.call(TransformInfoObjectFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, l_transformInfoInterface])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Created Transform: " <> JR.str(p_viewName), this, JR.get(JR.get(this, :commonStrings), :GET_INSTANCE)])
+            end
+            throw({:jreturn, l_anyType})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getInstance(this, p_abeClientInformation, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_transformInfoData = TransformInfoData.jm_getInstance()
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Creating Transform: " <> JR.str(JR.call(p_propertiesHashMap, :jm_get, [JR.get(l_transformInfoData, :NAME)])), this, JR.get(JR.get(this, :commonStrings), :GET_INSTANCE)])
+            end
+            l_transformInfoEntity = TransformInfoEntityBuilder.jm_getInstance()
+            JR.lset(f, :transformInfoInterface, JR.call(l_transformInfoEntity, :jm_get, [JR.call(p_propertiesHashMap, :jm_get, [JR.get(l_transformInfoData, :NAME)]), p_propertiesHashMap, p_pageContext]))
+            if (JR.lget(f, :transformInfoInterface) != nil) do
+                JR.call(JR.lget(f, :transformInfoInterface), :jm_override, [p_propertiesHashMap])
+            else
+                JR.lset(f, :transformInfoInterface, TransformInfoHttpFactory.jm_getInstance(p_propertiesHashMap, p_pageContext))
+            end
+            l_anyType = JR.call(TransformInfoObjectFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, JR.lget(f, :transformInfoInterface)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Created Transform: " <> JR.str(JR.call(p_propertiesHashMap, :jm_get, [JR.get(l_transformInfoData, :NAME)])), this, JR.get(JR.get(this, :commonStrings), :GET_INSTANCE)])
+            end
+            throw({:jreturn, l_anyType})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, ["Failed To Get Instance: "])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(p_propertiesHashMap, :jm_get, [JR.get(TransformInfoData.jm_getInstance(), :NAME)])])
+                JR.call(l_stringBuffer, :jm_append, ["->TransformFactory"])
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :GET_INSTANCE), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+
+  def jm_getInstance(this, p_abeClientInformation, p_transformInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Creating Transform: " <> JR.str(JR.call(p_transformInfoInterface, :jm_getName, [])), this, "getInstance(TransformInfoInterface)"])
+            end
+            l_anyType = JR.call(TransformInfoObjectFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, p_transformInfoInterface])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Created Transform: " <> JR.str(JR.call(p_transformInfoInterface, :jm_getName, [])), this, "getInstance(TransformInfoInterface)"])
+            end
+            throw({:jreturn, l_anyType})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORYERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getInstance(TransformInfoInterface)", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

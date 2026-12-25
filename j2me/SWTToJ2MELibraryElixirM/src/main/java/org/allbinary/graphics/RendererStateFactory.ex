@@ -16,14 +16,25 @@
 defmodule RendererStateFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererStateFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(RendererStateFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -54,53 +65,38 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> RendererS
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RendererStateFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    RendererStateFactory.jstatic_instance()
   end
 
 
   def jm_setLoaded(this, p_loaded) when is_boolean(p_loaded) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :loaded, p_loaded)
-        JR.put(this, :loaded, JR.lget(f, :loaded))
+      _ = nil
+        JR.put(this, :loaded, p_loaded)
     end)
   end
 
 
   def jm_isLoaded(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :loaded)})
-    end)
+    _ = this
+    JR.get(this, :loaded)
   end
 
 
   def jm_setSurfaceChanged(this, p_initialized) when is_boolean(p_initialized) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :initialized, p_initialized)
-        JR.put(this, :surfaceChanged, JR.lget(f, :initialized))
+      _ = nil
+        JR.put(this, :surfaceChanged, p_initialized)
     end)
   end
 
 
   def jm_isSurfaceChanged(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :surfaceChanged)})
-    end)
+    _ = this
+    JR.get(this, :surfaceChanged)
   end
 end
 

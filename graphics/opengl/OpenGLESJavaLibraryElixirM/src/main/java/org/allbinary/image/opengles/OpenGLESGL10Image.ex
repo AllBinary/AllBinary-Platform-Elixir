@@ -16,6 +16,7 @@
 defmodule OpenGLESGL10Image do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: OpenGLESImage
   def jstatic_method?(_, _), do: false
 
@@ -35,9 +36,9 @@ defmodule OpenGLESGL10Image do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :textureVertexFloatBuffer, JR.call(JR.call(ByteBuffer.jm_allocateDirect(JR.int32(JR.int32(4 * 4) * 2)), :jm_order, [ByteOrder.jm_nativeOrder()]), :jm_asFloatBuffer, []))
-        JR.put(this, :realOpenGLESImageDraw, OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1.jnew(this))
-        JR.put(this, :openGLESImageDraw, OpenGLESImageDraw.jm_getInstance())
+        JR.rput(this, :textureVertexFloatBuffer, JR.call(JR.call(ByteBuffer.jm_allocateDirect(JR.int32(JR.int32(4 * 4) * 2)), :jm_order, [ByteOrder.jm_nativeOrder()]), :jm_asFloatBuffer, []))
+        JR.rput(this, :realOpenGLESImageDraw, OpenGLESGL10Image_Anon_realOpenGLESImageDraw_1.jnew(this))
+        JR.rput(this, :openGLESImageDraw, OpenGLESImageDraw.jm_getInstance())
     nil
   end
 
@@ -84,7 +85,7 @@ defmodule OpenGLESGL10Image do
         if JR.scall(OpenGLESImage, :jm_initTexture, [this, l_gl10]) do
             JR.call(JR.get(this, :textureFactory), :jm_load, [l_gl10, GL10.jstatic_GL_TEXTURE_2D(), 0, this, 0, true])
             JR.call(l_gl10, :jm_glDisable, [GL10.jstatic_GL_TEXTURE_2D()])
-            JR.put(this, :openGLESImageDraw, JR.get(this, :realOpenGLESImageDraw))
+            JR.rput(this, :openGLESImageDraw, JR.get(this, :realOpenGLESImageDraw))
             JR.call(OpenGLLogUtil.jm_getInstance(), :jm_logError, [l_gl10, this])
         end
     end)
@@ -92,6 +93,10 @@ defmodule OpenGLESGL10Image do
 
 
   def jm_drawRegion(this, p_gl, p_viewHeight, p_x_src, p_y_src, p_width, p_height, p_x, p_y, p_z) when is_integer(p_viewHeight) and is_number(p_x_src) and is_number(p_y_src) and is_number(p_width) and is_number(p_height) and is_integer(p_x) and is_integer(p_y) and is_integer(p_z) do
+    p_x_src = JR.f32(p_x_src)
+    p_y_src = JR.f32(p_y_src)
+    p_width = JR.f32(p_width)
+    p_height = JR.f32(p_height)
     JR.method(fn ->
       _ = this
       _ = nil

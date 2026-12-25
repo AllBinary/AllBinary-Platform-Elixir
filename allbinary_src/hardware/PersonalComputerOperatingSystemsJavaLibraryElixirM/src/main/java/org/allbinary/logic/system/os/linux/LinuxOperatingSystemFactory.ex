@@ -16,14 +16,25 @@
 defmodule LinuxOperatingSystemFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LinuxOperatingSystemFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(LinuxOperatingSystemFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -35,12 +46,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LinuxOper
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     LinuxOperatingSystemFactory.jstatic_instance()
   end
 
@@ -77,18 +89,23 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> LinuxOper
                 if JR.call(l_operatingSystems, :jm_isUnknownSpecificOSAllowed, []) do
                     JR.lset(f, :operatingSystemInterface, LinuxOS.jnew())
                 else
-                    throw({:jexception, JR.exception("Exception", "Specific Linux OS Not Supported: " <> l_osName)})
+                    throw({:jexception, JR.exception("Exception", "Specific Linux OS Not Supported: " <> JR.str(l_osName))})
                 end
             end
             throw({:jreturn, JR.lget(f, :operatingSystemInterface)})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :FACTORYERROR)]) do
                 l_commonStrings = CommonStrings.jm_getInstance()
                 JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :GET_INSTANCE), JR.lget(f, :e)])
             end
             throw({:jreturn, NoOperatingSystem.jstatic_NO_OPERATING_SYSTEM()})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

@@ -1,81 +1,115 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.data
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.data
 
--module('TransformDocument').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransformDocumentInterface
+defmodule TransformDocument do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, baseNode}, undefined),
-    put({This, document}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TransformDocumentInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :baseNode, nil)
+    JR.put(this, :document, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        try
-            put({This, document}, 'DomDocumentHelper':create()),
-            AllbinaryNode = (get({get({This, document}), '$class'})):createElement(get({This, document}), "allbinary"),
-            put({This, baseNode}, AllbinaryNode),
-            (get({get({This, document}), '$class'})):appendChild(get({This, document}), get({This, baseNode})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-                false -> ok
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
+
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.rput(this, :document, DomDocumentHelper.jm_create())
+            l_allbinaryNode = JR.call(JR.get(this, :document), :jm_createElement, ["allbinary"])
+            JR.rput(this, :baseNode, l_allbinaryNode)
+            JR.call(JR.get(this, :document), :jm_appendChild, [JR.get(this, :baseNode)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(this, :jm_log, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getBaseNode(This) ->
-        get({This, baseNode}).
 
-getDoc(This) ->
-        get({This, document}).
+  def jm_getBaseNode(this) do
+    _ = this
+    JR.get(this, :baseNode)
+  end
 
-% throws Exception
-log(This) ->
-        StringBuffer = 'StringMaker':new(),
-        case (get({This, baseNode}) =/= undefined) of
-            true ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "BaseNode: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, baseNode}), '$class'})):getNodeName(get({This, baseNode})));
-            false ->
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Log-Error: BaseNode is Null")
-        end,
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\nDocument: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, 'XmlDocumentHelper':toString(get({This, document}))),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+
+  def jm_getDoc(this) do
+    _ = this
+    JR.get(this, :document)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        if (JR.get(this, :baseNode) != nil) do
+            JR.call(l_stringBuffer, :jm_append, ["BaseNode: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :baseNode), :jm_getNodeName, [])])
+        else
+            JR.call(l_stringBuffer, :jm_append, ["Log-Error: BaseNode is Null"])
+        end
+        JR.call(l_stringBuffer, :jm_append, ["\nDocument: "])
+        JR.call(l_stringBuffer, :jm_append, [XmlDocumentHelper.jm_toString(JR.get(this, :document))])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+end
+
 

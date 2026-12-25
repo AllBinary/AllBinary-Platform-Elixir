@@ -16,6 +16,7 @@
 defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: LayerProcessor
   def jstatic_method?(_, _), do: false
 
@@ -64,7 +65,7 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
             l_size = JR.call(l_layerManager, :jm_getSize, [])
             JR.lset(f, :collidableInterfaceCompositeInterface2, nil)
             JR.lset(f, :collidableBase2, nil)
-            (jloop_n66077 = fn jloop_n66077, l_index ->
+            (jloop_n70673 = fn jloop_n70673, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :collidableInterfaceCompositeInterface2, JR.call(l_layerManager, :jm_getLayerAt, [l_index]))
                 JR.lset(f, :collidableBase2, JR.call(JR.lget(f, :collidableInterfaceCompositeInterface2), :jm_getCollidableInferface, []))
@@ -72,10 +73,10 @@ defmodule OptimizedAllBinaryCollisionLayerProcessorForCollidableLayer do
                     JR.call(l_collidableBase, :jm_collide, [l_collidableInterfaceCompositeInterface, JR.lget(f, :collidableInterfaceCompositeInterface2)])
                     JR.call(JR.lget(f, :collidableBase2), :jm_collide, [JR.lget(f, :collidableInterfaceCompositeInterface2), l_collidableInterfaceCompositeInterface])
                 end
-                jloop_n66077.(jloop_n66077, JR.int32(l_index + 1))
+                jloop_n70673.(jloop_n70673, JR.int32(l_index + 1))
               end
             end
-            jloop_n66077.(jloop_n66077, JR.int32(p_startIndex + 1)))
+            jloop_n70673.(jloop_n70673, JR.int32(p_startIndex + 1)))
         end
     end)
   end

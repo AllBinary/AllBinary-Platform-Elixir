@@ -16,6 +16,7 @@
 defmodule BasicInputMappingHelpPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HelpPaintable
   def jstatic_method?(_, _), do: false
 
@@ -35,7 +36,7 @@ defmodule BasicInputMappingHelpPaintable do
     _ = f
     _ = this
         
-        JR.put(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
+        JR.rput(this, :NONE, JR.get(GameKeyFactory.jm_getInstance(), :NONE))
     nil
   end
 
@@ -52,7 +53,7 @@ defmodule BasicInputMappingHelpPaintable do
       _ = f
         HelpPaintable.jinit(this, "Help Screen", JR.get(BasicColorFactory.jm_getInstance(), :BLACK), p_basicColor)
         BasicInputMappingHelpPaintable.jinitfields(this)
-        JR.put(this, :gameInputMappingArray, p_gameInputMappingArray)
+        JR.rput(this, :gameInputMappingArray, p_gameInputMappingArray)
         JR.call(this, :jm_update, [JR.get(this, :NONE), JR.get(this, :NONE)])
     end)
   end
@@ -71,17 +72,17 @@ defmodule BasicInputMappingHelpPaintable do
         JR.lset(f, :gameInputMapping, nil)
         JR.lset(f, :gameKey, nil)
         JR.lset(f, :list, nil)
-        (jloop_n66588 = fn jloop_n66588, l_index ->
+        (jloop_n69733 = fn jloop_n69733, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :gameInputMapping, JR.aget(JR.get(this, :gameInputMappingArray), l_index))
             JR.lset(f, :gameKey, JR.call(JR.lget(f, :gameInputMapping), :jm_getGameKey, []))
             JR.lset(f, :list, JR.call(JR.call(l_gameKeyMapping, :jm_getInputMapping, []), :jm_getMappedInput, [JR.lget(f, :gameKey)]))
             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
             JR.aset(l_keyInfo, l_index, JR.call(JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [JR.call(JR.lget(f, :gameInputMapping), :jm_getName, [])]), :jm_append, [l_EQUAL]), :jm_append, [__MODULE__.jm_get(this, JR.lget(f, :list))]), :jm_toString, []))
-            jloop_n66588.(jloop_n66588, JR.int32(l_index + 1))
+            jloop_n69733.(jloop_n69733, JR.int32(l_index + 1))
           end
         end
-        jloop_n66588.(jloop_n66588, 0))
+        jloop_n69733.(jloop_n69733, 0))
         JR.scall(HelpPaintable, :jm_setInputInfoP, [this, l_keyInfo])
     end)
   end
@@ -97,7 +98,7 @@ defmodule BasicInputMappingHelpPaintable do
         l_AND = "and "
         JR.lset(f, :key, nil)
         l_size = JR.call(p_keyList, :jm_size, [])
-        (jloop_n67263 = fn jloop_n67263, l_index ->
+        (jloop_n70408 = fn jloop_n70408, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :key, JR.aget(JR.get(p_keyList, :objectArray), l_index))
             JR.call(l_stringBuffer, :jm_append, [JR.call(JR.lget(f, :key), :jm_getName, [])])
@@ -113,10 +114,10 @@ defmodule BasicInputMappingHelpPaintable do
                     end
                 end
             end
-            jloop_n67263.(jloop_n67263, JR.int32(l_index + 1))
+            jloop_n70408.(jloop_n70408, JR.int32(l_index + 1))
           end
         end
-        jloop_n67263.(jloop_n67263, 0))
+        jloop_n70408.(jloop_n70408, 0))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

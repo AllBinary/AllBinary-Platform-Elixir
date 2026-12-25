@@ -14,18 +14,33 @@
 # package org.allbinary.game.ag.ai.scroller
 
 defmodule PacePatrolAI do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: BasePatrolAI
   def jinterfaces(), do: [TrackingEventListenerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_processAI), do: AllBinaryLayerManager
+  def jparam_type(:jm_onEvent), do: AllBinaryEventObject
+  def jparam_type(:jm_onMovement), do: TrackingEvent
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :trackingList, nil)
+    JR.put(this, :firingDistance, 0)
+    JR.put(this, :isFollowLimitedByTerrain, false)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :trackingList, nil)
-    JR.put(this, :firingDistance, 0)
-    JR.put(this, :isFollowLimitedByTerrain, false)
         
-        JR.put(this, :firingDistance, 0)
+        
         JR.put(this, :isFollowLimitedByTerrain, false)
     nil
   end
@@ -41,13 +56,10 @@ defmodule PacePatrolAI do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :hashtable, p_hashtable)
-      JR.lset(f, :ownerLayerInterface, p_ownerLayerInterface)
-      JR.lset(f, :gameInput, p_gameInput)
-        BasePatrolAI.jinit(this, JR.lget(f, :hashtable), JR.lget(f, :ownerLayerInterface), JR.lget(f, :gameInput))
+        BasePatrolAI.jinit(this, p_hashtable, p_ownerLayerInterface, p_gameInput)
         PacePatrolAI.jinitfields(this)
         JR.call(TrackingEventHandler.jm_getInstance(), :jm_addListenerInterface, [this])
-        JR.put(this, :trackingList, BasicArrayListD.jnew())
+        JR.rput(this, :trackingList, BasicArrayListD.jnew())
     end)
   end
 
@@ -55,31 +67,29 @@ defmodule PacePatrolAI do
   def jm_processAI(this, p_allBinaryLayerManager) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :allBinaryLayerManager, p_allBinaryLayerManager)
+      _ = nil
         JR.call(this, :jm_update, [])
-        JR.lset(f, :direction, JR.call(this, :jm_setFiringDirectionForTargetIfInRange, []))
-        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
-        if (JR.lget(f, :direction) == JR.get(JR.lget(f, :directionFactory), :LEFT)) do
+        l_direction = __MODULE__.jm_setFiringDirectionForTargetIfInRange(this)
+        l_directionFactory = DirectionFactory.jm_getInstance()
+        if (l_direction == JR.get(l_directionFactory, :LEFT)) do
             if ((JR.get(this, :lastKeyDirection) != JR.get(this, :keyDirection)) || !JR.get(this, :isFollowLimitedByTerrain)) do
-                BasePatrolAI.jm_processKeyAI(this, Canvas.jstatic_LEFT())
+                JR.scall(BasePatrolAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_LEFT()])
             end
-            JR.put(this, :keyDirection, Canvas.jstatic_LEFT())
-            JR.put(this, :lastKeyDirection, JR.get(this, :keyDirection))
-            JR.put(this, :xTotalDistance, 0)
-            BasePatrolAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM1())
+            JR.rput(this, :keyDirection, MidpCanvas.jstatic_LEFT())
+            JR.rput(this, :lastKeyDirection, JR.get(this, :keyDirection))
+            JR.rput(this, :xTotalDistance, 0)
+            JR.scall(BasePatrolAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM1()])
         else
-            if (JR.lget(f, :direction) == JR.get(JR.lget(f, :directionFactory), :RIGHT)) do
+            if (l_direction == JR.get(l_directionFactory, :RIGHT)) do
             if ((JR.get(this, :lastKeyDirection) != JR.get(this, :keyDirection)) || !JR.get(this, :isFollowLimitedByTerrain)) do
-                BasePatrolAI.jm_processKeyAI(this, Canvas.jstatic_RIGHT())
+                JR.scall(BasePatrolAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_RIGHT()])
             end
-            JR.put(this, :keyDirection, Canvas.jstatic_RIGHT())
-            JR.put(this, :lastKeyDirection, JR.get(this, :keyDirection))
-            JR.put(this, :xTotalDistance, 0)
-            BasePatrolAI.jm_processKeyAI(this, Canvas.jstatic_KEY_NUM1())
+            JR.rput(this, :keyDirection, MidpCanvas.jstatic_RIGHT())
+            JR.rput(this, :lastKeyDirection, JR.get(this, :keyDirection))
+            JR.rput(this, :xTotalDistance, 0)
+            JR.scall(BasePatrolAI, :jm_processKeyAI, [this, MidpCanvas.jstatic_KEY_NUM1()])
         else
-            BasePatrolAI.jm_processKeyAI(this, JR.get(this, :keyDirection))
+            JR.scall(BasePatrolAI, :jm_processKeyAI, [this, JR.get(this, :keyDirection)])
         end
         end
     end)
@@ -91,36 +101,39 @@ defmodule PacePatrolAI do
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :directionFactory, DirectionFactory.jm_getInstance())
-        JR.lset(f, :ownerLayerInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-        JR.lset(f, :direction, JR.get(JR.lget(f, :directionFactory), :NOT_BORDERED_WITH))
+        l_directionFactory = DirectionFactory.jm_getInstance()
+        l_ownerLayerInterface = JR.call(this, :jm_getOwnerLayerInterface, [])
+        JR.lset(f, :direction, JR.get(l_directionFactory, :NOT_BORDERED_WITH))
         JR.lset(f, :lastTrackingEvent, nil)
         JR.lset(f, :lastTrackingLayerInterface, nil)
         JR.lset(f, :directionCompositeInterface, nil)
-        JR.lset(f, :size, JR.call(JR.get(this, :trackingList), :jm_size, []))
-        JR.lset(f, :index, 0)
-        JR.jfor(fn -> (JR.lget(f, :index) < JR.lget(f, :size)) end, fn -> JR.lpostinc(f, :index, 1) end, fn ->
+        l_size = JR.call(JR.get(this, :trackingList), :jm_size, [])
+        (jloop_n73301 = fn jloop_n73301, l_index ->
+          if (l_index < l_size) do
             JR.lset(f, :lastTrackingEvent, JR.call(JR.get(this, :trackingList), :jm_get, [0]))
             JR.lset(f, :lastTrackingLayerInterface, JR.call(JR.lget(f, :lastTrackingEvent), :jm_getLayerInterface, []))
-            JR.lset(f, :x, JR.call(JR.lget(f, :lastTrackingLayerInterface), :jm_getXP, []))
-            JR.lset(f, :y, JR.call(JR.lget(f, :lastTrackingLayerInterface), :jm_getYP, []))
-            JR.lset(f, :yDistance, ((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getYP, []) - JR.lget(f, :y)) - JR.call(JR.lget(f, :ownerLayerInterface), :jm_getHeight, [])))
-            JR.lset(f, :xDistance, ((JR.call(JR.lget(f, :ownerLayerInterface), :jm_getXP, []) - JR.lget(f, :x)) - JR.call(JR.lget(f, :ownerLayerInterface), :jm_getWidth, [])))
-            JR.lset(f, :absXDistance, abs(JR.lget(f, :xDistance)))
-            JR.lset(f, :absYDistance, abs(JR.lget(f, :yDistance)))
-            if (JR.lget(f, :absYDistance) <= 100) do
-                if (JR.lget(f, :absXDistance) < div(JR.call(this, :jm_getFiringDistance, []), 2)) do
+            l_x = JR.call(JR.lget(f, :lastTrackingLayerInterface), :jm_getXP, [])
+            l_y = JR.call(JR.lget(f, :lastTrackingLayerInterface), :jm_getYP, [])
+            l_yDistance = JR.int32(JR.int32(JR.call(l_ownerLayerInterface, :jm_getYP, []) - l_y) - JR.call(l_ownerLayerInterface, :jm_getHeight, []))
+            l_xDistance = JR.int32(JR.int32(JR.call(l_ownerLayerInterface, :jm_getXP, []) - l_x) - JR.call(l_ownerLayerInterface, :jm_getWidth, []))
+            l_absXDistance = JR.jabs(l_xDistance)
+            l_absYDistance = JR.jabs(l_yDistance)
+            if (l_absYDistance <= 100) do
+                if (l_absXDistance < div(JR.implicit(this, __MODULE__, :jm_getFiringDistance, []), 2)) do
                     JR.lset(f, :directionCompositeInterface, JR.call(this, :jm_getOwnerLayerInterface, []))
-                    if ((JR.lget(f, :xDistance) < 0) && (JR.call(JR.lget(f, :directionCompositeInterface), :jm_getDirection, []) == JR.get(JR.lget(f, :directionFactory), :RIGHT))) do
-                        JR.lset(f, :direction, JR.get(JR.lget(f, :directionFactory), :RIGHT))
+                    if ((l_xDistance < 0) && (JR.call(JR.lget(f, :directionCompositeInterface), :jm_getDirection, []) == JR.get(l_directionFactory, :RIGHT))) do
+                        JR.lset(f, :direction, JR.get(l_directionFactory, :RIGHT))
                     else
-                        if ((JR.lget(f, :xDistance) > 0) && (JR.call(JR.lget(f, :directionCompositeInterface), :jm_getDirection, []) == JR.get(JR.lget(f, :directionFactory), :LEFT))) do
-                        JR.lset(f, :direction, JR.get(JR.lget(f, :directionFactory), :LEFT))
+                        if ((l_xDistance > 0) && (JR.call(JR.lget(f, :directionCompositeInterface), :jm_getDirection, []) == JR.get(l_directionFactory, :LEFT))) do
+                        JR.lset(f, :direction, JR.get(l_directionFactory, :LEFT))
                     end
                     end
                 end
             end
-        end)
+            jloop_n73301.(jloop_n73301, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73301.(jloop_n73301, 0))
         throw({:jreturn, JR.lget(f, :direction)})
     end)
   end
@@ -129,8 +142,7 @@ defmodule PacePatrolAI do
   def jm_disable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
@@ -139,9 +151,7 @@ defmodule PacePatrolAI do
   def jm_onEvent(this, p_eventObject) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :eventObject, p_eventObject)
+      _ = nil
         ForcedLogUtil.jm_log(JR.get(EventStrings.jm_getInstance(), :PERFORMANCE_MESSAGE), this)
     end)
   end
@@ -150,32 +160,24 @@ defmodule PacePatrolAI do
   def jm_onMovement(this, p_trackingEvent) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :trackingEvent, p_trackingEvent)
+      _ = nil
         JR.call(JR.get(this, :trackingList), :jm_clear, [])
-        JR.call(JR.get(this, :trackingList), :jm_add, [JR.lget(f, :trackingEvent)])
+        JR.call(JR.get(this, :trackingList), :jm_add, [p_trackingEvent])
     end)
   end
 
 
   def jm_getFiringDistance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :firingDistance)})
-    end)
+    _ = this
+    JR.get(this, :firingDistance)
   end
 
 
   def jm_setFiringDistance(this, p_firingDistance) when is_integer(p_firingDistance) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :firingDistance, p_firingDistance)
-        JR.put(this, :firingDistance, JR.lget(f, :firingDistance))
+      _ = nil
+        JR.put(this, :firingDistance, p_firingDistance)
     end)
   end
 

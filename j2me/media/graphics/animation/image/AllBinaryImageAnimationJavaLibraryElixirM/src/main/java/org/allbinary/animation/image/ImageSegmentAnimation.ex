@@ -16,6 +16,7 @@
 defmodule ImageSegmentAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ImageAnimation
   def jstatic_method?(_, _), do: false
 
@@ -63,8 +64,8 @@ defmodule ImageSegmentAnimation do
         JR.put(this, :startY, 0)
         JR.put(this, :drawWidth, JR.call(JR.call(this, :jm_getImage, []), :jm_getWidth, []))
         JR.put(this, :drawHeight, JR.call(JR.call(this, :jm_getImage, []), :jm_getHeight, []))
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :drawHeight)))
-        JR.put(this, :sequenceArray, p_sequenceArray)
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(JR.get(this, :drawHeight)))
+        JR.rput(this, :sequenceArray, p_sequenceArray)
     end)
   end
 
@@ -114,7 +115,7 @@ defmodule ImageSegmentAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :sequenceArray, p_sequenceArray)
+        JR.rput(this, :sequenceArray, p_sequenceArray)
     end)
   end
 

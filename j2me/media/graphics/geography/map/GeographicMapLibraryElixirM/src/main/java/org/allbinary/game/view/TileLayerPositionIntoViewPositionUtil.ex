@@ -16,6 +16,7 @@
 defmodule TileLayerPositionIntoViewPositionUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_init, 2), do: true
   def jstatic_method?(_, _), do: false
@@ -49,14 +50,11 @@ defmodule TileLayerPositionIntoViewPositionUtil do
 
   def jm_init(p_gameCanvasInterface, p_viewPosition) do
     JR.method(fn ->
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :gameCanvasInterface, p_gameCanvasInterface)
-      JR.lset(f, :viewPosition, p_viewPosition)
-        JR.lset(f, :geographicMapCompositeInterface, JR.call(JR.lget(f, :gameCanvasInterface), :jm_getLayerManager, []))
-        JR.lset(f, :geographicMapInterface, JR.aget(JR.call(JR.lget(f, :geographicMapCompositeInterface), :jm_getGeographicMapInterface, []), 0))
-        JR.lset(f, :tiledLayer, JR.call(JR.lget(f, :geographicMapInterface), :jm_getAllBinaryTiledLayer, []))
-        JR.call(JR.lget(f, :viewPosition), :jm_setTiledLayer, [JR.lget(f, :tiledLayer)])
+      _ = nil
+        l_geographicMapCompositeInterface = JR.call(p_gameCanvasInterface, :jm_getLayerManager, [])
+        l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
+        l_tiledLayer = JR.call(l_geographicMapInterface, :jm_getAllBinaryTiledLayer, [])
+        JR.call(p_viewPosition, :jm_setTiledLayer, [l_tiledLayer])
     end)
   end
 end

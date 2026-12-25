@@ -1,57 +1,95 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2022 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt.image.BufferedImage
-% import java.io.IOException
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2022 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('CanvasTrimUtil').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule CanvasTrimUtil do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, instance}, 'CanvasTrimUtil':new()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
-'$init'(This) ->
-    init_fields(This).
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(CanvasTrimUtil.jnew()) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :stringUtil, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
 
-getInstance() ->
-        get({'CanvasTrimUtil', instance}).
+  def jm_getInstance() do
+    JR.class_init(__MODULE__)
+    CanvasTrimUtil.jstatic_instance()
+  end
 
-% throws IOException
-process(This, ImageProcessorInput, CutCanvasFromLeftReduction, CutCanvasFromTopReduction, CutCanvasFromRightReduction, CutCanvasFromBottomReduction, Visitor) when is_integer(CutCanvasFromLeftReduction), is_integer(CutCanvasFromTopReduction), is_integer(CutCanvasFromRightReduction), is_integer(CutCanvasFromBottomReduction) ->
-        BufferedImageArray = (get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
-        SubBufferedImageArray = array:new(array:size(BufferedImageArray), {default, undefined}),
-        Size = array:size(BufferedImageArray),
-        put({local, bufferedImage}, undefined),
-        lists:foreach(fun(Index) ->
-            put({local, bufferedImage}, array:get(Index, BufferedImageArray)),
-            array:set(Index, (get({get({local, bufferedImage}), '$class'})):getSubimage(get({local, bufferedImage}), CutCanvasFromLeftReduction, CutCanvasFromTopReduction, (((get({get({local, bufferedImage}), '$class'})):getWidth(get({local, bufferedImage})) - CutCanvasFromLeftReduction) - CutCanvasFromRightReduction), (((get({get({local, bufferedImage}), '$class'})):getHeight(get({local, bufferedImage})) - CutCanvasFromTopReduction) - CutCanvasFromBottomReduction)), SubBufferedImageArray),
-            (get({Visitor, '$class'})):visit(Visitor, array:get(Index, SubBufferedImageArray), get({get({This, stringUtil}), 'EMPTY_STRING'}), Index)
-        end, lists:seq(0, Size - 1)).
+
+  def jm_process(this, p_imageProcessorInput, p_cutCanvasFromLeftReduction, p_cutCanvasFromTopReduction, p_cutCanvasFromRightReduction, p_cutCanvasFromBottomReduction, p_visitor) when is_integer(p_cutCanvasFromLeftReduction) and is_integer(p_cutCanvasFromTopReduction) and is_integer(p_cutCanvasFromRightReduction) and is_integer(p_cutCanvasFromBottomReduction) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_bufferedImageArray = JR.call(p_imageProcessorInput, :jm_getBufferedImageArray, [])
+        l_subBufferedImageArray = JR.anew(JR.alength(l_bufferedImageArray), nil)
+        l_size = JR.alength(l_bufferedImageArray)
+        JR.lset(f, :bufferedImage, nil)
+        (jloop_n67779 = fn jloop_n67779, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :bufferedImage, JR.aget(l_bufferedImageArray, l_index))
+            JR.aset(l_subBufferedImageArray, l_index, JR.call(JR.lget(f, :bufferedImage), :jm_getSubimage, [p_cutCanvasFromLeftReduction, p_cutCanvasFromTopReduction, ((JR.call(JR.lget(f, :bufferedImage), :jm_getWidth, []) - p_cutCanvasFromLeftReduction) - p_cutCanvasFromRightReduction), ((JR.call(JR.lget(f, :bufferedImage), :jm_getHeight, []) - p_cutCanvasFromTopReduction) - p_cutCanvasFromBottomReduction)]))
+            JR.call(p_visitor, :jm_visit, [JR.aget(l_subBufferedImageArray, l_index), JR.get(JR.get(this, :stringUtil), :EMPTY_STRING), l_index])
+            jloop_n67779.(jloop_n67779, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n67779.(jloop_n67779, 0))
+    end)
+  end
+end
+
 

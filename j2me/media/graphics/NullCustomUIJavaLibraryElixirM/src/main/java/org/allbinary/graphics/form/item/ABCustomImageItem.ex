@@ -2,13 +2,25 @@
 # package org.allbinary.graphics.form.item
 
 defmodule ABCustomImageItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: ABCustomItem
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :yOffset, 0)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :yOffset, 0)
         JR.put(this, :yOffset, 0)
     nil
   end
@@ -24,25 +36,15 @@ defmodule ABCustomImageItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :image, p_image)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :basicColor, p_basicColor)
-      JR.lset(f, :yOffset, p_yOffset)
-        ABCustomItem.jinit(this, JR.lget(f, :label), JR.lget(f, :basicColor), JR.lget(f, :basicColor))
+        ABCustomItem.jinit(this, p_label, p_basicColor, p_basicColor)
         ABCustomImageItem.jinitfields(this)
     end)
   end
 
 
   def jm_getImage(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullImage.jstatic_NULL_IMAGE()})
-    end)
+    _ = this
+    NullImage.jstatic_NULL_IMAGE()
   end
 end
 

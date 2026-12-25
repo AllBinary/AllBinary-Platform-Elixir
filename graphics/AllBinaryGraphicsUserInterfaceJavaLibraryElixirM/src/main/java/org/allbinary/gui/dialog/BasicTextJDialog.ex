@@ -1,87 +1,144 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.gui.dialog
-% import org.allbinary.thread.ARunnable
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.gui.dialog
 
--module('BasicTextJDialog').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicTextJDialog do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JDialog', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JDialog
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, closeListenerInterface}, undefined),
-    put({This, jButton1}, undefined),
-    put({This, textJLabel}, undefined),
-    ok.
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(:jm_addCloseListener), do: CloseJDialogListenerInterface
+  def jparam_type(:jm_jButton1ActionPerformed), do: ActionEvent
+  def jparam_type(_), do: nil
 
 
-new(Parent, Modal, Text) when is_boolean(Modal), (is_list(Text) orelse Text =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Parent, Modal, Text),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :closeListenerInterface, nil)
+    JR.put(this, :jButton1, nil)
+    JR.put(this, :textJLabel, nil)
+    nil
+  end
 
-'$init'(This, Parent, Modal, Text) when is_boolean(Modal), (is_list(Text) orelse Text =:= undefined) ->
-        'JDialog':'$init'(This, Parent, Modal),
-        init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        (get({This, '$class'})):setText(This, Text).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-        (get({get({This, textJLabel}), '$class'})):setText(get({This, textJLabel}), Text).
 
-addCloseListener(This, CloseListenerInterface) ->
-        put({This, closeListenerInterface}, CloseListenerInterface).
+  def jnew(p_parent, p_modal, p_text) when is_boolean(p_modal) and (is_binary(p_text) or is_nil(p_text)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parent, p_modal, p_text)
+    this
+  end
 
-new(Text) when (is_list(Text) orelse Text =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Text),
-    This.
+  def jinit(this, p_parent, p_modal, p_text) when is_boolean(p_modal) and (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JDialog.jinit(this, p_parent, p_modal)
+        BasicTextJDialog.jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.call(this, :jm_setText, [p_text])
+    end)
+  end
 
-'$init'(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-    'JDialog':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        (get({get({This, textJLabel}), '$class'})):setText(get({This, textJLabel}), Text).
 
-initComponents(This) ->
-        put({This, jButton1}, 'JButton':new()),
-        put({This, textJLabel}, 'JLabel':new()),
-        (get({This, '$class'})):setDefaultCloseOperation(This, get({get({get({'javax', swing}), 'WindowConstants'}), 'DISPOSE_ON_CLOSE'})),
-        (get({get({This, jButton1}), '$class'})):setText(get({This, jButton1}), "OK"),
-        (get({get({This, jButton1}), '$class'})):addActionListener(get({This, jButton1}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, textJLabel}), '$class'})):setText(get({This, textJLabel}), "No Text Set"),
-        Layout = 'GroupLayout':new((get({This, '$class'})):getContentPane(This)),
-        (fun(Target_N66519) -> (get({Target_N66519, '$class'})):setLayout(Target_N66519, Layout) end)((get({This, '$class'})):getContentPane(This)),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66567) -> (get({Target_N66567, '$class'})):addGroup(Target_N66567, (fun(Target_N66635) -> (get({Target_N66635, '$class'})):addContainerGap(Target_N66635) end)((fun(Target_N66642) -> (get({Target_N66642, '$class'})):addGroup(Target_N66642, (fun(Target_N66667) -> (get({Target_N66667, '$class'})):addGroup(Target_N66667, (fun(Target_N66804) -> (get({Target_N66804, '$class'})):addComponent(Target_N66804, get({This, textJLabel}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 184, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N66811) -> (get({Target_N66811, '$class'})):addContainerGap(Target_N66811) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((fun(Target_N66674) -> (get({Target_N66674, '$class'})):addGroup(Target_N66674, (fun(Target_N66742) -> (get({Target_N66742, '$class'})):addComponent(Target_N66742, get({This, jButton1})) end)((fun(Target_N66749) -> (get({Target_N66749, '$class'})):addGap(Target_N66749, 80, 80, 80) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66929) -> (get({Target_N66929, '$class'})):addGroup(Target_N66929, (fun(Target_N66997) -> (get({Target_N66997, '$class'})):addComponent(Target_N66997, get({This, jButton1})) end)((fun(Target_N67004) -> (get({Target_N67004, '$class'})):addGap(Target_N67004, 30, 30, 30) end)((fun(Target_N67011) -> (get({Target_N67011, '$class'})):addComponent(Target_N67011, get({This, textJLabel}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 20, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N67018) -> (get({Target_N67018, '$class'})):addGap(Target_N67018, 20, 20, 20) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({This, '$class'})):pack(This).
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :textJLabel), :jm_setText, [p_text])
+    end)
+  end
 
-jButton1ActionPerformed(This, Evt) ->
-        (get({This, '$class'})):setVisible(This, false),
-        case (get({This, closeListenerInterface}) =/= undefined) of
-            true ->
-            (get({get({This, closeListenerInterface}), '$class'})):onClose(get({This, closeListenerInterface}));
-            false -> ok
-        end.
+  def jm_setText(this, a1), do: JR.scall(JDialog, :jm_setText, [this, a1])
 
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        (get({get({get({'java', awt}), 'EventQueue'}), '$class'})):invokeLater(get({get({'java', awt}), 'EventQueue'}), 'ARunnable':new() % Java anonymous class body: implement it as a module
-%             ok % run
-).
+
+  def jm_addCloseListener(this, p_closeListenerInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :closeListenerInterface, p_closeListenerInterface)
+    end)
+  end
+
+
+  def jnew(p_text) when (is_binary(p_text) or is_nil(p_text)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_text)
+    this
+  end
+
+  def jinit(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JDialog.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.call(JR.get(this, :textJLabel), :jm_setText, [p_text])
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :jButton1, JButton.jnew())
+        JR.rput(this, :textJLabel, JLabel.jnew())
+        JR.implicit(this, __MODULE__, :jm_setDefaultCloseOperation, [WindowConstants.jstatic_DISPOSE_ON_CLOSE()])
+        JR.call(JR.get(this, :jButton1), :jm_setText, ["OK"])
+        JR.call(JR.get(this, :jButton1), :jm_addActionListener, [BasicTextJDialog_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :textJLabel), :jm_setText, ["No Text Set"])
+        l_layout = GroupLayout.jnew(JR.implicit(this, __MODULE__, :jm_getContentPane, []))
+        JR.call(JR.implicit(this, __MODULE__, :jm_getContentPane, []), :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGap, [80, 80, 80]), :jm_addComponent, [JR.get(this, :jButton1)])]), :jm_addGroup, [JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :textJLabel), GroupLayout.jstatic_DEFAULT_SIZE(), 184, J.Short.jstatic_MAX_VALUE()])])]), :jm_addContainerGap, [])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGap, [20, 20, 20]), :jm_addComponent, [JR.get(this, :textJLabel), GroupLayout.jstatic_PREFERRED_SIZE(), 20, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addGap, [30, 30, 30]), :jm_addComponent, [JR.get(this, :jButton1)])])])
+        JR.implicit(this, __MODULE__, :jm_pack, [])
+    end)
+  end
+
+
+  def jm_jButton1ActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_setVisible, [false])
+        if (JR.get(this, :closeListenerInterface) != nil) do
+            JR.call(JR.get(this, :closeListenerInterface), :jm_onClose, [])
+        end
+    end)
+  end
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      _ = nil
+        EventQueue.jm_invokeLater(BasicTextJDialog_Anon_main_1.jnew())
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule TextFieldItemValidator do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ValidatorBase
   def jstatic_method?(_, _), do: false
 
@@ -55,7 +56,7 @@ defmodule TextFieldItemValidator do
       _ = f
       ValidatorBase.jinit(this)
       jinitfields(this)
-        JR.put(this, :textFieldItem, p_textFieldItem)
+        JR.rput(this, :textFieldItem, p_textFieldItem)
         JR.put(this, :min, p_min)
         JR.put(this, :max, p_max)
         JR.put(this, :allowOnEmpty, p_allowOnEmpty)

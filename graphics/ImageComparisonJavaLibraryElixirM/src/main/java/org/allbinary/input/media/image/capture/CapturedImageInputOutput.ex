@@ -1,64 +1,84 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.input.media.image.capture
-% import java.awt.image.BufferedImage
-% import org.allbinary.input.automation.ImageOutputData
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.java.number.LongUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.util.cache.AutomaticCacheInterface
-% import org.allbinary.logic.visual.media.MediaDataFactory
-% import org.allbinary.media.image.ImagePersistanceUtil
-% import org.allbinary.media.image.ImageUtil
-% import org.allbinary.media.image.cache.BufferedImageFrameCacheable
-% import org.allbinary.media.image.io.ImageIOInterface
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.input.media.image.capture
 
--module('CapturedImageInputOutput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ImageIOInterface
+defmodule CapturedImageInputOutput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ImageIOInterface]
+  def jstatic_method?(_, _), do: false
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    init_fields(This).
+  def jparam_type(:jm_save), do: J.Long
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-save(This, Frame) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        CapturedBufferedImageCacheable = ((fun(Target_N66116) -> (get({Target_N66116, '$class'})):get(Target_N66116, Frame) end)(('CapturedBufferedImagesCacheSingleton':getInstance()))),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (lists:concat(["Saving: ", (get({CapturedBufferedImageCacheable, '$class'})):toString(CapturedBufferedImageCacheable)])), This, get({CommonStrings, 'SAVE'})),
-        (get({This, '$class'})):save(This, (get({CapturedBufferedImageCacheable, '$class'})):getBufferedImage(CapturedBufferedImageCacheable), Frame).
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-save(This, BufferedImage, Frame) ->
-        CommonStrings = 'CommonStrings':getInstance(),
-        ImageUtil = 'ImageUtil':getInstance(),
-        FilePathStringBuffer = 'StringMaker':new(),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, get({'ImageOutputData', 'SAVE_PATH'})),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, 'LongUtil':fillIn((get({Frame, '$class'})):toString(Frame))),
-        (get({FilePathStringBuffer, '$class'})):append(FilePathStringBuffer, (fun(Target_N66628) -> (get({Target_N66628, '$class'})):getExtension(Target_N66628) end)(get({'MediaDataFactory':getInstance(), 'JPG'}))),
-        FilePath = (get({FilePathStringBuffer, '$class'})):toString(FilePathStringBuffer),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (lists:concat([lists:concat(["Image File Path: ", FilePath]), (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)])), This, get({CommonStrings, 'SAVE'})),
-        ImagePersistanceUtil = 'ImagePersistanceUtil':getInstance(),
-        (get({ImagePersistanceUtil, '$class'})):saveWithImageIO(ImagePersistanceUtil, FilePath, BufferedImage).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
+
+  def jinit(this) do
+    JObject.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_save(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_capturedBufferedImageCacheable = (JR.call((CapturedBufferedImagesCacheSingleton.jm_getInstance()), :jm_get, [p_frame]))
+        JR.call(JR.get(this, :logUtil), :jm_putF, [("Saving: " <> JR.str(JR.call(l_capturedBufferedImageCacheable, :jm_toString, []))), this, JR.get(l_commonStrings, :SAVE)])
+        JR.call(this, :jm_save, [JR.call(l_capturedBufferedImageCacheable, :jm_getBufferedImage, []), p_frame])
+    end)
+  end
+
+
+  def jm_save(this, p_bufferedImage, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_imageUtil = ImageUtil.jm_getInstance()
+        l_filePathStringBuffer = StringMaker.jnew()
+        JR.call(l_filePathStringBuffer, :jm_append, [ImageOutputData.jstatic_SAVE_PATH()])
+        JR.call(l_filePathStringBuffer, :jm_append, [LongUtil.jm_fillIn(JR.call(p_frame, :jm_toString, []))])
+        JR.call(l_filePathStringBuffer, :jm_append, [JR.call(JR.get(MediaDataFactory.jm_getInstance(), :JPG), :jm_getExtension, [])])
+        l_filePath = JR.call(l_filePathStringBuffer, :jm_toString, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [("Image File Path: " <> JR.str(l_filePath) <> JR.str(JR.call(l_imageUtil, :jm_toString, [p_bufferedImage]))), this, JR.get(l_commonStrings, :SAVE)])
+        l_imagePersistanceUtil = ImagePersistanceUtil.jm_getInstance()
+        JR.call(l_imagePersistanceUtil, :jm_saveWithImageIO, [l_filePath, p_bufferedImage])
+    end)
+  end
+end
+
 

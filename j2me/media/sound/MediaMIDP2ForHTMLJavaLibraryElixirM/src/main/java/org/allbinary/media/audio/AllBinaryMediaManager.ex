@@ -1,93 +1,132 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio
-% import javax.microedition.media.Manager
-% import javax.microedition.media.MediaException
-% import javax.microedition.media.Player
-% import org.allbinary.TsUtil
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.game.configuration.feature.GameFeatureFactory
-% import org.allbinary.graphics.canvas.transition.progress.ProgressCanvasFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--module('AllBinaryMediaManager').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+#MediaMIDP2ForHTMLJavaLibrary
+defmodule AllBinaryMediaManager do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'THIS'}, "AllBinaryMediaManagerHTML5"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_isMuted, 0), do: true
+  def jstatic_method?(:jm_setMuted, 1), do: true
+  def jstatic_method?(:jm_update, 0), do: true
+  def jstatic_method?(:jm_init, 1), do: true
+  def jstatic_method?(:jm_shutdown, 1), do: true
+  def jstatic_method?(:jm_createPlayer, 1), do: true
+  def jstatic_method?(:jm_playTone, 3), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_THIS(), do: "AllBinaryMediaManagerHTML5"
+  def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        ok.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
 
-isMuted() ->
-        false.
 
-setMuted(AMuted) when is_boolean(AMuted) ->
-        ok.
+  def jm_isMuted() do
+    false
+  end
 
-update() ->
-        true.
 
-% throws Exception
-init(SoundsFactoryInterface) ->
-        LogUtil = 'LogUtil':getInstance(),
-        CommonString = 'CommonStrings':getInstance(),
-        (get({LogUtil, '$class'})):putF(LogUtil, get({CommonString, 'START'}), get({'AllBinaryMediaManager', 'THIS'}), get({CommonString, 'INIT'})),
-        (fun(Target_N66223) -> (get({Target_N66223, '$class'})):addNormalPortion(Target_N66223, 50, "Media Manager") end)('ProgressCanvasFactory':getInstance()),
-        (fun(Target_N66262) -> (get({Target_N66262, '$class'})):init(Target_N66262) end)('Sounds':new(SoundsFactoryInterface)).
+  def jm_setMuted(p_aMuted) when is_boolean(p_aMuted) do
+    JR.method(fn ->
+      _ = nil
+        nil
+    end)
+  end
 
-% throws Exception
-shutdown(SoundsFactoryInterface) ->
-        (fun(Target_N66357) -> (get({Target_N66357, '$class'})):stopAll(Target_N66357) end)('Sounds':new(SoundsFactoryInterface)),
-        (fun(Target_N66392) -> (get({Target_N66392, '$class'})):closeAll(Target_N66392) end)('Sounds':new(SoundsFactoryInterface)),
-        (fun(Target_N66427) -> (get({Target_N66427, '$class'})):gc(Target_N66427) end)('TsUtil':getInstance()).
 
-% throws Exception
-createPlayer(Resource) when (is_list(Resource) orelse Resource =:= undefined) ->
-        try
-        case (fun(Target_N66515) -> (get({Target_N66515, '$class'})):isFeature(Target_N66515, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
-            true ->
-            case ((fun(Target_N66605) -> (get({Target_N66605, '$class'})):compareTo(Target_N66605, Resource, get({'Manager', 'TONE_DEVICE_LOCATOR'})) end)('TsUtil':getInstance()) =:= 0) of
-                true ->
-                throw({'$return', 'Manager':createPlayer(Resource)});
-                false ->
-                throw({'$return', 'Manager':createPlayer(string:slice(Resource, 0, ((string:length(Resource) - 4)) - (0)))})
-            end;
-            false ->
-            throw({'$return', get({'NoPlayer', 'NO_PLAYER'})})
+  def jm_update() do
+    true
+  end
+
+
+  def jm_init(p_soundsFactoryInterface) do
+    JR.method(fn ->
+      _ = nil
+        l_logUtil = LogUtil.jm_getInstance()
+        l_commonString = CommonStrings.jm_getInstance()
+        JR.call(l_logUtil, :jm_putF, [JR.get(l_commonString, :START), AllBinaryMediaManager.jstatic_THIS(), JR.get(l_commonString, :INIT)])
+        JR.call(ProgressCanvasFactory.jm_getInstance(), :jm_addNormalPortion, [50, "Media Manager"])
+        JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_init, [])
+    end)
+  end
+
+
+  def jm_shutdown(p_soundsFactoryInterface) do
+    JR.method(fn ->
+      _ = nil
+        JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_stopAll, [])
+        JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_closeAll, [])
+        JR.call(TsUtil.jm_getInstance(), :jm_gc, [])
+    end)
+  end
+
+
+  def jm_createPlayer(p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
+    JR.method(fn ->
+      _ = nil
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :SOUND)]) do
+            if (JR.call(TsUtil.jm_getInstance(), :jm_compareTo, [p_resource, Manager.jstatic_TONE_DEVICE_LOCATOR()]) == 0) do
+                throw({:jreturn, Manager.jm_createPlayer(p_resource)})
+            else
+                throw({:jreturn, Manager.jm_createPlayer(JR.substring(p_resource, 0, JR.int32(JR.string_length(p_resource) - 4)))})
+            end
+        else
+            throw({:jreturn, NoPlayer.jstatic_NO_PLAYER()})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws MediaException
-playTone(Frequency, Time, Volume) when is_integer(Frequency), is_integer(Time), is_integer(Volume) ->
-        case (fun(Target_N66853) -> (get({Target_N66853, '$class'})):isFeature(Target_N66853, get({'GameFeatureFactory':getInstance(), 'SOUND'})) end)('Features':getInstance()) of
-            true ->
-            'Manager':playTone(Frequency, Time, Volume);
-            false -> ok
-        end.
+
+  def jm_playTone(p_frequency, p_time, p_volume) when is_integer(p_frequency) and is_integer(p_time) and is_integer(p_volume) do
+    JR.method(fn ->
+      _ = nil
+        if JR.call(Features.jm_getInstance(), :jm_isFeature, [JR.get(GameFeatureFactory.jm_getInstance(), :SOUND)]) do
+            Manager.jm_playTone(p_frequency, p_time, p_volume)
+        end
+    end)
+  end
+end
+
 

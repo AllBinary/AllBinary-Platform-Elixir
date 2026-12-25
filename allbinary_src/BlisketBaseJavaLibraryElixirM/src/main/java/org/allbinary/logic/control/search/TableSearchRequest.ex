@@ -1,82 +1,161 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.control.search
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.control.search
 
--module('TableSearchRequest').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TableSearchRequest do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, xslFile}, undefined),
-    put({This, pageName}, undefined),
-    put({This, contentType}, undefined),
-    put({This, keywords}, undefined),
-    put({This, searchParams}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setKeywords), do: String
+  def jparam_type(:jm_setParams), do: SearchParams
+  def jparam_type(:jm_setXslFile), do: String
+  def jparam_type(:jm_setFileBaseName), do: String
+  def jparam_type(:jm_setContentType), do: String
+  def jparam_type(:jm_getFileBaseNameNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Keywords, SearchParams, XslFile, ContentType) when (is_list(Keywords) orelse Keywords =:= undefined), (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Keywords, SearchParams, XslFile, ContentType),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :xslFile, nil)
+    JR.put(this, :pageName, nil)
+    JR.put(this, :contentType, nil)
+    JR.put(this, :keywords, nil)
+    JR.put(this, :searchParams, nil)
+    nil
+  end
 
-'$init'(This, Keywords, SearchParams, XslFile, ContentType) when (is_list(Keywords) orelse Keywords =:= undefined), (is_list(XslFile) orelse XslFile =:= undefined), (is_list(ContentType) orelse ContentType =:= undefined) ->
-    init_fields(This),
-        put({This, keywords}, Keywords),
-        put({This, searchParams}, SearchParams),
-        put({This, xslFile}, XslFile),
-        put({This, pageName}, get({This, pageName})),
-        put({This, contentType}, ContentType).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+    nil
+  end
 
-setKeywords(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, keywords}, Value).
 
-setParams(This, SearchParams) ->
-        put({This, searchParams}, SearchParams).
+  def jnew(p_keywords, p_searchParams, p_xslFile, p_contentType) when (is_binary(p_keywords) or is_nil(p_keywords)) and (is_binary(p_xslFile) or is_nil(p_xslFile)) and (is_binary(p_contentType) or is_nil(p_contentType)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_keywords, p_searchParams, p_xslFile, p_contentType)
+    this
+  end
 
-setXslFile(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value).
+  def jinit(this, p_keywords, p_searchParams, p_xslFile, p_contentType) when (is_binary(p_keywords) or is_nil(p_keywords)) and (is_binary(p_xslFile) or is_nil(p_xslFile)) and (is_binary(p_contentType) or is_nil(p_contentType)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :keywords, p_keywords)
+        JR.rput(this, :searchParams, p_searchParams)
+        JR.rput(this, :xslFile, p_xslFile)
+        JR.rput(this, :pageName, JR.get(this, :pageName))
+        JR.rput(this, :contentType, p_contentType)
+    end)
+  end
 
-setFileBaseName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, pageName}, Value).
 
-setContentType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, contentType}, Value).
+  def jm_setKeywords(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :keywords, p_value)
+    end)
+  end
 
-getKeywords(This) ->
-        get({This, keywords}).
 
-getParams(This) ->
-        get({This, searchParams}).
+  def jm_setParams(this, p_searchParams) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :searchParams, p_searchParams)
+    end)
+  end
 
-% throws Exception
-getXslFile(This) ->
-        Path = lists:concat([((get({get({'TableSearchRequest', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TableSearchRequest', 'URLGLOBALS'})) + get({(get({get({'TableSearchRequest', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TableSearchRequest', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), get({This, xslFile})]),
-        Path.
 
-getFileBaseName(This) ->
-        get({This, pageName}).
+  def jm_setXslFile(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :xslFile, p_value)
+    end)
+  end
 
-getContentType(This) ->
-        get({This, contentType}).
 
-% throws Exception
-getFileBaseNameNode(This, Document) ->
-        'ModDomHelper':createNameValueNodes(Document, get({'SearchData', 'FILENAME'}), (get({This, '$class'})):getFileBaseName(This)).
+  def jm_setFileBaseName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :pageName, p_value)
+    end)
+  end
+
+
+  def jm_setContentType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :contentType, p_value)
+    end)
+  end
+
+
+  def jm_getKeywords(this) do
+    _ = this
+    JR.get(this, :keywords)
+  end
+
+
+  def jm_getParams(this) do
+    _ = this
+    JR.get(this, :searchParams)
+  end
+
+
+  def jm_getXslFile(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_path = JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)) <> JR.str(JR.get(this, :xslFile))
+        throw({:jreturn, l_path})
+    end)
+  end
+
+
+  def jm_getFileBaseName(this) do
+    _ = this
+    JR.get(this, :pageName)
+  end
+
+
+  def jm_getContentType(this) do
+    _ = this
+    JR.get(this, :contentType)
+  end
+
+
+  def jm_getFileBaseNameNode(this, p_document) do
+    _ = this
+    ModDomHelper.jm_createNameValueNodes(p_document, SearchData.jstatic_FILENAME(), JR.call(this, :jm_getFileBaseName, []))
+  end
+end
+
 

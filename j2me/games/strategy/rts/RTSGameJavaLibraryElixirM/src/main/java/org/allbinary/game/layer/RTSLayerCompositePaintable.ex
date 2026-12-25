@@ -16,6 +16,7 @@
 defmodule RTSLayerCompositePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -40,10 +41,10 @@ defmodule RTSLayerCompositePaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :upgradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :downGradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :UPGRADE, "Up: $")
-        JR.put(this, :DOWNGRADE, "Down: $-")
+        JR.rput(this, :upgradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :downGradeCost, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :UPGRADE, "Up: $")
+        JR.rput(this, :DOWNGRADE, "Down: $-")
         
     nil
   end
@@ -59,10 +60,9 @@ defmodule RTSLayerCompositePaintable do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :upgradableRTSLayerHudPaintable, p_upgradableRTSLayerHudPaintable)
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :upgradableRTSLayerHudPaintable, JR.lget(f, :upgradableRTSLayerHudPaintable))
+        JR.rput(this, :upgradableRTSLayerHudPaintable, p_upgradableRTSLayerHudPaintable)
     end)
   end
 
@@ -70,16 +70,14 @@ defmodule RTSLayerCompositePaintable do
   def jm_update(this, p_rtsLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rtsLayer, p_rtsLayer)
-        if JR.call(JR.lget(f, :rtsLayer), :jm_isUpgradeable, []) do
-            JR.call(this, :jm_setUpgradeCost, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :UPGRADE)]), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :rtsLayer), :jm_getUpgradeCost, []))]), :jm_toString, [])])
+      _ = nil
+        if JR.call(p_rtsLayer, :jm_isUpgradeable, []) do
+            JR.call(this, :jm_setUpgradeCost, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :UPGRADE)]), :jm_appendint, [JR.int32(JR.call(p_rtsLayer, :jm_getUpgradeCost, []))]), :jm_toString, [])])
         else
             JR.call(this, :jm_setUpgradeCost, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
         end
-        if JR.call(JR.lget(f, :rtsLayer), :jm_isDowngradeable, []) do
-            JR.call(this, :jm_setDownGradeCost, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :DOWNGRADE)]), :jm_appendint, [JR.int32(JR.call(JR.lget(f, :rtsLayer), :jm_getDowngradeCost, []))]), :jm_toString, [])])
+        if JR.call(p_rtsLayer, :jm_isDowngradeable, []) do
+            JR.call(this, :jm_setDownGradeCost, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :DOWNGRADE)]), :jm_appendint, [JR.call(p_rtsLayer, :jm_getDowngradeCost, [])]), :jm_toString, [])])
         else
             JR.call(this, :jm_setDownGradeCost, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
         end
@@ -90,11 +88,9 @@ defmodule RTSLayerCompositePaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getDownGradeCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY1), 0])
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.call(this, :jm_getUpgradeCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY), 0])
+      _ = nil
+        JR.call(p_graphics, :jm_drawString, [JR.call(this, :jm_getDownGradeCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY1), 0])
+        JR.call(p_graphics, :jm_drawString, [JR.call(this, :jm_getUpgradeCost, []), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :textX), JR.get(JR.get(this, :upgradableRTSLayerHudPaintable), :costY), 0])
     end)
   end
 
@@ -102,10 +98,8 @@ defmodule RTSLayerCompositePaintable do
   def jm_setUpgradeCost(this, p_upgradeCost) when (is_binary(p_upgradeCost) or is_nil(p_upgradeCost)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :upgradeCost, p_upgradeCost)
-        JR.put(this, :upgradeCost, JR.lget(f, :upgradeCost))
+      _ = nil
+        JR.rput(this, :upgradeCost, p_upgradeCost)
     end)
   end
 
@@ -113,22 +107,16 @@ defmodule RTSLayerCompositePaintable do
 
 
   def jm_getUpgradeCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :upgradeCost)})
-    end)
+    _ = this
+    JR.get(this, :upgradeCost)
   end
 
 
   def jm_setDownGradeCost(this, p_downGradeCost) when (is_binary(p_downGradeCost) or is_nil(p_downGradeCost)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :downGradeCost, p_downGradeCost)
-        JR.put(this, :downGradeCost, JR.lget(f, :downGradeCost))
+      _ = nil
+        JR.rput(this, :downGradeCost, p_downGradeCost)
     end)
   end
 
@@ -136,12 +124,8 @@ defmodule RTSLayerCompositePaintable do
 
 
   def jm_getDownGradeCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :downGradeCost)})
-    end)
+    _ = this
+    JR.get(this, :downGradeCost)
   end
 end
 

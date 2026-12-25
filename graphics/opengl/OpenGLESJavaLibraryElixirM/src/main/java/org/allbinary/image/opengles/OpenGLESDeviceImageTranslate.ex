@@ -16,6 +16,7 @@
 defmodule OpenGLESDeviceImageTranslate do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: OpenGLESImageTranslate
   def jstatic_method?(_, _), do: false
 
@@ -55,10 +56,12 @@ defmodule OpenGLESDeviceImageTranslate do
 
 
   def jm_translate(this, p_gl, p_openGLESImage, p_x, p_y) when is_number(p_x) and is_number(p_y) do
+    p_x = JR.f32(p_x)
+    p_y = JR.f32(p_y)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(p_openGLESImage, :imageProcessor), :jm_translate, [p_gl, JR.add(JR.get(this, :translateX), ((JR.get(JR.get(p_openGLESImage, :openGLESImageProperties), :scaleX) * p_x))), JR.add(JR.get(this, :translateY), ((JR.get(JR.get(p_openGLESImage, :openGLESImageProperties), :scaleY) * p_y)))])
+        JR.call(JR.get(p_openGLESImage, :imageProcessor), :jm_translate, [p_gl, (JR.get(this, :translateX) + ((JR.get(JR.get(p_openGLESImage, :openGLESImageProperties), :scaleX) * p_x))), (JR.get(this, :translateY) + ((JR.get(JR.get(p_openGLESImage, :openGLESImageProperties), :scaleY) * p_y)))])
     end)
   end
 

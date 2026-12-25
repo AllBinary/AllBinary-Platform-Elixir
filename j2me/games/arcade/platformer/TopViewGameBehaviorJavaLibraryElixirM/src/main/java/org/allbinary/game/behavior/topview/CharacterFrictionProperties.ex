@@ -16,6 +16,7 @@
 defmodule CharacterFrictionProperties do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: FrictionProperties
   def jstatic_method?(_, _), do: false
 
@@ -51,45 +52,30 @@ defmodule CharacterFrictionProperties do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :airFriction, p_airFriction)
-      JR.lset(f, :waterFriction, p_waterFriction)
-      JR.lset(f, :collisionFriction, p_collisionFriction)
       FrictionProperties.jinit(this)
       jinitfields(this)
-        JR.put(this, :AIR_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :airFriction)))
-        JR.put(this, :COLLISION_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :collisionFriction)))
-        JR.put(this, :WATER_FRICTION_NOMINATOR, (FrictionData.jm_getFrictionDenominator() - JR.lget(f, :waterFriction)))
+        JR.put(this, :AIR_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_airFriction))
+        JR.put(this, :COLLISION_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_collisionFriction))
+        JR.put(this, :WATER_FRICTION_NOMINATOR, JR.int32(FrictionData.jm_getFrictionDenominator() - p_waterFriction))
     end)
   end
 
 
   def jm_getWATER_FRICTION_NOMINATOR(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :WATER_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :WATER_FRICTION_NOMINATOR)
   end
 
 
   def jm_getAIR_FRICTION_NOMINATOR(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :AIR_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :AIR_FRICTION_NOMINATOR)
   end
 
 
   def jm_getCOLLISION_FRICTION_NOMINATOR(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :COLLISION_FRICTION_NOMINATOR)})
-    end)
+    _ = this
+    JR.get(this, :COLLISION_FRICTION_NOMINATOR)
   end
 end
 

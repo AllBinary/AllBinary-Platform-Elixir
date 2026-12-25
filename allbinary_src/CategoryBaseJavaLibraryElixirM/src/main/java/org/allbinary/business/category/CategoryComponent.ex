@@ -1,65 +1,103 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.category
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.logic.visual.transform.TransformInterface
-% import org.allbinary.logic.visual.transform.data.TransformDocumentInterface
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.category
 
--module('CategoryComponent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransformInterface
+defmodule CategoryComponent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('CategoryView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: CategoryView
+  def jinterfaces(), do: [TransformInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, 'NO_TYPE'}, 0),
-    ok.
+  def jparam_type(:jm_setTransformDocumentInterface), do: TransformDocumentInterface
+  def jparam_type(_), do: nil
 
 
-new(CategoryInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, CategoryInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :NO_TYPE, 0)
+    nil
+  end
 
-'$init'(This, CategoryInterface) ->
-        'CategoryView':'$init'(This, CategoryInterface),
-        init_fields(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.put(this, :NO_TYPE, 0)
+    nil
+  end
 
-getTypeId(This) ->
-        get({This, 'NO_TYPE'}).
 
-getTransformDocumentInterface(This) ->
-        undefined.
+  def jnew(p_categoryInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_categoryInterface)
+    this
+  end
 
-% throws Exception
-getTransformInfoInterface(This) ->
-        undefined.
+  def jinit(this, p_categoryInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        CategoryView.jinit(this, p_categoryInterface)
+        CategoryComponent.jinitfields(this)
+    end)
+  end
 
-setTransformDocumentInterface(This, ViewDocumentInterface) ->
-        ok.
 
-% throws Exception
-toXmlDoc(This) ->
-        Document = 'DomDocumentHelper':create(),
-        (get({Document, '$class'})):appendChild(Document, (fun(Target_N66111) -> (get({Target_N66111, '$class'})):toXmlNode(Target_N66111, Document) end)('CategoryView':new((get({This, '$class'})):getCategoryInterface(This)))),
-        Document.
+  def jm_getTypeId(this) do
+    _ = this
+    JR.get(this, :NO_TYPE)
+  end
 
-% throws Exception
-view(This) ->
-        undefined.
+
+  def jm_getTransformDocumentInterface(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_setTransformDocumentInterface(this, p_viewDocumentInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_document = DomDocumentHelper.jm_create()
+        JR.call(l_document, :jm_appendChild, [JR.call(CategoryView.jnew(JR.call(this, :jm_getCategoryInterface, [])), :jm_toXmlNode, [l_document])])
+        throw({:jreturn, l_document})
+    end)
+  end
+
+
+  def jm_view(this) do
+    _ = this
+    nil
+  end
+end
+
 

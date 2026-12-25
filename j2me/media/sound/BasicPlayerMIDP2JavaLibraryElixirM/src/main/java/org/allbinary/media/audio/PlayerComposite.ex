@@ -15,23 +15,39 @@
 
 #BasicPlayerMIDP2
 defmodule PlayerComposite do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [Controllable, Player]
+  def jstatic_method?(_, _), do: false
 
-  def jinitfields(this) do
-    f = JR.frame()
-    _ = f
+  def jparam_type(:jm_addPlayerListener), do: PlayerListener
+  def jparam_type(:jm_removePlayerListener), do: PlayerListener
+  def jparam_type(:jm_setTimeBase), do: TimeBase
+  def jparam_type(:jm_getControl), do: String
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :player, nil)
     JR.put(this, :timeElapsedHelper, nil)
     JR.put(this, :gameTickTimeDelayHelper, nil)
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
-        JR.put(this, :timeElapsedHelper, TimeDelayHelper.jnew(0))
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :timeElapsedHelper, TimeDelayHelper.jnew(0))
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
     nil
   end
 
@@ -46,12 +62,10 @@ defmodule PlayerComposite do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :player, p_player)
-      JR.lset(f, :repeatTime, p_repeatTime)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :player, JR.lget(f, :player))
-        JR.put(JR.get(this, :timeElapsedHelper), :delay, JR.lget(f, :repeatTime))
+        JR.rput(this, :player, p_player)
+        JR.put(JR.get(this, :timeElapsedHelper), :delay, p_repeatTime)
     end)
   end
 
@@ -59,10 +73,8 @@ defmodule PlayerComposite do
   def jm_addPlayerListener(this, p_playerListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerListener, p_playerListener)
-        JR.call(JR.get(this, :player), :jm_addPlayerListener, [JR.lget(f, :playerListener)])
+      _ = nil
+        JR.call(JR.get(this, :player), :jm_addPlayerListener, [p_playerListener])
     end)
   end
 
@@ -70,10 +82,8 @@ defmodule PlayerComposite do
   def jm_removePlayerListener(this, p_playerListener) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :playerListener, p_playerListener)
-        JR.call(JR.get(this, :player), :jm_removePlayerListener, [JR.lget(f, :playerListener)])
+      _ = nil
+        JR.call(JR.get(this, :player), :jm_removePlayerListener, [p_playerListener])
     end)
   end
 
@@ -81,8 +91,7 @@ defmodule PlayerComposite do
   def jm_close(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :player), :jm_close, [])
     end)
   end
@@ -91,60 +100,41 @@ defmodule PlayerComposite do
   def jm_deallocate(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :player), :jm_deallocate, [])
     end)
   end
 
 
   def jm_getContentType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :player), :jm_getContentType, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :player), :jm_getContentType, [])
   end
 
 
   def jm_getDuration(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :player), :jm_getDuration, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :player), :jm_getDuration, [])
   end
 
 
   def jm_getMediaTime(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :player), :jm_getMediaTime, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :player), :jm_getMediaTime, [])
   end
 
 
   def jm_getTimeBase(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call((JR.get(this, :player)), :jm_getTimeBase, [])})
-    end)
+    _ = this
+    JR.call((JR.get(this, :player)), :jm_getTimeBase, [])
   end
 
 
   def jm_setTimeBase(this, p_timeBase) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :timeBase, p_timeBase)
-        JR.call((JR.get(this, :player)), :jm_setTimeBase, [JR.lget(f, :timeBase)])
+      _ = nil
+        JR.call((JR.get(this, :player)), :jm_setTimeBase, [p_timeBase])
     end)
   end
 
@@ -157,9 +147,14 @@ defmodule PlayerComposite do
         try do
             JR.call(JR.get(this, :player), :jm_prefetch, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "prefetch", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -173,31 +168,30 @@ defmodule PlayerComposite do
         try do
             JR.call(JR.get(this, :player), :jm_realize, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "realize", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
 
 
   def jm_getState(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :player), :jm_getState, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :player), :jm_getState, [])
   end
 
 
   def jm_setLoopCount(this, p_count) when is_integer(p_count) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :count, p_count)
-        JR.call(JR.get(this, :player), :jm_setLoopCount, [JR.lget(f, :count)])
+      _ = nil
+        JR.call(JR.get(this, :player), :jm_setLoopCount, [p_count])
     end)
   end
 
@@ -207,14 +201,18 @@ defmodule PlayerComposite do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :now, p_now)
         try do
-            throw({:jreturn, JR.call(JR.get(this, :player), :jm_setMediaTime, [JR.lget(f, :now)])})
+            throw({:jreturn, JR.call(JR.get(this, :player), :jm_setMediaTime, [p_now])})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "setMediaTime", JR.lget(f, :e)])
             throw({:jreturn, -1})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -230,9 +228,14 @@ defmodule PlayerComposite do
                 JR.call(JR.get(this, :player), :jm_start, [])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :START_METHOD_NAME), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -246,30 +249,29 @@ defmodule PlayerComposite do
         try do
             JR.call(JR.get(this, :player), :jm_stop, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "stop", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
 
 
   def jm_getControl(this, p_controlType) when (is_binary(p_controlType) or is_nil(p_controlType)) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :controlType, p_controlType)
-        throw({:jreturn, JR.call(JR.get(this, :player), :jm_getControl, [JR.lget(f, :controlType)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :player), :jm_getControl, [p_controlType])
   end
 
 
   def jm_getControls(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         throw({:jexception, JR.exception("RuntimeException", "")})
     end)
   end
@@ -278,23 +280,16 @@ defmodule PlayerComposite do
   def jm_setVolume(this, p_leftVolume, p_rightVolume) when is_integer(p_leftVolume) and is_integer(p_rightVolume) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :leftVolume, p_leftVolume)
-      JR.lset(f, :rightVolume, p_rightVolume)
-        JR.lset(f, :controllable2, (JR.get(this, :player)))
-        JR.call(JR.lget(f, :controllable2), :jm_setVolume, [JR.lget(f, :leftVolume), JR.lget(f, :rightVolume)])
+      _ = nil
+        l_controllable2 = (JR.get(this, :player))
+        JR.call(l_controllable2, :jm_setVolume, [p_leftVolume, p_rightVolume])
     end)
   end
 
 
   def jm_getPlayerP(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :player)})
-    end)
+    _ = this
+    JR.get(this, :player)
   end
 end
 

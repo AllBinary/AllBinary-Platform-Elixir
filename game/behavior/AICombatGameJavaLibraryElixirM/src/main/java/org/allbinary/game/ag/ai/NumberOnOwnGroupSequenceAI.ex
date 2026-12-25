@@ -16,6 +16,7 @@
 defmodule NumberOnOwnGroupSequenceAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SequenceAI
   def jstatic_method?(_, _), do: false
 
@@ -50,7 +51,7 @@ defmodule NumberOnOwnGroupSequenceAI do
       _ = f
         SequenceAI.jinit(this, p_artificialIntelligenceInterface, p_ownerLayerInterface, p_gameInput)
         NumberOnOwnGroupSequenceAI.jinitfields(this)
-        JR.put(this, :numberOnSameTeam, p_numberOnSameTeam)
+        JR.rput(this, :numberOnSameTeam, p_numberOnSameTeam)
     end)
   end
 

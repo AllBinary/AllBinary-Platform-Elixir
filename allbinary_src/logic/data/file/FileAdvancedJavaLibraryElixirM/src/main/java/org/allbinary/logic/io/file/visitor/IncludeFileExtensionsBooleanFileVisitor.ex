@@ -1,63 +1,87 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.visitor
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.visitor
 
--module('IncludeFileExtensionsBooleanFileVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule IncludeFileExtensionsBooleanFileVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BooleanFileVisitor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BooleanFileVisitor
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(:jm_visit), do: AbFile
+  def jparam_type(_), do: nil
 
 
-new(FilterStringBasicArrayList) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilterStringBasicArrayList),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, FilterStringBasicArrayList) ->
-        'BooleanFileVisitor':'$init'(This, FilterStringBasicArrayList).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-visit(This, File) ->
-        try
-        case ((fun(Target_N65737) -> (get({Target_N65737, '$class'})):size(Target_N65737) end)((get({This, '$class'})):getFilterStringBasicArrayList(This)) =:= 0) of
-            true ->
-            throw({'$return', false});
-            false -> ok
-        end,
-        'BooleanFileVisitor':visit(This, File)
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
 
-visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameString =:= undefined) ->
-        try
-        FileNameAndExtension = (get({File, '$class'})):getPath(File),
-        case (string:length(FileNameAndExtension) > string:length(FileNameString)) of
-            true ->
-            StartIndex = (string:length(FileNameAndExtension) - string:length(FileNameString)),
-            FileName = string:slice(FileNameAndExtension, StartIndex),
-            case ((get({FileName, '$class'})):compareTo(FileName, FileNameString) =:= 0) of
-                true ->
-                throw({'$return', true});
-                false -> ok
-            end;
-            false -> ok
-        end,
-        false
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+  def jnew(p_filterStringBasicArrayList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filterStringBasicArrayList)
+    this
+  end
+
+  def jinit(this, p_filterStringBasicArrayList) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BooleanFileVisitor.jinit(this, p_filterStringBasicArrayList)
+        IncludeFileExtensionsBooleanFileVisitor.jinitfields(this)
+    end)
+  end
+
+
+  def jm_visit(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.call(JR.call(this, :jm_getFilterStringBasicArrayList, []), :jm_size, []) == 0) do
+            throw({:jreturn, false})
+        end
+        throw({:jreturn, JR.scall(BooleanFileVisitor, :jm_visit, [this, p_file])})
+    end)
+  end
+
+
+  def jm_visit(this, p_file, p_fileNameString) when (is_binary(p_fileNameString) or is_nil(p_fileNameString)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_fileNameAndExtension = JR.call(p_file, :jm_getPath, [])
+        if (JR.string_length(l_fileNameAndExtension) > JR.string_length(p_fileNameString)) do
+            l_startIndex = JR.int32(JR.string_length(l_fileNameAndExtension) - JR.string_length(p_fileNameString))
+            l_fileName = JR.substring(l_fileNameAndExtension, l_startIndex)
+            if (JR.call(l_fileName, :jm_compareTo, [p_fileNameString]) == 0) do
+                throw({:jreturn, true})
+            end
+        end
+        throw({:jreturn, false})
+    end)
+  end
+
+  def jm_visit(this, a1, a2), do: JR.scall(BooleanFileVisitor, :jm_visit, [this, a1, a2])
+end
+
 

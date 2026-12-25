@@ -16,6 +16,7 @@
 defmodule NullGameCanvas do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryGameCanvas
   def jstatic_method?(:jm_createNull, 0), do: true
   def jstatic_method?(:jm_getInstance, 0), do: true
@@ -26,12 +27,22 @@ defmodule NullGameCanvas do
   def jparam_type(:jm_draw), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
-def jstatic_NO_GAME(), do: JR.static_get(__MODULE__, :NO_GAME, fn -> "No Background Game" end)
+def jstatic_NO_GAME(), do: "No Background Game"
   def jstatic_set_NO_GAME(value), do: JR.static_put(__MODULE__, :NO_GAME, value)
-def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
+def jstatic_TYPE(), do: 1
   def jstatic_set_TYPE(value), do: JR.static_put(__MODULE__, :TYPE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,15 +61,21 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
   def jm_createNull() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       f = JR.frame()
       _ = f
         try do
             throw({:jreturn, NullGameCanvas.jnew(AllBinaryGameLayerManager.jm_getNullInstance())})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(LogUtil.jm_getInstance(), :jm_put, [JR.get(CommonStrings.jm_getInstance(), :EXCEPTION), "NullGameCanvas", JR.get(CommonStrings.jm_getInstance(), :GET_INSTANCE), JR.lget(f, :e)])
             throw({:jexception, JR.exception("RuntimeException", "")})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -66,6 +83,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
   def jm_getInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (NullGameCanvas.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             NullGameCanvas.jstatic_set_instance(NullGameCanvas.jm_createNull())
@@ -77,6 +95,7 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
 
   def jm_createCanvas(p_gameLayerManager) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_nullGameCanvas = NullGameCanvas.jnew(p_gameLayerManager)
         JR.call(l_nullGameCanvas, :jm_setInitialized, [true])
@@ -183,9 +202,14 @@ def jstatic_TYPE(), do: JR.static_get(__MODULE__, :TYPE, fn -> 1 end)
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END_RUNNABLE), this, JR.get(JR.get(this, :commonStrings), :RUN)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :RUN), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

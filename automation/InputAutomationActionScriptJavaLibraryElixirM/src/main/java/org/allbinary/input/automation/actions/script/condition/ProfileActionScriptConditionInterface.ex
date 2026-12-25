@@ -1,36 +1,61 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition
-% import org.allbinary.input.automation.actions.script.ProfileActionScriptItemInterface
-% import org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface
-% import org.allbinary.input.automation.actions.script.condition.processors.ProfileActionScriptProcessorInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition
 
--module('ProfileActionScriptConditionInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule ProfileActionScriptConditionInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProfileActionScriptNodeInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ProfileActionScriptNodeInterface, CustomTreeNodeInterface, ProfileActionScriptItemInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_addProcessor), do: ProfileActionScriptProcessorInterface
+  def jparam_type(:jm_removeProcessor), do: ProfileActionScriptProcessorInterface
+  def jparam_type(:jm_shouldProcess), do: J.Long
+  def jparam_type(_), do: nil
 
 
-addProcessor(This, ProfileActionProcessorInterface) ->
-    erlang:error({abstract_method, addProcessor}).
 
-removeProcessor(This, ProfileActionProcessorInterface) ->
-    erlang:error({abstract_method, removeProcessor}).
+  def jm_addProcessor(this, p_profileActionProcessorInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "addProcessor")})
+    end)
+  end
 
-% throws Exception
-shouldProcess(This, Frame) ->
-    erlang:error({abstract_method, shouldProcess}).
+
+  def jm_removeProcessor(this, p_profileActionProcessorInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "removeProcessor")})
+    end)
+  end
+
+
+  def jm_shouldProcess(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "shouldProcess")})
+    end)
+  end
+end
+
 

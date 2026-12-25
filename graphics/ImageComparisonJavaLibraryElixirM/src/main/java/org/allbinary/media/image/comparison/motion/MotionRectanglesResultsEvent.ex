@@ -1,49 +1,83 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.motion
-% import org.allbinary.logic.util.event.AllBinaryEventObject
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
--module('MotionRectanglesResultsEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MotionRectanglesResultsEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AllBinaryEventObject', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AllBinaryEventObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, frame}, undefined),
-    put({This, motionRectangles}, undefined),
-    ok.
+  def jparam_type(:jm_setMotionRectangles), do: MotionRectangles
+  def jparam_type(_), do: nil
 
 
-new(AnyType, Frame, MotionRectangles) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AnyType, Frame, MotionRectangles),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :frame, nil)
+    JR.put(this, :motionRectangles, nil)
+    nil
+  end
 
-'$init'(This, AnyType, Frame, MotionRectangles) ->
-        'AllBinaryEventObject':'$init'(This, AnyType),
-        init_fields(This),
-        put({This, frame}, Frame),
-        (get({This, '$class'})):setMotionRectangles(This, MotionRectangles).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getMotionRectangles(This) ->
-        get({This, motionRectangles}).
 
-setMotionRectangles(This, MotionRectangles) ->
-        put({This, motionRectangles}, MotionRectangles).
+  def jnew(p_anyType, p_frame, p_motionRectangles) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_anyType, p_frame, p_motionRectangles)
+    this
+  end
 
-getFrame(This) ->
-        get({This, frame}).
+  def jinit(this, p_anyType, p_frame, p_motionRectangles) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AllBinaryEventObject.jinit(this, p_anyType)
+        MotionRectanglesResultsEvent.jinitfields(this)
+        JR.rput(this, :frame, p_frame)
+        JR.call(this, :jm_setMotionRectangles, [p_motionRectangles])
+    end)
+  end
+
+
+  def jm_getMotionRectangles(this) do
+    _ = this
+    JR.get(this, :motionRectangles)
+  end
+
+
+  def jm_setMotionRectangles(this, p_motionRectangles) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :motionRectangles, p_motionRectangles)
+    end)
+  end
+
+
+  def jm_getFrame(this) do
+    _ = this
+    JR.get(this, :frame)
+  end
+end
+
 

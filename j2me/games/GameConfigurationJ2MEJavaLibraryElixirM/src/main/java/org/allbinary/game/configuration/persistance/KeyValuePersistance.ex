@@ -16,6 +16,7 @@
 defmodule KeyValuePersistance do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicPersitance
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule KeyValuePersistance do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
     nil
   end
 
@@ -89,24 +90,29 @@ defmodule KeyValuePersistance do
                     JR.lset(f, :byteArrayInputStream, ByteArrayInputStream.jnew(JR.lget(f, :recordAsBytes)))
                     JR.lset(f, :inputStream, DataInputStream.jnew(JR.lget(f, :byteArrayInputStream)))
                     JR.lset(f, :hashtable, ABHashtable.jnew())
-                    (jloop_n67340 = fn jloop_n67340, l_index ->
+                    (jloop_n73048 = fn jloop_n73048, l_index ->
                       if (l_index < p_size) do
                         JR.lset(f, :name, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
                         JR.call(JR.lget(f, :inputStream), :jm_readUTF, [])
                         JR.lset(f, :value, JR.call(JR.lget(f, :inputStream), :jm_readUTF, []))
                         JR.call(JR.lget(f, :hashtable), :jm_put, [JR.lget(f, :name), JR.lget(f, :value)])
-                        jloop_n67340.(jloop_n67340, JR.int32(l_index + 1))
+                        jloop_n73048.(jloop_n73048, JR.int32(l_index + 1))
                       end
                     end
-                    jloop_n67340.(jloop_n67340, 0))
+                    jloop_n73048.(jloop_n73048, 0))
                     JR.call(JR.get(this, :valueList), :jm_add, [JR.lget(f, :hashtable)])
                     JR.call(JR.get(this, :idList), :jm_add, [JR.call(l_smallIntegerSingletonFactory, :jm_getAt, [l_id])])
                 end
             end)
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             if (JR.lget(f, :recordStore) != nil) do
                 PreLogUtil.jm_put(JR.get(JR.get(this, :persistanceStrings), :CLOSING_RECORDSTORE), this, JR.get(JR.get(this, :persistanceStrings), :LOAD_ALL))
@@ -135,24 +141,29 @@ defmodule KeyValuePersistance do
             l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [p_hashtable])
             JR.lset(f, :anyType, nil)
             l_size = JR.alength(l_objectArray)
-            (jloop_n68472 = fn jloop_n68472, l_index ->
+            (jloop_n74180 = fn jloop_n74180, l_index ->
               if (l_index < l_size) do
                 JR.call(l_outputStream, :jm_writeUTF, [JR.aget(l_objectArray, l_index)])
                 JR.call(l_outputStream, :jm_writeUTF, [JR.get(l_commonSeps, :EQUALS)])
                 JR.lset(f, :anyType, JR.aget(l_objectArray, l_index))
                 JR.lset(f, :value, JR.call(p_hashtable, :jm_get, [JR.lget(f, :anyType)]))
                 JR.call(l_outputStream, :jm_writeUTF, [JR.lget(f, :value)])
-                jloop_n68472.(jloop_n68472, JR.int32(l_index + 1))
+                jloop_n74180.(jloop_n74180, JR.int32(l_index + 1))
               end
             end
-            jloop_n68472.(jloop_n68472, 0))
+            jloop_n74180.(jloop_n74180, 0))
             l_tsUtil = TsUtil.jm_getInstance()
             l_savedGameBytes = JR.call(l_tsUtil, :jm_getByteArray, [JR.call(l_byteArrayOutputStream, :jm_toString, [])])
             JR.call(JR.lget(f, :recordStore), :jm_addRecord, [l_savedGameBytes, 0, JR.alength(l_savedGameBytes)])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             if (JR.lget(f, :recordStore) != nil) do
                 PreLogUtil.jm_put(JR.get(JR.get(this, :persistanceStrings), :CLOSING_RECORDSTORE), this, JR.get(JR.get(this, :commonStrings), :SAVE))

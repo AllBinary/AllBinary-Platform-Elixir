@@ -1,51 +1,75 @@
-% Generated Code Do Not Modify
-% package org.allbinary.media.audio
-% import javax.microedition.media.PlayerListener
-% import android.media.MediaPlayer
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonLabels
-% import org.allbinary.string.CommonStrings
+# Generated Code Do Not Modify
+# package org.allbinary.media.audio
 
--module('AndroidMediaPlayerWrapperListener').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AndroidMediaPlayerWrapperListener do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, androidMediaPlayerWrapper}, get({'AndroidMediaPlayerWrapper', 'NULL_ANDROID_MEDIA_PLAYER_WRAPPER'})),
-    put({This, mOnBufferingUpdateListener}, 'AndroidMediaPlayerOnBufferingUpdateListener':new(This)),
-    put({This, mOnPreparedListener}, 'AndroidMediaPlayerOnPreparedListener':new(This)),
-    put({This, mOnErrorListener}, 'AndroidMediaPlayerOnErrorListener':new(This)),
-    put({This, mOnCompletionListener}, 'AndroidMediaPlayerOnCompletionListener':new(This)),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(AndroidMediaPlayerWrapper) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AndroidMediaPlayerWrapper),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :androidMediaPlayerWrapper, nil)
+    JR.put(this, :mOnBufferingUpdateListener, nil)
+    JR.put(this, :mOnPreparedListener, nil)
+    JR.put(this, :mOnErrorListener, nil)
+    JR.put(this, :mOnCompletionListener, nil)
+    nil
+  end
 
-'$init'(This, AndroidMediaPlayerWrapper) ->
-    init_fields(This),
-        try
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            put({This, androidMediaPlayerWrapper}, AndroidMediaPlayerWrapper),
-            MediaPlayer = (get({AndroidMediaPlayerWrapper, '$class'})):getMediaPlayer(AndroidMediaPlayerWrapper),
-            (get({MediaPlayer, '$class'})):setOnCompletionListener(MediaPlayer, get({This, mOnCompletionListener})),
-            (get({MediaPlayer, '$class'})):setOnBufferingUpdateListener(MediaPlayer, get({This, mOnBufferingUpdateListener})),
-            (get({MediaPlayer, '$class'})):setOnPreparedListener(MediaPlayer, get({This, mOnPreparedListener})),
-            (get({MediaPlayer, '$class'})):setOnErrorListener(MediaPlayer, get({This, mOnErrorListener}))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}), E)
-        end.
-% Java nested class MediaPlayerOnBufferingUpdateListener: move it to its own module 'MediaPlayerOnBufferingUpdateListener'
-% Java nested class MediaPlayerOnPreparedListener: move it to its own module 'MediaPlayerOnPreparedListener'
-% Java nested class MediaPlayerOnErrorListener: move it to its own module 'MediaPlayerOnErrorListener'
-% Java nested class MediaPlayerOnCompletionListener: move it to its own module 'MediaPlayerOnCompletionListener'
-% Java nested class AndroidMediaPlayerOnBufferingUpdateListener: move it to its own module 'AndroidMediaPlayerOnBufferingUpdateListener'
-% Java nested class AndroidMediaPlayerOnPreparedListener: move it to its own module 'AndroidMediaPlayerOnPreparedListener'
-% Java nested class AndroidMediaPlayerOnErrorListener: move it to its own module 'AndroidMediaPlayerOnErrorListener'
-% Java nested class AndroidMediaPlayerOnCompletionListener: move it to its own module 'AndroidMediaPlayerOnCompletionListener'
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :androidMediaPlayerWrapper, AndroidMediaPlayerWrapper.jstatic_NULL_ANDROID_MEDIA_PLAYER_WRAPPER())
+        JR.rput(this, :mOnBufferingUpdateListener, AndroidMediaPlayerOnBufferingUpdateListener.jnew(this, this))
+        JR.rput(this, :mOnPreparedListener, AndroidMediaPlayerOnPreparedListener.jnew(this, this))
+        JR.rput(this, :mOnErrorListener, AndroidMediaPlayerOnErrorListener.jnew(this, this))
+        JR.rput(this, :mOnCompletionListener, AndroidMediaPlayerOnCompletionListener.jnew(this, this))
+    nil
+  end
+
+
+  def jnew(p_androidMediaPlayerWrapper) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_androidMediaPlayerWrapper)
+    this
+  end
+
+  def jinit(this, p_androidMediaPlayerWrapper) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            JR.rput(this, :androidMediaPlayerWrapper, p_androidMediaPlayerWrapper)
+            l_mediaPlayer = JR.call(p_androidMediaPlayerWrapper, :jm_getMediaPlayer, [])
+            JR.call(l_mediaPlayer, :jm_setOnCompletionListener, [JR.get(this, :mOnCompletionListener)])
+            JR.call(l_mediaPlayer, :jm_setOnBufferingUpdateListener, [JR.get(this, :mOnBufferingUpdateListener)])
+            JR.call(l_mediaPlayer, :jm_setOnPreparedListener, [JR.get(this, :mOnPreparedListener)])
+            JR.call(l_mediaPlayer, :jm_setOnErrorListener, [JR.get(this, :mOnErrorListener)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

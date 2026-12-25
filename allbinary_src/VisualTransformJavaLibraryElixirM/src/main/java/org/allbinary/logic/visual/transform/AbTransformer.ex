@@ -1,96 +1,147 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform
-% import java.io.InputStream
-% import java.io.StringBufferInputStream
-% import javax.xml.transform.URIResolver
-% import javax.xml.transform.stream.StreamSource
-% import org.allbinary.data.tree.dom.XslHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGenerator
-% import org.allbinary.logic.visual.transform.info.objectConfig.generator.TransformInfoObjectConfigGeneratorFactory
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform
 
--module('AbTransformer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements BasicTransformerInterface
+defmodule AbTransformer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, transformInfoInterface}, undefined),
-    put({This, inputStream}, undefined),
-    put({This, uriResolver}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicTransformerInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setInputStream), do: J.InputStream
+  def jparam_type(:jm_setURIResolver), do: URIResolver
+  def jparam_type(:jm_translate), do: String
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :transformInfoInterface, nil)
+    JR.put(this, :inputStream, nil)
+    JR.put(this, :uriResolver, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface) ->
-    init_fields(This),
-        put({This, transformInfoInterface}, TransformInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+    nil
+  end
 
-getTransformInfoInterface(This) ->
-        get({This, transformInfoInterface}).
 
-setInputStream(This, InputStream) ->
-        put({This, inputStream}, InputStream).
+  def jnew(p_transformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface)
+    this
+  end
 
-setURIResolver(This, UriResolver) ->
-        put({This, uriResolver}, UriResolver).
+  def jinit(this, p_transformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :transformInfoInterface, p_transformInfoInterface)
+    end)
+  end
 
-getInputStream(This) ->
-        get({This, inputStream}).
 
-getURIResolver(This) ->
-        get({This, uriResolver}).
+  def jm_getTransformInfoInterface(this) do
+    _ = this
+    JR.get(this, :transformInfoInterface)
+  end
 
-getStreamSource(This) ->
-        'StreamSource':new((get({This, '$class'})):getInputStream(This)).
 
-% throws Exception
-translate(This, XmlDocumentStr) when (is_list(XmlDocumentStr) orelse XmlDocumentStr =:= undefined) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XMLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["xml: \n", XmlDocumentStr]), This, "translate(String xmlDocumentStr)");
-                false -> ok
-            end,
-            case ((get({This, '$class'})):getURIResolver(This) =:= undefined) of
-                true ->
-                erlang:error({'Exception', "No URIResolver"});
-                false -> ok
-            end,
-            Result = (fun(Target_N66849) -> (get({Target_N66849, '$class'})):translate(Target_N66849, (get({This, '$class'})):getURIResolver(This), 'StreamSource':new((get({This, '$class'})):getInputStream(This)), 'StreamSource':new('StringBufferInputStream':new(XmlDocumentStr))) end)('XslHelper':getInstance()),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["translated xml: ", Result]), This, "translate(String xmlDocumentStr)");
-                false -> ok
-            end,
-            TransformInfoObjectConfigGeneratorInterface = (fun(Target_N67202) -> (get({Target_N67202, '$class'})):getInstance(Target_N67202, (get({This, '$class'})):getTransformInfoInterface(This)) end)('TransformInfoObjectConfigGeneratorFactory':getInstance()),
-            (get({TransformInfoObjectConfigGeneratorInterface, '$class'})):process(TransformInfoObjectConfigGeneratorInterface, Result)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEWERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), (get({get({This, transformInfoInterface}), '$class'})):log(get({This, transformInfoInterface})), This, "translate(document)", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+  def jm_setInputStream(this, p_inputStream) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :inputStream, p_inputStream)
+    end)
+  end
+
+
+  def jm_setURIResolver(this, p_uriResolver) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :uriResolver, p_uriResolver)
+    end)
+  end
+
+
+  def jm_getInputStream(this) do
+    _ = this
+    JR.get(this, :inputStream)
+  end
+
+
+  def jm_getURIResolver(this) do
+    _ = this
+    JR.get(this, :uriResolver)
+  end
+
+
+  def jm_getStreamSource(this) do
+    _ = this
+    StreamSource.jnew(JR.call(this, :jm_getInputStream, []))
+  end
+
+
+  def jm_translate(this, p_xmlDocumentStr) when (is_binary(p_xmlDocumentStr) or is_nil(p_xmlDocumentStr)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XMLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["xml: \n" <> JR.str(p_xmlDocumentStr), this, "translate(String xmlDocumentStr)"])
+            end
+            if (JR.call(this, :jm_getURIResolver, []) == nil) do
+                throw({:jexception, JR.exception("Exception", "No URIResolver")})
+            end
+            l_result = JR.call(XslHelper.jm_getInstance(), :jm_translate, [JR.call(this, :jm_getURIResolver, []), StreamSource.jnew(JR.call(this, :jm_getInputStream, [])), StreamSource.jnew(StringBufferInputStream.jnew(p_xmlDocumentStr))])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XSLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["translated xml: " <> JR.str(l_result), this, "translate(String xmlDocumentStr)"])
+            end
+            l_transformInfoObjectConfigGeneratorInterface = JR.call(TransformInfoObjectConfigGeneratorFactory.jm_getInstance(), :jm_getInstance, [JR.call(this, :jm_getTransformInfoInterface, [])])
+            throw({:jreturn, JR.call(l_transformInfoObjectConfigGeneratorInterface, :jm_process, [l_result])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEWERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.get(this, :transformInfoInterface), :jm_log, []), this, "translate(document)", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

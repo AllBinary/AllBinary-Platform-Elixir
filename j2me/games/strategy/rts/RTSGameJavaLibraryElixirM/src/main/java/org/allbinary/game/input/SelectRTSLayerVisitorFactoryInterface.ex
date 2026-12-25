@@ -16,6 +16,7 @@
 defmodule SelectRTSLayerVisitorFactoryInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -29,7 +30,6 @@ defmodule SelectRTSLayerVisitorFactoryInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :selectedRTSLayersPlayerGameInput, p_selectedRTSLayersPlayerGameInput)
       throw({:jexception, JR.exception("AbstractMethodError", "create")})
     end)
   end

@@ -4,6 +4,7 @@
 defmodule StupidTimer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -24,10 +25,10 @@ defmodule StupidTimer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :nullUtil, NullUtil.jm_getInstance())
-        JR.put(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :nullUtil, NullUtil.jm_getInstance())
+        JR.rput(this, :threadObjectUtil, ThreadObjectUtil.jm_getInstance())
     nil
   end
 
@@ -67,7 +68,7 @@ defmodule StupidTimer do
             if (rem(JR.lget(f, :index), 10) == 0) do
                 PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [l_WAITING_FOR]), :jm_appendint, [JR.lget(f, :index)]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :VISIT))
             end
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
             JR.synchronized(this, fn ->
                 JR.call(JR.get(this, :threadObjectUtil), :jm_waitObjectFor, [this, 1800])
             end)

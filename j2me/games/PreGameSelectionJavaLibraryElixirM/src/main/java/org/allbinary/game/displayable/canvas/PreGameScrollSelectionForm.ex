@@ -16,10 +16,11 @@
 defmodule PreGameScrollSelectionForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ScrollCurrentSelectionForm
   def jstatic_method?(_, _), do: false
 
-  def jparam_type(:jm_init), do: Rectangle
+  def jparam_type(:jm_init), do: GameRectangle
   def jparam_type(_), do: nil
 
 
@@ -46,12 +47,7 @@ defmodule PreGameScrollSelectionForm do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :title, p_title)
-      JR.lset(f, :items, p_items)
-      JR.lset(f, :formPaintableFactory, p_formPaintableFactory)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ScrollCurrentSelectionForm.jinit(this, JR.lget(f, :title), JR.lget(f, :items), JR.lget(f, :formPaintableFactory), 0, 3, false, JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ScrollCurrentSelectionForm.jinit(this, p_title, p_items, p_formPaintableFactory, 0, 3, false, p_backgroundBasicColor, p_foregroundBasicColor)
         PreGameScrollSelectionForm.jinitfields(this)
     end)
   end
@@ -60,10 +56,8 @@ defmodule PreGameScrollSelectionForm do
   def jm_init(this, p_rectangle) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :rectangle, p_rectangle)
-        JR.scall(ScrollCurrentSelectionForm, :jm_init, [this, JR.lget(f, :rectangle), JR.get(FormTypeFactory.jm_getInstance(), :TEMP_HORIZONTAL_FORM)])
+      _ = nil
+        JR.scall(ScrollCurrentSelectionForm, :jm_init, [this, p_rectangle, JR.get(FormTypeFactory.jm_getInstance(), :TEMP_HORIZONTAL_FORM)])
     end)
   end
 end

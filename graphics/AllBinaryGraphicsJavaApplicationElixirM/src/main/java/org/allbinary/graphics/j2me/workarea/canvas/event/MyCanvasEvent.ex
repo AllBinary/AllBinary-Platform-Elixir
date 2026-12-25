@@ -1,53 +1,97 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.workarea.canvas.event
-% import javax.swing.tree.MutableTreeNode
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.workarea.canvas.event
 
--module('MyCanvasEvent').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule MyCanvasEvent do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('EventObject', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: EventObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Source) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Source),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Source) ->
-        'EventObject':'$init'(This, Source).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-getSource(This) ->
-        'EventObject':getSource(This).
 
-toString(This) ->
-        'EventObject':toString(This).
+  def jnew(p_source) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_source)
+    this
+  end
 
-getCommand(This) ->
-        MyEventSource = (get({This, '$class'})):getSource(This),
-        (get({MyEventSource, '$class'})):getCommand(MyEventSource).
+  def jinit(this, p_source) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        EventObject.jinit(this, p_source)
+        MyCanvasEvent.jinitfields(this)
+    end)
+  end
 
-getTreeNode(This) ->
-        MyEventSource = (get({This, '$class'})):getSource(This),
-        (get({MyEventSource, '$class'})):getTreeNode(MyEventSource).
 
-getAngle(This) ->
-        MyEventSource = (get({This, '$class'})):getSource(This),
-        (get({MyEventSource, '$class'})):getAngle(MyEventSource).
+  def jm_getSource(this) do
+    _ = this
+    JR.scall(EventObject, :jm_getSource, [this])
+  end
+
+
+  def jm_toString(this) do
+    _ = this
+    JR.scall(EventObject, :jm_toString, [this])
+  end
+
+
+  def jm_getCommand(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_myEventSource = JR.call(this, :jm_getSource, [])
+        throw({:jreturn, JR.call(l_myEventSource, :jm_getCommand, [])})
+    end)
+  end
+
+
+  def jm_getTreeNode(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_myEventSource = JR.call(this, :jm_getSource, [])
+        throw({:jreturn, JR.call(l_myEventSource, :jm_getTreeNode, [])})
+    end)
+  end
+
+
+  def jm_getAngle(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_myEventSource = JR.call(this, :jm_getSource, [])
+        throw({:jreturn, JR.call(l_myEventSource, :jm_getAngle, [])})
+    end)
+  end
+end
+
 

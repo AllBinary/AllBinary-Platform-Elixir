@@ -16,14 +16,25 @@
 defmodule SmallIntegerSingletonFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallIntegerSingletonFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(SmallIntegerSingletonFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -43,8 +54,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallInte
     _ = this
         JR.put(this, :NEGATIVE_MAX, 500)
         JR.put(this, :POSITIVE_MAX, JR.int32(0x2D1))
-        JR.put(this, :INTEGER_ARRAY, JR.anew(JR.int32(JR.get(this, :NEGATIVE_MAX) + JR.get(this, :POSITIVE_MAX)), nil))
-        JR.put(this, :STRING_ARRAY, JR.anew(JR.int32(JR.get(this, :NEGATIVE_MAX) + JR.get(this, :POSITIVE_MAX)), nil))
+        JR.rput(this, :INTEGER_ARRAY, JR.anew(JR.int32(JR.get(this, :NEGATIVE_MAX) + JR.get(this, :POSITIVE_MAX)), nil))
+        JR.rput(this, :STRING_ARRAY, JR.anew(JR.int32(JR.get(this, :NEGATIVE_MAX) + JR.get(this, :POSITIVE_MAX)), nil))
         JR.put(this, :MIN, 0)
         JR.put(this, :lastMin, 0)
         JR.put(this, :lastNegativeMin, 0)
@@ -53,6 +64,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallInte
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     SmallIntegerSingletonFactory.jstatic_instance()
   end
 
@@ -108,20 +120,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallInte
     JR.method(fn ->
       _ = this
       _ = nil
-        (jloop_n66889 = fn jloop_n66889, l_index ->
+        (jloop_n68481 = fn jloop_n68481, l_index ->
           if (l_index >= JR.get(this, :lastMin)) do
             JR.aset(JR.get(this, :INTEGER_ARRAY), JR.int32(l_index + JR.get(this, :NEGATIVE_MAX)), l_index)
-            jloop_n66889.(jloop_n66889, JR.int32(l_index - 1))
+            jloop_n68481.(jloop_n68481, JR.int32(l_index - 1))
           end
         end
-        jloop_n66889.(jloop_n66889, JR.int32(p_value - 1)))
-        (jloop_n67050 = fn jloop_n67050, l_index ->
+        jloop_n68481.(jloop_n68481, JR.int32(p_value - 1)))
+        (jloop_n68642 = fn jloop_n68642, l_index ->
           if (l_index >= JR.get(this, :lastNegativeMin)) do
-            JR.aset(JR.get(this, :INTEGER_ARRAY), l_index, -l_index)
-            jloop_n67050.(jloop_n67050, JR.int32(l_index - 1))
+            JR.aset(JR.get(this, :INTEGER_ARRAY), l_index, JR.int32(-l_index))
+            jloop_n68642.(jloop_n68642, JR.int32(l_index - 1))
           end
         end
-        jloop_n67050.(jloop_n67050, JR.int32(p_negativeValue - 1)))
+        jloop_n68642.(jloop_n68642, JR.int32(p_negativeValue - 1)))
         if (JR.get(this, :lastMin) < p_value) do
             JR.put(this, :lastMin, p_value)
             JR.put(this, :MIN, p_value)
@@ -138,20 +150,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> SmallInte
       _ = this
       _ = nil
         if ((JR.get(this, :lastMin) < JR.get(this, :POSITIVE_MAX)) || (JR.get(this, :lastNegativeMin) < JR.get(this, :NEGATIVE_MAX))) do
-            (jloop_n67475 = fn jloop_n67475, l_index ->
+            (jloop_n69067 = fn jloop_n69067, l_index ->
               if (l_index >= JR.get(this, :lastMin)) do
                 JR.aset(JR.get(this, :INTEGER_ARRAY), JR.int32(l_index + JR.get(this, :NEGATIVE_MAX)), l_index)
-                jloop_n67475.(jloop_n67475, JR.int32(l_index - 1))
+                jloop_n69067.(jloop_n69067, JR.int32(l_index - 1))
               end
             end
-            jloop_n67475.(jloop_n67475, JR.int32(JR.get(this, :POSITIVE_MAX) - 1)))
-            (jloop_n67639 = fn jloop_n67639, l_index ->
+            jloop_n69067.(jloop_n69067, JR.int32(JR.get(this, :POSITIVE_MAX) - 1)))
+            (jloop_n69231 = fn jloop_n69231, l_index ->
               if (l_index >= JR.get(this, :lastNegativeMin)) do
-                JR.aset(JR.get(this, :INTEGER_ARRAY), l_index, -l_index)
-                jloop_n67639.(jloop_n67639, JR.int32(l_index - 1))
+                JR.aset(JR.get(this, :INTEGER_ARRAY), l_index, JR.int32(-l_index))
+                jloop_n69231.(jloop_n69231, JR.int32(l_index - 1))
               end
             end
-            jloop_n67639.(jloop_n67639, JR.int32(JR.get(this, :NEGATIVE_MAX) - 1)))
+            jloop_n69231.(jloop_n69231, JR.int32(JR.get(this, :NEGATIVE_MAX) - 1)))
             JR.put(this, :lastMin, JR.get(this, :POSITIVE_MAX))
             JR.put(this, :MIN, JR.get(this, :lastMin))
             JR.put(this, :lastNegativeMin, JR.get(this, :NEGATIVE_MAX))

@@ -1,116 +1,202 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% II
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.template.customizer.includes.meta
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.validate.Validation
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeDataFactory
-% import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetaAttributeValuesData
-% import org.allbinary.logic.visual.dhtml.html.head.meta.HtmlMetasData
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# II
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.includes.meta
 
--module('MetasValidation').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule MetasValidation do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Validation', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Validation
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, storeFrontInterface}, undefined),
-    put({This, metaValidationVector}, undefined),
-    ok.
+  def jparam_type(:jm_toValidationInfoNode), do: Document
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, StoreName),
-    This;
-new(Document) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Document),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :storeFrontInterface, nil)
+    JR.put(this, :metaValidationVector, nil)
+    nil
+  end
 
-'$init'(This, StoreName) when (is_list(StoreName) orelse StoreName =:= undefined) ->
-    'Validation':'$init'(This),
-    init_fields(This),
-        put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
-        put({This, metaValidationVector}, 'BasicArrayListD':new()),
-        ContentValue = lists:concat([(get({get({This, storeFrontInterface}), '$class'})):getName(get({This, storeFrontInterface})), " E-Commerce Site"]),
-        KeywordsMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Keywords", get({'HtmlMetaAttributeValuesData':getInstance(), 'KEYWORDS'}), ContentValue),
-        AbstractMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Abstract", get({'HtmlMetaAttributeValuesData':getInstance(), 'ABSTRACT'}), ContentValue),
-        DescriptionMetaValidation = 'MetaValidation':new(get({'HtmlMetaAttributeDataFactory':getInstance(), 'NAME'}), "Description", get({'HtmlMetaAttributeValuesData':getInstance(), 'DESCRIPTION'}), ContentValue),
-        (get({get({This, metaValidationVector}), '$class'})):add(get({This, metaValidationVector}), KeywordsMetaValidation),
-        (get({get({This, metaValidationVector}), '$class'})):add(get({This, metaValidationVector}), AbstractMetaValidation),
-        (get({get({This, metaValidationVector}), '$class'})):add(get({This, metaValidationVector}), DescriptionMetaValidation);
-'$init'(This, Document) ->
-    'Validation':'$init'(This),
-    init_fields(This),
-        erlang:error({'Exception', get({'CommonStrings':getInstance(), 'NOT_IMPLEMENTED'})}).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-isValid(This) ->
-        try
-            Valid = true,
-            Valid
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to validate form", This, get({get({This, commonStrings}), 'IS_VALID'}), E);
-                false -> ok
-            end,
-            false
-        end.
+  def jnew(p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_storeName)
+    this
+  end
 
-validationInfo(This) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):toString(StringBuffer)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), "Failed to generate validation error info", This, "validationInfo()", E);
-                false -> ok
-            end,
-            "Error Validating Form"
-        end.
+  def jnew(p_document) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_document)
+    this
+  end
 
-toValidationInfoDoc(This) ->
-        undefined.
+  def jinit(this, p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :storeFrontInterface, StoreFrontFactory.jm_getInstance(p_storeName))
+        JR.rput(this, :metaValidationVector, BasicArrayListD.jnew())
+        l_contentValue = JR.str(JR.call(JR.get(this, :storeFrontInterface), :jm_getName, [])) <> " E-Commerce Site"
+        l_keywordsMetaValidation = MetaValidation.jnew(JR.get(HtmlMetaAttributeDataFactory.jm_getInstance(), :NAME), "Keywords", JR.get(HtmlMetaAttributeValuesData.jm_getInstance(), :KEYWORDS), l_contentValue)
+        l_abstractMetaValidation = MetaValidation.jnew(JR.get(HtmlMetaAttributeDataFactory.jm_getInstance(), :NAME), "Abstract", JR.get(HtmlMetaAttributeValuesData.jm_getInstance(), :ABSTRACT), l_contentValue)
+        l_descriptionMetaValidation = MetaValidation.jnew(JR.get(HtmlMetaAttributeDataFactory.jm_getInstance(), :NAME), "Description", JR.get(HtmlMetaAttributeValuesData.jm_getInstance(), :DESCRIPTION), l_contentValue)
+        JR.call(JR.get(this, :metaValidationVector), :jm_add, [l_keywordsMetaValidation])
+        JR.call(JR.get(this, :metaValidationVector), :jm_add, [l_abstractMetaValidation])
+        JR.call(JR.get(this, :metaValidationVector), :jm_add, [l_descriptionMetaValidation])
+    end)
+  end
 
-toValidationInfoNode(This, Document) ->
-        undefined.
+  def jinit(this, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
+    end)
+  end
+  def jctors_1(), do: [{:jctor_N73174, [String]}, {:jctor_N73762, [Document]}]
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'HtmlMetasData':getInstance(), 'NAME'})),
-        MetaArray = (get({get({This, metaValidationVector}), '$class'})):toArrayType(get({This, metaValidationVector}), array:new((get({get({This, metaValidationVector}), '$class'})):size(get({This, metaValidationVector})), {default, undefined})),
-        Size = array:size(MetaArray),
-        lists:foreach(fun(I) ->
-            MetaValidation = array:get(I, MetaArray),
-            (get({Node, '$class'})):appendChild(Node, (get({MetaValidation, '$class'})):toXmlNode(MetaValidation, Document))
-        end, lists:seq(0, Size - 1)),
-        Node.
+
+  def jctor_N73174(this, p_storeName) when (is_binary(p_storeName) or is_nil(p_storeName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :storeFrontInterface, StoreFrontFactory.jm_getInstance(p_storeName))
+        JR.rput(this, :metaValidationVector, BasicArrayListD.jnew())
+        l_contentValue = JR.str(JR.call(JR.get(this, :storeFrontInterface), :jm_getName, [])) <> " E-Commerce Site"
+        l_keywordsMetaValidation = MetaValidation.jnew(JR.get(HtmlMetaAttributeDataFactory.jm_getInstance(), :NAME), "Keywords", JR.get(HtmlMetaAttributeValuesData.jm_getInstance(), :KEYWORDS), l_contentValue)
+        l_abstractMetaValidation = MetaValidation.jnew(JR.get(HtmlMetaAttributeDataFactory.jm_getInstance(), :NAME), "Abstract", JR.get(HtmlMetaAttributeValuesData.jm_getInstance(), :ABSTRACT), l_contentValue)
+        l_descriptionMetaValidation = MetaValidation.jnew(JR.get(HtmlMetaAttributeDataFactory.jm_getInstance(), :NAME), "Description", JR.get(HtmlMetaAttributeValuesData.jm_getInstance(), :DESCRIPTION), l_contentValue)
+        JR.call(JR.get(this, :metaValidationVector), :jm_add, [l_keywordsMetaValidation])
+        JR.call(JR.get(this, :metaValidationVector), :jm_add, [l_abstractMetaValidation])
+        JR.call(JR.get(this, :metaValidationVector), :jm_add, [l_descriptionMetaValidation])
+    end)
+  end
+
+  def jctor_N73762(this, p_document) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      Validation.jinit(this)
+      jinitfields(this)
+        throw({:jexception, JR.exception("Exception", JR.get(CommonStrings.jm_getInstance(), :NOT_IMPLEMENTED))})
+    end)
+  end
+
+
+
+  def jm_isValid(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_valid = true
+            throw({:jreturn, l_valid})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to validate form", this, JR.get(JR.get(this, :commonStrings), :IS_VALID), JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_validationInfo(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Failed to generate validation error info", this, "validationInfo()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, "Error Validating Form"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toValidationInfoDoc(this) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toValidationInfoNode(this, p_document) do
+    _ = this
+    nil
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [JR.get(HtmlMetasData.jm_getInstance(), :NAME)])
+        l_metaArray = JR.call(JR.get(this, :metaValidationVector), :jm_toArrayType, [JR.anew(JR.call(JR.get(this, :metaValidationVector), :jm_size, []), nil)])
+        l_size = JR.alength(l_metaArray)
+        (jloop_n74709 = fn jloop_n74709, l_i ->
+          if (l_i < l_size) do
+            l_metaValidation = JR.aget(l_metaArray, l_i)
+            JR.call(l_node, :jm_appendChild, [JR.call(l_metaValidation, :jm_toXmlNode, [p_document])])
+            jloop_n74709.(jloop_n74709, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n74709.(jloop_n74709, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

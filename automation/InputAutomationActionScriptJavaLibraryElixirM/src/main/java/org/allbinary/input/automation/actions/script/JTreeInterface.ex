@@ -1,14 +1,35 @@
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script
 
--module('JTreeInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule JTreeInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-updateJTree(This) ->
-    erlang:error({abstract_method, updateJTree}).
 
-getActionScriptJTree(This) ->
-    erlang:error({abstract_method, getActionScriptJTree}).
+  def jm_updateJTree(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "updateJTree")})
+    end)
+  end
+
+
+  def jm_getActionScriptJTree(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getActionScriptJTree")})
+    end)
+  end
+end
+
 

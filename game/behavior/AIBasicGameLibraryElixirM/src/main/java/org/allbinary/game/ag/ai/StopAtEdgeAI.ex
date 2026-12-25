@@ -16,6 +16,7 @@
 defmodule StopAtEdgeAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -66,19 +67,19 @@ defmodule StopAtEdgeAI do
         l_width = JR.call(l_ownerLayerInterface, :jm_getWidth, [])
         l_height = JR.call(l_ownerLayerInterface, :jm_getHeight, [])
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
-        if (JR.add(l_x2, JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) > JR.call(l_displayInfo, :jm_getLastWidth, [])) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+        if (JR.int32(l_x2 + JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) > JR.call(l_displayInfo, :jm_getLastWidth, [])) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) - l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
             JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
         end
-        if (JR.add(l_y2, JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, (JR.call(l_displayInfo, :jm_getLastHeight, []) - l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+        if (JR.int32(l_y2 + JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) - l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
             JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
         end
-        if (JR.add(l_x, JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) < 0) do
+        if (JR.int32(l_x + JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_getScaled, [])) < 0) do
             JR.call(l_ownerLayerInterface, :jm_setPosition, [0, l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
             JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_setint, [0])
         end
-        if (JR.add(l_y, JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) < 0) do
+        if (JR.int32(l_y + JR.call(JR.call(l_velocityProperties, :jm_getVelocityYBasicDecimalP, []), :jm_getScaled, [])) < 0) do
             JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, 0, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
             JR.call(JR.call(l_velocityProperties, :jm_getVelocityXBasicDecimalP, []), :jm_setint, [0])
         end

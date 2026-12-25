@@ -16,6 +16,7 @@
 defmodule CollidableDamageWeaponBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CollidableDestroyableDamageableBehavior
   def jstatic_method?(_, _), do: false
 
@@ -55,7 +56,7 @@ defmodule CollidableDamageWeaponBehavior do
         CollidableDamageWeaponBehavior.jinitfields(this)
         __MODULE__.jm_setCollided(this, false)
         JR.call(this, :jm_setCollidable, [true])
-        JR.put(this, :collisionHelper, CollidableHelperFactory.jm_getInstance())
+        JR.rput(this, :collisionHelper, CollidableHelperFactory.jm_getInstance())
     end)
   end
 

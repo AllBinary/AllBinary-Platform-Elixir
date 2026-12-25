@@ -16,14 +16,25 @@
 defmodule ShapeTypeFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShapeTypeFactory.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(ShapeTypeFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,10 +52,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShapeType
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :KEY_LINE, "line")
-        JR.put(this, :KEY_CIRCLE, "circle")
-        JR.put(this, :KEY_RECTANGLE, "rectangle")
-        JR.put(this, :KEY_RECT, "rect")
+        JR.rput(this, :KEY_LINE, "line")
+        JR.rput(this, :KEY_CIRCLE, "circle")
+        JR.rput(this, :KEY_RECTANGLE, "rectangle")
+        JR.rput(this, :KEY_RECT, "rect")
         
         
         
@@ -53,11 +64,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShapeType
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, ShapeTypeFactory.jstatic_instance()})
-    end)
+    JR.class_init(__MODULE__)
+    ShapeTypeFactory.jstatic_instance()
   end
 
 
@@ -73,9 +81,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> ShapeType
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :LINE, ShapeType.jnew(JR.get(this, :KEY_LINE)))
-        JR.put(this, :CIRCLE, ShapeType.jnew(JR.get(this, :KEY_CIRCLE)))
-        JR.put(this, :RECTANGLE, ShapeType.jnew(JR.get(this, :KEY_RECTANGLE)))
+        JR.rput(this, :LINE, ShapeType.jnew(JR.get(this, :KEY_LINE)))
+        JR.rput(this, :CIRCLE, ShapeType.jnew(JR.get(this, :KEY_CIRCLE)))
+        JR.rput(this, :RECTANGLE, ShapeType.jnew(JR.get(this, :KEY_RECTANGLE)))
     end)
   end
 end

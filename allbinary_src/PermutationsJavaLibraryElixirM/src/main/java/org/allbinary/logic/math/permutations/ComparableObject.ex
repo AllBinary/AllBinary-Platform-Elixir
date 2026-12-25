@@ -14,8 +14,21 @@
 # package org.allbinary.logic.math.permutations
 
 defmodule ComparableObject do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [Comparable]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_compareTo), do: JObject
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -39,13 +52,11 @@ defmodule ComparableObject do
   def jm_compareTo(this, p_anyType) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :anyType, p_anyType)
-        if (JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]) < JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [JR.lget(f, :anyType)])) do
+      _ = nil
+        if (JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]) < JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [p_anyType])) do
             throw({:jreturn, -1})
         else
-            if (JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]) > JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [JR.lget(f, :anyType)])) do
+            if (JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [this]) > JR.call(TsUtil.jm_getInstance(), :jm_hashCode, [p_anyType])) do
             throw({:jreturn, 1})
         end
         end

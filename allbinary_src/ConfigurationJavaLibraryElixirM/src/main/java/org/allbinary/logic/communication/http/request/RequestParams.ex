@@ -1,113 +1,194 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.http.request
-% import java.util.HashMap
-% import java.util.Map
-% import java.util.Set
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.http.request
 
--module('RequestParams').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+#Note: if request is destroyed or messed up this will not work. Use fileRequestParams
+defmodule RequestParams do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, map}, undefined),
-    put({This, 'KEY'}, "Key: "),
-    put({This, 'VALUE'}, " Value: "),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setMap), do: Map
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :map, nil)
+    JR.put(this, :KEY, nil)
+    JR.put(this, :VALUE, nil)
+    nil
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "New RequestParams Size: 0", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
-
-new(Request) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Request),
-    This.
-
-'$init'(This, Request) ->
-    init_fields(This),
-        put({This, map}, (get({Request, '$class'})):getParameterMap(Request)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["RequestParams Size: ", (fun(Target_N66186) -> (get({Target_N66186, '$class'})):size(Target_N66186) end)((fun(Target_N66193) -> (get({Target_N66193, '$class'})):keySet(Target_N66193) end)((get({This, '$class'})):getMap(This)))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}))
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        JR.rput(this, :KEY, "Key: ")
+        JR.rput(this, :VALUE, " Value: ")
+    nil
+  end
 
 
-setMap(This, Map) ->
-        put({This, map}, Map).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-getMap(This) ->
-        get({This, map}).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["New RequestParams Size: 0", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+    end)
+  end
 
-toXmlNode(This, Document) ->
-        try
-            Node = (get({Document, '$class'})):createElement(Document, get({'RequestData', 'REQUEST'})),
-            StringBuffer = 'StringMaker':new(),
-            Keys = (get({get({This, map}), '$class'})):keySet(get({This, map})),
-            KeyArray = (get({Keys, '$class'})):toArray(Keys),
-            Size = array:size(KeyArray),
-            lists:foreach(fun(I) ->
-                Key = array:get(I, KeyArray),
-                Values = (get({get({This, map}), '$class'})):get(get({This, map}), Key),
-                (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'KEY'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'VALUE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, array:get(0, Values)),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "toXmlNode(document)"),
-                (get({Node, '$class'})):appendChild(Node, 'ModDomHelper':createNameValueNodes(Document, get({'RequestData', 'PARAMETER'}), allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values))))
-            end, lists:seq(0, Size - 1)),
-            Node
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "toXmlNode(document)", E),
-            undefined
-        end.
 
-% throws Exception
-toHashMap(This) ->
-        HashMap = (fun(Target_N67662) -> (get({Target_N67662, '$class'})):createHashMap(Target_N67662) end)('StdUtil':getInstance()),
-        Keys = (get({get({This, map}), '$class'})):keySet(get({This, map})),
-        KeyArray = (get({Keys, '$class'})):toArray(Keys),
-        Size = array:size(KeyArray),
-        StringBuffer = 'StringMaker':new(),
-        lists:foreach(fun(I) ->
-            Key = array:get(I, KeyArray),
-            Values = (get({get({This, map}), '$class'})):get(get({This, map}), Key),
-            (get({HashMap, '$class'})):put(HashMap, allbinary_java:to_string(Key), allbinary_java:to_string(array:get(0, Values)))
-        end, lists:seq(0, Size - 1)),
-        (get({StringBuffer, '$class'})):delete(StringBuffer, 0, (get({StringBuffer, '$class'})):length(StringBuffer)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "RequestParams: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({This, map}), '$class'})):toString(get({This, map}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "\ntoHashMap: "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({HashMap, '$class'})):toString(HashMap)),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, "toHashMap()"),
-        HashMap.
+  def jnew(p_request) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_request)
+    this
+  end
+
+  def jinit(this, p_request) do
+    cond do
+      JR.instance_of(p_request, HttpServletRequest) -> jctor_N70921(this, p_request)
+      true -> jctor_N71083(this, p_request)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N70921, [HttpServletRequest]}, {:jctor_N71083, [PageContext]}]
+
+
+  def jctor_N70921(this, p_request) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :map, JR.call(p_request, :jm_getParameterMap, []))
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["RequestParams Size: " <> JR.str(JR.call(JR.call(JR.call(this, :jm_getMap, []), :jm_keySet, []), :jm_size, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+    end)
+  end
+
+  def jctor_N71083(this, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :map, JR.call(JR.call(p_pageContext, :jm_getRequest, []), :jm_getParameterMap, []))
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Request Params Size: " <> JR.str(JR.call(JR.call(JR.call(this, :jm_getMap, []), :jm_keySet, []), :jm_size, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+    end)
+  end
+
+
+
+  def jm_setMap(this, p_map) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :map, p_map)
+    end)
+  end
+
+
+  def jm_getMap(this) do
+    _ = this
+    JR.get(this, :map)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_node = JR.call(p_document, :jm_createElement, [RequestData.jstatic_REQUEST()])
+            l_stringBuffer = StringMaker.jnew()
+            l_keys = JR.call(JR.get(this, :map), :jm_keySet, [])
+            l_keyArray = JR.call(l_keys, :jm_toArray, [])
+            l_size = JR.alength(l_keyArray)
+            (jloop_n71732 = fn jloop_n71732, l_i ->
+              if (l_i < l_size) do
+                l_key = JR.aget(l_keyArray, l_i)
+                l_values = JR.call(JR.get(this, :map), :jm_get, [l_key])
+                JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :KEY)])
+                JR.call(l_stringBuffer, :jm_append, [l_key])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :VALUE)])
+                JR.call(l_stringBuffer, :jm_append, [JR.aget(l_values, 0)])
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "toXmlNode(document)"])
+                JR.call(l_node, :jm_appendChild, [ModDomHelper.jm_createNameValueNodes(p_document, RequestData.jstatic_PARAMETER(), JR.new_string(l_key), JR.new_string(JR.aget(l_values, 0)))])
+                jloop_n71732.(jloop_n71732, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n71732.(jloop_n71732, 0))
+            throw({:jreturn, l_node})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "toXmlNode(document)", JR.lget(f, :e)])
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_keys = JR.call(JR.get(this, :map), :jm_keySet, [])
+        l_keyArray = JR.call(l_keys, :jm_toArray, [])
+        l_size = JR.alength(l_keyArray)
+        l_stringBuffer = StringMaker.jnew()
+        (jloop_n72684 = fn jloop_n72684, l_i ->
+          if (l_i < l_size) do
+            l_key = JR.aget(l_keyArray, l_i)
+            l_values = JR.call(JR.get(this, :map), :jm_get, [l_key])
+            JR.call(l_hashMap, :jm_put, [JR.new_string(l_key), JR.new_string(JR.aget(l_values, 0))])
+            jloop_n72684.(jloop_n72684, JR.int32(l_i + 1))
+          end
+        end
+        jloop_n72684.(jloop_n72684, 0))
+        JR.call(l_stringBuffer, :jm_delete, [0, JR.call(l_stringBuffer, :jm_length, [])])
+        JR.call(l_stringBuffer, :jm_append, ["RequestParams: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :map), :jm_toString, [])])
+        JR.call(l_stringBuffer, :jm_append, ["\ntoHashMap: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(l_hashMap, :jm_toString, [])])
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, "toHashMap()"])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+end
+
 

@@ -1,115 +1,151 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.order.status
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistory
-% import org.allbinary.data.tables.user.UserEntityFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.event.UserEmailEventNameData
-% import org.allbinary.logic.communication.smtp.event.handler.UserEmailEventHandler
-% import org.allbinary.logic.communication.smtp.event.handler.factory.AdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.event.handler.factory.StoreAdminUserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.event.handler.factory.UserEmailEventHandlerSingletons
-% import org.allbinary.logic.communication.smtp.info.AdminEmailInfo
-% import org.allbinary.logic.communication.smtp.info.BasicEmailInfo
-% import org.allbinary.logic.communication.smtp.info.EmailInfo
-% import org.allbinary.logic.communication.smtp.info.StoreEmailInfo
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order.status
 
--module('OrderStatusEmail').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OrderStatusEmail do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, abeClientInformation}, undefined),
-    put({This, orderHistory}, undefined),
-    put({This, storeFrontInterface}, undefined),
-    put({This, user}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(AbeClientInformation, OrderHistory) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, OrderHistory),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :abeClientInformation, nil)
+    JR.put(this, :orderHistory, nil)
+    JR.put(this, :storeFrontInterface, nil)
+    JR.put(this, :user, nil)
+    nil
+  end
 
-'$init'(This, AbeClientInformation, OrderHistory) ->
-    init_fields(This),
-        put({This, abeClientInformation}, AbeClientInformation),
-        put({This, orderHistory}, OrderHistory),
-        StoreName = (get({OrderHistory, '$class'})):getStoreName(OrderHistory),
-        put({This, storeFrontInterface}, 'StoreFrontFactory':getInstance(StoreName)),
-        put({This, user}, (fun(Target_N66684) -> (get({Target_N66684, '$class'})):getUser(Target_N66684, (get({OrderHistory, '$class'})):getUserName(OrderHistory)) end)('UserEntityFactory':getInstance())).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-process(This) ->
-        (get({This, '$class'})):notifyStoreAdmin(This),
-        (get({This, '$class'})):notifyUser(This).
 
-% throws Exception
-notifyStoreAdmin(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Order Email", This, "emailStoreAdmin");
-                false -> ok
-            end,
-            AdminEmailSubject = lists:concat([lists:concat(["Order ", (get({get({This, orderHistory}), '$class'})):getStatus(get({This, orderHistory}))]), " Attempt"]),
-            AdminEmailTextBody = lists:concat([lists:concat([lists:concat(["Order attempt: ", (get({get({This, orderHistory}), '$class'})):getId(get({This, orderHistory}))]), " Preprocessing by: "]), (get({get({This, user}), '$class'})):getUserName(get({This, user}))]),
-            AdminBasicEmailInfo = 'AdminEmailInfo':new(AdminEmailSubject, AdminEmailTextBody),
-            StoreAdminBasicEmailInfo = 'StoreEmailInfo':new(get({This, storeFrontInterface}), AdminEmailSubject, AdminEmailTextBody),
-            StoreAdminEmailInfo = 'EmailInfo':new(StoreAdminBasicEmailInfo),
-            AdminEmailInfo = 'EmailInfo':new(AdminBasicEmailInfo),
-            UserEmailEventNameData = 'UserEmailEventNameData':getInstance((get({get({This, orderHistory}), '$class'})):getStatus(get({This, orderHistory}))),
-            AdminUserEmailEventHandler = (fun(Target_N67581) -> (get({Target_N67581, '$class'})):getInstance(Target_N67581, get({This, abeClientInformation}), UserEmailEventNameData) end)('AdminUserEmailEventHandlerSingletons':getInstance()),
-            StoreAdminUserEmailEventHandler = (fun(Target_N67658) -> (get({Target_N67658, '$class'})):getInstance(Target_N67658, UserEmailEventNameData, get({This, abeClientInformation}), get({This, storeFrontInterface})) end)('StoreAdminUserEmailEventHandlerSingletons':getInstance()),
-            (get({StoreAdminUserEmailEventHandler, '$class'})):receiveEmailInfo(StoreAdminUserEmailEventHandler, UserEmailEventNameData, StoreAdminEmailInfo),
-            (get({AdminUserEmailEventHandler, '$class'})):receiveEmailInfo(AdminUserEmailEventHandler, UserEmailEventNameData, AdminEmailInfo)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "emailAdmin", E);
-                false -> ok
+  def jnew(p_abeClientInformation, p_orderHistory) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_orderHistory)
+    this
+  end
+
+  def jinit(this, p_abeClientInformation, p_orderHistory) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :abeClientInformation, p_abeClientInformation)
+        JR.rput(this, :orderHistory, p_orderHistory)
+        l_storeName = JR.call(p_orderHistory, :jm_getStoreName, [])
+        JR.rput(this, :storeFrontInterface, StoreFrontFactory.jm_getInstance(l_storeName))
+        JR.rput(this, :user, JR.call(UserEntityFactory.jm_getInstance(), :jm_getUser, [JR.call(p_orderHistory, :jm_getUserName, [])]))
+    end)
+  end
+
+
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_notifyStoreAdmin(this)
+        __MODULE__.jm_notifyUser(this)
+    end)
+  end
+
+
+  def jm_notifyStoreAdmin(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Order Email", this, "emailStoreAdmin"])
             end
-        end.
+            l_adminEmailSubject = "Order " <> JR.str(JR.call(JR.get(this, :orderHistory), :jm_getStatus, [])) <> " Attempt"
+            l_adminEmailTextBody = "Order attempt: " <> JR.str(JR.call(JR.get(this, :orderHistory), :jm_getId, [])) <> " Preprocessing by: " <> JR.str(JR.call(JR.get(this, :user), :jm_getUserName, []))
+            l_adminBasicEmailInfo = AdminEmailInfo.jnew(l_adminEmailSubject, l_adminEmailTextBody)
+            l_storeAdminBasicEmailInfo = StoreEmailInfo.jnew(JR.get(this, :storeFrontInterface), l_adminEmailSubject, l_adminEmailTextBody)
+            l_storeAdminEmailInfo = EmailInfo.jnew(l_storeAdminBasicEmailInfo)
+            l_adminEmailInfo = EmailInfo.jnew(l_adminBasicEmailInfo)
+            l_userEmailEventNameData = UserEmailEventNameData.jm_getInstance(JR.call(JR.get(this, :orderHistory), :jm_getStatus, []))
+            l_adminUserEmailEventHandler = JR.call(AdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_userEmailEventNameData])
+            l_storeAdminUserEmailEventHandler = JR.call(StoreAdminUserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [l_userEmailEventNameData, JR.get(this, :abeClientInformation), JR.get(this, :storeFrontInterface)])
+            JR.call(l_storeAdminUserEmailEventHandler, :jm_receiveEmailInfo, [l_userEmailEventNameData, l_storeAdminEmailInfo])
+            JR.call(l_adminUserEmailEventHandler, :jm_receiveEmailInfo, [l_userEmailEventNameData, l_adminEmailInfo])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "emailAdmin", JR.lget(f, :e)])
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-notifyUser(This) ->
-        try
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Email User", This, "notifyUser()");
-                false -> ok
-            end,
-            Subject = lists:concat([lists:concat(["Order ", (get({get({This, orderHistory}), '$class'})):getStatus(get({This, orderHistory}))]), " Attempt"]),
-            TextBody = lists:concat([lists:concat([lists:concat(["Order attempt: ", (get({get({This, orderHistory}), '$class'})):getId(get({This, orderHistory}))]), " Preprocessing by: "]), (get({get({This, user}), '$class'})):getUserName(get({This, user}))]),
-            BasicEmailInfo = 'StoreEmailInfo':new(get({This, storeFrontInterface}), Subject, TextBody),
-            EmailInfo = 'EmailInfo':new(BasicEmailInfo),
-            UserEmailEventNameData = 'UserEmailEventNameData':getInstance((get({get({This, orderHistory}), '$class'})):getStatus(get({This, orderHistory}))),
-            UserEmailEventHandler = (fun(Target_N68691) -> (get({Target_N68691, '$class'})):getInstance(Target_N68691, get({This, abeClientInformation}), UserEmailEventNameData, get({This, user})) end)('UserEmailEventHandlerSingletons':getInstance()),
-            (get({UserEmailEventHandler, '$class'})):receiveEmailInfo(UserEmailEventHandler, UserEmailEventNameData, EmailInfo)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "notifyUser", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
+
+  def jm_notifyUser(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Email User", this, "notifyUser()"])
+            end
+            l_subject = "Order " <> JR.str(JR.call(JR.get(this, :orderHistory), :jm_getStatus, [])) <> " Attempt"
+            l_textBody = "Order attempt: " <> JR.str(JR.call(JR.get(this, :orderHistory), :jm_getId, [])) <> " Preprocessing by: " <> JR.str(JR.call(JR.get(this, :user), :jm_getUserName, []))
+            l_basicEmailInfo = StoreEmailInfo.jnew(JR.get(this, :storeFrontInterface), l_subject, l_textBody)
+            l_emailInfo = EmailInfo.jnew(l_basicEmailInfo)
+            l_userEmailEventNameData = UserEmailEventNameData.jm_getInstance(JR.call(JR.get(this, :orderHistory), :jm_getStatus, []))
+            l_userEmailEventHandler = JR.call(UserEmailEventHandlerSingletons.jm_getInstance(), :jm_getInstance, [JR.get(this, :abeClientInformation), l_userEmailEventNameData, JR.get(this, :user)])
+            JR.call(l_userEmailEventHandler, :jm_receiveEmailInfo, [l_userEmailEventNameData, l_emailInfo])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "notifyUser", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

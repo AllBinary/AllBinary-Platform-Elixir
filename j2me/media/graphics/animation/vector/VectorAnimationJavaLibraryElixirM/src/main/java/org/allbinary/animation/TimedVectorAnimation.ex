@@ -16,6 +16,7 @@
 defmodule TimedVectorAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: VectorAnimation
   def jstatic_method?(_, _), do: false
 
@@ -32,7 +33,7 @@ defmodule TimedVectorAnimation do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :timeElapsedHelper, TimeDelayHelper.jnew(200))
+        JR.rput(this, :timeElapsedHelper, TimeDelayHelper.jnew(200))
     nil
   end
 

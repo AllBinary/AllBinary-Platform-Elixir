@@ -16,6 +16,7 @@
 defmodule TouchButton do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -43,14 +44,14 @@ defmodule TouchButton do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
         
         
-        JR.put(this, :rectangle, RectangleFactory.jstatic_SINGLETON())
+        JR.rput(this, :rectangle, RectangleFactory.jstatic_SINGLETON())
         
         
         
@@ -70,10 +71,10 @@ defmodule TouchButton do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :touchButtonInput, p_touchButtonInput)
-        JR.put(this, :animationInterface, p_animationInterface)
-        JR.put(this, :rawRectangle, p_rawRectangle)
-        JR.put(this, :cellPosition, p_cellPosition)
+        JR.rput(this, :touchButtonInput, p_touchButtonInput)
+        JR.rput(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :rawRectangle, p_rawRectangle)
+        JR.rput(this, :cellPosition, p_cellPosition)
         JR.put(this, :xBorder, p_xBorder)
         JR.put(this, :yBorder, p_yBorder)
         JR.call(this, :jm_updateRectangle, [])
@@ -97,17 +98,22 @@ defmodule TouchButton do
       f = JR.frame()
       _ = f
         try do
-            l_x = (JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []) * JR.call(JR.get(this, :cellPosition), :jm_getColumn, []))
-            l_y = (JR.call(JR.get(this, :rawRectangle), :jm_getHeight, []) * JR.call(JR.get(this, :cellPosition), :jm_getRow, []))
+            l_x = JR.int32(JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []) * JR.call(JR.get(this, :cellPosition), :jm_getColumn, []))
+            l_y = JR.int32(JR.call(JR.get(this, :rawRectangle), :jm_getHeight, []) * JR.call(JR.get(this, :cellPosition), :jm_getRow, []))
             l_pointFactory = PointFactory.jm_getInstance()
-            JR.put(this, :rectangle, GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [JR.int32(l_x + JR.get(this, :xBorder)), JR.int32(l_y + JR.get(this, :yBorder))]), JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []), JR.call(JR.get(this, :rawRectangle), :jm_getHeight, [])))
+            JR.rput(this, :rectangle, GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [JR.int32(l_x + JR.get(this, :xBorder)), JR.int32(l_y + JR.get(this, :yBorder))]), JR.call(JR.get(this, :rawRectangle), :jm_getWidth, []), JR.call(JR.get(this, :rawRectangle), :jm_getHeight, [])))
             l_point = JR.call(JR.get(this, :rectangle), :jm_getPoint, [])
             JR.put(this, :animationX, JR.call(l_point, :jm_getX, []))
             JR.put(this, :animationY, JR.call(l_point, :jm_getY, []))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "updateRectangle", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

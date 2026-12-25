@@ -1,116 +1,154 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.generic.inventory
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.data.tables.staticpages.StaticPagesEntity
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchParams
-% import org.allbinary.logic.control.search.SearchRequest
-% import org.allbinary.logic.io.InputOutputTypeData
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.string.regex.replace.Replace
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.system.security.licensing.ServiceClientInformationInterfaceFactory
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
-% import views.admin.inventory.listings.InventoryViewSearchInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.generic.inventory
 
--module('InventorySearch').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements InventoryViewSearchInterface
+defmodule InventorySearch do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, searchRequest}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [InventoryViewSearchInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getProduct), do: String
+  def jparam_type(_), do: nil
 
 
-new(SearchRequest) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, SearchRequest),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :searchRequest, nil)
+    nil
+  end
 
-'$init'(This, SearchRequest) ->
-        ok,
-        init_fields(This),
-        put({This, searchRequest}, SearchRequest).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-searchSingleStaticPage(This) ->
-        try
-        try
-            StoreFront = (get({get({This, searchRequest}), '$class'})):getStoreFront(get({This, searchRequest})),
-            SearchParams = (get({get({This, searchRequest}), '$class'})):getParams(get({This, searchRequest})),
-            ColumnValueHashMap = (get({SearchParams, '$class'})):get(SearchParams),
-            File = (fun(Target_N66633) -> (get({Target_N66633, '$class'})):getFile(Target_N66633, (get({StoreFront, '$class'})):getName(StoreFront), (fun(Target_N66670) -> (get({Target_N66670, '$class'})):all(Target_N66670, (get({ColumnValueHashMap, '$class'})):get(ColumnValueHashMap, get({get({This, basicItemData}), 'KEYWORDS'}))) end)('Replace':new("-", get({'CommonSeps':getInstance(), 'SPACE'})))) end)('StaticPagesEntity':new()),
-            case (fun(Target_N66792) -> (get({Target_N66792, '$class'})):isEmpty(Target_N66792, File) end)('StringValidationUtil':getInstance()) of
-                true ->
-                throw({'$return', undefined});
-                false ->
-                StringBuffer = 'StringMaker':new(),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getCurrentHostName(StoreFront)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getCurrentHostNamePath(StoreFront)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFront, '$class'})):getStaticPath(StoreFront)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, File),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (fun(Target_N67039) -> (get({Target_N67039, '$class'})):getEndPage(Target_N67039) end)((get({get({This, searchRequest}), '$class'})):getParams(get({This, searchRequest})))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'EXTENSION_SEP'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({'InputOutputTypeData':getInstance(), 'DEFAULT'})),
-                FilePath = (fun(Target_N67174) -> (get({Target_N67174, '$class'})):all(Target_N67174, (get({StringBuffer, '$class'})):toString(StringBuffer)) end)('Replace':new(get({'CommonSeps':getInstance(), 'SPACE'}), "%20")),
-                throw({'$return', FilePath})
+
+  def jnew(p_searchRequest) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_searchRequest)
+    this
+  end
+
+  def jinit(this, p_searchRequest) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JObject.jinit(this)
+        InventorySearch.jinitfields(this)
+        JR.rput(this, :searchRequest, p_searchRequest)
+    end)
+  end
+
+
+  def jm_searchSingleStaticPage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_storeFront = JR.call(JR.get(this, :searchRequest), :jm_getStoreFront, [])
+            l_searchParams = JR.call(JR.get(this, :searchRequest), :jm_getParams, [])
+            l_columnValueHashMap = JR.call(l_searchParams, :jm_get, [])
+            l_file = JR.call(StaticPagesEntity.jnew(), :jm_getFile, [JR.call(l_storeFront, :jm_getName, []), JR.call(Replace.jnew("-", JR.get(CommonSeps.jm_getInstance(), :SPACE)), :jm_all, [JR.call(l_columnValueHashMap, :jm_get, [JR.get(JR.get(this, :basicItemData), :KEYWORDS)])])])
+            if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_file]) do
+                throw({:jreturn, nil})
+            else
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_storeFront, :jm_getCurrentHostName, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_storeFront, :jm_getCurrentHostNamePath, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(l_storeFront, :jm_getStaticPath, [])])
+                JR.call(l_stringBuffer, :jm_append, [l_file])
+                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.call(JR.get(this, :searchRequest), :jm_getParams, []), :jm_getEndPage, [])])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :EXTENSION_SEP)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(InputOutputTypeData.jm_getInstance(), :DEFAULT)])
+                l_filePath = JR.call(Replace.jnew(JR.get(CommonSeps.jm_getInstance(), :SPACE), "%20"), :jm_all, [JR.call(l_stringBuffer, :jm_toString, [])])
+                throw({:jreturn, l_filePath})
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "searchSingleStaticPage", E);
-                false -> ok
-            end,
-            erlang:error({'Exception', "Failed retrieve Single Product Page Static"})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRODUCTSEARCHLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "searchSingleStaticPage", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.exception("Exception", "Failed retrieve Single Product Page Static")})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-searchSingleDynamicPage(This) ->
-        try
-            Str = (get({This, '$class'})):search(This),
-            array:get((fun(Target_N67682) -> (get({Target_N67682, '$class'})):intValue(Target_N67682) end)((fun(Target_N67689) -> (get({Target_N67689, '$class'})):getStartPageInt(Target_N67689) end)((get({get({This, searchRequest}), '$class'})):getParams(get({This, searchRequest})))), Str)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'PRODUCTSEARCHLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "searchSingleDynamicPage", E);
-                false -> ok
-            end,
-            erlang:error({'Exception', "Failed retrieve Single Product Page Dynamically"})
-        end.
 
-% throws Exception
-search(This) ->
-        AbeClientInformation = 'ServiceClientInformationInterfaceFactory':getInstance(),
-        InventorySearchUtil = 'InventorySearchUtil':getInstance(),
-        Vector = (get({InventorySearchUtil, '$class'})):getBasicItemIdColumn(InventorySearchUtil, get({This, searchRequest})),
-        (get({InventorySearchUtil, '$class'})):search(InventorySearchUtil, AbeClientInformation, get({This, searchRequest}), Vector).
+  def jm_searchSingleDynamicPage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_str = JR.call(this, :jm_search, [])
+            throw({:jreturn, JR.aget(l_str, JR.call(JR.call(JR.call(JR.get(this, :searchRequest), :jm_getParams, []), :jm_getStartPageInt, []), :jm_intValue, []))})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :PRODUCTSEARCHLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "searchSingleDynamicPage", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.exception("Exception", "Failed retrieve Single Product Page Dynamically")})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-getProduct(This, Product) when (is_list(Product) orelse Product =:= undefined) ->
-        AbeClientInformation = 'ServiceClientInformationInterfaceFactory':getInstance(),
-        (fun(Target_N68373) -> (get({Target_N68373, '$class'})):getProduct(Target_N68373, AbeClientInformation, get({This, searchRequest}), Product) end)('InventorySearchProductUtil':getInstance()).
+
+  def jm_search(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_abeClientInformation = ServiceClientInformationInterfaceFactory.jm_getInstance()
+        l_inventorySearchUtil = InventorySearchUtil.jm_getInstance()
+        l_vector = JR.call(l_inventorySearchUtil, :jm_getBasicItemIdColumn, [JR.get(this, :searchRequest)])
+        throw({:jreturn, JR.call(l_inventorySearchUtil, :jm_search, [l_abeClientInformation, JR.get(this, :searchRequest), l_vector])})
+    end)
+  end
+
+
+  def jm_getProduct(this, p_product) when (is_binary(p_product) or is_nil(p_product)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_abeClientInformation = ServiceClientInformationInterfaceFactory.jm_getInstance()
+        throw({:jreturn, JR.call(InventorySearchProductUtil.jm_getInstance(), :jm_getProduct, [l_abeClientInformation, JR.get(this, :searchRequest), p_product])})
+    end)
+  end
+end
+
 

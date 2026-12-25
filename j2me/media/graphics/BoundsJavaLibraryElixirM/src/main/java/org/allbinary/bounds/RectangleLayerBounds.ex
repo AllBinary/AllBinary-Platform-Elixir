@@ -14,7 +14,20 @@
 # package org.allbinary.bounds
 
 defmodule RectangleLayerBounds do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: LayerBounds
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_visit), do: BoundsVisitorInterface
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -34,8 +47,7 @@ defmodule RectangleLayerBounds do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rectangle, p_rectangle)
-        LayerBounds.jinit(this, JR.lget(f, :rectangle))
+        LayerBounds.jinit(this, p_rectangle)
         RectangleLayerBounds.jinitfields(this)
     end)
   end
@@ -44,20 +56,18 @@ defmodule RectangleLayerBounds do
   def jm_visit(this, p_boundsVisitorInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :boundsVisitorInterface, p_boundsVisitorInterface)
-        if (JR.call(JR.lget(f, :boundsVisitorInterface), :jm_getX, []) > JR.call(JR.get(this, :rectangle), :jm_getMaxX, [])) do
-            JR.call(JR.lget(f, :boundsVisitorInterface), :jm_maxX, [])
+      _ = nil
+        if (JR.call(p_boundsVisitorInterface, :jm_getX, []) > JR.call(JR.get(this, :rectangle), :jm_getMaxX, [])) do
+            JR.call(p_boundsVisitorInterface, :jm_maxX, [])
         end
-        if (JR.call(JR.lget(f, :boundsVisitorInterface), :jm_getY, []) > JR.call(JR.get(this, :rectangle), :jm_getMaxY, [])) do
-            JR.call(JR.lget(f, :boundsVisitorInterface), :jm_maxY, [])
+        if (JR.call(p_boundsVisitorInterface, :jm_getY, []) > JR.call(JR.get(this, :rectangle), :jm_getMaxY, [])) do
+            JR.call(p_boundsVisitorInterface, :jm_maxY, [])
         end
-        if (JR.call(JR.lget(f, :boundsVisitorInterface), :jm_getX, []) < JR.call(JR.call(JR.get(this, :rectangle), :jm_getPoint, []), :jm_getX, [])) do
-            JR.call(JR.lget(f, :boundsVisitorInterface), :jm_minX, [])
+        if (JR.call(p_boundsVisitorInterface, :jm_getX, []) < JR.call(JR.call(JR.get(this, :rectangle), :jm_getPoint, []), :jm_getX, [])) do
+            JR.call(p_boundsVisitorInterface, :jm_minX, [])
         end
-        if (JR.call(JR.lget(f, :boundsVisitorInterface), :jm_getY, []) < JR.call(JR.call(JR.get(this, :rectangle), :jm_getPoint, []), :jm_getY, [])) do
-            JR.call(JR.lget(f, :boundsVisitorInterface), :jm_minY, [])
+        if (JR.call(p_boundsVisitorInterface, :jm_getY, []) < JR.call(JR.call(JR.get(this, :rectangle), :jm_getPoint, []), :jm_getY, [])) do
+            JR.call(p_boundsVisitorInterface, :jm_minY, [])
         end
     end)
   end

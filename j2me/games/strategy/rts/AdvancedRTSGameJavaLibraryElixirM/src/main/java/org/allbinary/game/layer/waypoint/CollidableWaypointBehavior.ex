@@ -16,6 +16,7 @@
 defmodule CollidableWaypointBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CollidableRTSBehavior
   def jstatic_method?(_, _), do: false
 
@@ -45,56 +46,37 @@ defmodule CollidableWaypointBehavior do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :collidable, p_collidable)
-        CollidableRTSBehavior.jinit(this, JR.lget(f, :collidable))
+        CollidableRTSBehavior.jinit(this, p_collidable)
         CollidableWaypointBehavior.jinitfields(this)
     end)
   end
 
 
   def jm_isCollision(this, p_ownerLayer, p_collisionLayer) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collisionLayer, p_collisionLayer)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_collide(this, p_ownerLayer, p_collisionLayer) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collisionLayer, p_collisionLayer)
+      _ = nil
         nil
     end)
   end
 
 
   def jm_isCollisionInterface(this, p_ownerLayer, p_collidableInterface) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterface, p_collidableInterface)
-        throw({:jreturn, false})
-    end)
+    _ = this
+    false
   end
 
 
   def jm_collideInterface(this, p_ownerLayer, p_collidableInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :ownerLayer, p_ownerLayer)
-      JR.lset(f, :collidableInterface, p_collidableInterface)
+      _ = nil
         nil
     end)
   end

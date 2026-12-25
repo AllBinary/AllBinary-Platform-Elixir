@@ -1,63 +1,94 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.image.gui
-% import java.awt
-% import java.awt.image.BufferedImage
-% import org.allbinary.graphics.displayable.CanvasStrings
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
 
--module('ImageJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, canvasStrings}, 'CanvasStrings':getInstance()),
-    put({This, isDrawn}, false),
-    put({This, bufferedImage}, undefined),
-    ok.
+  def jparam_type(:jm_paint), do: J.Graphics
+  def jparam_type(_), do: nil
 
 
-new(BufferedImage) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BufferedImage),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :canvasStrings, nil)
+    JR.put(this, :isDrawn, false)
+    JR.put(this, :bufferedImage, nil)
+    nil
+  end
 
-'$init'(This, BufferedImage) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        put({This, bufferedImage}, BufferedImage),
-        (get({This, '$class'})):setSize(This, (get({get({This, bufferedImage}), '$class'})):getWidth(get({This, bufferedImage}), undefined), (get({get({This, bufferedImage}), '$class'})):getHeight(get({This, bufferedImage}), undefined)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :canvasStrings, CanvasStrings.jm_getInstance())
+        JR.put(this, :isDrawn, false)
+        
+    nil
+  end
 
-paint(This, Graphics) ->
-        case (not get({This, isDrawn})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, canvasStrings}), 'PAINT'})),
-            (get({Graphics, '$class'})):drawImage(Graphics, get({This, bufferedImage}), 0, 0, (get({get({This, bufferedImage}), '$class'})):getWidth(get({This, bufferedImage}), undefined), (get({get({This, bufferedImage}), '$class'})):getHeight(get({This, bufferedImage}), undefined), undefined),
-            put({This, isDrawn}, true);
-            false -> ok
-        end.
 
-initComponents(This) ->
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N66489) -> (get({Target_N66489, '$class'})):addGap(Target_N66489, 0, 400, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N66606) -> (get({Target_N66606, '$class'})):addGap(Target_N66606, 0, 300, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
+  def jnew(p_bufferedImage) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bufferedImage)
+    this
+  end
+
+  def jinit(this, p_bufferedImage) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.rput(this, :bufferedImage, p_bufferedImage)
+        JR.call(this, :jm_setSize, [JR.call(JR.get(this, :bufferedImage), :jm_getWidth, [nil]), JR.call(JR.get(this, :bufferedImage), :jm_getHeight, [nil])])
+    end)
+  end
+
+
+  def jm_paint(this, p_graphics) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if !JR.get(this, :isDrawn) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :PAINT)])
+            JR.call(p_graphics, :jm_drawImage, [JR.get(this, :bufferedImage), 0, 0, JR.call(JR.get(this, :bufferedImage), :jm_getWidth, [nil]), JR.call(JR.get(this, :bufferedImage), :jm_getHeight, [nil]), nil])
+            JR.put(this, :isDrawn, true)
+        end
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 400, J.Short.jstatic_MAX_VALUE()])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGap, [0, 300, J.Short.jstatic_MAX_VALUE()])])
+    end)
+  end
+end
+
 

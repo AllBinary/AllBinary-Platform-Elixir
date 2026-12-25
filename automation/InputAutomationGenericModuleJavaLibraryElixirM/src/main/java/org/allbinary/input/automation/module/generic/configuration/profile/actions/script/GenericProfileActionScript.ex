@@ -1,122 +1,174 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import javax.swing.tree.DefaultMutableTreeNode
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.input.automation.actions.script.ProfileActionScriptNodeInterface
-% import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionFactory
-% import org.allbinary.input.automation.actions.script.condition.ProfileActionScriptConditionInterface
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionData
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileActionJPanel
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
--module('GenericProfileActionScript').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements ProfileActionScriptNodeInterface
+defmodule GenericProfileActionScript do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('DefaultMutableTreeNode', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: DefaultMutableTreeNode
+  def jinterfaces(), do: [ProfileActionScriptNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "Root"),
-    ok.
+  def jparam_type(:jm_addCondition), do: ProfileActionScriptNodeInterface
+  def jparam_type(:jm_removeCondition), do: ProfileActionScriptNodeInterface
+  def jparam_type(:jm_setProfileActionConditionInterfaceVector), do: BasicArrayList
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, genericProfileActionJPanel}, undefined),
-    put({This, profileActionConditionInterfaceVector}, undefined),
-    ok.
+def jstatic_NAME(), do: "Root"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :genericProfileActionJPanel, nil)
+    JR.put(this, :profileActionConditionInterfaceVector, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-new(GenericProfileActionJPanel, Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GenericProfileActionJPanel, Node),
-    This.
+  def jnew(p_genericProfileActionJPanel, p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_genericProfileActionJPanel, p_node)
+    this
+  end
 
-'$init'(This, GenericProfileActionJPanel, Node) ->
-        'DefaultMutableTreeNode':'$init'(This, get({'GenericProfileActionScript', 'NAME'})),
-        init_fields(This),
-        put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
-        (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()),
-        ActionScriptNode = 'DomSearchHelper':getNode(get({'GenericProfileActionData', 'SCRIPT'}), (get({Node, '$class'})):getChildNodes(Node)),
-        case (ActionScriptNode =/= undefined) of
-            true ->
-            NodeList = (get({ActionScriptNode, '$class'})):getChildNodes(ActionScriptNode),
-            lists:foreach(fun(Index) ->
-                ActionConditionNode = (get({NodeList, '$class'})):item(NodeList, Index),
-                case ((get({ActionConditionNode, '$class'})):getNodeType(ActionConditionNode) =:= get({'Node', 'ELEMENT_NODE'})) of
-                    true ->
-                    (get({This, '$class'})):addCondition(This, 'ProfileActionScriptConditionFactory':getInstance(ActionConditionNode));
-                    false -> ok
+  def jinit(this, p_genericProfileActionJPanel, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        DefaultMutableTreeNode.jinit(this, GenericProfileActionScript.jstatic_NAME())
+        GenericProfileActionScript.jinitfields(this)
+        JR.rput(this, :genericProfileActionJPanel, p_genericProfileActionJPanel)
+        JR.call(this, :jm_setProfileActionConditionInterfaceVector, [BasicArrayListD.jnew()])
+        l_actionScriptNode = DomSearchHelper.jm_getNode(GenericProfileActionData.jstatic_SCRIPT(), JR.call(p_node, :jm_getChildNodes, []))
+        if (l_actionScriptNode != nil) do
+            l_nodeList = JR.call(l_actionScriptNode, :jm_getChildNodes, [])
+            (jloop_n71789 = fn jloop_n71789, l_index ->
+              if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+                l_actionConditionNode = JR.call(l_nodeList, :jm_item, [l_index])
+                if (JR.call(l_actionConditionNode, :jm_getNodeType, []) == Node.jstatic_ELEMENT_NODE()) do
+                    JR.call(this, :jm_addCondition, [ProfileActionScriptConditionFactory.jm_getInstance(l_actionConditionNode)])
                 end
-            end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1));
-            false ->
-            erlang:error({'Exception', "Profile Action Script Node Null"})
-        end.
+                jloop_n71789.(jloop_n71789, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n71789.(jloop_n71789, 0))
+        else
+            throw({:jexception, JR.exception("Exception", "Profile Action Script Node Null")})
+        end
+    end)
+  end
 
-new(GenericProfileActionJPanel) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, GenericProfileActionJPanel),
-    This.
 
-'$init'(This, GenericProfileActionJPanel) ->
-    'DefaultMutableTreeNode':'$init'(This),
-    init_fields(This),
-        put({This, genericProfileActionJPanel}, GenericProfileActionJPanel),
-        (get({This, '$class'})):setProfileActionConditionInterfaceVector(This, 'BasicArrayListD':new()).
+  def jnew(p_genericProfileActionJPanel) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_genericProfileActionJPanel)
+    this
+  end
 
-addCondition(This, ProfileActionScriptNodeInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "addCondition"),
-        (fun(Target_N67092) -> (get({Target_N67092, '$class'})):add(Target_N67092, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
-        (get({This, '$class'})):add(This, ProfileActionScriptNodeInterface).
+  def jinit(this, p_genericProfileActionJPanel) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      DefaultMutableTreeNode.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :genericProfileActionJPanel, p_genericProfileActionJPanel)
+        JR.call(this, :jm_setProfileActionConditionInterfaceVector, [BasicArrayListD.jnew()])
+    end)
+  end
 
-removeCondition(This, ProfileActionScriptNodeInterface) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, "removeCondition"),
-        (fun(Target_N67249) -> (get({Target_N67249, '$class'})):remove(Target_N67249, ProfileActionScriptNodeInterface) end)((get({This, '$class'})):getProfileActionConditionInterfaceVector(This)),
-        (get({This, '$class'})):remove(This, ProfileActionScriptNodeInterface).
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N67362) -> (get({Target_N67362, '$class'})):createHashMap(Target_N67362) end)('StdUtil':getInstance()),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toHashMap()"),
-        HashMap.
+  def jm_addCondition(this, p_profileActionScriptNodeInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "addCondition"])
+        JR.call(JR.call(this, :jm_getProfileActionConditionInterfaceVector, []), :jm_add, [p_profileActionScriptNodeInterface])
+        JR.call(this, :jm_add, [p_profileActionScriptNodeInterface])
+    end)
+  end
 
-getProfileActionConditionInterfaceVector(This) ->
-        get({This, profileActionConditionInterfaceVector}).
 
-setProfileActionConditionInterfaceVector(This, ProfileActionConditionInterfaceVector) ->
-        put({This, profileActionConditionInterfaceVector}, ProfileActionConditionInterfaceVector).
+  def jm_removeCondition(this, p_profileActionScriptNodeInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "removeCondition"])
+        JR.call(JR.call(this, :jm_getProfileActionConditionInterfaceVector, []), :jm_remove, [p_profileActionScriptNodeInterface])
+        JR.call(this, :jm_remove, [p_profileActionScriptNodeInterface])
+    end)
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        Node = (get({Document, '$class'})):createElement(Document, get({'GenericProfileActionData', 'SCRIPT'})),
-        Vector = (get({This, '$class'})):getProfileActionConditionInterfaceVector(This),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            ProfileActionConditionInterface = (get({Vector, '$class'})):get(Vector, Index),
-            (get({Node, '$class'})):appendChild(Node, (get({ProfileActionConditionInterface, '$class'})):toXmlNode(ProfileActionConditionInterface, Document))
-        end, lists:seq(0, Size - 1)),
-        Node.
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toHashMap()"])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_getProfileActionConditionInterfaceVector(this) do
+    _ = this
+    JR.get(this, :profileActionConditionInterfaceVector)
+  end
+
+
+  def jm_setProfileActionConditionInterfaceVector(this, p_profileActionConditionInterfaceVector) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :profileActionConditionInterfaceVector, p_profileActionConditionInterfaceVector)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_node = JR.call(p_document, :jm_createElement, [GenericProfileActionData.jstatic_SCRIPT()])
+        l_vector = JR.call(this, :jm_getProfileActionConditionInterfaceVector, [])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n72938 = fn jloop_n72938, l_index ->
+          if (l_index < l_size) do
+            l_profileActionConditionInterface = JR.call(l_vector, :jm_get, [l_index])
+            JR.call(l_node, :jm_appendChild, [JR.call(l_profileActionConditionInterface, :jm_toXmlNode, [p_document])])
+            jloop_n72938.(jloop_n72938, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n72938.(jloop_n72938, 0))
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

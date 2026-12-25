@@ -16,6 +16,7 @@
 defmodule KeyValueDrawCharArray do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -39,11 +40,11 @@ defmodule KeyValueDrawCharArray do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         
         
         
-        JR.put(this, :value, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
+        JR.rput(this, :value, JR.call(CharArrayFactory.jm_getInstance(), :jm_getZeroCharArray, []))
         
     nil
   end
@@ -61,7 +62,7 @@ defmodule KeyValueDrawCharArray do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :LABEL, p_label)
+        JR.rput(this, :LABEL, p_label)
         JR.put(this, :labelX, p_x)
     end)
   end
@@ -71,9 +72,9 @@ defmodule KeyValueDrawCharArray do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_labelWidth = (JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :LABEL)]) - JR.string_length(JR.get(this, :LABEL)))
+        l_labelWidth = JR.int32(JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.get(this, :LABEL)]) - JR.string_length(JR.get(this, :LABEL)))
         JR.put(this, :valueX, JR.int32(l_labelWidth + JR.get(this, :labelX)))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -93,7 +94,7 @@ defmodule KeyValueDrawCharArray do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :value, p_value)
+        JR.rput(this, :value, p_value)
         JR.put(this, :len, p_len)
     end)
   end

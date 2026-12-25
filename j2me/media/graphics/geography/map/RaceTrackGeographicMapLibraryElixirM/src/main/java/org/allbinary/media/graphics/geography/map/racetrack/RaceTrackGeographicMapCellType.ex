@@ -16,6 +16,7 @@
 defmodule RaceTrackGeographicMapCellType do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GeographicMapCellType
   def jstatic_method?(_, _), do: false
 
@@ -49,25 +50,17 @@ defmodule RaceTrackGeographicMapCellType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :type, p_type)
-      JR.lset(f, :travelCost, p_travelCost)
-      JR.lset(f, :reset, p_reset)
-        GeographicMapCellType.jinit(this, JR.lget(f, :type), JR.lget(f, :reset))
+        GeographicMapCellType.jinit(this, p_type, p_reset)
         RaceTrackGeographicMapCellType.jinitfields(this)
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :travelCost, JR.lget(f, :travelCost))
+        JR.rput(this, :name, p_name)
+        JR.put(this, :travelCost, p_travelCost)
     end)
   end
 
 
   def jm_getTravelCost(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :travelCost)})
-    end)
+    _ = this
+    JR.get(this, :travelCost)
   end
 end
 

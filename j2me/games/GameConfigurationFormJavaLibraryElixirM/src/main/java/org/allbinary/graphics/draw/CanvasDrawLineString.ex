@@ -16,6 +16,7 @@
 defmodule CanvasDrawLineString do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule CanvasDrawLineString do
   def jparam_type(:jm_updateMeasurement), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, fn -> CanvasDrawLineString.jnew(0, 0) end)
+def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, fn -> nil end)
   def jstatic_set_NULL_CANVAS_DRAW_LINE_STRING(value), do: JR.static_put(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_CANVAS_DRAW_LINE_STRING, fn -> jstatic_set_NULL_CANVAS_DRAW_LINE_STRING(CanvasDrawLineString.jnew(0, 0)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -40,8 +51,8 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :drawStringUtil, DrawStringUtil.jm_getInstance())
-        JR.put(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :drawStringUtil, DrawStringUtil.jm_getInstance())
+        JR.rput(this, :myFontProcessor, UpdateMyFontProcessor.jnew(this))
         
         
         JR.put(this, :fontHeight, 0)
@@ -73,7 +84,7 @@ def jstatic_NULL_CANVAS_DRAW_LINE_STRING(), do: JR.static_get(__MODULE__, :NULL_
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :fontHeight, JR.call(l_font, :jm_getHeight, []))
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 

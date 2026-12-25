@@ -5,15 +5,26 @@
 defmodule NullDisplayable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-  def jsuper(), do: Canvas
+  def jrc(), do: 1
+  def jsuper(), do: MidpCanvas
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullDisplayable.jnew() end)
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
   def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(NullDisplayable.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -25,17 +36,14 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullDis
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :baseGameStatistics, GameStatisticsFactory.jm_getInstance())
+        JR.rput(this, :baseGameStatistics, GameStatisticsFactory.jm_getInstance())
     nil
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, NullDisplayable.jstatic_SINGLETON()})
-    end)
+    JR.class_init(__MODULE__)
+    NullDisplayable.jstatic_SINGLETON()
   end
 
 
@@ -49,7 +57,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullDis
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      Canvas.jinit(this)
+      MidpCanvas.jinit(this)
       jinitfields(this)
         nil
     end)
@@ -59,9 +67,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> NullDis
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
+      _ = nil
         JR.call(JR.get(this, :baseGameStatistics), :jm_nextRefresh, [])
     end)
   end

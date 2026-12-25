@@ -16,6 +16,7 @@
 defmodule BasicTouchButtonCellPositionFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -54,8 +55,8 @@ defmodule BasicTouchButtonCellPositionFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
@@ -97,46 +98,46 @@ defmodule BasicTouchButtonCellPositionFactory do
         l_touchButtonLocationHelper = TouchButtonLocationHelper.jnew()
         l_cellPositionFactory = CellPositionFactory.jm_getInstance()
         JR.call(l_cellPositionFactory, :jm_init, [JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []), JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, [])])
-        JR.put(this, :TOP_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, 0]))
-        JR.put(this, :TOP_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), 0]))
-        JR.put(this, :BOTTOM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
-        JR.put(this, :BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
-        JR.put(this, :BOTTOM_SECOND_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 2), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
-        JR.put(this, :SECOND_FROM_BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
-        JR.put(this, :SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 2), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
-        JR.put(this, :BOTTOM_SECOND_FROM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [1, (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
-        JR.put(this, :SECOND_FROM_BOTTOM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
-        JR.put(this, :SECOND_FROM_BOTTOM_SECOND_FROM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [1, (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
+        JR.rput(this, :TOP_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, 0]))
+        JR.rput(this, :TOP_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), 0]))
+        JR.rput(this, :BOTTOM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
+        JR.rput(this, :BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
+        JR.rput(this, :BOTTOM_SECOND_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 2), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
+        JR.rput(this, :SECOND_FROM_BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
+        JR.rput(this, :SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 2), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
+        JR.rput(this, :BOTTOM_SECOND_FROM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [1, JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
+        JR.rput(this, :SECOND_FROM_BOTTOM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
+        JR.rput(this, :SECOND_FROM_BOTTOM_SECOND_FROM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [1, JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
         if (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) > 2) do
-            JR.put(this, :SECOND_FROM_TOP_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, 1]))
-            JR.put(this, :SECOND_FROM_TOP_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), 1]))
+            JR.rput(this, :SECOND_FROM_TOP_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, 1]))
+            JR.rput(this, :SECOND_FROM_TOP_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), 1]))
         else
-            JR.put(this, :SECOND_FROM_TOP_LEFT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :SECOND_FROM_TOP_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :SECOND_FROM_TOP_LEFT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :SECOND_FROM_TOP_RIGHT, JR.get(l_cellPositionFactory, :NONE))
         end
         if (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) >= 4) do
-            JR.put(this, :THIRD_FROM_BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 3)]))
-            JR.put(this, :FOURTH_FROM_BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 4)]))
-            JR.put(this, :THIRD_FROM_BOTTOM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 3)]))
+            JR.rput(this, :THIRD_FROM_BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 3)]))
+            JR.rput(this, :FOURTH_FROM_BOTTOM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 1), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 4)]))
+            JR.rput(this, :THIRD_FROM_BOTTOM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [0, JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 3)]))
         else
-            JR.put(this, :THIRD_FROM_BOTTOM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :FOURTH_FROM_BOTTOM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :THIRD_FROM_BOTTOM_LEFT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :THIRD_FROM_BOTTOM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :FOURTH_FROM_BOTTOM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :THIRD_FROM_BOTTOM_LEFT, JR.get(l_cellPositionFactory, :NONE))
         end
         if (JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) >= 4) do
-            JR.put(this, :SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 3), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
-            JR.put(this, :SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 4), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
-            JR.put(this, :BOTTOM_THIRD_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 3), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
-            JR.put(this, :BOTTOM_FOURTH_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 4), (JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
-            JR.put(this, :TOP_SECOND_FROM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [1, 0]))
-            JR.put(this, :TOP_SECOND_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 2), 0]))
+            JR.rput(this, :SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 3), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
+            JR.rput(this, :SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 4), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 2)]))
+            JR.rput(this, :BOTTOM_THIRD_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 3), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
+            JR.rput(this, :BOTTOM_FOURTH_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 4), JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalRows, []) - 1)]))
+            JR.rput(this, :TOP_SECOND_FROM_LEFT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [1, 0]))
+            JR.rput(this, :TOP_SECOND_FROM_RIGHT, JR.call(l_cellPositionFactory, :jm_getInstanceColRow, [JR.int32(JR.call(l_touchButtonLocationHelper, :jm_getTotalColumns, []) - 2), 0]))
         else
-            JR.put(this, :SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :BOTTOM_THIRD_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :BOTTOM_FOURTH_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :TOP_SECOND_FROM_LEFT, JR.get(l_cellPositionFactory, :NONE))
-            JR.put(this, :TOP_SECOND_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :BOTTOM_THIRD_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :BOTTOM_FOURTH_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :TOP_SECOND_FROM_LEFT, JR.get(l_cellPositionFactory, :NONE))
+            JR.rput(this, :TOP_SECOND_FROM_RIGHT, JR.get(l_cellPositionFactory, :NONE))
         end
     end)
   end

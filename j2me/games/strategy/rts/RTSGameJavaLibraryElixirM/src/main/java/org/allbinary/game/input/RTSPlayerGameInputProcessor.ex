@@ -16,6 +16,7 @@
 defmodule RTSPlayerGameInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GameInputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -47,10 +48,9 @@ defmodule RTSPlayerGameInputProcessor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :rtsPlayerGameInput, p_rtsPlayerGameInput)
       GameInputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :rtsPlayerGameInput, JR.lget(f, :rtsPlayerGameInput))
+        JR.rput(this, :rtsPlayerGameInput, p_rtsPlayerGameInput)
     end)
   end
 end

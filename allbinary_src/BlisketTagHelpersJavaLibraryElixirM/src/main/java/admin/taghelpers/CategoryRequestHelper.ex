@@ -1,297 +1,360 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.taghelpers
-% import java.util.HashMap
-% import java.util.Map
-% import java.util.Set
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.category.CategoryComponent
-% import org.allbinary.business.category.CategoryData
-% import org.allbinary.business.category.CategoryInterface
-% import org.allbinary.business.category.store.StoreCategoryFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.data.tree.category.CategoryLoaderFactory
-% import org.allbinary.data.tree.category.CategoryLoaderInterface
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoBasic
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.taghelpers
 
--module('CategoryRequestHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule CategoryRequestHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ModifyTable', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: ModifyTable
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, categoryRequest}, (fun(Target_N67129) -> (get({Target_N67129, '$class'})):toString(Target_N67129) end)((fun(Target_N67136) -> (get({Target_N67136, '$class'})):append(Target_N67136, ">") end)((fun(Target_N67143) -> (get({Target_N67143, '$class'})):append(Target_N67143, get({'CategoryData':getInstance(), 'REQUEST'})) end)((fun(Target_N67150) -> (get({Target_N67150, '$class'})):append(Target_N67150, "<") end)('StringMaker':new()))))),
-    ok.
+  def jparam_type(:jm_setCategoryLoader), do: Node
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, pageContext}, undefined),
-    put({This, hashMap}, undefined),
-    put({This, request}, undefined),
-    put({This, categoryLoaderInterface}, undefined),
-    put({This, categoryInterface}, undefined),
-    put({This, childCategoryInterface}, undefined),
-    put({This, transformInfoInterface}, undefined),
-    ok.
+def jstatic_categoryRequest(), do: JR.static_get(__MODULE__, :categoryRequest, fn -> nil end)
+  def jstatic_set_categoryRequest(value), do: JR.static_put(__MODULE__, :categoryRequest, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :categoryRequest, fn -> jstatic_set_categoryRequest(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["<"]), :jm_append, [JR.get(CategoryData.jm_getInstance(), :REQUEST)]), :jm_append, [">"]), :jm_toString, [])) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :pageContext, nil)
+    JR.put(this, :hashMap, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :categoryLoaderInterface, nil)
+    JR.put(this, :categoryInterface, nil)
+    JR.put(this, :childCategoryInterface, nil)
+    JR.put(this, :transformInfoInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-new(HashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap, PageContext),
-    This.
+  def jnew(p_hashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap, p_pageContext)
+    this
+  end
 
-'$init'(This, HashMap, PageContext) ->
-    'ModifyTable':'$init'(This),
-    init_fields(This),
-        try
-            put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-            put({This, pageContext}, PageContext),
-            put({This, hashMap}, HashMap),
-            (get({This, '$class'})):getXmlData(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "CategoryRequestHelper()", E);
-                false -> ok
+  def jinit(this, p_hashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      ModifyTable.jinit(this)
+      jinitfields(this)
+        try do
+            JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+            JR.rput(this, :pageContext, p_pageContext)
+            JR.rput(this, :hashMap, p_hashMap)
+            JR.call(this, :jm_getXmlData, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "CategoryRequestHelper()", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-getXmlData(This) ->
-        try
-            Map = (get({get({This, request}), '$class'})):getParameterMap(get({This, request})),
-            CategoryData = 'CategoryData':getInstance(),
-            Keys = (get({Map, '$class'})):keySet(Map),
-            KeyArray = (get({Keys, '$class'})):toArray(Keys),
-            Size = array:size(KeyArray),
-            case (Size > 0) of
-                true ->
-                put({local, xmlRequest}, array:get(0, KeyArray)),
-                Index = 1,
-                (fun Loop() -> case ((Index < Size) andalso (not lists:prefix(get({'CategoryRequestHelper', categoryRequest}), get({local, xmlRequest})))) of true ->
-                    put({local, xmlRequest}, array:get(Index, KeyArray)),
-                    case lists:prefix(get({'CategoryRequestHelper', categoryRequest}), get({local, xmlRequest})) of
-                        true ->
-                        throw('$break');
-                        false -> ok
-                    end,
-                    Loop();
-                false -> ok end end)(),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({local, xmlRequest}), This, "getXmlData()");
-                    false -> ok
-                end,
-                Document = 'DomDocumentHelper':create(get({local, xmlRequest})),
-                RequestNode = 'DomSearchHelper':getNode(get({CategoryData, 'REQUEST'}), (get({Document, '$class'})):getChildNodes(Document)),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), 'XmlDocumentHelper':toString(Document), This, "getXmlData()");
-                    false -> ok
-                end,
-                (get({This, '$class'})):setCategoryLoader(This, RequestNode),
-                ParentCategoryNode = 'DomSearchHelper':getNode(get({CategoryData, 'PARENT'}), (get({RequestNode, '$class'})):getChildNodes(RequestNode)),
-                CategoryNode = 'DomSearchHelper':getNode(get({CategoryData, 'NAME'}), (get({ParentCategoryNode, '$class'})):getChildNodes(ParentCategoryNode)),
-                put({This, categoryInterface}, (fun(Target_N68551) -> (get({Target_N68551, '$class'})):getRootInstanceFromNode(Target_N68551, CategoryNode) end)('StoreCategoryFactory':new(get({This, transformInfoInterface})))),
-                put({This, categoryInterface}, (get({get({This, categoryLoaderInterface}), '$class'})):get(get({This, categoryLoaderInterface}), get({This, categoryInterface}))),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                    true ->
-                    (get({get({This, categoryInterface}), '$class'})):log(get({This, categoryInterface})),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loaded Parent Category", This, "getXmlData()");
-                    false -> ok
-                end,
-                ChildCategoryNode = 'DomSearchHelper':getNodeNoThrow(get({CategoryData, 'NAME'}), (get({RequestNode, '$class'})):getChildNodes(RequestNode)),
-                case (ChildCategoryNode =/= undefined) of
-                    true ->
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                        true ->
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loading Child Category", This, "getXmlData()");
-                        false -> ok
-                    end,
-                    put({This, childCategoryInterface}, (fun(Target_N69274) -> (get({Target_N69274, '$class'})):getInstance(Target_N69274, ChildCategoryNode) end)('StoreCategoryFactory':new(get({This, transformInfoInterface})))),
-                    case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPER'})) of
-                        true ->
-                        (get({get({This, childCategoryInterface}), '$class'})):log(get({This, childCategoryInterface})),
-                        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Loaded Child Category", This, "getXmlData()");
-                        false -> ok
-                    end;
-                    false ->
-                    put({This, childCategoryInterface}, get({This, categoryInterface}))
-                end;
-                false -> ok
+
+  def jm_getXmlData(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_map = JR.call(JR.get(this, :request), :jm_getParameterMap, [])
+            l_categoryData = CategoryData.jm_getInstance()
+            l_keys = JR.call(l_map, :jm_keySet, [])
+            l_keyArray = JR.call(l_keys, :jm_toArray, [])
+            l_size = JR.alength(l_keyArray)
+            if (l_size > 0) do
+                JR.lset(f, :xmlRequest, JR.aget(l_keyArray, 0))
+                l_index = 1
+                JR.jwhile(fn -> ((l_index < l_size) && !String.starts_with?(JR.lget(f, :xmlRequest), CategoryRequestHelper.jstatic_categoryRequest())) end, fn ->
+                    JR.lset(f, :xmlRequest, JR.aget(l_keyArray, l_index))
+                    if String.starts_with?(JR.lget(f, :xmlRequest), CategoryRequestHelper.jstatic_categoryRequest()) do
+                        throw(:jbreak)
+                    end
+                end)
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [JR.lget(f, :xmlRequest), this, "getXmlData()"])
+                end
+                l_document = DomDocumentHelper.jm_create(JR.lget(f, :xmlRequest))
+                l_requestNode = DomSearchHelper.jm_getNode(JR.get(l_categoryData, :REQUEST), JR.call(l_document, :jm_getChildNodes, []))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, [XmlDocumentHelper.jm_toString(l_document), this, "getXmlData()"])
+                end
+                __MODULE__.jm_setCategoryLoader(this, l_requestNode)
+                l_parentCategoryNode = DomSearchHelper.jm_getNode(JR.get(l_categoryData, :PARENT), JR.call(l_requestNode, :jm_getChildNodes, []))
+                l_categoryNode = DomSearchHelper.jm_getNode(JR.get(l_categoryData, :NAME), JR.call(l_parentCategoryNode, :jm_getChildNodes, []))
+                JR.rput(this, :categoryInterface, JR.call(StoreCategoryFactory.jnew(JR.get(this, :transformInfoInterface)), :jm_getRootInstanceFromNode, [l_categoryNode]))
+                JR.rput(this, :categoryInterface, JR.call(JR.get(this, :categoryLoaderInterface), :jm_get, [JR.get(this, :categoryInterface)]))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                    JR.call(JR.get(this, :categoryInterface), :jm_log, [])
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Loaded Parent Category", this, "getXmlData()"])
+                end
+                l_childCategoryNode = DomSearchHelper.jm_getNodeNoThrow(JR.get(l_categoryData, :NAME), JR.call(l_requestNode, :jm_getChildNodes, []))
+                if (l_childCategoryNode != nil) do
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Loading Child Category", this, "getXmlData()"])
+                    end
+                    JR.rput(this, :childCategoryInterface, JR.call(StoreCategoryFactory.jnew(JR.get(this, :transformInfoInterface)), :jm_getInstance, [l_childCategoryNode]))
+                    if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPER)]) do
+                        JR.call(JR.get(this, :childCategoryInterface), :jm_log, [])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Loaded Child Category", this, "getXmlData()"])
+                    end
+                else
+                    JR.rput(this, :childCategoryInterface, JR.get(this, :categoryInterface))
+                end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "getXmlData()", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "getXmlData()", JR.lget(f, :e)])
             end
-        end.
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-setCategoryLoader(This, RequestNode) ->
-        StoreNameNode = 'DomSearchHelper':getNode(get({'StoreFrontData':getInstance(), 'NAME'}), (get({RequestNode, '$class'})):getChildNodes(RequestNode)),
-        case (StoreNameNode =/= undefined) of
-            true ->
-            StoreName = 'DomNodeHelper':getTextNodeValue(StoreNameNode),
-            case (StoreName =/= undefined) of
-                true ->
-                StoreFrontInterface = 'StoreFrontFactory':getInstance(StoreName),
-                put({This, transformInfoInterface}, 'TransformInfoBasic':new(StoreFrontInterface, get({This, hashMap}), get({This, pageContext}))),
-                case (get({This, transformInfoInterface}) =:= undefined) of
-                    true ->
-                    erlang:error({'Exception', "TransformInfo null"});
-                    false -> ok
-                end,
-                StoreCategoryFactory = 'StoreCategoryFactory':new(get({This, transformInfoInterface})),
-                put({This, categoryLoaderInterface}, 'CategoryLoaderFactory':getInstance(StoreCategoryFactory));
-                false ->
-                erlang:error({'Exception', lists:concat(["Store Name Error: ", StoreName])})
-            end;
-            false -> ok
-        end.
 
-insert(This) ->
-        try
-            Success = "Successfully Added the following to the Category table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "inserting", This, "insert()");
-                false -> ok
-            end,
-            (get({get({This, categoryLoaderInterface}), '$class'})):insert(get({This, categoryLoaderInterface}), get({This, categoryInterface}), get({This, childCategoryInterface})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "insert()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to add item to Category",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "insert()", E);
-                false -> ok
-            end,
-            Error
-        end.
-
-delete(This) ->
-        try
-            Success = lists:concat([lists:concat([lists:concat(["Successfully Removed ", get({'CategoryData':getInstance(), 'NAME'})]), "="]), (get({get({This, childCategoryInterface}), '$class'})):getPath(get({This, childCategoryInterface}))]),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Deleting", This, "delete()");
-                false -> ok
-            end,
-            (get({get({This, categoryLoaderInterface}), '$class'})):delete(get({This, categoryLoaderInterface}), get({This, categoryInterface}), get({This, childCategoryInterface})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "delete()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            try
-                put({local, error}, lists:concat(["Failed to remove category: ", (get({get({This, childCategoryInterface}), '$class'})):getPath(get({This, childCategoryInterface}))])),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E);
-                    false -> ok
-                end,
-                get({local, error})
-            catch _:E2 when E2 =/= '$break', E2 =/= '$continue', (not is_tuple(E2) orelse element(1, E2) =/= '$return') ->
-                put({local, error}, "Failed to remove category and show the path of the failed category"),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                    true ->
-                    (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "delete()", E2);
-                    false -> ok
-                end,
-                get({local, error})
+  def jm_setCategoryLoader(this, p_requestNode) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_storeNameNode = DomSearchHelper.jm_getNode(JR.get(StoreFrontData.jm_getInstance(), :NAME), JR.call(p_requestNode, :jm_getChildNodes, []))
+        if (l_storeNameNode != nil) do
+            l_storeName = DomNodeHelper.jm_getTextNodeValue(l_storeNameNode)
+            if (l_storeName != nil) do
+                l_storeFrontInterface = StoreFrontFactory.jm_getInstance(l_storeName)
+                JR.rput(this, :transformInfoInterface, TransformInfoBasic.jnew(l_storeFrontInterface, JR.get(this, :hashMap), JR.get(this, :pageContext)))
+                if (JR.get(this, :transformInfoInterface) == nil) do
+                    throw({:jexception, JR.exception("Exception", "TransformInfo null")})
+                end
+                l_storeCategoryFactory = StoreCategoryFactory.jnew(JR.get(this, :transformInfoInterface))
+                JR.rput(this, :categoryLoaderInterface, CategoryLoaderFactory.jm_getInstance(l_storeCategoryFactory))
+            else
+                throw({:jexception, JR.exception("Exception", "Store Name Error: " <> JR.str(l_storeName))})
             end
-        end.
+        end
+    end)
+  end
 
-viewCategory(This) ->
-        try
-            Document = (fun(Target_N72605) -> (get({Target_N72605, '$class'})):toXmlDoc(Target_N72605) end)('CategoryComponent':new(get({This, childCategoryInterface}))),
-            XmlString = 'XmlDocumentHelper':toString(Document),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), XmlString, This, "viewCategory()");
-                false -> ok
-            end,
-            XmlString
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to get Category",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "viewCategory()", E);
-                false -> ok
-            end,
-            Error
-        end.
 
-viewCategories(This) ->
-        try
-            Success = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "viewCategories()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to view Categories table",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "viewCategories()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jm_insert(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Successfully Added the following to the Category table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["inserting", this, "insert()"])
+            end
+            JR.call(JR.get(this, :categoryLoaderInterface), :jm_insert, [JR.get(this, :categoryInterface), JR.get(this, :childCategoryInterface)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "insert()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to add item to Category"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "insert()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-update(This) ->
-        try
-            Success = "New Item Successfully added",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), Success, This, "update()");
-                false -> ok
-            end,
-            Success
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to add Item",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "update()", E);
-                false -> ok
-            end,
-            Error
-        end.
+
+  def jm_delete(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "Successfully Removed " <> JR.str(JR.get(CategoryData.jm_getInstance(), :NAME)) <> "=" <> JR.str(JR.call(JR.get(this, :childCategoryInterface), :jm_getPath, []))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Deleting", this, "delete()"])
+            end
+            JR.call(JR.get(this, :categoryLoaderInterface), :jm_delete, [JR.get(this, :categoryInterface), JR.get(this, :childCategoryInterface)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "delete()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            try do
+                JR.lset(f, :error, "Failed to remove category: " <> JR.str(JR.call(JR.get(this, :childCategoryInterface), :jm_getPath, [])))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e)])
+                end
+                throw({:jreturn, JR.lget(f, :error)})
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e2, jexception)
+                JR.lset(f, :error, "Failed to remove category and show the path of the failed category")
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                    JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "delete()", JR.lget(f, :e2)])
+                end
+                throw({:jreturn, JR.lget(f, :error)})
+                        true -> throw({:jexception, jexception})
+                    end
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_viewCategory(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_document = JR.call(CategoryComponent.jnew(JR.get(this, :childCategoryInterface)), :jm_toXmlDoc, [])
+            l_xmlString = XmlDocumentHelper.jm_toString(l_document)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_xmlString, this, "viewCategory()"])
+            end
+            throw({:jreturn, l_xmlString})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to get Category"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "viewCategory()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_viewCategories(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "viewCategories()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view Categories table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "viewCategories()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_update(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_success = "New Item Successfully added"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, [l_success, this, "update()"])
+            end
+            throw({:jreturn, l_success})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to add Item"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "update()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

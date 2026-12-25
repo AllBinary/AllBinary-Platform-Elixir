@@ -1,66 +1,115 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io
-% import android.content.Context
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.logic.NullUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
--module('FileStreamFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule FileStreamFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'SINGLETON'}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, context}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end)
+  def jstatic_set_SINGLETON(value), do: JR.static_put(__MODULE__, :SINGLETON, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SINGLETON, fn -> jstatic_set_SINGLETON(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :context, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
 
-getInstance() ->
-        case (get({'FileStreamFactory', 'SINGLETON'}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
-            true ->
-            put({'FileStreamFactory', 'SINGLETON'}, 'FileStreamFactory':new((fun(Target_N65813) -> (get({Target_N65813, '$class'})):getContext(Target_N65813) end)('ResourceUtil':getInstance())));
-            false -> ok
-        end,
-        get({'FileStreamFactory', 'SINGLETON'}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        if (FileStreamFactory.jstatic_SINGLETON() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
+            FileStreamFactory.jstatic_set_SINGLETON(FileStreamFactory.jnew(JR.call(ResourceUtil.jm_getInstance(), :jm_getContext, [])))
+        end
+        throw({:jreturn, FileStreamFactory.jstatic_SINGLETON()})
+    end)
+  end
 
-new(Context) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Context),
-    This.
 
-'$init'(This, Context) ->
-    init_fields(This),
-        put({This, context}, Context).
+  def jnew(p_context) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_context)
+    this
+  end
 
-% throws Exception
-getFileInputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        'AbFileInputStream':new((fun(Target_N66033) -> (get({Target_N66033, '$class'})):openFileInput(Target_N66033, FileName) end)((get({This, '$class'})):getContext(This))).
+  def jinit(this, p_context) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :context, p_context)
+    end)
+  end
 
-% throws Exception
-getFileOutputStreamInstance(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        Context = (get({This, '$class'})):getContext(This),
-        (get({Context, '$class'})):deleteFile(Context, FileName),
-        'AbFileOutputStream':new((get({Context, '$class'})):openFileOutput(Context, FileName, 0)).
 
-% throws Exception
-delete(This, Path, FileName) when (is_list(Path) orelse Path =:= undefined), (is_list(FileName) orelse FileName =:= undefined) ->
-        (fun(Target_N66379) -> (get({Target_N66379, '$class'})):deleteFile(Target_N66379, FileName) end)((get({This, '$class'})):getContext(This)).
+  def jm_getFileInputStreamInstance(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
+    _ = this
+    AbFileInputStream.jnew(JR.call(__MODULE__.jm_getContext(this), :jm_openFileInput, [p_fileName]))
+  end
 
-getContext(This) ->
-        get({This, context}).
+
+  def jm_getFileOutputStreamInstance(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_context = __MODULE__.jm_getContext(this)
+        JR.call(l_context, :jm_deleteFile, [p_fileName])
+        throw({:jreturn, AbFileOutputStream.jnew(JR.call(l_context, :jm_openFileOutput, [p_fileName, 0]))})
+    end)
+  end
+
+
+  def jm_delete(this, p_path, p_fileName) when (is_binary(p_path) or is_nil(p_path)) and (is_binary(p_fileName) or is_nil(p_fileName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(__MODULE__.jm_getContext(this), :jm_deleteFile, [p_fileName])
+    end)
+  end
+
+
+  def jm_getContext(this) do
+    _ = this
+    JR.get(this, :context)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule BottomToTopImageAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ImageSegmentAnimation
   def jstatic_method?(_, _), do: false
 
@@ -53,7 +54,7 @@ defmodule BottomToTopImageAnimation do
       _ = f
         ImageSegmentAnimation.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_animationBehavior)
         BottomToTopImageAnimation.jinitfields(this)
-        JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
+        JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
     end)
   end
 
@@ -94,8 +95,8 @@ defmodule BottomToTopImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :startHeight, JR.divide((JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
-        JR.put(this, :currentHeight, (JR.call(this, :jm_getDrawHeight, []) - JR.get(this, :startHeight)))
+        JR.put(this, :startHeight, JR.idiv(JR.int32(JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentHeight, JR.int32(JR.call(this, :jm_getDrawHeight, []) - JR.get(this, :startHeight)))
     end)
   end
 

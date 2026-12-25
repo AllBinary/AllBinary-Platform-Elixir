@@ -16,6 +16,7 @@
 defmodule BasicConstantVelocityMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Movement
   def jinterfaces(), do: [VelocityInterfaceCompositeInterface]
   def jstatic_method?(_, _), do: false
@@ -39,8 +40,8 @@ defmodule BasicConstantVelocityMovement do
     _ = f
     _ = this
         
-        JR.put(this, :speedBasicDecimal, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
-        JR.put(this, :axisMathVectorUtil, AxisMathVectorUtil.jm_getInstance())
+        JR.rput(this, :speedBasicDecimal, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
+        JR.rput(this, :axisMathVectorUtil, AxisMathVectorUtil.jm_getInstance())
     nil
   end
 
@@ -58,7 +59,7 @@ defmodule BasicConstantVelocityMovement do
       Movement.jinit(this)
       jinitfields(this)
         JR.call(this, :jm_setSpeedBasicDecimal, [p_basicDecimal])
-        JR.put(this, :velocityProperties, p_velocityProperties)
+        JR.rput(this, :velocityProperties, p_velocityProperties)
     end)
   end
 
@@ -67,7 +68,7 @@ defmodule BasicConstantVelocityMovement do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :speedBasicDecimal, p_speedBasicDecimal)
+        JR.rput(this, :speedBasicDecimal, p_speedBasicDecimal)
         l_angleFactory = AngleFactory.jm_getInstance()
         JR.call(JR.get(this, :velocityProperties), :jm_setVelocityWithBigDecimal, [p_speedBasicDecimal, JR.call(l_angleFactory, :jm_getAt, [p_angle]), JR.call(l_angleFactory, :jm_getAt, [p_otherAngle])])
     end)
@@ -81,9 +82,9 @@ defmodule BasicConstantVelocityMovement do
       _ = this
       _ = nil
         l_scaleFactorValue = JR.call(JR.get(this, :speedBasicDecimal), :jm_getScaledFactorValue, [])
-        l_xVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_radius, p_angle]), l_scaleFactorValue)))
-        l_yVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_radius, p_angle]), l_scaleFactorValue)))
-        l_zVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_radius, p_otherAngle]), l_scaleFactorValue)))
+        l_xVector = JR.int32((JR.ldiv(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_radius, p_angle]), l_scaleFactorValue)))
+        l_yVector = JR.int32((JR.ldiv(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_radius, p_angle]), l_scaleFactorValue)))
+        l_zVector = JR.int32((JR.ldiv(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_radius, p_otherAngle]), l_scaleFactorValue)))
         JR.call(p_layer, :jm_moveDXYZ, [l_xVector, l_yVector, l_zVector])
     end)
   end
@@ -125,7 +126,7 @@ defmodule BasicConstantVelocityMovement do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :velocityProperties, p_velocityProperties)
+        JR.rput(this, :velocityProperties, p_velocityProperties)
     end)
   end
 
@@ -134,7 +135,7 @@ defmodule BasicConstantVelocityMovement do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :speedBasicDecimal, p_speedBasicDecimal)
+        JR.rput(this, :speedBasicDecimal, p_speedBasicDecimal)
     end)
   end
 

@@ -16,6 +16,7 @@
 defmodule NamedAngle do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Angle
   def jstatic_method?(_, _), do: false
 
@@ -49,7 +50,7 @@ defmodule NamedAngle do
       _ = f
         Angle.jinit(this, p_angle)
         NamedAngle.jinitfields(this)
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
     end)
   end
 end

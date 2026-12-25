@@ -16,6 +16,7 @@
 defmodule PathFindingNodeCostInfo do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [Comparable]
   def jstatic_method?(_, _), do: false
@@ -37,7 +38,7 @@ defmodule PathFindingNodeCostInfo do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :pathFindingNodeCostInfoData, PathFindingNodeCostInfoData.jm_getInstance())
+        JR.rput(this, :pathFindingNodeCostInfoData, PathFindingNodeCostInfoData.jm_getInstance())
         
         
         
@@ -55,12 +56,10 @@ defmodule PathFindingNodeCostInfo do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :costFromStart, p_costFromStart)
-      JR.lset(f, :costToGoal, p_costToGoal)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :costFromStartP, JR.lget(f, :costFromStart))
-        JR.put(this, :costToEndP, JR.lget(f, :costToGoal))
+        JR.put(this, :costFromStartP, p_costFromStart)
+        JR.put(this, :costToEndP, p_costToGoal)
         JR.call(this, :jm_setCalculatedTotalCost, [])
     end)
   end
@@ -69,10 +68,8 @@ defmodule PathFindingNodeCostInfo do
   def jm_setCostToEnd(this, p_costToEnd) when is_integer(p_costToEnd) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :costToEnd, p_costToEnd)
-        JR.put(this, :costToEndP, JR.lget(f, :costToEnd))
+      _ = nil
+        JR.put(this, :costToEndP, p_costToEnd)
     end)
   end
 
@@ -80,10 +77,8 @@ defmodule PathFindingNodeCostInfo do
   def jm_setTotalCost(this, p_totalCost) when is_integer(p_totalCost) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :totalCost, p_totalCost)
-        JR.put(this, :totalCostP, JR.lget(f, :totalCost))
+      _ = nil
+        JR.put(this, :totalCostP, p_totalCost)
     end)
   end
 
@@ -91,8 +86,7 @@ defmodule PathFindingNodeCostInfo do
   def jm_setCalculatedTotalCost(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.put(this, :totalCostP, JR.int64(JR.get(this, :costFromStartP) + JR.get(this, :costToEndP)))
         if (JR.get(this, :totalCostP) > JR.get(JR.get(this, :pathFindingNodeCostInfoData), :MAX_NODE_COST)) do
             throw({:jexception, JR.exception("Exception", "Max Cost Exceeded")})
@@ -104,10 +98,8 @@ defmodule PathFindingNodeCostInfo do
   def jm_setCostFromStart(this, p_cost) when is_integer(p_cost) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cost, p_cost)
-        JR.put(this, :costFromStartP, JR.lget(f, :cost))
+      _ = nil
+        JR.put(this, :costFromStartP, p_cost)
     end)
   end
 
@@ -115,10 +107,8 @@ defmodule PathFindingNodeCostInfo do
   def jm_addCostFromStart(this, p_cost) when is_integer(p_cost) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cost, p_cost)
-        JR.put(this, :costFromStartP, JR.int64(JR.get(this, :costFromStartP) + JR.lget(f, :cost)))
+      _ = nil
+        JR.put(this, :costFromStartP, JR.int64(JR.get(this, :costFromStartP) + p_cost))
     end)
   end
 
@@ -126,13 +116,11 @@ defmodule PathFindingNodeCostInfo do
   def jm_compareTo(this, p_pathFindingNodeCostInfo) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :pathFindingNodeCostInfo, p_pathFindingNodeCostInfo)
-        if (JR.get(this, :totalCostP) < JR.get(JR.lget(f, :pathFindingNodeCostInfo), :totalCostP)) do
+      _ = nil
+        if (JR.get(this, :totalCostP) < JR.get(p_pathFindingNodeCostInfo, :totalCostP)) do
             throw({:jreturn, -1})
         else
-            if (JR.get(this, :totalCostP) > JR.get(JR.lget(f, :pathFindingNodeCostInfo), :totalCostP)) do
+            if (JR.get(this, :totalCostP) > JR.get(p_pathFindingNodeCostInfo, :totalCostP)) do
             throw({:jreturn, 1})
         end
         end
@@ -144,18 +132,17 @@ defmodule PathFindingNodeCostInfo do
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.class_name(this)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["CostFromStart: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.get(this, :costFromStartP)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" CostToEnd: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.get(this, :costToEndP)])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" TotalCost: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_appendlong, [JR.get(this, :totalCostP)])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.class_name(this)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(CommonLabels.jm_getInstance(), :COLON_SEP)])
+        JR.call(l_stringBuffer, :jm_append, ["CostFromStart: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.get(this, :costFromStartP)])
+        JR.call(l_stringBuffer, :jm_append, [" CostToEnd: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.get(this, :costToEndP)])
+        JR.call(l_stringBuffer, :jm_append, [" TotalCost: "])
+        JR.call(l_stringBuffer, :jm_appendlong, [JR.get(this, :totalCostP)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

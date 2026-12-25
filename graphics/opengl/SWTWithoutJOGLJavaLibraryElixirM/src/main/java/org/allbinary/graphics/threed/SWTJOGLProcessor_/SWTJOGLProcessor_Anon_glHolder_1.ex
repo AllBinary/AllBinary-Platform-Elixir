@@ -16,6 +16,7 @@
 defmodule SWTJOGLProcessor_Anon_glHolder_1 do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GLHolder
   def jstatic_method?(_, _), do: false
 

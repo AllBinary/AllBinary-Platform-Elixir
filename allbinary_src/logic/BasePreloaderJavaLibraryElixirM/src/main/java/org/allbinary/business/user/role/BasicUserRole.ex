@@ -16,6 +16,7 @@
 defmodule BasicUserRole do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [J.Serializable]
   def jstatic_method?(_, _), do: false
@@ -75,8 +76,8 @@ defmodule BasicUserRole do
       JObject.jinit(this)
       jinitfields(this)
         JR.put(this, :m_int_RoleId, p_a_int_RoleId)
-        JR.put(this, :role, p_aRole)
-        JR.put(this, :displayValue, p_aDisplayValue)
+        JR.rput(this, :role, p_aRole)
+        JR.rput(this, :displayValue, p_aDisplayValue)
         JR.put(this, :sessionTimeout, p_aSessionTimeout)
         JR.put(this, :sessionInactivityTimeout, p_aSessionInactivityTimeout)
         JR.call(JR.get(BasicUserRoles.jm_getInstance(), :roleVector), :jm_add, [this])

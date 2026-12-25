@@ -1,116 +1,174 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.search
-% import java.awt.image.BufferedImage
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.media.image.ImageUtil
-% import org.allbinary.media.image.comparison.pixel.PixelDelta
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.search
 
--module('ImageComparisonSearch').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageComparisonSearch do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, isSameHeight}, false),
-    put({This, isSameWidth}, false),
-    put({This, pixelsThatMatch}, 0),
-    put({This, pixelsIgnored}, 0),
-    put({This, imageHeight}, 0),
-    put({This, imageWidth}, 0),
-    put({This, tolerance}, 0),
-    put({This, nonMatchingPixelVector}, undefined),
-    put({This, bufferedImages}, undefined),
-    put({This, matchingPercent}, float((-1))),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_add), do: PixelDelta
+  def jparam_type(_), do: nil
 
 
-new(BufferedImage, BufferedImage2, Tolerance) when is_integer(Tolerance) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BufferedImage, BufferedImage2, Tolerance),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :isSameHeight, false)
+    JR.put(this, :isSameWidth, false)
+    JR.put(this, :pixelsThatMatch, 0)
+    JR.put(this, :pixelsIgnored, 0)
+    JR.put(this, :imageHeight, 0)
+    JR.put(this, :imageWidth, 0)
+    JR.put(this, :tolerance, 0)
+    JR.put(this, :nonMatchingPixelVector, nil)
+    JR.put(this, :bufferedImages, nil)
+    JR.put(this, :matchingPercent, 0.0)
+    nil
+  end
 
-'$init'(This, BufferedImage, BufferedImage2, Tolerance) when is_integer(Tolerance) ->
-    init_fields(This),
-        put({This, nonMatchingPixelVector}, 'BasicArrayListD':new()),
-        (get({This, '$class'})):setBufferedImages(This, array:new(2, {default, undefined})),
-        array:set(0, BufferedImage, (get({This, '$class'})):getBufferedImages(This)),
-        array:set(1, BufferedImage2, (get({This, '$class'})):getBufferedImages(This)),
-        put({This, imageHeight}, (get({BufferedImage, '$class'})):getHeight(BufferedImage)),
-        put({This, imageWidth}, (get({BufferedImage, '$class'})):getWidth(BufferedImage)),
-        case ((get({BufferedImage, '$class'})):getHeight(BufferedImage) =/= (get({BufferedImage2, '$class'})):getHeight(BufferedImage2)) of
-            true ->
-            put({This, isSameHeight}, false),
-            case (get({This, imageHeight}) > (get({BufferedImage2, '$class'})):getHeight(BufferedImage2)) of
-                true ->
-                put({This, imageHeight}, (get({BufferedImage2, '$class'})):getHeight(BufferedImage2));
-                false -> ok
-            end;
-            false ->
-            put({This, isSameHeight}, true)
-        end,
-        case ((get({BufferedImage, '$class'})):getWidth(BufferedImage) =/= (get({BufferedImage2, '$class'})):getWidth(BufferedImage2)) of
-            true ->
-            put({This, isSameWidth}, false),
-            case (get({This, imageWidth}) > (get({BufferedImage2, '$class'})):getWidth(BufferedImage2)) of
-                true ->
-                put({This, imageWidth}, (get({BufferedImage2, '$class'})):getWidth(BufferedImage2));
-                false -> ok
-            end;
-            false ->
-            put({This, isSameWidth}, true)
-        end,
-        case ((not get({This, isSameWidth})) orelse (not get({This, isSameHeight}))) of
-            true ->
-            ImageUtil = 'ImageUtil':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Images were not the same size? Most likely a resolution change.", This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["1: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["2: ", (get({ImageUtil, '$class'})):toString(ImageUtil, BufferedImage2)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        JR.put(this, :matchingPercent, JR.f32(JR.i2f(-1)))
+    nil
+  end
 
-getMatchingPercent(This) ->
-        case (get({This, matchingPercent}) == float((-1))) of
-            true ->
-            put({This, matchingPercent}, (float(get({This, pixelsThatMatch})) / float(((get({This, imageWidth}) * get({This, imageHeight}))))));
-            false -> ok
-        end,
-        get({This, matchingPercent}).
 
-add(This, Pixel) ->
-        (get({get({This, nonMatchingPixelVector}), '$class'})):add(get({This, nonMatchingPixelVector}), Pixel).
+  def jnew(p_bufferedImage, p_bufferedImage2, p_tolerance) when is_integer(p_tolerance) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bufferedImage, p_bufferedImage2, p_tolerance)
+    this
+  end
 
-getNonMatchingPixelVector(This) ->
-        get({This, nonMatchingPixelVector}).
+  def jinit(this, p_bufferedImage, p_bufferedImage2, p_tolerance) when is_integer(p_tolerance) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :nonMatchingPixelVector, BasicArrayListD.jnew())
+        __MODULE__.jm_setBufferedImages(this, JR.anew(2, nil))
+        JR.aset(JR.call(this, :jm_getBufferedImages, []), 0, p_bufferedImage)
+        JR.aset(JR.call(this, :jm_getBufferedImages, []), 1, p_bufferedImage2)
+        JR.put(this, :imageHeight, JR.call(p_bufferedImage, :jm_getHeight, []))
+        JR.put(this, :imageWidth, JR.call(p_bufferedImage, :jm_getWidth, []))
+        if (JR.call(p_bufferedImage, :jm_getHeight, []) != JR.call(p_bufferedImage2, :jm_getHeight, [])) do
+            JR.put(this, :isSameHeight, false)
+            if (JR.get(this, :imageHeight) > JR.call(p_bufferedImage2, :jm_getHeight, [])) do
+                JR.put(this, :imageHeight, JR.call(p_bufferedImage2, :jm_getHeight, []))
+            end
+        else
+            JR.put(this, :isSameHeight, true)
+        end
+        if (JR.call(p_bufferedImage, :jm_getWidth, []) != JR.call(p_bufferedImage2, :jm_getWidth, [])) do
+            JR.put(this, :isSameWidth, false)
+            if (JR.get(this, :imageWidth) > JR.call(p_bufferedImage2, :jm_getWidth, [])) do
+                JR.put(this, :imageWidth, JR.call(p_bufferedImage2, :jm_getWidth, []))
+            end
+        else
+            JR.put(this, :isSameWidth, true)
+        end
+        if (!JR.get(this, :isSameWidth) || !JR.get(this, :isSameHeight)) do
+            l_imageUtil = ImageUtil.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Images were not the same size? Most likely a resolution change.", this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["1: " <> JR.str(JR.call(l_imageUtil, :jm_toString, [p_bufferedImage])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["2: " <> JR.str(JR.call(l_imageUtil, :jm_toString, [p_bufferedImage2])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+    end)
+  end
 
-toString(This) ->
-        lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat([lists:concat(["ImageComparisonInfo: ", " Number Of Matching Pixels: "]), get({This, pixelsThatMatch})]), "\nNumber Of Non-Matching Pixels: "]), (fun(Target_N67516) -> (get({Target_N67516, '$class'})):size(Target_N67516) end)((get({This, '$class'})):getNonMatchingPixelVector(This))]), "\nNumber Of Pixels Ignored: "]), get({This, pixelsIgnored})]), "\nMatching Percentage: "]), (get({This, '$class'})):getMatchingPercent(This)]).
 
-getBufferedImages(This) ->
-        get({This, bufferedImages}).
+  def jm_getMatchingPercent(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if (JR.get(this, :matchingPercent) == JR.i2f(-1)) do
+            JR.put(this, :matchingPercent, JR.f32(JR.fdiv(JR.i2f(JR.get(this, :pixelsThatMatch)), JR.i2f((JR.int32(JR.get(this, :imageWidth) * JR.get(this, :imageHeight)))))))
+        end
+        throw({:jreturn, JR.get(this, :matchingPercent)})
+    end)
+  end
 
-setBufferedImages(This, BufferedImages) when (is_tuple(BufferedImages) orelse BufferedImages =:= undefined) ->
-        put({This, bufferedImages}, BufferedImages).
 
-getTolerance(This) ->
-        get({This, tolerance}).
+  def jm_add(this, p_pixel) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :nonMatchingPixelVector), :jm_add, [p_pixel])
+    end)
+  end
 
-setTolerance(This, Tolerance) when is_integer(Tolerance) ->
-        put({This, tolerance}, Tolerance).
+
+  def jm_getNonMatchingPixelVector(this) do
+    _ = this
+    JR.get(this, :nonMatchingPixelVector)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "ImageComparisonInfo: " <> " Number Of Matching Pixels: " <> JR.str(JR.get(this, :pixelsThatMatch)) <> "\nNumber Of Non-Matching Pixels: " <> JR.str(JR.call(JR.call(this, :jm_getNonMatchingPixelVector, []), :jm_size, [])) <> "\nNumber Of Pixels Ignored: " <> JR.str(JR.get(this, :pixelsIgnored)) <> "\nMatching Percentage: " <> JR.fstr(__MODULE__.jm_getMatchingPercent(this))})
+    end)
+  end
+
+
+  def jm_getBufferedImages(this) do
+    _ = this
+    JR.get(this, :bufferedImages)
+  end
+
+
+  def jm_setBufferedImages(this, p_bufferedImages) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :bufferedImages, p_bufferedImages)
+    end)
+  end
+
+
+  def jm_getTolerance(this) do
+    _ = this
+    JR.get(this, :tolerance)
+  end
+
+
+  def jm_setTolerance(this, p_tolerance) when is_integer(p_tolerance) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :tolerance, p_tolerance)
+    end)
+  end
+end
+
 

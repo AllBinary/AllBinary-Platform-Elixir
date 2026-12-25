@@ -16,6 +16,7 @@
 defmodule MultiSelectPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: SelectionHudPaintable
   def jstatic_method?(_, _), do: false
 
@@ -41,10 +42,10 @@ defmodule MultiSelectPaintable do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :rootNameList, BasicArrayListD.jnew())
-        JR.put(this, :totalCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
-        JR.put(this, :rootNamesString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :TOTAL, "Total Selected: ")
+        JR.rput(this, :rootNameList, BasicArrayListD.jnew())
+        JR.rput(this, :totalCharArray, JR.get(NullUtil.jm_getInstance(), :NULL_CHAR_ARRAY))
+        JR.rput(this, :rootNamesString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :TOTAL, "Total Selected: ")
         JR.put(this, :backgroundColor, JR.call(JR.get(BasicColorFactory.jm_getInstance(), :GREY), :jm_intValue, []))
         
         
@@ -72,13 +73,11 @@ defmodule MultiSelectPaintable do
   def jm_updateMeasurement(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.scall(SelectionHudPaintable, :jm_updateMeasurement, [this, JR.lget(f, :graphics)])
-        JR.lset(f, :font, JR.call(JR.lget(f, :graphics), :jm_getFont, []))
-        JR.put(this, :totalWidth, JR.call(JR.lget(f, :font), :jm_stringWidth, [JR.get(this, :TOTAL)]))
-        JR.put(this, :textLine2Y, (JR.add(JR.get(this, :y), JR.call(JR.lget(f, :font), :jm_getHeight, []))))
+      _ = nil
+        JR.scall(SelectionHudPaintable, :jm_updateMeasurement, [this, p_graphics])
+        l_font = JR.call(p_graphics, :jm_getFont, [])
+        JR.put(this, :totalWidth, JR.call(l_font, :jm_stringWidth, [JR.get(this, :TOTAL)]))
+        JR.put(this, :textLine2Y, (JR.add(JR.get(this, :y), JR.call(l_font, :jm_getHeight, []))))
     end)
   end
 
@@ -86,30 +85,34 @@ defmodule MultiSelectPaintable do
   def jm_update(this, p_list) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :list, p_list)
-        JR.call(this, :jm_clear, [])
-        JR.lset(f, :size, JR.call(JR.lget(f, :list), :jm_size, []))
-        JR.put(this, :totalCharArray, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.lget(f, :size)]))
-        JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :rtsLayer, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
-            if !JR.call(JR.get(this, :rootNameList), :jm_contains, [JR.call(JR.lget(f, :rtsLayer), :jm_getRootName, [])]) do
-                JR.call(JR.get(this, :rootNameList), :jm_add, [JR.call(JR.lget(f, :rtsLayer), :jm_getRootName, [])])
+      _ = nil
+        __MODULE__.jm_clear(this)
+        l_size = JR.call(p_list, :jm_size, [])
+        JR.rput(this, :totalCharArray, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [l_size]))
+        (jloop_n77388 = fn jloop_n77388, l_index ->
+          if (l_index >= 0) do
+            l_rtsLayer = JR.call(p_list, :jm_get, [l_index])
+            if !JR.call(JR.get(this, :rootNameList), :jm_contains, [JR.call(l_rtsLayer, :jm_getRootName, [])]) do
+                JR.call(JR.get(this, :rootNameList), :jm_add, [JR.call(l_rtsLayer, :jm_getRootName, [])])
             end
-        end)
-        JR.lset(f, :COMMA_SEP, JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP))
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.lset(f, :index, JR.int32(JR.call(JR.get(this, :rootNameList), :jm_size, []) - 1))
-        JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-            JR.lset(f, :rootName, JR.call(JR.get(this, :rootNameList), :jm_get, [JR.lget(f, :index)]))
-            JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :rootName)])
-            if (JR.lget(f, :index) != 0) do
-                JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :COMMA_SEP)])
+            jloop_n77388.(jloop_n77388, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n77388.(jloop_n77388, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
+        l_COMMA_SEP = JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)
+        l_stringBuffer = StringMaker.jnew()
+        (jloop_n77745 = fn jloop_n77745, l_index ->
+          if (l_index >= 0) do
+            l_rootName = JR.call(JR.get(this, :rootNameList), :jm_get, [l_index])
+            JR.call(l_stringBuffer, :jm_append, [l_rootName])
+            if (l_index != 0) do
+                JR.call(l_stringBuffer, :jm_append, [l_COMMA_SEP])
             end
-        end)
-        JR.put(this, :rootNamesString, JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+            jloop_n77745.(jloop_n77745, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n77745.(jloop_n77745, JR.int32(JR.call(JR.get(this, :rootNameList), :jm_size, []) - 1)))
+        JR.rput(this, :rootNamesString, JR.call(l_stringBuffer, :jm_toString, []))
     end)
   end
 
@@ -117,8 +120,7 @@ defmodule MultiSelectPaintable do
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :rootNameList), :jm_clear, [])
     end)
   end
@@ -127,15 +129,13 @@ defmodule MultiSelectPaintable do
   def jm_paint(this, p_graphics) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :graphics, p_graphics)
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.get(this, :backgroundColor)])
-        JR.call(JR.lget(f, :graphics), :jm_drawRect, [JR.call(this, :jm_getX, []), JR.get(this, :y), JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
-        JR.call(JR.lget(f, :graphics), :jm_setColor, [JR.call(this, :jm_getColor, [])])
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :TOTAL), JR.get(this, :textX), JR.get(this, :y), 0])
-        JR.call(JR.lget(f, :graphics), :jm_drawChars, [JR.get(this, :totalCharArray), 0, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, []), JR.add(JR.get(this, :textX), JR.get(this, :totalWidth)), JR.get(this, :y), 0])
-        JR.call(JR.lget(f, :graphics), :jm_drawString, [JR.get(this, :rootNamesString), JR.get(this, :textX), JR.get(this, :textLine2Y), 0])
+      _ = nil
+        JR.call(p_graphics, :jm_setColor, [JR.get(this, :backgroundColor)])
+        JR.call(p_graphics, :jm_drawRect, [JR.call(this, :jm_getX, []), JR.get(this, :y), JR.call(this, :jm_getWidth, []), JR.call(this, :jm_getHeight, [])])
+        JR.call(p_graphics, :jm_setColor, [JR.call(this, :jm_getColor, [])])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :TOTAL), JR.get(this, :textX), JR.get(this, :y), 0])
+        JR.call(p_graphics, :jm_drawChars, [JR.get(this, :totalCharArray), 0, JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, []), JR.add(JR.get(this, :textX), JR.get(this, :totalWidth)), JR.get(this, :y), 0])
+        JR.call(p_graphics, :jm_drawString, [JR.get(this, :rootNamesString), JR.get(this, :textX), JR.get(this, :textLine2Y), 0])
     end)
   end
 end

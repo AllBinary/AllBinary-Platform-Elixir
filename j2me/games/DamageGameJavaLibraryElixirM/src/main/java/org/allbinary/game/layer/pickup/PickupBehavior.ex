@@ -16,6 +16,7 @@
 defmodule PickupBehavior do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [PickupBehaviorInterface]
   def jstatic_method?(:jm_getNullInstance, 0), do: true
@@ -26,8 +27,18 @@ defmodule PickupBehavior do
   def jparam_type(:jm_add), do: CountedPickedUpLayerInterfaceFactoryInterface
   def jparam_type(_), do: nil
 
-def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_BEHAVIOR, fn -> JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT) end)
+def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_BEHAVIOR, fn -> nil end)
   def jstatic_set_NULL_PICKUP_BEHAVIOR(value), do: JR.static_put(__MODULE__, :NULL_PICKUP_BEHAVIOR, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NULL_PICKUP_BEHAVIOR, fn -> jstatic_set_NULL_PICKUP_BEHAVIOR(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -41,7 +52,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
     nil
@@ -50,6 +61,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
 
   def jm_getNullInstance() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (PickupBehavior.jstatic_NULL_PICKUP_BEHAVIOR() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
             PickupBehavior.jstatic_set_NULL_PICKUP_BEHAVIOR(PickupBehavior.jnew(CollidableCompositeLayer.jm_getNullInstance(), 0))
@@ -71,7 +83,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownerLayerInterface, p_ownerLayerInterface)
+        JR.rput(this, :ownerLayerInterface, p_ownerLayerInterface)
         JR.put(this, :countedIndex, p_countedIndex)
     end)
   end
@@ -88,10 +100,15 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
                 JR.call(p_pickupProcessorInterface, :jm_process, [JR.get(this, :ownerLayerInterface)])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, "doPickup", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -123,10 +140,15 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
             end
             JR.call(p_pickupLayerInterface, :jm_setPickedUp, [])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, "doPickup", JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -136,7 +158,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
     JR.method(fn ->
       _ = this
       _ = nil
-        l_partIndex = JR.add(JR.call(p_countedPickedUpLayerInterfaceFactoryInterface, :jm_getId, []), JR.get(this, :countedIndex))
+        l_partIndex = JR.int32(JR.call(p_countedPickedUpLayerInterfaceFactoryInterface, :jm_getId, []) + JR.get(this, :countedIndex))
         JR.call(this, :jm_addAt, [p_countedPickedUpLayerInterfaceFactoryInterface, l_partIndex])
     end)
   end
@@ -148,7 +170,7 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
       _ = nil
         l_collidableDestroyableDamageableLayer = JR.get(this, :ownerLayerInterface)
         l_countedLayerInterfaceFactory = JR.aget(JR.call(l_collidableDestroyableDamageableLayer, :jm_getPartInterfaceArray, []), p_partIndex)
-        JR.call(l_countedLayerInterfaceFactory, :jm_setTotal, [JR.add(JR.call(l_countedLayerInterfaceFactory, :jm_getTotal, []), JR.call(p_countedPickedUpLayerInterfaceFactoryInterface, :jm_getTotal, []))])
+        JR.call(l_countedLayerInterfaceFactory, :jm_setTotal, [JR.int32(JR.call(l_countedLayerInterfaceFactory, :jm_getTotal, []) + JR.call(p_countedPickedUpLayerInterfaceFactoryInterface, :jm_getTotal, []))])
     end)
   end
 
@@ -163,22 +185,22 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
         l_size = JR.alength(l_partInterfaceArray)
         JR.lset(f, :nextCountedLayerInterfaceFactory, nil)
         JR.lset(f, :countedPickedUpLayerInterfaceFactory, nil)
-        (jloop_n68176 = fn jloop_n68176, l_index ->
+        (jloop_n74811 = fn jloop_n74811, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :nextCountedLayerInterfaceFactory, JR.aget(JR.call(l_collidableDestroyableDamageableLayer, :jm_getPartInterfaceArray, []), l_index))
             JR.lset(f, :countedPickedUpLayerInterfaceFactory, JR.call(JR.lget(f, :nextCountedLayerInterfaceFactory), :jm_getCountedPickedUpLayerInterfaceFactory, []))
             JR.lset(f, :index2, JR.alength(p_pickedUpLayerTypeArray))
-            JR.jfor(fn -> (JR.lpreinc(f, :index2, -1) >= 0) end, fn -> nil end, fn ->
+            JR.jfor(fn -> (JR.lpreinc(f, :index2, -1, :int32) >= 0) end, fn -> nil end, fn ->
                 if (JR.call(JR.lget(f, :countedPickedUpLayerInterfaceFactory), :jm_getPickedUpLayerType, []) == JR.aget(p_pickedUpLayerTypeArray, JR.lget(f, :index2))) do
                     if (JR.call(JR.lget(f, :nextCountedLayerInterfaceFactory), :jm_getTotal, []) > 0) do
                         throw({:jreturn, JR.lget(f, :nextCountedLayerInterfaceFactory)})
                     end
                 end
             end)
-            jloop_n68176.(jloop_n68176, JR.int32(l_index + 1))
+            jloop_n74811.(jloop_n74811, JR.int32(l_index + 1))
           end
         end
-        jloop_n68176.(jloop_n68176, JR.get(this, :countedIndex)))
+        jloop_n74811.(jloop_n74811, JR.get(this, :countedIndex)))
         throw({:jreturn, CountedLayerInterfaceFactoryPart.jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY()})
     end)
   end
@@ -194,20 +216,20 @@ def jstatic_NULL_PICKUP_BEHAVIOR(), do: JR.static_get(__MODULE__, :NULL_PICKUP_B
         l_partInterfaceArray = JR.call(l_collidableDestroyableDamageableLayer, :jm_getPartInterfaceArray, [])
         l_size = JR.alength(l_partInterfaceArray)
         JR.lset(f, :nextCountedLayerInterfaceFactory, nil)
-        (jloop_n68809 = fn jloop_n68809, l_index ->
+        (jloop_n75444 = fn jloop_n75444, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :nextCountedLayerInterfaceFactory, JR.aget(JR.call(l_collidableDestroyableDamageableLayer, :jm_getPartInterfaceArray, []), l_index))
             if (JR.call(JR.lget(f, :nextCountedLayerInterfaceFactory), :jm_getTotal, []) > 0) do
                 if (JR.lget(f, :currentSlot) == p_slotIndex) do
                     throw({:jreturn, JR.lget(f, :nextCountedLayerInterfaceFactory)})
                 else
-                    JR.lpostinc(f, :currentSlot, 1)
+                    JR.lpostinc(f, :currentSlot, 1, :int32)
                 end
             end
-            jloop_n68809.(jloop_n68809, JR.int32(l_index + 1))
+            jloop_n75444.(jloop_n75444, JR.int32(l_index + 1))
           end
         end
-        jloop_n68809.(jloop_n68809, JR.get(this, :countedIndex)))
+        jloop_n75444.(jloop_n75444, JR.get(this, :countedIndex)))
         throw({:jreturn, CountedLayerInterfaceFactoryPart.jstatic_NULL_COUNTED_LAYER_INTERFACE_FACTORY()})
     end)
   end

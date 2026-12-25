@@ -16,6 +16,7 @@
 defmodule BasicHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -55,21 +56,21 @@ defmodule BasicHud do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :canvasStrings, CanvasStrings.jm_getInstance())
-        JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
-        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :canvasStrings, CanvasStrings.jm_getInstance())
+        JR.rput(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
+        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :updateMyFontProcessor, UpdateMyFontProcessor.jnew(this))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
         
         
         
         
-        JR.put(this, :hudGraphicsPosition, HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION())
+        JR.rput(this, :hudGraphicsPosition, HudGraphicsPosition.jstatic_NULL_HUD_GRAPHICS_POSITION())
         
         
-        JR.put(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
+        JR.rput(this, :basicColor, JR.get(BasicColorFactory.jm_getInstance(), :BLACK))
         
         
         
@@ -106,16 +107,21 @@ defmodule BasicHud do
       f = JR.frame()
       _ = f
         try do
-            JR.put(this, :hudGraphicsPosition, JR.call(this, :jm_getHudGraphicsPositionWH, [JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []), JR.get(this, :updateMaxWidth), JR.get(this, :updateMaxHeight)]))
+            JR.rput(this, :hudGraphicsPosition, JR.call(this, :jm_getHudGraphicsPositionWH, [JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []), JR.call(JR.get(this, :displayInfo), :jm_getLastHeight, []), JR.get(this, :updateMaxWidth), JR.get(this, :updateMaxHeight)]))
             JR.put(this, :x, JR.call(JR.call(JR.get(this, :hudGraphicsPosition), :jm_getPoint, []), :jm_getX, []))
             JR.call(this, :jm_setY, [JR.call(JR.call(JR.get(this, :hudGraphicsPosition), :jm_getPoint, []), :jm_getY, [])])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(JR.get(this, :canvasStrings), :ON_DISPLAY_CHANGE_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
-        JR.put(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
+        JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end
 
@@ -164,12 +170,12 @@ defmodule BasicHud do
             if (JR.get(l_basicHudFactory, :TOPCENTER) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, (div((JR.int32(p_width - p_maxWidth)), 2)))
             JR.lset(f, :y, JR.get(this, :bufferZoneY))
-            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_TOP(), Graphics.jstatic_HCENTER()))
+            JR.lset(f, :anchor, Bitwise.band(Graphics.jstatic_TOP(), Graphics.jstatic_HCENTER()))
         else
             if (JR.get(l_basicHudFactory, :BOTTOMCENTER) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, (div((JR.int32(p_width - p_maxWidth)), 2)))
             JR.lset(f, :y, JR.int32(JR.int32(p_height - p_maxHeight) - JR.get(this, :bufferZone)))
-            JR.lset(f, :anchor, JR.bit_and(Graphics.jstatic_BOTTOM(), Graphics.jstatic_HCENTER()))
+            JR.lset(f, :anchor, Bitwise.band(Graphics.jstatic_BOTTOM(), Graphics.jstatic_HCENTER()))
         else
             if (JR.get(l_basicHudFactory, :ABSOLUTE) == JR.call(this, :jm_getLocation, [])) do
             JR.lset(f, :x, p_maxHeight)
@@ -200,7 +206,7 @@ defmodule BasicHud do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -280,7 +286,7 @@ defmodule BasicHud do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :basicColor, p_basicColor)
+        JR.rput(this, :basicColor, p_basicColor)
     end)
   end
 

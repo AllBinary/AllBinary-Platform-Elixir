@@ -16,6 +16,7 @@
 defmodule SimultaneousCompoundRotationAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: RotationAnimation
   def jstatic_method?(_, _), do: false
 
@@ -53,7 +54,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       _ = f
         RotationAnimation.jinit(this, AngleInfo.jm_getInstance(JR.get(AngleFactory.jm_getInstance(), :QUARTER_TOTAL_ANGLE)), CircularIndexUtil.jm_createInstance(4), p_animationBehavior)
         SimultaneousCompoundRotationAnimation.jinitfields(this)
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 
@@ -64,7 +65,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_setFrame, [p_frameIndex])
         end)
     end)
@@ -97,7 +98,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_previousFrame, [])
         end)
     end)
@@ -110,7 +111,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_nextFrame, [])
         end)
     end)
@@ -123,7 +124,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_previousRotation, [])
         end)
     end)
@@ -136,7 +137,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_nextRotation, [])
         end)
     end)
@@ -164,7 +165,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_paintXY, [p_graphics, p_x, p_y])
         end)
     end)
@@ -179,7 +180,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_paintThreedXYZ, [p_graphics, p_x, p_y, p_z])
         end)
     end)
@@ -194,7 +195,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_setFrameByDirection, [p_direction])
         end)
     end)
@@ -207,7 +208,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_setFrameToAngle, [p_angle])
         end)
     end)
@@ -229,7 +230,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_adjustFrame, [p_angle])
         end)
     end)
@@ -254,7 +255,7 @@ defmodule SimultaneousCompoundRotationAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterfaceArray, p_animationInterfaceArray)
+        JR.rput(this, :animationInterfaceArray, p_animationInterfaceArray)
     end)
   end
 
@@ -265,7 +266,7 @@ defmodule SimultaneousCompoundRotationAnimation do
       f = JR.frame()
       _ = f
         JR.lset(f, :index, JR.alength(JR.get(this, :animationInterfaceArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.call(JR.aget(JR.get(this, :animationInterfaceArray), JR.lget(f, :index)), :jm_set, [p_gl])
         end)
     end)

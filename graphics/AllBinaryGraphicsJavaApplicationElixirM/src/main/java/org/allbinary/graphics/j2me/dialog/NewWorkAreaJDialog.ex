@@ -1,110 +1,168 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics.j2me.dialog
-% import java.awt
-% import java.awt.event.ActionEvent
-% import java.awt.event.ActionListener
-% import javax.swing
-% import org.allbinary.graphics.j2me.GraphicsException
-% import org.allbinary.graphics.j2me.MyFrame
-% import org.allbinary.graphics.j2me.workarea.WorkAreaJPanel
-% import org.allbinary.graphics.j2me.workarea.WorkAreaJPanelInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics.j2me.dialog
 
--module('NewWorkAreaJDialog').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule NewWorkAreaJDialog do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JDialog', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JDialog
+  def jstatic_method?(:jm_main, 1), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, parent}, undefined),
-    put({This, dimension}, undefined),
-    put({This, xSizeJTextField}, undefined),
-    put({This, ySizeJTextField}, undefined),
-    put({This, nameJTextField}, undefined),
-    ok.
+  def jparam_type(:jm_closeDialog), do: J.WindowEvent
+  def jparam_type(_), do: nil
 
 
-new(Parent, Modal, Dimension, NewName) when is_boolean(Modal), (is_list(NewName) orelse NewName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Parent, Modal, Dimension, NewName),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :parent, nil)
+    JR.put(this, :dimension, nil)
+    JR.put(this, :xSizeJTextField, nil)
+    JR.put(this, :ySizeJTextField, nil)
+    JR.put(this, :nameJTextField, nil)
+    nil
+  end
 
-'$init'(This, Parent, Modal, Dimension, NewName) when is_boolean(Modal), (is_list(NewName) orelse NewName =:= undefined) ->
-        'JDialog':'$init'(This, Parent, Modal),
-        init_fields(This),
-        try
-            (get({This, '$class'})):initComponents(This),
-            put({This, parent}, Parent),
-            put({This, xSizeJTextField}, 'JTextField':new("12")),
-            put({This, ySizeJTextField}, 'JTextField':new("12")),
-            put({This, nameJTextField}, 'JTextField':new(NewName)),
-            put({This, dimension}, Dimension),
-            SubmitButton = 'JButton':new("Ok"),
-            (get({SubmitButton, '$class'})):addActionListener(SubmitButton, 'ActionListener':new() % Java anonymous class body: implement it as a module
-%                 ok % actionPerformed
-),
-            (get({This, '$class'})):setSize(This, 150, 100),
-            (fun(Target_N66443) -> (get({Target_N66443, '$class'})):setLayout(Target_N66443, 'GridLayout':new(5, 2)) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66492) -> (get({Target_N66492, '$class'})):add(Target_N66492, 'JLabel':new("Please enter")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66537) -> (get({Target_N66537, '$class'})):add(Target_N66537, 'JLabel':new(" the size.")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66582) -> (get({Target_N66582, '$class'})):add(Target_N66582, 'JLabel':new("Name:")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66627) -> (get({Target_N66627, '$class'})):add(Target_N66627, get({This, nameJTextField})) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66664) -> (get({Target_N66664, '$class'})):add(Target_N66664, 'JLabel':new("X: ")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66709) -> (get({Target_N66709, '$class'})):add(Target_N66709, get({This, xSizeJTextField})) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66746) -> (get({Target_N66746, '$class'})):add(Target_N66746, 'JLabel':new("Y: ")) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66791) -> (get({Target_N66791, '$class'})):add(Target_N66791, get({This, ySizeJTextField})) end)((get({This, '$class'})):getContentPane(This)),
-            (fun(Target_N66828) -> (get({Target_N66828, '$class'})):add(Target_N66828, SubmitButton) end)((get({This, '$class'})):getContentPane(This)),
-            (get({This, '$class'})):show(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-disposeNewDialog(This) ->
-        try
-            CanvasWidth = (get({get({This, xSizeJTextField}), '$class'})):getText(get({This, xSizeJTextField})),
-            CanvasHeight = (get({get({This, ySizeJTextField}), '$class'})):getText(get({This, ySizeJTextField})),
-            NewName = (get({get({This, nameJTextField}), '$class'})):getText(get({This, nameJTextField})),
-            case (NewName =:= undefined) of
-                true ->
-                erlang:error({'GraphicsException', "No Name", This, "disposeNewDialog"});
-                false -> ok
-            end,
-            WorkAreaJPanel = 'WorkAreaJPanel':new(NewName, get({This, dimension}), (get({CanvasWidth, '$class'})):intValue(CanvasWidth), (get({CanvasHeight, '$class'})):intValue(CanvasHeight)),
-            (get({WorkAreaJPanel, '$class'})):setLayout(WorkAreaJPanel, 'GridLayout':new(1, 1)),
-            (get({get({This, parent}), '$class'})):add(get({This, parent}), WorkAreaJPanel),
-            (get({This, '$class'})):dispose(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
 
-initComponents(This) ->
-        (get({This, '$class'})):addWindowListener(This, 'WindowAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % windowClosing
-),
-        (get({This, '$class'})):pack(This).
+  def jnew(p_parent, p_modal, p_dimension, p_newName) when is_boolean(p_modal) and (is_binary(p_newName) or is_nil(p_newName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parent, p_modal, p_dimension, p_newName)
+    this
+  end
 
-closeDialog(This, Evt) ->
-        (get({This, '$class'})):setVisible(This, false),
-        (get({This, '$class'})):dispose(This).
+  def jinit(this, p_parent, p_modal, p_dimension, p_newName) when is_boolean(p_modal) and (is_binary(p_newName) or is_nil(p_newName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JDialog.jinit(this, p_parent, p_modal)
+        NewWorkAreaJDialog.jinitfields(this)
+        try do
+            __MODULE__.jm_initComponents(this)
+            JR.rput(this, :parent, p_parent)
+            JR.rput(this, :xSizeJTextField, JTextField.jnew("12"))
+            JR.rput(this, :ySizeJTextField, JTextField.jnew("12"))
+            JR.rput(this, :nameJTextField, JTextField.jnew(p_newName))
+            JR.rput(this, :dimension, p_dimension)
+            l_submitButton = JButton.jnew("Ok")
+            JR.call(l_submitButton, :jm_addActionListener, [NewWorkAreaJDialog_Anon_init_1.jnew(this)])
+            JR.call(this, :jm_setSize, [150, 100])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_setLayout, [J.GridLayout.jnew(5, 2)])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JLabel.jnew("Please enter")])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JLabel.jnew(" the size.")])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JLabel.jnew("Name:")])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JR.get(this, :nameJTextField)])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JLabel.jnew("X: ")])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JR.get(this, :xSizeJTextField)])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JLabel.jnew("Y: ")])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [JR.get(this, :ySizeJTextField)])
+            JR.call(JR.call(this, :jm_getContentPane, []), :jm_add, [l_submitButton])
+            JR.call(this, :jm_show, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-main(Args) when (is_tuple(Args) orelse Args =:= undefined) ->
-        try
-            (fun(Target_N67840) -> (get({Target_N67840, '$class'})):show(Target_N67840) end)('NewWorkAreaJDialog':new('MyFrame':new(), true, 'Dimension':new(100, 100), "testing"))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            ok
-        end.
+
+  def jm_disposeNewDialog(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_canvasWidth = JR.call(JR.get(this, :xSizeJTextField), :jm_getText, [])
+            l_canvasHeight = JR.call(JR.get(this, :ySizeJTextField), :jm_getText, [])
+            l_newName = JR.call(JR.get(this, :nameJTextField), :jm_getText, [])
+            if (l_newName == nil) do
+                throw({:jexception, GraphicsException.jnew("No Name", this, "disposeNewDialog")})
+            end
+            l_workAreaJPanel = WorkAreaJPanel.jnew(l_newName, JR.get(this, :dimension), JR.call(l_canvasWidth, :jm_intValue, []), JR.call(l_canvasHeight, :jm_intValue, []))
+            JR.call(l_workAreaJPanel, :jm_setLayout, [J.GridLayout.jnew(1, 1)])
+            JR.call(JR.get(this, :parent), :jm_add, [l_workAreaJPanel])
+            JR.call(this, :jm_dispose, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.implicit(this, __MODULE__, :jm_addWindowListener, [NewWorkAreaJDialog_Anon_initComponents_1.jnew(this)])
+        JR.implicit(this, __MODULE__, :jm_pack, [])
+    end)
+  end
+
+
+  def jm_closeDialog(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.implicit(this, __MODULE__, :jm_setVisible, [false])
+        JR.implicit(this, __MODULE__, :jm_dispose, [])
+    end)
+  end
+
+
+  def jm_main(p_args) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(NewWorkAreaJDialog.jnew(MyFrame.jnew(), true, Dimension.jnew(100, 100), "testing"), :jm_show, [])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            nil
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

@@ -1,84 +1,149 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.dhtml.style.css.property
-% import java.util.HashMap
-% import org.allbinary.data.tree.dom.DomData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.style.css.property
 
--module('CssProperty').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule CssProperty do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, propertyName}, undefined),
-    put({This, cssPropertyValues}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(Name) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name),
-    This;
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :propertyName, nil)
+    JR.put(this, :cssPropertyValues, nil)
+    nil
+  end
 
-'$init'(This, Name) when (is_list(Name) orelse Name =:= undefined) ->
-    init_fields(This),
-        put({This, propertyName}, Name),
-        put({This, cssPropertyValues}, 'CssPropertyValues':new());
-'$init'(This, Node) ->
-    init_fields(This),
-        PropertyNode = 'DomSearchHelper':getNode(get({'DomData', 'VALUE'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, propertyName}, 'DomNodeHelper':getTextNodeValue(PropertyNode)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'STYLE'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Name: ", (get({This, '$class'})):getName(This)]), This, "CssProperty()");
-            false -> ok
-        end,
-        PropertyValuesNode = 'DomSearchHelper':getNode(get({'CssPropertyData':getInstance(), 'VALUES'}), (get({Node, '$class'})):getChildNodes(Node)),
-        put({This, cssPropertyValues}, 'CssPropertyValues':new(PropertyValuesNode)).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+        
+    nil
+  end
 
 
-getName(This) ->
-        get({This, propertyName}).
+  def jnew(p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name)
+    this
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N66737) -> (get({Target_N66737, '$class'})):createHashMap(Target_N66737) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'CssPropertyData':getInstance(), 'NAME'}), get({This, propertyName})),
-        HashMap.
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["CssView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()");
-            false -> ok
-        end,
-        Node = 'ModDomHelper':createNameValueNodes(Document, get({'CssPropertyData':getInstance(), 'NAME'}), get({This, propertyName})),
-        (get({Node, '$class'})):appendChild(Node, (get({get({This, cssPropertyValues}), '$class'})):toXmlNode(get({This, cssPropertyValues}), Document)),
-        Node.
+  def jinit(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :propertyName, p_name)
+        JR.rput(this, :cssPropertyValues, CssPropertyValues.jnew())
+    end)
+  end
+
+  def jinit(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_propertyNode = DomSearchHelper.jm_getNode(DomData.jstatic_VALUE(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :propertyName, DomNodeHelper.jm_getTextNodeValue(l_propertyNode))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :STYLE)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Name: " <> JR.str(JR.call(this, :jm_getName, [])), this, "CssProperty()"])
+        end
+        l_propertyValuesNode = DomSearchHelper.jm_getNode(JR.get(CssPropertyData.jm_getInstance(), :VALUES), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :cssPropertyValues, CssPropertyValues.jnew(l_propertyValuesNode))
+    end)
+  end
+  def jctors_1(), do: [{:jctor_N71297, [String]}, {:jctor_N71399, [Node]}]
+
+
+  def jctor_N71297(this, p_name) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :propertyName, p_name)
+        JR.rput(this, :cssPropertyValues, CssPropertyValues.jnew())
+    end)
+  end
+
+  def jctor_N71399(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_propertyNode = DomSearchHelper.jm_getNode(DomData.jstatic_VALUE(), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :propertyName, DomNodeHelper.jm_getTextNodeValue(l_propertyNode))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :STYLE)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Name: " <> JR.str(JR.call(this, :jm_getName, [])), this, "CssProperty()"])
+        end
+        l_propertyValuesNode = DomSearchHelper.jm_getNode(JR.get(CssPropertyData.jm_getInstance(), :VALUES), JR.call(p_node, :jm_getChildNodes, []))
+        JR.rput(this, :cssPropertyValues, CssPropertyValues.jnew(l_propertyValuesNode))
+    end)
+  end
+
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :propertyName)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(CssPropertyData.jm_getInstance(), :NAME), JR.get(this, :propertyName)])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["CssView HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toXmlNode()"])
+        end
+        l_node = ModDomHelper.jm_createNameValueNodes(p_document, JR.get(CssPropertyData.jm_getInstance(), :NAME), JR.get(this, :propertyName))
+        JR.call(l_node, :jm_appendChild, [JR.call(JR.get(this, :cssPropertyValues), :jm_toXmlNode, [p_document])])
+        throw({:jreturn, l_node})
+    end)
+  end
+end
+
 

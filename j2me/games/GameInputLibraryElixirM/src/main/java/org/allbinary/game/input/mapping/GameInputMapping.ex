@@ -16,6 +16,7 @@
 defmodule GameInputMapping do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -35,8 +36,8 @@ defmodule GameInputMapping do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :gameKey, GameKey.jstatic_NULL_GAME_KEY())
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :gameKey, GameKey.jstatic_NULL_GAME_KEY())
     nil
   end
 
@@ -63,7 +64,7 @@ defmodule GameInputMapping do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :gameKey, p_gameKey)
+        JR.rput(this, :gameKey, p_gameKey)
     end)
   end
 
@@ -78,7 +79,7 @@ defmodule GameInputMapping do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
     end)
   end
 

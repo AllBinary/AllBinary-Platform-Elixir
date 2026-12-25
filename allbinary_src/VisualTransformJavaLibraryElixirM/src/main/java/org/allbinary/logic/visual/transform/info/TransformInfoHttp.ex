@@ -1,163 +1,233 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.AbContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.http.request.RequestParams
-% import org.allbinary.logic.communication.http.request.session.WeblisketSessionInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlData
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfig
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
--module('TransformInfoHttp').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TransformInfoHttpInterface
+defmodule TransformInfoHttp do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformInfo', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformInfo
+  def jinterfaces(), do: [TransformInfoHttpInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, abContext}, undefined),
-    ok.
+  def jparam_type(:jm_set), do: J.HashMap
+  def jparam_type(_), do: nil
 
 
-new(PropertiesHashMap, PageContext, Crud) when is_boolean(Crud) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PropertiesHashMap, PageContext, Crud),
-    This;
-new(Request, PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Request, PropertiesHashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :abContext, nil)
+    nil
+  end
 
-'$init'(This, PropertiesHashMap, PageContext, Crud) when is_boolean(Crud) ->
-        'TransformInfo':'$init'(This),
-        init_fields(This),
-        put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext, boolean)");
-            false -> ok
-        end,
-        (get({This, '$class'})):override(This, PropertiesHashMap);
-'$init'(This, Request, PropertiesHashMap, PageContext) ->
-        'TransformInfo':'$init'(This),
-        init_fields(This),
-        put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HttpServletRequest, HashMap, PageContext)");
-            false -> ok
-        end,
-        (get({This, '$class'})):set(This, (fun(Target_N66864) -> (get({Target_N66864, '$class'})):toHashMap(Target_N66864) end)('RequestParams':new(Request))),
-        (get({This, '$class'})):override(This, PropertiesHashMap)
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
 
+  def jnew(p_propertiesHashMap, p_pageContext, p_crud) when is_boolean(p_crud) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_propertiesHashMap, p_pageContext, p_crud)
+    this
+  end
 
-new(PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PropertiesHashMap, PageContext),
-    This.
+  def jnew(p_request, p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_request, p_propertiesHashMap, p_pageContext)
+    this
+  end
 
-'$init'(This, PropertiesHashMap, PageContext) ->
-        'TransformInfo':'$init'(This),
-        init_fields(This),
-        put({This, abContext}, 'AbContext':new(PropertiesHashMap, PageContext)),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, "Constructor(HashMap, PageContext)");
-            false -> ok
-        end,
-        (get({This, '$class'})):set(This, PropertiesHashMap).
+  def jinit(this, p_propertiesHashMap, p_pageContext, p_crud) when is_boolean(p_crud) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfo.jinit(this)
+        TransformInfoHttp.jinitfields(this)
+        JR.rput(this, :abContext, AbContext.jnew(p_propertiesHashMap, p_pageContext))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_propertiesHashMap, :jm_toString, [])), this, "Constructor(HashMap, PageContext, boolean)"])
+        end
+        JR.call(this, :jm_override, [p_propertiesHashMap])
+    end)
+  end
 
-new(ParentViewOfThisTransformInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ParentViewOfThisTransformInfoInterface),
-    This.
+  def jinit(this, p_request, p_propertiesHashMap, p_pageContext) do
+    cond do
+      JR.instance_of(p_request, HttpServletRequest) -> jctor_N71871(this, p_request, p_propertiesHashMap, p_pageContext)
+      true -> jctor_N72220(this, p_request, p_propertiesHashMap, p_pageContext)
+    end
+  end
+  def jctors_3(), do: [{:jctor_N71583, [J.HashMap, PageContext, nil]}, {:jctor_N71871, [HttpServletRequest, J.HashMap, PageContext]}, {:jctor_N72220, [J.HashMap, J.HashMap, PageContext]}]
 
-'$init'(This, ParentViewOfThisTransformInfoInterface) ->
-        'TransformInfo':'$init'(This),
-        init_fields(This),
-        put({This, abContext}, 'AbContext':new((get({ParentViewOfThisTransformInfoInterface, '$class'})):getPropertiesHashMap(ParentViewOfThisTransformInfoInterface), (get({ParentViewOfThisTransformInfoInterface, '$class'})):getPageContext(ParentViewOfThisTransformInfoInterface))).
 
-% throws Exception
-set(This, HashMap) ->
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "set()");
-            false -> ok
-        end,
-        TransformInfoData = 'TransformInfoData':getInstance(),
-        (get({This, '$class'})):setName(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'NAME'}))),
-        (get({This, '$class'})):setStoreName(This, (get({HashMap, '$class'})):get(HashMap, get({'StoreFrontData':getInstance(), 'NAME'}))),
-        (get({This, '$class'})):setObjectFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTFILENAME'}))),
-        (get({This, '$class'})):setObject(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECT'}))),
-        StringValidationUtil = 'StringValidationUtil':getInstance(),
-        ObjectConfigString = (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIG'})),
-        case (get({StringValidationUtil, '$class'})):isValidRequired(StringValidationUtil, ObjectConfigString, 10, get({'AbSqlData', 'MAXBLOB'})) of
-            true ->
-            (get({This, '$class'})):setObjectConfig(This, ObjectConfigString);
-            false ->
-            (get({This, '$class'})):setObjectConfig(This, (fun(Target_N68668) -> (get({Target_N68668, '$class'})):toString(Target_N68668) end)('TransformInfoObjectConfig':new(This)))
-        end,
-        case (not (get({StringValidationUtil, '$class'})):isEmpty(StringValidationUtil, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIGFILENAME'})))) of
-            true ->
-            (get({This, '$class'})):setObjectConfigFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'OBJECTCONFIGFILENAME'})));
-            false -> ok
-        end,
-        (get({This, '$class'})):setTemplateFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'TEMPLATEFILENAME'}))),
-        (get({This, '$class'})):setTemplate(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'TEMPLATE'}))),
-        (get({This, '$class'})):setDataFile(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'DATAFILENAME'}))),
-        (get({This, '$class'})):setData(This, (get({HashMap, '$class'})):get(HashMap, get({TransformInfoData, 'DATA'}))),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERFACTORY'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({This, '$class'})):log(This), This, "set()");
-            false -> ok
-        end.
+  def jctor_N71583(this, p_propertiesHashMap, p_pageContext, p_crud) when is_boolean(p_crud) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfo.jinit(this)
+        TransformInfoHttp.jinitfields(this)
+        JR.rput(this, :abContext, AbContext.jnew(p_propertiesHashMap, p_pageContext))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_propertiesHashMap, :jm_toString, [])), this, "Constructor(HashMap, PageContext, boolean)"])
+        end
+        JR.call(this, :jm_override, [p_propertiesHashMap])
+    end)
+  end
 
-getWeblisketSession(This) ->
-        (get({get({This, abContext}), '$class'})):getWeblisketSession(get({This, abContext})).
+  def jctor_N71871(this, p_request, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfo.jinit(this)
+        TransformInfoHttp.jinitfields(this)
+        JR.rput(this, :abContext, AbContext.jnew(p_propertiesHashMap, p_pageContext))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_propertiesHashMap, :jm_toString, [])), this, "Constructor(HttpServletRequest, HashMap, PageContext)"])
+        end
+        __MODULE__.jm_set(this, JR.call(RequestParams.jnew(p_request), :jm_toHashMap, []))
+        JR.call(this, :jm_override, [p_propertiesHashMap])
+    end)
+  end
 
-getPageContext(This) ->
-        (get({get({This, abContext}), '$class'})):getPageContext(get({This, abContext})).
+  def jctor_N72220(this, p_databaseHashMap, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfo.jinit(this)
+        TransformInfoHttp.jinitfields(this)
+        JR.rput(this, :abContext, AbContext.jnew(p_propertiesHashMap, p_pageContext))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_propertiesHashMap, :jm_toString, [])), this, "Constructor(HashMap, HashMap, PageContext)"])
+        end
+        __MODULE__.jm_set(this, p_databaseHashMap)
+    end)
+  end
 
-getPropertiesHashMap(This) ->
-        (get({get({This, abContext}), '$class'})):getPropertiesHashMap(get({This, abContext})).
 
-% throws Exception
-getTemplateFilePath(This) ->
-        'AbPath':new(((get({get({'TransformInfoHttp', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttp', 'URLGLOBALS'})) + get({(get({get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({This, '$class'})):getTemplateFile(This)).
 
-% throws Exception
-getObjectConfigFilePath(This) ->
-        'AbPath':new(((get({get({'TransformInfoHttp', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttp', 'URLGLOBALS'})) + get({(get({get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({This, '$class'})):getObjectConfigFile(This)).
 
-% throws Exception
-getDataFilePath(This) ->
-        'AbPath':new(((get({get({'TransformInfoHttp', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttp', 'URLGLOBALS'})) + get({(get({get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttp', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})), (get({This, '$class'})):getDataFile(This)).
+  def jnew(p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_propertiesHashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfo.jinit(this)
+        TransformInfoHttp.jinitfields(this)
+        JR.rput(this, :abContext, AbContext.jnew(p_propertiesHashMap, p_pageContext))
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_propertiesHashMap, :jm_toString, [])), this, "Constructor(HashMap, PageContext)"])
+        end
+        __MODULE__.jm_set(this, p_propertiesHashMap)
+    end)
+  end
+
+
+  def jnew(p_parentViewOfThisTransformInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_parentViewOfThisTransformInfoInterface)
+    this
+  end
+
+  def jinit(this, p_parentViewOfThisTransformInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfo.jinit(this)
+        TransformInfoHttp.jinitfields(this)
+        JR.rput(this, :abContext, AbContext.jnew(JR.call(p_parentViewOfThisTransformInfoInterface, :jm_getPropertiesHashMap, []), JR.call(p_parentViewOfThisTransformInfoInterface, :jm_getPageContext, [])))
+    end)
+  end
+
+
+  def jm_set(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_hashMap, :jm_toString, [])), this, "set()"])
+        end
+        l_transformInfoData = TransformInfoData.jm_getInstance()
+        JR.call(this, :jm_setName, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :NAME)])])
+        JR.call(this, :jm_setStoreName, [JR.call(p_hashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])])
+        JR.call(this, :jm_setObjectFile, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :OBJECTFILENAME)])])
+        JR.call(this, :jm_setObject, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :OBJECT)])])
+        l_stringValidationUtil = StringValidationUtil.jm_getInstance()
+        l_objectConfigString = JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :OBJECTCONFIG)])
+        if JR.call(l_stringValidationUtil, :jm_isValidRequired, [l_objectConfigString, 10, AbSqlData.jstatic_MAXBLOB()]) do
+            JR.call(this, :jm_setObjectConfig, [l_objectConfigString])
+        else
+            JR.call(this, :jm_setObjectConfig, [JR.call(TransformInfoObjectConfig.jnew(this), :jm_toString, [])])
+        end
+        if !JR.call(l_stringValidationUtil, :jm_isEmpty, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :OBJECTCONFIGFILENAME)])]) do
+            JR.call(this, :jm_setObjectConfigFile, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :OBJECTCONFIGFILENAME)])])
+        end
+        JR.call(this, :jm_setTemplateFile, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :TEMPLATEFILENAME)])])
+        JR.call(this, :jm_setTemplate, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :TEMPLATE)])])
+        JR.call(this, :jm_setDataFile, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :DATAFILENAME)])])
+        JR.call(this, :jm_setData, [JR.call(p_hashMap, :jm_get, [JR.get(l_transformInfoData, :DATA)])])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERFACTORY)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(this, :jm_log, []), this, "set()"])
+        end
+    end)
+  end
+
+
+  def jm_getWeblisketSession(this) do
+    _ = this
+    JR.call(JR.get(this, :abContext), :jm_getWeblisketSession, [])
+  end
+
+
+  def jm_getPageContext(this) do
+    _ = this
+    JR.call(JR.get(this, :abContext), :jm_getPageContext, [])
+  end
+
+
+  def jm_getPropertiesHashMap(this) do
+    _ = this
+    JR.call(JR.get(this, :abContext), :jm_getPropertiesHashMap, [])
+  end
+
+
+  def jm_getTemplateFilePath(this) do
+    _ = this
+    AbPath.jnew(JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)), JR.call(this, :jm_getTemplateFile, []))
+  end
+
+
+  def jm_getObjectConfigFilePath(this) do
+    _ = this
+    AbPath.jnew(JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)), JR.call(this, :jm_getObjectConfigFile, []))
+  end
+
+
+  def jm_getDataFilePath(this) do
+    _ = this
+    AbPath.jnew(JR.str(URLGLOBALS.jm_getMainPath()) <> JR.str(JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)), JR.call(this, :jm_getDataFile, []))
+  end
+end
+
 

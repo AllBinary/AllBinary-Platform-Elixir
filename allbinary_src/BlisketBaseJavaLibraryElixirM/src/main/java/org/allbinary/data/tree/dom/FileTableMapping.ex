@@ -1,76 +1,104 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tree.dom
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.data.tables.TableMappingInterface
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.io.file.FileData
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.io.path.PathUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tree.dom
 
--module('FileTableMapping').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements TableMappingInterface
+defmodule FileTableMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, file}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [TableMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(File) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, File),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :file, nil)
+    nil
+  end
 
-'$init'(This, File) ->
-    init_fields(This),
-        put({This, file}, File).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-getKey(This) ->
-        (get({get({This, file}), '$class'})):getPath(get({This, file})).
 
-% throws Exception
-toVector(This) ->
-        FilePropertyVector = 'BasicArrayListD':new(),
-        (get({FilePropertyVector, '$class'})):add(FilePropertyVector, (get({get({This, file}), '$class'})):getAbsolutePath(get({This, file}))),
-        (get({FilePropertyVector, '$class'})):add(FilePropertyVector, (get({get({This, file}), '$class'})):getCanonicalPath(get({This, file}))),
-        (get({FilePropertyVector, '$class'})):add(FilePropertyVector, (get({get({This, file}), '$class'})):getName(get({This, file}))),
-        (get({FilePropertyVector, '$class'})):add(FilePropertyVector, (get({get({This, file}), '$class'})):getParent(get({This, file}))),
-        (get({FilePropertyVector, '$class'})):add(FilePropertyVector, (get({get({This, file}), '$class'})):getPath(get({This, file}))),
-        FilePropertyVector.
+  def jnew(p_file) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_file)
+    this
+  end
 
-% throws Exception
-toHashMap(This) ->
-        FilePropertyHashMap = (fun(Target_N66379) -> (get({Target_N66379, '$class'})):createHashMap(Target_N66379) end)('StdUtil':getInstance()),
-        PathData = 'AbPathData':getInstance(),
-        PathUtil = 'PathUtil':getInstance(),
-        RootFileName = (get({PathData, '$class'})):getNameFromPath(PathData, (get({PathUtil, '$class'})):getWithoutExtension(PathUtil, (get({get({This, file}), '$class'})):getPath(get({This, file})))),
-        FileData = 'FileData':getInstance(),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'ROOT_NAME'}), RootFileName),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'ISFILE'}), (fun(Target_N66743) -> (get({Target_N66743, '$class'})):toString(Target_N66743) end)(allbinary_java:to_string((get({get({This, file}), '$class'})):isFile(get({This, file}))))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'ISDIRECTORY'}), (fun(Target_N66828) -> (get({Target_N66828, '$class'})):toString(Target_N66828) end)(allbinary_java:to_string((get({get({This, file}), '$class'})):isDirectory(get({This, file}))))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'ISHIDDEN'}), (fun(Target_N66913) -> (get({Target_N66913, '$class'})):toString(Target_N66913) end)(allbinary_java:to_string((get({get({This, file}), '$class'})):isHidden(get({This, file}))))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'ISABSOLUTE'}), (fun(Target_N66998) -> (get({Target_N66998, '$class'})):toString(Target_N66998) end)(allbinary_java:to_string((get({get({This, file}), '$class'})):isAbsolute(get({This, file}))))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'ABSOLUTE_PATH'}), (get({get({This, file}), '$class'})):getAbsolutePath(get({This, file}))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'CANONICAL_PATH'}), (get({get({This, file}), '$class'})):getCanonicalPath(get({This, file}))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'NAME'}), (get({get({This, file}), '$class'})):getName(get({This, file}))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'PARENT'}), (get({get({This, file}), '$class'})):getParent(get({This, file}))),
-        (get({FilePropertyHashMap, '$class'})):put(FilePropertyHashMap, get({FileData, 'PATH'}), (get({get({This, file}), '$class'})):getPath(get({This, file}))),
-        FilePropertyHashMap.
+  def jinit(this, p_file) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :file, p_file)
+    end)
+  end
+
+
+  def jm_getKey(this) do
+    _ = this
+    JR.call(JR.get(this, :file), :jm_getPath, [])
+  end
+
+
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_filePropertyVector = BasicArrayListD.jnew()
+        JR.call(l_filePropertyVector, :jm_add, [JR.call(JR.get(this, :file), :jm_getAbsolutePath, [])])
+        JR.call(l_filePropertyVector, :jm_add, [JR.call(JR.get(this, :file), :jm_getCanonicalPath, [])])
+        JR.call(l_filePropertyVector, :jm_add, [JR.call(JR.get(this, :file), :jm_getName, [])])
+        JR.call(l_filePropertyVector, :jm_add, [JR.call(JR.get(this, :file), :jm_getParent, [])])
+        JR.call(l_filePropertyVector, :jm_add, [JR.call(JR.get(this, :file), :jm_getPath, [])])
+        throw({:jreturn, l_filePropertyVector})
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_filePropertyHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        l_pathData = AbPathData.jm_getInstance()
+        l_pathUtil = PathUtil.jm_getInstance()
+        l_rootFileName = JR.call(l_pathData, :jm_getNameFromPath, [JR.call(l_pathUtil, :jm_getWithoutExtension, [JR.call(JR.get(this, :file), :jm_getPath, [])])])
+        l_fileData = FileData.jm_getInstance()
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :ROOT_NAME), l_rootFileName])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :ISFILE), JR.call(JR.box_boolean(JR.call(JR.get(this, :file), :jm_isFile, [])), :jm_toString, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :ISDIRECTORY), JR.call(JR.box_boolean(JR.call(JR.get(this, :file), :jm_isDirectory, [])), :jm_toString, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :ISHIDDEN), JR.call(JR.box_boolean(JR.call(JR.get(this, :file), :jm_isHidden, [])), :jm_toString, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :ISABSOLUTE), JR.call(JR.box_boolean(JR.call(JR.get(this, :file), :jm_isAbsolute, [])), :jm_toString, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :ABSOLUTE_PATH), JR.call(JR.get(this, :file), :jm_getAbsolutePath, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :CANONICAL_PATH), JR.call(JR.get(this, :file), :jm_getCanonicalPath, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :NAME), JR.call(JR.get(this, :file), :jm_getName, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :PARENT), JR.call(JR.get(this, :file), :jm_getParent, [])])
+        JR.call(l_filePropertyHashMap, :jm_put, [JR.get(l_fileData, :PATH), JR.call(JR.get(this, :file), :jm_getPath, [])])
+        throw({:jreturn, l_filePropertyHashMap})
+    end)
+  end
+end
+
 

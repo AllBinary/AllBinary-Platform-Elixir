@@ -16,6 +16,7 @@
 defmodule FormInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: InputProcessor
   def jstatic_method?(_, _), do: false
 
@@ -39,13 +40,13 @@ defmodule FormInputProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
-        JR.put(this, :downKeyEventHandler, DownKeyEventHandler.jm_getInstance())
-        JR.put(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
-        JR.put(this, :inputFactory, InputFactory.jm_getInstance())
-        JR.put(this, :platformKeyFactory, PlatformKeyFactory.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :gameKeyEventFactory, GameKeyEventFactory.jm_getInstance())
+        JR.rput(this, :downKeyEventHandler, DownKeyEventHandler.jm_getInstance())
+        JR.rput(this, :upGameKeyEventHandler, UpGameKeyEventHandler.jm_getInstance())
+        JR.rput(this, :inputFactory, InputFactory.jm_getInstance())
+        JR.rput(this, :platformKeyFactory, PlatformKeyFactory.jm_getInstance())
         
     nil
   end
@@ -63,7 +64,7 @@ defmodule FormInputProcessor do
       _ = f
       InputProcessor.jinit(this)
       jinitfields(this)
-        JR.put(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
+        JR.rput(this, :allBinaryGameCanvas, p_allBinaryGameCanvas)
     end)
   end
 
@@ -79,9 +80,14 @@ defmodule FormInputProcessor do
             l_gameKeyEvent = JR.call(JR.get(this, :gameKeyEventFactory), :jm_getInstanceForInput, [JR.get(this, :allBinaryGameCanvas), l_input])
             JR.call(JR.get(this, :downKeyEventHandler), :jm_fireEventForGameKeyEvent, [l_gameKeyEvent])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -105,9 +111,14 @@ defmodule FormInputProcessor do
                 JR.call(JR.call(JR.get(this, :upGameKeyEventHandler), :jm_getInstanceForDevice, [p_deviceId]), :jm_fireEvent, [l_gameKeyEvent])
             end
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :gameInputStrings), :ADD_KEY_EVENT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

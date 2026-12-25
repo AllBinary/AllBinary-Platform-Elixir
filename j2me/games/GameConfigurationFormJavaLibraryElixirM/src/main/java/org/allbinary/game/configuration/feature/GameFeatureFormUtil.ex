@@ -16,6 +16,7 @@
 defmodule GameFeatureFormUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule GameFeatureFormUtil do
   def jparam_type(:jm_setDefault), do: CommandForm
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatureFormUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(GameFeatureFormUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,8 +48,8 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :meUtil, MIDPUtil.jm_getInstance())
     nil
   end
 
@@ -55,6 +66,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     GameFeatureFormUtil.jstatic_instance()
   end
 
@@ -70,7 +82,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         l_ADD_CHOICE = ": Adding Choice: "
         l_GET_CHOICE_GROUP = "getChoiceGroup"
         l_size = JR.call(l_list, :jm_size, [])
-        (jloop_n66569 = fn jloop_n66569, l_index ->
+        (jloop_n80961 = fn jloop_n80961, l_index ->
           if (l_index < l_size) do
             l_gameFeature = JR.aget(JR.get(l_list, :objectArray), l_index)
             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
@@ -79,10 +91,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
             if JR.call(l_features, :jm_isFeature, [l_gameFeature]) do
                 JR.call(l_choiceGroup, :jm_setSelectedIndex, [l_index, true])
             end
-            jloop_n66569.(jloop_n66569, JR.int32(l_index + 1))
+            jloop_n80961.(jloop_n80961, JR.int32(l_index + 1))
           end
         end
-        jloop_n66569.(jloop_n66569, 0))
+        jloop_n80961.(jloop_n80961, 0))
         throw({:jreturn, l_choiceGroup})
     end)
   end
@@ -99,16 +111,16 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
         l_size = JR.call(p_hashtable, :jm_size, [])
         l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [p_hashtable])
         JR.lset(f, :name, nil)
-        (jloop_n67386 = fn jloop_n67386, l_index ->
+        (jloop_n81778 = fn jloop_n81778, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :name, JR.aget(l_objectArray, l_index))
             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(l_stringMaker, :jm_append, [l_ADDING_CHOICE_GROUP]), :jm_append, [JR.lget(f, :name)]), :jm_toString, []), this, l_ADD_CHOICE_GROUP])
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [p_form, JR.call(this, :jm_getChoiceGroup, [p_hashtable, JR.lget(f, :name), p_option])])
-            jloop_n67386.(jloop_n67386, JR.int32(l_index + 1))
+            jloop_n81778.(jloop_n81778, JR.int32(l_index + 1))
           end
         end
-        jloop_n67386.(jloop_n67386, 0))
+        jloop_n81778.(jloop_n81778, 0))
     end)
   end
 
@@ -118,7 +130,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
       _ = this
       _ = nil
         l_size = JR.call(p_form, :jm_size, [])
-        (jloop_n67876 = fn jloop_n67876, l_index ->
+        (jloop_n82268 = fn jloop_n82268, l_index ->
           if (l_index < l_size) do
             l_item = JR.call(p_form, :jm_get, [l_index])
             if JR.instance_of(l_item, GameConfigurationGauge) do
@@ -128,10 +140,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> GameFeatu
                 JR.call(GameFeatureUtil.jm_getInstance(), :jm_setDefault, [l_item])
             end
             end
-            jloop_n67876.(jloop_n67876, JR.int32(l_index + 1))
+            jloop_n82268.(jloop_n82268, JR.int32(l_index + 1))
           end
         end
-        jloop_n67876.(jloop_n67876, 0))
+        jloop_n82268.(jloop_n82268, 0))
     end)
   end
 end

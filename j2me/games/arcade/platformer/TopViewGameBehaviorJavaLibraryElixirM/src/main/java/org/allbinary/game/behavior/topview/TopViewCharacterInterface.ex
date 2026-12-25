@@ -16,6 +16,7 @@
 defmodule TopViewCharacterInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -28,10 +29,6 @@ defmodule TopViewCharacterInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
-      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
       throw({:jexception, JR.exception("AbstractMethodError", "terrainMove")})
     end)
   end
@@ -42,11 +39,6 @@ defmodule TopViewCharacterInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-      JR.lset(f, :geographicMapInterfaceArray, p_geographicMapInterfaceArray)
-      JR.lset(f, :geographicMapCellTypeArray, p_geographicMapCellTypeArray)
-      JR.lset(f, :geographicMapCellPosition, p_geographicMapCellPosition)
       throw({:jexception, JR.exception("AbstractMethodError", "terrainEvent")})
     end)
   end

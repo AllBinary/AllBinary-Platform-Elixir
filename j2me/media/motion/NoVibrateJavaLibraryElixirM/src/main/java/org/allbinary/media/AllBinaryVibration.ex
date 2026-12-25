@@ -16,6 +16,7 @@
 defmodule AllBinaryVibration do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryVibrationME
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(:jm_init, 0), do: true
@@ -23,8 +24,18 @@ defmodule AllBinaryVibration do
 
   def jparam_type(_), do: nil
 
-def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBinaryNoVibration.jstatic_NO_VIBRATION() end)
+def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> nil end)
   def jstatic_set_VIBRATION(value), do: JR.static_put(__MODULE__, :VIBRATION, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :VIBRATION, fn -> jstatic_set_VIBRATION(AllBinaryNoVibration.jstatic_NO_VIBRATION()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -57,12 +68,14 @@ def jstatic_VIBRATION(), do: JR.static_get(__MODULE__, :VIBRATION, fn -> AllBina
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     AllBinaryVibration.jstatic_VIBRATION()
   end
 
 
   def jm_init() do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         if (JR.call(JR.call(JR.get(GameConfigurationCentral.jm_getInstance(), :VIBRATION), :jm_getValue, []), :jm_intValue, []) == 0) do
             AllBinaryVibration.jstatic_set_VIBRATION(AllBinaryNoVibration.jstatic_NO_VIBRATION())

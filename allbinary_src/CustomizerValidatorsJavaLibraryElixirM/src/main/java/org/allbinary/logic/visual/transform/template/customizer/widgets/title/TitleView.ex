@@ -1,104 +1,157 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.template.customizer.widgets.title
-% import java.util.HashMap
-% import org.allbinary.data.tree.dom.DomData
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonStrings
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.template.customizer.widgets.title
 
--module('TitleView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% implements DomNodeInterface
+defmodule TitleView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "None"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, title}, undefined),
-    ok.
+  def jparam_type(:jm_getFormData), do: J.HashMap
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
+
+def jstatic_NAME(), do: "None"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :title, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-'$init'(This) ->
-    init_fields(This),
-        put({This, title}, get({'TitleView', 'NAME'})).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :title, TitleView.jstatic_NAME())
+    end)
+  end
 
-new(Node) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Node),
-    This.
 
-'$init'(This, Node) ->
-    init_fields(This),
-        TitleTextNode = 'DomSearchHelper':getNode(get({'TitleData':getInstance(), 'TEXT'}), (get({Node, '$class'})):getChildNodes(Node)),
-        ValueNode = 'DomSearchHelper':getNode(get({'DomData', 'VALUE'}), (get({TitleTextNode, '$class'})):getChildNodes(TitleTextNode)),
-        put({This, title}, 'DomNodeHelper':getTextNodeValue(ValueNode)),
-        case (fun(Target_N66431) -> (get({Target_N66431, '$class'})):isEmpty(Target_N66431, get({This, title})) end)('StringValidationUtil':getInstance()) of
-            true ->
-            put({This, title}, get({'TitleView', 'NAME'}));
-            false -> ok
-        end,
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Title: ", (get({This, '$class'})):getTitle(This)]), This, "Consructor()");
-            false -> ok
+  def jnew(p_node) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_node)
+    this
+  end
+
+  def jinit(this, p_node) do
+    cond do
+      JR.instance_of(p_node, Node) -> jctor_N71992(this, p_node)
+      true -> jctor_N72456(this, p_node)
+    end
+  end
+  def jctors_1(), do: [{:jctor_N71992, [Node]}, {:jctor_N72456, [J.HashMap]}]
+
+
+  def jctor_N71992(this, p_node) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_titleTextNode = DomSearchHelper.jm_getNode(JR.get(TitleData.jm_getInstance(), :TEXT), JR.call(p_node, :jm_getChildNodes, []))
+        l_valueNode = DomSearchHelper.jm_getNode(DomData.jstatic_VALUE(), JR.call(l_titleTextNode, :jm_getChildNodes, []))
+        JR.rput(this, :title, DomNodeHelper.jm_getTextNodeValue(l_valueNode))
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :title)]) do
+            JR.rput(this, :title, TitleView.jstatic_NAME())
         end
-% unreachable Java constructor overload with the same guards as an earlier clause
-.
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Title: " <> JR.str(JR.call(this, :jm_getTitle, [])), this, "Consructor()"])
+        end
+    end)
+  end
+
+  def jctor_N72456(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["HashMap: " <> JR.str(JR.call(p_hashMap, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        JR.call(this, :jm_getFormData, [p_hashMap])
+    end)
+  end
 
 
-getTitle(This) ->
-        get({This, title}).
 
-getFormData(This, HashMap) ->
-        put({This, title}, (get({HashMap, '$class'})):get(HashMap, get({'TitleData':getInstance(), 'TEXT'}))),
-        case (fun(Target_N67231) -> (get({Target_N67231, '$class'})):isEmpty(Target_N67231, get({This, title})) end)('StringValidationUtil':getInstance()) of
-            true ->
-            put({This, title}, get({'TitleView', 'NAME'}));
-            false -> ok
-        end.
+  def jm_getTitle(this) do
+    _ = this
+    JR.get(this, :title)
+  end
 
-toHashMap(This) ->
-        HashMap = (fun(Target_N67369) -> (get({Target_N67369, '$class'})):createHashMap(Target_N67369) end)('StdUtil':getInstance()),
-        (get({HashMap, '$class'})):put(HashMap, get({'TitleData':getInstance(), 'TEXT'}), (get({This, '$class'})):getTitle(This)),
-        HashMap.
 
-% throws Exception
-toXmlNode(This, Document) ->
-        HashMap = (get({This, '$class'})):toHashMap(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["TitleView HashMap: ", (get({HashMap, '$class'})):toString(HashMap)]), This, "toXmlNode()");
-            false -> ok
-        end,
-        'ModDomHelper':createNameValueNodes(Document, get({'TitleData':getInstance(), 'NAME'}), HashMap).
+  def jm_getFormData(this, p_hashMap) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :title, JR.call(p_hashMap, :jm_get, [JR.get(TitleData.jm_getInstance(), :TEXT)]))
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [JR.get(this, :title)]) do
+            JR.rput(this, :title, TitleView.jstatic_NAME())
+        end
+    end)
+  end
+
+
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_hashMap, :jm_put, [JR.get(TitleData.jm_getInstance(), :TEXT), JR.call(this, :jm_getTitle, [])])
+        throw({:jreturn, l_hashMap})
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_hashMap = JR.call(this, :jm_toHashMap, [])
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["TitleView HashMap: " <> JR.str(JR.call(l_hashMap, :jm_toString, [])), this, "toXmlNode()"])
+        end
+        throw({:jreturn, ModDomHelper.jm_createNameValueNodes(p_document, JR.get(TitleData.jm_getInstance(), :NAME), l_hashMap)})
+    end)
+  end
+end
+
 

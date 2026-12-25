@@ -1,183 +1,324 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.item.download
-% import java.util.Calendar
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.data.generator.ProductIdGenerator
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.time.TimeUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item.download
 
--module('DownloadableItem').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DownloadableItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, id}, undefined),
-    put({This, basicItemId}, undefined),
-    put({This, enabled}, undefined),
-    put({This, system}, undefined),
-    put({This, platform}, undefined),
-    put({This, specialName}, undefined),
-    put({This, version}, undefined),
-    put({This, changes}, undefined),
-    put({This, licenseFile}, undefined),
-    put({This, file}, undefined),
-    put({This, size}, undefined),
-    put({This, validTime}, undefined),
-    put({This, retries}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Id) when (is_list(Id) orelse Id =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Id),
-    This;
-new(HashMap) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, HashMap),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :id, nil)
+    JR.put(this, :basicItemId, nil)
+    JR.put(this, :enabled, nil)
+    JR.put(this, :system, nil)
+    JR.put(this, :platform, nil)
+    JR.put(this, :specialName, nil)
+    JR.put(this, :version, nil)
+    JR.put(this, :changes, nil)
+    JR.put(this, :licenseFile, nil)
+    JR.put(this, :file, nil)
+    JR.put(this, :size, nil)
+    JR.put(this, :validTime, nil)
+    JR.put(this, :retries, nil)
+    nil
+  end
 
-'$init'(This, Id) when (is_list(Id) orelse Id =:= undefined) ->
-    init_fields(This),
-        EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-        put({This, id}, (fun(Target_N66434) -> (get({Target_N66434, '$class'})):getNext(Target_N66434) end)('ProductIdGenerator':new())),
-        put({This, basicItemId}, Id),
-        put({This, enabled}, get({'EntryData':getInstance(), 'YES'})),
-        put({This, system}, "Java"),
-        put({This, platform}, "Android"),
-        put({This, specialName}, EMPTY_STRING),
-        put({This, version}, EMPTY_STRING),
-        put({This, changes}, EMPTY_STRING),
-        put({This, licenseFile}, EMPTY_STRING),
-        put({This, file}, EMPTY_STRING),
-        put({This, size}, allbinary_java:to_string(0)),
-        put({This, validTime}, allbinary_java:to_string(0)),
-        put({This, retries}, EMPTY_STRING);
-'$init'(This, HashMap) ->
-    init_fields(This),
-        put({This, id}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'ID'}))),
-        put({This, basicItemId}, (get({HashMap, '$class'})):get(HashMap, get({'BasicItemData':getInstance(), 'ID'}))),
-        put({This, enabled}, (get({HashMap, '$class'})):get(HashMap, get({'EntryData':getInstance(), 'ENABLE'}))),
-        put({This, system}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'SYSTEM'}))),
-        put({This, platform}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'PLATFORM'}))),
-        put({This, specialName}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'SPECIAL_NAME'}))),
-        put({This, version}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VERSION'}))),
-        put({This, changes}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'CHANGES'}))),
-        put({This, licenseFile}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'LICENSE_FILE'}))),
-        put({This, file}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'FILE'}))),
-        Value = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'SIZE'})),
-        case (not (fun(Target_N67654) -> (get({Target_N67654, '$class'})):isEmpty(Target_N67654, Value) end)('StringValidationUtil':getInstance())) of
-            true ->
-            put({This, size}, allbinary_java:to_string(Value));
-            false ->
-            put({This, size}, 0)
-        end,
-        ValidTime = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME'})),
-        case (not (fun(Target_N67872) -> (get({Target_N67872, '$class'})):isEmpty(Target_N67872, ValidTime) end)('StringValidationUtil':getInstance())) of
-            true ->
-            put({This, validTime}, allbinary_java:to_string(ValidTime));
-            false ->
-            TotalYears = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME_YEARS'})),
-            TotalMonths = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME_MONTHS'})),
-            TotalDays = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME_DAYS'})),
-            TotalHours = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME_HOURS'})),
-            TotalMinutes = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME_MINUTES'})),
-            TotalSeconds = (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'VALID_TIME_SECONDS'})),
-            TotalTime = (fun(Target_N68368) -> (get({Target_N68368, '$class'})):getTotalTime(Target_N68368, TotalYears, TotalMonths, TotalDays, TotalHours, TotalMinutes, TotalSeconds) end)('TimeUtil':getInstance()),
-            put({This, validTime}, TotalTime)
-        end,
-        put({This, retries}, (get({HashMap, '$class'})):get(HashMap, get({'DownloadItemData', 'RETRIES'}))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
 
-toVector(This) ->
-        Calendar = 'Calendar':getInstance(),
-        Time = (fun(Target_N68718) -> (get({Target_N68718, '$class'})):toString(Target_N68718) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar)),
-        Values = 'BasicArrayListD':new(),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getId(This)),
-        (get({Values, '$class'})):add(Values, get({This, basicItemId})),
-        (get({Values, '$class'})):add(Values, get({This, enabled})),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getSpecialName(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getVersion(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getChanges(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getSystem(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getPlatform(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getLicenseFile(This)),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getFile(This)),
-        (get({Values, '$class'})):add(Values, (fun(Target_N69169) -> (get({Target_N69169, '$class'})):toString(Target_N69169) end)((get({This, '$class'})):getSize(This))),
-        (get({Values, '$class'})):add(Values, (fun(Target_N69211) -> (get({Target_N69211, '$class'})):toString(Target_N69211) end)((get({This, '$class'})):getValidTime(This))),
-        (get({Values, '$class'})):add(Values, (get({This, '$class'})):getRetries(This)),
-        (get({Values, '$class'})):add(Values, Time),
-        (get({Values, '$class'})):add(Values, Time),
-        Values.
+  def jnew(p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_id)
+    this
+  end
 
-toHashMap(This) ->
-        Values = (fun(Target_N69382) -> (get({Target_N69382, '$class'})):createHashMap(Target_N69382) end)('StdUtil':getInstance()),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'ID'}), (get({This, '$class'})):getId(This)),
-        (get({Values, '$class'})):put(Values, get({'BasicItemData':getInstance(), 'ID'}), get({This, basicItemId})),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'ENABLE'}), get({This, enabled})),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'SYSTEM'}), (get({This, '$class'})):getSystem(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'PLATFORM'}), (get({This, '$class'})):getPlatform(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'SPECIAL_NAME'}), (get({This, '$class'})):getSpecialName(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'VERSION'}), (get({This, '$class'})):getVersion(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'CHANGES'}), (get({This, '$class'})):getChanges(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'LICENSE_FILE'}), (get({This, '$class'})):getLicenseFile(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'FILE'}), (get({This, '$class'})):getFile(This)),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'SIZE'}), (fun(Target_N69974) -> (get({Target_N69974, '$class'})):toString(Target_N69974) end)((get({This, '$class'})):getSize(This))),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'VALID_TIME'}), (fun(Target_N70032) -> (get({Target_N70032, '$class'})):toString(Target_N70032) end)((get({This, '$class'})):getValidTime(This))),
-        (get({Values, '$class'})):put(Values, get({'DownloadItemData', 'RETRIES'}), (get({This, '$class'})):getRetries(This)),
-        Calendar = 'Calendar':getInstance(),
-        Time = allbinary_java:to_string((fun(Target_N70171) -> (get({Target_N70171, '$class'})):toString(Target_N70171) end)((get({Calendar, '$class'})):getTimeInMillis(Calendar))),
-        (get({Values, '$class'})):put(Values, get({'EntryData':getInstance(), 'LASTMODIFIED'}), Time),
-        Values.
+  def jnew(p_hashMap) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_hashMap)
+    this
+  end
 
-getId(This) ->
-        get({This, id}).
+  def jinit(this, p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+        JR.rput(this, :id, JR.call(ProductIdGenerator.jnew(), :jm_getNext, []))
+        JR.rput(this, :basicItemId, p_id)
+        JR.rput(this, :enabled, JR.get(EntryData.jm_getInstance(), :YES))
+        JR.rput(this, :system, "Java")
+        JR.rput(this, :platform, "Android")
+        JR.rput(this, :specialName, l_EMPTY_STRING)
+        JR.rput(this, :version, l_EMPTY_STRING)
+        JR.rput(this, :changes, l_EMPTY_STRING)
+        JR.rput(this, :licenseFile, l_EMPTY_STRING)
+        JR.rput(this, :file, l_EMPTY_STRING)
+        JR.rput(this, :size, 0)
+        JR.rput(this, :validTime, 0)
+        JR.rput(this, :retries, l_EMPTY_STRING)
+    end)
+  end
 
-getSystem(This) ->
-        get({This, system}).
+  def jinit(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :id, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_ID()]))
+        JR.rput(this, :basicItemId, JR.call(p_hashMap, :jm_get, [JR.get(BasicItemData.jm_getInstance(), :ID)]))
+        JR.rput(this, :enabled, JR.call(p_hashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :ENABLE)]))
+        JR.rput(this, :system, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_SYSTEM()]))
+        JR.rput(this, :platform, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_PLATFORM()]))
+        JR.rput(this, :specialName, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_SPECIAL_NAME()]))
+        JR.rput(this, :version, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VERSION()]))
+        JR.rput(this, :changes, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_CHANGES()]))
+        JR.rput(this, :licenseFile, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_LICENSE_FILE()]))
+        JR.rput(this, :file, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_FILE()]))
+        l_value = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_SIZE()])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_value]) do
+            JR.rput(this, :size, l_value)
+        else
+            JR.rput(this, :size, 0)
+        end
+        l_validTime = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME()])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_validTime]) do
+            JR.rput(this, :validTime, l_validTime)
+        else
+            l_totalYears = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_YEARS()])
+            l_totalMonths = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_MONTHS()])
+            l_totalDays = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_DAYS()])
+            l_totalHours = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_HOURS()])
+            l_totalMinutes = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_MINUTES()])
+            l_totalSeconds = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_SECONDS()])
+            l_totalTime = JR.call(TimeUtil.jm_getInstance(), :jm_getTotalTime, [l_totalYears, l_totalMonths, l_totalDays, l_totalHours, l_totalMinutes, l_totalSeconds])
+            JR.rput(this, :validTime, l_totalTime)
+        end
+        JR.rput(this, :retries, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_RETRIES()]))
+    end)
+  end
+  def jctors_1(), do: [{:jctor_N70909, [String]}, {:jctor_N71438, [J.HashMap]}]
 
-getPlatform(This) ->
-        get({This, platform}).
 
-getSpecialName(This) ->
-        get({This, specialName}).
+  def jctor_N70909(this, p_id) when (is_binary(p_id) or is_nil(p_id)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+        JR.rput(this, :id, JR.call(ProductIdGenerator.jnew(), :jm_getNext, []))
+        JR.rput(this, :basicItemId, p_id)
+        JR.rput(this, :enabled, JR.get(EntryData.jm_getInstance(), :YES))
+        JR.rput(this, :system, "Java")
+        JR.rput(this, :platform, "Android")
+        JR.rput(this, :specialName, l_EMPTY_STRING)
+        JR.rput(this, :version, l_EMPTY_STRING)
+        JR.rput(this, :changes, l_EMPTY_STRING)
+        JR.rput(this, :licenseFile, l_EMPTY_STRING)
+        JR.rput(this, :file, l_EMPTY_STRING)
+        JR.rput(this, :size, 0)
+        JR.rput(this, :validTime, 0)
+        JR.rput(this, :retries, l_EMPTY_STRING)
+    end)
+  end
 
-getVersion(This) ->
-        get({This, version}).
+  def jctor_N71438(this, p_hashMap) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :id, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_ID()]))
+        JR.rput(this, :basicItemId, JR.call(p_hashMap, :jm_get, [JR.get(BasicItemData.jm_getInstance(), :ID)]))
+        JR.rput(this, :enabled, JR.call(p_hashMap, :jm_get, [JR.get(EntryData.jm_getInstance(), :ENABLE)]))
+        JR.rput(this, :system, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_SYSTEM()]))
+        JR.rput(this, :platform, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_PLATFORM()]))
+        JR.rput(this, :specialName, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_SPECIAL_NAME()]))
+        JR.rput(this, :version, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VERSION()]))
+        JR.rput(this, :changes, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_CHANGES()]))
+        JR.rput(this, :licenseFile, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_LICENSE_FILE()]))
+        JR.rput(this, :file, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_FILE()]))
+        l_value = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_SIZE()])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_value]) do
+            JR.rput(this, :size, l_value)
+        else
+            JR.rput(this, :size, 0)
+        end
+        l_validTime = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME()])
+        if !JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [l_validTime]) do
+            JR.rput(this, :validTime, l_validTime)
+        else
+            l_totalYears = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_YEARS()])
+            l_totalMonths = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_MONTHS()])
+            l_totalDays = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_DAYS()])
+            l_totalHours = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_HOURS()])
+            l_totalMinutes = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_MINUTES()])
+            l_totalSeconds = JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_VALID_TIME_SECONDS()])
+            l_totalTime = JR.call(TimeUtil.jm_getInstance(), :jm_getTotalTime, [l_totalYears, l_totalMonths, l_totalDays, l_totalHours, l_totalMinutes, l_totalSeconds])
+            JR.rput(this, :validTime, l_totalTime)
+        end
+        JR.rput(this, :retries, JR.call(p_hashMap, :jm_get, [DownloadItemData.jstatic_RETRIES()]))
+    end)
+  end
 
-getChanges(This) ->
-        get({This, changes}).
 
-getLicenseFile(This) ->
-        get({This, licenseFile}).
 
-getFile(This) ->
-        get({This, file}).
+  def jm_toVector(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, [])
+        l_values = BasicArrayListD.jnew()
+        JR.call(l_values, :jm_add, [JR.implicit(this, __MODULE__, :jm_getId, [])])
+        JR.call(l_values, :jm_add, [JR.get(this, :basicItemId)])
+        JR.call(l_values, :jm_add, [JR.get(this, :enabled)])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getSpecialName, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getVersion, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getChanges, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getSystem, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getPlatform, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getLicenseFile, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getFile, [])])
+        JR.call(l_values, :jm_add, [JR.call(JR.call(this, :jm_getSize, []), :jm_toString, [])])
+        JR.call(l_values, :jm_add, [JR.call(JR.call(this, :jm_getValidTime, []), :jm_toString, [])])
+        JR.call(l_values, :jm_add, [JR.call(this, :jm_getRetries, [])])
+        JR.call(l_values, :jm_add, [l_time])
+        JR.call(l_values, :jm_add, [l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
 
-getSize(This) ->
-        get({This, size}).
 
-getValidTime(This) ->
-        get({This, validTime}).
+  def jm_toHashMap(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_values = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_ID(), JR.call(this, :jm_getId, [])])
+        JR.call(l_values, :jm_put, [JR.get(BasicItemData.jm_getInstance(), :ID), JR.get(this, :basicItemId)])
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :ENABLE), JR.get(this, :enabled)])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_SYSTEM(), JR.call(this, :jm_getSystem, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_PLATFORM(), JR.call(this, :jm_getPlatform, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_SPECIAL_NAME(), JR.call(this, :jm_getSpecialName, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_VERSION(), JR.call(this, :jm_getVersion, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_CHANGES(), JR.call(this, :jm_getChanges, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_LICENSE_FILE(), JR.call(this, :jm_getLicenseFile, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_FILE(), JR.call(this, :jm_getFile, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_SIZE(), JR.call(JR.call(this, :jm_getSize, []), :jm_toString, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_VALID_TIME(), JR.call(JR.call(this, :jm_getValidTime, []), :jm_toString, [])])
+        JR.call(l_values, :jm_put, [DownloadItemData.jstatic_RETRIES(), JR.call(this, :jm_getRetries, [])])
+        l_calendar = J.Calendar.jm_getInstance()
+        l_time = JR.new_string(JR.call(JR.call(l_calendar, :jm_getTimeInMillis, []), :jm_toString, []))
+        JR.call(l_values, :jm_put, [JR.get(EntryData.jm_getInstance(), :LASTMODIFIED), l_time])
+        throw({:jreturn, l_values})
+    end)
+  end
 
-getRetries(This) ->
-        get({This, retries}).
+
+  def jm_getId(this) do
+    _ = this
+    JR.get(this, :id)
+  end
+
+
+  def jm_getSystem(this) do
+    _ = this
+    JR.get(this, :system)
+  end
+
+
+  def jm_getPlatform(this) do
+    _ = this
+    JR.get(this, :platform)
+  end
+
+
+  def jm_getSpecialName(this) do
+    _ = this
+    JR.get(this, :specialName)
+  end
+
+
+  def jm_getVersion(this) do
+    _ = this
+    JR.get(this, :version)
+  end
+
+
+  def jm_getChanges(this) do
+    _ = this
+    JR.get(this, :changes)
+  end
+
+
+  def jm_getLicenseFile(this) do
+    _ = this
+    JR.get(this, :licenseFile)
+  end
+
+
+  def jm_getFile(this) do
+    _ = this
+    JR.get(this, :file)
+  end
+
+
+  def jm_getSize(this) do
+    _ = this
+    JR.get(this, :size)
+  end
+
+
+  def jm_getValidTime(this) do
+    _ = this
+    JR.get(this, :validTime)
+  end
+
+
+  def jm_getRetries(this) do
+    _ = this
+    JR.get(this, :retries)
+  end
+end
+
 

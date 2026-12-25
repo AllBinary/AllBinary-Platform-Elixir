@@ -16,6 +16,7 @@
 defmodule GeologicalResource do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -49,10 +50,9 @@ defmodule GeologicalResource do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :initTotal, p_initTotal)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :initTotal, JR.lget(f, :initTotal))
+        JR.put(this, :initTotal, p_initTotal)
         JR.call(this, :jm_init, [])
     end)
   end
@@ -61,8 +61,7 @@ defmodule GeologicalResource do
   def jm_init(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(this, :jm_setTotal, [JR.get(this, :initTotal)])
     end)
   end
@@ -71,14 +70,12 @@ defmodule GeologicalResource do
   def jm_add(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        JR.lset(f, :max, J.Integer.jstatic_MAX_VALUE())
-        if (JR.int32(JR.call(this, :jm_getTotal, []) + JR.lget(f, :value)) > JR.lget(f, :max)) do
-            JR.call(this, :jm_setTotal, [JR.lget(f, :max)])
+      _ = nil
+        l_max = J.Integer.jstatic_MAX_VALUE()
+        if (JR.int32(JR.call(this, :jm_getTotal, []) + p_value) > l_max) do
+            JR.call(this, :jm_setTotal, [l_max])
         else
-            JR.call(this, :jm_setTotal, [JR.int32(JR.call(this, :jm_getTotal, []) + JR.lget(f, :value))])
+            JR.call(this, :jm_setTotal, [JR.int32(JR.call(this, :jm_getTotal, []) + p_value)])
         end
     end)
   end
@@ -87,35 +84,27 @@ defmodule GeologicalResource do
   def jm_remove(this, p_value) when is_integer(p_value) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :value, p_value)
-        if (JR.int32(JR.call(this, :jm_getTotal, []) - JR.lget(f, :value)) < 0) do
+      _ = nil
+        if (JR.int32(JR.call(this, :jm_getTotal, []) - p_value) < 0) do
             JR.call(this, :jm_setTotal, [0])
         else
-            JR.call(this, :jm_setTotal, [JR.int32(JR.call(this, :jm_getTotal, []) - JR.lget(f, :value))])
+            JR.call(this, :jm_setTotal, [JR.int32(JR.call(this, :jm_getTotal, []) - p_value)])
         end
     end)
   end
 
 
   def jm_getTotal(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :total)})
-    end)
+    _ = this
+    JR.get(this, :total)
   end
 
 
   def jm_setTotal(this, p_total) when is_integer(p_total) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :total, p_total)
-        JR.put(this, :total, JR.lget(f, :total))
+      _ = nil
+        JR.put(this, :total, p_total)
     end)
   end
 end

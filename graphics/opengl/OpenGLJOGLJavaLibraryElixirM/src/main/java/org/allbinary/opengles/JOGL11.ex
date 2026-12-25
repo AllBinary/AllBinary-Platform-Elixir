@@ -1,187 +1,573 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.opengles
-% import com.jogamp.opengl.GL
-% import com.jogamp.opengl.GL2
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.opengles
 
--module('JOGL11').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements GL11
+#JOGLEToKhronosGL11
+defmodule JOGL11 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JOGL10', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JOGL10
+  def jinterfaces(), do: [GL11]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, gl11}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Gl) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Gl),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :gl11, nil)
+    nil
+  end
 
-'$init'(This, Gl) ->
-        '$init'(This, Gl, Gl).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-new(Gl, Gl2) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Gl, Gl2),
-    This.
 
-'$init'(This, Gl, Gl2) ->
-        'JOGL10':'$init'(This, Gl, Gl2),
-        init_fields(This),
-        put({This, gl11}, (get({This, '$class'})):getJOGLGL(This)).
+  def jnew(p_gl) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gl)
+    this
+  end
 
-glBindBuffer(This, Target, Buffer) when is_integer(Target), is_integer(Buffer) ->
-        (get({get({This, gl11}), '$class'})):glBindBuffer(get({This, gl11}), Target, Buffer).
+  def jinit(this, p_gl) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JOGL11.jinit(this, p_gl, p_gl)
+    end)
+  end
 
-glBufferData(This, Target, Size, Data, Usage) when is_integer(Target), is_integer(Size), is_integer(Usage) ->
-        (get({get({This, gl11}), '$class'})):glBufferData(get({This, gl11}), Target, Size, Data, Usage).
 
-glBufferSubData(This, Target, Offset, Size, Data) when is_integer(Target), is_integer(Offset), is_integer(Size) ->
-        (get({get({This, gl11}), '$class'})):glBufferSubData(get({This, gl11}), Target, Offset, Size, Data).
+  def jnew(p_gl, p_gl2) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_gl, p_gl2)
+    this
+  end
 
-glClipPlanef(This, Plane, Equation, Offset) when is_integer(Plane), (is_tuple(Equation) orelse Equation =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glClipPlanef(get({This, gl11}), Plane, Equation, Offset).
+  def jinit(this, p_gl, p_gl2) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JOGL10.jinit(this, p_gl, p_gl2)
+        JOGL11.jinitfields(this)
+        JR.rput(this, :gl11, JR.implicit(this, __MODULE__, :jm_getJOGLGL, []))
+    end)
+  end
 
-glClipPlanef(This, Plane, Equation) when is_integer(Plane) ->
-        (get({get({This, gl11}), '$class'})):glClipPlanef(get({This, gl11}), Plane, Equation).
 
-glColor4ub(This, Red, Green, Blue, Alpha) when is_integer(Red), is_integer(Green), is_integer(Blue), is_integer(Alpha) ->
-        (get({get({This, gl11}), '$class'})):glColor4ub(get({This, gl11}), Red, Green, Blue, Alpha).
+  def jm_glBindBuffer(this, p_target, p_buffer) when is_integer(p_target) and is_integer(p_buffer) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glBindBuffer, [p_target, p_buffer])
+    end)
+  end
 
-glColorPointer(This, Size, Type, Stride, Offset) when is_integer(Size), is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glColorPointer(get({This, gl11}), Size, Type, Stride, Offset).
+  def jm_glBindBuffer(this, a1, a2), do: JR.scall(JOGL10, :jm_glBindBuffer, [this, a1, a2])
 
-glDeleteBuffers(This, N, Buffers, Offset) when is_integer(N), (is_tuple(Buffers) orelse Buffers =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glDeleteBuffers(get({This, gl11}), N, Buffers, Offset).
 
-glDeleteBuffers(This, N, Buffers) when is_integer(N) ->
-        (get({get({This, gl11}), '$class'})):glDeleteBuffers(get({This, gl11}), N, Buffers).
+  def jm_glBufferData(this, p_target, p_size, p_data, p_usage) when is_integer(p_target) and is_integer(p_size) and is_integer(p_usage) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glBufferData, [p_target, p_size, p_data, p_usage])
+    end)
+  end
 
-glDrawElements(This, Mode, Count, Type, Offset) when is_integer(Mode), is_integer(Count), is_integer(Type), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glDrawElements(get({This, gl11}), Mode, Count, Type, Offset).
+  def jm_glBufferData(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glBufferData, [this, a1, a2, a3, a4])
 
-glGenBuffers(This, N, Buffers, Offset) when is_integer(N), (is_tuple(Buffers) orelse Buffers =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGenBuffers(get({This, gl11}), N, Buffers, Offset).
 
-glGenBuffers(This, N, Buffers) when is_integer(N) ->
-        (get({get({This, gl11}), '$class'})):glGenBuffers(get({This, gl11}), N, Buffers).
+  def jm_glBufferSubData(this, p_target, p_offset, p_size, p_data) when is_integer(p_target) and is_integer(p_offset) and is_integer(p_size) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glBufferSubData, [p_target, p_offset, p_size, p_data])
+    end)
+  end
 
-glGetBufferParameteriv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetBufferParameteriv(get({This, gl11}), Target, Pname, Params, Offset).
+  def jm_glBufferSubData(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glBufferSubData, [this, a1, a2, a3, a4])
 
-glGetBufferParameteriv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetBufferParameteriv(get({This, gl11}), Target, Pname, Params).
 
-glGetClipPlanef(This, Pname, Eqn, Offset) when is_integer(Pname), (is_tuple(Eqn) orelse Eqn =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetClipPlanef(get({This, gl11}), Pname, Eqn, Offset).
+  def jm_glClipPlanef(this, p_plane, p_equation, p_offset) when is_integer(p_plane) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glClipPlanef, [p_plane, p_equation, p_offset])
+    end)
+  end
 
-glGetClipPlanef(This, Pname, Eqn) when is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetClipPlanef(get({This, gl11}), Pname, Eqn).
+  def jm_glClipPlanef(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glClipPlanef, [this, a1, a2, a3])
 
-glGetFloatv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetFloatv(get({This, gl11}), Pname, Params, Offset).
 
-glGetFloatv(This, Pname, Params) when is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetFloatv(get({This, gl11}), Pname, Params).
+  def jm_glClipPlanef(this, p_plane, p_equation) when is_integer(p_plane) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glClipPlanef, [p_plane, p_equation])
+    end)
+  end
 
-glGetLightfv(This, Light, Pname, Params, Offset) when is_integer(Light), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetLightfv(get({This, gl11}), Light, Pname, Params, Offset).
+  def jm_glClipPlanef(this, a1, a2), do: JR.scall(JOGL10, :jm_glClipPlanef, [this, a1, a2])
 
-glGetLightfv(This, Light, Pname, Params) when is_integer(Light), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetLightfv(get({This, gl11}), Light, Pname, Params).
 
-glGetMaterialfv(This, Face, Pname, Params, Offset) when is_integer(Face), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetMaterialfv(get({This, gl11}), Face, Pname, Params, Offset).
+  def jm_glColor4ub(this, p_red, p_green, p_blue, p_alpha) when is_integer(p_red) and is_integer(p_green) and is_integer(p_blue) and is_integer(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glColor4ub, [p_red, p_green, p_blue, p_alpha])
+    end)
+  end
 
-glGetMaterialfv(This, Face, Pname, Params) when is_integer(Face), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetMaterialfv(get({This, gl11}), Face, Pname, Params).
+  def jm_glColor4ub(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glColor4ub, [this, a1, a2, a3, a4])
 
-glGetTexEnviv(This, Env, Pname, Params, Offset) when is_integer(Env), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetTexEnviv(get({This, gl11}), Env, Pname, Params, Offset).
 
-glGetTexEnviv(This, Env, Pname, Params) when is_integer(Env), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetTexEnviv(get({This, gl11}), Env, Pname, Params).
+  def jm_glColorPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glColorPointer, [p_size, p_type, p_stride, p_offset])
+    end)
+  end
 
-glGetTexParameterfv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetTexParameterfv(get({This, gl11}), Target, Pname, Params, Offset).
+  def jm_glColorPointer(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glColorPointer, [this, a1, a2, a3, a4])
 
-glGetTexParameterfv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetTexParameterfv(get({This, gl11}), Target, Pname, Params).
 
-glGetTexParameteriv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glGetTexParameteriv(get({This, gl11}), Target, Pname, Params, Offset).
+  def jm_glDeleteBuffers(this, p_n, p_buffers, p_offset) when is_integer(p_n) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glDeleteBuffers, [p_n, p_buffers, p_offset])
+    end)
+  end
 
-glGetTexParameteriv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glGetTexParameteriv(get({This, gl11}), Target, Pname, Params).
+  def jm_glDeleteBuffers(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glDeleteBuffers, [this, a1, a2, a3])
 
-glIsBuffer(This, Buffer) when is_integer(Buffer) ->
-        (get({get({This, gl11}), '$class'})):glIsBuffer(get({This, gl11}), Buffer).
 
-glIsEnabled(This, Cap) when is_integer(Cap) ->
-        (get({get({This, gl11}), '$class'})):glIsEnabled(get({This, gl11}), Cap).
+  def jm_glDeleteBuffers(this, p_n, p_buffers) when is_integer(p_n) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glDeleteBuffers, [p_n, p_buffers])
+    end)
+  end
 
-glIsTexture(This, Texture) when is_integer(Texture) ->
-        (get({get({This, gl11}), '$class'})):glIsTexture(get({This, gl11}), Texture).
+  def jm_glDeleteBuffers(this, a1, a2), do: JR.scall(JOGL10, :jm_glDeleteBuffers, [this, a1, a2])
 
-glNormalPointer(This, Type, Stride, Offset) when is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glNormalPointer(get({This, gl11}), Type, Stride, Offset).
 
-glPointParameterf(This, Pname, Param) when is_integer(Pname), is_number(Param) ->
-        (get({get({This, gl11}), '$class'})):glPointParameterf(get({This, gl11}), Pname, Param).
+  def jm_glDrawElements(this, p_mode, p_count, p_type, p_offset) when is_integer(p_mode) and is_integer(p_count) and is_integer(p_type) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glDrawElements, [p_mode, p_count, p_type, p_offset])
+    end)
+  end
 
-glPointParameterfv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glPointParameterfv(get({This, gl11}), Pname, Params, Offset).
+  def jm_glDrawElements(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glDrawElements, [this, a1, a2, a3, a4])
 
-glPointParameterfv(This, Pname, Params) when is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glPointParameterfv(get({This, gl11}), Pname, Params).
 
-glTexCoordPointer(This, Size, Type, Stride, Offset) when is_integer(Size), is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glTexCoordPointer(get({This, gl11}), Size, Type, Stride, Offset).
+  def jm_glGenBuffers(this, p_n, p_buffers, p_offset) when is_integer(p_n) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGenBuffers, [p_n, p_buffers, p_offset])
+    end)
+  end
 
-glTexEnvi(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_integer(Param) ->
-        (get({get({This, gl11}), '$class'})):glTexEnvi(get({This, gl11}), Target, Pname, Param).
+  def jm_glGenBuffers(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGenBuffers, [this, a1, a2, a3])
 
-glTexEnviv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glTexEnviv(get({This, gl11}), Target, Pname, Params, Offset).
 
-glTexEnviv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glTexEnviv(get({This, gl11}), Target, Pname, Params).
+  def jm_glGenBuffers(this, p_n, p_buffers) when is_integer(p_n) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGenBuffers, [p_n, p_buffers])
+    end)
+  end
 
-glTexParameterfv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glTexParameterfv(get({This, gl11}), Target, Pname, Params, Offset).
+  def jm_glGenBuffers(this, a1, a2), do: JR.scall(JOGL10, :jm_glGenBuffers, [this, a1, a2])
 
-glTexParameterfv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glTexParameterfv(get({This, gl11}), Target, Pname, Params).
 
-glTexParameteri(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_integer(Param) ->
-        (get({get({This, gl11}), '$class'})):glTexParameteri(get({This, gl11}), Target, Pname, Param).
+  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetBufferParameteriv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
 
-glTexParameteriv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glTexParameteriv(get({This, gl11}), Target, Pname, Params, Offset).
+  def jm_glGetBufferParameteriv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glGetBufferParameteriv, [this, a1, a2, a3, a4])
 
-glTexParameteriv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-        (get({get({This, gl11}), '$class'})):glTexParameteriv(get({This, gl11}), Target, Pname, Params).
 
-glTexParameterxv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glTexParameteriv(get({This, gl11}), Target, Pname, Params, Offset).
+  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetBufferParameteriv, [p_target, p_pname, p_params])
+    end)
+  end
 
-glVertexPointer(This, Size, Type, Stride, Offset) when is_integer(Size), is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-        (get({get({This, gl11}), '$class'})):glVertexPointer(get({This, gl11}), Size, Type, Stride, Offset).
+  def jm_glGetBufferParameteriv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetBufferParameteriv, [this, a1, a2, a3])
+
+
+  def jm_glGetClipPlanef(this, p_pname, p_eqn, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetClipPlanef, [p_pname, p_eqn, p_offset])
+    end)
+  end
+
+  def jm_glGetClipPlanef(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetClipPlanef, [this, a1, a2, a3])
+
+
+  def jm_glGetClipPlanef(this, p_pname, p_eqn) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetClipPlanef, [p_pname, p_eqn])
+    end)
+  end
+
+  def jm_glGetClipPlanef(this, a1, a2), do: JR.scall(JOGL10, :jm_glGetClipPlanef, [this, a1, a2])
+
+
+  def jm_glGetFloatv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetFloatv, [p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glGetFloatv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetFloatv, [this, a1, a2, a3])
+
+
+  def jm_glGetFloatv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetFloatv, [p_pname, p_params])
+    end)
+  end
+
+  def jm_glGetFloatv(this, a1, a2), do: JR.scall(JOGL10, :jm_glGetFloatv, [this, a1, a2])
+
+
+  def jm_glGetLightfv(this, p_light, p_pname, p_params, p_offset) when is_integer(p_light) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetLightfv, [p_light, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glGetLightfv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glGetLightfv, [this, a1, a2, a3, a4])
+
+
+  def jm_glGetLightfv(this, p_light, p_pname, p_params) when is_integer(p_light) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetLightfv, [p_light, p_pname, p_params])
+    end)
+  end
+
+  def jm_glGetLightfv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetLightfv, [this, a1, a2, a3])
+
+
+  def jm_glGetMaterialfv(this, p_face, p_pname, p_params, p_offset) when is_integer(p_face) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetMaterialfv, [p_face, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glGetMaterialfv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glGetMaterialfv, [this, a1, a2, a3, a4])
+
+
+  def jm_glGetMaterialfv(this, p_face, p_pname, p_params) when is_integer(p_face) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetMaterialfv, [p_face, p_pname, p_params])
+    end)
+  end
+
+  def jm_glGetMaterialfv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetMaterialfv, [this, a1, a2, a3])
+
+
+  def jm_glGetTexEnviv(this, p_env, p_pname, p_params, p_offset) when is_integer(p_env) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetTexEnviv, [p_env, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glGetTexEnviv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glGetTexEnviv, [this, a1, a2, a3, a4])
+
+
+  def jm_glGetTexEnviv(this, p_env, p_pname, p_params) when is_integer(p_env) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetTexEnviv, [p_env, p_pname, p_params])
+    end)
+  end
+
+  def jm_glGetTexEnviv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetTexEnviv, [this, a1, a2, a3])
+
+
+  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetTexParameterfv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glGetTexParameterfv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glGetTexParameterfv, [this, a1, a2, a3, a4])
+
+
+  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetTexParameterfv, [p_target, p_pname, p_params])
+    end)
+  end
+
+  def jm_glGetTexParameterfv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetTexParameterfv, [this, a1, a2, a3])
+
+
+  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetTexParameteriv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glGetTexParameteriv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glGetTexParameteriv, [this, a1, a2, a3, a4])
+
+
+  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glGetTexParameteriv, [p_target, p_pname, p_params])
+    end)
+  end
+
+  def jm_glGetTexParameteriv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glGetTexParameteriv, [this, a1, a2, a3])
+
+
+  def jm_glIsBuffer(this, p_buffer) when is_integer(p_buffer) do
+    _ = this
+    JR.call(JR.get(this, :gl11), :jm_glIsBuffer, [p_buffer])
+  end
+
+  def jm_glIsBuffer(this, a1), do: JR.scall(JOGL10, :jm_glIsBuffer, [this, a1])
+
+
+  def jm_glIsEnabled(this, p_cap) when is_integer(p_cap) do
+    _ = this
+    JR.call(JR.get(this, :gl11), :jm_glIsEnabled, [p_cap])
+  end
+
+  def jm_glIsEnabled(this, a1), do: JR.scall(JOGL10, :jm_glIsEnabled, [this, a1])
+
+
+  def jm_glIsTexture(this, p_texture) when is_integer(p_texture) do
+    _ = this
+    JR.call(JR.get(this, :gl11), :jm_glIsTexture, [p_texture])
+  end
+
+  def jm_glIsTexture(this, a1), do: JR.scall(JOGL10, :jm_glIsTexture, [this, a1])
+
+
+  def jm_glNormalPointer(this, p_type, p_stride, p_offset) when is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glNormalPointer, [p_type, p_stride, p_offset])
+    end)
+  end
+
+  def jm_glNormalPointer(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glNormalPointer, [this, a1, a2, a3])
+
+
+  def jm_glPointParameterf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glPointParameterf, [p_pname, p_param])
+    end)
+  end
+
+  def jm_glPointParameterf(this, a1, a2), do: JR.scall(JOGL10, :jm_glPointParameterf, [this, a1, a2])
+
+
+  def jm_glPointParameterfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glPointParameterfv, [p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glPointParameterfv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glPointParameterfv, [this, a1, a2, a3])
+
+
+  def jm_glPointParameterfv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glPointParameterfv, [p_pname, p_params])
+    end)
+  end
+
+  def jm_glPointParameterfv(this, a1, a2), do: JR.scall(JOGL10, :jm_glPointParameterfv, [this, a1, a2])
+
+
+  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexCoordPointer, [p_size, p_type, p_stride, p_offset])
+    end)
+  end
+
+  def jm_glTexCoordPointer(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glTexCoordPointer, [this, a1, a2, a3, a4])
+
+
+  def jm_glTexEnvi(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexEnvi, [p_target, p_pname, p_param])
+    end)
+  end
+
+  def jm_glTexEnvi(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glTexEnvi, [this, a1, a2, a3])
+
+
+  def jm_glTexEnviv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexEnviv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glTexEnviv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glTexEnviv, [this, a1, a2, a3, a4])
+
+
+  def jm_glTexEnviv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexEnviv, [p_target, p_pname, p_params])
+    end)
+  end
+
+  def jm_glTexEnviv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glTexEnviv, [this, a1, a2, a3])
+
+
+  def jm_glTexParameterfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexParameterfv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glTexParameterfv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glTexParameterfv, [this, a1, a2, a3, a4])
+
+
+  def jm_glTexParameterfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexParameterfv, [p_target, p_pname, p_params])
+    end)
+  end
+
+  def jm_glTexParameterfv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glTexParameterfv, [this, a1, a2, a3])
+
+
+  def jm_glTexParameteri(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexParameteri, [p_target, p_pname, p_param])
+    end)
+  end
+
+  def jm_glTexParameteri(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glTexParameteri, [this, a1, a2, a3])
+
+
+  def jm_glTexParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexParameteriv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glTexParameteriv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glTexParameteriv, [this, a1, a2, a3, a4])
+
+
+  def jm_glTexParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexParameteriv, [p_target, p_pname, p_params])
+    end)
+  end
+
+  def jm_glTexParameteriv(this, a1, a2, a3), do: JR.scall(JOGL10, :jm_glTexParameteriv, [this, a1, a2, a3])
+
+
+  def jm_glTexParameterxv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glTexParameteriv, [p_target, p_pname, p_params, p_offset])
+    end)
+  end
+
+  def jm_glTexParameterxv(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glTexParameterxv, [this, a1, a2, a3, a4])
+
+
+  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :gl11), :jm_glVertexPointer, [p_size, p_type, p_stride, p_offset])
+    end)
+  end
+
+  def jm_glVertexPointer(this, a1, a2, a3, a4), do: JR.scall(JOGL10, :jm_glVertexPointer, [this, a1, a2, a3, a4])
+end
+
 

@@ -16,6 +16,7 @@
 defmodule ScrollOverAllowOutsideAtEndAI do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BasicAI
   def jstatic_method?(_, _), do: false
 
@@ -63,16 +64,16 @@ defmodule ScrollOverAllowOutsideAtEndAI do
         l_height = JR.call(l_ownerLayerInterface, :jm_getHeight, [])
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         if (l_x > JR.call(l_displayInfo, :jm_getLastWidth, [])) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [-l_width, l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.int32(-l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
         if (l_y > JR.call(l_displayInfo, :jm_getLastHeight, [])) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, -l_height, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.int32(-l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (l_x < -l_width) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.add(JR.call(l_displayInfo, :jm_getLastWidth, []), l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+        if (l_x < JR.int32(-l_width)) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [JR.int32(JR.call(l_displayInfo, :jm_getLastWidth, []) + l_width), l_y, JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
-        if (l_y < -l_height) do
-            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.add(JR.call(l_displayInfo, :jm_getLastHeight, []), l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
+        if (l_y < JR.int32(-l_height)) do
+            JR.call(l_ownerLayerInterface, :jm_setPosition, [l_x, JR.int32(JR.call(l_displayInfo, :jm_getLastHeight, []) + l_height), JR.call(l_ownerLayerInterface, :jm_getZP, [])])
         end
     end)
   end

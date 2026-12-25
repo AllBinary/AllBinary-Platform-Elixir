@@ -1,116 +1,183 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import java.lang.reflect.Method
-% import javax.servlet.jsp.JspTagException
-% import admin.taghelpers.StaticPagesHelperFactory
-% import admin.taghelpers.StaticPagesRequestHelperFactory
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchData
-% import org.allbinary.logic.system.security.licensing.LicensingException
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('StaticPagesTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule StaticPagesTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TableTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, xslFile}, undefined),
-    ok.
+  def jparam_type(:jm_setXsl), do: String
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :xslFile, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'TableTag':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'StaticPagesHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'StaticPagesRequestHelperFactory':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-setXsl(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        put({This, xslFile}, Value).
 
-% throws LicensingException
-generateStaticPages(This) ->
-        try
-            AnyType = (fun(Target_N66126) -> (get({Target_N66126, '$class'})):getInstance(Target_N66126, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "generateStaticPages", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-% throws LicensingException
-makePublic(This) ->
-        try
-            AnyType = (fun(Target_N66779) -> (get({Target_N66779, '$class'})):getInstance(Target_N66779, (get({This, '$class'})):getPropertiesHashMap(This), get({This, pageContext})) end)('StaticPagesRequestHelperFactory':new()),
-            HelperClass = get({AnyType, '$class'}),
-            Method = (get({HelperClass, '$class'})):getMethod(HelperClass, "makePublic", undefined),
-            Result = (get({Method, '$class'})):invoke(Method, AnyType, undefined),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            erlang:error(E)
-        end.
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TableTag.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setTagHelperFactory, [StaticPagesHelperFactory.jnew()])
+        JR.call(this, :jm_setTagRequestHelperFactory, [StaticPagesRequestHelperFactory.jnew()])
+    end)
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case (get({This, '$class'})):isEnabled(This) of
-                true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                    true ->
-                    case ((fun(Target_N67470) -> (get({Target_N67470, '$class'})):compareTo(Target_N67470, get({'SearchData', 'GENERATESTATICPAGES'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                        true ->
-                        (fun(Target_N67862) -> (get({Target_N67862, '$class'})):put(Target_N67862, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'}), get({This, xslFile})) end)((get({This, '$class'})):getPropertiesHashMap(This)),
-                        put({local, output}, (get({This, '$class'})):generateStaticPages(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                            true ->
-                            (fun(Target_N68139) -> (get({Target_N68139, '$class'})):print(Target_N68139, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                            false -> ok
-                        end;
-                        false ->
-                        case ((fun(Target_N67520) -> (get({Target_N67520, '$class'})):compareTo(Target_N67520, get({'SearchData', 'MAKEPUBLIC'})) end)((get({This, '$class'})):getCommand(This)) =:= 0) of
-                        true ->
-                        put({local, output}, (get({This, '$class'})):makePublic(This)),
-                        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'JSPTAGEXTRAOUTPUT'})) of
-                            true ->
-                            (fun(Target_N67809) -> (get({Target_N67809, '$class'})):print(Target_N67809, get({local, output})) end)((get({get({This, pageContext}), '$class'})):getOut(get({This, pageContext})));
-                            false -> ok
-                        end;
-                        false ->
-                        throw({'$return', 'TableTag':doStartTag(This)})
-                    end
-                    end;
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            get({'StaticPagesTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagLicensingRedirect(get({This, pageContext}), E),
-            get({'StaticPagesTag', 'SKIP_BODY'})
+
+  def jm_setXsl(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :xslFile, p_value)
+    end)
+  end
+
+  def jm_setXsl(this, a1), do: JR.scall(TableTag, :jm_setXsl, [this, a1])
+
+
+  def jm_generateStaticPages(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(StaticPagesRequestHelperFactory.jnew(), :jm_getInstance, [JR.call(this, :jm_getPropertiesHashMap, []), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["generateStaticPages", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to generate staticpages table"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "generateStaticPages()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+
+
+  def jm_makePublic(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_anyType = JR.call(StaticPagesRequestHelperFactory.jnew(), :jm_getInstance, [JR.call(this, :jm_getPropertiesHashMap, []), JR.get(this, :pageContext)])
+            l_helperClass = JR.class_name(l_anyType)
+            l_method = JR.call(l_helperClass, :jm_getMethod, ["makePublic", nil])
+            l_result = JR.call(l_method, :jm_invoke, [l_anyType, nil])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to makePublic"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "makePublic()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(this, :jm_isEnabled, []) do
+                if (JR.call(this, :jm_getCommand, []) != nil) do
+                    if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [SearchData.jstatic_GENERATESTATICPAGES()]) == 0) do
+                        JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_put, [JR.get(TransformInfoData.jm_getInstance(), :TEMPLATEFILENAME), JR.get(this, :xslFile)])
+                        JR.lset(f, :output, JR.call(this, :jm_generateStaticPages, []))
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.lget(f, :output)])
+                        end
+                    else
+                        if (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [SearchData.jstatic_MAKEPUBLIC()]) == 0) do
+                        JR.lset(f, :output, JR.call(this, :jm_makePublic, []))
+                        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :JSPTAGEXTRAOUTPUT)]) do
+                            JR.call(JR.call(JR.get(this, :pageContext), :jm_getOut, []), :jm_print, [JR.lget(f, :output)])
+                        end
+                    else
+                        throw({:jreturn, JR.scall(TableTag, :jm_doStartTag, [this])})
+                    end
+                    end
+                end
+            end
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "LicensingException", LicensingException) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagLicensingRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

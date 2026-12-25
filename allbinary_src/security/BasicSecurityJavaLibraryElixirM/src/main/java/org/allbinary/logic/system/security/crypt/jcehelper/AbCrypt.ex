@@ -16,6 +16,7 @@
 defmodule AbCrypt do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [CryptInterface]
   def jstatic_method?(_, _), do: false
@@ -36,8 +37,8 @@ defmodule AbCrypt do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :tsUtil, TsUtil.jm_getInstance())
-        JR.put(this, :secretComposite, BaseSecretComposite.jstatic_NULL_SECRET_COMPOSITE())
+        JR.rput(this, :tsUtil, TsUtil.jm_getInstance())
+        JR.rput(this, :secretComposite, BaseSecretComposite.jstatic_NULL_SECRET_COMPOSITE())
         
     nil
   end
@@ -55,7 +56,7 @@ defmodule AbCrypt do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :algorithm, p_algorithm)
+        JR.rput(this, :algorithm, p_algorithm)
     end)
   end
 
@@ -70,20 +71,30 @@ defmodule AbCrypt do
             try do
                 Security.jm_addProvider(BouncyCastleProvider.jnew())
             catch
-                {:jexception, jexception} ->
-                    JR.lset(f, :e, jexception)
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
                 PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e))
+                        true -> throw({:jexception, jexception})
+                    end
             end
             l_key = JR.call(JR.get(this, :tsUtil), :jm_getByteArray, [p_keyAsString])
             l_keySpec = JR.call(KeySpecFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :algorithm), l_key])
             l_keyFactory = SecretKeyFactory.jm_getInstance(JR.get(this, :algorithm))
             l_secretKey = JR.call(l_keyFactory, :jm_generateSecret, [l_keySpec])
             l_cipher = Cipher.jm_getInstance(JR.get(this, :algorithm))
-            JR.put(this, :secretComposite, SecretComposite.jnew(l_secretKey, l_cipher, l_key))
+            JR.rput(this, :secretComposite, SecretComposite.jnew(l_secretKey, l_cipher, l_key))
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE("init Failed", this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -97,10 +108,15 @@ defmodule AbCrypt do
         try do
             throw({:jreturn, JR.call(JR.get(this, :secretComposite), :jm_encrypt, [p_array])})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE("Encrypt Failed", this, "encrypt", JR.lget(f, :e))
             throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -114,10 +130,15 @@ defmodule AbCrypt do
         try do
             throw({:jreturn, JR.call(JR.get(this, :secretComposite), :jm_decrypt, [p_array])})
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             PreLogUtil.jm_putOE("decrypt Failed", this, "decrypt", JR.lget(f, :e))
             throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_BYTE_ARRAY)})
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end

@@ -16,6 +16,7 @@
 defmodule BasicPersitance do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -41,13 +42,13 @@ defmodule BasicPersitance do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
-        JR.put(this, :persistanceStrings, PersistanceStrings.jm_getInstance())
-        JR.put(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :persistanceStrings, PersistanceStrings.jm_getInstance())
+        JR.rput(this, :platformRecordIdUtil, PlatformRecordIdUtil.jm_getInstance())
         
-        JR.put(this, :valueList, BasicArrayListD.jnew())
-        JR.put(this, :idList, BasicArrayListD.jnew())
+        JR.rput(this, :valueList, BasicArrayListD.jnew())
+        JR.rput(this, :idList, BasicArrayListD.jnew())
     nil
   end
 
@@ -64,7 +65,7 @@ defmodule BasicPersitance do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :recordId, p_recordId)
+        JR.rput(this, :recordId, p_recordId)
     end)
   end
 
@@ -83,14 +84,14 @@ defmodule BasicPersitance do
       _ = this
       _ = nil
         l_size = JR.call(JR.get(this, :idList), :jm_size, [])
-        (jloop_n66474 = fn jloop_n66474, l_index ->
+        (jloop_n69600 = fn jloop_n69600, l_index ->
           if (l_index < l_size) do
             l_integer = JR.aget(JR.get(JR.get(this, :idList), :objectArray), l_index)
             JR.call(this, :jm_delete, [p_abeClientInformation, JR.call(l_integer, :jm_intValue, [])])
-            jloop_n66474.(jloop_n66474, JR.int32(l_index + 1))
+            jloop_n69600.(jloop_n69600, JR.int32(l_index + 1))
           end
         end
-        jloop_n66474.(jloop_n66474, 0))
+        jloop_n69600.(jloop_n69600, 0))
         JR.call(this, :jm_clear, [])
     end)
   end
@@ -107,9 +108,14 @@ defmodule BasicPersitance do
             JR.lset(f, :recordStore, RecordStore.jm_openRecordStore(JR.call(this, :jm_getRecordId, [p_abeClientInformation]), true))
             JR.call(JR.lget(f, :recordStore), :jm_deleteRecord, [p_deleteId])
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
         after
             if (JR.lget(f, :recordStore) != nil) do
                 PreLogUtil.jm_put(JR.get(JR.get(this, :persistanceStrings), :CLOSING_RECORDSTORE), this, JR.get(JR.get(this, :commonStrings), :delete))

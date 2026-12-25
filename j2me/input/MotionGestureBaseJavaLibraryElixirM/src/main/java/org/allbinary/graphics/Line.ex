@@ -16,6 +16,7 @@
 defmodule Line do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -57,8 +58,8 @@ defmodule Line do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :p1, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
-        JR.put(this, :p2, JR.get(this, :p1))
+        JR.rput(this, :p1, JR.get(PointFactory.jm_getInstance(), :ZERO_ZERO))
+        JR.rput(this, :p2, JR.get(this, :p1))
         JR.call(this, :jm_setP1, [p_p1])
         JR.call(this, :jm_setP2, [p_p2])
     end)
@@ -67,7 +68,7 @@ defmodule Line do
 
   def jm_getGradient(this) do
     _ = this
-    (JR.call(this, :jm_getDeltaY, []) / JR.call(this, :jm_getDeltaX, []))
+    JR.fdiv(JR.call(this, :jm_getDeltaY, []), JR.call(this, :jm_getDeltaX, []))
   end
 
 
@@ -75,8 +76,8 @@ defmodule Line do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :deltaX, ((JR.call(JR.call(this, :jm_getP1, []), :jm_getX, []) * 1.0) - JR.call(JR.call(this, :jm_getP2, []), :jm_getX, [])))
-        JR.put(this, :deltaY, ((JR.call(JR.call(this, :jm_getP1, []), :jm_getY, []) * 1.0) - JR.call(JR.call(this, :jm_getP2, []), :jm_getY, [])))
+        JR.put(this, :deltaX, ((JR.call(JR.call(this, :jm_getP1, []), :jm_getX, []) * 1.0) - (JR.call(JR.call(this, :jm_getP2, []), :jm_getX, []) * 1.0)))
+        JR.put(this, :deltaY, ((JR.call(JR.call(this, :jm_getP1, []), :jm_getY, []) * 1.0) - (JR.call(JR.call(this, :jm_getP2, []), :jm_getY, []) * 1.0)))
     end)
   end
 
@@ -109,7 +110,7 @@ defmodule Line do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :p1, p_p1)
+        JR.rput(this, :p1, p_p1)
         __MODULE__.jm_update(this)
     end)
   end
@@ -119,7 +120,7 @@ defmodule Line do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :p2, p_p2)
+        JR.rput(this, :p2, p_p2)
         __MODULE__.jm_update(this)
     end)
   end

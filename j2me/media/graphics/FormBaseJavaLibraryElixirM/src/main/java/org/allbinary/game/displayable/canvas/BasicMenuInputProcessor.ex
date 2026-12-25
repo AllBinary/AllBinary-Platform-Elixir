@@ -16,6 +16,7 @@
 defmodule BasicMenuInputProcessor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: PlayerGameInput
   def jinterfaces(), do: [BaseMotionGestureEventListener]
   def jstatic_method?(_, _), do: false
@@ -37,8 +38,8 @@ defmodule BasicMenuInputProcessor do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :motionGestureEventList, BasicArrayListD.jnew())
-        JR.put(this, :canvas, NullCanvas.jstatic_NULL_CANVAS())
+        JR.rput(this, :motionGestureEventList, BasicArrayListD.jnew())
+        JR.rput(this, :canvas, NullCanvas.jstatic_NULL_CANVAS())
     nil
   end
 
@@ -55,7 +56,7 @@ defmodule BasicMenuInputProcessor do
       _ = f
         PlayerGameInput.jinit(this, p_gameKeyEventList, BasicArrayListD.jnew(), p_playerInputId)
         BasicMenuInputProcessor.jinitfields(this)
-        JR.put(this, :canvas, p_gameCanvas)
+        JR.rput(this, :canvas, p_gameCanvas)
     end)
   end
 
@@ -82,7 +83,7 @@ defmodule BasicMenuInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :canvas, p_canvas)
+        JR.rput(this, :canvas, p_canvas)
     end)
   end
 

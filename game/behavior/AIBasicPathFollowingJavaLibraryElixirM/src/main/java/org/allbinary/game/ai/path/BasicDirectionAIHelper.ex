@@ -1,114 +1,148 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.game.ai.path
-% import javax.microedition.lcdui.Canvas
-% import org.allbinary.direction.Direction
-% import org.allbinary.direction.DirectionFactory
-% import org.allbinary.math.AngleIncrementInfo
-% import org.allbinary.math.AngleInfo
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.game.ai.path
 
--module('BasicDirectionAIHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule BasicDirectionAIHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, name}, undefined),
-    put({This, angleInfo}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getAIKeyPressed), do: J.Integer
+  def jparam_type(:jm_getAIKeyPressedFromDirection), do: Direction
+  def jparam_type(_), do: nil
 
 
-new(Name, AngleInfo) when (is_list(Name) orelse Name =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Name, AngleInfo),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :name, nil)
+    JR.put(this, :angleInfo, nil)
+    nil
+  end
 
-'$init'(This, Name, AngleInfo) when (is_list(Name) orelse Name =:= undefined) ->
-    init_fields(This),
-        put({This, name}, Name),
-        put({This, angleInfo}, AngleInfo).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-turnAI(This, Frame) when is_integer(Frame) ->
-        put({local, keyDirection}, (-1)),
-        DirectionAngle = (fun(Target_N65960) -> (get({Target_N65960, '$class'})):getFrameAngle(Target_N65960, Frame) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo}))),
-        Angle = (get({get({This, angleInfo}), '$class'})):getAngle(get({This, angleInfo})),
-        Degrees = erlang:abs((DirectionAngle - Angle)),
-        case (Degrees < 180) of
-            true ->
-            case (Angle > DirectionAngle) of
-                true ->
-                put({local, keyDirection}, get({'Canvas', 'LEFT'}));
-                false ->
-                case (Angle < DirectionAngle) of
-                true ->
-                put({local, keyDirection}, get({'Canvas', 'RIGHT'}));
-                false -> ok
+
+  def jnew(p_name, p_angleInfo) when (is_binary(p_name) or is_nil(p_name)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_name, p_angleInfo)
+    this
+  end
+
+  def jinit(this, p_name, p_angleInfo) when (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :angleInfo, p_angleInfo)
+    end)
+  end
+
+
+  def jm_turnAI(this, p_frame) when is_integer(p_frame) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :keyDirection, -1)
+        l_directionAngle = JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getFrameAngle, [p_frame])
+        l_angle = JR.call(JR.get(this, :angleInfo), :jm_getAngle, [])
+        l_degrees = JR.jabs(JR.int32(l_directionAngle - JR.int32(l_angle)))
+        if (l_degrees < 180) do
+            if (JR.int32(l_angle) > l_directionAngle) do
+                JR.lset(f, :keyDirection, MidpCanvas.jstatic_LEFT())
+            else
+                if (JR.int32(l_angle) < l_directionAngle) do
+                JR.lset(f, :keyDirection, MidpCanvas.jstatic_RIGHT())
             end
-            end;
-            false ->
-            case (Angle > DirectionAngle) of
-                true ->
-                put({local, keyDirection}, get({'Canvas', 'RIGHT'}));
-                false ->
-                case (Angle < DirectionAngle) of
-                true ->
-                put({local, keyDirection}, get({'Canvas', 'LEFT'}));
-                false -> ok
+            end
+        else
+            if (JR.int32(l_angle) > l_directionAngle) do
+                JR.lset(f, :keyDirection, MidpCanvas.jstatic_RIGHT())
+            else
+                if (JR.int32(l_angle) < l_directionAngle) do
+                JR.lset(f, :keyDirection, MidpCanvas.jstatic_LEFT())
             end
             end
-        end,
-        get({local, keyDirection}).
-
-getAIKeyPressed(This, Frame) ->
-        try
-        Angle = trunc((fun(Target_N66507) -> (get({Target_N66507, '$class'})):getFrameAngle(Target_N66507, (get({Frame, '$class'})):intValue(Frame)) end)((get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})))),
-        case ((get({get({This, angleInfo}), '$class'})):getAngle(get({This, angleInfo})) =/= Angle) of
-            true ->
-            throw({'$return', (get({This, '$class'})):turnAI(This, (get({Frame, '$class'})):intValue(Frame))});
-            false ->
-            throw({'$return', get({'Canvas', 'UP'})})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        throw({:jreturn, JR.lget(f, :keyDirection)})
+    end)
+  end
 
-getAIKeyPressedFromDirection(This, GeographicMapDirectionData) ->
-        put({local, keyDirection}, (-1)),
-        AngleIncrementInfo = (get({get({This, angleInfo}), '$class'})):getAngleIncrementInfo(get({This, angleInfo})),
-        DirectionFactory = 'DirectionFactory':getInstance(),
-        case (GeographicMapDirectionData =:= get({DirectionFactory, 'DOWN'})) of
-            true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'DOWN_FRAME'})));
-            false ->
-            case (GeographicMapDirectionData =:= get({DirectionFactory, 'UP'})) of
-            true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'UP_FRAME'})));
-            false ->
-            case (GeographicMapDirectionData =:= get({DirectionFactory, 'LEFT'})) of
-            true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'LEFT_FRAME'})));
-            false ->
-            case (GeographicMapDirectionData =:= get({DirectionFactory, 'RIGHT'})) of
-            true ->
-            put({local, keyDirection}, (get({This, '$class'})):getAIKeyPressed(This, get({AngleIncrementInfo, 'RIGHT_FRAME'})));
-            false -> ok
+
+  def jm_getAIKeyPressed(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_angle = JR.int16(JR.call(JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, []), :jm_getFrameAngle, [JR.call(p_frame, :jm_intValue, [])]))
+        if (JR.call(JR.get(this, :angleInfo), :jm_getAngle, []) != l_angle) do
+            throw({:jreturn, __MODULE__.jm_turnAI(this, JR.call(p_frame, :jm_intValue, []))})
+        else
+            throw({:jreturn, MidpCanvas.jstatic_UP()})
+        end
+    end)
+  end
+
+
+  def jm_getAIKeyPressedFromDirection(this, p_geographicMapDirectionData) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :keyDirection, -1)
+        l_angleIncrementInfo = JR.call(JR.get(this, :angleInfo), :jm_getAngleIncrementInfo, [])
+        l_directionFactory = DirectionFactory.jm_getInstance()
+        if (p_geographicMapDirectionData == JR.get(l_directionFactory, :DOWN)) do
+            JR.lset(f, :keyDirection, __MODULE__.jm_getAIKeyPressed(this, JR.get(l_angleIncrementInfo, :DOWN_FRAME)))
+        else
+            if (p_geographicMapDirectionData == JR.get(l_directionFactory, :UP)) do
+            JR.lset(f, :keyDirection, __MODULE__.jm_getAIKeyPressed(this, JR.get(l_angleIncrementInfo, :UP_FRAME)))
+        else
+            if (p_geographicMapDirectionData == JR.get(l_directionFactory, :LEFT)) do
+            JR.lset(f, :keyDirection, __MODULE__.jm_getAIKeyPressed(this, JR.get(l_angleIncrementInfo, :LEFT_FRAME)))
+        else
+            if (p_geographicMapDirectionData == JR.get(l_directionFactory, :RIGHT)) do
+            JR.lset(f, :keyDirection, __MODULE__.jm_getAIKeyPressed(this, JR.get(l_angleIncrementInfo, :RIGHT_FRAME)))
         end
         end
         end
-        end,
-        get({local, keyDirection}).
+        end
+        throw({:jreturn, JR.lget(f, :keyDirection)})
+    end)
+  end
 
-getAngleInfoP(This) ->
-        get({This, angleInfo}).
 
-getName(This) ->
-        get({This, name}).
+  def jm_getAngleInfoP(this) do
+    _ = this
+    JR.get(this, :angleInfo)
+  end
+
+
+  def jm_getName(this) do
+    _ = this
+    JR.get(this, :name)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule ConstantVelocityNotifyViewChangeMovement do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Movement
   def jstatic_method?(_, _), do: false
 
@@ -37,7 +38,7 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
     _ = this
         
         
-        JR.put(this, :axisMathVectorUtil, AxisMathVectorUtil.jm_getInstance())
+        JR.rput(this, :axisMathVectorUtil, AxisMathVectorUtil.jm_getInstance())
     nil
   end
 
@@ -54,8 +55,8 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
       _ = f
       Movement.jinit(this)
       jinitfields(this)
-        JR.put(this, :speedBasicDecimal, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
-        JR.put(this, :basicVelocityProperties, BasicVelocityProperties.jnew())
+        JR.rput(this, :speedBasicDecimal, BasicDecimal.jstatic_ZERO_BIGDECIMAL())
+        JR.rput(this, :basicVelocityProperties, BasicVelocityProperties.jnew())
     end)
   end
 
@@ -64,7 +65,7 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :speedBasicDecimal, p_speedBasicDecimal)
+        JR.rput(this, :speedBasicDecimal, p_speedBasicDecimal)
         l_angleFactory = AngleFactory.jm_getInstance()
         JR.call(JR.get(this, :basicVelocityProperties), :jm_setVelocityWithBigDecimal, [p_speedBasicDecimal, JR.call(l_angleFactory, :jm_getAt, [p_angle]), JR.call(l_angleFactory, :jm_getAt, [p_otherAngle])])
     end)
@@ -78,9 +79,9 @@ defmodule ConstantVelocityNotifyViewChangeMovement do
       _ = this
       _ = nil
         l_scaleFactorValue = JR.call(JR.get(this, :speedBasicDecimal), :jm_getScaledFactorValue, [])
-        l_xVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_radius, p_angle]), l_scaleFactorValue)))
-        l_yVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_radius, p_angle]), l_scaleFactorValue)))
-        l_zVector = JR.int32((JR.divide(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_radius, p_otherAngle]), l_scaleFactorValue)))
+        l_xVector = JR.int32((JR.ldiv(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateX, [p_radius, p_angle]), l_scaleFactorValue)))
+        l_yVector = JR.int32((JR.ldiv(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateY, [p_radius, p_angle]), l_scaleFactorValue)))
+        l_zVector = JR.int32((JR.ldiv(JR.call(JR.get(this, :axisMathVectorUtil), :jm_calculateZ, [p_radius, p_otherAngle]), l_scaleFactorValue)))
         JR.call(p_layer, :jm_moveDXYZ, [l_xVector, l_yVector, l_zVector])
     end)
   end

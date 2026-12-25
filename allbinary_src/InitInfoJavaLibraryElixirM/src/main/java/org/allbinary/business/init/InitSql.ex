@@ -1,336 +1,484 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.init
-% import java.sql.Connection
-% import java.sql.DriverManager
-% import java.sql.ResultSet
-% import java.sql.ResultSetMetaData
-% import java.sql.SQLException
-% import java.sql.Statement
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.init.db.DatabaseConnectionInfoInterface
-% import org.allbinary.business.init.db.DbConnectionInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypeFactory
-% import org.allbinary.logic.communication.log.config.type.LogConfigTypes
-% import org.allbinary.logic.communication.sql.SqlStrings
-% import org.allbinary.logic.communication.sql.SqlTypeStrings
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.string.StringValidationUtil
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.init
 
--module('InitSql').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InitSql do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, stringUtil}, 'StringUtil':getInstance()),
-    put({This, commonSeps}, 'CommonSeps':getInstance()),
-    put({This, sqlTypeStrings}, 'SqlTypeStrings':getInstance()),
-    put({This, sqlStrings}, 'SqlStrings':getInstance()),
-    put({This, stdUtil}, 'StdUtil':getInstance()),
-    put({This, 'INSERT'}, "insert"),
-    put({This, 'UPDATE'}, "update"),
-    put({This, databaseConnectionInfoInterface}, undefined),
-    put({This, userid}, undefined),
-    put({This, password}, undefined),
-    put({This, tableName}, undefined),
-    put({This, conn}, undefined),
-    put({This, useridAndPassword}, false),
-    put({This, 'SUCCESS_SQL_STATEMENT'}, "Success\nSQL Statement: "),
-    put({This, 'FAILED_SQL_STATEMENT'}, "Failed\nSQL Statement: "),
-    put({This, 'INIT_SQL'}, "InitSql"),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, 'EQUAL_QUOTE'}, "=\""),
-    put({This, 'METHOD_GET_ROW'}, "getRow()"),
-    put({This, 'METHOD_UPDATE_WHERE'}, "updateWhere()"),
-    put({This, 'ROW_VALUE_LABEL'}, "Row Value: "),
-    put({This, 'NO_RESULTS_IN_RESULT_SET'}, "No Results in ResultSet"),
-    put({This, 'INSERT_END'}, "')"),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setTable), do: String
+  def jparam_type(:jm_setDatabaseConnectionInfoInterface), do: DbConnectionInfo
+  def jparam_type(:jm_createTable), do: String
+  def jparam_type(:jm_getRow), do: J.HashMap
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(:jm_getValue), do: String
+  def jparam_type(:jm_executeSQLStatement), do: String
+  def jparam_type(_), do: nil
 
 
-new(DatabaseConnectionInfoInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DatabaseConnectionInfoInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :stringUtil, nil)
+    JR.put(this, :commonSeps, nil)
+    JR.put(this, :sqlTypeStrings, nil)
+    JR.put(this, :sqlStrings, nil)
+    JR.put(this, :stdUtil, nil)
+    JR.put(this, :INSERT, nil)
+    JR.put(this, :UPDATE, nil)
+    JR.put(this, :databaseConnectionInfoInterface, nil)
+    JR.put(this, :userid, nil)
+    JR.put(this, :password, nil)
+    JR.put(this, :tableName, nil)
+    JR.put(this, :conn, nil)
+    JR.put(this, :useridAndPassword, false)
+    JR.put(this, :SUCCESS_SQL_STATEMENT, nil)
+    JR.put(this, :FAILED_SQL_STATEMENT, nil)
+    JR.put(this, :INIT_SQL, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :EQUAL_QUOTE, nil)
+    JR.put(this, :METHOD_GET_ROW, nil)
+    JR.put(this, :METHOD_UPDATE_WHERE, nil)
+    JR.put(this, :ROW_VALUE_LABEL, nil)
+    JR.put(this, :NO_RESULTS_IN_RESULT_SET, nil)
+    JR.put(this, :INSERT_END, nil)
+    nil
+  end
 
-'$init'(This, DatabaseConnectionInfoInterface) ->
-    init_fields(This),
-        (get({This, '$class'})):setDatabaseConnectionInfoInterface(This, DatabaseConnectionInfoInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :stringUtil, StringUtil.jm_getInstance())
+        JR.rput(this, :commonSeps, CommonSeps.jm_getInstance())
+        JR.rput(this, :sqlTypeStrings, SqlTypeStrings.jm_getInstance())
+        JR.rput(this, :sqlStrings, SqlStrings.jm_getInstance())
+        JR.rput(this, :stdUtil, StdUtil.jm_getInstance())
+        JR.rput(this, :INSERT, "insert")
+        JR.rput(this, :UPDATE, "update")
+        
+        
+        
+        
+        
+        
+        JR.rput(this, :SUCCESS_SQL_STATEMENT, "Success\nSQL Statement: ")
+        JR.rput(this, :FAILED_SQL_STATEMENT, "Failed\nSQL Statement: ")
+        JR.rput(this, :INIT_SQL, "InitSql")
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :EQUAL_QUOTE, "=\"")
+        JR.rput(this, :METHOD_GET_ROW, "getRow()")
+        JR.rput(this, :METHOD_UPDATE_WHERE, "updateWhere()")
+        JR.rput(this, :ROW_VALUE_LABEL, "Row Value: ")
+        JR.rput(this, :NO_RESULTS_IN_RESULT_SET, "No Results in ResultSet")
+        JR.rput(this, :INSERT_END, "')")
+    nil
+  end
 
-setTable(This, TableName) when (is_list(TableName) orelse TableName =:= undefined) ->
-        put({This, tableName}, TableName).
 
-setDatabaseConnectionInfoInterface(This, DatabaseConnectionInfoInterface) ->
-        put({This, databaseConnectionInfoInterface}, DatabaseConnectionInfoInterface).
+  def jnew(p_databaseConnectionInfoInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_databaseConnectionInfoInterface)
+    this
+  end
 
-createTable(This, TableData) when (is_list(TableData) orelse TableData =:= undefined) ->
-        try
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Creating Table: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, TableData),
-            'PreLogUtil':put((get({StringBuffer, '$class'})):toString(StringBuffer), get({This, 'INIT_SQL'}), "createTable()"),
-            (get({This, '$class'})):executeSQLStatement(This, TableData),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "createTable()", E);
-                false -> ok
-            end,
-            false
-        end.
+  def jinit(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setDatabaseConnectionInfoInterface, [p_databaseConnectionInfoInterface])
+    end)
+  end
 
-dropTable(This) ->
-        SqlStatement = lists:concat([get({get({This, sqlStrings}), 'DROP_TABLE'}), get({This, tableName})]),
-        try
-            (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "dropTables()", E);
-                false -> ok
-            end,
-            false
-        end.
 
-getRow(This, KeysAndValues) ->
-        try
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SELECT_ALL_FROM'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
-        try
-            put({local, result}, undefined),
-            Set = (get({KeysAndValues, '$class'})):keySet(KeysAndValues),
-            KeyArray = (get({Set, '$class'})):toArray(Set),
-            Size = array:size(KeyArray),
-            lists:foreach(fun(I) ->
-                Key = array:get(I, KeyArray),
-                Value = allbinary_java:to_string((get({KeysAndValues, '$class'})):get(KeysAndValues, Key)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getValue(This, Value)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-                case (I < (Size - 1)) of
-                    true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'AND'}));
-                    false -> ok
+  def jm_setTable(this, p_tableName) when (is_binary(p_tableName) or is_nil(p_tableName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :tableName, p_tableName)
+    end)
+  end
+
+
+  def jm_setDatabaseConnectionInfoInterface(this, p_databaseConnectionInfoInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :databaseConnectionInfoInterface, p_databaseConnectionInfoInterface)
+    end)
+  end
+
+
+  def jm_createTable(this, p_tableData) when (is_binary(p_tableData) or is_nil(p_tableData)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Creating Table: "])
+            JR.call(l_stringBuffer, :jm_append, [p_tableData])
+            PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), JR.get(this, :INIT_SQL), "createTable()")
+            JR.call(this, :jm_executeSQLStatement, [p_tableData])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.get(this, :INIT_SQL), "createTable()", JR.lget(f, :e))
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, Size - 1)),
-            SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                'PreLogUtil':put(lists:concat([get({get({This, sqlStrings}), 'SQL_STATEMENT_LABEL'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
-                false -> ok
-            end,
-            Rset = (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            ResultSetMetaData = (get({Rset, '$class'})):getMetaData(Rset),
-            (fun Loop() -> case (get({Rset, '$class'})):next(Rset) of true ->
-                put({local, result}, (get({get({This, stdUtil}), '$class'})):createHashMap(get({This, stdUtil}))),
-                ColumnCount = (get({ResultSetMetaData, '$class'})):getColumnCount(ResultSetMetaData),
-                lists:foreach(fun(Index) ->
-                    ColumnName = (get({ResultSetMetaData, '$class'})):getColumnName(ResultSetMetaData, Index),
-                    Field = (get({Rset, '$class'})):getString(Rset, ColumnName),
-                    (get({get({local, result}), '$class'})):put(get({local, result}), ColumnName, Field)
-                end, lists:seq(1, ColumnCount)),
-                case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                    true ->
-                    'PreLogUtil':put(lists:concat([get({This, 'ROW_VALUE_LABEL'}), (get({get({local, result}), '$class'})):toString(get({local, result}))]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
-                    false -> ok
-                end,
-                throw({'$return', get({local, result})}),
-                Loop();
-            false -> ok end end)(),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':put(get({This, 'NO_RESULTS_IN_RESULT_SET'}), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}));
-                false -> ok
-            end,
-            undefined
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), StringBuffer]), get({This, 'INIT_SQL'}), get({This, 'METHOD_GET_ROW'}), E);
-                false -> ok
-            end,
-            undefined
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-updateWhere(This, Key, Value, UpdatedKeyValuePairs) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'UPDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SET'})),
-        try
-            ColumnArray = (fun(Target_N70562) -> (get({Target_N70562, '$class'})):toArray(Target_N70562) end)((get({UpdatedKeyValuePairs, '$class'})):keySet(UpdatedKeyValuePairs)),
-            Size = array:size(ColumnArray),
-            lists:foreach(fun(I) ->
-                ColumnName = (fun(Target_N70665) -> (get({Target_N70665, '$class'})):toString(Target_N70665) end)(array:get(I, ColumnArray)),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'SPACE'})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, ColumnName),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'EQUAL_QUOTE'})),
-                put({local, columnValue}, (get({UpdatedKeyValuePairs, '$class'})):get(UpdatedKeyValuePairs, ColumnName)),
-                case (get({local, columnValue}) =:= undefined) of
-                    true ->
-                    put({local, columnValue}, get({get({This, stringUtil}), 'EMPTY_STRING'}));
-                    false ->
-                    ok
-                end,
-                (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getValue(This, get({local, columnValue}))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-                case (I < (Size - 1)) of
-                    true ->
-                    (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, commonSeps}), 'COMMA'}));
-                    false -> ok
+
+  def jm_dropTable(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_sqlStatement = JR.str(JR.get(JR.get(this, :sqlStrings), :DROP_TABLE)) <> JR.str(JR.get(this, :tableName))
+        try do
+            JR.call(this, :jm_executeSQLStatement, [l_sqlStatement])
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.get(this, :INIT_SQL), "dropTables()", JR.lget(f, :e))
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, Size - 1)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'WHERE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, Key),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'EQUAL_QUOTE'})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getValue(This, Value)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'CLOSE_QUOTE'})),
-            SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                'PreLogUtil':put(lists:concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'METHOD_UPDATE_WHERE'}));
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), StringBuffer]), get({This, 'INIT_SQL'}), get({This, 'METHOD_UPDATE_WHERE'}), E);
-                false -> ok
-            end
-        end.
-
-insert(This, Values) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'INSERT_INTO'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'VALUES'})),
-        try
-            Size = (get({Values, '$class'})):size(Values),
-            lists:foreach(fun(I) ->
-                put({local, value}, (get({This, '$class'})):getValue(This, (get({Values, '$class'})):get(Values, I))),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({local, value})),
-                (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlStrings}), 'SINGLE_QUOTE_COMMA_SEP'}))
-            end, lists:seq(0, (Size - 1) - 1)),
-            put({local, value}, (get({This, '$class'})):getValue(This, (get({Values, '$class'})):get(Values, ((get({Values, '$class'})):size(Values) - 1)))),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({local, value})),
-            (get({StringBuffer, '$class'})):append(StringBuffer, get({This, 'INSERT_END'})),
-            SqlStatement = (get({StringBuffer, '$class'})):toString(StringBuffer),
-            (get({This, '$class'})):executeSQLStatement(This, SqlStatement),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                'PreLogUtil':put(lists:concat([get({This, 'SUCCESS_SQL_STATEMENT'}), SqlStatement]), get({This, 'INIT_SQL'}), get({This, 'INSERT'}));
-                false -> ok
-            end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(lists:concat([get({This, 'FAILED_SQL_STATEMENT'}), (get({StringBuffer, '$class'})):toString(StringBuffer)]), get({This, 'INIT_SQL'}), get({This, 'INSERT'}), E);
-                false -> ok
-            end
-        end.
-
-getValue(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-        try
-        case (fun(Target_N73345) -> (get({Target_N73345, '$class'})):isEmpty(Target_N73345, Value) end)('StringValidationUtil':getInstance()) of
-            true ->
-            throw({'$return', get({get({This, stringUtil}), 'EMPTY_STRING'})});
-            false ->
-            throw({'$return', Value})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception, SQLException
-executeSQLStatement(This, Statement) when (is_list(Statement) orelse Statement =:= undefined) ->
-        try
-            case (get({This, conn}) =:= undefined) of
-                true ->
-                (get({This, '$class'})):initialize(This);
-                false -> ok
-            end,
-            Stmt = (get({get({This, conn}), '$class'})):createStatement(get({This, conn})),
-            (get({Stmt, '$class'})):execute(Stmt, Statement),
-            Rset = (get({Stmt, '$class'})):getResultSet(Stmt),
-            (get({Stmt, '$class'})):close(Stmt),
-            Rset
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "executeSQLStatement()", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
 
-% throws SQLException
-createConnection(This) ->
-        try
-            case (get({This, useridAndPassword}) =:= true) of
-                true ->
-                put({This, conn}, 'DriverManager':getConnection((get({get({This, databaseConnectionInfoInterface}), '$class'})):getUrl(get({This, databaseConnectionInfoInterface})), get({This, userid}), get({This, password})));
-                false ->
-                put({This, conn}, 'DriverManager':getConnection((get({get({This, databaseConnectionInfoInterface}), '$class'})):getUrl(get({This, databaseConnectionInfoInterface}))))
+  def jm_getRow(this, p_keysAndValues) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SELECT_ALL_FROM)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :tableName)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :WHERE)])
+        try do
+            JR.lset(f, :result, nil)
+            l_set = JR.call(p_keysAndValues, :jm_keySet, [])
+            l_keyArray = JR.call(l_set, :jm_toArray, [])
+            l_size = JR.alength(l_keyArray)
+            (jloop_n76682 = fn jloop_n76682, l_i ->
+              if (l_i < l_size) do
+                l_key = JR.aget(l_keyArray, l_i)
+                l_value = JR.new_string(JR.call(p_keysAndValues, :jm_get, [l_key]))
+                JR.call(l_stringBuffer, :jm_append, [l_key])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :EQUAL_QUOTE)])
+                JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getValue(this, l_value)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CLOSE_QUOTE)])
+                if (l_i < JR.int32(l_size - 1)) do
+                    JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :AND)])
+                end
+                jloop_n76682.(jloop_n76682, JR.int32(l_i + 1))
+              end
             end
-        catch _:Se when Se =/= '$break', Se =/= '$continue', (not is_tuple(Se) orelse element(1, Se) =/= '$return') ->
-            'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "createConnection()", Se),
-            erlang:error(Se)
-        end.
+            jloop_n76682.(jloop_n76682, 0))
+            l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                PreLogUtil.jm_put(JR.str(JR.get(JR.get(this, :sqlStrings), :SQL_STATEMENT_LABEL)) <> JR.str(l_sqlStatement), JR.get(this, :INIT_SQL), JR.get(this, :METHOD_GET_ROW))
+            end
+            l_rset = JR.call(this, :jm_executeSQLStatement, [l_sqlStatement])
+            l_resultSetMetaData = JR.call(l_rset, :jm_getMetaData, [])
+            JR.jwhile(fn -> JR.call(l_rset, :jm_next, []) end, fn ->
+                JR.lset(f, :result, JR.call(JR.get(this, :stdUtil), :jm_createHashMap, []))
+                l_columnCount = JR.call(l_resultSetMetaData, :jm_getColumnCount, [])
+                (jloop_n77497 = fn jloop_n77497, l_index ->
+                  if (l_index <= l_columnCount) do
+                    l_columnName = JR.call(l_resultSetMetaData, :jm_getColumnName, [l_index])
+                    l_field = JR.call(l_rset, :jm_getString, [l_columnName])
+                    JR.call(JR.lget(f, :result), :jm_put, [l_columnName, l_field])
+                    jloop_n77497.(jloop_n77497, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n77497.(jloop_n77497, 1))
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                    PreLogUtil.jm_put(JR.str(JR.get(this, :ROW_VALUE_LABEL)) <> JR.str(JR.call(JR.lget(f, :result), :jm_toString, [])), JR.get(this, :INIT_SQL), JR.get(this, :METHOD_GET_ROW))
+                end
+                throw({:jreturn, JR.lget(f, :result)})
+            end)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_put(JR.get(this, :NO_RESULTS_IN_RESULT_SET), JR.get(this, :INIT_SQL), JR.get(this, :METHOD_GET_ROW))
+            end
+            throw({:jreturn, nil})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(l_stringBuffer), JR.get(this, :INIT_SQL), JR.get(this, :METHOD_GET_ROW), JR.lget(f, :e))
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-% throws Exception
-initialize(This) ->
-        try
-            try
-                JdbcDriver = (get({get({This, databaseConnectionInfoInterface}), '$class'})):getJdbcDriver(get({This, databaseConnectionInfoInterface})),
-                'PreLogUtil':put((fun(Target_N74513) -> (get({Target_N74513, '$class'})):toString(Target_N74513) end)((fun(Target_N74520) -> (get({Target_N74520, '$class'})):append(Target_N74520, JdbcDriver) end)((fun(Target_N74527) -> (get({Target_N74527, '$class'})):append(Target_N74527, " Driver: ") end)((fun(Target_N74534) -> (get({Target_N74534, '$class'})):append(Target_N74534, atom_to_list(get({get({This, databaseConnectionInfoInterface}), '$class'}))) end)((fun(Target_N74541) -> (get({Target_N74541, '$class'})):append(Target_N74541, "Loading DbConnnectionInfo: ") end)('StringMaker':new()))))), get({This, 'INIT_SQL'}), "initialize()"),
-                (fun(Target_N74641) -> (get({Target_N74641, '$class'})):newInstance(Target_N74641) end)('Class':forName(JdbcDriver))
-            catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-                case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
-                    true ->
-                    'PreLogUtil':putOE(lists:concat(["LoadDriver Failed: ", (get({get({This, databaseConnectionInfoInterface}), '$class'})):getJdbcDriver(get({This, databaseConnectionInfoInterface}))]), get({This, 'INIT_SQL'}), "initialize()", E);
-                    false -> ok
-                end,
-                erlang:error(E)
-            end,
-            case ((get({This, userid}) =:= undefined) andalso (get({This, password}) =:= undefined)) of
-                true ->
-                put({This, useridAndPassword}, true);
-                false -> ok
-            end,
-            (get({This, '$class'})):createConnection(This)
-        catch _:Se when Se =/= '$break', Se =/= '$continue', (not is_tuple(Se) orelse element(1, Se) =/= '$return') ->
-            case (get({get({'LogConfigTypes', 'LOGGING'}), '$class'})):contains(get({'LogConfigTypes', 'LOGGING'}), get({'LogConfigTypeFactory':getInstance(), 'SQLLOGGINGERROR'})) of
-                true ->
-                'PreLogUtil':putOE(get({get({This, commonStrings}), 'EXCEPTION'}), get({This, 'INIT_SQL'}), "initialize()", Se);
-                false -> ok
-            end,
-            erlang:error(Se)
-        end.
 
-getDatabaseConnectionInfoInterface(This) ->
-        get({This, databaseConnectionInfoInterface}).
+  def jm_updateWhere(this, p_key, p_value, p_updatedKeyValuePairs) when (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :UPDATE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :tableName)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SET)])
+        try do
+            l_columnArray = JR.call(JR.call(p_updatedKeyValuePairs, :jm_keySet, []), :jm_toArray, [])
+            l_size = JR.alength(l_columnArray)
+            (jloop_n78503 = fn jloop_n78503, l_i ->
+              if (l_i < l_size) do
+                l_columnName = JR.call(JR.aget(l_columnArray, l_i), :jm_toString, [])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
+                JR.call(l_stringBuffer, :jm_append, [l_columnName])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :EQUAL_QUOTE)])
+                JR.lset(f, :columnValue, JR.call(p_updatedKeyValuePairs, :jm_get, [l_columnName]))
+                if (JR.lget(f, :columnValue) == nil) do
+                    JR.lset(f, :columnValue, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING))
+                else
+                    nil
+                end
+                JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getValue(this, JR.lget(f, :columnValue))])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CLOSE_QUOTE)])
+                if (l_i < JR.int32(l_size - 1)) do
+                    JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :COMMA)])
+                end
+                jloop_n78503.(jloop_n78503, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n78503.(jloop_n78503, 0))
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :WHERE)])
+            JR.call(l_stringBuffer, :jm_append, [p_key])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :EQUAL_QUOTE)])
+            JR.call(l_stringBuffer, :jm_append, [__MODULE__.jm_getValue(this, p_value)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :CLOSE_QUOTE)])
+            l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+            JR.call(this, :jm_executeSQLStatement, [l_sqlStatement])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                PreLogUtil.jm_put(JR.str(JR.get(this, :SUCCESS_SQL_STATEMENT)) <> JR.str(l_sqlStatement), JR.get(this, :INIT_SQL), JR.get(this, :METHOD_UPDATE_WHERE))
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(l_stringBuffer), JR.get(this, :INIT_SQL), JR.get(this, :METHOD_UPDATE_WHERE), JR.lget(f, :e))
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :INSERT_INTO)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :tableName)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :VALUES)])
+        try do
+            l_size = JR.call(p_values, :jm_size, [])
+            (jloop_n79911 = fn jloop_n79911, l_i ->
+              if (l_i < JR.int32(l_size - 1)) do
+                JR.lset(f, :value, __MODULE__.jm_getValue(this, JR.call(p_values, :jm_get, [l_i])))
+                JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :value)])
+                JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlStrings), :SINGLE_QUOTE_COMMA_SEP)])
+                jloop_n79911.(jloop_n79911, JR.int32(l_i + 1))
+              end
+            end
+            jloop_n79911.(jloop_n79911, 0))
+            JR.lset(f, :value, __MODULE__.jm_getValue(this, JR.call(p_values, :jm_get, [JR.int32(JR.call(p_values, :jm_size, []) - 1)])))
+            JR.call(l_stringBuffer, :jm_append, [JR.lget(f, :value)])
+            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :INSERT_END)])
+            l_sqlStatement = JR.call(l_stringBuffer, :jm_toString, [])
+            JR.call(this, :jm_executeSQLStatement, [l_sqlStatement])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                PreLogUtil.jm_put(JR.str(JR.get(this, :SUCCESS_SQL_STATEMENT)) <> JR.str(l_sqlStatement), JR.get(this, :INIT_SQL), JR.get(this, :INSERT))
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.str(JR.get(this, :FAILED_SQL_STATEMENT)) <> JR.str(JR.call(l_stringBuffer, :jm_toString, [])), JR.get(this, :INIT_SQL), JR.get(this, :INSERT), JR.lget(f, :e))
+            end
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getValue(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        if JR.call(StringValidationUtil.jm_getInstance(), :jm_isEmpty, [p_value]) do
+            throw({:jreturn, JR.get(JR.get(this, :stringUtil), :EMPTY_STRING)})
+        else
+            throw({:jreturn, p_value})
+        end
+    end)
+  end
+
+
+  def jm_executeSQLStatement(this, p_statement) when (is_binary(p_statement) or is_nil(p_statement)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.get(this, :conn) == nil) do
+                __MODULE__.jm_initialize(this)
+            end
+            l_stmt = JR.call(JR.get(this, :conn), :jm_createStatement, [])
+            JR.call(l_stmt, :jm_execute, [p_statement])
+            l_rset = JR.call(l_stmt, :jm_getResultSet, [])
+            JR.call(l_stmt, :jm_close, [])
+            throw({:jreturn, l_rset})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "SQLException", SQLException) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.get(this, :INIT_SQL), "executeSQLStatement()", JR.lget(f, :e))
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.get(this, :INIT_SQL), "executeSQLStatement()", JR.lget(f, :e))
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_createConnection(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if (JR.get(this, :useridAndPassword) == true) do
+                JR.rput(this, :conn, DriverManager.jm_getConnection(JR.call(JR.get(this, :databaseConnectionInfoInterface), :jm_getUrl, []), JR.get(this, :userid), JR.get(this, :password)))
+            else
+                JR.rput(this, :conn, DriverManager.jm_getConnection(JR.call(JR.get(this, :databaseConnectionInfoInterface), :jm_getUrl, [])))
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "SQLException", SQLException) ->
+                        JR.lset(f, :se, jexception)
+            PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.get(this, :INIT_SQL), "createConnection()", JR.lget(f, :se))
+            throw({:jexception, JR.lget(f, :se)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_initialize(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            try do
+                l_jdbcDriver = JR.call(JR.get(this, :databaseConnectionInfoInterface), :jm_getJdbcDriver, [])
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Loading DbConnnectionInfo: "]), :jm_append, [JR.class_name(JR.get(this, :databaseConnectionInfoInterface))]), :jm_append, [" Driver: "]), :jm_append, [l_jdbcDriver]), :jm_toString, []), JR.get(this, :INIT_SQL), "initialize()")
+                JR.call(Class.jm_forName(l_jdbcDriver), :jm_newInstance, [])
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
+                if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                    PreLogUtil.jm_putOE("LoadDriver Failed: " <> JR.str(JR.call(JR.get(this, :databaseConnectionInfoInterface), :jm_getJdbcDriver, [])), JR.get(this, :INIT_SQL), "initialize()", JR.lget(f, :e))
+                end
+                throw({:jexception, JR.lget(f, :e)})
+                        true -> throw({:jexception, jexception})
+                    end
+            end
+            if ((JR.get(this, :userid) == nil) && (JR.get(this, :password) == nil)) do
+                JR.put(this, :useridAndPassword, true)
+            end
+            __MODULE__.jm_createConnection(this)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :se, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGINGERROR)]) do
+                PreLogUtil.jm_putOE(JR.get(JR.get(this, :commonStrings), :EXCEPTION), JR.get(this, :INIT_SQL), "initialize()", JR.lget(f, :se))
+            end
+            throw({:jexception, JR.lget(f, :se)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_getDatabaseConnectionInfoInterface(this) do
+    _ = this
+    JR.get(this, :databaseConnectionInfoInterface)
+  end
+end
+
 

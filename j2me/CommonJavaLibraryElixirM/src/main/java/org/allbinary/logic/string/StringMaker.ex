@@ -4,6 +4,7 @@
 defmodule StringMaker do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -40,7 +41,7 @@ defmodule StringMaker do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :charArray, JR.anew(20, 0, "C"))
+        JR.rput(this, :charArray, JR.anew(20, 0, "C"))
     end)
   end
 
@@ -63,7 +64,7 @@ defmodule StringMaker do
       _ = this
       _ = nil
         JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentLength) + 1)])
-        JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), p_c)
+        JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), p_c)
         throw({:jreturn, this})
     end)
   end
@@ -74,13 +75,13 @@ defmodule StringMaker do
       _ = this
       _ = nil
         JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentLength) + (JR.int32(p_end - p_start)))])
-        (jloop_n66248 = fn jloop_n66248, l_index ->
+        (jloop_n67321 = fn jloop_n67321, l_index ->
           if (l_index < p_end) do
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), JR.aget(p_charArray, l_index))
-            jloop_n66248.(jloop_n66248, JR.int32(l_index + 1))
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), JR.aget(p_charArray, l_index))
+            jloop_n67321.(jloop_n67321, JR.int32(l_index + 1))
           end
         end
-        jloop_n66248.(jloop_n66248, p_start))
+        jloop_n67321.(jloop_n67321, p_start))
         throw({:jreturn, this})
     end)
   end
@@ -127,10 +128,11 @@ defmodule StringMaker do
 
 
   def jm_appendfloat(this, p_f) when is_number(p_f) do
+    p_f = JR.f32(p_f)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_append, [JR.str(p_f)])
+        JR.call(this, :jm_append, [JR.fstr(p_f)])
         throw({:jreturn, this})
     end)
   end
@@ -142,17 +144,17 @@ defmodule StringMaker do
       _ = nil
         if p_bool do
             JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentLength) + 4)])
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?t)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?r)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?u)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?e)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?t)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?r)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?u)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?e)
         else
             JR.call(this, :jm_ensureCapacity, [JR.int32(JR.get(this, :currentLength) + 5)])
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?f)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?a)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?l)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?s)
-            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1), ?e)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?f)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?a)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?l)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?s)
+            JR.aset(JR.get(this, :charArray), JR.postinc(this, :currentLength, 1, :int32), ?e)
         end
         throw({:jreturn, this})
     end)
@@ -173,7 +175,7 @@ defmodule StringMaker do
             l_copy = JR.anew(JR.lget(f, :newCapacity), 0, "C")
             l_min = JR.call(this, :jm_min, [JR.alength(JR.get(this, :charArray)), JR.lget(f, :newCapacity)])
             JR.arraycopy(JR.get(this, :charArray), 0, l_copy, 0, l_min)
-            JR.put(this, :charArray, l_copy)
+            JR.rput(this, :charArray, l_copy)
         end
     end)
   end

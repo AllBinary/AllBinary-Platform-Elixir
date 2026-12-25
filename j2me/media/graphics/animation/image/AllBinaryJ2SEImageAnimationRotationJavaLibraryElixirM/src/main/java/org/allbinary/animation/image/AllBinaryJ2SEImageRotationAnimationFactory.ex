@@ -1,91 +1,120 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.animation.image
-% import javax.microedition.lcdui.Image
-% import org.allbinary.animation.Animation
-% import org.allbinary.animation.AnimationBehaviorFactory
-% import org.allbinary.game.configuration.feature.Features
-% import org.allbinary.graphics.opengles.OpenGLFeatureFactory
-% import org.allbinary.graphics.opengles.OpenGLUtil
-% import org.allbinary.logic.math.PrimitiveIntUtil
-% import org.allbinary.math.AngleFactory
-% import org.allbinary.math.AngleInfo
-% import org.allbinary.media.image.ImageCopyUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.animation.image
 
--module('AllBinaryJ2SEImageRotationAnimationFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AllBinaryJ2SEImageRotationAnimationFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseImageAnimationFactory', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BaseImageAnimationFactory
+  def jstatic_method?(:jm_createDXY, 8), do: true
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, angleIncrementP}, 0),
-    put({This, resizeCanvasForRotation}, false),
-    ok.
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-createDXY(Image, Width, Height, Dx, Dy, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(Dx), is_integer(Dy), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-        ImageRotationAnimationFactory = 'AllBinaryJ2SEImageRotationAnimationFactory':new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
-        put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), dx}, Dx),
-        put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), dy}, Dy),
-        put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), originalDx}, Dx),
-        put({get({ImageRotationAnimationFactory, animationFactoryInitializationVisitor}), originalDy}, Dy),
-        ImageRotationAnimationFactory.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :angleIncrementP, 0)
+    JR.put(this, :resizeCanvasForRotation, false)
+    nil
+  end
 
-new(Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation),
-    This.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-'$init'(This, Image, Width, Height, AngleIncrement, AnimationBehaviorFactory, ResizeCanvasForRotation) when is_integer(Width), is_integer(Height), is_integer(AngleIncrement), is_boolean(ResizeCanvasForRotation) ->
-        'BaseImageAnimationFactory':'$init'(This, Image, 'PrimitiveIntUtil':getArrayInstance(), Width, Height, 0, 0, AnimationBehaviorFactory),
-        init_fields(This),
-        put({This, angleIncrementP}, AngleIncrement),
-        put({This, resizeCanvasForRotation}, ResizeCanvasForRotation).
 
-% throws Exception
-getCanvasImage(This) ->
-        try
-        Features = 'Features':getInstance(),
-        case (get({This, resizeCanvasForRotation}) andalso (not (get({Features, '$class'})):isDefault(Features, get({'OpenGLFeatureFactory':getInstance(), 'OPENGL'})))) of
-            true ->
-            throw({'$return', (fun(Target_N66866) -> (get({Target_N66866, '$class'})):createImageScale(Target_N66866, (get({This, '$class'})):getImage(This), 1.44, false) end)('ImageCopyUtil':getInstance())});
-            false ->
-            throw({'$return', (get({This, '$class'})):getImage(This)})
+  def jm_createDXY(p_image, p_width, p_height, p_dx, p_dy, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation) when is_integer(p_width) and is_integer(p_height) and is_integer(p_dx) and is_integer(p_dy) and is_integer(p_angleIncrement) and is_boolean(p_resizeCanvasForRotation) do
+    JR.method(fn ->
+      _ = nil
+        l_imageRotationAnimationFactory = AllBinaryJ2SEImageRotationAnimationFactory.jnew(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation)
+        JR.put(JR.get(l_imageRotationAnimationFactory, :animationFactoryInitializationVisitor), :dx, p_dx)
+        JR.put(JR.get(l_imageRotationAnimationFactory, :animationFactoryInitializationVisitor), :dy, p_dy)
+        JR.put(JR.get(l_imageRotationAnimationFactory, :animationFactoryInitializationVisitor), :originalDx, p_dx)
+        JR.put(JR.get(l_imageRotationAnimationFactory, :animationFactoryInitializationVisitor), :originalDy, p_dy)
+        throw({:jreturn, l_imageRotationAnimationFactory})
+    end)
+  end
+
+  def jm_createDXY(a1, a2, a3, a4, a5, a6, a7, a8), do: JR.scall(BaseImageAnimationFactory, :jm_createDXY, [a1, a2, a3, a4, a5, a6, a7, a8])
+
+
+  def jnew(p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) and is_boolean(p_resizeCanvasForRotation) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation)
+    this
+  end
+
+  def jinit(this, p_image, p_width, p_height, p_angleIncrement, p_animationBehaviorFactory, p_resizeCanvasForRotation) when is_integer(p_width) and is_integer(p_height) and is_integer(p_angleIncrement) and is_boolean(p_resizeCanvasForRotation) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BaseImageAnimationFactory.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_width, p_height, 0, 0, p_animationBehaviorFactory)
+        AllBinaryJ2SEImageRotationAnimationFactory.jinitfields(this)
+        JR.put(this, :angleIncrementP, p_angleIncrement)
+        JR.put(this, :resizeCanvasForRotation, p_resizeCanvasForRotation)
+    end)
+  end
+
+
+  def jm_getCanvasImage(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_features = Features.jm_getInstance()
+        if (JR.get(this, :resizeCanvasForRotation) && !JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])) do
+            throw({:jreturn, JR.call(ImageCopyUtil.jm_getInstance(), :jm_createImageScale, [JR.call(this, :jm_getImage, []), JR.f32(1.44), false])})
+        else
+            throw({:jreturn, JR.call(this, :jm_getImage, [])})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-% throws Exception
-getInstance(This, InstanceId) when is_integer(InstanceId) ->
-        try
-        ImageCopyUtil = 'ImageCopyUtil':getInstance(),
-        CanvasImage = (get({This, '$class'})):getCanvasImage(This),
-        put({local, scaledImage}, (get({get({This, animationFactoryImageScaleUtil}), '$class'})):createImage(get({This, animationFactoryImageScaleUtil}), CanvasImage, get({get({This, animationFactoryInitializationVisitor}), width}), get({get({This, animationFactoryInitializationVisitor}), height}), get({get({This, scaleProperties}), scaleWidth}), get({get({This, scaleProperties}), scaleHeight}))),
-        OpenGLUtil = 'OpenGLUtil':getInstance(),
-        put({local, scaledImage}, (get({OpenGLUtil, '$class'})):addImage(OpenGLUtil, get({local, scaledImage}))),
-        CopyOfScaledImage = (get({ImageCopyUtil, '$class'})):createImageForRotation(ImageCopyUtil, get({local, scaledImage})),
-        case ((get({get({This, animationFactoryInitializationVisitor}), dx}) =/= 0) orelse (get({get({This, animationFactoryInitializationVisitor}), dy}) =/= 0)) of
-            true ->
-            (get({get({This, animationFactoryImageScaleUtil}), '$class'})):processAdjust(get({This, animationFactoryImageScaleUtil}), This),
-            throw({'$return', 'AllBinaryAdjustedJ2SEImageRotationAnimation':new(get({local, scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrementP})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), get({get({This, animationFactoryInitializationVisitor}), dx}), get({get({This, animationFactoryInitializationVisitor}), dy}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))});
-            false ->
-            throw({'$return', 'AllBinaryJ2SEImageRotationAnimation':new(get({local, scaledImage}), CopyOfScaledImage, 'AngleInfo':getInstance(get({This, angleIncrementP})), get({'AngleFactory':getInstance(), 'TOTAL_ANGLE'}), (get({get({This, animationBehaviorFactory}), '$class'})):getOrCreateInstance(get({This, animationBehaviorFactory})))})
+
+  def jm_getInstance(this, p_instanceId) when is_integer(p_instanceId) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_imageCopyUtil = ImageCopyUtil.jm_getInstance()
+        l_canvasImage = __MODULE__.jm_getCanvasImage(this)
+        JR.lset(f, :scaledImage, JR.call(JR.get(this, :animationFactoryImageScaleUtil), :jm_createImage, [l_canvasImage, JR.get(JR.get(this, :animationFactoryInitializationVisitor), :width), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :height), JR.get(JR.get(this, :scaleProperties), :scaleWidth), JR.get(JR.get(this, :scaleProperties), :scaleHeight)]))
+        l_openGLUtil = OpenGLUtil.jm_getInstance()
+        JR.lset(f, :scaledImage, JR.call(l_openGLUtil, :jm_addImage, [JR.lget(f, :scaledImage)]))
+        l_copyOfScaledImage = JR.call(l_imageCopyUtil, :jm_createImageForRotation, [JR.lget(f, :scaledImage)])
+        if ((JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx) != 0) || (JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy) != 0)) do
+            JR.call(JR.get(this, :animationFactoryImageScaleUtil), :jm_processAdjust, [this])
+            throw({:jreturn, AllBinaryAdjustedJ2SEImageRotationAnimation.jnew(JR.lget(f, :scaledImage), l_copyOfScaledImage, AngleInfo.jm_getInstance(JR.get(this, :angleIncrementP)), JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dx), JR.get(JR.get(this, :animationFactoryInitializationVisitor), :dy), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
+        else
+            throw({:jreturn, AllBinaryJ2SEImageRotationAnimation.jnew(JR.lget(f, :scaledImage), l_copyOfScaledImage, AngleInfo.jm_getInstance(JR.get(this, :angleIncrementP)), JR.get(AngleFactory.jm_getInstance(), :TOTAL_ANGLE), JR.call(JR.get(this, :animationBehaviorFactory), :jm_getOrCreateInstance, []))})
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getAngleIncrement(This) ->
-        get({This, angleIncrementP}).
+  def jm_getInstance(this, a1), do: JR.scall(BaseImageAnimationFactory, :jm_getInstance, [this, a1])
+
+
+  def jm_getAngleIncrement(this) do
+    _ = this
+    JR.get(this, :angleIncrementP)
+  end
+end
+
 

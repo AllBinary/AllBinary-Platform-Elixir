@@ -1,43 +1,62 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package workflows.template.data
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.logic.control.workflow.StoreWorkFlowInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package workflows.template.data
 
--module('BasicStoreWorkFlow').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements StoreWorkFlowInterface
+defmodule BasicStoreWorkFlow do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicWorkFlow', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicWorkFlow
+  def jinterfaces(), do: [StoreWorkFlowInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PropertiesHashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, PropertiesHashMap, PageContext) ->
-        'BasicWorkFlow':'$init'(This, PropertiesHashMap, PageContext).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-getStoreName(This) ->
-        (fun(Target_N65828) -> (get({Target_N65828, '$class'})):get(Target_N65828, get({'StoreFrontData':getInstance(), 'NAME'})) end)((get({This, '$class'})):getPropertiesHashMap(This)).
+
+  def jnew(p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_propertiesHashMap, p_pageContext)
+    this
+  end
+
+  def jinit(this, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicWorkFlow.jinit(this, p_propertiesHashMap, p_pageContext)
+        BasicStoreWorkFlow.jinitfields(this)
+    end)
+  end
+
+
+  def jm_getStoreName(this) do
+    _ = this
+    JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])
+  end
+end
+
 

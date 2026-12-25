@@ -1,69 +1,89 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package admin.tags
-% import javax.servlet.jsp.JspTagException
-% import javax.servlet.jsp.tagext.Tag
-% import admin.taghelpers.DownloadItemsHelperFactory
-% import admin.taghelpers.DownloadItemsRequestHelperFactory
-% import org.allbinary.logic.communication.http.request.AbResponseHandler
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package admin.tags
 
--module('DownloadItemsTag').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule DownloadItemsTag do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TableTag', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TableTag
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'TableTag':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):setTagHelperFactory(This, 'DownloadItemsHelperFactory':new()),
-        (get({This, '$class'})):setTagRequestHelperFactory(This, 'DownloadItemsRequestHelperFactory':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws JspTagException
-doStartTag(This) ->
-        try
-        try
-            case (get({This, '$class'})):isEnabled(This) of
-                true ->
-                case ((get({This, '$class'})):getCommand(This) =/= undefined) of
-                    true ->
-                    case (((((fun(Target_N65882) -> (get({Target_N65882, '$class'})):compareTo(Target_N65882, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'BACKUP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0) andalso ((fun(Target_N65953) -> (get({Target_N65953, '$class'})):compareTo(Target_N65953, get({get({get({get({'org', allbinary}), globals}), 'GLOBALS2'}), 'RESTORE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66025) -> (get({Target_N66025, '$class'})):compareTo(Target_N66025, get({get({This, commonStrings}), 'CREATE'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) andalso ((fun(Target_N66076) -> (get({Target_N66076, '$class'})):compareTo(Target_N66076, get({get({This, commonStrings}), 'DROP'})) end)((get({This, '$class'})):getCommand(This)) =/= 0)) of
-                        true ->
-                        ParentTag = (get({This, '$class'})):getParent(This),
-                        (fun(Target_N66169) -> (get({Target_N66169, '$class'})):isValid(Target_N66169, This, ParentTag) end)('ParentInventoryTagHelper':getInstance()),
-                        (fun(Target_N66211) -> (get({Target_N66211, '$class'})):put(Target_N66211, get({'AbTagData', 'PARENT'}), ParentTag) end)((get({This, '$class'})):getPropertiesHashMap(This));
-                        false -> ok
-                    end,
-                    throw({'$return', 'TableTag':doStartTag(This)});
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            get({'DownloadItemsTag', 'SKIP_BODY'})
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'AbResponseHandler':sendJspTagRedirect(get({This, pageContext}), E),
-            get({'DownloadItemsTag', 'SKIP_BODY'})
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TableTag.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setTagHelperFactory, [DownloadItemsHelperFactory.jnew()])
+        JR.call(this, :jm_setTagRequestHelperFactory, [DownloadItemsRequestHelperFactory.jnew()])
+    end)
+  end
+
+
+  def jm_doStartTag(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            if JR.call(this, :jm_isEnabled, []) do
+                if (JR.call(this, :jm_getCommand, []) != nil) do
+                    if ((((JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_BACKUP()]) != 0) && (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [GLOBALS2.jstatic_RESTORE()]) != 0)) && (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :CREATE)]) != 0)) && (JR.call(JR.call(this, :jm_getCommand, []), :jm_compareTo, [JR.get(JR.get(this, :commonStrings), :DROP)]) != 0)) do
+                        l_parentTag = JR.call(this, :jm_getParent, [])
+                        JR.call(ParentInventoryTagHelper.jm_getInstance(), :jm_isValid, [this, l_parentTag])
+                        JR.call(JR.call(this, :jm_getPropertiesHashMap, []), :jm_put, [AbTagData.jstatic_PARENT(), l_parentTag])
+                    end
+                    throw({:jreturn, JR.scall(TableTag, :jm_doStartTag, [this])})
+                end
+            end
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            AbResponseHandler.jm_sendJspTagRedirect(JR.get(this, :pageContext), JR.lget(f, :e))
+            throw({:jreturn, TableTag.jstatic_SKIP_BODY()})
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
+end
+
 

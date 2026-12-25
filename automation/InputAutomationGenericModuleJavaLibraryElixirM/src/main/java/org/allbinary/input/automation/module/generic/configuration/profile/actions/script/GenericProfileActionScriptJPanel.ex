@@ -1,106 +1,160 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
-% import java.awt.event.MouseEvent
-% import javax.swing
-% import javax.swing.tree.DefaultMutableTreeNode
-% import javax.swing.tree.DefaultTreeModel
-% import javax.swing.tree.TreePath
-% import org.allbinary.input.automation.actions.script.JTreeInterface
-% import org.allbinary.input.automation.actions.script.condition.CustomTreeNodeInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic.configuration.profile.actions.script
 
--module('GenericProfileActionScriptJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements JTreeInterface
+defmodule GenericProfileActionScriptJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jinterfaces(), do: [JTreeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, defaultMutableTreeNode}, 'DefaultMutableTreeNode':new("Root")),
-    put({This, genericProfileActionScript}, undefined),
-    put({This, actionScriptJTree}, undefined),
-    put({This, jScrollPane1}, undefined),
-    ok.
+  def jparam_type(:jm_setGenericProfileActionScript), do: GenericProfileActionScript
+  def jparam_type(:jm_setActionScriptJTree), do: JTree
+  def jparam_type(:jm_actionScriptJTreeMouseReleased), do: J.MouseEvent
+  def jparam_type(:jm_actionScriptJTreeMouseClicked), do: J.MouseEvent
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :defaultMutableTreeNode, nil)
+    JR.put(this, :genericProfileActionScript, nil)
+    JR.put(this, :actionScriptJTree, nil)
+    JR.put(this, :jScrollPane1, nil)
+    nil
+  end
 
-'$init'(This) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):initComponents(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :defaultMutableTreeNode, DefaultMutableTreeNode.jnew("Root"))
+        
+        
+        
+    nil
+  end
 
-updateJTree(This) ->
-        DefaultTreeModel = 'DefaultTreeModel':new((get({This, '$class'})):getGenericProfileActionScript(This)),
-        (fun(Target_N66266) -> (get({Target_N66266, '$class'})):setModel(Target_N66266, DefaultTreeModel) end)((get({This, '$class'})):getActionScriptJTree(This)),
-        (get({This, '$class'})):repaint(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Updated UI", This, "updateJTree").
 
-getGenericProfileActionScript(This) ->
-        get({This, genericProfileActionScript}).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-setGenericProfileActionScript(This, GenericProfileActionScript) ->
-        put({This, genericProfileActionScript}, GenericProfileActionScript).
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        __MODULE__.jm_initComponents(this)
+    end)
+  end
 
-getActionScriptJTree(This) ->
-        get({This, actionScriptJTree}).
 
-setActionScriptJTree(This, ActionScriptJTree) ->
-        put({This, actionScriptJTree}, ActionScriptJTree).
+  def jm_updateJTree(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_defaultTreeModel = DefaultTreeModel.jnew(JR.call(this, :jm_getGenericProfileActionScript, []))
+        JR.call(JR.call(this, :jm_getActionScriptJTree, []), :jm_setModel, [l_defaultTreeModel])
+        JR.call(this, :jm_repaint, [])
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Updated UI", this, "updateJTree"])
+    end)
+  end
 
-initComponents(This) ->
-        put({This, jScrollPane1}, 'JScrollPane':new()),
-        put({This, actionScriptJTree}, 'JTree':new()),
-        (get({This, '$class'})):setLayout(This, 'GridLayout':new(1, 0)),
-        (get({get({This, actionScriptJTree}), '$class'})):setPreferredSize(get({This, actionScriptJTree}), 'Dimension':new(500, 500)),
-        (get({get({This, actionScriptJTree}), '$class'})):addMouseListener(get({This, actionScriptJTree}), 'MouseAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % mouseClicked
-%             ok % mouseReleased
-),
-        (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, actionScriptJTree})),
-        (get({This, '$class'})):add(This, get({This, jScrollPane1})).
 
-actionScriptJTreeMouseReleased(This, Evt) ->
-        Button = (get({Evt, '$class'})):getButton(Evt),
-        case (Button =:= get({'MouseEvent', 'BUTTON3'})) of
-            true ->
-            TreePath = (fun(Target_N67289) -> (get({Target_N67289, '$class'})):getSelectionPath(Target_N67289) end)((get({This, '$class'})):getActionScriptJTree(This)),
-            case (TreePath =/= undefined) of
-                true ->
-                AnyType = (get({TreePath, '$class'})):getLastPathComponent(TreePath),
-                case allbinary_java:instance_of(AnyType, 'CustomTreeNodeInterface') of
-                    true ->
-                    CustomTreeNodeInterface = AnyType,
-                    JPopupMenu = (get({CustomTreeNodeInterface, '$class'})):getJPopupMenu(CustomTreeNodeInterface),
-                    (get({JPopupMenu, '$class'})):show(JPopupMenu, (get({Evt, '$class'})):getSource(Evt), (get({Evt, '$class'})):getX(Evt), (get({Evt, '$class'})):getY(Evt));
-                    false -> ok
-                end;
-                false -> ok
-            end;
-            false -> ok
-        end.
+  def jm_getGenericProfileActionScript(this) do
+    _ = this
+    JR.get(this, :genericProfileActionScript)
+  end
 
-actionScriptJTreeMouseClicked(This, Evt) ->
-        ok.
+
+  def jm_setGenericProfileActionScript(this, p_genericProfileActionScript) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfileActionScript, p_genericProfileActionScript)
+    end)
+  end
+
+
+  def jm_getActionScriptJTree(this) do
+    _ = this
+    JR.get(this, :actionScriptJTree)
+  end
+
+
+  def jm_setActionScriptJTree(this, p_actionScriptJTree) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :actionScriptJTree, p_actionScriptJTree)
+    end)
+  end
+
+
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :jScrollPane1, JScrollPane.jnew())
+        JR.rput(this, :actionScriptJTree, JTree.jnew())
+        JR.implicit(this, __MODULE__, :jm_setLayout, [J.GridLayout.jnew(1, 0)])
+        JR.call(JR.get(this, :actionScriptJTree), :jm_setPreferredSize, [Dimension.jnew(500, 500)])
+        JR.call(JR.get(this, :actionScriptJTree), :jm_addMouseListener, [GenericProfileActionScriptJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :jScrollPane1), :jm_setViewportView, [JR.get(this, :actionScriptJTree)])
+        JR.implicit(this, __MODULE__, :jm_add, [JR.get(this, :jScrollPane1)])
+    end)
+  end
+
+
+  def jm_actionScriptJTreeMouseReleased(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_button = JR.call(p_evt, :jm_getButton, [])
+        if (l_button == J.MouseEvent.jstatic_BUTTON3()) do
+            l_treePath = JR.call(JR.call(this, :jm_getActionScriptJTree, []), :jm_getSelectionPath, [])
+            if (l_treePath != nil) do
+                l_anyType = JR.call(l_treePath, :jm_getLastPathComponent, [])
+                if JR.instance_of(l_anyType, CustomTreeNodeInterface) do
+                    l_customTreeNodeInterface = l_anyType
+                    l_jPopupMenu = JR.call(l_customTreeNodeInterface, :jm_getJPopupMenu, [])
+                    JR.call(l_jPopupMenu, :jm_show, [JR.call(p_evt, :jm_getSource, []), JR.call(p_evt, :jm_getX, []), JR.call(p_evt, :jm_getY, [])])
+                end
+            end
+        end
+    end)
+  end
+
+
+  def jm_actionScriptJTreeMouseClicked(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+end
+
 

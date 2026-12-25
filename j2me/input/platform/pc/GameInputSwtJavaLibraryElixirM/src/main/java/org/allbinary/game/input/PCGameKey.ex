@@ -16,6 +16,7 @@
 defmodule PCGameKey do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JavaInput
   def jstatic_method?(:jm_getString, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -60,7 +61,7 @@ defmodule PCGameKey do
     JR.method(fn ->
       _ = this
       _ = nil
-        throw({:jreturn, "PCGameKey: " <> JR.scall(JavaInput, :jm_toString, [this])})
+        throw({:jreturn, "PCGameKey: " <> JR.str(JR.scall(JavaInput, :jm_toString, [this]))})
     end)
   end
 

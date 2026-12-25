@@ -1,326 +1,401 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2011 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user.commerce.inventory.order
-% import java.util.HashMap
-% import java.util.ListIterator
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.init.db.HistoryDbInitInfo
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.business.user.UserData
-% import org.allbinary.business.user.address.ShippingAddressData
-% import org.allbinary.business.user.commerce.inventory.basket.BasketInterface
-% import org.allbinary.business.user.commerce.inventory.basket.BasketReview
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.business.user.commerce.inventory.item.Item
-% import org.allbinary.business.user.commerce.inventory.item.ItemInterface
-% import org.allbinary.business.user.commerce.inventory.order.OrderData
-% import org.allbinary.business.user.commerce.inventory.order.OrderHistoryData
-% import org.allbinary.business.user.commerce.inventory.order.OrderInterface
-% import org.allbinary.business.user.commerce.shipping.ShippingMethodData
-% import org.allbinary.data.generator.OrderItemIdGenerator
-% import org.allbinary.data.tables.TableDataFactory
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntity
-% import org.allbinary.data.tables.user.commerce.inventory.item.InventoryEntityFactory
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.sql.AbSqlBean
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2011 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user.commerce.inventory.order
 
--module('OrderItemsEntity').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements OrderItemsEntityInterface
+defmodule OrderItemsEntity do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbSqlBean', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbSqlBean
+  def jinterfaces(), do: [OrderItemsEntityInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, tableName}, "orderitems"),
-    ok.
+  def jparam_type(:jm_isEverythingShipped), do: String
+  def jparam_type(:jm_getBasketReview), do: String
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :tableName, nil)
+    nil
+  end
 
-'$init'(This) ->
-        'AbSqlBean':'$init'(This, 'HistoryDbInitInfo':new()),
-        init_fields(This),
-        (get({This, '$class'})):setTableName(This, get({This, tableName})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        JR.rput(this, :tableName, "orderitems")
+    nil
+  end
 
-insert(This, UserName, Order) when (is_list(UserName) orelse UserName =:= undefined) ->
-        put({local, vector}, 'BasicArrayListD':new()),
-        try
-            Basket = (get({Order, '$class'})):getBasket(Order),
-            Items = (get({Basket, '$class'})):getIds(Basket),
-            ZERO_STRING = get({'TableDataFactory':getInstance(), 'ZERO_STRING'}),
-            EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-            InventoryEntity = (fun(Target_N67101) -> (get({Target_N67101, '$class'})):getInventoryEntityInstance(Target_N67101) end)('InventoryEntityFactory':getInstance()),
-            ItemsArray = (get({Items, '$class'})):toArray(Items),
-            ItemsSize = array:size(ItemsArray),
-            lists:foreach(fun(I) ->
-                Item = array:get(I, ItemsArray),
-                ItemInterface = (get({InventoryEntity, '$class'})):getItem(InventoryEntity, Item),
-                put({local, vector}, 'BasicArrayListD':new()),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (fun(Target_N67402) -> (get({Target_N67402, '$class'})):getNext(Target_N67402) end)('OrderItemIdGenerator':new())),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({Order, '$class'})):getId(Order)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), get({'TableDataFactory':getInstance(), 'INTEGER_MAX_VALUE_STRING'})),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), UserName),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({Order, '$class'})):getStoreName(Order)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getId(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (fun(Target_N67644) -> (get({Target_N67644, '$class'})):toString(Target_N67644) end)((get({Basket, '$class'})):getNumberOf(Basket, Item))),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getNewOrUsed(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getSummary(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getDistributor(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getIdUsedByDistributor(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getProducedBy(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getProductionDate(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getStartProductionDate(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getDescription(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getKeywords(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getCategory(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getType(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getSmallImage(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getMediumImage(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getLargeImage(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getWeight(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (fun(Target_N68287) -> (get({Target_N68287, '$class'})):toString(Target_N68287) end)((get({ItemInterface, '$class'})):getPrice(ItemInterface))),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getComment(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getCustoms(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), (get({ItemInterface, '$class'})):getDownloads(ItemInterface)),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), EMPTY_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), ZERO_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), ZERO_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), ZERO_STRING),
-                (get({get({local, vector}), '$class'})):add(get({local, vector}), ZERO_STRING),
-                (get({This, '$class'})):insert(This, get({local, vector}))
-            end, lists:seq(0, ItemsSize - 1)),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Command Success Added: ", (get({Items, '$class'})):size(Items)]), This, get({'OrderItemsEntity', 'INSERT'}));
-                false -> ok
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbSqlBean.jinit(this, HistoryDbInitInfo.jnew())
+        OrderItemsEntity.jinitfields(this)
+        JR.call(this, :jm_setTableName, [JR.get(this, :tableName)])
+    end)
+  end
+
+
+  def jm_insert(this, p_userName, p_order) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :vector, BasicArrayListD.jnew())
+        try do
+            l_basket = JR.call(p_order, :jm_getBasket, [])
+            l_items = JR.call(l_basket, :jm_getIds, [])
+            l_ZERO_STRING = JR.get(TableDataFactory.jm_getInstance(), :ZERO_STRING)
+            l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+            l_inventoryEntity = JR.call(InventoryEntityFactory.jm_getInstance(), :jm_getInventoryEntityInstance, [])
+            l_itemsArray = JR.call(l_items, :jm_toArray, [])
+            l_itemsSize = JR.alength(l_itemsArray)
+            (jloop_n79733 = fn jloop_n79733, l_i ->
+              if (l_i < l_itemsSize) do
+                l_item = JR.aget(l_itemsArray, l_i)
+                l_itemInterface = JR.call(l_inventoryEntity, :jm_getItem, [l_item])
+                JR.lset(f, :vector, BasicArrayListD.jnew())
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(OrderItemIdGenerator.jnew(), :jm_getNext, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(p_order, :jm_getId, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.get(TableDataFactory.jm_getInstance(), :INTEGER_MAX_VALUE_STRING)])
+                JR.call(JR.lget(f, :vector), :jm_add, [p_userName])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(p_order, :jm_getStoreName, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getId, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(JR.call(l_basket, :jm_getNumberOf, [l_item]), :jm_toString, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getNewOrUsed, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getSummary, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getDistributor, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getIdUsedByDistributor, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getProducedBy, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getProductionDate, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getStartProductionDate, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getDescription, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getKeywords, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getCategory, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getType, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getSmallImage, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getMediumImage, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getLargeImage, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getWeight, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(JR.call(l_itemInterface, :jm_getPrice, []), :jm_toString, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getComment, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getCustoms, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [JR.call(l_itemInterface, :jm_getDownloads, [])])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_EMPTY_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_ZERO_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_ZERO_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_ZERO_STRING])
+                JR.call(JR.lget(f, :vector), :jm_add, [l_ZERO_STRING])
+                JR.call(this, :jm_insert, [JR.lget(f, :vector)])
+                jloop_n79733.(jloop_n79733, JR.int32(l_i + 1))
+              end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), lists:concat(["Command Failed: ", (get({get({local, vector}), '$class'})):toString(get({local, vector}))]), This, get({'OrderItemsEntity', 'INSERT'}), E);
-                false -> ok
+            jloop_n79733.(jloop_n79733, 0))
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Command Success Added: " <> JR.str(JR.call(l_items, :jm_size, [])), this, JR.get(this, :INSERT)])
             end
-        end.
-
-setStatus(This, OrderId, GroupId, Status) when (is_list(OrderId) orelse OrderId =:= undefined), (is_list(GroupId) orelse GroupId =:= undefined), (is_list(Status) orelse Status =:= undefined) ->
-        try
-            WhereHashMap = (fun(Target_N69645) -> (get({Target_N69645, '$class'})):createHashMap(Target_N69645) end)('StdUtil':getInstance()),
-            UpdateHashMap = (fun(Target_N69696) -> (get({Target_N69696, '$class'})):createHashMap(Target_N69696) end)('StdUtil':getInstance()),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'OrderData', 'ID'}), OrderId),
-            (get({WhereHashMap, '$class'})):put(WhereHashMap, get({'ShippingMethodData', 'GROUP'}), GroupId),
-            (get({UpdateHashMap, '$class'})):put(UpdateHashMap, get({'OrderHistoryData', 'STATUS'}), Status),
-            'AbSqlBean':updateWhere(This, WhereHashMap, UpdateHashMap)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "setStatus", E);
-                false -> ok
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, ["Command Failed: " <> JR.str(JR.call(JR.lget(f, :vector), :jm_toString, [])), this, JR.get(this, :INSERT), JR.lget(f, :e)])
             end
-        end.
-
-isEverythingShipped(This, OrderId) when (is_list(OrderId) orelse OrderId =:= undefined) ->
-        try
-        try
-            ItemStatusVector = 'AbSqlBean':getColumnWhere(This, get({'OrderHistoryData', 'STATUS'}), get({'OrderData', 'ID'}), OrderId),
-            Size = (get({ItemStatusVector, '$class'})):size(ItemStatusVector),
-            lists:foreach(fun(Index) ->
-                Status = (get({ItemStatusVector, '$class'})):get(ItemStatusVector, Index),
-                case ((get({Status, '$class'})):compareTo(Status, get({'OrderHistoryData', 'SHIPPED'})) =/= 0) of
-                    true ->
-                    throw({'$return', false});
-                    false -> ok
+                    true -> throw({:jexception, jexception})
                 end
-            end, lists:seq(0, Size - 1)),
-            true
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "isEverythingShipped", E);
-                false -> ok
-            end,
-            false
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-getBasketReview(This, OrderId) when (is_list(OrderId) orelse OrderId =:= undefined) ->
-        try
-        try
-            BasketReview = 'BasketReview':new(),
-            KeyValues = (fun(Target_N70995) -> (get({Target_N70995, '$class'})):createHashMap(Target_N70995) end)('StdUtil':getInstance()),
-            (get({KeyValues, '$class'})):put(KeyValues, get({'OrderData', 'ID'}), OrderId),
-            Items = 'AbSqlBean':getRows(This, KeyValues),
-            EntryData = 'EntryData':getInstance(),
-            case ((Items =/= undefined) andalso ((get({Items, '$class'})):size(Items) > 0)) of
-                true ->
-                EMPTY_STRING = get({'StringUtil':getInstance(), 'EMPTY_STRING'}),
-                ItemsArray = (get({Items, '$class'})):toArray(Items),
-                ItemsSize = array:size(ItemsArray),
-                lists:foreach(fun(I) ->
-                    ItemHashMap = array:get(I, ItemsArray),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({get({This, basicItemData}), 'INBASKETS'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({EntryData, 'ENABLE'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({EntryData, 'TIMECREATED'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({EntryData, 'LASTMODIFIED'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({get({This, basicItemData}), 'GROUPS'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({get({This, basicItemData}), 'OPTIONS'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({get({This, basicItemData}), 'PERMISSIONS'}), EMPTY_STRING),
-                    (get({ItemHashMap, '$class'})):put(ItemHashMap, get({get({This, basicItemData}), 'SPECIALS'}), EMPTY_STRING),
-                    Item = 'Item':new(ItemHashMap),
-                    (get({BasketReview, '$class'})):addItem(BasketReview, Item)
-                end, lists:seq(0, ItemsSize - 1)),
-                throw({'$return', BasketReview});
-                false ->
-                throw({'$return', undefined})
+  def jm_insert(this, a1, a2), do: JR.scall(AbSqlBean, :jm_insert, [this, a1, a2])
+
+
+  def jm_setStatus(this, p_orderId, p_groupId, p_status) when (is_binary(p_orderId) or is_nil(p_orderId)) and (is_binary(p_groupId) or is_nil(p_groupId)) and (is_binary(p_status) or is_nil(p_status)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_whereHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            l_updateHashMap = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_whereHashMap, :jm_put, [OrderData.jstatic_ID(), p_orderId])
+            JR.call(l_whereHashMap, :jm_put, [ShippingMethodData.jstatic_GROUP(), p_groupId])
+            JR.call(l_updateHashMap, :jm_put, [OrderHistoryData.jstatic_STATUS(), p_status])
+            JR.scall(AbSqlBean, :jm_updateWhere, [this, l_whereHashMap, l_updateHashMap])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "setStatus", JR.lget(f, :e)])
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLLOGGING'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "getBasketReview", E);
-                false -> ok
-            end,
-            undefined
+                    true -> throw({:jexception, jexception})
+                end
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+    end)
+  end
 
-createTableStatement(This) ->
-        EntryData = 'EntryData':getInstance(),
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "CREATE TABLE "),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({This, tableName})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " ("),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'ID'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderData', 'ID'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingMethodData', 'GROUP'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'UserData', 'USERNAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'StoreFrontData':getInstance(), 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'ID'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'NUMBER'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'NEWORUSED'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'SUMMARY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'DISTRIBUTOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'IDUSEDBYDISTRIBUTOR'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'PRODUCEDBY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'PRODUCTIONDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'STARTPRODUCTIONDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'DESCRIPTION'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'KEYWORDS'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'CATEGORY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'TYPE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'SMALLIMAGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'MEDIUMIMAGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'LARGEIMAGE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'WEIGHT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'PRICE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(20) NOT NULL,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'COMMENT'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'BLOB_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'CUSTOMS'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, basicItemData}), 'DOWNLOADS'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingMethodData', 'COST'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'TAX'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'STREET'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'CITY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'STATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'CODE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingAddressData', 'COUNTRY'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingMethodData', 'NAME'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'SPECIAL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " VARCHAR(255) ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'STATUS'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'CANCELINFO'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'CANCELTYPE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_CHAR_COLUMN_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'SHIPPEDDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'ORDERDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({get({This, sqlTypeStrings}), 'MAX_BIG_INT_UNSIGNED_NOT_NULL'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'TRANSDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'OrderHistoryData', 'CANCELDATE'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, " BIGINT(19) UNSIGNED ,"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "PRIMARY KEY("),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({EntryData, 'ID'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, ") )"),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jm_setStatus(this, a1, a2, a3), do: JR.scall(AbSqlBean, :jm_setStatus, [this, a1, a2, a3])
 
-createTable(This) ->
-        'AbSqlBean':createTable(This, (get({This, '$class'})):createTableStatement(This)).
 
-dropTable(This) ->
-        'AbSqlBean':dropTable(This).
+  def jm_isEverythingShipped(this, p_orderId) when (is_binary(p_orderId) or is_nil(p_orderId)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_itemStatusVector = JR.scall(AbSqlBean, :jm_getColumnWhere, [this, OrderHistoryData.jstatic_STATUS(), OrderData.jstatic_ID(), p_orderId])
+            l_size = JR.call(l_itemStatusVector, :jm_size, [])
+            (jloop_n82573 = fn jloop_n82573, l_index ->
+              if (l_index < l_size) do
+                l_status = JR.call(l_itemStatusVector, :jm_get, [l_index])
+                if (JR.call(l_status, :jm_compareTo, [OrderHistoryData.jstatic_SHIPPED()]) != 0) do
+                    throw({:jreturn, false})
+                end
+                jloop_n82573.(jloop_n82573, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n82573.(jloop_n82573, 0))
+            throw({:jreturn, true})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "isEverythingShipped", JR.lget(f, :e)])
+            end
+            throw({:jreturn, false})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-insert(This, Values) ->
-        'AbSqlBean':insert(This, Values).
+  def jm_isEverythingShipped(this, a1), do: JR.scall(AbSqlBean, :jm_isEverythingShipped, [this, a1])
+
+
+  def jm_getBasketReview(this, p_orderId) when (is_binary(p_orderId) or is_nil(p_orderId)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_basketReview = BasketReview.jnew()
+            l_keyValues = JR.call(StdUtil.jm_getInstance(), :jm_createHashMap, [])
+            JR.call(l_keyValues, :jm_put, [OrderData.jstatic_ID(), p_orderId])
+            l_items = JR.scall(AbSqlBean, :jm_getRows, [this, l_keyValues])
+            l_entryData = EntryData.jm_getInstance()
+            if ((l_items != nil) && (JR.call(l_items, :jm_size, []) > 0)) do
+                l_EMPTY_STRING = JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
+                l_itemsArray = JR.call(l_items, :jm_toArray, [])
+                l_itemsSize = JR.alength(l_itemsArray)
+                (jloop_n83444 = fn jloop_n83444, l_i ->
+                  if (l_i < l_itemsSize) do
+                    l_itemHashMap = JR.aget(l_itemsArray, l_i)
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :INBASKETS), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(l_entryData, :ENABLE), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(l_entryData, :TIMECREATED), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(l_entryData, :LASTMODIFIED), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :GROUPS), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :OPTIONS), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :PERMISSIONS), l_EMPTY_STRING])
+                    JR.call(l_itemHashMap, :jm_put, [JR.get(JR.get(this, :basicItemData), :SPECIALS), l_EMPTY_STRING])
+                    l_item = Item.jnew(l_itemHashMap)
+                    JR.call(l_basketReview, :jm_addItem, [l_item])
+                    jloop_n83444.(jloop_n83444, JR.int32(l_i + 1))
+                  end
+                end
+                jloop_n83444.(jloop_n83444, 0))
+                throw({:jreturn, l_basketReview})
+            else
+                throw({:jreturn, nil})
+            end
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLLOGGING)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "getBasketReview", JR.lget(f, :e)])
+            end
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+  def jm_getBasketReview(this, a1), do: JR.scall(AbSqlBean, :jm_getBasketReview, [this, a1])
+
+
+  def jm_createTableStatement(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_entryData = EntryData.jm_getInstance()
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["CREATE TABLE "])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(this, :tableName)])
+        JR.call(l_stringBuffer, :jm_append, [" ("])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_entryData, :ID)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [OrderData.jstatic_ID()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingMethodData.jstatic_GROUP()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [UserData.jstatic_USERNAME()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :ID)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :NUMBER)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :NEWORUSED)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :SUMMARY)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :DISTRIBUTOR)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :IDUSEDBYDISTRIBUTOR)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :PRODUCEDBY)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :PRODUCTIONDATE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :STARTPRODUCTIONDATE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :DESCRIPTION)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :KEYWORDS)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :CATEGORY)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :TYPE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :SMALLIMAGE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :MEDIUMIMAGE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :LARGEIMAGE)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :WEIGHT)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :PRICE)])
+        JR.call(l_stringBuffer, :jm_append, [" VARCHAR(20) NOT NULL,"])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :COMMENT)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :BLOB_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :CUSTOMS)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :basicItemData), :DOWNLOADS)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingMethodData.jstatic_COST()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_TAX()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingAddressData.jstatic_NAME()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingAddressData.jstatic_STREET()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingAddressData.jstatic_CITY()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingAddressData.jstatic_STATE()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingAddressData.jstatic_CODE()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingAddressData.jstatic_COUNTRY()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [ShippingMethodData.jstatic_NAME()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_entryData, :SPECIAL)])
+        JR.call(l_stringBuffer, :jm_append, [" VARCHAR(255) ,"])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_STATUS()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_CANCELINFO()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_CANCELTYPE()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_CHAR_COLUMN_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_SHIPPEDDATE()])
+        JR.call(l_stringBuffer, :jm_append, [" BIGINT(19) UNSIGNED ,"])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_ORDERDATE()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :sqlTypeStrings), :MAX_BIG_INT_UNSIGNED_NOT_NULL)])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_TRANSDATE()])
+        JR.call(l_stringBuffer, :jm_append, [" BIGINT(19) UNSIGNED ,"])
+        JR.call(l_stringBuffer, :jm_append, [OrderHistoryData.jstatic_CANCELDATE()])
+        JR.call(l_stringBuffer, :jm_append, [" BIGINT(19) UNSIGNED ,"])
+        JR.call(l_stringBuffer, :jm_append, ["PRIMARY KEY("])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(l_entryData, :ID)])
+        JR.call(l_stringBuffer, :jm_append, [") )"])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_createTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_createTable, [this, __MODULE__.jm_createTableStatement(this)])
+  end
+
+
+  def jm_dropTable(this) do
+    _ = this
+    JR.scall(AbSqlBean, :jm_dropTable, [this])
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(AbSqlBean, :jm_insert, [this, p_values])
+    end)
+  end
+end
+
 

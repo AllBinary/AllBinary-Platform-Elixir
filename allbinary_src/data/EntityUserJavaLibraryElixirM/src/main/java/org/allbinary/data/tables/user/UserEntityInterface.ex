@@ -1,66 +1,133 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.data.tables.user
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.UserInterface
-% import org.allbinary.business.user.role.UserRole
-% import org.allbinary.data.tables.BasicDataTableInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.data.tables.user
 
--module('UserEntityInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule UserEntityInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicDataTableInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [BasicDataTableInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_getStoreManagers), do: StoreFrontInterface
+  def jparam_type(:jm_getUsersWithRole), do: UserRole
+  def jparam_type(:jm_getUsers), do: StoreFrontInterface
+  def jparam_type(:jm_getUser), do: String
+  def jparam_type(:jm_insert), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-% throws Exception
-getAdministrators(This) ->
-    erlang:error({abstract_method, getAdministrators}).
 
-% throws Exception
-getStoreManagers(This, StoreFrontInterface) ->
-    erlang:error({abstract_method, getStoreManagers}).
+  def jm_getAdministrators(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getAdministrators")})
+    end)
+  end
 
-% throws Exception
-getCustomers(This) ->
-    erlang:error({abstract_method, getCustomers}).
 
-% throws Exception
-getUsersWithRole(This, UserRole) ->
-    erlang:error({abstract_method, getUsersWithRole}).
+  def jm_getStoreManagers(this, p_storeFrontInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStoreManagers")})
+    end)
+  end
 
-% throws Exception
-getUsers(This, StoreFrontInterface) ->
-    erlang:error({abstract_method, getUsers}).
 
-% throws Exception
-getUser(This, UserName) when (is_list(UserName) orelse UserName =:= undefined) ->
-    erlang:error({abstract_method, getUser}).
+  def jm_getCustomers(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getCustomers")})
+    end)
+  end
 
-login(This, UserName, Password) when (is_list(UserName) orelse UserName =:= undefined), (is_list(Password) orelse Password =:= undefined) ->
-    erlang:error({abstract_method, login}).
 
-deleteWhere(This, Key, Value) when (is_list(Key) orelse Key =:= undefined), (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, deleteWhere}).
+  def jm_getUsersWithRole(this, p_userRole) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUsersWithRole")})
+    end)
+  end
 
-insert(This, Values) ->
-    erlang:error({abstract_method, insert}).
 
-update(This, UserName, UpdatedValues) when (is_list(UserName) orelse UserName =:= undefined) ->
-    erlang:error({abstract_method, update}).
+  def jm_getUsers(this, p_storeFrontInterface) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUsers")})
+    end)
+  end
+
+
+  def jm_getUser(this, p_userName) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUser")})
+    end)
+  end
+
+
+  def jm_login(this, p_userName, p_password) when (is_binary(p_userName) or is_nil(p_userName)) and (is_binary(p_password) or is_nil(p_password)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "login")})
+    end)
+  end
+
+
+  def jm_deleteWhere(this, p_key, p_value) when (is_binary(p_key) or is_nil(p_key)) and (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "deleteWhere")})
+    end)
+  end
+
+
+  def jm_insert(this, p_values) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "insert")})
+    end)
+  end
+
+
+  def jm_update(this, p_userName, p_updatedValues) when (is_binary(p_userName) or is_nil(p_userName)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "update")})
+    end)
+  end
+end
+
 

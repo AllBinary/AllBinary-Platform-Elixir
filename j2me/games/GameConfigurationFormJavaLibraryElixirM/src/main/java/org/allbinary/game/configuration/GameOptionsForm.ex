@@ -16,6 +16,7 @@
 defmodule GameOptionsForm do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: CommandForm
   def jstatic_method?(_, _), do: false
 
@@ -35,7 +36,7 @@ defmodule GameOptionsForm do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :meUtil, MIDPUtil.jm_getInstance())
+        JR.rput(this, :meUtil, MIDPUtil.jm_getInstance())
     nil
   end
 
@@ -103,15 +104,15 @@ defmodule GameOptionsForm do
         l_objectArray = JR.call(HashtableUtil.jm_getInstance(), :jm_getKeysAsArray, [l_hashtable])
         JR.lset(f, :gameConfigurationTextInput, nil)
         JR.lset(f, :textField, nil)
-        (jloop_n67650 = fn jloop_n67650, l_index ->
+        (jloop_n83335 = fn jloop_n83335, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :gameConfigurationTextInput, JR.call(l_hashtable, :jm_get, [JR.aget(l_objectArray, l_index)]))
             JR.lset(f, :textField, TextField.jnew(JR.call(JR.lget(f, :gameConfigurationTextInput), :jm_getLabel, []), JR.call(JR.lget(f, :gameConfigurationTextInput), :jm_getText, []), 30, TextField.jstatic_ANY()))
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, JR.lget(f, :textField)])
-            jloop_n67650.(jloop_n67650, JR.int32(l_index + 1))
+            jloop_n83335.(jloop_n83335, JR.int32(l_index + 1))
           end
         end
-        jloop_n67650.(jloop_n67650, 0))
+        jloop_n83335.(jloop_n83335, 0))
     end)
   end
 
@@ -129,7 +130,7 @@ defmodule GameOptionsForm do
         l_size = JR.call(l_list, :jm_size, [])
         JR.lset(f, :gameConfiguration, nil)
         JR.lset(f, :gauge, nil)
-        (jloop_n68288 = fn jloop_n68288, l_index ->
+        (jloop_n83973 = fn jloop_n83973, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :gameConfiguration, JR.aget(JR.get(l_list, :objectArray), l_index))
             JR.call(l_stringMaker, :jm_delete, [0, JR.call(l_stringMaker, :jm_length, [])])
@@ -138,10 +139,10 @@ defmodule GameOptionsForm do
             JR.call(JR.lget(f, :gauge), :jm_setDefaultCommand, [l_GAUGE_CHANGE])
             JR.call(JR.lget(f, :gauge), :jm_setItemCommandListener, [GameFeatureItemCommandListener.jnew(this)])
             JR.call(JR.get(this, :meUtil), :jm_appendItem, [this, JR.lget(f, :gauge)])
-            jloop_n68288.(jloop_n68288, JR.int32(l_index + 1))
+            jloop_n83973.(jloop_n83973, JR.int32(l_index + 1))
           end
         end
-        jloop_n68288.(jloop_n68288, 0))
+        jloop_n83973.(jloop_n83973, 0))
     end)
   end
 
@@ -166,7 +167,7 @@ defmodule GameOptionsForm do
       _ = f
         l_size = JR.call(this, :jm_size, [])
         JR.lset(f, :item, nil)
-        (jloop_n69030 = fn jloop_n69030, l_index ->
+        (jloop_n84715 = fn jloop_n84715, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :item, JR.call(this, :jm_get, [l_index]))
             if JR.instance_of(JR.lget(f, :item), GameConfigurationGauge) do
@@ -176,10 +177,10 @@ defmodule GameOptionsForm do
                 GameConfigurationTextInput.jm_update(JR.lget(f, :item))
             end
             end
-            jloop_n69030.(jloop_n69030, JR.int32(l_index + 1))
+            jloop_n84715.(jloop_n84715, JR.int32(l_index + 1))
           end
         end
-        jloop_n69030.(jloop_n69030, 0))
+        jloop_n84715.(jloop_n84715, 0))
         JR.call(GameConfigurationUtil.jm_getInstance(), :jm_updateCompetitionValue, [])
         l_hashtable = JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, [])
         l_SCALE = JR.get(GameConfigurationCentral.jm_getInstance(), :SCALE)
@@ -191,14 +192,14 @@ defmodule GameOptionsForm do
         JR.call(l_keyValuePersistance, :jm_save, [p_abeClientInformation, l_hashtable])
         l_size2 = JR.call(l_list, :jm_size, [])
         JR.lset(f, :integer, nil)
-        (jloop_n69807 = fn jloop_n69807, l_index ->
+        (jloop_n85492 = fn jloop_n85492, l_index ->
           if (l_index < l_size2) do
             JR.lset(f, :integer, JR.aget(JR.get(l_list, :objectArray), l_index))
             JR.call(l_keyValuePersistance, :jm_delete, [p_abeClientInformation, JR.call(JR.lget(f, :integer), :jm_intValue, [])])
-            jloop_n69807.(jloop_n69807, JR.int32(l_index + 1))
+            jloop_n85492.(jloop_n85492, JR.int32(l_index + 1))
           end
         end
-        jloop_n69807.(jloop_n69807, 0))
+        jloop_n85492.(jloop_n85492, 0))
     end)
   end
 end

@@ -16,13 +16,14 @@
 defmodule BufferedGameCanvasPaintHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: ProcessPaintable
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_paint), do: Graphics
   def jparam_type(_), do: nil
 
-def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end)
+def jstatic_MAX_IMAGES(), do: 4
   def jstatic_set_MAX_IMAGES(value), do: JR.static_put(__MODULE__, :MAX_IMAGES, value)
 
   def jdefaults(this) do
@@ -40,11 +41,11 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gameCanvas, NullCanvas.jstatic_NULL_CANVAS())
-        JR.put(this, :offScreenImage, JR.anew(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES(), nil))
-        JR.put(this, :previousImage, NullImage.jstatic_NULL_IMAGE())
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES()))
-        JR.put(this, :drawCircularIndexUtil, CircularIndexUtil.jm_createInstanceAt(JR.int32(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES() - 1), BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES()))
+        JR.rput(this, :gameCanvas, NullCanvas.jstatic_NULL_CANVAS())
+        JR.rput(this, :offScreenImage, JR.anew(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES(), nil))
+        JR.rput(this, :previousImage, NullImage.jstatic_NULL_IMAGE())
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES()))
+        JR.rput(this, :drawCircularIndexUtil, CircularIndexUtil.jm_createInstanceAt(JR.int32(BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES() - 1), BufferedGameCanvasPaintHelper.jstatic_MAX_IMAGES()))
         JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
     nil
   end
@@ -83,7 +84,7 @@ def jstatic_MAX_IMAGES(), do: JR.static_get(__MODULE__, :MAX_IMAGES, fn -> 4 end
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :previousImage, JR.aget(JR.get(this, :offScreenImage), JR.call(JR.get(this, :drawCircularIndexUtil), :jm_getIndex, [])))
+        JR.rput(this, :previousImage, JR.aget(JR.get(this, :offScreenImage), JR.call(JR.get(this, :drawCircularIndexUtil), :jm_getIndex, [])))
         JR.call(p_graphics, :jm_drawImage, [JR.get(this, :previousImage), 0, 0, JR.get(this, :anchor)])
     end)
   end

@@ -1,67 +1,118 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.loader
-% import java.lang.reflect.Constructor
-% import java.lang.reflect.Method
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.loader
 
--module('NativeLibraryHelperWrapper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule NativeLibraryHelperWrapper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, libraryName}, undefined),
-    put({This, loader}, undefined),
-    put({This, anyType}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setLibraryName), do: String
+  def jparam_type(_), do: nil
 
 
-new(LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, LibraryName),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :libraryName, nil)
+    JR.put(this, :loader, nil)
+    JR.put(this, :anyType, nil)
+    nil
+  end
 
-'$init'(This, LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
-    init_fields(This),
-        (get({This, '$class'})):setLibraryName(This, LibraryName).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
-% throws Exception
-load(This) ->
-        Params = array:new(1, {default, undefined}),
-        array:set(0, (get({This, '$class'})):getLibraryName(This), Params),
-        Classes = array:new(1, {default, undefined}),
-        array:set(0, get({(get({This, '$class'})):getLibraryName(This), '$class'}), Classes),
-        put({This, loader}, 'NativeLibraryClassLoader':new((get({get({This, '$class'}), '$class'})):getClassLoader(get({This, '$class'})))),
-        MyClass = (get({get({This, loader}), '$class'})):loadClass(get({This, loader}), "dynamic.NativeLibraryHelper"),
-        Constructor = (get({MyClass, '$class'})):getConstructor(MyClass, Classes),
-        put({This, anyType}, (get({Constructor, '$class'})):newInstance(Constructor, Params)),
-        CommonStrings = 'CommonStrings':getInstance(),
-        Method = (get({get({get({This, anyType}), '$class'}), '$class'})):getMethod(get({get({This, anyType}), '$class'}), get({CommonStrings, 'LOAD'}), undefined),
-        (get({Method, '$class'})):invoke(Method, get({This, anyType}), undefined).
 
-unload(This) ->
-        put({This, anyType}, undefined),
-        put({This, loader}, undefined),
-        erlang:garbage_collect(),
-        erlang:garbage_collect().
+  def jnew(p_libraryName) when (is_binary(p_libraryName) or is_nil(p_libraryName)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_libraryName)
+    this
+  end
 
-toString(This) ->
-        lists:concat(["Library: ", (get({This, '$class'})):getLibraryName(This)]).
+  def jinit(this, p_libraryName) when (is_binary(p_libraryName) or is_nil(p_libraryName)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setLibraryName, [p_libraryName])
+    end)
+  end
 
-getLibraryName(This) ->
-        get({This, libraryName}).
 
-setLibraryName(This, LibraryName) when (is_list(LibraryName) orelse LibraryName =:= undefined) ->
-        put({This, libraryName}, LibraryName).
+  def jm_load(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_params = JR.anew(1, nil)
+        JR.aset(l_params, 0, JR.call(this, :jm_getLibraryName, []))
+        l_classes = JR.anew(1, nil)
+        JR.aset(l_classes, 0, JR.class_name(JR.call(this, :jm_getLibraryName, [])))
+        JR.rput(this, :loader, NativeLibraryClassLoader.jnew(JR.call(JR.class_name(this), :jm_getClassLoader, [])))
+        l_myClass = JR.call(JR.get(this, :loader), :jm_loadClass, ["dynamic.NativeLibraryHelper"])
+        l_constructor = JR.call(l_myClass, :jm_getConstructor, [l_classes])
+        JR.rput(this, :anyType, JR.call(l_constructor, :jm_newInstance, [l_params]))
+        l_commonStrings = CommonStrings.jm_getInstance()
+        l_method = JR.call(JR.class_name(JR.get(this, :anyType)), :jm_getMethod, [JR.get(l_commonStrings, :LOAD), nil])
+        JR.call(l_method, :jm_invoke, [JR.get(this, :anyType), nil])
+    end)
+  end
+
+
+  def jm_unload(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :anyType, nil)
+        JR.rput(this, :loader, nil)
+        J.System.jm_gc()
+        J.System.jm_gc()
+    end)
+  end
+
+
+  def jm_toString(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        throw({:jreturn, "Library: " <> JR.str(JR.call(this, :jm_getLibraryName, []))})
+    end)
+  end
+
+
+  def jm_getLibraryName(this) do
+    _ = this
+    JR.get(this, :libraryName)
+  end
+
+
+  def jm_setLibraryName(this, p_libraryName) when (is_binary(p_libraryName) or is_nil(p_libraryName)) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :libraryName, p_libraryName)
+    end)
+  end
+end
+
 

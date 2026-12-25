@@ -16,6 +16,7 @@
 defmodule SimpleGeographicMap do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -42,14 +43,14 @@ defmodule SimpleGeographicMap do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
         
         
         
-        JR.put(this, :foregroundBasicColor, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
-        JR.put(this, :backgroundBasicColor, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
-        JR.put(this, :geographicMapCellTypeFactory, GeographicMapCellTypeFactory.jm_getInstance())
+        JR.rput(this, :foregroundBasicColor, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
+        JR.rput(this, :backgroundBasicColor, JR.get(BasicColorFactory.jm_getInstance(), :NULL_COLOR))
+        JR.rput(this, :geographicMapCellTypeFactory, GeographicMapCellTypeFactory.jm_getInstance())
     nil
   end
 
@@ -64,61 +65,42 @@ defmodule SimpleGeographicMap do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :id, p_id)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :cellTypeIdToGeographicMapCellType, p_cellTypeIdToGeographicMapCellType)
-      JR.lset(f, :tiledLayer, p_tiledLayer)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :id, JR.lget(f, :id))
-        JR.put(this, :name, JR.lget(f, :name))
-        JR.put(this, :cellTypeIdToGeographicMapCellType, JR.lget(f, :cellTypeIdToGeographicMapCellType))
-        JR.put(this, :tiledLayer, JR.lget(f, :tiledLayer))
-        JR.call(this, :jm_setBackgroundBasicColor, [JR.lget(f, :backgroundBasicColor)])
-        JR.call(this, :jm_setForegroundBasicColor, [JR.lget(f, :foregroundBasicColor)])
+        JR.rput(this, :id, p_id)
+        JR.rput(this, :name, p_name)
+        JR.rput(this, :cellTypeIdToGeographicMapCellType, p_cellTypeIdToGeographicMapCellType)
+        JR.rput(this, :tiledLayer, p_tiledLayer)
+        __MODULE__.jm_setBackgroundBasicColor(this, p_backgroundBasicColor)
+        __MODULE__.jm_setForegroundBasicColor(this, p_foregroundBasicColor)
     end)
   end
 
 
   def jm_getId(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :id)})
-    end)
+    _ = this
+    JR.get(this, :id)
   end
 
 
   def jm_getName(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :name)})
-    end)
+    _ = this
+    JR.get(this, :name)
   end
 
 
   def jm_reset(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end
 
 
   def jm_getAllBinaryTiledLayer(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :tiledLayer)})
-    end)
+    _ = this
+    JR.get(this, :tiledLayer)
   end
 
 
@@ -127,10 +109,9 @@ defmodule SimpleGeographicMap do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :cellPosition, p_cellPosition)
-        JR.lset(f, :i_column, JR.call(JR.lget(f, :cellPosition), :jm_getColumn, []))
-        JR.lset(f, :i_row, JR.call(JR.lget(f, :cellPosition), :jm_getRow, []))
-        JR.lset(f, :cellTypeId, JR.call(JR.get(this, :tiledLayer), :jm_getCell, [JR.lget(f, :i_column), JR.lget(f, :i_row)]))
+        l_i_column = JR.call(p_cellPosition, :jm_getColumn, [])
+        l_i_row = JR.call(p_cellPosition, :jm_getRow, [])
+        JR.lset(f, :cellTypeId, JR.call(JR.get(this, :tiledLayer), :jm_getCell, [l_i_column, l_i_row]))
         if (JR.lget(f, :cellTypeId) < 0) do
             JR.lset(f, :cellTypeId, JR.call(JR.get(this, :tiledLayer), :jm_getAnimatedTile, [JR.lget(f, :cellTypeId)]))
         end
@@ -140,54 +121,37 @@ defmodule SimpleGeographicMap do
 
 
   def jm_getCellTypeFromMapCellTypeInt(this, p_cellTypeId) when is_integer(p_cellTypeId) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :cellTypeId, p_cellTypeId)
-        throw({:jreturn, JR.aget(JR.get(this, :cellTypeIdToGeographicMapCellType), JR.lget(f, :cellTypeId))})
-    end)
+    _ = this
+    JR.aget(JR.get(this, :cellTypeIdToGeographicMapCellType), p_cellTypeId)
   end
 
 
   def jm_getForegroundBasicColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :foregroundBasicColor)})
-    end)
+    _ = this
+    JR.get(this, :foregroundBasicColor)
   end
 
 
   def jm_setForegroundBasicColor(this, p_foregroundBasicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        JR.put(this, :foregroundBasicColor, JR.lget(f, :foregroundBasicColor))
+      _ = nil
+        JR.rput(this, :foregroundBasicColor, p_foregroundBasicColor)
     end)
   end
 
 
   def jm_getBackgroundBasicColor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :backgroundBasicColor)})
-    end)
+    _ = this
+    JR.get(this, :backgroundBasicColor)
   end
 
 
   def jm_setBackgroundBasicColor(this, p_backgroundBasicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-        JR.put(this, :backgroundBasicColor, JR.lget(f, :backgroundBasicColor))
+      _ = nil
+        JR.rput(this, :backgroundBasicColor, p_backgroundBasicColor)
     end)
   end
 end

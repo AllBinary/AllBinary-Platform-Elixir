@@ -1,104 +1,188 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.system.security.crypt.jcehelper
-% import java.security.Provider
-% import java.security.Security
-% import java.security.spec.KeySpec
-% import javax.crypto.Cipher
-% import javax.crypto.SecretKey
-% import javax.crypto.SecretKeyFactory
-% import org.allbinary.init.crypt.jcehelper.CryptInterface
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.system.security.crypt.jcehelper
 
--module('AbBasicCrypt').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements CryptInterface
+defmodule AbBasicCrypt do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, cipher}, undefined),
-    put({This, secretKey}, undefined),
-    put({This, algorithm}, undefined),
-    put({This, key}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [CryptInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Algorithm, Key) when (is_list(Algorithm) orelse Algorithm =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Algorithm, Key),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :cipher, nil)
+    JR.put(this, :secretKey, nil)
+    JR.put(this, :algorithm, nil)
+    JR.put(this, :key, nil)
+    nil
+  end
 
-'$init'(This, Algorithm, Key) when (is_list(Algorithm) orelse Algorithm =:= undefined), (is_list(Key) orelse Key =:= undefined) ->
-    init_fields(This),
-        try
-            put({This, algorithm}, Algorithm),
-            put({This, key}, (get({Key, '$class'})):getBytes(Key)),
-            (get({This, '$class'})):init(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE(get({CommonStrings, 'EXCEPTION'}), This, "AbCrypt(alg,key)", E)
-        end.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+        
+    nil
+  end
 
-init(This) ->
-        try
-            SunJce = 'SunJCE':new(),
-            'Security':addProvider(SunJce),
-            KeySpec = (fun(Target_N66371) -> (get({Target_N66371, '$class'})):getInstance(Target_N66371, get({This, algorithm}), get({This, key})) end)('KeySpecFactory':getInstance()),
-            KeyFactory = 'SecretKeyFactory':getInstance(get({This, algorithm})),
-            put({This, secretKey}, (get({KeyFactory, '$class'})):generateSecret(KeyFactory, KeySpec)),
-            put({This, cipher}, 'Cipher':getInstance(get({This, algorithm})))
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            'PreLogUtil':putOE("init Failed", This, get({CommonStrings, 'INIT'}), E)
-        end.
 
-encrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        try
-            (get({get({This, cipher}), '$class'})):init(get({This, cipher}), get({'Cipher', 'ENCRYPT_MODE'}), get({This, secretKey})),
-            IvArray = (get({get({This, secretKey}), '$class'})):getEncoded(get({This, secretKey})),
-            Encrypted = (get({get({This, cipher}), '$class'})):doFinal(get({This, cipher}), Array),
-            Result = array:new((array:size(IvArray) + array:size(Encrypted)), {default, 0}),
-            'PreLogUtil':put(lists:concat(["ivArray Length: ", array:size(IvArray)]), This, "encrypt"),
-            lists:foreach(fun(Index) ->
-                array:set(Index, array:get(Index, IvArray), Result)
-            end, lists:seq(0, array:size(IvArray) - 1)),
-            lists:foreach(fun(Index) ->
-                array:set((Index + array:size(IvArray)), array:get(Index, Encrypted), Result)
-            end, lists:seq(0, array:size(Encrypted) - 1)),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':putOE("Encrypt Failed", This, "encrypt", E),
-            undefined
-        end.
+  def jnew(p_algorithm, p_key) when (is_binary(p_algorithm) or is_nil(p_algorithm)) and (is_binary(p_key) or is_nil(p_key)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_algorithm, p_key)
+    this
+  end
 
-decrypt(This, Array) when (is_tuple(Array) orelse Array =:= undefined) ->
-        try
-            (get({get({This, cipher}), '$class'})):init(get({This, cipher}), get({'Cipher', 'DECRYPT_MODE'}), get({This, secretKey})),
-            IvArray = array:new(8, {default, 0}),
-            lists:foreach(fun(Index) ->
-                array:set(Index, array:get(Index, Array), IvArray)
-            end, lists:seq(0, 8 - 1)),
-            'PreLogUtil':put(lists:concat(["ivArray Length: ", array:size(IvArray)]), This, "encrypt"),
-            Result = array:new((array:size(Array) - array:size(IvArray)), {default, 0}),
-            lists:foreach(fun(Index) ->
-                array:set((Index - array:size(IvArray)), array:get(Index, Array), Result)
-            end, lists:seq(array:size(IvArray), array:size(Array) - 1)),
-            Decrypted = (get({get({This, cipher}), '$class'})):doFinal(get({This, cipher}), Result),
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            'PreLogUtil':putOE("decrypt Failed", This, "decrypt", E),
-            undefined
-        end.
+  def jinit(this, p_algorithm, p_key) when (is_binary(p_algorithm) or is_nil(p_algorithm)) and (is_binary(p_key) or is_nil(p_key)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        try do
+            JR.rput(this, :algorithm, p_algorithm)
+            JR.rput(this, :key, JR.call(p_key, :jm_getBytes, []))
+            __MODULE__.jm_init(this)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE(JR.get(l_commonStrings, :EXCEPTION), this, "AbCrypt(alg,key)", JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_sunJce = SunJCE.jnew()
+            Security.jm_addProvider(l_sunJce)
+            l_keySpec = JR.call(KeySpecFactory.jm_getInstance(), :jm_getInstance, [JR.get(this, :algorithm), JR.get(this, :key)])
+            l_keyFactory = SecretKeyFactory.jm_getInstance(JR.get(this, :algorithm))
+            JR.rput(this, :secretKey, JR.call(l_keyFactory, :jm_generateSecret, [l_keySpec]))
+            JR.rput(this, :cipher, Cipher.jm_getInstance(JR.get(this, :algorithm)))
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_commonStrings = CommonStrings.jm_getInstance()
+            PreLogUtil.jm_putOE("init Failed", this, JR.get(l_commonStrings, :INIT), JR.lget(f, :e))
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_encrypt(this, p_array) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :cipher), :jm_init, [Cipher.jstatic_ENCRYPT_MODE(), JR.get(this, :secretKey)])
+            l_ivArray = JR.call(JR.get(this, :secretKey), :jm_getEncoded, [])
+            l_encrypted = JR.call(JR.get(this, :cipher), :jm_doFinal, [p_array])
+            l_result = JR.anew(JR.int32(JR.alength(l_ivArray) + JR.alength(l_encrypted)), 0, "B")
+            PreLogUtil.jm_put("ivArray Length: " <> JR.str(JR.alength(l_ivArray)), this, "encrypt")
+            (jloop_n67842 = fn jloop_n67842, l_index ->
+              if (l_index < JR.alength(l_ivArray)) do
+                JR.aset(l_result, l_index, JR.aget(l_ivArray, l_index))
+                jloop_n67842.(jloop_n67842, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n67842.(jloop_n67842, 0))
+            (jloop_n67977 = fn jloop_n67977, l_index ->
+              if (l_index < JR.alength(l_encrypted)) do
+                JR.aset(l_result, JR.int32(l_index + JR.alength(l_ivArray)), JR.aget(l_encrypted, l_index))
+                jloop_n67977.(jloop_n67977, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n67977.(jloop_n67977, 0))
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            PreLogUtil.jm_putOE("Encrypt Failed", this, "encrypt", JR.lget(f, :e))
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_decrypt(this, p_array) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(JR.get(this, :cipher), :jm_init, [Cipher.jstatic_DECRYPT_MODE(), JR.get(this, :secretKey)])
+            l_ivArray = JR.anew(8, 0, "B")
+            (jloop_n68389 = fn jloop_n68389, l_index ->
+              if (l_index < 8) do
+                JR.aset(l_ivArray, l_index, JR.aget(p_array, l_index))
+                jloop_n68389.(jloop_n68389, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n68389.(jloop_n68389, 0))
+            PreLogUtil.jm_put("ivArray Length: " <> JR.str(JR.alength(l_ivArray)), this, "encrypt")
+            l_result = JR.anew(JR.int32(JR.alength(p_array) - JR.alength(l_ivArray)), 0, "B")
+            (jloop_n68651 = fn jloop_n68651, l_index ->
+              if (l_index < JR.alength(p_array)) do
+                JR.aset(l_result, JR.int32(l_index - JR.alength(l_ivArray)), JR.aget(p_array, l_index))
+                jloop_n68651.(jloop_n68651, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n68651.(jloop_n68651, JR.alength(l_ivArray)))
+            l_decrypted = JR.call(JR.get(this, :cipher), :jm_doFinal, [l_result])
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            PreLogUtil.jm_putOE("decrypt Failed", this, "decrypt", JR.lget(f, :e))
+            throw({:jreturn, nil})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule TouchButtonsPaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -38,8 +39,8 @@ defmodule TouchButtonsPaintable do
     _ = this
         
         
-        JR.put(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
-        JR.put(this, :touchButtonFactory, TouchButtonFactory.jm_getInstance())
+        JR.rput(this, :basicSetColorUtil, BasicColorSetUtil.jm_getInstance())
+        JR.rput(this, :touchButtonFactory, TouchButtonFactory.jm_getInstance())
     nil
   end
 
@@ -56,7 +57,7 @@ defmodule TouchButtonsPaintable do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :foregroundBasicColor, p_basicColor)
+        JR.rput(this, :foregroundBasicColor, p_basicColor)
         JR.put(this, :foregroundColor, JR.call(p_basicColor, :jm_intValue, []))
     end)
   end
@@ -71,12 +72,12 @@ defmodule TouchButtonsPaintable do
         JR.call(JR.get(this, :basicSetColorUtil), :jm_setBasicColorP3, [p_graphics, JR.get(this, :foregroundBasicColor), JR.get(this, :foregroundColor)])
         JR.lset(f, :touchButton, nil)
         JR.lset(f, :index, JR.call(l_list, :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :touchButton, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
             JR.call(JR.lget(f, :touchButton), :jm_paint, [p_graphics])
         end)
         JR.lset(f, :index, JR.call(l_list, :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1) >= 0) end, fn -> nil end, fn ->
+        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
             JR.lset(f, :touchButton, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
             JR.call(JR.lget(f, :touchButton), :jm_paintHint, [p_graphics])
         end)

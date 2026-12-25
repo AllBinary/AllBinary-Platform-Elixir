@@ -1,272 +1,711 @@
-% Generated Code Do Not Modify
-% package javax.microedition.khronos.opengles
+# Generated Code Do Not Modify
+# package javax.microedition.khronos.opengles
 
--module('GL11').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
-% Java interface
+defmodule GL11 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('GL10', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [GL10]
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'GL_ACTIVE_TEXTURE'}, 34016),
-    put({?MODULE, 'GL_ADD_SIGNED'}, 34164),
-    put({?MODULE, 'GL_ALPHA_SCALE'}, 3356),
-    put({?MODULE, 'GL_ALPHA_TEST_FUNC'}, 3009),
-    put({?MODULE, 'GL_ALPHA_TEST_REF'}, 3010),
-    put({?MODULE, 'GL_ARRAY_BUFFER'}, 34962),
-    put({?MODULE, 'GL_ARRAY_BUFFER_BINDING'}, 34964),
-    put({?MODULE, 'GL_BLEND_DST'}, 3040),
-    put({?MODULE, 'GL_BLEND_SRC'}, 3041),
-    put({?MODULE, 'GL_BUFFER_ACCESS'}, 35003),
-    put({?MODULE, 'GL_BUFFER_SIZE'}, 34660),
-    put({?MODULE, 'GL_BUFFER_USAGE'}, 34661),
-    put({?MODULE, 'GL_CLIENT_ACTIVE_TEXTURE'}, 34017),
-    put({?MODULE, 'GL_CLIP_PLANE0'}, 12288),
-    put({?MODULE, 'GL_CLIP_PLANE1'}, 12289),
-    put({?MODULE, 'GL_CLIP_PLANE2'}, 12290),
-    put({?MODULE, 'GL_CLIP_PLANE3'}, 12291),
-    put({?MODULE, 'GL_CLIP_PLANE4'}, 12292),
-    put({?MODULE, 'GL_CLIP_PLANE5'}, 12293),
-    put({?MODULE, 'GL_COLOR_ARRAY_BUFFER_BINDING'}, 34968),
-    put({?MODULE, 'GL_COLOR_ARRAY_POINTER'}, 32912),
-    put({?MODULE, 'GL_COLOR_ARRAY_SIZE'}, 32897),
-    put({?MODULE, 'GL_COLOR_ARRAY_STRIDE'}, 32899),
-    put({?MODULE, 'GL_COLOR_ARRAY_TYPE'}, 32898),
-    put({?MODULE, 'GL_COLOR_CLEAR_VALUE'}, 3106),
-    put({?MODULE, 'GL_COLOR_WRITEMASK'}, 3107),
-    put({?MODULE, 'GL_COMBINE'}, 34160),
-    put({?MODULE, 'GL_COMBINE_ALPHA'}, 34162),
-    put({?MODULE, 'GL_COMBINE_RGB'}, 34161),
-    put({?MODULE, 'GL_CONSTANT'}, 34166),
-    put({?MODULE, 'GL_COORD_REPLACE_OES'}, 34914),
-    put({?MODULE, 'GL_CULL_FACE_MODE'}, 2885),
-    put({?MODULE, 'GL_CURRENT_COLOR'}, 2816),
-    put({?MODULE, 'GL_CURRENT_NORMAL'}, 2818),
-    put({?MODULE, 'GL_CURRENT_TEXTURE_COORDS'}, 2819),
-    put({?MODULE, 'GL_DEPTH_CLEAR_VALUE'}, 2931),
-    put({?MODULE, 'GL_DEPTH_FUNC'}, 2932),
-    put({?MODULE, 'GL_DEPTH_RANGE'}, 2928),
-    put({?MODULE, 'GL_DEPTH_WRITEMASK'}, 2930),
-    put({?MODULE, 'GL_DOT3_RGB'}, 34478),
-    put({?MODULE, 'GL_DOT3_RGBA'}, 34479),
-    put({?MODULE, 'GL_DYNAMIC_DRAW'}, 35048),
-    put({?MODULE, 'GL_ELEMENT_ARRAY_BUFFER'}, 34963),
-    put({?MODULE, 'GL_ELEMENT_ARRAY_BUFFER_BINDING'}, 34965),
-    put({?MODULE, 'GL_FRONT_FACE'}, 2886),
-    put({?MODULE, 'GL_GENERATE_MIPMAP'}, 33169),
-    put({?MODULE, 'GL_GENERATE_MIPMAP_HINT'}, 33170),
-    put({?MODULE, 'GL_INTERPOLATE'}, 34165),
-    put({?MODULE, 'GL_LINE_WIDTH'}, 2849),
-    put({?MODULE, 'GL_LOGIC_OP_MODE'}, 3056),
-    put({?MODULE, 'GL_MATRIX_MODE'}, 2976),
-    put({?MODULE, 'GL_MAX_CLIP_PLANES'}, 3378),
-    put({?MODULE, 'GL_MODELVIEW_MATRIX'}, 2982),
-    put({?MODULE, 'GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES'}, 35213),
-    put({?MODULE, 'GL_MODELVIEW_STACK_DEPTH'}, 2979),
-    put({?MODULE, 'GL_NORMAL_ARRAY_BUFFER_BINDING'}, 34967),
-    put({?MODULE, 'GL_NORMAL_ARRAY_POINTER'}, 32911),
-    put({?MODULE, 'GL_NORMAL_ARRAY_STRIDE'}, 32895),
-    put({?MODULE, 'GL_NORMAL_ARRAY_TYPE'}, 32894),
-    put({?MODULE, 'GL_OPERAND0_ALPHA'}, 34200),
-    put({?MODULE, 'GL_OPERAND0_RGB'}, 34192),
-    put({?MODULE, 'GL_OPERAND1_ALPHA'}, 34201),
-    put({?MODULE, 'GL_OPERAND1_RGB'}, 34193),
-    put({?MODULE, 'GL_OPERAND2_ALPHA'}, 34202),
-    put({?MODULE, 'GL_OPERAND2_RGB'}, 34194),
-    put({?MODULE, 'GL_POINT_DISTANCE_ATTENUATION'}, 33065),
-    put({?MODULE, 'GL_POINT_FADE_THRESHOLD_SIZE'}, 33064),
-    put({?MODULE, 'GL_POINT_SIZE'}, 2833),
-    put({?MODULE, 'GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES'}, 35743),
-    put({?MODULE, 'GL_POINT_SIZE_ARRAY_OES'}, 35740),
-    put({?MODULE, 'GL_POINT_SIZE_ARRAY_POINTER_OES'}, 35212),
-    put({?MODULE, 'GL_POINT_SIZE_ARRAY_STRIDE_OES'}, 35211),
-    put({?MODULE, 'GL_POINT_SIZE_ARRAY_TYPE_OES'}, 35210),
-    put({?MODULE, 'GL_POINT_SIZE_MAX'}, 33063),
-    put({?MODULE, 'GL_POINT_SIZE_MIN'}, 33062),
-    put({?MODULE, 'GL_POINT_SPRITE_OES'}, 34913),
-    put({?MODULE, 'GL_POLYGON_OFFSET_FACTOR'}, 32824),
-    put({?MODULE, 'GL_POLYGON_OFFSET_UNITS'}, 10752),
-    put({?MODULE, 'GL_PREVIOUS'}, 34168),
-    put({?MODULE, 'GL_PRIMARY_COLOR'}, 34167),
-    put({?MODULE, 'GL_PROJECTION_MATRIX'}, 2983),
-    put({?MODULE, 'GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES'}, 35214),
-    put({?MODULE, 'GL_PROJECTION_STACK_DEPTH'}, 2980),
-    put({?MODULE, 'GL_RGB_SCALE'}, 34163),
-    put({?MODULE, 'GL_SAMPLE_BUFFERS'}, 32936),
-    put({?MODULE, 'GL_SAMPLE_COVERAGE_INVERT'}, 32939),
-    put({?MODULE, 'GL_SAMPLE_COVERAGE_VALUE'}, 32938),
-    put({?MODULE, 'GL_SAMPLES'}, 32937),
-    put({?MODULE, 'GL_SCISSOR_BOX'}, 3088),
-    put({?MODULE, 'GL_SHADE_MODEL'}, 2900),
-    put({?MODULE, 'GL_SRC0_ALPHA'}, 34184),
-    put({?MODULE, 'GL_SRC0_RGB'}, 34176),
-    put({?MODULE, 'GL_SRC1_ALPHA'}, 34185),
-    put({?MODULE, 'GL_SRC1_RGB'}, 34177),
-    put({?MODULE, 'GL_SRC2_ALPHA'}, 34186),
-    put({?MODULE, 'GL_SRC2_RGB'}, 34178),
-    put({?MODULE, 'GL_STATIC_DRAW'}, 35044),
-    put({?MODULE, 'GL_STENCIL_CLEAR_VALUE'}, 2961),
-    put({?MODULE, 'GL_STENCIL_FAIL'}, 2964),
-    put({?MODULE, 'GL_STENCIL_FUNC'}, 2962),
-    put({?MODULE, 'GL_STENCIL_PASS_DEPTH_FAIL'}, 2965),
-    put({?MODULE, 'GL_STENCIL_PASS_DEPTH_PASS'}, 2966),
-    put({?MODULE, 'GL_STENCIL_REF'}, 2967),
-    put({?MODULE, 'GL_STENCIL_VALUE_MASK'}, 2963),
-    put({?MODULE, 'GL_STENCIL_WRITEMASK'}, 2968),
-    put({?MODULE, 'GL_SUBTRACT'}, 34023),
-    put({?MODULE, 'GL_TEXTURE_BINDING_2D'}, 32873),
-    put({?MODULE, 'GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING'}, 34970),
-    put({?MODULE, 'GL_TEXTURE_COORD_ARRAY_POINTER'}, 32914),
-    put({?MODULE, 'GL_TEXTURE_COORD_ARRAY_SIZE'}, 32904),
-    put({?MODULE, 'GL_TEXTURE_COORD_ARRAY_STRIDE'}, 32906),
-    put({?MODULE, 'GL_TEXTURE_COORD_ARRAY_TYPE'}, 32905),
-    put({?MODULE, 'GL_TEXTURE_MATRIX'}, 2984),
-    put({?MODULE, 'GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES'}, 35215),
-    put({?MODULE, 'GL_TEXTURE_STACK_DEPTH'}, 2981),
-    put({?MODULE, 'GL_VERTEX_ARRAY_BUFFER_BINDING'}, 34966),
-    put({?MODULE, 'GL_VERTEX_ARRAY_POINTER'}, 32910),
-    put({?MODULE, 'GL_VERTEX_ARRAY_SIZE'}, 32890),
-    put({?MODULE, 'GL_VERTEX_ARRAY_STRIDE'}, 32892),
-    put({?MODULE, 'GL_VERTEX_ARRAY_TYPE'}, 32891),
-    put({?MODULE, 'GL_VIEWPORT'}, 2978),
-    put({?MODULE, 'GL_WRITE_ONLY'}, 35001),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_GL_ACTIVE_TEXTURE(), do: 34016
+  def jstatic_set_GL_ACTIVE_TEXTURE(value), do: JR.static_put(__MODULE__, :GL_ACTIVE_TEXTURE, value)
+def jstatic_GL_ADD_SIGNED(), do: 34164
+  def jstatic_set_GL_ADD_SIGNED(value), do: JR.static_put(__MODULE__, :GL_ADD_SIGNED, value)
+def jstatic_GL_ALPHA_SCALE(), do: 3356
+  def jstatic_set_GL_ALPHA_SCALE(value), do: JR.static_put(__MODULE__, :GL_ALPHA_SCALE, value)
+def jstatic_GL_ALPHA_TEST_FUNC(), do: 3009
+  def jstatic_set_GL_ALPHA_TEST_FUNC(value), do: JR.static_put(__MODULE__, :GL_ALPHA_TEST_FUNC, value)
+def jstatic_GL_ALPHA_TEST_REF(), do: 3010
+  def jstatic_set_GL_ALPHA_TEST_REF(value), do: JR.static_put(__MODULE__, :GL_ALPHA_TEST_REF, value)
+def jstatic_GL_ARRAY_BUFFER(), do: 34962
+  def jstatic_set_GL_ARRAY_BUFFER(value), do: JR.static_put(__MODULE__, :GL_ARRAY_BUFFER, value)
+def jstatic_GL_ARRAY_BUFFER_BINDING(), do: 34964
+  def jstatic_set_GL_ARRAY_BUFFER_BINDING(value), do: JR.static_put(__MODULE__, :GL_ARRAY_BUFFER_BINDING, value)
+def jstatic_GL_BLEND_DST(), do: 3040
+  def jstatic_set_GL_BLEND_DST(value), do: JR.static_put(__MODULE__, :GL_BLEND_DST, value)
+def jstatic_GL_BLEND_SRC(), do: 3041
+  def jstatic_set_GL_BLEND_SRC(value), do: JR.static_put(__MODULE__, :GL_BLEND_SRC, value)
+def jstatic_GL_BUFFER_ACCESS(), do: 35003
+  def jstatic_set_GL_BUFFER_ACCESS(value), do: JR.static_put(__MODULE__, :GL_BUFFER_ACCESS, value)
+def jstatic_GL_BUFFER_SIZE(), do: 34660
+  def jstatic_set_GL_BUFFER_SIZE(value), do: JR.static_put(__MODULE__, :GL_BUFFER_SIZE, value)
+def jstatic_GL_BUFFER_USAGE(), do: 34661
+  def jstatic_set_GL_BUFFER_USAGE(value), do: JR.static_put(__MODULE__, :GL_BUFFER_USAGE, value)
+def jstatic_GL_CLIENT_ACTIVE_TEXTURE(), do: 34017
+  def jstatic_set_GL_CLIENT_ACTIVE_TEXTURE(value), do: JR.static_put(__MODULE__, :GL_CLIENT_ACTIVE_TEXTURE, value)
+def jstatic_GL_CLIP_PLANE0(), do: 12288
+  def jstatic_set_GL_CLIP_PLANE0(value), do: JR.static_put(__MODULE__, :GL_CLIP_PLANE0, value)
+def jstatic_GL_CLIP_PLANE1(), do: 12289
+  def jstatic_set_GL_CLIP_PLANE1(value), do: JR.static_put(__MODULE__, :GL_CLIP_PLANE1, value)
+def jstatic_GL_CLIP_PLANE2(), do: 12290
+  def jstatic_set_GL_CLIP_PLANE2(value), do: JR.static_put(__MODULE__, :GL_CLIP_PLANE2, value)
+def jstatic_GL_CLIP_PLANE3(), do: 12291
+  def jstatic_set_GL_CLIP_PLANE3(value), do: JR.static_put(__MODULE__, :GL_CLIP_PLANE3, value)
+def jstatic_GL_CLIP_PLANE4(), do: 12292
+  def jstatic_set_GL_CLIP_PLANE4(value), do: JR.static_put(__MODULE__, :GL_CLIP_PLANE4, value)
+def jstatic_GL_CLIP_PLANE5(), do: 12293
+  def jstatic_set_GL_CLIP_PLANE5(value), do: JR.static_put(__MODULE__, :GL_CLIP_PLANE5, value)
+def jstatic_GL_COLOR_ARRAY_BUFFER_BINDING(), do: 34968
+  def jstatic_set_GL_COLOR_ARRAY_BUFFER_BINDING(value), do: JR.static_put(__MODULE__, :GL_COLOR_ARRAY_BUFFER_BINDING, value)
+def jstatic_GL_COLOR_ARRAY_POINTER(), do: 32912
+  def jstatic_set_GL_COLOR_ARRAY_POINTER(value), do: JR.static_put(__MODULE__, :GL_COLOR_ARRAY_POINTER, value)
+def jstatic_GL_COLOR_ARRAY_SIZE(), do: 32897
+  def jstatic_set_GL_COLOR_ARRAY_SIZE(value), do: JR.static_put(__MODULE__, :GL_COLOR_ARRAY_SIZE, value)
+def jstatic_GL_COLOR_ARRAY_STRIDE(), do: 32899
+  def jstatic_set_GL_COLOR_ARRAY_STRIDE(value), do: JR.static_put(__MODULE__, :GL_COLOR_ARRAY_STRIDE, value)
+def jstatic_GL_COLOR_ARRAY_TYPE(), do: 32898
+  def jstatic_set_GL_COLOR_ARRAY_TYPE(value), do: JR.static_put(__MODULE__, :GL_COLOR_ARRAY_TYPE, value)
+def jstatic_GL_COLOR_CLEAR_VALUE(), do: 3106
+  def jstatic_set_GL_COLOR_CLEAR_VALUE(value), do: JR.static_put(__MODULE__, :GL_COLOR_CLEAR_VALUE, value)
+def jstatic_GL_COLOR_WRITEMASK(), do: 3107
+  def jstatic_set_GL_COLOR_WRITEMASK(value), do: JR.static_put(__MODULE__, :GL_COLOR_WRITEMASK, value)
+def jstatic_GL_COMBINE(), do: 34160
+  def jstatic_set_GL_COMBINE(value), do: JR.static_put(__MODULE__, :GL_COMBINE, value)
+def jstatic_GL_COMBINE_ALPHA(), do: 34162
+  def jstatic_set_GL_COMBINE_ALPHA(value), do: JR.static_put(__MODULE__, :GL_COMBINE_ALPHA, value)
+def jstatic_GL_COMBINE_RGB(), do: 34161
+  def jstatic_set_GL_COMBINE_RGB(value), do: JR.static_put(__MODULE__, :GL_COMBINE_RGB, value)
+def jstatic_GL_CONSTANT(), do: 34166
+  def jstatic_set_GL_CONSTANT(value), do: JR.static_put(__MODULE__, :GL_CONSTANT, value)
+def jstatic_GL_COORD_REPLACE_OES(), do: 34914
+  def jstatic_set_GL_COORD_REPLACE_OES(value), do: JR.static_put(__MODULE__, :GL_COORD_REPLACE_OES, value)
+def jstatic_GL_CULL_FACE_MODE(), do: 2885
+  def jstatic_set_GL_CULL_FACE_MODE(value), do: JR.static_put(__MODULE__, :GL_CULL_FACE_MODE, value)
+def jstatic_GL_CURRENT_COLOR(), do: 2816
+  def jstatic_set_GL_CURRENT_COLOR(value), do: JR.static_put(__MODULE__, :GL_CURRENT_COLOR, value)
+def jstatic_GL_CURRENT_NORMAL(), do: 2818
+  def jstatic_set_GL_CURRENT_NORMAL(value), do: JR.static_put(__MODULE__, :GL_CURRENT_NORMAL, value)
+def jstatic_GL_CURRENT_TEXTURE_COORDS(), do: 2819
+  def jstatic_set_GL_CURRENT_TEXTURE_COORDS(value), do: JR.static_put(__MODULE__, :GL_CURRENT_TEXTURE_COORDS, value)
+def jstatic_GL_DEPTH_CLEAR_VALUE(), do: 2931
+  def jstatic_set_GL_DEPTH_CLEAR_VALUE(value), do: JR.static_put(__MODULE__, :GL_DEPTH_CLEAR_VALUE, value)
+def jstatic_GL_DEPTH_FUNC(), do: 2932
+  def jstatic_set_GL_DEPTH_FUNC(value), do: JR.static_put(__MODULE__, :GL_DEPTH_FUNC, value)
+def jstatic_GL_DEPTH_RANGE(), do: 2928
+  def jstatic_set_GL_DEPTH_RANGE(value), do: JR.static_put(__MODULE__, :GL_DEPTH_RANGE, value)
+def jstatic_GL_DEPTH_WRITEMASK(), do: 2930
+  def jstatic_set_GL_DEPTH_WRITEMASK(value), do: JR.static_put(__MODULE__, :GL_DEPTH_WRITEMASK, value)
+def jstatic_GL_DOT3_RGB(), do: 34478
+  def jstatic_set_GL_DOT3_RGB(value), do: JR.static_put(__MODULE__, :GL_DOT3_RGB, value)
+def jstatic_GL_DOT3_RGBA(), do: 34479
+  def jstatic_set_GL_DOT3_RGBA(value), do: JR.static_put(__MODULE__, :GL_DOT3_RGBA, value)
+def jstatic_GL_DYNAMIC_DRAW(), do: 35048
+  def jstatic_set_GL_DYNAMIC_DRAW(value), do: JR.static_put(__MODULE__, :GL_DYNAMIC_DRAW, value)
+def jstatic_GL_ELEMENT_ARRAY_BUFFER(), do: 34963
+  def jstatic_set_GL_ELEMENT_ARRAY_BUFFER(value), do: JR.static_put(__MODULE__, :GL_ELEMENT_ARRAY_BUFFER, value)
+def jstatic_GL_ELEMENT_ARRAY_BUFFER_BINDING(), do: 34965
+  def jstatic_set_GL_ELEMENT_ARRAY_BUFFER_BINDING(value), do: JR.static_put(__MODULE__, :GL_ELEMENT_ARRAY_BUFFER_BINDING, value)
+def jstatic_GL_FRONT_FACE(), do: 2886
+  def jstatic_set_GL_FRONT_FACE(value), do: JR.static_put(__MODULE__, :GL_FRONT_FACE, value)
+def jstatic_GL_GENERATE_MIPMAP(), do: 33169
+  def jstatic_set_GL_GENERATE_MIPMAP(value), do: JR.static_put(__MODULE__, :GL_GENERATE_MIPMAP, value)
+def jstatic_GL_GENERATE_MIPMAP_HINT(), do: 33170
+  def jstatic_set_GL_GENERATE_MIPMAP_HINT(value), do: JR.static_put(__MODULE__, :GL_GENERATE_MIPMAP_HINT, value)
+def jstatic_GL_INTERPOLATE(), do: 34165
+  def jstatic_set_GL_INTERPOLATE(value), do: JR.static_put(__MODULE__, :GL_INTERPOLATE, value)
+def jstatic_GL_LINE_WIDTH(), do: 2849
+  def jstatic_set_GL_LINE_WIDTH(value), do: JR.static_put(__MODULE__, :GL_LINE_WIDTH, value)
+def jstatic_GL_LOGIC_OP_MODE(), do: 3056
+  def jstatic_set_GL_LOGIC_OP_MODE(value), do: JR.static_put(__MODULE__, :GL_LOGIC_OP_MODE, value)
+def jstatic_GL_MATRIX_MODE(), do: 2976
+  def jstatic_set_GL_MATRIX_MODE(value), do: JR.static_put(__MODULE__, :GL_MATRIX_MODE, value)
+def jstatic_GL_MAX_CLIP_PLANES(), do: 3378
+  def jstatic_set_GL_MAX_CLIP_PLANES(value), do: JR.static_put(__MODULE__, :GL_MAX_CLIP_PLANES, value)
+def jstatic_GL_MODELVIEW_MATRIX(), do: 2982
+  def jstatic_set_GL_MODELVIEW_MATRIX(value), do: JR.static_put(__MODULE__, :GL_MODELVIEW_MATRIX, value)
+def jstatic_GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES(), do: 35213
+  def jstatic_set_GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES(value), do: JR.static_put(__MODULE__, :GL_MODELVIEW_MATRIX_FLOAT_AS_INT_BITS_OES, value)
+def jstatic_GL_MODELVIEW_STACK_DEPTH(), do: 2979
+  def jstatic_set_GL_MODELVIEW_STACK_DEPTH(value), do: JR.static_put(__MODULE__, :GL_MODELVIEW_STACK_DEPTH, value)
+def jstatic_GL_NORMAL_ARRAY_BUFFER_BINDING(), do: 34967
+  def jstatic_set_GL_NORMAL_ARRAY_BUFFER_BINDING(value), do: JR.static_put(__MODULE__, :GL_NORMAL_ARRAY_BUFFER_BINDING, value)
+def jstatic_GL_NORMAL_ARRAY_POINTER(), do: 32911
+  def jstatic_set_GL_NORMAL_ARRAY_POINTER(value), do: JR.static_put(__MODULE__, :GL_NORMAL_ARRAY_POINTER, value)
+def jstatic_GL_NORMAL_ARRAY_STRIDE(), do: 32895
+  def jstatic_set_GL_NORMAL_ARRAY_STRIDE(value), do: JR.static_put(__MODULE__, :GL_NORMAL_ARRAY_STRIDE, value)
+def jstatic_GL_NORMAL_ARRAY_TYPE(), do: 32894
+  def jstatic_set_GL_NORMAL_ARRAY_TYPE(value), do: JR.static_put(__MODULE__, :GL_NORMAL_ARRAY_TYPE, value)
+def jstatic_GL_OPERAND0_ALPHA(), do: 34200
+  def jstatic_set_GL_OPERAND0_ALPHA(value), do: JR.static_put(__MODULE__, :GL_OPERAND0_ALPHA, value)
+def jstatic_GL_OPERAND0_RGB(), do: 34192
+  def jstatic_set_GL_OPERAND0_RGB(value), do: JR.static_put(__MODULE__, :GL_OPERAND0_RGB, value)
+def jstatic_GL_OPERAND1_ALPHA(), do: 34201
+  def jstatic_set_GL_OPERAND1_ALPHA(value), do: JR.static_put(__MODULE__, :GL_OPERAND1_ALPHA, value)
+def jstatic_GL_OPERAND1_RGB(), do: 34193
+  def jstatic_set_GL_OPERAND1_RGB(value), do: JR.static_put(__MODULE__, :GL_OPERAND1_RGB, value)
+def jstatic_GL_OPERAND2_ALPHA(), do: 34202
+  def jstatic_set_GL_OPERAND2_ALPHA(value), do: JR.static_put(__MODULE__, :GL_OPERAND2_ALPHA, value)
+def jstatic_GL_OPERAND2_RGB(), do: 34194
+  def jstatic_set_GL_OPERAND2_RGB(value), do: JR.static_put(__MODULE__, :GL_OPERAND2_RGB, value)
+def jstatic_GL_POINT_DISTANCE_ATTENUATION(), do: 33065
+  def jstatic_set_GL_POINT_DISTANCE_ATTENUATION(value), do: JR.static_put(__MODULE__, :GL_POINT_DISTANCE_ATTENUATION, value)
+def jstatic_GL_POINT_FADE_THRESHOLD_SIZE(), do: 33064
+  def jstatic_set_GL_POINT_FADE_THRESHOLD_SIZE(value), do: JR.static_put(__MODULE__, :GL_POINT_FADE_THRESHOLD_SIZE, value)
+def jstatic_GL_POINT_SIZE(), do: 2833
+  def jstatic_set_GL_POINT_SIZE(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE, value)
+def jstatic_GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES(), do: 35743
+  def jstatic_set_GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_ARRAY_BUFFER_BINDING_OES, value)
+def jstatic_GL_POINT_SIZE_ARRAY_OES(), do: 35740
+  def jstatic_set_GL_POINT_SIZE_ARRAY_OES(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_ARRAY_OES, value)
+def jstatic_GL_POINT_SIZE_ARRAY_POINTER_OES(), do: 35212
+  def jstatic_set_GL_POINT_SIZE_ARRAY_POINTER_OES(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_ARRAY_POINTER_OES, value)
+def jstatic_GL_POINT_SIZE_ARRAY_STRIDE_OES(), do: 35211
+  def jstatic_set_GL_POINT_SIZE_ARRAY_STRIDE_OES(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_ARRAY_STRIDE_OES, value)
+def jstatic_GL_POINT_SIZE_ARRAY_TYPE_OES(), do: 35210
+  def jstatic_set_GL_POINT_SIZE_ARRAY_TYPE_OES(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_ARRAY_TYPE_OES, value)
+def jstatic_GL_POINT_SIZE_MAX(), do: 33063
+  def jstatic_set_GL_POINT_SIZE_MAX(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_MAX, value)
+def jstatic_GL_POINT_SIZE_MIN(), do: 33062
+  def jstatic_set_GL_POINT_SIZE_MIN(value), do: JR.static_put(__MODULE__, :GL_POINT_SIZE_MIN, value)
+def jstatic_GL_POINT_SPRITE_OES(), do: 34913
+  def jstatic_set_GL_POINT_SPRITE_OES(value), do: JR.static_put(__MODULE__, :GL_POINT_SPRITE_OES, value)
+def jstatic_GL_POLYGON_OFFSET_FACTOR(), do: 32824
+  def jstatic_set_GL_POLYGON_OFFSET_FACTOR(value), do: JR.static_put(__MODULE__, :GL_POLYGON_OFFSET_FACTOR, value)
+def jstatic_GL_POLYGON_OFFSET_UNITS(), do: 10752
+  def jstatic_set_GL_POLYGON_OFFSET_UNITS(value), do: JR.static_put(__MODULE__, :GL_POLYGON_OFFSET_UNITS, value)
+def jstatic_GL_PREVIOUS(), do: 34168
+  def jstatic_set_GL_PREVIOUS(value), do: JR.static_put(__MODULE__, :GL_PREVIOUS, value)
+def jstatic_GL_PRIMARY_COLOR(), do: 34167
+  def jstatic_set_GL_PRIMARY_COLOR(value), do: JR.static_put(__MODULE__, :GL_PRIMARY_COLOR, value)
+def jstatic_GL_PROJECTION_MATRIX(), do: 2983
+  def jstatic_set_GL_PROJECTION_MATRIX(value), do: JR.static_put(__MODULE__, :GL_PROJECTION_MATRIX, value)
+def jstatic_GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES(), do: 35214
+  def jstatic_set_GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES(value), do: JR.static_put(__MODULE__, :GL_PROJECTION_MATRIX_FLOAT_AS_INT_BITS_OES, value)
+def jstatic_GL_PROJECTION_STACK_DEPTH(), do: 2980
+  def jstatic_set_GL_PROJECTION_STACK_DEPTH(value), do: JR.static_put(__MODULE__, :GL_PROJECTION_STACK_DEPTH, value)
+def jstatic_GL_RGB_SCALE(), do: 34163
+  def jstatic_set_GL_RGB_SCALE(value), do: JR.static_put(__MODULE__, :GL_RGB_SCALE, value)
+def jstatic_GL_SAMPLE_BUFFERS(), do: 32936
+  def jstatic_set_GL_SAMPLE_BUFFERS(value), do: JR.static_put(__MODULE__, :GL_SAMPLE_BUFFERS, value)
+def jstatic_GL_SAMPLE_COVERAGE_INVERT(), do: 32939
+  def jstatic_set_GL_SAMPLE_COVERAGE_INVERT(value), do: JR.static_put(__MODULE__, :GL_SAMPLE_COVERAGE_INVERT, value)
+def jstatic_GL_SAMPLE_COVERAGE_VALUE(), do: 32938
+  def jstatic_set_GL_SAMPLE_COVERAGE_VALUE(value), do: JR.static_put(__MODULE__, :GL_SAMPLE_COVERAGE_VALUE, value)
+def jstatic_GL_SAMPLES(), do: 32937
+  def jstatic_set_GL_SAMPLES(value), do: JR.static_put(__MODULE__, :GL_SAMPLES, value)
+def jstatic_GL_SCISSOR_BOX(), do: 3088
+  def jstatic_set_GL_SCISSOR_BOX(value), do: JR.static_put(__MODULE__, :GL_SCISSOR_BOX, value)
+def jstatic_GL_SHADE_MODEL(), do: 2900
+  def jstatic_set_GL_SHADE_MODEL(value), do: JR.static_put(__MODULE__, :GL_SHADE_MODEL, value)
+def jstatic_GL_SRC0_ALPHA(), do: 34184
+  def jstatic_set_GL_SRC0_ALPHA(value), do: JR.static_put(__MODULE__, :GL_SRC0_ALPHA, value)
+def jstatic_GL_SRC0_RGB(), do: 34176
+  def jstatic_set_GL_SRC0_RGB(value), do: JR.static_put(__MODULE__, :GL_SRC0_RGB, value)
+def jstatic_GL_SRC1_ALPHA(), do: 34185
+  def jstatic_set_GL_SRC1_ALPHA(value), do: JR.static_put(__MODULE__, :GL_SRC1_ALPHA, value)
+def jstatic_GL_SRC1_RGB(), do: 34177
+  def jstatic_set_GL_SRC1_RGB(value), do: JR.static_put(__MODULE__, :GL_SRC1_RGB, value)
+def jstatic_GL_SRC2_ALPHA(), do: 34186
+  def jstatic_set_GL_SRC2_ALPHA(value), do: JR.static_put(__MODULE__, :GL_SRC2_ALPHA, value)
+def jstatic_GL_SRC2_RGB(), do: 34178
+  def jstatic_set_GL_SRC2_RGB(value), do: JR.static_put(__MODULE__, :GL_SRC2_RGB, value)
+def jstatic_GL_STATIC_DRAW(), do: 35044
+  def jstatic_set_GL_STATIC_DRAW(value), do: JR.static_put(__MODULE__, :GL_STATIC_DRAW, value)
+def jstatic_GL_STENCIL_CLEAR_VALUE(), do: 2961
+  def jstatic_set_GL_STENCIL_CLEAR_VALUE(value), do: JR.static_put(__MODULE__, :GL_STENCIL_CLEAR_VALUE, value)
+def jstatic_GL_STENCIL_FAIL(), do: 2964
+  def jstatic_set_GL_STENCIL_FAIL(value), do: JR.static_put(__MODULE__, :GL_STENCIL_FAIL, value)
+def jstatic_GL_STENCIL_FUNC(), do: 2962
+  def jstatic_set_GL_STENCIL_FUNC(value), do: JR.static_put(__MODULE__, :GL_STENCIL_FUNC, value)
+def jstatic_GL_STENCIL_PASS_DEPTH_FAIL(), do: 2965
+  def jstatic_set_GL_STENCIL_PASS_DEPTH_FAIL(value), do: JR.static_put(__MODULE__, :GL_STENCIL_PASS_DEPTH_FAIL, value)
+def jstatic_GL_STENCIL_PASS_DEPTH_PASS(), do: 2966
+  def jstatic_set_GL_STENCIL_PASS_DEPTH_PASS(value), do: JR.static_put(__MODULE__, :GL_STENCIL_PASS_DEPTH_PASS, value)
+def jstatic_GL_STENCIL_REF(), do: 2967
+  def jstatic_set_GL_STENCIL_REF(value), do: JR.static_put(__MODULE__, :GL_STENCIL_REF, value)
+def jstatic_GL_STENCIL_VALUE_MASK(), do: 2963
+  def jstatic_set_GL_STENCIL_VALUE_MASK(value), do: JR.static_put(__MODULE__, :GL_STENCIL_VALUE_MASK, value)
+def jstatic_GL_STENCIL_WRITEMASK(), do: 2968
+  def jstatic_set_GL_STENCIL_WRITEMASK(value), do: JR.static_put(__MODULE__, :GL_STENCIL_WRITEMASK, value)
+def jstatic_GL_SUBTRACT(), do: 34023
+  def jstatic_set_GL_SUBTRACT(value), do: JR.static_put(__MODULE__, :GL_SUBTRACT, value)
+def jstatic_GL_TEXTURE_BINDING_2D(), do: 32873
+  def jstatic_set_GL_TEXTURE_BINDING_2D(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_BINDING_2D, value)
+def jstatic_GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING(), do: 34970
+  def jstatic_set_GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_COORD_ARRAY_BUFFER_BINDING, value)
+def jstatic_GL_TEXTURE_COORD_ARRAY_POINTER(), do: 32914
+  def jstatic_set_GL_TEXTURE_COORD_ARRAY_POINTER(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_COORD_ARRAY_POINTER, value)
+def jstatic_GL_TEXTURE_COORD_ARRAY_SIZE(), do: 32904
+  def jstatic_set_GL_TEXTURE_COORD_ARRAY_SIZE(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_COORD_ARRAY_SIZE, value)
+def jstatic_GL_TEXTURE_COORD_ARRAY_STRIDE(), do: 32906
+  def jstatic_set_GL_TEXTURE_COORD_ARRAY_STRIDE(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_COORD_ARRAY_STRIDE, value)
+def jstatic_GL_TEXTURE_COORD_ARRAY_TYPE(), do: 32905
+  def jstatic_set_GL_TEXTURE_COORD_ARRAY_TYPE(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_COORD_ARRAY_TYPE, value)
+def jstatic_GL_TEXTURE_MATRIX(), do: 2984
+  def jstatic_set_GL_TEXTURE_MATRIX(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_MATRIX, value)
+def jstatic_GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES(), do: 35215
+  def jstatic_set_GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_MATRIX_FLOAT_AS_INT_BITS_OES, value)
+def jstatic_GL_TEXTURE_STACK_DEPTH(), do: 2981
+  def jstatic_set_GL_TEXTURE_STACK_DEPTH(value), do: JR.static_put(__MODULE__, :GL_TEXTURE_STACK_DEPTH, value)
+def jstatic_GL_VERTEX_ARRAY_BUFFER_BINDING(), do: 34966
+  def jstatic_set_GL_VERTEX_ARRAY_BUFFER_BINDING(value), do: JR.static_put(__MODULE__, :GL_VERTEX_ARRAY_BUFFER_BINDING, value)
+def jstatic_GL_VERTEX_ARRAY_POINTER(), do: 32910
+  def jstatic_set_GL_VERTEX_ARRAY_POINTER(value), do: JR.static_put(__MODULE__, :GL_VERTEX_ARRAY_POINTER, value)
+def jstatic_GL_VERTEX_ARRAY_SIZE(), do: 32890
+  def jstatic_set_GL_VERTEX_ARRAY_SIZE(value), do: JR.static_put(__MODULE__, :GL_VERTEX_ARRAY_SIZE, value)
+def jstatic_GL_VERTEX_ARRAY_STRIDE(), do: 32892
+  def jstatic_set_GL_VERTEX_ARRAY_STRIDE(value), do: JR.static_put(__MODULE__, :GL_VERTEX_ARRAY_STRIDE, value)
+def jstatic_GL_VERTEX_ARRAY_TYPE(), do: 32891
+  def jstatic_set_GL_VERTEX_ARRAY_TYPE(value), do: JR.static_put(__MODULE__, :GL_VERTEX_ARRAY_TYPE, value)
+def jstatic_GL_VIEWPORT(), do: 2978
+  def jstatic_set_GL_VIEWPORT(value), do: JR.static_put(__MODULE__, :GL_VIEWPORT, value)
+def jstatic_GL_WRITE_ONLY(), do: 35001
+  def jstatic_set_GL_WRITE_ONLY(value), do: JR.static_put(__MODULE__, :GL_WRITE_ONLY, value)
 
 
-glBindBuffer(This, Target, Buffer) when is_integer(Target), is_integer(Buffer) ->
-    erlang:error({abstract_method, glBindBuffer}).
+  def jm_glBindBuffer(this, p_target, p_buffer) when is_integer(p_target) and is_integer(p_buffer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glBindBuffer")})
+    end)
+  end
 
-glBufferData(This, Target, Size, Data, Usage) when is_integer(Target), is_integer(Size), is_integer(Usage) ->
-    erlang:error({abstract_method, glBufferData}).
 
-glBufferSubData(This, Target, Offset, Size, Data) when is_integer(Target), is_integer(Offset), is_integer(Size) ->
-    erlang:error({abstract_method, glBufferSubData}).
+  def jm_glBufferData(this, p_target, p_size, p_data, p_usage) when is_integer(p_target) and is_integer(p_size) and is_integer(p_usage) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glBufferData")})
+    end)
+  end
 
-glClipPlanef(This, Plane, Equation, Offset) when is_integer(Plane), (is_tuple(Equation) orelse Equation =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glClipPlanef}).
 
-glClipPlanef(This, Plane, Equation) when is_integer(Plane) ->
-    erlang:error({abstract_method, glClipPlanef}).
+  def jm_glBufferSubData(this, p_target, p_offset, p_size, p_data) when is_integer(p_target) and is_integer(p_offset) and is_integer(p_size) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glBufferSubData")})
+    end)
+  end
 
-glColor4ub(This, Red, Green, Blue, Alpha) when is_integer(Red), is_integer(Green), is_integer(Blue), is_integer(Alpha) ->
-    erlang:error({abstract_method, glColor4ub}).
 
-glColorPointer(This, Size, Type, Stride, Offset) when is_integer(Size), is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-    erlang:error({abstract_method, glColorPointer}).
+  def jm_glClipPlanef(this, p_plane, p_equation, p_offset) when is_integer(p_plane) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glClipPlanef")})
+    end)
+  end
 
-glDeleteBuffers(This, N, Buffers, Offset) when is_integer(N), (is_tuple(Buffers) orelse Buffers =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glDeleteBuffers}).
 
-glDeleteBuffers(This, N, Buffers) when is_integer(N) ->
-    erlang:error({abstract_method, glDeleteBuffers}).
+  def jm_glClipPlanef(this, p_plane, p_equation) when is_integer(p_plane) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glClipPlanef")})
+    end)
+  end
 
-glDrawElements(This, Mode, Count, Type, Offset) when is_integer(Mode), is_integer(Count), is_integer(Type), is_integer(Offset) ->
-    erlang:error({abstract_method, glDrawElements}).
 
-glGenBuffers(This, N, Buffers, Offset) when is_integer(N), (is_tuple(Buffers) orelse Buffers =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGenBuffers}).
+  def jm_glColor4ub(this, p_red, p_green, p_blue, p_alpha) when is_integer(p_red) and is_integer(p_green) and is_integer(p_blue) and is_integer(p_alpha) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glColor4ub")})
+    end)
+  end
 
-glGenBuffers(This, N, Buffers) when is_integer(N) ->
-    erlang:error({abstract_method, glGenBuffers}).
 
-glGetBufferParameteriv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetBufferParameteriv}).
+  def jm_glColorPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glColorPointer")})
+    end)
+  end
 
-glGetBufferParameteriv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-    erlang:error({abstract_method, glGetBufferParameteriv}).
 
-glGetClipPlanef(This, Pname, Eqn, Offset) when is_integer(Pname), (is_tuple(Eqn) orelse Eqn =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetClipPlanef}).
+  def jm_glDeleteBuffers(this, p_n, p_buffers, p_offset) when is_integer(p_n) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glDeleteBuffers")})
+    end)
+  end
 
-glGetClipPlanef(This, Pname, Eqn) when is_integer(Pname) ->
-    erlang:error({abstract_method, glGetClipPlanef}).
 
-glGetFloatv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetFloatv}).
+  def jm_glDeleteBuffers(this, p_n, p_buffers) when is_integer(p_n) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glDeleteBuffers")})
+    end)
+  end
 
-glGetFloatv(This, Pname, Params) when is_integer(Pname) ->
-    erlang:error({abstract_method, glGetFloatv}).
 
-glGetLightfv(This, Light, Pname, Params, Offset) when is_integer(Light), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetLightfv}).
+  def jm_glDrawElements(this, p_mode, p_count, p_type, p_offset) when is_integer(p_mode) and is_integer(p_count) and is_integer(p_type) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glDrawElements")})
+    end)
+  end
 
-glGetLightfv(This, Light, Pname, Params) when is_integer(Light), is_integer(Pname) ->
-    erlang:error({abstract_method, glGetLightfv}).
 
-glGetMaterialfv(This, Face, Pname, Params, Offset) when is_integer(Face), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetMaterialfv}).
+  def jm_glGenBuffers(this, p_n, p_buffers, p_offset) when is_integer(p_n) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGenBuffers")})
+    end)
+  end
 
-glGetMaterialfv(This, Face, Pname, Params) when is_integer(Face), is_integer(Pname) ->
-    erlang:error({abstract_method, glGetMaterialfv}).
 
-glGetTexEnviv(This, Env, Pname, Params, Offset) when is_integer(Env), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetTexEnviv}).
+  def jm_glGenBuffers(this, p_n, p_buffers) when is_integer(p_n) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGenBuffers")})
+    end)
+  end
 
-glGetTexEnviv(This, Env, Pname, Params) when is_integer(Env), is_integer(Pname) ->
-    erlang:error({abstract_method, glGetTexEnviv}).
 
-glGetTexParameterfv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetTexParameterfv}).
+  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetBufferParameteriv")})
+    end)
+  end
 
-glGetTexParameterfv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-    erlang:error({abstract_method, glGetTexParameterfv}).
 
-glGetTexParameteriv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glGetTexParameteriv}).
+  def jm_glGetBufferParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetBufferParameteriv")})
+    end)
+  end
 
-glGetTexParameteriv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-    erlang:error({abstract_method, glGetTexParameteriv}).
 
-glIsBuffer(This, Buffer) when is_integer(Buffer) ->
-    erlang:error({abstract_method, glIsBuffer}).
+  def jm_glGetClipPlanef(this, p_pname, p_eqn, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetClipPlanef")})
+    end)
+  end
 
-glIsEnabled(This, Cap) when is_integer(Cap) ->
-    erlang:error({abstract_method, glIsEnabled}).
 
-glIsTexture(This, Texture) when is_integer(Texture) ->
-    erlang:error({abstract_method, glIsTexture}).
+  def jm_glGetClipPlanef(this, p_pname, p_eqn) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetClipPlanef")})
+    end)
+  end
 
-glNormalPointer(This, Type, Stride, Offset) when is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-    erlang:error({abstract_method, glNormalPointer}).
 
-glPointParameterf(This, Pname, Param) when is_integer(Pname), is_number(Param) ->
-    erlang:error({abstract_method, glPointParameterf}).
+  def jm_glGetFloatv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetFloatv")})
+    end)
+  end
 
-glPointParameterfv(This, Pname, Params, Offset) when is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glPointParameterfv}).
 
-glPointParameterfv(This, Pname, Params) when is_integer(Pname) ->
-    erlang:error({abstract_method, glPointParameterfv}).
+  def jm_glGetFloatv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetFloatv")})
+    end)
+  end
 
-glTexCoordPointer(This, Size, Type, Stride, Offset) when is_integer(Size), is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-    erlang:error({abstract_method, glTexCoordPointer}).
 
-glTexEnvi(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_integer(Param) ->
-    erlang:error({abstract_method, glTexEnvi}).
+  def jm_glGetLightfv(this, p_light, p_pname, p_params, p_offset) when is_integer(p_light) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetLightfv")})
+    end)
+  end
 
-glTexEnviv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glTexEnviv}).
 
-glTexEnviv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-    erlang:error({abstract_method, glTexEnviv}).
+  def jm_glGetLightfv(this, p_light, p_pname, p_params) when is_integer(p_light) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetLightfv")})
+    end)
+  end
 
-glTexParameterfv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glTexParameterfv}).
 
-glTexParameterfv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-    erlang:error({abstract_method, glTexParameterfv}).
+  def jm_glGetMaterialfv(this, p_face, p_pname, p_params, p_offset) when is_integer(p_face) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetMaterialfv")})
+    end)
+  end
 
-glTexParameteri(This, Target, Pname, Param) when is_integer(Target), is_integer(Pname), is_integer(Param) ->
-    erlang:error({abstract_method, glTexParameteri}).
 
-glTexParameteriv(This, Target, Pname, Params, Offset) when is_integer(Target), is_integer(Pname), (is_tuple(Params) orelse Params =:= undefined), is_integer(Offset) ->
-    erlang:error({abstract_method, glTexParameteriv}).
+  def jm_glGetMaterialfv(this, p_face, p_pname, p_params) when is_integer(p_face) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetMaterialfv")})
+    end)
+  end
 
-glTexParameteriv(This, Target, Pname, Params) when is_integer(Target), is_integer(Pname) ->
-    erlang:error({abstract_method, glTexParameteriv}).
 
-glVertexPointer(This, Size, Type, Stride, Offset) when is_integer(Size), is_integer(Type), is_integer(Stride), is_integer(Offset) ->
-    erlang:error({abstract_method, glVertexPointer}).
+  def jm_glGetTexEnviv(this, p_env, p_pname, p_params, p_offset) when is_integer(p_env) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetTexEnviv")})
+    end)
+  end
+
+
+  def jm_glGetTexEnviv(this, p_env, p_pname, p_params) when is_integer(p_env) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetTexEnviv")})
+    end)
+  end
+
+
+  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameterfv")})
+    end)
+  end
+
+
+  def jm_glGetTexParameterfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameterfv")})
+    end)
+  end
+
+
+  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameteriv")})
+    end)
+  end
+
+
+  def jm_glGetTexParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glGetTexParameteriv")})
+    end)
+  end
+
+
+  def jm_glIsBuffer(this, p_buffer) when is_integer(p_buffer) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glIsBuffer")})
+    end)
+  end
+
+
+  def jm_glIsEnabled(this, p_cap) when is_integer(p_cap) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glIsEnabled")})
+    end)
+  end
+
+
+  def jm_glIsTexture(this, p_texture) when is_integer(p_texture) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glIsTexture")})
+    end)
+  end
+
+
+  def jm_glNormalPointer(this, p_type, p_stride, p_offset) when is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glNormalPointer")})
+    end)
+  end
+
+
+  def jm_glPointParameterf(this, p_pname, p_param) when is_integer(p_pname) and is_number(p_param) do
+    p_param = JR.f32(p_param)
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glPointParameterf")})
+    end)
+  end
+
+
+  def jm_glPointParameterfv(this, p_pname, p_params, p_offset) when is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glPointParameterfv")})
+    end)
+  end
+
+
+  def jm_glPointParameterfv(this, p_pname, p_params) when is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glPointParameterfv")})
+    end)
+  end
+
+
+  def jm_glTexCoordPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexCoordPointer")})
+    end)
+  end
+
+
+  def jm_glTexEnvi(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexEnvi")})
+    end)
+  end
+
+
+  def jm_glTexEnviv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexEnviv")})
+    end)
+  end
+
+
+  def jm_glTexEnviv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexEnviv")})
+    end)
+  end
+
+
+  def jm_glTexParameterfv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexParameterfv")})
+    end)
+  end
+
+
+  def jm_glTexParameterfv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexParameterfv")})
+    end)
+  end
+
+
+  def jm_glTexParameteri(this, p_target, p_pname, p_param) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_param) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexParameteri")})
+    end)
+  end
+
+
+  def jm_glTexParameteriv(this, p_target, p_pname, p_params, p_offset) when is_integer(p_target) and is_integer(p_pname) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexParameteriv")})
+    end)
+  end
+
+
+  def jm_glTexParameteriv(this, p_target, p_pname, p_params) when is_integer(p_target) and is_integer(p_pname) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glTexParameteriv")})
+    end)
+  end
+
+
+  def jm_glVertexPointer(this, p_size, p_type, p_stride, p_offset) when is_integer(p_size) and is_integer(p_type) and is_integer(p_stride) and is_integer(p_offset) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "glVertexPointer")})
+    end)
+  end
+end
+
 

@@ -1,79 +1,133 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io
-% import java.io.FileInputStream
-% import java.io.FileNotFoundException
-% import java.io.IOException
-% import java.io.InputStream
-% import java.nio.channels.FileChannel
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io
 
--module('AbFileInputStream').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AbFileInputStream do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InputStream', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: J.InputStream
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, fileInputStream}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(FileInputStream) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FileInputStream),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :fileInputStream, nil)
+    nil
+  end
 
-'$init'(This, FileInputStream) ->
-    'InputStream':'$init'(This),
-    init_fields(This),
-        put({This, fileInputStream}, FileInputStream).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-mark(This, Readlimit) when is_integer(Readlimit) ->
-        (get({get({This, fileInputStream}), '$class'})):mark(get({This, fileInputStream}), Readlimit).
 
-markSupported(This) ->
-        (get({get({This, fileInputStream}), '$class'})):markSupported(get({This, fileInputStream})).
+  def jnew(p_fileInputStream) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_fileInputStream)
+    this
+  end
 
-% throws IOException
-reset(This) ->
-        (get({get({This, fileInputStream}), '$class'})):reset(get({This, fileInputStream})).
+  def jinit(this, p_fileInputStream) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      J.InputStream.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :fileInputStream, p_fileInputStream)
+    end)
+  end
 
-% throws IOException
-available(This) ->
-        (get({get({This, fileInputStream}), '$class'})):available(get({This, fileInputStream})).
 
-% throws IOException
-close(This) ->
-        (get({get({This, fileInputStream}), '$class'})):close(get({This, fileInputStream})).
+  def jm_mark(this, p_readlimit) when is_integer(p_readlimit) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileInputStream), :jm_mark, [p_readlimit])
+    end)
+  end
 
-getChannel(This) ->
-        (get({get({This, fileInputStream}), '$class'})):getChannel(get({This, fileInputStream})).
+  def jm_mark(this, a1), do: JR.scall(J.InputStream, :jm_mark, [this, a1])
 
-% throws IOException
-read(This) ->
-        (get({get({This, fileInputStream}), '$class'})):read(get({This, fileInputStream})).
 
-% throws IOException
-read(This, B) when (is_tuple(B) orelse B =:= undefined) ->
-        (get({get({This, fileInputStream}), '$class'})):read(get({This, fileInputStream}), B).
+  def jm_markSupported(this) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_markSupported, [])
+  end
 
-% throws IOException
-read(This, Buffer, Offset, Count) when (is_tuple(Buffer) orelse Buffer =:= undefined), is_integer(Offset), is_integer(Count) ->
-        (get({get({This, fileInputStream}), '$class'})):read(get({This, fileInputStream}), Buffer, Offset, Count).
 
-% throws IOException
-skip(This, N) when is_integer(N) ->
-        (get({get({This, fileInputStream}), '$class'})):skip(get({This, fileInputStream}), N).
+  def jm_reset(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileInputStream), :jm_reset, [])
+    end)
+  end
+
+
+  def jm_available(this) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_available, [])
+  end
+
+
+  def jm_close(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :fileInputStream), :jm_close, [])
+    end)
+  end
+
+
+  def jm_getChannel(this) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_getChannel, [])
+  end
+
+
+  def jm_read(this) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_read, [])
+  end
+
+
+  def jm_read(this, p_b) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_read, [p_b])
+  end
+
+
+  def jm_read(this, p_buffer, p_offset, p_count) when is_integer(p_offset) and is_integer(p_count) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_read, [p_buffer, p_offset, p_count])
+  end
+
+  def jm_read(this, a1, a2, a3), do: JR.scall(J.InputStream, :jm_read, [this, a1, a2, a3])
+
+
+  def jm_skip(this, p_n) when is_integer(p_n) do
+    _ = this
+    JR.call(JR.get(this, :fileInputStream), :jm_skip, [p_n])
+  end
+
+  def jm_skip(this, a1), do: JR.scall(J.InputStream, :jm_skip, [this, a1])
+end
+
 

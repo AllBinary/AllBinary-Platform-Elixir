@@ -1,50 +1,77 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.modules.configuration
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.data.tree.dom.document.XmlDocumentHelper
-% import org.allbinary.data.tree.dom.document.mapping.DomDocumentMappingInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.modules.configuration
 
--module('UserConfigurationDomDocumentMapping').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomDocumentMappingInterface
+defmodule UserConfigurationDomDocumentMapping do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, userConfigurationInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [DomDocumentMappingInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(UserConfigurationInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, UserConfigurationInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :userConfigurationInterface, nil)
+    nil
+  end
 
-'$init'(This, UserConfigurationInterface) ->
-    init_fields(This),
-        put({This, userConfigurationInterface}, UserConfigurationInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-toXmlDoc(This) ->
-        Document = 'DomDocumentHelper':create(),
-        Node = (fun(Target_N65941) -> (get({Target_N65941, '$class'})):toXmlNode(Target_N65941, Document) end)('UserConfigurationView':new(get({This, userConfigurationInterface}))),
-        (get({Document, '$class'})):appendChild(Document, Node),
-        Document.
 
-% throws Exception
-toDomDocumentString(This) ->
-        'XmlDocumentHelper':toString((get({This, '$class'})):toXmlDoc(This)).
+  def jnew(p_userConfigurationInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_userConfigurationInterface)
+    this
+  end
+
+  def jinit(this, p_userConfigurationInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :userConfigurationInterface, p_userConfigurationInterface)
+    end)
+  end
+
+
+  def jm_toXmlDoc(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_document = DomDocumentHelper.jm_create()
+        l_node = JR.call(UserConfigurationView.jnew(JR.get(this, :userConfigurationInterface)), :jm_toXmlNode, [l_document])
+        JR.call(l_document, :jm_appendChild, [l_node])
+        throw({:jreturn, l_document})
+    end)
+  end
+
+
+  def jm_toDomDocumentString(this) do
+    _ = this
+    XmlDocumentHelper.jm_toString(JR.call(this, :jm_toXmlDoc, []))
+  end
+end
+
 

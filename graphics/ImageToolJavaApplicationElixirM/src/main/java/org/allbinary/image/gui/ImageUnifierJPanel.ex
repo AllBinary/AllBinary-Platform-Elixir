@@ -1,366 +1,543 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.image.gui
-% import java.awt.image.BufferedImage
-% import java.io.File
-% import javax.swing
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.file.FileWrapperUtil
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.media.image.ImagePersistanceUtil
-% import org.allbinary.media.image.ImageProcessorInput
-% import org.allbinary.media.image.ImageProcessorInputCompositeInterface
-% import org.allbinary.media.image.ImageStrings
-% import org.allbinary.media.image.ImageUnifierCell
-% import org.allbinary.media.image.ImageUnifierProperties
-% import org.allbinary.media.image.ImageUnifierUtil
-% import org.allbinary.media.image.ImageUtil
-% import org.allbinary.media.image.ImagesRatioUtil
-% import org.allbinary.string.CommonPhoneStrings
-% import org.allbinary.string.CommonSeps
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.image.gui
 
--module('ImageUnifierJPanel').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements ImageProcessorInputCompositeInterface
+defmodule ImageUnifierJPanel do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('JPanel', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JPanel
+  def jinterfaces(), do: [ImageProcessorInputCompositeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, imageStrings}, 'ImageStrings':getInstance()),
-    put({This, imagesRatioUtil}, 'ImagesRatioUtil':getInstance()),
-    put({This, imageProcessorInput}, undefined),
-    put({This, icon}, undefined),
-    put({This, imageUnifierProperties}, undefined),
-    put({This, result}, undefined),
-    put({This, isImageFillIn}, true),
-    put({This, avgRatioJTextField}, undefined),
-    put({This, cellHeightJTextField}, undefined),
-    put({This, cellRatioJTextField}, undefined),
-    put({This, cellWidthJTextField}, undefined),
-    put({This, columnsJTextField}, undefined),
-    put({This, downJButton}, undefined),
-    put({This, fudgeItJButton}, undefined),
-    put({This, imageJList}, undefined),
-    put({This, jButton1}, undefined),
-    put({This, jButton2}, undefined),
-    put({This, jButtonOrder}, undefined),
-    put({This, jLabel1}, undefined),
-    put({This, jLabel2}, undefined),
-    put({This, jLabel3}, undefined),
-    put({This, jLabel4}, undefined),
-    put({This, jLabel5}, undefined),
-    put({This, jLabel6}, undefined),
-    put({This, jPanel1}, undefined),
-    put({This, jScrollPane1}, undefined),
-    put({This, jScrollPane2}, undefined),
-    put({This, rowsJTextField}, undefined),
-    put({This, upJButton}, undefined),
-    ok.
+  def jparam_type(:jm_jButton2ActionPerformed), do: ActionEvent
+  def jparam_type(:jm_columnsJTextFieldKeyPressed), do: J.KeyEvent
+  def jparam_type(:jm_columnsJTextFieldKeyTyped), do: J.KeyEvent
+  def jparam_type(:jm_columnsJTextFieldPropertyChange), do: PropertyChangeEvent
+  def jparam_type(:jm_fudgeItJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_cellHeightJTextFieldActionPerformed), do: ActionEvent
+  def jparam_type(:jm_cellWidthJTextFieldActionPerformed), do: ActionEvent
+  def jparam_type(:jm_columnsJTextFieldActionPerformed), do: ActionEvent
+  def jparam_type(:jm_rowsJTextFieldActionPerformed), do: ActionEvent
+  def jparam_type(:jm_jButton1ActionPerformed), do: ActionEvent
+  def jparam_type(:jm_downJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_upJButtonActionPerformed), do: ActionEvent
+  def jparam_type(:jm_jButtonOrderActionPerformed), do: ActionEvent
+  def jparam_type(:jm_setImageProcessorInput), do: ImageProcessorInput
+  def jparam_type(_), do: nil
 
 
-new(ImageProcessorInput) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageProcessorInput),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :imageStrings, nil)
+    JR.put(this, :imagesRatioUtil, nil)
+    JR.put(this, :imageProcessorInput, nil)
+    JR.put(this, :icon, nil)
+    JR.put(this, :imageUnifierProperties, nil)
+    JR.put(this, :result, nil)
+    JR.put(this, :isImageFillIn, false)
+    JR.put(this, :avgRatioJTextField, nil)
+    JR.put(this, :cellHeightJTextField, nil)
+    JR.put(this, :cellRatioJTextField, nil)
+    JR.put(this, :cellWidthJTextField, nil)
+    JR.put(this, :columnsJTextField, nil)
+    JR.put(this, :downJButton, nil)
+    JR.put(this, :fudgeItJButton, nil)
+    JR.put(this, :imageJList, nil)
+    JR.put(this, :jButton1, nil)
+    JR.put(this, :jButton2, nil)
+    JR.put(this, :jButtonOrder, nil)
+    JR.put(this, :jLabel1, nil)
+    JR.put(this, :jLabel2, nil)
+    JR.put(this, :jLabel3, nil)
+    JR.put(this, :jLabel4, nil)
+    JR.put(this, :jLabel5, nil)
+    JR.put(this, :jLabel6, nil)
+    JR.put(this, :jPanel1, nil)
+    JR.put(this, :jScrollPane1, nil)
+    JR.put(this, :jScrollPane2, nil)
+    JR.put(this, :rowsJTextField, nil)
+    JR.put(this, :upJButton, nil)
+    nil
+  end
 
-'$init'(This, ImageProcessorInput) ->
-    'JPanel':'$init'(This),
-    init_fields(This),
-        (get({This, '$class'})):initComponents(This),
-        (get({This, '$class'})):setImageProcessorInput(This, ImageProcessorInput).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        JR.rput(this, :imageStrings, ImageStrings.jm_getInstance())
+        JR.rput(this, :imagesRatioUtil, ImagesRatioUtil.jm_getInstance())
+        
+        
+        
+        
+        JR.put(this, :isImageFillIn, true)
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-init(This) ->
-        try
-            ImageProcessorInput = (get({This, '$class'})):getImageProcessorInput(This),
-            BufferedImageArray = (get({ImageProcessorInput, '$class'})):getBufferedImageArray(ImageProcessorInput),
-            put({This, icon}, array:new(array:size(BufferedImageArray), {default, undefined})),
-            DefaultListModel = 'DefaultListModel':new(),
-            lists:foreach(fun(Index) ->
-                Width = (fun(Target_N66855) -> (get({Target_N66855, '$class'})):getWidth(Target_N66855) end)(array:get(Index, BufferedImageArray)),
-                Height = (fun(Target_N66913) -> (get({Target_N66913, '$class'})):getHeight(Target_N66913) end)(array:get(Index, BufferedImageArray)),
-                NewWidth = 52,
-                OldRatio = (Width / Height),
-                NewHeight = trunc(((float(NewWidth) / OldRatio))),
-                IconBufferedImage = (fun(Target_N67119) -> (get({Target_N67119, '$class'})):createBufferedImage(Target_N67119, array:get(Index, BufferedImageArray), NewWidth, NewHeight, true) end)('ImageUtil':getInstance()),
-                put({This, icon}, array:set(Index, 'ImageIconUnique':new(IconBufferedImage, Index), get({This, icon}))),
-                (get({DefaultListModel, '$class'})):addElement(DefaultListModel, array:get(Index, get({This, icon})))
-            end, lists:seq(0, array:size(BufferedImageArray) - 1)),
-            (get({get({This, imageJList}), '$class'})):setModel(get({This, imageJList}), DefaultListModel),
-            (get({This, '$class'})):updateOnPropertiesChange(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'INIT'}), E)
-        end.
 
-updateImage(This) ->
-        try
-            BufferedImageArray = (fun(Target_N67594) -> (get({Target_N67594, '$class'})):getBufferedImageArray(Target_N67594) end)((get({This, '$class'})):getImageProcessorInput(This)),
-            TempBufferedImageArray = array:new(array:size(BufferedImageArray), {default, undefined}),
-            lists:foreach(fun(Index) ->
-                IndexedImageIcon = (fun(Target_N67737) -> (get({Target_N67737, '$class'})):getElementAt(Target_N67737, Index) end)((get({get({This, imageJList}), '$class'})):getModel(get({This, imageJList}))),
-                BufferedImage = (fun(Target_N67818) -> (get({Target_N67818, '$class'})):createBufferedImage(Target_N67818, array:get((get({IndexedImageIcon, '$class'})):getId(IndexedImageIcon), BufferedImageArray), (fun(Target_N67871) -> (get({Target_N67871, '$class'})):getWidth(Target_N67871) end)((get({get({This, imageUnifierProperties}), '$class'})):getImageUnifierCell(get({This, imageUnifierProperties}))), (fun(Target_N67898) -> (get({Target_N67898, '$class'})):getHeight(Target_N67898) end)((get({get({This, imageUnifierProperties}), '$class'})):getImageUnifierCell(get({This, imageUnifierProperties}))), false) end)('ImageUtil':getInstance()),
-                array:set(Index, BufferedImage, TempBufferedImageArray)
-            end, lists:seq(0, array:size(BufferedImageArray) - 1)),
-            TotalImages = ((get({get({This, imageUnifierProperties}), '$class'})):getRows(get({This, imageUnifierProperties})) * (get({get({This, imageUnifierProperties}), '$class'})):getColumns(get({This, imageUnifierProperties}))),
-            AverageRatio = (get({get({This, imagesRatioUtil}), '$class'})):getAverage(get({This, imagesRatioUtil}), TempBufferedImageArray, TotalImages),
-            put({local, averageRatioString}, (get({AverageRatio, '$class'})):toString(AverageRatio)),
-            case (string:length(get({local, averageRatioString})) > 4) of
-                true ->
-                put({local, averageRatioString}, string:slice(get({local, averageRatioString}), 0, (4) - (0)));
-                false -> ok
-            end,
-            (get({get({This, avgRatioJTextField}), '$class'})):setText(get({This, avgRatioJTextField}), get({local, averageRatioString})),
-            (get({get({This, fudgeItJButton}), '$class'})):setEnabled(get({This, fudgeItJButton}), false),
-            case (not (get({get({This, imagesRatioUtil}), '$class'})):isEqual(get({This, imagesRatioUtil}), TempBufferedImageArray, TotalImages)) of
-                true ->
-                case get({This, isImageFillIn}) of
-                    true ->
-                    (get({get({This, fudgeItJButton}), '$class'})):setEnabled(get({This, fudgeItJButton}), true);
-                    false -> ok
-                end;
-                false -> ok
-            end,
-            (get({This, '$class'})):updateImage(This, TempBufferedImageArray)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateImage", E)
-        end.
+  def jnew(p_imageProcessorInput) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageProcessorInput)
+    this
+  end
 
-updateImageWithFudgedImages(This) ->
-        try
-            BufferedImageArray = (fun(Target_N68672) -> (get({Target_N68672, '$class'})):getBufferedImageArray(Target_N68672) end)((get({This, '$class'})):getImageProcessorInput(This)),
-            TempBufferedImageArray = array:new(array:size(BufferedImageArray), {default, undefined}),
-            lists:foreach(fun(Index) ->
-                IndexedImageIcon = (fun(Target_N68815) -> (get({Target_N68815, '$class'})):getElementAt(Target_N68815, Index) end)((get({get({This, imageJList}), '$class'})):getModel(get({This, imageJList}))),
-                BufferedImage = (fun(Target_N68896) -> (get({Target_N68896, '$class'})):createBufferedImage(Target_N68896, array:get((get({IndexedImageIcon, '$class'})):getId(IndexedImageIcon), BufferedImageArray), (fun(Target_N68949) -> (get({Target_N68949, '$class'})):getWidth(Target_N68949) end)((get({get({This, imageUnifierProperties}), '$class'})):getImageUnifierCell(get({This, imageUnifierProperties}))), (fun(Target_N68976) -> (get({Target_N68976, '$class'})):getHeight(Target_N68976) end)((get({get({This, imageUnifierProperties}), '$class'})):getImageUnifierCell(get({This, imageUnifierProperties}))), false) end)('ImageUtil':getInstance()),
-                array:set(Index, BufferedImage, TempBufferedImageArray)
-            end, lists:seq(0, array:size(BufferedImageArray) - 1)),
-            TotalImages = ((get({get({This, imageUnifierProperties}), '$class'})):getRows(get({This, imageUnifierProperties})) * (get({get({This, imageUnifierProperties}), '$class'})):getColumns(get({This, imageUnifierProperties}))),
-            AverageRatio = (get({get({This, imagesRatioUtil}), '$class'})):getAverage(get({This, imagesRatioUtil}), TempBufferedImageArray, TotalImages),
-            FudgedBufferedImageArray = (get({get({This, imagesRatioUtil}), '$class'})):fudge(get({This, imagesRatioUtil}), TempBufferedImageArray, TotalImages, AverageRatio),
-            (get({This, '$class'})):updateImage(This, FudgedBufferedImageArray)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "updateImageWithFudgedImages", E)
-        end.
+  def jinit(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JPanel.jinit(this)
+      jinitfields(this)
+        __MODULE__.jm_initComponents(this)
+        JR.call(this, :jm_setImageProcessorInput, [p_imageProcessorInput])
+    end)
+  end
 
-updateImage(This, TempBufferedImageArray) when (is_tuple(TempBufferedImageArray) orelse TempBufferedImageArray =:= undefined) ->
-        put({This, result}, (fun(Target_N69522) -> (get({Target_N69522, '$class'})):getImage(Target_N69522, TempBufferedImageArray, get({This, imageUnifierProperties})) end)('ImageUnifierUtil':getInstance())),
-        Image = 'ImageIcon':new(get({This, result})),
-        Label = 'JLabel':new(Image),
-        (fun(Target_N69690) -> (get({Target_N69690, '$class'})):add(Target_N69690, Label) end)((get({get({This, jScrollPane2}), '$class'})):getViewport(get({This, jScrollPane2}))),
-        (get({This, '$class'})):updateUI(This).
 
-updateOnPropertiesChange(This) ->
-        case (((((fun(Target_N69820) -> (get({Target_N69820, '$class'})):length(Target_N69820) end)((get({get({This, rowsJTextField}), '$class'})):getText(get({This, rowsJTextField}))) > 0) andalso ((fun(Target_N69856) -> (get({Target_N69856, '$class'})):length(Target_N69856) end)((get({get({This, columnsJTextField}), '$class'})):getText(get({This, columnsJTextField}))) > 0)) andalso ((fun(Target_N69893) -> (get({Target_N69893, '$class'})):length(Target_N69893) end)((get({get({This, cellWidthJTextField}), '$class'})):getText(get({This, cellWidthJTextField}))) > 0)) andalso ((fun(Target_N69930) -> (get({Target_N69930, '$class'})):length(Target_N69930) end)((get({get({This, cellHeightJTextField}), '$class'})):getText(get({This, cellHeightJTextField}))) > 0)) of
-            true ->
-            put({This, imageUnifierProperties}, 'ImageUnifierProperties':new()),
-            (get({get({This, imageUnifierProperties}), '$class'})):setRows(get({This, imageUnifierProperties}), (get({get({This, rowsJTextField}), '$class'})):getText(get({This, rowsJTextField}))),
-            (get({get({This, imageUnifierProperties}), '$class'})):setColumns(get({This, imageUnifierProperties}), (get({get({This, columnsJTextField}), '$class'})):getText(get({This, columnsJTextField}))),
-            ImageUnifierCell = 'ImageUnifierCell':new((get({get({This, cellWidthJTextField}), '$class'})):getText(get({This, cellWidthJTextField})), (get({get({This, cellHeightJTextField}), '$class'})):getText(get({This, cellHeightJTextField}))),
-            (get({get({This, imageUnifierProperties}), '$class'})):setImageUnifierCell(get({This, imageUnifierProperties}), ImageUnifierCell),
-            CellRatio = ((float((get({ImageUnifierCell, '$class'})):getWidth(ImageUnifierCell)) / (get({ImageUnifierCell, '$class'})):getHeight(ImageUnifierCell))),
-            put({local, cellRatioString}, (get({CellRatio, '$class'})):toString(CellRatio)),
-            case (string:length(get({local, cellRatioString})) > 4) of
-                true ->
-                put({local, cellRatioString}, string:slice(get({local, cellRatioString}), 0, (4) - (0)));
-                false -> ok
-            end,
-            (get({get({This, cellRatioJTextField}), '$class'})):setText(get({This, cellRatioJTextField}), get({local, cellRatioString})),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_imageProcessorInput = JR.call(this, :jm_getImageProcessorInput, [])
+            l_bufferedImageArray = JR.call(l_imageProcessorInput, :jm_getBufferedImageArray, [])
+            JR.rput(this, :icon, JR.anew(JR.alength(l_bufferedImageArray), nil))
+            l_defaultListModel = DefaultListModel.jnew()
+            (jloop_n76840 = fn jloop_n76840, l_index ->
+              if (l_index < JR.alength(l_bufferedImageArray)) do
+                l_width = JR.call(JR.aget(l_bufferedImageArray, l_index), :jm_getWidth, [])
+                l_height = JR.call(JR.aget(l_bufferedImageArray, l_index), :jm_getHeight, [])
+                l_newWidth = 52
+                l_oldRatio = JR.fdiv(l_width, l_height)
+                l_newHeight = JR.int32(JR.d2i((JR.fdiv((l_newWidth * 1.0), l_oldRatio))))
+                l_iconBufferedImage = JR.call(ImageUtil.jm_getInstance(), :jm_createBufferedImage, [JR.aget(l_bufferedImageArray, l_index), l_newWidth, l_newHeight, true])
+                JR.aset(JR.get(this, :icon), l_index, ImageIconUnique.jnew(l_iconBufferedImage, l_index))
+                JR.call(l_defaultListModel, :jm_addElement, [JR.aget(JR.get(this, :icon), l_index)])
+                jloop_n76840.(jloop_n76840, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n76840.(jloop_n76840, 0))
+            JR.call(JR.get(this, :imageJList), :jm_setModel, [l_defaultListModel])
+            __MODULE__.jm_updateOnPropertiesChange(this)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :INIT), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-initComponents(This) ->
-        CommonPhoneStrings = 'CommonPhoneStrings':getInstance(),
-        put({This, jScrollPane1}, 'JScrollPane':new()),
-        put({This, imageJList}, 'JList':new()),
-        put({This, jScrollPane2}, 'JScrollPane':new()),
-        put({This, jPanel1}, 'JPanel':new()),
-        put({This, jButton1}, 'JButton':new()),
-        put({This, upJButton}, 'JButton':new()),
-        put({This, downJButton}, 'JButton':new()),
-        put({This, fudgeItJButton}, 'JButton':new()),
-        put({This, jLabel2}, 'JLabel':new()),
-        put({This, columnsJTextField}, 'JTextField':new()),
-        put({This, jLabel1}, 'JLabel':new()),
-        put({This, rowsJTextField}, 'JTextField':new()),
-        put({This, jLabel3}, 'JLabel':new()),
-        put({This, cellWidthJTextField}, 'JTextField':new()),
-        put({This, jLabel4}, 'JLabel':new()),
-        put({This, cellHeightJTextField}, 'JTextField':new()),
-        put({This, jLabel5}, 'JLabel':new()),
-        put({This, cellRatioJTextField}, 'JTextField':new()),
-        put({This, jLabel6}, 'JLabel':new()),
-        put({This, avgRatioJTextField}, 'JTextField':new()),
-        put({This, jButton2}, 'JButton':new()),
-        put({This, jButtonOrder}, 'JButton':new()),
-        (get({This, '$class'})):setMinimumSize(This, 'Dimension':new(500, 375)),
-        (get({This, '$class'})):setPreferredSize(This, 'Dimension':new(0, 0)),
-        (get({get({This, imageJList}), '$class'})):setMinimumSize(get({This, imageJList}), 'Dimension':new(50, 0)),
-        (get({get({This, jScrollPane1}), '$class'})):setViewportView(get({This, jScrollPane1}), get({This, imageJList})),
-        (get({get({This, jButton1}), '$class'})):setText(get({This, jButton1}), "Save"),
-        (get({get({This, jButton1}), '$class'})):addActionListener(get({This, jButton1}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, upJButton}), '$class'})):setText(get({This, upJButton}), "Up"),
-        (get({get({This, upJButton}), '$class'})):addActionListener(get({This, upJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, downJButton}), '$class'})):setText(get({This, downJButton}), "Down"),
-        (get({get({This, downJButton}), '$class'})):addActionListener(get({This, downJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, fudgeItJButton}), '$class'})):setText(get({This, fudgeItJButton}), "Fudge It!"),
-        (get({get({This, fudgeItJButton}), '$class'})):addActionListener(get({This, fudgeItJButton}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel2}), '$class'})):setText(get({This, jLabel2}), "Columns:"),
-        (get({get({This, columnsJTextField}), '$class'})):setText(get({This, columnsJTextField}), get({CommonPhoneStrings, 'TWO'})),
-        (get({get({This, columnsJTextField}), '$class'})):addActionListener(get({This, columnsJTextField}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, columnsJTextField}), '$class'})):addPropertyChangeListener(get({This, columnsJTextField}), 'PropertyChangeListener':new() % Java anonymous class body: implement it as a module
-%             ok % propertyChange
-),
-        (get({get({This, columnsJTextField}), '$class'})):addKeyListener(get({This, columnsJTextField}), 'KeyAdapter':new() % Java anonymous class body: implement it as a module
-%             ok % keyPressed
-%             ok % keyTyped
-),
-        (get({get({This, jLabel1}), '$class'})):setText(get({This, jLabel1}), "Rows:"),
-        (get({get({This, rowsJTextField}), '$class'})):setText(get({This, rowsJTextField}), get({CommonPhoneStrings, 'TWO'})),
-        (get({get({This, rowsJTextField}), '$class'})):addActionListener(get({This, rowsJTextField}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel3}), '$class'})):setText(get({This, jLabel3}), "Cell Width:"),
-        (get({get({This, cellWidthJTextField}), '$class'})):setText(get({This, cellWidthJTextField}), "200"),
-        (get({get({This, cellWidthJTextField}), '$class'})):addActionListener(get({This, cellWidthJTextField}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel4}), '$class'})):setText(get({This, jLabel4}), "Cell Height:"),
-        (get({get({This, cellHeightJTextField}), '$class'})):setText(get({This, cellHeightJTextField}), "150"),
-        (get({get({This, cellHeightJTextField}), '$class'})):addActionListener(get({This, cellHeightJTextField}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jLabel5}), '$class'})):setText(get({This, jLabel5}), "Cell Ratio:"),
-        (get({get({This, cellRatioJTextField}), '$class'})):setEditable(get({This, cellRatioJTextField}), false),
-        (get({get({This, jLabel6}), '$class'})):setText(get({This, jLabel6}), "Avg Image Ratio:"),
-        (get({get({This, avgRatioJTextField}), '$class'})):setEditable(get({This, avgRatioJTextField}), false),
-        (get({get({This, jButton2}), '$class'})):setText(get({This, jButton2}), get({get({This, commonStrings}), 'UPDATE'})),
-        (get({get({This, jButton2}), '$class'})):addActionListener(get({This, jButton2}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        (get({get({This, jButtonOrder}), '$class'})):setText(get({This, jButtonOrder}), "Order"),
-        (get({get({This, jButtonOrder}), '$class'})):addActionListener(get({This, jButtonOrder}), 'ActionListener':new() % Java anonymous class body: implement it as a module
-%             ok % actionPerformed
-),
-        JPanel1Layout = 'GroupLayout':new(get({This, jPanel1})),
-        (get({get({This, jPanel1}), '$class'})):setLayout(get({This, jPanel1}), JPanel1Layout),
-        (get({JPanel1Layout, '$class'})):setHorizontalGroup(JPanel1Layout, (fun(Target_N74559) -> (get({Target_N74559, '$class'})):addGroup(Target_N74559, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N74667) -> (get({Target_N74667, '$class'})):addContainerGap(Target_N74667) end)((fun(Target_N74674) -> (get({Target_N74674, '$class'})):addGroup(Target_N74674, (fun(Target_N74707) -> (get({Target_N74707, '$class'})):addComponent(Target_N74707, get({This, jButtonOrder}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74714) -> (get({Target_N74714, '$class'})):addGroup(Target_N74714, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), (fun(Target_N76399) -> (get({Target_N76399, '$class'})):addGroup(Target_N76399, (fun(Target_N76583) -> (get({Target_N76583, '$class'})):addGroup(Target_N76583, (fun(Target_N76722) -> (get({Target_N76722, '$class'})):addGap(Target_N76722, 1, 1, 1) end)((fun(Target_N76729) -> (get({Target_N76729, '$class'})):addComponent(Target_N76729, get({This, columnsJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 102, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout)))) end)((fun(Target_N76590) -> (get({Target_N76590, '$class'})):addComponent(Target_N76590, get({This, rowsJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 103, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((fun(Target_N76406) -> (get({Target_N76406, '$class'})):addPreferredGap(Target_N76406, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N76413) -> (get({Target_N76413, '$class'})):addGroup(Target_N76413, (fun(Target_N76438) -> (get({Target_N76438, '$class'})):addComponent(Target_N76438, get({This, jLabel1})) end)((fun(Target_N76445) -> (get({Target_N76445, '$class'})):addComponent(Target_N76445, get({This, jLabel2})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}))))) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout))))) end)((fun(Target_N74721) -> (get({Target_N74721, '$class'})):addComponent(Target_N74721, get({This, jButton2}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74728) -> (get({Target_N74728, '$class'})):addComponent(Target_N74728, get({This, cellWidthJTextField}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74735) -> (get({Target_N74735, '$class'})):addComponent(Target_N74735, get({This, cellHeightJTextField}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74742) -> (get({Target_N74742, '$class'})):addComponent(Target_N74742, get({This, jLabel5}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74749) -> (get({Target_N74749, '$class'})):addComponent(Target_N74749, get({This, cellRatioJTextField}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74756) -> (get({Target_N74756, '$class'})):addComponent(Target_N74756, get({This, jLabel6}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74763) -> (get({Target_N74763, '$class'})):addComponent(Target_N74763, get({This, avgRatioJTextField}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74770) -> (get({Target_N74770, '$class'})):addGroup(Target_N74770, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), (fun(Target_N75505) -> (get({Target_N75505, '$class'})):addPreferredGap(Target_N75505, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), 96, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N75512) -> (get({Target_N75512, '$class'})):addComponent(Target_N75512, get({This, jLabel4})) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout)))) end)((fun(Target_N74777) -> (get({Target_N74777, '$class'})):addGroup(Target_N74777, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), (fun(Target_N75339) -> (get({Target_N75339, '$class'})):addPreferredGap(Target_N75339, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), 99, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N75346) -> (get({Target_N75346, '$class'})):addComponent(Target_N75346, get({This, jLabel3})) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout)))) end)((fun(Target_N74784) -> (get({Target_N74784, '$class'})):addComponent(Target_N74784, get({This, fudgeItJButton}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74791) -> (get({Target_N74791, '$class'})):addGroup(Target_N74791, (fun(Target_N74930) -> (get({Target_N74930, '$class'})):addComponent(Target_N74930, get({This, downJButton}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 70, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N74937) -> (get({Target_N74937, '$class'})):addPreferredGap(Target_N74937, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), 10, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N74944) -> (get({Target_N74944, '$class'})):addComponent(Target_N74944, get({This, upJButton}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 71, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout))))) end)((fun(Target_N74798) -> (get({Target_N74798, '$class'})):addComponent(Target_N74798, get({This, jButton1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 151, get({'Short', 'MAX_VALUE'})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}))))))))))))))))) end)((fun(Target_N74681) -> (get({Target_N74681, '$class'})):addContainerGap(Target_N74681) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout))))) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({JPanel1Layout, '$class'})):setVerticalGroup(JPanel1Layout, (fun(Target_N76930) -> (get({Target_N76930, '$class'})):addGroup(Target_N76930, (fun(Target_N76998) -> (get({Target_N76998, '$class'})):addGap(Target_N76998, 66, 66, 66) end)((fun(Target_N77005) -> (get({Target_N77005, '$class'})):addComponent(Target_N77005, get({This, avgRatioJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N77012) -> (get({Target_N77012, '$class'})):addPreferredGap(Target_N77012, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77019) -> (get({Target_N77019, '$class'})):addComponent(Target_N77019, get({This, jLabel6})) end)((fun(Target_N77026) -> (get({Target_N77026, '$class'})):addGap(Target_N77026, 7, 7, 7) end)((fun(Target_N77033) -> (get({Target_N77033, '$class'})):addComponent(Target_N77033, get({This, cellRatioJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N77040) -> (get({Target_N77040, '$class'})):addPreferredGap(Target_N77040, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({'Short', 'MAX_VALUE'})) end)((fun(Target_N77047) -> (get({Target_N77047, '$class'})):addComponent(Target_N77047, get({This, jLabel5})) end)((fun(Target_N77054) -> (get({Target_N77054, '$class'})):addPreferredGap(Target_N77054, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77061) -> (get({Target_N77061, '$class'})):addComponent(Target_N77061, get({This, jButton2})) end)((fun(Target_N77068) -> (get({Target_N77068, '$class'})):addPreferredGap(Target_N77068, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77075) -> (get({Target_N77075, '$class'})):addComponent(Target_N77075, get({This, cellHeightJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N77082) -> (get({Target_N77082, '$class'})):addPreferredGap(Target_N77082, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77089) -> (get({Target_N77089, '$class'})):addComponent(Target_N77089, get({This, jLabel4})) end)((fun(Target_N77096) -> (get({Target_N77096, '$class'})):addPreferredGap(Target_N77096, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77103) -> (get({Target_N77103, '$class'})):addComponent(Target_N77103, get({This, cellWidthJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N77110) -> (get({Target_N77110, '$class'})):addPreferredGap(Target_N77110, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77117) -> (get({Target_N77117, '$class'})):addComponent(Target_N77117, get({This, jLabel3})) end)((fun(Target_N77124) -> (get({Target_N77124, '$class'})):addPreferredGap(Target_N77124, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77131) -> (get({Target_N77131, '$class'})):addGroup(Target_N77131, (fun(Target_N77788) -> (get({Target_N77788, '$class'})):addComponent(Target_N77788, get({This, rowsJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N77795) -> (get({Target_N77795, '$class'})):addComponent(Target_N77795, get({This, jLabel1})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N77138) -> (get({Target_N77138, '$class'})):addPreferredGap(Target_N77138, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77145) -> (get({Target_N77145, '$class'})):addGroup(Target_N77145, (fun(Target_N77547) -> (get({Target_N77547, '$class'})):addComponent(Target_N77547, get({This, columnsJTextField}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N77554) -> (get({Target_N77554, '$class'})):addComponent(Target_N77554, get({This, jLabel2})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N77152) -> (get({Target_N77152, '$class'})):addPreferredGap(Target_N77152, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77159) -> (get({Target_N77159, '$class'})):addComponent(Target_N77159, get({This, fudgeItJButton})) end)((fun(Target_N77166) -> (get({Target_N77166, '$class'})):addPreferredGap(Target_N77166, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77173) -> (get({Target_N77173, '$class'})):addComponent(Target_N77173, get({This, jButtonOrder})) end)((fun(Target_N77180) -> (get({Target_N77180, '$class'})):addPreferredGap(Target_N77180, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77187) -> (get({Target_N77187, '$class'})):addGroup(Target_N77187, (fun(Target_N77290) -> (get({Target_N77290, '$class'})):addComponent(Target_N77290, get({This, downJButton})) end)((fun(Target_N77297) -> (get({Target_N77297, '$class'})):addComponent(Target_N77297, get({This, upJButton})) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'BASELINE'}))))) end)((fun(Target_N77194) -> (get({Target_N77194, '$class'})):addPreferredGap(Target_N77194, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N77201) -> (get({Target_N77201, '$class'})):addComponent(Target_N77201, get({This, jButton1})) end)((fun(Target_N77208) -> (get({Target_N77208, '$class'})):addContainerGap(Target_N77208) end)((get({JPanel1Layout, '$class'})):createSequentialGroup(JPanel1Layout))))))))))))))))))))))))))))))))) end)((get({JPanel1Layout, '$class'})):createParallelGroup(JPanel1Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        Layout = 'GroupLayout':new(This),
-        (get({This, '$class'})):setLayout(This, Layout),
-        (get({Layout, '$class'})):setHorizontalGroup(Layout, (fun(Target_N79035) -> (get({Target_N79035, '$class'})):addGroup(Target_N79035, (fun(Target_N79103) -> (get({Target_N79103, '$class'})):addComponent(Target_N79103, get({This, jScrollPane2}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 527, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N79110) -> (get({Target_N79110, '$class'})):addPreferredGap(Target_N79110, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N79117) -> (get({Target_N79117, '$class'})):addComponent(Target_N79117, get({This, jPanel1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((fun(Target_N79124) -> (get({Target_N79124, '$class'})):addPreferredGap(Target_N79124, get({get({get({get({'javax', swing}), 'LayoutStyle'}), 'ComponentPlacement'}), 'RELATED'})) end)((fun(Target_N79131) -> (get({Target_N79131, '$class'})):addComponent(Target_N79131, get({This, jScrollPane1}), get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'}), 84, get({get({get({'javax', swing}), 'GroupLayout'}), 'PREFERRED_SIZE'})) end)((get({Layout, '$class'})):createSequentialGroup(Layout))))))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))),
-        (get({Layout, '$class'})):setVerticalGroup(Layout, (fun(Target_N79519) -> (get({Target_N79519, '$class'})):addGroup(Target_N79519, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'}), (fun(Target_N79627) -> (get({Target_N79627, '$class'})):addContainerGap(Target_N79627) end)((fun(Target_N79634) -> (get({Target_N79634, '$class'})):addGroup(Target_N79634, (fun(Target_N79659) -> (get({Target_N79659, '$class'})):addComponent(Target_N79659, get({This, jScrollPane1}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 445, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N79666) -> (get({Target_N79666, '$class'})):addComponent(Target_N79666, get({This, jScrollPane2}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), get({get({get({'javax', swing}), 'GroupLayout'}), 'DEFAULT_SIZE'}), 445, get({'Short', 'MAX_VALUE'})) end)((fun(Target_N79673) -> (get({Target_N79673, '$class'})):addComponent(Target_N79673, get({This, jPanel1}), get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'}), 0, 445, get({'Short', 'MAX_VALUE'})) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'TRAILING'})))))) end)((get({Layout, '$class'})):createSequentialGroup(Layout)))) end)((get({Layout, '$class'})):createParallelGroup(Layout, get({get({get({get({'javax', swing}), 'GroupLayout'}), 'Alignment'}), 'LEADING'})))).
 
-jButton2ActionPerformed(This, Evt) ->
-        (get({This, '$class'})):updateOnPropertiesChange(This).
+  def jm_updateImage(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_bufferedImageArray = JR.call(JR.call(this, :jm_getImageProcessorInput, []), :jm_getBufferedImageArray, [])
+            l_tempBufferedImageArray = JR.anew(JR.alength(l_bufferedImageArray), nil)
+            (jloop_n77719 = fn jloop_n77719, l_index ->
+              if (l_index < JR.alength(l_bufferedImageArray)) do
+                l_indexedImageIcon = JR.call(JR.call(JR.get(this, :imageJList), :jm_getModel, []), :jm_getElementAt, [l_index])
+                l_bufferedImage = JR.call(ImageUtil.jm_getInstance(), :jm_createBufferedImage, [JR.aget(l_bufferedImageArray, JR.call(l_indexedImageIcon, :jm_getId, [])), JR.call(JR.call(JR.get(this, :imageUnifierProperties), :jm_getImageUnifierCell, []), :jm_getWidth, []), JR.call(JR.call(JR.get(this, :imageUnifierProperties), :jm_getImageUnifierCell, []), :jm_getHeight, []), false])
+                JR.aset(l_tempBufferedImageArray, l_index, l_bufferedImage)
+                jloop_n77719.(jloop_n77719, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n77719.(jloop_n77719, 0))
+            l_totalImages = (JR.call(JR.get(this, :imageUnifierProperties), :jm_getRows, []) * JR.call(JR.get(this, :imageUnifierProperties), :jm_getColumns, []))
+            l_averageRatio = JR.call(JR.get(this, :imagesRatioUtil), :jm_getAverage, [l_tempBufferedImageArray, l_totalImages])
+            JR.lset(f, :averageRatioString, JR.call(l_averageRatio, :jm_toString, []))
+            if (JR.string_length(JR.lget(f, :averageRatioString)) > 4) do
+                JR.lset(f, :averageRatioString, JR.substring(JR.lget(f, :averageRatioString), 0, 4))
+            end
+            JR.call(JR.get(this, :avgRatioJTextField), :jm_setText, [JR.lget(f, :averageRatioString)])
+            JR.call(JR.get(this, :fudgeItJButton), :jm_setEnabled, [false])
+            if !JR.call(JR.get(this, :imagesRatioUtil), :jm_isEqual, [l_tempBufferedImageArray, l_totalImages]) do
+                if JR.get(this, :isImageFillIn) do
+                    JR.call(JR.get(this, :fudgeItJButton), :jm_setEnabled, [true])
+                end
+            end
+            __MODULE__.jm_updateImage(this, l_tempBufferedImageArray)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "updateImage", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-columnsJTextFieldKeyPressed(This, Evt) ->
-        ok.
 
-columnsJTextFieldKeyTyped(This, Evt) ->
-        ok.
+  def jm_updateImageWithFudgedImages(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_bufferedImageArray = JR.call(JR.call(this, :jm_getImageProcessorInput, []), :jm_getBufferedImageArray, [])
+            l_tempBufferedImageArray = JR.anew(JR.alength(l_bufferedImageArray), nil)
+            (jloop_n78797 = fn jloop_n78797, l_index ->
+              if (l_index < JR.alength(l_bufferedImageArray)) do
+                l_indexedImageIcon = JR.call(JR.call(JR.get(this, :imageJList), :jm_getModel, []), :jm_getElementAt, [l_index])
+                l_bufferedImage = JR.call(ImageUtil.jm_getInstance(), :jm_createBufferedImage, [JR.aget(l_bufferedImageArray, JR.call(l_indexedImageIcon, :jm_getId, [])), JR.call(JR.call(JR.get(this, :imageUnifierProperties), :jm_getImageUnifierCell, []), :jm_getWidth, []), JR.call(JR.call(JR.get(this, :imageUnifierProperties), :jm_getImageUnifierCell, []), :jm_getHeight, []), false])
+                JR.aset(l_tempBufferedImageArray, l_index, l_bufferedImage)
+                jloop_n78797.(jloop_n78797, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n78797.(jloop_n78797, 0))
+            l_totalImages = (JR.call(JR.get(this, :imageUnifierProperties), :jm_getRows, []) * JR.call(JR.get(this, :imageUnifierProperties), :jm_getColumns, []))
+            l_averageRatio = JR.call(JR.get(this, :imagesRatioUtil), :jm_getAverage, [l_tempBufferedImageArray, l_totalImages])
+            l_fudgedBufferedImageArray = JR.call(JR.get(this, :imagesRatioUtil), :jm_fudge, [l_tempBufferedImageArray, l_totalImages, l_averageRatio])
+            __MODULE__.jm_updateImage(this, l_fudgedBufferedImageArray)
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "updateImageWithFudgedImages", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
 
-columnsJTextFieldPropertyChange(This, Evt) ->
-        ok.
 
-fudgeItJButtonActionPerformed(This, Evt) ->
-        (get({This, '$class'})):updateImageWithFudgedImages(This).
+  def jm_updateImage(this, p_tempBufferedImageArray) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :result, JR.call(ImageUnifierUtil.jm_getInstance(), :jm_getImage, [p_tempBufferedImageArray, JR.get(this, :imageUnifierProperties)]))
+        l_image = ImageIcon.jnew(JR.get(this, :result))
+        l_label = JLabel.jnew(l_image)
+        JR.call(JR.call(JR.get(this, :jScrollPane2), :jm_getViewport, []), :jm_add, [l_label])
+        JR.call(this, :jm_updateUI, [])
+    end)
+  end
 
-cellHeightJTextFieldActionPerformed(This, Evt) ->
-        (get({This, '$class'})):updateOnPropertiesChange(This).
 
-cellWidthJTextFieldActionPerformed(This, Evt) ->
-        (get({This, '$class'})):updateOnPropertiesChange(This).
+  def jm_updateOnPropertiesChange(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if ((((JR.call(JR.call(JR.get(this, :rowsJTextField), :jm_getText, []), :jm_length, []) > 0) && (JR.call(JR.call(JR.get(this, :columnsJTextField), :jm_getText, []), :jm_length, []) > 0)) && (JR.call(JR.call(JR.get(this, :cellWidthJTextField), :jm_getText, []), :jm_length, []) > 0)) && (JR.call(JR.call(JR.get(this, :cellHeightJTextField), :jm_getText, []), :jm_length, []) > 0)) do
+            JR.rput(this, :imageUnifierProperties, ImageUnifierProperties.jnew())
+            JR.call(JR.get(this, :imageUnifierProperties), :jm_setRows, [JR.call(JR.get(this, :rowsJTextField), :jm_getText, [])])
+            JR.call(JR.get(this, :imageUnifierProperties), :jm_setColumns, [JR.call(JR.get(this, :columnsJTextField), :jm_getText, [])])
+            l_imageUnifierCell = ImageUnifierCell.jnew(JR.call(JR.get(this, :cellWidthJTextField), :jm_getText, []), JR.call(JR.get(this, :cellHeightJTextField), :jm_getText, []))
+            JR.call(JR.get(this, :imageUnifierProperties), :jm_setImageUnifierCell, [l_imageUnifierCell])
+            l_cellRatio = (JR.fdiv((JR.call(l_imageUnifierCell, :jm_getWidth, []) * 1.0), JR.call(l_imageUnifierCell, :jm_getHeight, [])))
+            JR.lset(f, :cellRatioString, JR.call(l_cellRatio, :jm_toString, []))
+            if (JR.string_length(JR.lget(f, :cellRatioString)) > 4) do
+                JR.lset(f, :cellRatioString, JR.substring(JR.lget(f, :cellRatioString), 0, 4))
+            end
+            JR.call(JR.get(this, :cellRatioJTextField), :jm_setText, [JR.lget(f, :cellRatioString)])
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
 
-columnsJTextFieldActionPerformed(This, Evt) ->
-        (get({This, '$class'})):updateOnPropertiesChange(This).
 
-rowsJTextFieldActionPerformed(This, Evt) ->
-        (get({This, '$class'})):updateOnPropertiesChange(This).
+  def jm_initComponents(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_commonPhoneStrings = CommonPhoneStrings.jm_getInstance()
+        JR.rput(this, :jScrollPane1, JScrollPane.jnew())
+        JR.rput(this, :imageJList, JList.jnew())
+        JR.rput(this, :jScrollPane2, JScrollPane.jnew())
+        JR.rput(this, :jPanel1, JPanel.jnew())
+        JR.rput(this, :jButton1, JButton.jnew())
+        JR.rput(this, :upJButton, JButton.jnew())
+        JR.rput(this, :downJButton, JButton.jnew())
+        JR.rput(this, :fudgeItJButton, JButton.jnew())
+        JR.rput(this, :jLabel2, JLabel.jnew())
+        JR.rput(this, :columnsJTextField, JTextField.jnew())
+        JR.rput(this, :jLabel1, JLabel.jnew())
+        JR.rput(this, :rowsJTextField, JTextField.jnew())
+        JR.rput(this, :jLabel3, JLabel.jnew())
+        JR.rput(this, :cellWidthJTextField, JTextField.jnew())
+        JR.rput(this, :jLabel4, JLabel.jnew())
+        JR.rput(this, :cellHeightJTextField, JTextField.jnew())
+        JR.rput(this, :jLabel5, JLabel.jnew())
+        JR.rput(this, :cellRatioJTextField, JTextField.jnew())
+        JR.rput(this, :jLabel6, JLabel.jnew())
+        JR.rput(this, :avgRatioJTextField, JTextField.jnew())
+        JR.rput(this, :jButton2, JButton.jnew())
+        JR.rput(this, :jButtonOrder, JButton.jnew())
+        JR.implicit(this, __MODULE__, :jm_setMinimumSize, [Dimension.jnew(500, 375)])
+        JR.implicit(this, __MODULE__, :jm_setPreferredSize, [Dimension.jnew(0, 0)])
+        JR.call(JR.get(this, :imageJList), :jm_setMinimumSize, [Dimension.jnew(50, 0)])
+        JR.call(JR.get(this, :jScrollPane1), :jm_setViewportView, [JR.get(this, :imageJList)])
+        JR.call(JR.get(this, :jButton1), :jm_setText, ["Save"])
+        JR.call(JR.get(this, :jButton1), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_1.jnew(this)])
+        JR.call(JR.get(this, :upJButton), :jm_setText, ["Up"])
+        JR.call(JR.get(this, :upJButton), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_2.jnew(this)])
+        JR.call(JR.get(this, :downJButton), :jm_setText, ["Down"])
+        JR.call(JR.get(this, :downJButton), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_3.jnew(this)])
+        JR.call(JR.get(this, :fudgeItJButton), :jm_setText, ["Fudge It!"])
+        JR.call(JR.get(this, :fudgeItJButton), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_4.jnew(this)])
+        JR.call(JR.get(this, :jLabel2), :jm_setText, ["Columns:"])
+        JR.call(JR.get(this, :columnsJTextField), :jm_setText, [JR.get(l_commonPhoneStrings, :TWO)])
+        JR.call(JR.get(this, :columnsJTextField), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_5.jnew(this)])
+        JR.call(JR.get(this, :columnsJTextField), :jm_addPropertyChangeListener, [ImageUnifierJPanel_Anon_initComponents_6.jnew(this)])
+        JR.call(JR.get(this, :columnsJTextField), :jm_addKeyListener, [ImageUnifierJPanel_Anon_initComponents_7.jnew(this)])
+        JR.call(JR.get(this, :jLabel1), :jm_setText, ["Rows:"])
+        JR.call(JR.get(this, :rowsJTextField), :jm_setText, [JR.get(l_commonPhoneStrings, :TWO)])
+        JR.call(JR.get(this, :rowsJTextField), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_8.jnew(this)])
+        JR.call(JR.get(this, :jLabel3), :jm_setText, ["Cell Width:"])
+        JR.call(JR.get(this, :cellWidthJTextField), :jm_setText, ["200"])
+        JR.call(JR.get(this, :cellWidthJTextField), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_9.jnew(this)])
+        JR.call(JR.get(this, :jLabel4), :jm_setText, ["Cell Height:"])
+        JR.call(JR.get(this, :cellHeightJTextField), :jm_setText, ["150"])
+        JR.call(JR.get(this, :cellHeightJTextField), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_10.jnew(this)])
+        JR.call(JR.get(this, :jLabel5), :jm_setText, ["Cell Ratio:"])
+        JR.call(JR.get(this, :cellRatioJTextField), :jm_setEditable, [false])
+        JR.call(JR.get(this, :jLabel6), :jm_setText, ["Avg Image Ratio:"])
+        JR.call(JR.get(this, :avgRatioJTextField), :jm_setEditable, [false])
+        JR.call(JR.get(this, :jButton2), :jm_setText, [JR.get(JR.get(this, :commonStrings), :UPDATE)])
+        JR.call(JR.get(this, :jButton2), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_11.jnew(this)])
+        JR.call(JR.get(this, :jButtonOrder), :jm_setText, ["Order"])
+        JR.call(JR.get(this, :jButtonOrder), :jm_addActionListener, [ImageUnifierJPanel_Anon_initComponents_12.jnew(this)])
+        l_jPanel1Layout = GroupLayout.jnew(JR.get(this, :jPanel1))
+        JR.call(JR.get(this, :jPanel1), :jm_setLayout, [l_jPanel1Layout])
+        JR.call(l_jPanel1Layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING)]), :jm_addComponent, [JR.get(this, :jButton1), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :upJButton), GroupLayout.jstatic_PREFERRED_SIZE(), 71, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), 10, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :downJButton), GroupLayout.jstatic_PREFERRED_SIZE(), 70, GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addComponent, [JR.get(this, :fudgeItJButton), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING), JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel3)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), 99, GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING), JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jLabel4)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), 96, GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addComponent, [JR.get(this, :avgRatioJTextField), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :jLabel6), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :cellRatioJTextField), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :jLabel5), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :cellHeightJTextField), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :cellWidthJTextField), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :jButton2), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING), JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addComponent, [JR.get(this, :jLabel1)])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addComponent, [JR.get(this, :rowsJTextField), GroupLayout.jstatic_DEFAULT_SIZE(), 103, J.Short.jstatic_MAX_VALUE()]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :columnsJTextField), GroupLayout.jstatic_DEFAULT_SIZE(), 102, J.Short.jstatic_MAX_VALUE()]), :jm_addGap, [1, 1, 1])])])]), :jm_addComponent, [JR.get(this, :jButtonOrder), GroupLayout.jstatic_DEFAULT_SIZE(), 151, J.Short.jstatic_MAX_VALUE()])]), :jm_addContainerGap, [])])])
+        JR.call(l_jPanel1Layout, :jm_setVerticalGroup, [JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createSequentialGroup, []), :jm_addContainerGap, []), :jm_addComponent, [JR.get(this, :jButton1)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :upJButton)]), :jm_addComponent, [JR.get(this, :downJButton)])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jButtonOrder)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :fudgeItJButton)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel2)]), :jm_addComponent, [JR.get(this, :columnsJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addGroup, [JR.call(JR.call(JR.call(l_jPanel1Layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :BASELINE)]), :jm_addComponent, [JR.get(this, :jLabel1)]), :jm_addComponent, [JR.get(this, :rowsJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()])]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel3)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :cellWidthJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel4)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :cellHeightJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jButton2)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jLabel5)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED), GroupLayout.jstatic_DEFAULT_SIZE(), J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :cellRatioJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addGap, [7, 7, 7]), :jm_addComponent, [JR.get(this, :jLabel6)]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :avgRatioJTextField), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addGap, [66, 66, 66])])])
+        l_layout = GroupLayout.jnew(this)
+        JR.call(this, :jm_setLayout, [l_layout])
+        JR.call(l_layout, :jm_setHorizontalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addComponent, [JR.get(this, :jScrollPane1), GroupLayout.jstatic_PREFERRED_SIZE(), 84, GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jPanel1), GroupLayout.jstatic_PREFERRED_SIZE(), GroupLayout.jstatic_DEFAULT_SIZE(), GroupLayout.jstatic_PREFERRED_SIZE()]), :jm_addPreferredGap, [JR.get(LayoutStyle.jstatic_ComponentPlacement(), :RELATED)]), :jm_addComponent, [JR.get(this, :jScrollPane2), GroupLayout.jstatic_DEFAULT_SIZE(), 527, J.Short.jstatic_MAX_VALUE()])])])
+        JR.call(l_layout, :jm_setVerticalGroup, [JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :LEADING)]), :jm_addGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING), JR.call(JR.call(JR.call(l_layout, :jm_createSequentialGroup, []), :jm_addGroup, [JR.call(JR.call(JR.call(JR.call(l_layout, :jm_createParallelGroup, [JR.get(GroupLayout.jstatic_Alignment(), :TRAILING)]), :jm_addComponent, [JR.get(this, :jPanel1), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), 0, 445, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :jScrollPane2), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 445, J.Short.jstatic_MAX_VALUE()]), :jm_addComponent, [JR.get(this, :jScrollPane1), JR.get(GroupLayout.jstatic_Alignment(), :LEADING), GroupLayout.jstatic_DEFAULT_SIZE(), 445, J.Short.jstatic_MAX_VALUE()])]), :jm_addContainerGap, [])])])
+    end)
+  end
 
-jButton1ActionPerformed(This, Evt) ->
-        try
-            FileArray = (get({get({This, imageProcessorInput}), '$class'})):getFiles(get({This, imageProcessorInput})),
-            File = array:get(0, FileArray),
-            put({local, filePath}, (get({File, '$class'})):getAbsolutePath(File)),
-            ExtensionIndex = allbinary_java:index_of(get({local, filePath}), get({get({This, imageStrings}), 'PNG_EXTENSION'})),
-            put({local, filePath}, (fun(Target_N81179) -> (get({Target_N81179, '$class'})):toString(Target_N81179) end)((fun(Target_N81186) -> (get({Target_N81186, '$class'})):append(Target_N81186, get({get({This, imageStrings}), 'PNG_EXTENSION'})) end)((fun(Target_N81193) -> (get({Target_N81193, '$class'})):append(Target_N81193, "_Unified") end)((fun(Target_N81200) -> (get({Target_N81200, '$class'})):appendint(Target_N81200, trunc((get({get({This, imageUnifierProperties}), '$class'})):getRows(get({This, imageUnifierProperties})))) end)((fun(Target_N81207) -> (get({Target_N81207, '$class'})):append(Target_N81207, "_By_") end)((fun(Target_N81214) -> (get({Target_N81214, '$class'})):appendint(Target_N81214, trunc((get({get({This, imageUnifierProperties}), '$class'})):getColumns(get({This, imageUnifierProperties})))) end)((fun(Target_N81221) -> (get({Target_N81221, '$class'})):append(Target_N81221, get({'CommonSeps':getInstance(), 'UNDERSCORE'})) end)((fun(Target_N81228) -> (get({Target_N81228, '$class'})):append(Target_N81228, string:slice(get({local, filePath}), 0, (ExtensionIndex) - (0))) end)('StringMaker':new()))))))))),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["New File Path: ", get({local, filePath})]), This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})),
-            OutputFile = 'File':new(get({local, filePath})),
-            (fun(Target_N81528) -> (get({Target_N81528, '$class'})):saveWithBatik(Target_N81528, 'FileWrapperUtil':wrapFile(OutputFile), get({This, result})) end)('ImagePersistanceUtil':getInstance())
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "jButton1ActionPerformed", E)
-        end.
 
-downJButtonActionPerformed(This, Evt) ->
-        Index = (get({get({This, imageJList}), '$class'})):getSelectedIndex(get({This, imageJList})),
-        DefaultListModel = (get({get({This, imageJList}), '$class'})):getModel(get({This, imageJList})),
-        case ((Index >= 0) andalso ((Index + 1) < (get({DefaultListModel, '$class'})):size(DefaultListModel))) of
-            true ->
-            IndexedImageIcon = (get({DefaultListModel, '$class'})):remove(DefaultListModel, Index),
-            (get({DefaultListModel, '$class'})):insertElementAt(DefaultListModel, IndexedImageIcon, (Index + 1)),
-            (get({get({This, imageJList}), '$class'})):setSelectedIndex(get({This, imageJList}), (Index + 1)),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
+  def jm_jButton2ActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateOnPropertiesChange(this)
+    end)
+  end
 
-upJButtonActionPerformed(This, Evt) ->
-        Index = (get({get({This, imageJList}), '$class'})):getSelectedIndex(get({This, imageJList})),
-        case (Index > 0) of
-            true ->
-            DefaultListModel = (get({get({This, imageJList}), '$class'})):getModel(get({This, imageJList})),
-            IndexedImageIcon = (get({DefaultListModel, '$class'})):remove(DefaultListModel, Index),
-            (get({DefaultListModel, '$class'})):insertElementAt(DefaultListModel, IndexedImageIcon, (Index - 1)),
-            (get({get({This, imageJList}), '$class'})):setSelectedIndex(get({This, imageJList}), (Index - 1)),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
 
-jButtonOrderActionPerformed(This, Evt) ->
-        DefaultListModel = (get({get({This, imageJList}), '$class'})):getModel(get({This, imageJList})),
-        Size = (get({DefaultListModel, '$class'})):size(DefaultListModel),
-        Last = (Size - 1),
-        lists:foreach(fun(Index) ->
-            IndexedImageIcon = (get({DefaultListModel, '$class'})):remove(DefaultListModel, Last),
-            (get({DefaultListModel, '$class'})):insertElementAt(DefaultListModel, IndexedImageIcon, (Last - Index))
-        end, lists:seq(Last, 0, -1)),
-        case (Size > 0) of
-            true ->
-            (get({get({This, imageJList}), '$class'})):setSelectedIndex(get({This, imageJList}), 0),
-            (get({This, '$class'})):updateImage(This);
-            false -> ok
-        end.
+  def jm_columnsJTextFieldKeyPressed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
 
-getImageProcessorInput(This) ->
-        get({This, imageProcessorInput}).
 
-setImageProcessorInput(This, ImageProcessorInput) ->
-        put({This, imageProcessorInput}, ImageProcessorInput),
-        (get({This, '$class'})):init(This).
+  def jm_columnsJTextFieldKeyTyped(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_columnsJTextFieldPropertyChange(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        nil
+    end)
+  end
+
+
+  def jm_fudgeItJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateImageWithFudgedImages(this)
+    end)
+  end
+
+
+  def jm_cellHeightJTextFieldActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateOnPropertiesChange(this)
+    end)
+  end
+
+
+  def jm_cellWidthJTextFieldActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateOnPropertiesChange(this)
+    end)
+  end
+
+
+  def jm_columnsJTextFieldActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateOnPropertiesChange(this)
+    end)
+  end
+
+
+  def jm_rowsJTextFieldActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        __MODULE__.jm_updateOnPropertiesChange(this)
+    end)
+  end
+
+
+  def jm_jButton1ActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_fileArray = JR.call(JR.get(this, :imageProcessorInput), :jm_getFiles, [])
+            l_file = JR.aget(l_fileArray, 0)
+            JR.lset(f, :filePath, JR.call(l_file, :jm_getAbsolutePath, []))
+            l_extensionIndex = JR.index_of(JR.lget(f, :filePath), JR.get(JR.get(this, :imageStrings), :PNG_EXTENSION))
+            JR.lset(f, :filePath, JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.substring(JR.lget(f, :filePath), 0, l_extensionIndex)]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :UNDERSCORE)]), :jm_appendint, [JR.int32(JR.call(JR.get(this, :imageUnifierProperties), :jm_getColumns, []))]), :jm_append, ["_By_"]), :jm_appendint, [JR.int32(JR.call(JR.get(this, :imageUnifierProperties), :jm_getRows, []))]), :jm_append, ["_Unified"]), :jm_append, [JR.get(JR.get(this, :imageStrings), :PNG_EXTENSION)]), :jm_toString, []))
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["New File Path: " <> JR.str(JR.lget(f, :filePath)), this, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+            l_outputFile = J.File.jnew(JR.lget(f, :filePath))
+            JR.call(ImagePersistanceUtil.jm_getInstance(), :jm_saveWithBatik, [FileWrapperUtil.jm_wrapFile(l_outputFile), JR.get(this, :result)])
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "jButton1ActionPerformed", JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_downJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_index = JR.call(JR.get(this, :imageJList), :jm_getSelectedIndex, [])
+        l_defaultListModel = JR.call(JR.get(this, :imageJList), :jm_getModel, [])
+        if ((l_index >= 0) && (JR.int32(l_index + 1) < JR.call(l_defaultListModel, :jm_size, []))) do
+            l_indexedImageIcon = JR.call(l_defaultListModel, :jm_remove, [l_index])
+            JR.call(l_defaultListModel, :jm_insertElementAt, [l_indexedImageIcon, JR.int32(l_index + 1)])
+            JR.call(JR.get(this, :imageJList), :jm_setSelectedIndex, [JR.int32(l_index + 1)])
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
+
+
+  def jm_upJButtonActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_index = JR.call(JR.get(this, :imageJList), :jm_getSelectedIndex, [])
+        if (l_index > 0) do
+            l_defaultListModel = JR.call(JR.get(this, :imageJList), :jm_getModel, [])
+            l_indexedImageIcon = JR.call(l_defaultListModel, :jm_remove, [l_index])
+            JR.call(l_defaultListModel, :jm_insertElementAt, [l_indexedImageIcon, JR.int32(l_index - 1)])
+            JR.call(JR.get(this, :imageJList), :jm_setSelectedIndex, [JR.int32(l_index - 1)])
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
+
+
+  def jm_jButtonOrderActionPerformed(this, p_evt) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_defaultListModel = JR.call(JR.get(this, :imageJList), :jm_getModel, [])
+        l_size = JR.call(l_defaultListModel, :jm_size, [])
+        l_last = JR.int32(l_size - 1)
+        (jloop_n89088 = fn jloop_n89088, l_index ->
+          if (l_index >= 0) do
+            l_indexedImageIcon = JR.call(l_defaultListModel, :jm_remove, [l_last])
+            JR.call(l_defaultListModel, :jm_insertElementAt, [l_indexedImageIcon, JR.int32(l_last - l_index)])
+            jloop_n89088.(jloop_n89088, JR.int32(l_index - 1))
+          end
+        end
+        jloop_n89088.(jloop_n89088, l_last))
+        if (l_size > 0) do
+            JR.call(JR.get(this, :imageJList), :jm_setSelectedIndex, [0])
+            __MODULE__.jm_updateImage(this)
+        end
+    end)
+  end
+
+
+  def jm_getImageProcessorInput(this) do
+    _ = this
+    JR.get(this, :imageProcessorInput)
+  end
+
+
+  def jm_setImageProcessorInput(this, p_imageProcessorInput) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :imageProcessorInput, p_imageProcessorInput)
+        JR.call(this, :jm_init, [])
+    end)
+  end
+end
+
 

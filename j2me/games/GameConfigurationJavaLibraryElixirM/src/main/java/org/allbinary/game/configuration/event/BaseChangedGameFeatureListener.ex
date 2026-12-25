@@ -16,6 +16,7 @@
 defmodule BaseChangedGameFeatureListener do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GameFeatureListenerInterface]
   def jstatic_method?(_, _), do: false
@@ -41,9 +42,9 @@ defmodule BaseChangedGameFeatureListener do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
-        JR.put(this, :gameFeatureUtil, GameFeatureUtil.jm_getInstance())
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :gameFeatureUtil, GameFeatureUtil.jm_getInstance())
+        JR.rput(this, :list, BasicArrayListD.jnew())
         JR.put(this, :changed, true)
     nil
   end

@@ -1,130 +1,170 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.module.generic
-% import java.util.HashMap
-% import java.util.Set
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.input.automation.module.AbstractInputAutomationWorker
-% import org.allbinary.input.automation.module.InputAutomationActionInterface
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfile
-% import org.allbinary.input.automation.module.generic.configuration.profile.GenericProfileDataWorkerType
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.GenericProfileAction
-% import org.allbinary.input.automation.module.generic.configuration.profile.actions.script.GenericProfileActionScript
-% import org.allbinary.input.media.image.capture.CapturedBufferedImagesCacheSingleton
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.util.cache.J2SECacheInterface
-% import org.allbinary.media.image.comparison.ImageComparatorConstraintsInterface
-% import org.allbinary.media.image.comparison.ImageComparisonWorker
-% import org.allbinary.media.image.comparison.motion.MotionRectangleConstraintsInterface
-% import org.allbinary.media.image.comparison.motion.MotionRectanglesWorker
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.module.generic
 
--module('GenericInputAutomationWorker').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule GenericInputAutomationWorker do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('AbstractInputAutomationWorker', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: AbstractInputAutomationWorker
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, 'PROCESS_DATA_WORKER_RESULTS'}, "processDataWorkerResults"),
-    put({This, lastFrame}, (-1)),
-    put({This, frame}, undefined),
-    put({This, genericProfile}, undefined),
-    ok.
+  def jparam_type(:jm_setGenericProfile), do: GenericProfile
+  def jparam_type(:jm_setFrame), do: J.Long
+  def jparam_type(_), do: nil
 
 
-new(InputAutomationActionInterface, GenericProfile, MotionRectangleConstraintsInterface, ImageComparatorConstraintsInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, InputAutomationActionInterface, GenericProfile, MotionRectangleConstraintsInterface, ImageComparatorConstraintsInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :PROCESS_DATA_WORKER_RESULTS, nil)
+    JR.put(this, :lastFrame, nil)
+    JR.put(this, :frame, nil)
+    JR.put(this, :genericProfile, nil)
+    nil
+  end
 
-'$init'(This, InputAutomationActionInterface, GenericProfile, MotionRectangleConstraintsInterface, ImageComparatorConstraintsInterface) ->
-        'AbstractInputAutomationWorker':'$init'(This, InputAutomationActionInterface),
-        init_fields(This),
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-        (get({This, '$class'})):setCaptureWorker(This, 'GenericProfileCaptureWorkerFactory':getInstance(GenericProfile)),
-        (get({This, '$class'})):setInputAutomationActionInterface(This, InputAutomationActionInterface),
-        (get({This, '$class'})):setImageComparisonWorker(This, 'ImageComparisonWorker':new(ImageComparatorConstraintsInterface)),
-        (get({This, '$class'})):setMotionRectanglesWorker(This, 'MotionRectanglesWorker':new(MotionRectangleConstraintsInterface)),
-        (get({This, '$class'})):setGenericProfile(This, GenericProfile),
-        Vector = (fun(Target_N66737) -> (get({Target_N66737, '$class'})):getGenericProfileDataWorkerTypeVector(Target_N66737) end)((get({This, '$class'})):getGenericProfile(This)),
-        Size = (get({Vector, '$class'})):size(Vector),
-        lists:foreach(fun(Index) ->
-            GenericProfileDataWorkerType = (get({Vector, '$class'})):get(Vector, Index),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Adding Listener: ", GenericProfileDataWorkerType]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})),
-            case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'COMPARISON'})) of
-                true ->
-                (fun(Target_N67081) -> (get({Target_N67081, '$class'})):addListenerInterface(Target_N67081, (get({This, '$class'})):getImageComparisonWorker(This)) end)((get({This, '$class'})):getCaptureWorker(This));
-                false ->
-                case (GenericProfileDataWorkerType =:= get({'GenericProfileDataWorkerType', 'MOTION'})) of
-                true ->
-                (fun(Target_N67036) -> (get({Target_N67036, '$class'})):addListenerInterface(Target_N67036, (get({This, '$class'})):getMotionRectanglesWorker(This)) end)((get({This, '$class'})):getImageComparisonWorker(This));
-                false -> ok
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :PROCESS_DATA_WORKER_RESULTS, "processDataWorkerResults")
+        JR.rput(this, :lastFrame, -1)
+        
+        
+    nil
+  end
+
+
+  def jnew(p_inputAutomationActionInterface, p_genericProfile, p_motionRectangleConstraintsInterface, p_imageComparatorConstraintsInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_inputAutomationActionInterface, p_genericProfile, p_motionRectangleConstraintsInterface, p_imageComparatorConstraintsInterface)
+    this
+  end
+
+  def jinit(this, p_inputAutomationActionInterface, p_genericProfile, p_motionRectangleConstraintsInterface, p_imageComparatorConstraintsInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        AbstractInputAutomationWorker.jinit(this, p_inputAutomationActionInterface)
+        GenericInputAutomationWorker.jinitfields(this)
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        JR.call(this, :jm_setCaptureWorker, [GenericProfileCaptureWorkerFactory.jm_getInstance(p_genericProfile)])
+        JR.call(this, :jm_setInputAutomationActionInterface, [p_inputAutomationActionInterface])
+        JR.call(this, :jm_setImageComparisonWorker, [ImageComparisonWorker.jnew(p_imageComparatorConstraintsInterface)])
+        JR.call(this, :jm_setMotionRectanglesWorker, [MotionRectanglesWorker.jnew(p_motionRectangleConstraintsInterface)])
+        JR.call(this, :jm_setGenericProfile, [p_genericProfile])
+        l_vector = JR.call(JR.call(this, :jm_getGenericProfile, []), :jm_getGenericProfileDataWorkerTypeVector, [])
+        l_size = JR.call(l_vector, :jm_size, [])
+        (jloop_n71058 = fn jloop_n71058, l_index ->
+          if (l_index < l_size) do
+            l_genericProfileDataWorkerType = JR.call(l_vector, :jm_get, [l_index])
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Adding Listener: " <> JR.str(l_genericProfileDataWorkerType), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+            if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_COMPARISON()) do
+                JR.call(JR.call(this, :jm_getCaptureWorker, []), :jm_addListenerInterface, [JR.call(this, :jm_getImageComparisonWorker, [])])
+            else
+                if (l_genericProfileDataWorkerType == GenericProfileDataWorkerType.jstatic_MOTION()) do
+                JR.call(JR.call(this, :jm_getImageComparisonWorker, []), :jm_addListenerInterface, [JR.call(this, :jm_getMotionRectanglesWorker, [])])
             end
             end
-        end, lists:seq(0, Size - 1)).
+            jloop_n71058.(jloop_n71058, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n71058.(jloop_n71058, 0))
+    end)
+  end
 
-% throws Exception
-processDataWorkerResults(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-        (get({This, '$class'})):waitForDataWorkers(This),
-        CacheInterface = 'CapturedBufferedImagesCacheSingleton':getInstance(),
-        KeyArray = (fun(Target_N67470) -> (get({Target_N67470, '$class'})):toArray(Target_N67470) end)((get({CacheInterface, '$class'})):keySet(CacheInterface)),
-        case (array:size(KeyArray) > 0) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Image Available", This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-            (get({This, '$class'})):setFrame(This, array:get((array:size(KeyArray) - 1), KeyArray)),
-            case ((get({This, '$class'})):getFrame(This) > get({This, lastFrame})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Processing new frame: ", (get({This, '$class'})):getFrame(This)]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-                HashMap = (fun(Target_N67817) -> (get({Target_N67817, '$class'})):getHashMap(Target_N67817) end)((fun(Target_N67824) -> (get({Target_N67824, '$class'})):getGenericProfileActions(Target_N67824) end)((get({This, '$class'})):getGenericProfile(This))),
-                Set = (get({HashMap, '$class'})):keySet(HashMap),
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat([lists:concat(["Processing ", (get({Set, '$class'})):size(Set)]), "Actions"]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-                ActionNameArray = (get({Set, '$class'})):toArray(Set),
-                Size = array:size(ActionNameArray),
-                lists:foreach(fun(Index) ->
-                    ActionNameString = array:get(Index, ActionNameArray),
-                    (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Processing Action: ", ActionNameString]), This, get({This, 'PROCESS_DATA_WORKER_RESULTS'})),
-                    GenericProfileAction = (get({HashMap, '$class'})):get(HashMap, ActionNameString),
-                    GenericProfileActionScript = (get({GenericProfileAction, '$class'})):getGenericProfileActionScript(GenericProfileAction),
-                    Vector = (get({GenericProfileActionScript, '$class'})):getProfileActionConditionInterfaceVector(GenericProfileActionScript),
-                    'CaptureWorkerUtil':processProfileActionConditions(Vector, (get({This, '$class'})):getFrame(This))
-                end, lists:seq(0, Size - 1)),
-                put({This, lastFrame}, (get({This, '$class'})):getFrame(This));
-                false -> ok
-            end;
-            false ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Image Not Available", This, get({This, 'PROCESS_DATA_WORKER_RESULTS'}))
-        end.
 
-% throws Exception
-process(This) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({get({This, commonStrings}), 'START'}), This, get({get({This, commonStrings}), 'PROCESS'})),
-        (get({This, '$class'})):startDataWorkers(This),
-        (get({This, '$class'})):processDataWorkerResults(This).
+  def jm_processDataWorkerResults(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+        JR.call(this, :jm_waitForDataWorkers, [])
+        l_cacheInterface = CapturedBufferedImagesCacheSingleton.jm_getInstance()
+        l_keyArray = JR.call(JR.call(l_cacheInterface, :jm_keySet, []), :jm_toArray, [])
+        if (JR.alength(l_keyArray) > 0) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Image Available", this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+            JR.call(this, :jm_setFrame, [JR.aget(l_keyArray, JR.int32(JR.alength(l_keyArray) - 1))])
+            if (JR.implicit(this, __MODULE__, :jm_getFrame, []) > JR.get(this, :lastFrame)) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing new frame: " <> JR.str(JR.implicit(this, __MODULE__, :jm_getFrame, [])), this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+                l_hashMap = JR.call(JR.call(JR.call(this, :jm_getGenericProfile, []), :jm_getGenericProfileActions, []), :jm_getHashMap, [])
+                l_set = JR.call(l_hashMap, :jm_keySet, [])
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing " <> JR.str(JR.call(l_set, :jm_size, [])) <> "Actions", this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+                l_actionNameArray = JR.call(l_set, :jm_toArray, [])
+                l_size = JR.alength(l_actionNameArray)
+                (jloop_n72325 = fn jloop_n72325, l_index ->
+                  if (l_index < l_size) do
+                    l_actionNameString = JR.aget(l_actionNameArray, l_index)
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Processing Action: " <> JR.str(l_actionNameString), this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+                    l_genericProfileAction = JR.call(l_hashMap, :jm_get, [l_actionNameString])
+                    l_genericProfileActionScript = JR.call(l_genericProfileAction, :jm_getGenericProfileActionScript, [])
+                    l_vector = JR.call(l_genericProfileActionScript, :jm_getProfileActionConditionInterfaceVector, [])
+                    CaptureWorkerUtil.jm_processProfileActionConditions(l_vector, JR.implicit(this, __MODULE__, :jm_getFrame, []))
+                    jloop_n72325.(jloop_n72325, JR.int32(l_index + 1))
+                  end
+                end
+                jloop_n72325.(jloop_n72325, 0))
+                JR.rput(this, :lastFrame, JR.call(this, :jm_getFrame, []))
+            end
+        else
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Image Not Available", this, JR.get(this, :PROCESS_DATA_WORKER_RESULTS)])
+        end
+    end)
+  end
 
-getGenericProfile(This) ->
-        get({This, genericProfile}).
 
-setGenericProfile(This, GenericProfile) ->
-        put({This, genericProfile}, GenericProfile).
+  def jm_process(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :commonStrings), :PROCESS)])
+        JR.call(this, :jm_startDataWorkers, [])
+        JR.call(this, :jm_processDataWorkerResults, [])
+    end)
+  end
 
-getFrame(This) ->
-        get({This, frame}).
 
-setFrame(This, Frame) ->
-        put({This, frame}, Frame).
+  def jm_getGenericProfile(this) do
+    _ = this
+    JR.get(this, :genericProfile)
+  end
+
+
+  def jm_setGenericProfile(this, p_genericProfile) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :genericProfile, p_genericProfile)
+    end)
+  end
+
+
+  def jm_getFrame(this) do
+    _ = this
+    JR.get(this, :frame)
+  end
+
+
+  def jm_setFrame(this, p_frame) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :frame, p_frame)
+    end)
+  end
+end
+
 

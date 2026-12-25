@@ -16,6 +16,7 @@
 defmodule CustomTextBoxIndexedAnimation do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: IndexedAnimation
   def jinterfaces(), do: [RawKeyEventListener, UpdateMyFontInterface, TextInterface]
   def jstatic_method?(_, _), do: false
@@ -41,9 +42,9 @@ defmodule CustomTextBoxIndexedAnimation do
     _ = f
     _ = this
         
-        JR.put(this, :lastText, JR.get(StringUtil.jm_getInstance(), :INIT_STRING))
+        JR.rput(this, :lastText, JR.get(StringUtil.jm_getInstance(), :INIT_STRING))
         JR.put(this, :hasChanged, true)
-        JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
+        JR.rput(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
     nil
   end
 
@@ -60,7 +61,7 @@ defmodule CustomTextBoxIndexedAnimation do
       _ = f
         IndexedAnimation.jinit(this, AnimationBehavior.jm_getInstance())
         CustomTextBoxIndexedAnimation.jinitfields(this)
-        JR.put(this, :customTextBox, p_customTextBox)
+        JR.rput(this, :customTextBox, p_customTextBox)
     end)
   end
 
@@ -88,7 +89,7 @@ defmodule CustomTextBoxIndexedAnimation do
       _ = this
       _ = nil
         JR.call(this, :jm_setText, [p_text])
-        JR.put(this, :textChangeListener, p_textChangeListener)
+        JR.rput(this, :textChangeListener, p_textChangeListener)
     end)
   end
 
@@ -101,7 +102,7 @@ defmodule CustomTextBoxIndexedAnimation do
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.call(JR.get(this, :textChangeListener), :jm_onMeasure, [])
-        JR.put(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
+        JR.rput(this, :textChangeListener, GameTextChangeListener.jm_getInstance())
     end)
   end
 
@@ -112,7 +113,7 @@ defmodule CustomTextBoxIndexedAnimation do
       _ = nil
         if (JR.get(this, :lastText) != p_text) do
             JR.put(this, :hasChanged, true)
-            JR.put(this, :lastText, p_text)
+            JR.rput(this, :lastText, p_text)
             JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setString, [p_text])
         end
     end)

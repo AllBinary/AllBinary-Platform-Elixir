@@ -1,56 +1,122 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.io.file.visitor
-% import org.allbinary.logic.communication.log.PreLogUtil
-% import org.allbinary.logic.io.file.AbFile
-% import org.allbinary.logic.util.visitor.VisitorInterface
-% import org.allbinary.string.CommonStrings
-% import org.allbinary.util.BasicArrayList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.io.file.visitor
 
--module('BooleanFileVisitor').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements VisitorInterface
+defmodule BooleanFileVisitor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, commonStrings}, 'CommonStrings':getInstance()),
-    put({This, filterStringBasicArrayList}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [VisitorInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setFilterStringBasicArrayList), do: BasicArrayList
+  def jparam_type(_), do: nil
 
 
-new(FilterStringBasicArrayList) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, FilterStringBasicArrayList),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :commonStrings, nil)
+    JR.put(this, :filterStringBasicArrayList, nil)
+    nil
+  end
 
-'$init'(This, FilterStringBasicArrayList) ->
-    init_fields(This),
-        (get({This, '$class'})):setFilterStringBasicArrayList(This, FilterStringBasicArrayList),
-        'PreLogUtil':put(lists:concat(["Filter BasicArrayList: ", (fun(Target_N65905) -> (get({Target_N65905, '$class'})):toString(Target_N65905) end)((get({This, '$class'})):getFilterStringBasicArrayList(This))]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
+        
+    nil
+  end
 
-visit(This, AnyType) ->
-        (get({This, '$class'})):visit(This, AnyType)
-% unreachable Java overload visit(AbFile file) has the same guards as an earlier clause
-.
+
+  def jnew(p_filterStringBasicArrayList) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_filterStringBasicArrayList)
+    this
+  end
+
+  def jinit(this, p_filterStringBasicArrayList) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.call(this, :jm_setFilterStringBasicArrayList, [p_filterStringBasicArrayList])
+        PreLogUtil.jm_put("Filter BasicArrayList: " <> JR.str(JR.call(JR.call(this, :jm_getFilterStringBasicArrayList, []), :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR))
+    end)
+  end
 
 
-getFilterStringBasicArrayList(This) ->
-        get({This, filterStringBasicArrayList}).
+  def jm_visit(this, p_anyType) do
+    cond do
+      JR.instance_of(p_anyType, AbFile) -> jm_visit__LAbFile_2(this, p_anyType)
+      true -> jm_visit__LAny_2(this, p_anyType)
+    end
+  end
 
-setFilterStringBasicArrayList(This, FilterStringBasicArrayList) ->
-        put({This, filterStringBasicArrayList}, FilterStringBasicArrayList).
+  # Java overload visit(AbFile file) has the guards of an earlier clause: that clause picks it by the argument classes
 
-visit(This, File, FileNameString) when (is_list(FileNameString) orelse FileNameString =:= undefined) ->
-        false.
+  def jm_visit__LAny_2(this, p_anyType) do
+    _ = this
+    JR.call(this, :jm_visit, [p_anyType])
+  end
+
+  def jm_visit__LAbFile_2(this, p_file) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        l_list = JR.call(this, :jm_getFilterStringBasicArrayList, [])
+        l_size = JR.call(l_list, :jm_size, [])
+        JR.lset(f, :nextFileFilterString, nil)
+        (jloop_n68426 = fn jloop_n68426, l_index ->
+          if (l_index < l_size) do
+            JR.lset(f, :nextFileFilterString, JR.call(l_list, :jm_get, [l_index]))
+            if JR.call(JR.call(this, :jm_visit, [p_file, JR.lget(f, :nextFileFilterString)]), :jm_booleanValue, []) do
+                throw({:jreturn, true})
+            end
+            jloop_n68426.(jloop_n68426, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n68426.(jloop_n68426, 0))
+        throw({:jreturn, false})
+    end)
+  end
+
+
+
+  def jm_getFilterStringBasicArrayList(this) do
+    _ = this
+    JR.get(this, :filterStringBasicArrayList)
+  end
+
+
+  def jm_setFilterStringBasicArrayList(this, p_filterStringBasicArrayList) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :filterStringBasicArrayList, p_filterStringBasicArrayList)
+    end)
+  end
+
+
+  def jm_visit(this, p_file, p_fileNameString) when (is_binary(p_fileNameString) or is_nil(p_fileNameString)) do
+    _ = this
+    false
+  end
+end
+
 

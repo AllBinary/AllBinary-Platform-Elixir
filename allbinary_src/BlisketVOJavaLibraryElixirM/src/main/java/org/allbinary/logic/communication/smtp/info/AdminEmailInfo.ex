@@ -1,56 +1,74 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp.info
-% import org.allbinary.business.context.configuration.ContextConfigurationInterface
-% import org.allbinary.business.user.modules.admin.configuration.AdminConfiguration
-% import org.allbinary.business.user.modules.admin.configuration.AdminConfigurationInterface
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.communication.smtp.configuration.server.EmailServerConfigurationInterface
-% import org.allbinary.string.CommonStrings
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp.info
 
--module('AdminEmailInfo').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule AdminEmailInfo do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BasicEmailInfo', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BasicEmailInfo
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Subject, TextBody),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, Subject, TextBody) when (is_list(Subject) orelse Subject =:= undefined), (is_list(TextBody) orelse TextBody =:= undefined) ->
-        'BasicEmailInfo':'$init'(This, Subject, TextBody),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'EMAILLOGGING'})) of
-            true ->
-            CommonStrings = 'CommonStrings':getInstance(),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), get({CommonStrings, 'START'}), This, get({CommonStrings, 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):init(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-% throws Exception
-init(This) ->
-        AdminConfigurationInterface = 'AdminConfiguration':new(),
-        ContextConfigurationInterface = (get({AdminConfigurationInterface, '$class'})):getContextConfigurationInterface(AdminConfigurationInterface),
-        EmailServerConfigurationInterface = (get({ContextConfigurationInterface, '$class'})):getEmailServerConfigurationInterface(ContextConfigurationInterface),
-        (get({This, '$class'})):setEmailServerConfigurationInterface(This, EmailServerConfigurationInterface).
+
+  def jnew(p_subject, p_textBody) when (is_binary(p_subject) or is_nil(p_subject)) and (is_binary(p_textBody) or is_nil(p_textBody)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_subject, p_textBody)
+    this
+  end
+
+  def jinit(this, p_subject, p_textBody) when (is_binary(p_subject) or is_nil(p_subject)) and (is_binary(p_textBody) or is_nil(p_textBody)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        BasicEmailInfo.jinit(this, p_subject, p_textBody)
+        AdminEmailInfo.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :EMAILLOGGING)]) do
+            l_commonStrings = CommonStrings.jm_getInstance()
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(l_commonStrings, :START), this, JR.get(l_commonStrings, :CONSTRUCTOR)])
+        end
+        JR.call(this, :jm_init, [])
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_adminConfigurationInterface = AdminConfiguration.jnew()
+        l_contextConfigurationInterface = JR.call(l_adminConfigurationInterface, :jm_getContextConfigurationInterface, [])
+        l_emailServerConfigurationInterface = JR.call(l_contextConfigurationInterface, :jm_getEmailServerConfigurationInterface, [])
+        JR.call(this, :jm_setEmailServerConfigurationInterface, [l_emailServerConfigurationInterface])
+    end)
+  end
+end
+
 

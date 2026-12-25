@@ -14,7 +14,19 @@
 # package org.allbinary.game.physics
 
 defmodule FrictionProperties do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -44,11 +56,8 @@ defmodule FrictionProperties do
   def jm_friction(this, p_velocityProperties, p_nominator) when is_integer(p_nominator) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :velocityProperties, p_velocityProperties)
-      JR.lset(f, :nominator, p_nominator)
-        JR.call(DragVelocityBehavior.jstatic_instance(), :jm_reduce, [JR.lget(f, :velocityProperties), JR.lget(f, :nominator), FrictionData.jm_getFrictionDenominator()])
+      _ = nil
+        JR.call(DragVelocityBehavior.jstatic_instance(), :jm_reduce, [p_velocityProperties, p_nominator, FrictionData.jm_getFrictionDenominator()])
     end)
   end
 end

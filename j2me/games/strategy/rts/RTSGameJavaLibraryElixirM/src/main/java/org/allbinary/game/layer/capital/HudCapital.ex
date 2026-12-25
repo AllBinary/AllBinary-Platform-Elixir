@@ -16,6 +16,7 @@
 defmodule HudCapital do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Capital
   def jstatic_method?(_, _), do: false
 
@@ -47,10 +48,9 @@ defmodule HudCapital do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :moneyGraphic, p_moneyGraphic)
       Capital.jinit(this)
       jinitfields(this)
-        JR.put(this, :capitalGraphic, JR.lget(f, :moneyGraphic))
+        JR.rput(this, :capitalGraphic, p_moneyGraphic)
     end)
   end
 
@@ -58,11 +58,9 @@ defmodule HudCapital do
   def jm_removeMoney(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.scall(Capital, :jm_removeMoney, [this, JR.lget(f, :points)])
-        JR.call(JR.get(this, :capitalGraphic), :jm_reduce, [JR.lget(f, :points)])
+      _ = nil
+        JR.scall(Capital, :jm_removeMoney, [this, p_points])
+        JR.call(JR.get(this, :capitalGraphic), :jm_reduce, [p_points])
     end)
   end
 
@@ -70,23 +68,17 @@ defmodule HudCapital do
 
 
   def jm_getTotalMoney(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :capitalGraphic), :jm_get, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :capitalGraphic), :jm_get, [])
   end
 
 
   def jm_addMoney(this, p_points) when is_integer(p_points) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :points, p_points)
-        JR.scall(Capital, :jm_addMoney, [this, JR.lget(f, :points)])
-        JR.call(JR.get(this, :capitalGraphic), :jm_add, [JR.lget(f, :points)])
+      _ = nil
+        JR.scall(Capital, :jm_addMoney, [this, p_points])
+        JR.call(JR.get(this, :capitalGraphic), :jm_add, [p_points])
     end)
   end
 

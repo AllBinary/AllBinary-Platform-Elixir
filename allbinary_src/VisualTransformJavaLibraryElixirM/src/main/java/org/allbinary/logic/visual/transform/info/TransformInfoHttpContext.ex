@@ -1,94 +1,119 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.transform.info
-% import java.util.HashMap
-% import javax.servlet.jsp.PageContext
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.string.StringUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.transform.info
 
--module('TransformInfoHttpContext').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TransformInfoHttpContext do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TransformInfoHttp', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TransformInfoHttp
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(DatabaseHashMap, PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    nil
+  end
 
-'$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext) ->
-        'TransformInfoHttp':'$init'(This, DatabaseHashMap, PropertiesHashMap, PageContext),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            StringBuffer = 'StringMaker':new(),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "Database HashMap: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({DatabaseHashMap, '$class'})):toString(DatabaseHashMap)),
-            (get({StringBuffer, '$class'})):append(StringBuffer, "\nProperties HashMap: "),
-            (get({StringBuffer, '$class'})):append(StringBuffer, (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)),
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), (get({StringBuffer, '$class'})):toString(StringBuffer), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):setStoreName(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+    nil
+  end
 
-new(PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PropertiesHashMap, PageContext),
-    This.
 
-'$init'(This, PropertiesHashMap, PageContext) ->
-        'TransformInfoHttp':'$init'(This, PropertiesHashMap, PageContext),
-        init_fields(This),
-        case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'VIEW'})) of
-            true ->
-            (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Properties HashMap: ", (get({PropertiesHashMap, '$class'})):toString(PropertiesHashMap)]), This, get({get({This, commonStrings}), 'CONSTRUCTOR'}));
-            false -> ok
-        end,
-        (get({This, '$class'})):setStoreName(This, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+  def jnew(p_databaseHashMap, p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_databaseHashMap, p_propertiesHashMap, p_pageContext)
+    this
+  end
 
-% throws Exception
-getPath(This) ->
-        StringBuffer = 'StringMaker':new(),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'TransformInfoHttpContext', 'URLGLOBALS'}), '$class'})):getMainPath(get({'TransformInfoHttpContext', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'TransformInfoHttpContext', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttpContext', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'TransformInfoHttpContext', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'TransformInfoHttpContext', 'FREEBLISKET_PATH_GLOBALS'})), 'INSTALLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({This, '$class'})):getStoreName(This)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'AbPathData':getInstance(), 'SEPARATOR'})),
-        (get({StringBuffer, '$class'})):toString(StringBuffer).
+  def jinit(this, p_databaseHashMap, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoHttp.jinit(this, p_databaseHashMap, p_propertiesHashMap, p_pageContext)
+        TransformInfoHttpContext.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            l_stringBuffer = StringMaker.jnew()
+            JR.call(l_stringBuffer, :jm_append, ["Database HashMap: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(p_databaseHashMap, :jm_toString, [])])
+            JR.call(l_stringBuffer, :jm_append, ["\nProperties HashMap: "])
+            JR.call(l_stringBuffer, :jm_append, [JR.call(p_propertiesHashMap, :jm_toString, [])])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        JR.call(this, :jm_setStoreName, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+    end)
+  end
 
-% throws Exception
-getTemplateFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getTemplateFile(This)).
 
-% throws Exception
-getObjectConfigFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getObjectConfigFile(This)).
+  def jnew(p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_propertiesHashMap, p_pageContext)
+    this
+  end
 
-% throws Exception
-getDataFilePath(This) ->
-        'AbPath':new((get({This, '$class'})):getPath(This), (get({This, '$class'})):getDataFile(This)).
+  def jinit(this, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        TransformInfoHttp.jinit(this, p_propertiesHashMap, p_pageContext)
+        TransformInfoHttpContext.jinitfields(this)
+        if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :VIEW)]) do
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Properties HashMap: " <> JR.str(JR.call(p_propertiesHashMap, :jm_toString, [])), this, JR.get(JR.get(this, :commonStrings), :CONSTRUCTOR)])
+        end
+        JR.call(this, :jm_setStoreName, [JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+    end)
+  end
+
+
+  def jm_getPath(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :INSTALLPATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getStoreName, [])])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(AbPathData.jm_getInstance(), :SEPARATOR)])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
+    end)
+  end
+
+
+  def jm_getTemplateFilePath(this) do
+    _ = this
+    AbPath.jnew(__MODULE__.jm_getPath(this), JR.call(this, :jm_getTemplateFile, []))
+  end
+
+
+  def jm_getObjectConfigFilePath(this) do
+    _ = this
+    AbPath.jnew(__MODULE__.jm_getPath(this), JR.call(this, :jm_getObjectConfigFile, []))
+  end
+
+
+  def jm_getDataFilePath(this) do
+    _ = this
+    AbPath.jnew(__MODULE__.jm_getPath(this), JR.call(this, :jm_getDataFile, []))
+  end
+end
+
 

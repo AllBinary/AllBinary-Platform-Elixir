@@ -1,86 +1,93 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.motion.button
-% import org.allbinary.AndroidResources
-% import org.allbinary.data.resource.ResourceUtil
-% import org.allbinary.init.Init
-% import org.allbinary.input.motion.button.CommonButtons
-% import org.allbinary.input.motion.button.TouchButtonBlankResource
-% import org.allbinary.input.motion.button.TouchButtonDownResource
-% import org.allbinary.input.motion.button.TouchButtonGenericActionResource
-% import org.allbinary.input.motion.button.TouchButtonResource
-% import org.allbinary.input.motion.button.TouchButtonStartResource
-% import org.allbinary.input.motion.button.TouchButtonStrafeLeftResource
-% import org.allbinary.input.motion.button.TouchButtonStrafeRightResource
-% import org.allbinary.input.motion.button.TouchButtonTurnLeftResource
-% import org.allbinary.input.motion.button.TouchButtonTurnRightResource
-% import org.allbinary.input.motion.button.TouchButtonUpResource
-% import org.allbinary.logic.system.os.OperatingSystemFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.motion.button
 
--module('TouchButtonAndroidResources').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule TouchButtonAndroidResources do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('Init', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: Init
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'Init':'$init'(This),
-    init_fields(This).
+  def jparam_type(_), do: nil
 
 
-init(This) ->
-        ResourceUtil = 'ResourceUtil':getInstance(),
-        AndroidResources = 'AndroidResources':getInstance(),
-        RESOURCE_STRING_ARRAY = array:from_list(['TouchButtonBlankResource':getInstance(), 'TouchButtonGenericActionResource':getInstance(), 'TouchButtonStartResource':getInstance(), 'TouchButtonUpResource':getInstance(), 'TouchButtonDownResource':getInstance(), 'TouchButtonTurnLeftResource':getInstance(), 'TouchButtonTurnRightResource':getInstance(), 'TouchButtonStrafeLeftResource':getInstance(), 'TouchButtonStrafeRightResource':getInstance()]),
-        RESOURCE_ARRAY = array:new(array:size(RESOURCE_STRING_ARRAY), {default, 0}),
-        case (get({'CommonButtons':getInstance(), 'STANDARD_BUTTON_SIZE'}) =:= 128) of
-            true ->
-            array:set(0, get({get({AndroidResources, raw}), touch_button_128_by_128}), RESOURCE_ARRAY),
-            array:set(1, get({get({AndroidResources, raw}), touch_button_generic_action_128_by_128}), RESOURCE_ARRAY),
-            array:set(2, get({get({AndroidResources, raw}), touch_button_start_128_by_128}), RESOURCE_ARRAY),
-            array:set(3, get({get({AndroidResources, raw}), touch_button_up_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(4, get({get({AndroidResources, raw}), touch_button_down_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(5, get({get({AndroidResources, raw}), touch_button_turn_left_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(6, get({get({AndroidResources, raw}), touch_button_turn_right_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(7, get({get({AndroidResources, raw}), touch_button_strafe_left_arrow_128_by_128}), RESOURCE_ARRAY),
-            array:set(8, get({get({AndroidResources, raw}), touch_button_strafe_right_arrow_128_by_128}), RESOURCE_ARRAY),
-            case (fun(Target_N67400) -> (get({Target_N67400, '$class'})):isOverScan(Target_N67400) end)((fun(Target_N67407) -> (get({Target_N67407, '$class'})):getOperatingSystemInstance(Target_N67407) end)('OperatingSystemFactory':getInstance())) of
-                true ->
-                (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({array:get(2, RESOURCE_STRING_ARRAY), 'HINT'}), allbinary_java:to_string(get({get({AndroidResources, raw}), ouya_o})));
-                false -> ok
-            end;
-            false ->
-            array:set(0, get({get({AndroidResources, raw}), touch_button_64_by_64}), RESOURCE_ARRAY),
-            array:set(1, get({get({AndroidResources, raw}), touch_button_generic_action_64_by_64}), RESOURCE_ARRAY),
-            array:set(2, get({get({AndroidResources, raw}), touch_button_start_64_by_64}), RESOURCE_ARRAY),
-            array:set(3, get({get({AndroidResources, raw}), touch_button_up_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(4, get({get({AndroidResources, raw}), touch_button_down_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(5, get({get({AndroidResources, raw}), touch_button_turn_left_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(6, get({get({AndroidResources, raw}), touch_button_turn_right_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(7, get({get({AndroidResources, raw}), touch_button_strafe_left_arrow_64_by_64}), RESOURCE_ARRAY),
-            array:set(8, get({get({AndroidResources, raw}), touch_button_strafe_right_arrow_64_by_64}), RESOURCE_ARRAY)
-        end,
-        lists:foreach(fun(Index) ->
-            (get({ResourceUtil, '$class'})):addResource(ResourceUtil, get({array:get(Index, RESOURCE_STRING_ARRAY), 'RESOURCE'}), allbinary_java:to_string(array:get(Index, RESOURCE_ARRAY)))
-        end, lists:seq(0, array:size(RESOURCE_ARRAY) - 1)).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+  def jinit(this) do
+    Init.jinit(this)
+    jinitfields(this)
+  end
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_resourceUtil = ResourceUtil.jm_getInstance()
+        l_androidResources = AndroidResources.jm_getInstance()
+        l_RESOURCE_STRING_ARRAY = JR.afrom([TouchButtonBlankResource.jm_getInstance(), TouchButtonGenericActionResource.jm_getInstance(), TouchButtonStartResource.jm_getInstance(), TouchButtonUpResource.jm_getInstance(), TouchButtonDownResource.jm_getInstance(), TouchButtonTurnLeftResource.jm_getInstance(), TouchButtonTurnRightResource.jm_getInstance(), TouchButtonStrafeLeftResource.jm_getInstance(), TouchButtonStrafeRightResource.jm_getInstance()])
+        l_RESOURCE_ARRAY = JR.anew(JR.alength(l_RESOURCE_STRING_ARRAY), 0, "I")
+        if (JR.get(CommonButtons.jm_getInstance(), :STANDARD_BUTTON_SIZE) == 128) do
+            JR.aset(l_RESOURCE_ARRAY, 0, JR.get(JR.get(l_androidResources, :raw), :touch_button_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 1, JR.get(JR.get(l_androidResources, :raw), :touch_button_generic_action_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 2, JR.get(JR.get(l_androidResources, :raw), :touch_button_start_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 3, JR.get(JR.get(l_androidResources, :raw), :touch_button_up_arrow_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 4, JR.get(JR.get(l_androidResources, :raw), :touch_button_down_arrow_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 5, JR.get(JR.get(l_androidResources, :raw), :touch_button_turn_left_arrow_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 6, JR.get(JR.get(l_androidResources, :raw), :touch_button_turn_right_arrow_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 7, JR.get(JR.get(l_androidResources, :raw), :touch_button_strafe_left_arrow_128_by_128))
+            JR.aset(l_RESOURCE_ARRAY, 8, JR.get(JR.get(l_androidResources, :raw), :touch_button_strafe_right_arrow_128_by_128))
+            if JR.call(JR.call(OperatingSystemFactory.jm_getInstance(), :jm_getOperatingSystemInstance, []), :jm_isOverScan, []) do
+                JR.call(l_resourceUtil, :jm_addResource, [JR.get(JR.aget(l_RESOURCE_STRING_ARRAY, 2), :HINT), JR.get(JR.get(l_androidResources, :raw), :ouya_o)])
+            end
+        else
+            JR.aset(l_RESOURCE_ARRAY, 0, JR.get(JR.get(l_androidResources, :raw), :touch_button_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 1, JR.get(JR.get(l_androidResources, :raw), :touch_button_generic_action_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 2, JR.get(JR.get(l_androidResources, :raw), :touch_button_start_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 3, JR.get(JR.get(l_androidResources, :raw), :touch_button_up_arrow_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 4, JR.get(JR.get(l_androidResources, :raw), :touch_button_down_arrow_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 5, JR.get(JR.get(l_androidResources, :raw), :touch_button_turn_left_arrow_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 6, JR.get(JR.get(l_androidResources, :raw), :touch_button_turn_right_arrow_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 7, JR.get(JR.get(l_androidResources, :raw), :touch_button_strafe_left_arrow_64_by_64))
+            JR.aset(l_RESOURCE_ARRAY, 8, JR.get(JR.get(l_androidResources, :raw), :touch_button_strafe_right_arrow_64_by_64))
+        end
+        (jloop_n70489 = fn jloop_n70489, l_index ->
+          if (l_index < JR.alength(l_RESOURCE_ARRAY)) do
+            JR.call(l_resourceUtil, :jm_addResource, [JR.get(JR.aget(l_RESOURCE_STRING_ARRAY, l_index), :RESOURCE), JR.aget(l_RESOURCE_ARRAY, l_index)])
+            jloop_n70489.(jloop_n70489, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n70489.(jloop_n70489, 0))
+    end)
+  end
+end
+
 

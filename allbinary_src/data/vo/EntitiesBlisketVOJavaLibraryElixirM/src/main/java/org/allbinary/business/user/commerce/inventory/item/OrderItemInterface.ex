@@ -1,60 +1,154 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.item
-% import org.allbinary.business.user.address.StreetAddress
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.item
 
--module('OrderItemInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule OrderItemInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ItemInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ItemInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setGroup), do: String
+  def jparam_type(:jm_setTax), do: String
+  def jparam_type(:jm_setShippingType), do: String
+  def jparam_type(:jm_setShippingCost), do: String
+  def jparam_type(:jm_setShippingAddress), do: StreetAddress
+  def jparam_type(:jm_setSpecial), do: String
+  def jparam_type(_), do: nil
 
 
-setGroup(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setGroup}).
 
-setTax(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setTax}).
+  def jm_setGroup(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setGroup")})
+    end)
+  end
 
-setShippingType(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setShippingType}).
 
-setShippingCost(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setShippingCost}).
+  def jm_setTax(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setTax")})
+    end)
+  end
 
-setShippingAddress(This, Value) ->
-    erlang:error({abstract_method, setShippingAddress}).
 
-setSpecial(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setSpecial}).
+  def jm_setShippingType(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setShippingType")})
+    end)
+  end
 
-getGroup(This) ->
-    erlang:error({abstract_method, getGroup}).
 
-getTax(This) ->
-    erlang:error({abstract_method, getTax}).
+  def jm_setShippingCost(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setShippingCost")})
+    end)
+  end
 
-getShippingType(This) ->
-    erlang:error({abstract_method, getShippingType}).
 
-getShippingCost(This) ->
-    erlang:error({abstract_method, getShippingCost}).
+  def jm_setShippingAddress(this, p_value) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setShippingAddress")})
+    end)
+  end
 
-getShippingAddress(This) ->
-    erlang:error({abstract_method, getShippingAddress}).
 
-getSpecial(This) ->
-    erlang:error({abstract_method, getSpecial}).
+  def jm_setSpecial(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSpecial")})
+    end)
+  end
+
+
+  def jm_getGroup(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getGroup")})
+    end)
+  end
+
+
+  def jm_getTax(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getTax")})
+    end)
+  end
+
+
+  def jm_getShippingType(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getShippingType")})
+    end)
+  end
+
+
+  def jm_getShippingCost(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getShippingCost")})
+    end)
+  end
+
+
+  def jm_getShippingAddress(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getShippingAddress")})
+    end)
+  end
+
+
+  def jm_getSpecial(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSpecial")})
+    end)
+  end
+end
+
 

@@ -16,6 +16,7 @@
 defmodule FeaturedAnimationInterfaceFactoryInterfaceFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: FeaturedResourceFactory
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -26,8 +27,18 @@ defmodule FeaturedAnimationInterfaceFactoryInterfaceFactory do
   def jparam_type(:jm_getBasicAnimationInterfaceFactoryInstance), do: String
   def jparam_type(_), do: nil
 
-def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedAnimationInterfaceFactoryInterfaceFactory.jnew() end)
+def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> nil end)
   def jstatic_set_INSTANCE(value), do: JR.static_put(__MODULE__, :INSTANCE, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :INSTANCE, fn -> jstatic_set_INSTANCE(FeaturedAnimationInterfaceFactoryInterfaceFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -60,6 +71,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     FeaturedAnimationInterfaceFactoryInterfaceFactory.jstatic_INSTANCE()
   end
 
@@ -80,19 +92,19 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
         l_list = JR.call(this, :jm_getList, [])
         l_scale = JR.call(JR.call(JR.get(GameConfigurationCentral.jm_getInstance(), :SCALE), :jm_getValue, []), :jm_intValue, [])
         l_size = JR.call(JR.call(this, :jm_getList, []), :jm_size, [])
-        (jloop_n66330 = fn jloop_n66330, l_index ->
+        (jloop_n69377 = fn jloop_n69377, l_index ->
           if (l_index < l_size) do
             l_featureInterface = JR.aget(JR.get(l_list, :objectArray), l_index)
             if JR.call(l_featureInterface, :jm_isFeature, []) do
                 l_rectangle = JR.call(l_featureInterface, :jm_getRectangle, [p_resource])
                 if (l_rectangle != RectangleFactory.jstatic_SINGLETON()) do
-                    throw({:jreturn, GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [p_x, p_y]), (Bitwise.bsr(((JR.call(l_rectangle, :jm_getWidth, []) * l_scale)), 1)), (Bitwise.bsr(((JR.call(l_rectangle, :jm_getHeight, []) * l_scale)), 1)))})
+                    throw({:jreturn, GameRectangle.jnew(JR.call(l_pointFactory, :jm_createXY, [p_x, p_y]), (Bitwise.bsr((JR.int32(JR.call(l_rectangle, :jm_getWidth, []) * l_scale)), 1)), (Bitwise.bsr((JR.int32(JR.call(l_rectangle, :jm_getHeight, []) * l_scale)), 1)))})
                 end
             end
-            jloop_n66330.(jloop_n66330, JR.int32(l_index + 1))
+            jloop_n69377.(jloop_n69377, JR.int32(l_index + 1))
           end
         end
-        jloop_n66330.(jloop_n66330, 0))
+        jloop_n69377.(jloop_n69377, 0))
         throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["No rectangle available for current feature selection or Resource: "]), :jm_append, [p_resource]), :jm_toString, []))})
     end)
   end
@@ -126,7 +138,7 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
         l_size = JR.call(JR.call(this, :jm_getList, []), :jm_size, [])
         JR.lset(f, :featureInterface, nil)
         JR.lset(f, :animationInterfaceFactoryInterface, nil)
-        (jloop_n67325 = fn jloop_n67325, l_index ->
+        (jloop_n70372 = fn jloop_n70372, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :featureInterface, JR.aget(JR.get(l_list, :objectArray), l_index))
             if JR.call(JR.lget(f, :featureInterface), :jm_isFeature, []) do
@@ -136,10 +148,10 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
                     throw({:jreturn, JR.lget(f, :animationInterfaceFactoryInterface)})
                 end
             end
-            jloop_n67325.(jloop_n67325, JR.int32(l_index + 1))
+            jloop_n70372.(jloop_n70372, JR.int32(l_index + 1))
           end
         end
-        jloop_n67325.(jloop_n67325, 0))
+        jloop_n70372.(jloop_n70372, 0))
         if (JR.call(l_resourceTypeAvailableList, :jm_size, []) > 0) do
             l_NO_ANIMATION_AVAILABLE_FROM = "No animation available from: "
             l_FOR_FACTORIES = " factories: "
@@ -153,17 +165,17 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
             JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [l_size])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_FOR_FACTORIES])
             l_size2 = JR.call(l_resourceTypeAvailableList, :jm_size, [])
-            (jloop_n68570 = fn jloop_n68570, l_index ->
+            (jloop_n71617 = fn jloop_n71617, l_index ->
               if (l_index < l_size2) do
                 JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.call(l_resourceTypeAvailableList, :jm_get, [l_index]), :jm_toString, [])])
                 JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :COMMA_SEP)])
-                jloop_n68570.(jloop_n68570, JR.int32(l_index + 1))
+                jloop_n71617.(jloop_n71617, JR.int32(l_index + 1))
               end
             end
-            jloop_n68570.(jloop_n68570, 0))
+            jloop_n71617.(jloop_n71617, 0))
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_FOR_RESOURCE])
             JR.call(JR.lget(f, :stringBuffer), :jm_append, [p_resource])
-            (jloop_n68811 = fn jloop_n68811, l_index ->
+            (jloop_n71858 = fn jloop_n71858, l_index ->
               if (l_index < l_size) do
                 JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)])
                 JR.lset(f, :featureInterface, JR.aget(JR.get(l_list, :objectArray), l_index))
@@ -173,22 +185,22 @@ def jstatic_INSTANCE(), do: JR.static_get(__MODULE__, :INSTANCE, fn -> FeaturedA
                     JR.call(JR.lget(f, :stringBuffer), :jm_appendint, [JR.call(JR.call(JR.lget(f, :featureInterface), :jm_getHashtable, []), :jm_size, [])])
                     JR.call(JR.lget(f, :stringBuffer), :jm_append, [l_RESOURCES_LABEL])
                 end
-                jloop_n68811.(jloop_n68811, JR.int32(l_index + 1))
+                jloop_n71858.(jloop_n71858, JR.int32(l_index + 1))
               end
             end
-            jloop_n68811.(jloop_n68811, 0))
+            jloop_n71858.(jloop_n71858, 0))
             throw({:jexception, JR.exception("Exception", JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))})
         else
             JR.lset(f, :stringBuffer, StringMaker.jnew())
-            (jloop_n67689 = fn jloop_n67689, l_index ->
+            (jloop_n70736 = fn jloop_n70736, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :featureInterface, JR.aget(JR.get(l_list, :objectArray), l_index))
                 JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(JR.lget(f, :featureInterface), :jm_toString, [])])
                 JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :SPACE)])
-                jloop_n67689.(jloop_n67689, JR.int32(l_index + 1))
+                jloop_n70736.(jloop_n70736, JR.int32(l_index + 1))
               end
             end
-            jloop_n67689.(jloop_n67689, 0))
+            jloop_n70736.(jloop_n70736, 0))
             l_result = JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])
             JR.call(JR.lget(f, :stringBuffer), :jm_delete, [0, JR.call(JR.lget(f, :stringBuffer), :jm_length, [])])
             throw({:jexception, JR.exception("Exception", JR.call(JR.call(JR.call(JR.call(JR.call(JR.lget(f, :stringBuffer), :jm_append, ["No feature resource type available for Resource: "]), :jm_append, [p_resource]), :jm_append, [" Resource Factories Available: "]), :jm_append, [l_result]), :jm_toString, []))})

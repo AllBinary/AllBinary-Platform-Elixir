@@ -1,56 +1,139 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.actions.script.condition.processors.input
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.actions.script.condition.processors.input
 
--module('KeyboardActionScriptInputInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule KeyboardActionScriptInputInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('ProfileActionScriptInputInterface', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [ProfileActionScriptInputInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setText), do: String
+  def jparam_type(_), do: nil
 
 
-getDelayBetweenKeys(This) ->
-    erlang:error({abstract_method, getDelayBetweenKeys}).
 
-getKeyArray(This) ->
-    erlang:error({abstract_method, getKeyArray}).
+  def jm_getDelayBetweenKeys(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getDelayBetweenKeys")})
+    end)
+  end
 
-isPress(This) ->
-    erlang:error({abstract_method, isPress}).
 
-isRelease(This) ->
-    erlang:error({abstract_method, isRelease}).
+  def jm_getKeyArray(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getKeyArray")})
+    end)
+  end
 
-isNormal(This) ->
-    erlang:error({abstract_method, isNormal}).
 
-setPress(This, Press) when is_boolean(Press) ->
-    erlang:error({abstract_method, setPress}).
+  def jm_isPress(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isPress")})
+    end)
+  end
 
-setRelease(This, Release) when is_boolean(Release) ->
-    erlang:error({abstract_method, setRelease}).
 
-setNormal(This) ->
-    erlang:error({abstract_method, setNormal}).
+  def jm_isRelease(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isRelease")})
+    end)
+  end
 
-getText(This) ->
-    erlang:error({abstract_method, getText}).
 
-setText(This, Text) when (is_list(Text) orelse Text =:= undefined) ->
-    erlang:error({abstract_method, setText}).
+  def jm_isNormal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "isNormal")})
+    end)
+  end
 
-log(This) ->
-    erlang:error({abstract_method, log}).
+
+  def jm_setPress(this, p_press) when is_boolean(p_press) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPress")})
+    end)
+  end
+
+
+  def jm_setRelease(this, p_release) when is_boolean(p_release) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setRelease")})
+    end)
+  end
+
+
+  def jm_setNormal(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setNormal")})
+    end)
+  end
+
+
+  def jm_getText(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getText")})
+    end)
+  end
+
+
+  def jm_setText(this, p_text) when (is_binary(p_text) or is_nil(p_text)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setText")})
+    end)
+  end
+
+
+  def jm_log(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "log")})
+    end)
+  end
+end
+
 

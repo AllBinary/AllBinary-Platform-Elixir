@@ -16,6 +16,7 @@
 defmodule SelectAdvancedRTSLayerVisitor do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Visitor
   def jstatic_method?(_, _), do: false
 
@@ -48,10 +49,9 @@ defmodule SelectAdvancedRTSLayerVisitor do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :selectedRTSLayersPlayerGameInput, p_selectedRTSLayersPlayerGameInput)
       Visitor.jinit(this)
       jinitfields(this)
-        JR.put(this, :selectedRTSLayersPlayerGameInput, JR.lget(f, :selectedRTSLayersPlayerGameInput))
+        JR.rput(this, :selectedRTSLayersPlayerGameInput, p_selectedRTSLayersPlayerGameInput)
     end)
   end
 
@@ -61,23 +61,25 @@ defmodule SelectAdvancedRTSLayerVisitor do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :anyType, p_anyType)
-        JR.lset(f, :selectedLayer, JR.lget(f, :anyType))
-        if ((JR.lget(f, :selectedLayer) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.call(JR.lget(f, :selectedLayer), :jm_getType, []) == BuildingLayer.jm_getStaticType())) do
-            JR.lset(f, :rtsGameLayer, JR.lget(f, :selectedLayer))
-            JR.lset(f, :assignWaypointsUtil, AssignWaypointsUtil.jm_getInstance())
-            JR.lset(f, :list, JR.call(JR.get(this, :selectedRTSLayersPlayerGameInput), :jm_getSelectedBasicArrayList, []))
+        l_selectedLayer = p_anyType
+        if ((l_selectedLayer != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && (JR.call(l_selectedLayer, :jm_getType, []) == BuildingLayer.jm_getStaticType())) do
+            l_rtsGameLayer = l_selectedLayer
+            l_assignWaypointsUtil = AssignWaypointsUtil.jm_getInstance()
+            l_list = JR.call(JR.get(this, :selectedRTSLayersPlayerGameInput), :jm_getSelectedBasicArrayList, [])
             JR.lset(f, :currentRTSLayer, nil)
             JR.lset(f, :unitLayer, nil)
-            JR.lset(f, :index, JR.int32(JR.call(JR.lget(f, :list), :jm_size, []) - 1))
-            JR.jfor(fn -> (JR.lget(f, :index) >= 0) end, fn -> JR.lpostinc(f, :index, -1) end, fn ->
-                JR.lset(f, :currentRTSLayer, JR.call(JR.lget(f, :list), :jm_get, [JR.lget(f, :index)]))
+            (jloop_n79099 = fn jloop_n79099, l_index ->
+              if (l_index >= 0) do
+                JR.lset(f, :currentRTSLayer, JR.call(l_list, :jm_get, [l_index]))
                 if (JR.call(JR.lget(f, :currentRTSLayer), :jm_getType, []) == UnitLayer.jm_getStaticType()) do
                     JR.lset(f, :unitLayer, JR.lget(f, :currentRTSLayer))
-                    JR.call(JR.lget(f, :unitLayer), :jm_setParentLayer, [JR.lget(f, :rtsGameLayer)])
-                    JR.call(JR.lget(f, :assignWaypointsUtil), :jm_set, [JR.lget(f, :unitLayer), JR.lget(f, :rtsGameLayer)])
+                    JR.call(JR.lget(f, :unitLayer), :jm_setParentLayer, [l_rtsGameLayer])
+                    JR.call(l_assignWaypointsUtil, :jm_set, [JR.lget(f, :unitLayer), l_rtsGameLayer])
                 end
-            end)
+                jloop_n79099.(jloop_n79099, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n79099.(jloop_n79099, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
         end
         throw({:jreturn, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)})
     end)

@@ -1,81 +1,145 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2026 AllBinary 
-%  
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-%  
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-%  
-% Created By: Travis Berthelot 
-%   
-% Generated Code Do Not Modify
-% package org.allbinary.util
-% import java.util.HashMap
-% import java.util.Map
-% import java.util.Set
-% import jsinterop.annotations.JsType
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+#  
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+#  
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+#  
+# Created By: Travis Berthelot 
+#   
+# Generated Code Do Not Modify
+# package org.allbinary.util
 
--module('ABHashMap').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ABHashMap do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HashMap', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: J.HashMap
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
-
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
-
-'$init'(This) ->
-    'HashMap':'$init'(This),
-    init_fields(This).
+  def jparam_type(:jm_get), do: JObject
+  def jparam_type(:jm_containsKey), do: JObject
+  def jparam_type(:jm_putAll), do: Map
+  def jparam_type(:jm_remove), do: JObject
+  def jparam_type(:jm_containsValue), do: JObject
+  def jparam_type(_), do: nil
 
 
-size(This) ->
-        'HashMap':size(This).
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-isEmpty(This) ->
-        'HashMap':isEmpty(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-get(This, Key) ->
-        'HashMap':get(This, Key).
+  def jinit(this) do
+    J.HashMap.jinit(this)
+    jinitfields(this)
+  end
 
-containsKey(This, Key) ->
-        'HashMap':containsKey(This, Key).
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-put(This, Key, Value) ->
-        'HashMap':put(This, Key, Value).
 
-putAll(This, Map) ->
-        'HashMap':putAll(This, Map).
+  def jm_size(this) do
+    _ = this
+    JR.scall(J.HashMap, :jm_size, [this])
+  end
 
-remove(This, Key) ->
-        'HashMap':remove(This, Key).
 
-clear(This) ->
-        'HashMap':clear(This).
+  def jm_isEmpty(this) do
+    _ = this
+    JR.scall(J.HashMap, :jm_isEmpty, [this])
+  end
 
-containsValue(This, Value) ->
-        'HashMap':containsValue(This, Value).
 
-keySet(This) ->
-        'HashMap':keySet(This).
+  def jm_get(this, p_key) do
+    _ = this
+    JR.scall(J.HashMap, :jm_get, [this, p_key])
+  end
 
-entrySet(This) ->
-        'HashMap':entrySet(This).
 
-getOrDefault(This, Key, DefaultValue) ->
-        'HashMap':getOrDefault(This, Key, DefaultValue).
+  def jm_containsKey(this, p_key) do
+    _ = this
+    JR.scall(J.HashMap, :jm_containsKey, [this, p_key])
+  end
 
-putIfAbsent(This, Key, Value) ->
-        'HashMap':putIfAbsent(This, Key, Value).
 
-clone(This) ->
-        'HashMap':clone(This).
+  def jm_put(this, p_key, p_value) do
+    _ = this
+    JR.scall(J.HashMap, :jm_put, [this, p_key, p_value])
+  end
+
+
+  def jm_putAll(this, p_map) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(J.HashMap, :jm_putAll, [this, p_map])
+    end)
+  end
+
+
+  def jm_remove(this, p_key) do
+    _ = this
+    JR.scall(J.HashMap, :jm_remove, [this, p_key])
+  end
+
+
+  def jm_clear(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.scall(J.HashMap, :jm_clear, [this])
+    end)
+  end
+
+
+  def jm_containsValue(this, p_value) do
+    _ = this
+    JR.scall(J.HashMap, :jm_containsValue, [this, p_value])
+  end
+
+
+  def jm_keySet(this) do
+    _ = this
+    JR.scall(J.HashMap, :jm_keySet, [this])
+  end
+
+
+  def jm_entrySet(this) do
+    _ = this
+    JR.scall(J.HashMap, :jm_entrySet, [this])
+  end
+
+
+  def jm_getOrDefault(this, p_key, p_defaultValue) do
+    _ = this
+    JR.scall(J.HashMap, :jm_getOrDefault, [this, p_key, p_defaultValue])
+  end
+
+
+  def jm_putIfAbsent(this, p_key, p_value) do
+    _ = this
+    JR.scall(J.HashMap, :jm_putIfAbsent, [this, p_key, p_value])
+  end
+
+
+  def jm_clone(this) do
+    _ = this
+    JR.scall(J.HashMap, :jm_clone, [this])
+  end
+end
+
 

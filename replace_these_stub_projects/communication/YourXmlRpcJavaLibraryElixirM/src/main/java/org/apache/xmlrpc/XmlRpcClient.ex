@@ -4,6 +4,7 @@
 defmodule XmlRpcClient do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [XmlRpcHandler]
   def jstatic_method?(_, _), do: false
@@ -38,7 +39,7 @@ defmodule XmlRpcClient do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :url, URL.jnew(p_url))
+        JR.rput(this, :url, URL.jnew(p_url))
     end)
   end
 

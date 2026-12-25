@@ -1,94 +1,135 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package views.admin.payment.gateways
-% import java.util.HashMap
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.entry.EntryData
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewayData
-% import org.allbinary.business.user.commerce.money.payment.gateway.PaymentGatewaysData
-% import org.allbinary.business.user.commerce.money.payment.types.BasicPaymentType
-% import org.allbinary.business.user.commerce.money.payment.types.PaymentTypeUtil
-% import org.allbinary.data.tree.dom.DomNodeInterface
-% import org.allbinary.data.tree.dom.ModDomHelper
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoInterface
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import views.business.context.modules.storefront.HttpStoreComponentView
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package views.admin.payment.gateways
 
--module('PaymentGatewaysView').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements DomNodeInterface
+defmodule PaymentGatewaysView do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HttpStoreComponentView', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HttpStoreComponentView
+  def jinterfaces(), do: [DomNodeInterface]
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, paymentGatewayVector}, undefined),
-    ok.
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(TransformInfoInterface, GatewayVector) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, TransformInfoInterface, GatewayVector),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :paymentGatewayVector, nil)
+    nil
+  end
 
-'$init'(This, TransformInfoInterface, GatewayVector) ->
-        'HttpStoreComponentView':'$init'(This, TransformInfoInterface),
-        init_fields(This),
-        put({This, paymentGatewayVector}, GatewayVector).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        try
-            StoreName = (fun(Target_N66356) -> (get({Target_N66356, '$class'})):getStoreName(Target_N66356) end)((get({This, '$class'})):getTransformInfoInterface(This)),
-            PaymentGatewaysNode = (get({Document, '$class'})):createElement(Document, get({'PaymentGatewaysData', 'NAME'})),
-            Size = (get({get({This, paymentGatewayVector}), '$class'})):size(get({This, paymentGatewayVector})),
-            lists:foreach(fun(Index) ->
-                PaymentType = (get({get({This, paymentGatewayVector}), '$class'})):get(get({This, paymentGatewayVector}), Index),
-                HashMap = (get({PaymentType, '$class'})):toHashMap(PaymentType),
-                (get({HashMap, '$class'})):put(HashMap, get({'EntryData':getInstance(), 'DEFAULT'}), (fun(Target_N66659) -> (get({Target_N66659, '$class'})):getName(Target_N66659) end)((fun(Target_N66666) -> (get({Target_N66666, '$class'})):getBasicPaymentType(Target_N66666) end)((fun(Target_N66673) -> (get({Target_N66673, '$class'})):getDefault(Target_N66673, StoreName) end)('PaymentTypeUtil':getInstance())))),
-                PaymentGatewayNode = 'ModDomHelper':createNodeWithValueNodes(Document, (get({get({'PaymentGatewayData', 'NAME'}), '$class'})):toString(get({'PaymentGatewayData', 'NAME'})), HashMap),
-                (get({PaymentGatewaysNode, '$class'})):appendChild(PaymentGatewaysNode, PaymentGatewayNode)
-            end, lists:seq(0, Size - 1)),
-            PaymentGatewaysNode
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'XSLLOGGINGERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'FAILURE'}), This, "toXmlNode", E);
-                false -> ok
-            end,
-            erlang:error(E)
-        end.
 
-addDomNodeInterfaces(This) ->
-        (get({This, '$class'})):addDomNodeInterface(This, This).
+  def jnew(p_transformInfoInterface, p_gatewayVector) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_transformInfoInterface, p_gatewayVector)
+    this
+  end
 
-view(This) ->
-        try
-            (get({This, '$class'})):addDomNodeInterfaces(This),
-            'HttpStoreComponentView':view(This)
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to view payment gateways",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'TAGHELPERERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "view()", E);
-                false -> ok
-            end,
-            Error
-        end.
+  def jinit(this, p_transformInfoInterface, p_gatewayVector) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HttpStoreComponentView.jinit(this, p_transformInfoInterface)
+        PaymentGatewaysView.jinitfields(this)
+        JR.rput(this, :paymentGatewayVector, p_gatewayVector)
+    end)
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_storeName = JR.call(JR.call(this, :jm_getTransformInfoInterface, []), :jm_getStoreName, [])
+            l_paymentGatewaysNode = JR.call(p_document, :jm_createElement, [PaymentGatewaysData.jstatic_NAME()])
+            l_size = JR.call(JR.get(this, :paymentGatewayVector), :jm_size, [])
+            (jloop_n72500 = fn jloop_n72500, l_index ->
+              if (l_index < l_size) do
+                l_paymentType = JR.call(JR.get(this, :paymentGatewayVector), :jm_get, [l_index])
+                l_hashMap = JR.call(l_paymentType, :jm_toHashMap, [])
+                JR.call(l_hashMap, :jm_put, [JR.get(EntryData.jm_getInstance(), :DEFAULT), JR.call(JR.call(JR.call(PaymentTypeUtil.jm_getInstance(), :jm_getDefault, [l_storeName]), :jm_getBasicPaymentType, []), :jm_getName, [])])
+                l_paymentGatewayNode = ModDomHelper.jm_createNodeWithValueNodes(p_document, JR.call(PaymentGatewayData.jstatic_NAME(), :jm_toString, []), l_hashMap)
+                JR.call(l_paymentGatewaysNode, :jm_appendChild, [l_paymentGatewayNode])
+                jloop_n72500.(jloop_n72500, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n72500.(jloop_n72500, 0))
+            throw({:jreturn, l_paymentGatewaysNode})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :XSLLOGGINGERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :FAILURE), this, "toXmlNode", JR.lget(f, :e)])
+            end
+            throw({:jexception, JR.lget(f, :e)})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_addDomNodeInterfaces(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.call(this, :jm_addDomNodeInterface, [this])
+    end)
+  end
+
+
+  def jm_view(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            JR.call(this, :jm_addDomNodeInterfaces, [])
+            throw({:jreturn, JR.scall(HttpStoreComponentView, :jm_view, [this])})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to view payment gateways"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :TAGHELPERERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "view()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, l_error})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

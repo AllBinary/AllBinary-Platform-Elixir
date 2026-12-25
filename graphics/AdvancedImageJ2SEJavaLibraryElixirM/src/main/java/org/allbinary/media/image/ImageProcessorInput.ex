@@ -1,44 +1,73 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image
-% import java.awt.image.BufferedImage
-% import java.io.File
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image
 
--module('ImageProcessorInput').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageProcessorInput do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, bufferedImageArray}, undefined),
-    put({This, files}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(Files, BufferedImageArray) when (is_tuple(Files) orelse Files =:= undefined), (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Files, BufferedImageArray),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :bufferedImageArray, nil)
+    JR.put(this, :files, nil)
+    nil
+  end
 
-'$init'(This, Files, BufferedImageArray) when (is_tuple(Files) orelse Files =:= undefined), (is_tuple(BufferedImageArray) orelse BufferedImageArray =:= undefined) ->
-        ok,
-        init_fields(This),
-        put({This, bufferedImageArray}, BufferedImageArray),
-        put({This, files}, Files).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+    nil
+  end
 
-getBufferedImageArray(This) ->
-        get({This, bufferedImageArray}).
 
-getFiles(This) ->
-        get({This, files}).
+  def jnew(p_files, p_bufferedImageArray) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_files, p_bufferedImageArray)
+    this
+  end
+
+  def jinit(this, p_files, p_bufferedImageArray) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JObject.jinit(this)
+        ImageProcessorInput.jinitfields(this)
+        JR.rput(this, :bufferedImageArray, p_bufferedImageArray)
+        JR.rput(this, :files, p_files)
+    end)
+  end
+
+
+  def jm_getBufferedImageArray(this) do
+    _ = this
+    JR.get(this, :bufferedImageArray)
+  end
+
+
+  def jm_getFiles(this) do
+    _ = this
+    JR.get(this, :files)
+  end
+end
+
 

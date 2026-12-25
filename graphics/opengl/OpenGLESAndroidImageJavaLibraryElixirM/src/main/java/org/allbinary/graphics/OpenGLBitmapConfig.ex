@@ -1,34 +1,58 @@
-% 
-% AllBinary Open License Version 1 
-% Copyright (c) 2026 AllBinary 
-% 
-% By agreeing to this license you and any business entity you represent are 
-% legally bound to the AllBinary Open License Version 1 legal agreement. 
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from 
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
-% 
-% Created By: Travis Berthelot 
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.graphics
-% import android.graphics.Bitmap
+# 
+# AllBinary Open License Version 1 
+# Copyright (c) 2026 AllBinary 
+# 
+# By agreeing to this license you and any business entity you represent are 
+# legally bound to the AllBinary Open License Version 1 legal agreement. 
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from 
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+# 
+# Created By: Travis Berthelot 
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.graphics
 
--module('OpenGLBitmapConfig').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule OpenGLBitmapConfig do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, bitmapConfig}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(BitmapConfig) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BitmapConfig),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :bitmapConfig, nil)
+    nil
+  end
 
-'$init'(This, BitmapConfig) ->
-    init_fields(This),
-        put({This, bitmapConfig}, BitmapConfig).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
+
+
+  def jnew(p_bitmapConfig) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bitmapConfig)
+    this
+  end
+
+  def jinit(this, p_bitmapConfig) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :bitmapConfig, p_bitmapConfig)
+    end)
+  end
+end
+
 

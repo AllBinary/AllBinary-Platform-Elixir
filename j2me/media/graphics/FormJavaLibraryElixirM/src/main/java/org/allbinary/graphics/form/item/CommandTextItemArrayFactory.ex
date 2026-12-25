@@ -16,6 +16,7 @@
 defmodule CommandTextItemArrayFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule CommandTextItemArrayFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :list, BasicArrayListD.jnew())
         
     nil
   end
@@ -51,7 +52,7 @@ defmodule CommandTextItemArrayFactory do
       _ = f
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :visitorInterface, p_visitorInterface)
+        JR.rput(this, :visitorInterface, p_visitorInterface)
     end)
   end
 
@@ -72,7 +73,7 @@ defmodule CommandTextItemArrayFactory do
             JR.lset(f, :priorityLimit, 3)
         end
         JR.lset(f, :command, nil)
-        (jloop_n66576 = fn jloop_n66576, l_index ->
+        (jloop_n73858 = fn jloop_n73858, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :command, JR.call(l_vectorUtil, :jm_elementAt, [p_vector, l_index]))
             if (JR.call(JR.lget(f, :command), :jm_getPriority, []) < JR.lget(f, :priorityLimit)) do
@@ -82,19 +83,19 @@ defmodule CommandTextItemArrayFactory do
                     JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :textItem)])
                 end
             end
-            jloop_n66576.(jloop_n66576, JR.int32(l_index + 1))
+            jloop_n73858.(jloop_n73858, JR.int32(l_index + 1))
           end
         end
-        jloop_n66576.(jloop_n66576, 0))
+        jloop_n73858.(jloop_n73858, 0))
         l_textItemArray = JR.anew(JR.call(JR.get(this, :list), :jm_size, []), nil)
         l_size2 = JR.alength(l_textItemArray)
-        (jloop_n67112 = fn jloop_n67112, l_index ->
+        (jloop_n74394 = fn jloop_n74394, l_index ->
           if (l_index < l_size2) do
             JR.aset(l_textItemArray, l_index, JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index))
-            jloop_n67112.(jloop_n67112, JR.int32(l_index + 1))
+            jloop_n74394.(jloop_n74394, JR.int32(l_index + 1))
           end
         end
-        jloop_n67112.(jloop_n67112, 0))
+        jloop_n74394.(jloop_n74394, 0))
         throw({:jreturn, l_textItemArray})
     end)
   end

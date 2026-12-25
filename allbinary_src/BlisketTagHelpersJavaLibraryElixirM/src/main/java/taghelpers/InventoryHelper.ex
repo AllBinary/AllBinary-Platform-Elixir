@@ -1,127 +1,156 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package taghelpers
-% import java.util.HashMap
-% import javax.servlet.http.HttpServletRequest
-% import javax.servlet.http.HttpServletResponse
-% import javax.servlet.jsp.PageContext
-% import admin.taghelpers.TagHelper
-% import org.allbinary.business.context.modules.storefront.StoreFrontData
-% import org.allbinary.business.context.modules.storefront.StoreFrontFactory
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.address.StreetAddress
-% import org.allbinary.business.user.commerce.inventory.item.BasicItemData
-% import org.allbinary.logic.communication.http.AcceptableResponseGenerator
-% import org.allbinary.logic.communication.http.request.session.WeblisketSession
-% import org.allbinary.logic.communication.log.LogUtil
-% import org.allbinary.logic.control.search.SearchParams
-% import org.allbinary.logic.control.search.SearchRequest
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.visual.transform.info.TransformInfoData
-% import views.admin.inventory.listings.InventoryViewFactory
-% import views.admin.inventory.listings.InventoryViewSearchInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package taghelpers
 
--module('InventoryHelper').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InventoryHelper do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('TagHelper', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: TagHelper
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, basicItemData}, 'BasicItemData':getInstance()),
-    put({This, weblisketSession}, undefined),
-    put({This, response}, undefined),
-    put({This, request}, undefined),
-    put({This, streetAddress}, undefined),
-    put({This, id}, undefined),
-    put({This, searchRequest}, undefined),
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(PropertiesHashMap, PageContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, PropertiesHashMap, PageContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :basicItemData, nil)
+    JR.put(this, :weblisketSession, nil)
+    JR.put(this, :response, nil)
+    JR.put(this, :request, nil)
+    JR.put(this, :streetAddress, nil)
+    JR.put(this, :id, nil)
+    JR.put(this, :searchRequest, nil)
+    nil
+  end
 
-'$init'(This, PropertiesHashMap, PageContext) ->
-    'TagHelper':'$init'(This),
-    init_fields(This),
-        put({This, response}, (get({PageContext, '$class'})):getResponse(PageContext)),
-        put({This, request}, (get({PageContext, '$class'})):getRequest(PageContext)),
-        StoreName = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'StoreFrontData':getInstance(), 'NAME'})),
-        XslFile = (get({PropertiesHashMap, '$class'})):get(PropertiesHashMap, get({'TransformInfoData':getInstance(), 'TEMPLATEFILENAME'})),
-        case (StoreName =/= undefined) of
-            true ->
-            StoreFrontInterface = 'StoreFrontFactory':getInstance(StoreName),
-            ContentType = (fun(Target_N66850) -> (get({Target_N66850, '$class'})):get(Target_N66850, get({This, request})) end)('AcceptableResponseGenerator':getInstance()),
-            SearchParams = 'SearchParams':new(get({This, request})),
-            put({This, searchRequest}, 'SearchRequest':new(StoreFrontInterface, SearchParams, XslFile, ContentType, PropertiesHashMap, PageContext));
-            false -> ok
-        end,
-        (get({This, '$class'})):getFormData(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :basicItemData, BasicItemData.jm_getInstance())
+        
+        
+        
+        
+        
+        
+    nil
+  end
 
-getFormData(This) ->
-        put({This, id}, (get({get({This, request}), '$class'})):getParameter(get({This, request}), get({get({This, basicItemData}), 'ID'}))).
 
-viewSummary(This) ->
-        try
-            InventoryViewSearchInterface = 'InventoryViewFactory':getInstance(get({This, searchRequest})),
-            Result = (get({InventoryViewSearchInterface, '$class'})):getProduct(InventoryViewSearchInterface, get({This, id})),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successfull Inventory View Summary", This, "viewSummary()");
-                false -> ok
-            end,
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to View Summary",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "viewSummary()", E);
-                false -> ok
-            end,
-            lists:concat([lists:concat([lists:concat([lists:concat([Error, "<br>"]), "Exception: "]), E]), "<br>"])
-        end.
+  def jnew(p_propertiesHashMap, p_pageContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_propertiesHashMap, p_pageContext)
+    this
+  end
 
-search(This) ->
-        try
-        try
-            StringUtil = 'StringUtil':getInstance(),
-            Keywords = (fun(Target_N68009) -> (get({Target_N68009, '$class'})):get(Target_N68009, get({get({This, basicItemData}), 'KEYWORDS'})) end)((fun(Target_N68016) -> (get({Target_N68016, '$class'})):get(Target_N68016) end)((get({get({This, searchRequest}), '$class'})):getParams(get({This, searchRequest})))),
-            case ((Keywords =:= undefined) orelse ((get({Keywords, '$class'})):compareTo(Keywords, get({StringUtil, 'EMPTY_STRING'})) =:= 0)) of
-                true ->
-                throw({'$return', "Please enter a keyword in the search field above the Search button."});
-                false -> ok
-            end,
-            InventoryViewSearchInterface = 'InventoryViewFactory':getInstance(get({This, searchRequest})),
-            Result = (get({InventoryViewSearchInterface, '$class'})):searchSingleDynamicPage(InventoryViewSearchInterface),
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGS'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), "Successful Inventory Dynamic Search", This, "searchSingleDynamicPage()");
-                false -> ok
-            end,
-            Result
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            Error = "Failed to search Inventory by keyword",
-            case (get({get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), '$class'})):contains(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypes'}), 'LOGGING'}), get({(get({get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'}), '$class'})):getInstance(get({get({get({get({get({get({get({'org', allbinary}), logic}), communication}), log}), config}), type}), 'LogConfigTypeFactory'})), 'SQLTAGSERROR'})) of
-                true ->
-                (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, "searchSingleDynamicPage()", E);
-                false -> ok
-            end,
-            lists:concat([lists:concat([lists:concat([lists:concat([Error, "<br>"]), "Exception: "]), E]), "<br>"])
+  def jinit(this, p_propertiesHashMap, p_pageContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      TagHelper.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :response, JR.call(p_pageContext, :jm_getResponse, []))
+        JR.rput(this, :request, JR.call(p_pageContext, :jm_getRequest, []))
+        l_storeName = JR.call(p_propertiesHashMap, :jm_get, [JR.get(StoreFrontData.jm_getInstance(), :NAME)])
+        l_xslFile = JR.call(p_propertiesHashMap, :jm_get, [JR.get(TransformInfoData.jm_getInstance(), :TEMPLATEFILENAME)])
+        if (l_storeName != nil) do
+            l_storeFrontInterface = StoreFrontFactory.jm_getInstance(l_storeName)
+            l_contentType = JR.call(AcceptableResponseGenerator.jm_getInstance(), :jm_get, [JR.get(this, :request)])
+            l_searchParams = SearchParams.jnew(JR.get(this, :request))
+            JR.rput(this, :searchRequest, SearchRequest.jnew(l_storeFrontInterface, l_searchParams, l_xslFile, l_contentType, p_propertiesHashMap, p_pageContext))
         end
-        catch throw:{'$return', ReturnValue} -> ReturnValue end.
+        __MODULE__.jm_getFormData(this)
+    end)
+  end
+
+
+  def jm_getFormData(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :id, JR.call(JR.get(this, :request), :jm_getParameter, [JR.get(JR.get(this, :basicItemData), :ID)]))
+    end)
+  end
+
+
+  def jm_viewSummary(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_inventoryViewSearchInterface = InventoryViewFactory.jm_getInstance(JR.get(this, :searchRequest))
+            l_result = JR.call(l_inventoryViewSearchInterface, :jm_getProduct, [JR.get(this, :id)])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Successfull Inventory View Summary", this, "viewSummary()"])
+            end
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to View Summary"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "viewSummary()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, JR.str(l_error) <> "<br>" <> "Exception: " <> JR.str(JR.lget(f, :e)) <> "<br>"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+
+
+  def jm_search(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_stringUtil = StringUtil.jm_getInstance()
+            l_keywords = JR.call(JR.call(JR.call(JR.get(this, :searchRequest), :jm_getParams, []), :jm_get, []), :jm_get, [JR.get(JR.get(this, :basicItemData), :KEYWORDS)])
+            if ((l_keywords == nil) || (JR.call(l_keywords, :jm_compareTo, [JR.get(l_stringUtil, :EMPTY_STRING)]) == 0)) do
+                throw({:jreturn, "Please enter a keyword in the search field above the Search button."})
+            end
+            l_inventoryViewSearchInterface = InventoryViewFactory.jm_getInstance(JR.get(this, :searchRequest))
+            l_result = JR.call(l_inventoryViewSearchInterface, :jm_searchSingleDynamicPage, [])
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGS)]) do
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Successful Inventory Dynamic Search", this, "searchSingleDynamicPage()"])
+            end
+            throw({:jreturn, l_result})
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            l_error = "Failed to search Inventory by keyword"
+            if JR.call(LogConfigTypes.jstatic_LOGGING(), :jm_contains, [JR.get(LogConfigTypeFactory.jm_getInstance(), :SQLTAGSERROR)]) do
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, "searchSingleDynamicPage()", JR.lget(f, :e)])
+            end
+            throw({:jreturn, JR.str(l_error) <> "<br>" <> "Exception: " <> JR.str(JR.lget(f, :e)) <> "<br>"})
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

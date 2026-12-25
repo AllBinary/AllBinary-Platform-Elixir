@@ -16,6 +16,7 @@
 defmodule WeaponLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: MultiPlayerGameLayer
   def jinterfaces(), do: [TickableInterface]
   def jstatic_method?(:jm_getStaticType, 0), do: true
@@ -55,18 +56,18 @@ defmodule WeaponLayer do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
+        JR.rput(this, :animationInterface, JR.call(NullAnimationFactory.jm_getFactoryInstance(), :jm_getInstance, [0]))
         
         
-        JR.put(this, :sourceLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
+        JR.rput(this, :sourceLayerInterface, AllBinaryLayer.jstatic_NULL_ALLBINARY_LAYER())
         
         
         JR.put(this, :destroyed, true)
-        JR.put(this, :scoreableInterface, NoScoreable.jm_getInstance())
+        JR.rput(this, :scoreableInterface, NoScoreable.jm_getInstance())
         
-        JR.put(this, :weaponProperties, WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES())
+        JR.rput(this, :weaponProperties, WeaponProperties.jstatic_NULL_WEAPON_PROPERTIES())
         
-        JR.put(this, :collidableWeaponBehavior, CollidableWeaponBehavior.jm_getNullInstance())
+        JR.rput(this, :collidableWeaponBehavior, CollidableWeaponBehavior.jm_getNullInstance())
     nil
   end
 
@@ -83,10 +84,10 @@ defmodule WeaponLayer do
       _ = f
         MultiPlayerGameLayer.jinit(this, p_remoteInfo, JR.get(BasicGroupFactory.jm_getInstance(), :NONE_ARRAY), p_name, p_rectangle, p_viewPosition)
         WeaponLayer.jinitfields(this)
-        JR.put(this, :initAnimationInterface, p_animationInterface)
+        JR.rput(this, :initAnimationInterface, p_animationInterface)
         JR.call(this, :jm_setAnimationInterface, [p_animationInterface])
-        JR.put(this, :destroyedAnimationInterface, p_destroyedAnimationInterface)
-        JR.put(this, :movement, p_movement)
+        JR.rput(this, :destroyedAnimationInterface, p_destroyedAnimationInterface)
+        JR.rput(this, :movement, p_movement)
         JR.put(this, :multiPlayerType, p_multiPlayerType)
     end)
   end
@@ -97,7 +98,7 @@ defmodule WeaponLayer do
       _ = this
       _ = nil
         JR.scall(MultiPlayerGameLayer, :jm_setCollidableInferface, [this, p_collidableInferface])
-        JR.put(this, :collidableWeaponBehavior, JR.call(this, :jm_getCollidableInferface, []))
+        JR.rput(this, :collidableWeaponBehavior, JR.call(this, :jm_getCollidableInferface, []))
     end)
   end
 
@@ -106,9 +107,9 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :x, p_x)
-        JR.put(this, :y, p_y)
-        JR.put(this, :z, p_z)
+        JR.rput(this, :x, p_x)
+        JR.rput(this, :y, p_y)
+        JR.rput(this, :z, p_z)
     end)
   end
 
@@ -126,7 +127,7 @@ defmodule WeaponLayer do
         JR.call(JR.get(this, :collidableWeaponBehavior), :jm_init, [p_sourceLayerInterface])
         JR.call(this, :jm_setGroupInterfaces, [])
         if (p_scoreable != nil) do
-            JR.put(this, :scoreableInterface, p_scoreable)
+            JR.rput(this, :scoreableInterface, p_scoreable)
         end
         JR.put(this, :totalDamage, 0)
         JR.put(this, :initDamage, JR.call(p_weaponProperties, :jm_getDamage, []))
@@ -160,7 +161,7 @@ defmodule WeaponLayer do
             if JR.call(this, :jm_isReadyForExplosion, []) do
                 l_indexedAnimationInterface = JR.call(this, :jm_getAnimationInterface, [])
                 l_currentFrame = JR.call(l_indexedAnimationInterface, :jm_getFrame, [])
-                if (l_currentFrame < (JR.call(l_indexedAnimationInterface, :jm_getAnimationSize, []) - 1)) do
+                if (l_currentFrame < JR.int32(JR.call(l_indexedAnimationInterface, :jm_getAnimationSize, []) - 1)) do
                     JR.call(l_indexedAnimationInterface, :jm_nextFrame, [])
                 else
                     JR.call(this, :jm_setDestroyed, [true])
@@ -177,7 +178,7 @@ defmodule WeaponLayer do
             end
         end
         JR.call(JR.get(this, :movement), :jm_process, [this])
-        JR.put(this, :totalDamage, JR.int32(JR.get(this, :totalDamage) + JR.call(JR.get(this, :weaponProperties), :jm_getDissipation, [])))
+        JR.put(this, :totalDamage, JR.int32(JR.get(this, :totalDamage) + JR.int32(JR.call(JR.get(this, :weaponProperties), :jm_getDissipation, []))))
     end)
   end
 
@@ -203,7 +204,7 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :scoreableInterface), :jm_addPoints, [(JR.call(GameConfigurationUtil.jm_getInstance(), :jm_getCompetitionValue, []) * p_total)])
+        JR.call(JR.get(this, :scoreableInterface), :jm_addPoints, [JR.int32(JR.call(GameConfigurationUtil.jm_getInstance(), :jm_getCompetitionValue, []) * p_total)])
     end)
   end
 
@@ -245,7 +246,7 @@ defmodule WeaponLayer do
       _ = nil
         JR.put(this, :destroyed, p_destroyed)
         if JR.call(this, :jm_isDestroyed, []) do
-            JR.put(this, :scoreableInterface, NoScoreable.jm_getInstance())
+            JR.rput(this, :scoreableInterface, NoScoreable.jm_getInstance())
             JR.call(DestroyedLayerProcessor.jm_getInstance(), :jm_add, [this])
         end
     end)
@@ -264,7 +265,7 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :animationInterface, p_animationInterface)
+        JR.rput(this, :animationInterface, p_animationInterface)
     end)
   end
 
@@ -285,7 +286,7 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :initAnimationInterface, p_initAnimationInterface)
+        JR.rput(this, :initAnimationInterface, p_initAnimationInterface)
     end)
   end
 
@@ -306,7 +307,7 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :sourceLayerInterface, p_sourceLayerInterface)
+        JR.rput(this, :sourceLayerInterface, p_sourceLayerInterface)
     end)
   end
 
@@ -316,7 +317,7 @@ defmodule WeaponLayer do
       _ = this
       _ = nil
         l_viewPosition = JR.call(this, :jm_getViewPosition, [])
-        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, (JR.call(l_viewPosition, :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), (JR.call(l_viewPosition, :jm_getY, []) - JR.call(this, :jm_getHalfHeight, []))])
+        JR.call(JR.get(this, :animationInterface), :jm_paintXY, [p_graphics, JR.int32(JR.call(l_viewPosition, :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), JR.int32(JR.call(l_viewPosition, :jm_getY, []) - JR.call(this, :jm_getHalfHeight, []))])
     end)
   end
 
@@ -326,7 +327,7 @@ defmodule WeaponLayer do
       _ = this
       _ = nil
         l_viewPosition = JR.call(this, :jm_getViewPosition, [])
-        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, (JR.call(l_viewPosition, :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), (JR.call(l_viewPosition, :jm_getY, []) - JR.call(this, :jm_getHalfHeight, [])), (JR.call(l_viewPosition, :jm_getZ, []) - JR.call(this, :jm_getHalfDepth, []))])
+        JR.call(JR.get(this, :animationInterface), :jm_paintThreedXYZ, [p_graphics, JR.int32(JR.call(l_viewPosition, :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), JR.int32(JR.call(l_viewPosition, :jm_getY, []) - JR.call(this, :jm_getHalfHeight, [])), JR.int32(JR.call(l_viewPosition, :jm_getZ, []) - JR.call(this, :jm_getHalfDepth, []))])
     end)
   end
 
@@ -341,7 +342,7 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :movement, p_movement)
+        JR.rput(this, :movement, p_movement)
     end)
   end
 
@@ -367,7 +368,7 @@ defmodule WeaponLayer do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :weaponProperties, p_weaponProperties)
+        JR.rput(this, :weaponProperties, p_weaponProperties)
     end)
   end
 

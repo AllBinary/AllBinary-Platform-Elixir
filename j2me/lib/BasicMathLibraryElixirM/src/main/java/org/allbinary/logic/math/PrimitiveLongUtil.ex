@@ -16,6 +16,7 @@
 defmodule PrimitiveLongUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_createPowerOfTen, 1), do: true
   def jstatic_method?(_, _), do: false
@@ -39,13 +40,13 @@ defmodule PrimitiveLongUtil do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         
         
         
         
         
-        JR.put(this, :primitiveLongSingleton, PrimitiveLongSingleton.jm_getInstance())
+        JR.rput(this, :primitiveLongSingleton, PrimitiveLongSingleton.jm_getInstance())
     nil
   end
 
@@ -79,7 +80,7 @@ defmodule PrimitiveLongUtil do
         JR.put(this, :maxDigits, JR.call(MathUtil.jm_getInstance(), :jm_getTotalDigits, [p_powerOfTen]))
         JR.put(this, :powerOfTen, p_powerOfTen)
         JR.put(this, :maxValue, JR.int32((JR.int32(p_powerOfTen * 10)) - 1))
-        JR.put(this, :charArray, JR.anew(JR.get(this, :maxDigits), 0, "C"))
+        JR.rput(this, :charArray, JR.anew(JR.get(this, :maxDigits), 0, "C"))
     end)
   end
 
@@ -101,12 +102,12 @@ defmodule PrimitiveLongUtil do
         JR.lset(f, :div, JR.get(this, :powerOfTen))
         JR.lset(f, :lastValue, 0)
         JR.jwhile(fn -> (JR.lget(f, :div) >= 1) end, fn ->
-            l_digit = div((JR.int32(p_value - JR.lget(f, :lastValue))), JR.lget(f, :div))
+            l_digit = JR.idiv((JR.int32(p_value - JR.lget(f, :lastValue))), JR.lget(f, :div))
             if ((l_digit >= 0) && (l_digit < 10)) do
                 if ((l_digit == 0) && (JR.lget(f, :index) == 0)) do
                     nil
                 else
-                    JR.aset(JR.get(this, :charArray), JR.lpostinc(f, :index, 1), JR.aget(JR.get(JR.get(this, :primitiveLongSingleton), :NUMBER_CHAR_ARRAY), l_digit))
+                    JR.aset(JR.get(this, :charArray), JR.lpostinc(f, :index, 1, :int32), JR.aget(JR.get(JR.get(this, :primitiveLongSingleton), :NUMBER_CHAR_ARRAY), l_digit))
                 end
                 JR.lset(f, :lastValue, JR.int32(JR.lget(f, :lastValue) + JR.int32(l_digit * JR.lget(f, :div))))
             end

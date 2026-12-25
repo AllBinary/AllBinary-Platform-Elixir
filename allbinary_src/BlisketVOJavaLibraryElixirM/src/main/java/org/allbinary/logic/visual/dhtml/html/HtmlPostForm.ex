@@ -1,35 +1,56 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.visual.dhtml.html
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.visual.dhtml.html
 
--module('HtmlPostForm').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule HtmlPostForm do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('HtmlForm', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: HtmlForm
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(Action) when (is_list(Action) orelse Action =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, Action),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, Action) when (is_list(Action) orelse Action =:= undefined) ->
-        'HtmlForm':'$init'(This, Action),
-        (get({This, '$class'})):setPost(This).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+
+  def jnew(p_action) when (is_binary(p_action) or is_nil(p_action)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_action)
+    this
+  end
+
+  def jinit(this, p_action) when (is_binary(p_action) or is_nil(p_action)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        HtmlForm.jinit(this, p_action)
+        HtmlPostForm.jinitfields(this)
+        JR.implicit(this, __MODULE__, :jm_setPost, [])
+    end)
+  end
+end
+
 

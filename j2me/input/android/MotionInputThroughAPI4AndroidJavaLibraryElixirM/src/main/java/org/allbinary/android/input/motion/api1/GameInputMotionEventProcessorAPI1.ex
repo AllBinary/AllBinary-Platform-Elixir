@@ -1,81 +1,120 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2009 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.android.input.motion.api1
-% import android.view.MotionEvent
-% import org.allbinary.android.input.motion.BaseGameInputMotionEventProcessor
-% import org.allbinary.input.motion.AllMotionRecognizer
-% import org.allbinary.input.motion.MotionRecognizer
-% import org.allbinary.logic.NullUtil
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2009 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.android.input.motion.api1
 
--module('GameInputMotionEventProcessorAPI1').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule GameInputMotionEventProcessorAPI1 do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('BaseGameInputMotionEventProcessor', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: BaseGameInputMotionEventProcessor
+  def jstatic_method?(:jm_getInstance, 0), do: true
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, instance}, get({'NullUtil':getInstance(), 'NULL_OBJECT'})),
-    ok.
+  def jparam_type(:jm_process), do: MotionEvent
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, motionRecognizer}, 'AllMotionRecognizer':new()),
-    ok.
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
+  def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) end)
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :motionRecognizer, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        JR.rput(this, :motionRecognizer, AllMotionRecognizer.jnew())
+    nil
+  end
 
 
-getInstance() ->
-        case (get({'GameInputMotionEventProcessorAPI1', instance}) =:= get({'NullUtil':getInstance(), 'NULL_OBJECT'})) of
-            true ->
-            put({'GameInputMotionEventProcessorAPI1', instance}, 'GameInputMotionEventProcessorAPI1':new());
-            false -> ok
-        end,
-        get({'GameInputMotionEventProcessorAPI1', instance}).
+  def jm_getInstance() do
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        if (GameInputMotionEventProcessorAPI1.jstatic_instance() == JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT)) do
+            GameInputMotionEventProcessorAPI1.jstatic_set_instance(GameInputMotionEventProcessorAPI1.jnew())
+        end
+        throw({:jreturn, GameInputMotionEventProcessorAPI1.jstatic_instance()})
+    end)
+  end
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
 
-'$init'(This) ->
-    'BaseGameInputMotionEventProcessor':'$init'(This),
-    init_fields(This),
-        ok.
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
 
-process(This, MotionEvent) ->
-        try
-            X = trunc((get({MotionEvent, '$class'})):getX(MotionEvent)),
-            Y = trunc((get({MotionEvent, '$class'})):getY(MotionEvent)),
-            Action = (get({MotionEvent, '$class'})):getAction(MotionEvent),
-            case (Action =:= get({'MotionEvent', 'ACTION_DOWN'})) of
-                true ->
-                (get({get({This, motionRecognizer}), '$class'})):processStartMotionEvent(get({This, motionRecognizer}), X, Y, (get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0);
-                false ->
-                case ((Action =:= get({'MotionEvent', 'ACTION_UP'})) orelse (Action =:= get({'MotionEvent', 'ACTION_CANCEL'}))) of
-                true ->
-                (get({get({This, motionRecognizer}), '$class'})):processEndMotionEvent(get({This, motionRecognizer}), X, Y, (get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0);
-                false ->
-                case (Action =:= get({'MotionEvent', 'ACTION_MOVE'})) of
-                true ->
-                (get({get({This, motionRecognizer}), '$class'})):processDraggedMotionEvent(get({This, motionRecognizer}), X, Y, (get({MotionEvent, '$class'})):getDeviceId(MotionEvent), 0);
-                false -> ok
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      BaseGameInputMotionEventProcessor.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_process(this, p_motionEvent) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        try do
+            l_x = JR.int32(JR.call(p_motionEvent, :jm_getX, []))
+            l_y = JR.int32(JR.call(p_motionEvent, :jm_getY, []))
+            l_action = JR.call(p_motionEvent, :jm_getAction, [])
+            if (l_action == MotionEvent.jstatic_ACTION_DOWN()) do
+                JR.call(JR.get(this, :motionRecognizer), :jm_processStartMotionEvent, [l_x, l_y, JR.call(p_motionEvent, :jm_getDeviceId, []), 0])
+            else
+                if ((l_action == MotionEvent.jstatic_ACTION_UP()) || (l_action == MotionEvent.jstatic_ACTION_CANCEL())) do
+                JR.call(JR.get(this, :motionRecognizer), :jm_processEndMotionEvent, [l_x, l_y, JR.call(p_motionEvent, :jm_getDeviceId, []), 0])
+            else
+                if (l_action == MotionEvent.jstatic_ACTION_MOVE()) do
+                JR.call(JR.get(this, :motionRecognizer), :jm_processDraggedMotionEvent, [l_x, l_y, JR.call(p_motionEvent, :jm_getDeviceId, []), 0])
             end
             end
             end
-        catch _:E when E =/= '$break', E =/= '$continue', (not is_tuple(E) orelse element(1, E) =/= '$return') ->
-            (get({get({This, logUtil}), '$class'})):put(get({This, logUtil}), get({get({This, commonStrings}), 'EXCEPTION'}), This, get({get({This, commonStrings}), 'PROCESS'}), E)
-        end.
+        catch
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
+            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :PROCESS), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
+        end
+    end)
+  end
+end
+
 

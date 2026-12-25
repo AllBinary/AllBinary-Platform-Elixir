@@ -1,75 +1,215 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.inventory.order
-% import org.allbinary.business.user.commerce.inventory.basket.BasketInterface
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.inventory.order
 
--module('OrderInterface').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% Java interface
+defmodule OrderInterface do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setShippingMethod), do: String
+  def jparam_type(:jm_setPaymentMethod), do: String
+  def jparam_type(:jm_setSpecial), do: String
+  def jparam_type(:jm_setStoreName), do: String
+  def jparam_type(:jm_setUserComments), do: String
+  def jparam_type(:jm_setUserCancelComments), do: String
+  def jparam_type(:jm_setStoreComments), do: String
+  def jparam_type(:jm_setStoreCancelComments), do: String
+  def jparam_type(_), do: nil
 
 
-setShippingMethod(This, ShippingType) when (is_list(ShippingType) orelse ShippingType =:= undefined) ->
-    erlang:error({abstract_method, setShippingMethod}).
 
-setPaymentMethod(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setPaymentMethod}).
+  def jm_setShippingMethod(this, p_shippingType) when (is_binary(p_shippingType) or is_nil(p_shippingType)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setShippingMethod")})
+    end)
+  end
 
-setSpecial(This, Special) when (is_list(Special) orelse Special =:= undefined) ->
-    erlang:error({abstract_method, setSpecial}).
 
-setStoreName(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setStoreName}).
+  def jm_setPaymentMethod(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setPaymentMethod")})
+    end)
+  end
 
-setUserComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setUserComments}).
 
-setUserCancelComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setUserCancelComments}).
+  def jm_setSpecial(this, p_special) when (is_binary(p_special) or is_nil(p_special)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setSpecial")})
+    end)
+  end
 
-setStoreComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setStoreComments}).
 
-setStoreCancelComments(This, Value) when (is_list(Value) orelse Value =:= undefined) ->
-    erlang:error({abstract_method, setStoreCancelComments}).
+  def jm_setStoreName(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setStoreName")})
+    end)
+  end
 
-getBasket(This) ->
-    erlang:error({abstract_method, getBasket}).
 
-getShippingMethod(This) ->
-    erlang:error({abstract_method, getShippingMethod}).
+  def jm_setUserComments(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setUserComments")})
+    end)
+  end
 
-getPaymentMethod(This) ->
-    erlang:error({abstract_method, getPaymentMethod}).
 
-getSpecial(This) ->
-    erlang:error({abstract_method, getSpecial}).
+  def jm_setUserCancelComments(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setUserCancelComments")})
+    end)
+  end
 
-getId(This) ->
-    erlang:error({abstract_method, getId}).
 
-getStoreName(This) ->
-    erlang:error({abstract_method, getStoreName}).
+  def jm_setStoreComments(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setStoreComments")})
+    end)
+  end
 
-getUserComments(This) ->
-    erlang:error({abstract_method, getUserComments}).
 
-getUserCancelComments(This) ->
-    erlang:error({abstract_method, getUserCancelComments}).
+  def jm_setStoreCancelComments(this, p_value) when (is_binary(p_value) or is_nil(p_value)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "setStoreCancelComments")})
+    end)
+  end
 
-getStoreComments(This) ->
-    erlang:error({abstract_method, getStoreComments}).
 
-getStoreCancelComments(This) ->
-    erlang:error({abstract_method, getStoreCancelComments}).
+  def jm_getBasket(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getBasket")})
+    end)
+  end
+
+
+  def jm_getShippingMethod(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getShippingMethod")})
+    end)
+  end
+
+
+  def jm_getPaymentMethod(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getPaymentMethod")})
+    end)
+  end
+
+
+  def jm_getSpecial(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getSpecial")})
+    end)
+  end
+
+
+  def jm_getId(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getId")})
+    end)
+  end
+
+
+  def jm_getStoreName(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStoreName")})
+    end)
+  end
+
+
+  def jm_getUserComments(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUserComments")})
+    end)
+  end
+
+
+  def jm_getUserCancelComments(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getUserCancelComments")})
+    end)
+  end
+
+
+  def jm_getStoreComments(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStoreComments")})
+    end)
+  end
+
+
+  def jm_getStoreCancelComments(this) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+      throw({:jexception, JR.exception("AbstractMethodError", "getStoreCancelComments")})
+    end)
+  end
+end
+
 

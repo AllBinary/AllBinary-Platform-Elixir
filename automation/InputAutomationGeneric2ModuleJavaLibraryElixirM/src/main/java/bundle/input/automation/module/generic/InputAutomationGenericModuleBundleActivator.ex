@@ -1,44 +1,67 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package bundle.input.automation.module.generic
-% import org.allbinary.input.automation.module.generic.InputAutomationGenericModuleServiceFactory
-% import org.allbinary.input.automation.module.osgi.InputAutomationModuleBundleActivator
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package bundle.input.automation.module.generic
 
--module('InputAutomationGenericModuleBundleActivator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationGenericModuleBundleActivator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InputAutomationModuleBundleActivator', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: InputAutomationModuleBundleActivator
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new() ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This) ->
-    'InputAutomationModuleBundleActivator':'$init'(This),
-    init_fields(This),
-        ok.
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
 
-% throws Exception
-init(This) ->
-        InputAutomationGenericModuleServiceFactory = 'InputAutomationGenericModuleServiceFactory':getInstance(),
-        (get({This, '$class'})):setInputAutomationModuleInterface(This, (get({InputAutomationGenericModuleServiceFactory, '$class'})):getInputAutomationModuleInterfaceArray(InputAutomationGenericModuleServiceFactory)),
-        (get({This, '$class'})):setServiceFactory(This, InputAutomationGenericModuleServiceFactory).
+
+  def jnew() do
+    this = JR.alloc(__MODULE__)
+    jinit(this)
+    this
+  end
+
+  def jinit(this) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      InputAutomationModuleBundleActivator.jinit(this)
+      jinitfields(this)
+        nil
+    end)
+  end
+
+
+  def jm_init(this) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_inputAutomationGenericModuleServiceFactory = InputAutomationGenericModuleServiceFactory.jm_getInstance()
+        JR.call(this, :jm_setInputAutomationModuleInterface, [JR.call(l_inputAutomationGenericModuleServiceFactory, :jm_getInputAutomationModuleInterfaceArray, [])])
+        JR.call(this, :jm_setServiceFactory, [l_inputAutomationGenericModuleServiceFactory])
+    end)
+  end
+end
+
 

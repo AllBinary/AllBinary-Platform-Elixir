@@ -16,18 +16,39 @@
 defmodule GameMode do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(_, _), do: false
 
   def jparam_type(:jm_setName), do: String
   def jparam_type(_), do: nil
 
-def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> GameMode.jnew(JR.get(StringUtil.jm_getInstance(), :NULL_STRING)) end)
+def jstatic_NONE(), do: JR.static_get(__MODULE__, :NONE, fn -> nil end)
   def jstatic_set_NONE(value), do: JR.static_put(__MODULE__, :NONE, value)
-def jstatic_SERVER(), do: JR.static_get(__MODULE__, :SERVER, fn -> GameMode.jnew("Server") end)
+def jstatic_SERVER(), do: JR.static_get(__MODULE__, :SERVER, fn -> nil end)
   def jstatic_set_SERVER(value), do: JR.static_put(__MODULE__, :SERVER, value)
-def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew("Client") end)
+def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> nil end)
   def jstatic_set_CLIENT(value), do: JR.static_put(__MODULE__, :CLIENT, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :NONE, fn -> jstatic_set_NONE(GameMode.jnew(JR.get(StringUtil.jm_getInstance(), :NULL_STRING))) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :SERVER, fn -> jstatic_set_SERVER(GameMode.jnew("Server")) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLIENT, fn -> jstatic_set_CLIENT(GameMode.jnew("Client")) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -39,7 +60,7 @@ def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :name, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
 
@@ -65,7 +86,7 @@ def jstatic_CLIENT(), do: JR.static_get(__MODULE__, :CLIENT, fn -> GameMode.jnew
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :name, p_name)
+        JR.rput(this, :name, p_name)
     end)
   end
 

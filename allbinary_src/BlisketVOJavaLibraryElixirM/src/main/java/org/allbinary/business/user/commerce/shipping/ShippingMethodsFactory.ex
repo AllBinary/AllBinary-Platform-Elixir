@@ -1,114 +1,130 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.business.user.commerce.shipping
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.business.DynamicObjectData
-% import org.allbinary.business.context.modules.storefront.StoreFrontInterface
-% import org.allbinary.business.user.commerce.shipping.modules.BasicWeightShippingModuleView
-% import org.allbinary.business.user.commerce.shipping.modules.NoShippingModuleView
-% import org.allbinary.business.user.commerce.shipping.modules.ShippingInterface
-% import org.allbinary.data.tree.dom.DomNodeHelper
-% import org.allbinary.data.tree.dom.DomSearchHelper
-% import org.allbinary.data.tree.dom.document.DomDocumentHelper
-% import org.allbinary.globals.FREEBLISKET_PATH_GLOBALS
-% import org.allbinary.globals.URLGLOBALS
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.control.crypt.file.CryptFileReader
-% import org.allbinary.logic.io.path.AbPath
-% import org.allbinary.logic.io.path.AbPathData
-% import org.allbinary.logic.string.StringMaker
-% import org.allbinary.logic.system.loader.AbeFactory
-% import org.allbinary.logic.system.security.licensing.AbeClientInformationInterface
-% import org.allbinary.logic.visual.transform.info.objectConfig.TransformInfoObjectConfigData
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
-% import org.w3c.dom.NodeList
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.business.user.commerce.shipping
 
--module('ShippingMethodsFactory').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ShippingMethodsFactory do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-static_init() ->
-    put({?MODULE, 'SHIPPINGMETHODSFILEPATHSTRING'}, undefined),
-    put({?MODULE, 'SHIPPINGMETHODSFILENAME'}, "shippingMethods.xml"),
-        StringBuffer = 'StringMaker':new(),
-        Sep = get({'AbPathData':getInstance(), 'SEPARATOR'}),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "generic"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, "shipping"),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        put({'ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'}, (get({StringBuffer, '$class'})):toString(StringBuffer)),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    put({This, defaultShippingMethodInterface}, undefined),
-    put({This, document}, undefined),
-    put({This, shippingVector}, undefined),
-    ok.
+  def jparam_type(_), do: nil
+
+def jstatic_SHIPPINGMETHODSFILEPATHSTRING(), do: JR.static_get(__MODULE__, :SHIPPINGMETHODSFILEPATHSTRING, fn -> nil end)
+  def jstatic_set_SHIPPINGMETHODSFILEPATHSTRING(value), do: JR.static_put(__MODULE__, :SHIPPINGMETHODSFILEPATHSTRING, value)
+def jstatic_SHIPPINGMETHODSFILENAME(), do: "shippingMethods.xml"
+  def jstatic_set_SHIPPINGMETHODSFILENAME(value), do: JR.static_put(__MODULE__, :SHIPPINGMETHODSFILENAME, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        JR.lset(f, :stringBuffer, StringMaker.jnew())
+        JR.lset(f, :sep, JR.get(AbPathData.jm_getInstance(), :SEPARATOR))
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :sep)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["generic"])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :sep)])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["shipping"])
+        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.lget(f, :sep)])
+        ShippingMethodsFactory.jstatic_set_SHIPPINGMETHODSFILEPATHSTRING(JR.call(JR.lget(f, :stringBuffer), :jm_toString, []))
+    end)
+    nil
+  end
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :defaultShippingMethodInterface, nil)
+    JR.put(this, :document, nil)
+    JR.put(this, :shippingVector, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+        
+        
+    nil
+  end
 
 
 
-new(AbeClientInformation, StoreFrontInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, AbeClientInformation, StoreFrontInterface),
-    This.
+  def jnew(p_abeClientInformation, p_storeFrontInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_abeClientInformation, p_storeFrontInterface)
+    this
+  end
 
-'$init'(This, AbeClientInformation, StoreFrontInterface) ->
-    init_fields(This),
-        StringBuffer = 'StringMaker':new(),
-        Sep = get({'AbPathData':getInstance(), 'SEPARATOR'}),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({get({'ShippingMethodsFactory', 'URLGLOBALS'}), '$class'})):getMainPath(get({'ShippingMethodsFactory', 'URLGLOBALS'}))),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({(get({get({'ShippingMethodsFactory', 'FREEBLISKET_PATH_GLOBALS'}), '$class'})):getInstance(get({'ShippingMethodsFactory', 'FREEBLISKET_PATH_GLOBALS'})), 'XSLPATH'})),
-        (get({StringBuffer, '$class'})):append(StringBuffer, (get({StoreFrontInterface, '$class'})):getName(StoreFrontInterface)),
-        (get({StringBuffer, '$class'})):append(StringBuffer, Sep),
-        (get({StringBuffer, '$class'})):append(StringBuffer, get({'ShippingMethodsFactory', 'SHIPPINGMETHODSFILEPATHSTRING'})),
-        AbPath = 'AbPath':new((get({StringBuffer, '$class'})):toString(StringBuffer), get({?MODULE, 'SHIPPINGMETHODSFILENAME'})),
-        Data = (fun(Target_N67246) -> (get({Target_N67246, '$class'})):get(Target_N67246, AbPath) end)('CryptFileReader':new(get({'TransformInfoObjectConfigData':getInstance(), 'UNCRYPTED_EXTENSION'}), get({'TransformInfoObjectConfigData':getInstance(), 'ENCRYPTED_EXTENSION'}))),
-        put({This, document}, 'DomDocumentHelper':create(Data)),
-        put({This, shippingVector}, 'BasicArrayListD':new()),
-        NodeList = (get({get({This, document}), '$class'})):getElementsByTagName(get({This, document}), get({'ShippingMethodsData', 'NAME'})),
-        lists:foreach(fun(Index) ->
-            Node = (get({NodeList, '$class'})):item(NodeList, Index),
-            ShippingMethodNodeChildren = (get({Node, '$class'})):getChildNodes(Node),
-            ShippingMethodNameNode = 'DomSearchHelper':getNode(get({'ShippingMethodData', 'NAME'}), ShippingMethodNodeChildren),
-            ClassNameNode = 'DomSearchHelper':getNode(get({'DynamicObjectData', 'NAME'}), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
-            ShippingMethodClassName = 'DomNodeHelper':getTextNodeValue(ClassNameNode),
-            ShippingMethodInterface = (fun(Target_N67858) -> (get({Target_N67858, '$class'})):getInstance(Target_N67858, AbeClientInformation, ShippingMethodClassName) end)('AbeFactory':getInstance()),
-            (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), ShippingMethodInterface),
-            DefaultShippingMethodNameNode = 'DomSearchHelper':getNode(get({'ShippingMethodData', 'DEFAULT'}), (get({ShippingMethodNameNode, '$class'})):getChildNodes(ShippingMethodNameNode)),
-            DefaultShippingMethodNameNodeValue = 'DomNodeHelper':getTextNodeValue(DefaultShippingMethodNameNode),
-            case ((DefaultShippingMethodNameNodeValue =/= undefined) andalso ((get({DefaultShippingMethodNameNodeValue, '$class'})):compareTo(DefaultShippingMethodNameNodeValue, get({'ShippingMethodData', 'DEFAULT'})) =:= 0)) of
-                true ->
-                put({This, defaultShippingMethodInterface}, ShippingMethodInterface);
-                false -> ok
+  def jinit(this, p_abeClientInformation, p_storeFrontInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_stringBuffer = StringMaker.jnew()
+        l_sep = JR.get(AbPathData.jm_getInstance(), :SEPARATOR)
+        JR.call(l_stringBuffer, :jm_append, [URLGLOBALS.jm_getMainPath()])
+        JR.call(l_stringBuffer, :jm_append, [JR.get(FREEBLISKET_PATH_GLOBALS.jm_getInstance(), :XSLPATH)])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(p_storeFrontInterface, :jm_getName, [])])
+        JR.call(l_stringBuffer, :jm_append, [l_sep])
+        JR.call(l_stringBuffer, :jm_append, [ShippingMethodsFactory.jstatic_SHIPPINGMETHODSFILEPATHSTRING()])
+        l_abPath = AbPath.jnew(JR.call(l_stringBuffer, :jm_toString, []), ShippingMethodsFactory.jstatic_SHIPPINGMETHODSFILENAME())
+        l_data = JR.call(CryptFileReader.jnew(JR.get(TransformInfoObjectConfigData.jm_getInstance(), :UNCRYPTED_EXTENSION), JR.get(TransformInfoObjectConfigData.jm_getInstance(), :ENCRYPTED_EXTENSION)), :jm_get, [l_abPath])
+        JR.rput(this, :document, DomDocumentHelper.jm_create(l_data))
+        JR.rput(this, :shippingVector, BasicArrayListD.jnew())
+        l_nodeList = JR.call(JR.get(this, :document), :jm_getElementsByTagName, [ShippingMethodsData.jstatic_NAME()])
+        (jloop_n73940 = fn jloop_n73940, l_index ->
+          if (l_index < JR.call(l_nodeList, :jm_getLength, [])) do
+            l_node = JR.call(l_nodeList, :jm_item, [l_index])
+            l_shippingMethodNodeChildren = JR.call(l_node, :jm_getChildNodes, [])
+            l_shippingMethodNameNode = DomSearchHelper.jm_getNode(ShippingMethodData.jstatic_NAME(), l_shippingMethodNodeChildren)
+            l_classNameNode = DomSearchHelper.jm_getNode(DynamicObjectData.jstatic_NAME(), JR.call(l_shippingMethodNameNode, :jm_getChildNodes, []))
+            l_shippingMethodClassName = DomNodeHelper.jm_getTextNodeValue(l_classNameNode)
+            l_shippingMethodInterface = JR.call(AbeFactory.jm_getInstance(), :jm_getInstance, [p_abeClientInformation, l_shippingMethodClassName])
+            JR.call(JR.get(this, :shippingVector), :jm_add, [l_shippingMethodInterface])
+            l_defaultShippingMethodNameNode = DomSearchHelper.jm_getNode(ShippingMethodData.jstatic_DEFAULT(), JR.call(l_shippingMethodNameNode, :jm_getChildNodes, []))
+            l_defaultShippingMethodNameNodeValue = DomNodeHelper.jm_getTextNodeValue(l_defaultShippingMethodNameNode)
+            if ((l_defaultShippingMethodNameNodeValue != nil) && (JR.call(l_defaultShippingMethodNameNodeValue, :jm_compareTo, [ShippingMethodData.jstatic_DEFAULT()]) == 0)) do
+                JR.rput(this, :defaultShippingMethodInterface, l_shippingMethodInterface)
             end
-        end, lists:seq(0, (get({NodeList, '$class'})):getLength(NodeList) - 1)),
-        case ((get({get({This, shippingVector}), '$class'})):size(get({This, shippingVector})) < 1) of
-            true ->
-            put({This, defaultShippingMethodInterface}, 'BasicWeightShippingModuleView':new()),
-            (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), get({This, defaultShippingMethodInterface})),
-            (get({get({This, shippingVector}), '$class'})):add(get({This, shippingVector}), 'NoShippingModuleView':new());
-            false -> ok
-        end.
+            jloop_n73940.(jloop_n73940, JR.int32(l_index + 1))
+          end
+        end
+        jloop_n73940.(jloop_n73940, 0))
+        if (JR.call(JR.get(this, :shippingVector), :jm_size, []) < 1) do
+            JR.rput(this, :defaultShippingMethodInterface, BasicWeightShippingModuleView.jnew())
+            JR.call(JR.get(this, :shippingVector), :jm_add, [JR.get(this, :defaultShippingMethodInterface)])
+            JR.call(JR.get(this, :shippingVector), :jm_add, [NoShippingModuleView.jnew()])
+        end
+    end)
+  end
 
-% throws Exception
-getInstance(This) ->
-        get({This, shippingVector}).
 
-getDefaultInstance(This) ->
-        get({This, defaultShippingMethodInterface}).
+  def jm_getInstance(this) do
+    _ = this
+    JR.get(this, :shippingVector)
+  end
+
+
+  def jm_getDefaultInstance(this) do
+    _ = this
+    JR.get(this, :defaultShippingMethodInterface)
+  end
+end
+
 

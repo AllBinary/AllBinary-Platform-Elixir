@@ -1,37 +1,55 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.input.automation.robot.osgi
-% import org.osgi.framework.BundleContext
-% import bundle.input.automation.robot.InputAutomationRobotServiceInterface
-% import org.allbinary.osgi.service.InputAutomationServiceConsumer
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.input.automation.robot.osgi
 
--module('InputAutomationRobotServiceConsumer').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule InputAutomationRobotServiceConsumer do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('InputAutomationServiceConsumer', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: InputAutomationServiceConsumer
+  def jstatic_method?(_, _), do: false
 
-init_fields(This) ->
-    ok.
+  def jparam_type(_), do: nil
 
 
-new(BundleContext) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, BundleContext),
-    This.
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
-'$init'(This, BundleContext) ->
-        'InputAutomationServiceConsumer':'$init'(This, (get({'InputAutomationRobotServiceInterface', '$class'})):getName('InputAutomationRobotServiceInterface'), BundleContext, 'InputAutomationRobotOSGIServiceVisitor':new()).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+    nil
+  end
+
+
+  def jnew(p_bundleContext) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_bundleContext)
+    this
+  end
+
+  def jinit(this, p_bundleContext) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        InputAutomationServiceConsumer.jinit(this, JR.call("InputAutomationRobotServiceInterface", :jm_getName, []), p_bundleContext, InputAutomationRobotOSGIServiceVisitor.jnew())
+        InputAutomationRobotServiceConsumer.jinitfields(this)
+    end)
+  end
+end
+
 

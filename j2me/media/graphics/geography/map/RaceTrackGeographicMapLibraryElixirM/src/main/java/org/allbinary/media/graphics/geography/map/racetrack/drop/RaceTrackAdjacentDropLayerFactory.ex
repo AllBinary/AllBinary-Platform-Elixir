@@ -16,6 +16,7 @@
 defmodule RaceTrackAdjacentDropLayerFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
@@ -23,8 +24,18 @@ defmodule RaceTrackAdjacentDropLayerFactory do
   def jparam_type(:jm_add), do: LayerInterfaceFactoryInterface
   def jparam_type(_), do: nil
 
-def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACTORY, fn -> RaceTrackAdjacentDropLayerFactory.jnew() end)
+def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACTORY, fn -> nil end)
   def jstatic_set_DROP_LAYER_FACTORY(value), do: JR.static_put(__MODULE__, :DROP_LAYER_FACTORY, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :DROP_LAYER_FACTORY, fn -> jstatic_set_DROP_LAYER_FACTORY(RaceTrackAdjacentDropLayerFactory.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -37,8 +48,8 @@ def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACT
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :list, BasicArrayListD.jnew())
-        JR.put(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
+        JR.rput(this, :list, BasicArrayListD.jnew())
+        JR.rput(this, :basicArrayListUtil, BasicArrayListUtil.jm_getInstance())
     nil
   end
 
@@ -63,49 +74,35 @@ def jstatic_DROP_LAYER_FACTORY(), do: JR.static_get(__MODULE__, :DROP_LAYER_FACT
   def jm_clear(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         JR.call(JR.get(this, :list), :jm_clear, [])
     end)
   end
 
 
   def jm_getInstance() do
-    JR.method(fn ->
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, RaceTrackAdjacentDropLayerFactory.jstatic_DROP_LAYER_FACTORY()})
-    end)
+    JR.class_init(__MODULE__)
+    RaceTrackAdjacentDropLayerFactory.jstatic_DROP_LAYER_FACTORY()
   end
 
 
   def jm_getSize(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :list), :jm_size, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :list), :jm_size, [])
   end
 
 
   def jm_getRandomInstance(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :basicArrayListUtil), :jm_getRandom, [JR.get(this, :list)])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :basicArrayListUtil), :jm_getRandom, [JR.get(this, :list)])
   end
 
 
   def jm_add(this, p_layerInterfaceFactoryInterface) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :layerInterfaceFactoryInterface, p_layerInterfaceFactoryInterface)
-        JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :layerInterfaceFactoryInterface)])
+      _ = nil
+        JR.call(JR.get(this, :list), :jm_add, [p_layerInterfaceFactoryInterface])
     end)
   end
 end

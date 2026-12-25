@@ -14,14 +14,26 @@
 # package org.allbinary.logic.util.cache
 
 defmodule CacheType do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :vendor, nil)
+    JR.put(this, :type, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :vendor, nil)
-    JR.put(this, :type, nil)
         
         
     nil
@@ -38,47 +50,36 @@ defmodule CacheType do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :vendor, p_vendor)
-      JR.lset(f, :type, p_type)
       JObject.jinit(this)
       jinitfields(this)
-        JR.put(this, :vendor, JR.lget(f, :vendor))
-        JR.put(this, :type, JR.lget(f, :type))
+        JR.rput(this, :vendor, p_vendor)
+        JR.rput(this, :type, p_type)
     end)
   end
 
 
   def jm_getVendor(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :vendor)})
-    end)
+    _ = this
+    JR.get(this, :vendor)
   end
 
 
   def jm_getType(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(this, :type)})
-    end)
+    _ = this
+    JR.get(this, :type)
   end
 
 
   def jm_toString(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :stringBuffer, StringMaker.jnew())
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, ["CacheType: Vendor: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getVendor, [])])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [" Type: "])
-        JR.call(JR.lget(f, :stringBuffer), :jm_append, [JR.call(this, :jm_getType, [])])
-        throw({:jreturn, JR.call(JR.lget(f, :stringBuffer), :jm_toString, [])})
+      _ = nil
+        l_stringBuffer = StringMaker.jnew()
+        JR.call(l_stringBuffer, :jm_append, ["CacheType: Vendor: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getVendor, [])])
+        JR.call(l_stringBuffer, :jm_append, [" Type: "])
+        JR.call(l_stringBuffer, :jm_append, [JR.call(this, :jm_getType, [])])
+        throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end
 end

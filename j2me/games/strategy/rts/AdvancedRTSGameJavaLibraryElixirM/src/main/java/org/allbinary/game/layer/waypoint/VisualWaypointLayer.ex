@@ -15,6 +15,7 @@
 defmodule VisualWaypointLayer do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: WaypointLayer
   def jstatic_method?(_, _), do: false
 
@@ -44,17 +45,7 @@ defmodule VisualWaypointLayer do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :remoteInfo, p_remoteInfo)
-      JR.lset(f, :parentLayer, p_parentLayer)
-      JR.lset(f, :groupInterface, p_groupInterface)
-      JR.lset(f, :rootName, p_rootName)
-      JR.lset(f, :name, p_name)
-      JR.lset(f, :animationInterfaceFactoryInterface, p_animationInterfaceFactoryInterface)
-      JR.lset(f, :proceduralAnimationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface)
-      JR.lset(f, :rectangle, p_rectangle)
-      JR.lset(f, :x, p_x)
-      JR.lset(f, :y, p_y)
-        WaypointLayer.jinit(this, JR.lget(f, :remoteInfo), JR.lget(f, :parentLayer), JR.lget(f, :groupInterface), JR.lget(f, :rootName), JR.lget(f, :name), JR.lget(f, :animationInterfaceFactoryInterface), JR.lget(f, :proceduralAnimationInterfaceFactoryInterface), JR.lget(f, :rectangle), JR.lget(f, :x), JR.lget(f, :y))
+        WaypointLayer.jinit(this, p_remoteInfo, p_parentLayer, p_groupInterface, p_rootName, p_name, p_animationInterfaceFactoryInterface, p_proceduralAnimationInterfaceFactoryInterface, p_rectangle, p_x, p_y)
         VisualWaypointLayer.jinitfields(this)
     end)
   end
@@ -63,12 +54,11 @@ defmodule VisualWaypointLayer do
   def jm_createHudPaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :rtsLayerHudPaintable, WaypointInfoHudPaintableSingleton.jm_getInstance())
-        JR.call(JR.lget(f, :rtsLayerHudPaintable), :jm_setBasicColorP, [JR.call(JR.get(this, :allBinaryGameLayerManagerP), :jm_getForegroundBasicColor, [])])
-        JR.call(JR.lget(f, :rtsLayerHudPaintable), :jm_setRtsLayer, [this])
-        throw({:jreturn, JR.lget(f, :rtsLayerHudPaintable)})
+      _ = nil
+        l_rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.jm_getInstance()
+        JR.call(l_rtsLayerHudPaintable, :jm_setBasicColorP, [JR.call(JR.get(this, :allBinaryGameLayerManagerP), :jm_getForegroundBasicColor, [])])
+        JR.call(l_rtsLayerHudPaintable, :jm_setRtsLayer, [this])
+        throw({:jreturn, l_rtsLayerHudPaintable})
     end)
   end
 
@@ -76,10 +66,9 @@ defmodule VisualWaypointLayer do
   def jm_getHudPaintable(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-        JR.lset(f, :rtsLayerHudPaintable, WaypointInfoHudPaintableSingleton.jm_getInstance())
-        throw({:jreturn, JR.lget(f, :rtsLayerHudPaintable)})
+      _ = nil
+        l_rtsLayerHudPaintable = WaypointInfoHudPaintableSingleton.jm_getInstance()
+        throw({:jreturn, l_rtsLayerHudPaintable})
     end)
   end
 end

@@ -16,6 +16,7 @@
 defmodule GameInitializedEvent do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryEventObject
   def jstatic_method?(_, _), do: false
 
@@ -34,7 +35,7 @@ defmodule GameInitializedEvent do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
+        JR.rput(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
         
     nil
   end
@@ -61,7 +62,7 @@ defmodule GameInitializedEvent do
       _ = this
       _ = nil
         JR.put(this, :level, p_level)
-        JR.put(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
+        JR.rput(this, :resourceLoadingLevel, JR.get(ResourceLoadingLevelFactory.jm_getInstance(), :LEVEL))
     end)
   end
 
@@ -78,7 +79,7 @@ defmodule GameInitializedEvent do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :resourceLoadingLevel, p_resourceLoadingLevel)
+        JR.rput(this, :resourceLoadingLevel, p_resourceLoadingLevel)
         JR.put(this, :level, JR.call(JR.get(this, :resourceLoadingLevel), :jm_getLevel, []))
     end)
   end

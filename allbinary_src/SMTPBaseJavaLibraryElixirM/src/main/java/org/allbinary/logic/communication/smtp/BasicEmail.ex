@@ -1,66 +1,103 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.logic.communication.smtp
-% import java.util.HashMap
-% import javax.mail.internet.MimeMessage
-% import org.allbinary.logic.communication.smtp.info.BasicEmailInfo
-% import org.allbinary.logic.communication.smtp.info.EmailInfo
-% import org.w3c.dom.Document
-% import org.w3c.dom.Node
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.logic.communication.smtp
 
--module('BasicEmail').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
-% implements EmailInterface
+defmodule BasicEmail do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, email}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jinterfaces(), do: [EmailInterface]
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_toXmlNode), do: Document
+  def jparam_type(_), do: nil
 
 
-new(EmailInfo, To) when (is_list(To) orelse To =:= undefined) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, EmailInfo, To),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :email, nil)
+    nil
+  end
 
-'$init'(This, EmailInfo, To) when (is_list(To) orelse To =:= undefined) ->
-    init_fields(This),
-        BasicEmailInfo = (get({EmailInfo, '$class'})):getBasicEmailInfo(EmailInfo),
-        put({This, email}, 'AbEmail':new((fun(Target_N65886) -> (get({Target_N65886, '$class'})):getSmtpServer(Target_N65886) end)((get({BasicEmailInfo, '$class'})):getEmailServerConfigurationInterface(BasicEmailInfo)), (fun(Target_N65910) -> (get({Target_N65910, '$class'})):getAccountName(Target_N65910) end)((get({BasicEmailInfo, '$class'})):getEmailServerConfigurationInterface(BasicEmailInfo)), To, (get({BasicEmailInfo, '$class'})):getSubject(BasicEmailInfo), (get({BasicEmailInfo, '$class'})):getTextBody(BasicEmailInfo), (get({EmailInfo, '$class'})):getHtmlAttachment(EmailInfo), (get({EmailInfo, '$class'})):getContentBase(EmailInfo))).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-getEmail(This) ->
-        (get({get({This, email}), '$class'})):getEmail(get({This, email})).
 
-getMimeMessage(This) ->
-        (get({get({This, email}), '$class'})):getMimeMessage(get({This, email})).
+  def jnew(p_emailInfo, p_to) when (is_binary(p_to) or is_nil(p_to)) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_emailInfo, p_to)
+    this
+  end
 
-getDebugInfo(This) ->
-        (get({get({This, email}), '$class'})):getDebugInfo(get({This, email})).
+  def jinit(this, p_emailInfo, p_to) when (is_binary(p_to) or is_nil(p_to)) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        l_basicEmailInfo = JR.call(p_emailInfo, :jm_getBasicEmailInfo, [])
+        JR.rput(this, :email, AbEmail.jnew(JR.call(JR.call(l_basicEmailInfo, :jm_getEmailServerConfigurationInterface, []), :jm_getSmtpServer, []), JR.call(JR.call(l_basicEmailInfo, :jm_getEmailServerConfigurationInterface, []), :jm_getAccountName, []), p_to, JR.call(l_basicEmailInfo, :jm_getSubject, []), JR.call(l_basicEmailInfo, :jm_getTextBody, []), JR.call(p_emailInfo, :jm_getHtmlAttachment, []), JR.call(p_emailInfo, :jm_getContentBase, [])))
+    end)
+  end
 
-% throws Exception
-log(This) ->
-        (get({get({This, email}), '$class'})):log(get({This, email})).
 
-% throws Exception
-toHashMap(This) ->
-        (get({get({This, email}), '$class'})):toHashMap(get({This, email})).
+  def jm_getEmail(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_getEmail, [])
+  end
 
-% throws Exception
-toXmlNode(This, Document) ->
-        (get({get({This, email}), '$class'})):toXmlNode(get({This, email}), Document).
 
-% throws Exception
-toXmlDoc(This) ->
-        (get({get({This, email}), '$class'})):toXmlDoc(get({This, email})).
+  def jm_getMimeMessage(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_getMimeMessage, [])
+  end
+
+
+  def jm_getDebugInfo(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_getDebugInfo, [])
+  end
+
+
+  def jm_log(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_log, [])
+  end
+
+
+  def jm_toHashMap(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_toHashMap, [])
+  end
+
+
+  def jm_toXmlNode(this, p_document) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_toXmlNode, [p_document])
+  end
+
+
+  def jm_toXmlDoc(this) do
+    _ = this
+    JR.call(JR.get(this, :email), :jm_toXmlDoc, [])
+  end
+end
+
 

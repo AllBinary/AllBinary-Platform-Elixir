@@ -16,14 +16,25 @@
 defmodule PointsUtil do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getInstance, 0), do: true
   def jstatic_method?(_, _), do: false
 
   def jparam_type(_), do: nil
 
-def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUtil.jnew() end)
+def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :instance, fn -> jstatic_set_instance(PointsUtil.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -50,6 +61,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
 
 
   def jm_getInstance() do
+    JR.class_init(__MODULE__)
     PointsUtil.jstatic_instance()
   end
 
@@ -60,11 +72,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
       _ = nil
         l_size = JR.alength(p_points)
         l_newPoints = JR.anew_of(l_size, fn -> JR.anew_of(0, fn -> JR.anew(0, 0) end) end)
-        (jloop_n65825 = fn jloop_n65825, l_index ->
+        (jloop_n66028 = fn jloop_n66028, l_index ->
           if (l_index < l_size) do
             l_size2 = JR.alength(JR.aget(p_points, l_index))
             JR.aset(l_newPoints, l_index, JR.anew_of(l_size2, fn -> JR.anew(2, 0) end))
-            (jloop_n65951 = fn jloop_n65951, l_index2 ->
+            (jloop_n66154 = fn jloop_n66154, l_index2 ->
               if (l_index2 < l_size2) do
                 if (JR.aget(JR.aget(JR.aget(p_points, l_index), l_index2), 0) != 1000) do
                     JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 0, JR.add(JR.aget(JR.aget(JR.aget(p_points, l_index), l_index2), 0), p_x))
@@ -73,14 +85,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
                     JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 0, 1000)
                     JR.aset(JR.aget(JR.aget(l_newPoints, l_index), l_index2), 1, 1000)
                 end
-                jloop_n65951.(jloop_n65951, JR.int32(l_index2 + 1))
+                jloop_n66154.(jloop_n66154, JR.int32(l_index2 + 1))
               end
             end
-            jloop_n65951.(jloop_n65951, 0))
-            jloop_n65825.(jloop_n65825, JR.int32(l_index + 1))
+            jloop_n66154.(jloop_n66154, 0))
+            jloop_n66028.(jloop_n66028, JR.int32(l_index + 1))
           end
         end
-        jloop_n65825.(jloop_n65825, 0))
+        jloop_n66028.(jloop_n66028, 0))
         throw({:jreturn, l_newPoints})
     end)
   end
@@ -97,7 +109,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
       _ = this
       _ = nil
         l_newPoints = JR.anew_of(JR.alength(p_points), fn -> JR.anew(2, 0) end)
-        (jloop_n66800 = fn jloop_n66800, l_index2 ->
+        (jloop_n67003 = fn jloop_n67003, l_index2 ->
           if (l_index2 < JR.alength(p_points)) do
             if (JR.aget(JR.aget(p_points, l_index2), 0) != 1000) do
                 JR.aset(JR.aget(l_newPoints, l_index2), 0, JR.add(JR.aget(JR.aget(p_points, l_index2), 0), p_x))
@@ -106,10 +118,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> PointsUti
                 JR.aset(JR.aget(l_newPoints, l_index2), 0, 1000)
                 JR.aset(JR.aget(l_newPoints, l_index2), 1, 1000)
             end
-            jloop_n66800.(jloop_n66800, JR.int32(l_index2 + 1))
+            jloop_n67003.(jloop_n67003, JR.int32(l_index2 + 1))
           end
         end
-        jloop_n66800.(jloop_n66800, 0))
+        jloop_n67003.(jloop_n67003, 0))
         throw({:jreturn, l_newPoints})
     end)
   end

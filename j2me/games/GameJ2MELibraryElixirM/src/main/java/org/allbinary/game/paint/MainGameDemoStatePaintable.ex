@@ -16,6 +16,7 @@
 defmodule MainGameDemoStatePaintable do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: Paintable
   def jstatic_method?(_, _), do: false
 
@@ -52,8 +53,8 @@ defmodule MainGameDemoStatePaintable do
       _ = f
       Paintable.jinit(this)
       jinitfields(this)
-        JR.put(this, :ownershipPaintableInterface, p_ownershipPaintableInterface)
-        JR.put(this, :menuPaintableInterface, p_menuPaintableInterface)
+        JR.rput(this, :ownershipPaintableInterface, p_ownershipPaintableInterface)
+        JR.rput(this, :menuPaintableInterface, p_menuPaintableInterface)
     end)
   end
 

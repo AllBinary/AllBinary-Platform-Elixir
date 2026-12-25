@@ -2,13 +2,29 @@
 # package org.allbinary.graphics.form.item
 
 defmodule ABTextFieldItem do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: ABTextItem
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(:jm_setLabel), do: String
+  def jparam_type(:jm_setString), do: String
+  def jparam_type(:jm_setBackgroundBasicColorP), do: BasicColor
+  def jparam_type(:jm_setForegroundBasicColorP), do: BasicColor
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :font, nil)
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
     _ = f
     _ = this
-    JR.put(this, :font, nil)
         
     nil
   end
@@ -24,39 +40,23 @@ defmodule ABTextFieldItem do
     JR.method(fn ->
       f = JR.frame()
       _ = f
-      JR.lset(f, :canvas, p_canvas)
-      JR.lset(f, :visitor, p_visitor)
-      JR.lset(f, :label, p_label)
-      JR.lset(f, :value, p_value)
-      JR.lset(f, :maxSize, p_maxSize)
-      JR.lset(f, :layout, p_layout)
-      JR.lset(f, :altText, p_altText)
-      JR.lset(f, :font, p_font)
-      JR.lset(f, :backgroundBasicColor, p_backgroundBasicColor)
-      JR.lset(f, :foregroundBasicColor, p_foregroundBasicColor)
-        ABTextItem.jinit(this, JR.lget(f, :label), JR.lget(f, :layout), JR.lget(f, :altText), JR.lget(f, :backgroundBasicColor), JR.lget(f, :foregroundBasicColor))
+        ABTextItem.jinit(this, p_label, p_layout, p_altText, p_backgroundBasicColor, p_foregroundBasicColor)
         ABTextFieldItem.jinitfields(this)
-        JR.put(this, :font, JR.lget(f, :font))
+        JR.rput(this, :font, p_font)
     end)
   end
 
 
   def jm_getLabel(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_setLabel(this, p_label) when (is_binary(p_label) or is_nil(p_label)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :label, p_label)
+      _ = nil
         nil
     end)
   end
@@ -65,21 +65,15 @@ defmodule ABTextFieldItem do
 
 
   def jm_getString(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)})
-    end)
+    _ = this
+    JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)
   end
 
 
   def jm_setString(this, p_string) when (is_binary(p_string) or is_nil(p_string)) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :string, p_string)
+      _ = nil
         nil
     end)
   end
@@ -90,9 +84,7 @@ defmodule ABTextFieldItem do
   def jm_setFocus(this, p_state) when is_boolean(p_state) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :state, p_state)
+      _ = nil
         nil
     end)
   end
@@ -101,21 +93,15 @@ defmodule ABTextFieldItem do
 
 
   def jm_getFontHeight(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, JR.call(JR.get(this, :font), :jm_getHeight, [])})
-    end)
+    _ = this
+    JR.call(JR.get(this, :font), :jm_getHeight, [])
   end
 
 
   def jm_setBackgroundBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         nil
     end)
   end
@@ -124,9 +110,7 @@ defmodule ABTextFieldItem do
   def jm_setForegroundBasicColorP(this, p_basicColor) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
-      JR.lset(f, :basicColor, p_basicColor)
+      _ = nil
         nil
     end)
   end

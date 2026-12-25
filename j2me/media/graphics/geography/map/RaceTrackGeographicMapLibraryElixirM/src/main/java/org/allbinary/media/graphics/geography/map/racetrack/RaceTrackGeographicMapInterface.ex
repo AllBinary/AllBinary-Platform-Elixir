@@ -16,6 +16,7 @@
 defmodule RaceTrackGeographicMapInterface do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jinterfaces(), do: [GeographicMapInterface]
   def jstatic_method?(_, _), do: false
@@ -41,7 +42,6 @@ defmodule RaceTrackGeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :aRaceTrackInfo, p_aRaceTrackInfo)
       throw({:jexception, JR.exception("AbstractMethodError", "setRaceTrackInfo")})
     end)
   end
@@ -62,7 +62,6 @@ defmodule RaceTrackGeographicMapInterface do
       _ = this
       f = JR.frame()
       _ = f
-      JR.lset(f, :raceTrackData, p_raceTrackData)
       throw({:jexception, JR.exception("AbstractMethodError", "setRaceTrackData")})
     end)
   end

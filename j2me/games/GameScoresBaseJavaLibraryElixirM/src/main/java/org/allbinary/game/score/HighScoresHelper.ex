@@ -16,6 +16,7 @@
 defmodule HighScoresHelper do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: HighScoresHelperBase
   def jstatic_method?(_, _), do: false
 
@@ -33,7 +34,7 @@ defmodule HighScoresHelper do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(0, 0))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstanceAt(0, 0))
         JR.put(this, :lastIndex, -1)
     nil
   end
@@ -70,7 +71,7 @@ defmodule HighScoresHelper do
         JR.jwhile(fn -> ((((JR.call(JR.lget(f, :highScores), :jm_getTotal, []) < 1) || (JR.get(this, :lastIndex) == JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))) && (JR.lget(f, :index) < JR.alength(JR.get(this, :highScoresArrayP)))) end, fn ->
             JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
             JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArrayP), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])))
-            JR.lpostinc(f, :index, 1)
+            JR.lpostinc(f, :index, 1, :int32)
         end)
         JR.put(this, :lastIndex, JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
         throw({:jreturn, JR.lget(f, :highScores)})
@@ -88,16 +89,16 @@ defmodule HighScoresHelper do
         end
         JR.lset(f, :anyScores, false)
         JR.lset(f, :highScores, nil)
-        (jloop_n66389 = fn jloop_n66389, l_index ->
+        (jloop_n67301 = fn jloop_n67301, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :highScores, JR.aget(JR.get(this, :highScoresArrayP), l_index))
             if (JR.call(JR.lget(f, :highScores), :jm_getTotal, []) > 0) do
                 JR.lset(f, :anyScores, true)
             end
-            jloop_n66389.(jloop_n66389, JR.int32(l_index - 1))
+            jloop_n67301.(jloop_n67301, JR.int32(l_index - 1))
           end
         end
-        jloop_n66389.(jloop_n66389, JR.int32(JR.alength(JR.get(this, :highScoresArrayP)) - 1)))
+        jloop_n67301.(jloop_n67301, JR.int32(JR.alength(JR.get(this, :highScoresArrayP)) - 1)))
         throw({:jreturn, JR.lget(f, :anyScores)})
     end)
   end

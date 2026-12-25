@@ -1,100 +1,119 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison.motion
-% import java.awt.Rectangle
-% import java.awt.image.BufferedImage
-% import org.allbinary.util.BasicArrayList
-% import org.allbinary.util.BasicArrayListD
-% import org.allbinary.logic.StdUtil
-% import org.allbinary.logic.communication.log.LogUtil
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison.motion
 
--module('ConstrainedMotionRectangles').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
--on_load(static_init/0).
+defmodule ConstrainedMotionRectangles do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-'$handle_undefined_function'(Function, Arguments) ->
-    apply('MotionRectangles', Function, Arguments).
+  def jrc(), do: 1
+  def jsuper(), do: MotionRectangles
+  def jstatic_method?(_, _), do: false
 
-static_init() ->
-    put({?MODULE, 'NAME'}, "constrainedMotionRectangles_"),
-    ok.
+  def jparam_type(:jm_applyMotionRectangleConstraints), do: MotionRectangles
+  def jparam_type(:jm_setMotionRectangleConstraintsInterface), do: MotionRectangleConstraintsInterface
+  def jparam_type(_), do: nil
 
-init_fields(This) ->
-    put({This, logUtil}, 'LogUtil':getInstance()),
-    put({This, motionRectangleConstraintsInterface}, undefined),
-    ok.
+def jstatic_NAME(), do: "constrainedMotionRectangles_"
+  def jstatic_set_NAME(value), do: JR.static_put(__MODULE__, :NAME, value)
+
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :logUtil, nil)
+    JR.put(this, :motionRectangleConstraintsInterface, nil)
+    nil
+  end
+
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        JR.rput(this, :logUtil, LogUtil.jm_getInstance())
+        
+    nil
+  end
 
 
-new(MotionRectangleConstraintsInterface, MotionRectangles) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, MotionRectangleConstraintsInterface, MotionRectangles),
-    This.
+  def jnew(p_motionRectangleConstraintsInterface, p_motionRectangles) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_motionRectangleConstraintsInterface, p_motionRectangles)
+    this
+  end
 
-'$init'(This, MotionRectangleConstraintsInterface, MotionRectangles) ->
-        'MotionRectangles':'$init'(This, get({'ConstrainedMotionRectangles', 'NAME'}), (get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
-        init_fields(This),
-        (get({This, '$class'})):setMotionRectangleConstraintsInterface(This, MotionRectangleConstraintsInterface).
+  def jinit(this, p_motionRectangleConstraintsInterface, p_motionRectangles) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+        MotionRectangles.jinit(this, ConstrainedMotionRectangles.jstatic_NAME(), JR.call(p_motionRectangles, :jm_getImageComparisonResult, []))
+        ConstrainedMotionRectangles.jinitfields(this)
+        JR.call(this, :jm_setMotionRectangleConstraintsInterface, [p_motionRectangleConstraintsInterface])
+    end)
+  end
 
-% throws Exception
-applyMotionRectangleConstraints(This, MotionRectangles) ->
-        (get({get({This, logUtil}), '$class'})):putF(get({This, logUtil}), lists:concat(["Start - Size Before: ", (fun(Target_N66066) -> (get({Target_N66066, '$class'})):size(Target_N66066) end)((get({MotionRectangles, '$class'})):getVector(MotionRectangles))]), This, "applyMotionRectangleConstraints"),
-        BufferedImageArray = (fun(Target_N66119) -> (get({Target_N66119, '$class'})):getBufferedImages(Target_N66119) end)((get({MotionRectangles, '$class'})):getImageComparisonResult(MotionRectangles)),
-        BufferedImage = array:get(1, BufferedImageArray),
-        Vector = 'BasicArrayListD':new(),
-        Vector2 = (get({MotionRectangles, '$class'})):getVector(MotionRectangles),
-        Size = (get({Vector2, '$class'})):size(Vector2),
-        lists:foreach(fun(Index) ->
-            try
-            MotionRectangle = (get({Vector2, '$class'})):get(Vector2, Index),
-            Rectangle = (get({MotionRectangle, '$class'})):getRectangle(MotionRectangle),
-            IsTooSmall = (fun(Target_N66498) -> (get({Target_N66498, '$class'})):isTooSmall(Target_N66498, Rectangle) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
-            case IsTooSmall of
-                true ->
-                throw('$continue');
-                false -> ok
-            end,
-            IsAreaTooSmall = (fun(Target_N66578) -> (get({Target_N66578, '$class'})):isAreaTooSmall(Target_N66578, Rectangle) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
-            case IsAreaTooSmall of
-                true ->
-                throw('$continue');
-                false -> ok
-            end,
-            IsTooBig = (fun(Target_N66658) -> (get({Target_N66658, '$class'})):isTooBig(Target_N66658, Rectangle) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
-            case IsTooBig of
-                true ->
-                throw('$continue');
-                false -> ok
-            end,
-            IsValid = (fun(Target_N66738) -> (get({Target_N66738, '$class'})):isValid(Target_N66738, (fun(Target_N66758) -> (get({Target_N66758, '$class'})):getFrameTwo(Target_N66758) end)((get({This, '$class'})):getImageComparisonResult(This)), BufferedImage, (get({MotionRectangle, '$class'})):getRectangle(MotionRectangle)) end)((get({This, '$class'})):getMotionRectangleConstraintsInterface(This)),
-            case (not IsValid) of
-                true ->
-                throw('$continue');
-                false -> ok
-            end,
-            case ((((not IsTooSmall) andalso (not IsAreaTooSmall)) andalso (not IsTooBig)) andalso IsValid) of
-                true ->
-                (get({Vector, '$class'})):add(Vector, MotionRectangle);
-                false -> ok
+
+  def jm_applyMotionRectangleConstraints(this, p_motionRectangles) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        JR.call(JR.get(this, :logUtil), :jm_putF, ["Start - Size Before: " <> JR.str(JR.call(JR.call(p_motionRectangles, :jm_getVector, []), :jm_size, [])), this, "applyMotionRectangleConstraints"])
+        l_bufferedImageArray = JR.call(JR.call(p_motionRectangles, :jm_getImageComparisonResult, []), :jm_getBufferedImages, [])
+        l_bufferedImage = JR.aget(l_bufferedImageArray, 1)
+        l_vector = BasicArrayListD.jnew()
+        l_vector2 = JR.call(p_motionRectangles, :jm_getVector, [])
+        l_size = JR.call(l_vector2, :jm_size, [])
+        JR.lset(f, :index, 0)
+        JR.jfor(fn -> (JR.lget(f, :index) < l_size) end, fn -> JR.lpostinc(f, :index, 1, :int32) end, fn ->
+            l_motionRectangle = JR.call(l_vector2, :jm_get, [JR.lget(f, :index)])
+            l_rectangle = JR.call(l_motionRectangle, :jm_getRectangle, [])
+            l_isTooSmall = JR.call(JR.call(this, :jm_getMotionRectangleConstraintsInterface, []), :jm_isTooSmall, [l_rectangle])
+            if l_isTooSmall do
+                throw(:jcontinue)
             end
-            catch throw:'$continue' -> ok end
-        end, lists:seq(0, Size - 1)),
-        (get({This, '$class'})):setVector(This, Vector).
+            l_isAreaTooSmall = JR.call(JR.call(this, :jm_getMotionRectangleConstraintsInterface, []), :jm_isAreaTooSmall, [l_rectangle])
+            if l_isAreaTooSmall do
+                throw(:jcontinue)
+            end
+            l_isTooBig = JR.call(JR.call(this, :jm_getMotionRectangleConstraintsInterface, []), :jm_isTooBig, [l_rectangle])
+            if l_isTooBig do
+                throw(:jcontinue)
+            end
+            l_isValid = JR.call(JR.call(this, :jm_getMotionRectangleConstraintsInterface, []), :jm_isValid, [JR.call(JR.call(this, :jm_getImageComparisonResult, []), :jm_getFrameTwo, []), l_bufferedImage, JR.call(l_motionRectangle, :jm_getRectangle, [])])
+            if !l_isValid do
+                throw(:jcontinue)
+            end
+            if (((!l_isTooSmall && !l_isAreaTooSmall) && !l_isTooBig) && l_isValid) do
+                JR.call(l_vector, :jm_add, [l_motionRectangle])
+            end
+        end)
+        JR.call(this, :jm_setVector, [l_vector])
+    end)
+  end
 
-getMotionRectangleConstraintsInterface(This) ->
-        get({This, motionRectangleConstraintsInterface}).
 
-setMotionRectangleConstraintsInterface(This, MotionRectangleConstraintsInterface) ->
-        put({This, motionRectangleConstraintsInterface}, MotionRectangleConstraintsInterface).
+  def jm_getMotionRectangleConstraintsInterface(this) do
+    _ = this
+    JR.get(this, :motionRectangleConstraintsInterface)
+  end
+
+
+  def jm_setMotionRectangleConstraintsInterface(this, p_motionRectangleConstraintsInterface) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.rput(this, :motionRectangleConstraintsInterface, p_motionRectangleConstraintsInterface)
+    end)
+  end
+end
+
 

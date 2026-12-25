@@ -16,6 +16,7 @@
 defmodule InGameFeatureChoiceGroups do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: JObject
   def jstatic_method?(:jm_getExclusiveInstance, 0), do: true
   def jstatic_method?(:jm_getMultipleInstance, 0), do: true
@@ -23,10 +24,25 @@ defmodule InGameFeatureChoiceGroups do
 
   def jparam_type(_), do: nil
 
-def jstatic_gameFeatureChoiceGroupsExclusive(), do: JR.static_get(__MODULE__, :gameFeatureChoiceGroupsExclusive, fn -> InGameFeatureChoiceGroups.jnew() end)
+def jstatic_gameFeatureChoiceGroupsExclusive(), do: JR.static_get(__MODULE__, :gameFeatureChoiceGroupsExclusive, fn -> nil end)
   def jstatic_set_gameFeatureChoiceGroupsExclusive(value), do: JR.static_put(__MODULE__, :gameFeatureChoiceGroupsExclusive, value)
-def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :gameFeatureChoiceGroupsMultiple, fn -> InGameFeatureChoiceGroups.jnew() end)
+def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :gameFeatureChoiceGroupsMultiple, fn -> nil end)
   def jstatic_set_gameFeatureChoiceGroupsMultiple(value), do: JR.static_put(__MODULE__, :gameFeatureChoiceGroupsMultiple, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :gameFeatureChoiceGroupsExclusive, fn -> jstatic_set_gameFeatureChoiceGroupsExclusive(InGameFeatureChoiceGroups.jnew()) end)
+    end)
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :gameFeatureChoiceGroupsMultiple, fn -> jstatic_set_gameFeatureChoiceGroupsMultiple(InGameFeatureChoiceGroups.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -38,7 +54,7 @@ def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :ga
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
+        JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
     nil
   end
 
@@ -61,11 +77,13 @@ def jstatic_gameFeatureChoiceGroupsMultiple(), do: JR.static_get(__MODULE__, :ga
 
 
   def jm_getExclusiveInstance() do
+    JR.class_init(__MODULE__)
     InGameFeatureChoiceGroups.jstatic_gameFeatureChoiceGroupsExclusive()
   end
 
 
   def jm_getMultipleInstance() do
+    JR.class_init(__MODULE__)
     InGameFeatureChoiceGroups.jstatic_gameFeatureChoiceGroupsMultiple()
   end
 

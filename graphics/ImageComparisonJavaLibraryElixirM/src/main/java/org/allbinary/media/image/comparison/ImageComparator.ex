@@ -1,94 +1,117 @@
-%
-% AllBinary Open License Version 1
-% Copyright (c) 2011 AllBinary
-% 
-% By agreeing to this license you and any business entity you represent are
-% legally bound to the AllBinary Open License Version 1 legal agreement.
-% 
-% You may obtain the AllBinary Open License Version 1 legal agreement from
-% AllBinary or the root directory of AllBinary's AllBinary Platform repository.
-% 
-% Created By: Travis Berthelot
-%  
-% Generated Code Do Not Modify
-% package org.allbinary.media.image.comparison
-% import java.awt
-% import java.awt.image.BufferedImage
-% import org.allbinary.graphics.GPoint
-% import org.allbinary.graphics.PointFactory
-% import org.allbinary.graphics.color.ColorCacheFactory
-% import org.allbinary.graphics.color.ColorCacheable
-% import org.allbinary.logic.string.StringUtil
-% import org.allbinary.logic.util.cache.AutomaticCacheInterface
-% import org.allbinary.media.image.comparison.pixel.PixelDeltaFactory
+#
+# AllBinary Open License Version 1
+# Copyright (c) 2011 AllBinary
+# 
+# By agreeing to this license you and any business entity you represent are
+# legally bound to the AllBinary Open License Version 1 legal agreement.
+# 
+# You may obtain the AllBinary Open License Version 1 legal agreement from
+# AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+# 
+# Created By: Travis Berthelot
+#  
+# Generated Code Do Not Modify
+# package org.allbinary.media.image.comparison
 
--module('ImageComparator').
--compile([export_all, nowarn_export_all, nowarn_unused_vars, nowarn_shadow_vars]).
+defmodule ImageComparator do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
-init_fields(This) ->
-    put({This, imageComparatorConstraintsInterface}, undefined),
-    ok.
+  def jrc(), do: 1
+  def jsuper(), do: JObject
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
 
 
-new(ImageComparatorConstraintsInterface) ->
-    This = make_ref(),
-    put({This, '$class'}, ?MODULE),
-    '$init'(This, ImageComparatorConstraintsInterface),
-    This.
+  def jdefaults(this) do
+    _ = this
+    JR.put(this, :imageComparatorConstraintsInterface, nil)
+    nil
+  end
 
-'$init'(This, ImageComparatorConstraintsInterface) ->
-    init_fields(This),
-        put({This, imageComparatorConstraintsInterface}, ImageComparatorConstraintsInterface).
+  def jinitfields(this) do
+    f = JR.frame()
+    _ = f
+    _ = this
+        
+    nil
+  end
 
-% throws Exception
-process(This, ImageComparisonInfo, Point) ->
-        IsCollsionWithAvoidRectangles = (get({get({This, imageComparatorConstraintsInterface}), '$class'})):isCollisionWithAvoidRectangles(get({This, imageComparatorConstraintsInterface}), Point),
-        case (not IsCollsionWithAvoidRectangles) of
-            true ->
-            Rgb1 = (fun(Target_N66093) -> (get({Target_N66093, '$class'})):getRGB(Target_N66093, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(0, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
-            Rgb2 = (fun(Target_N66190) -> (get({Target_N66190, '$class'})):getRGB(Target_N66190, (get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point)) end)(array:get(1, (get({ImageComparisonInfo, '$class'})):getBufferedImages(ImageComparisonInfo))),
-            AutomaticCacheInterface = 'ColorCacheFactory':getInstance(),
-            ColorInteger = allbinary_java:to_string(Rgb1),
-            ColorCacheable = (get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
-            Color = (get({ColorCacheable, '$class'})):getColor(ColorCacheable),
-            ColorInteger2 = allbinary_java:to_string(Rgb2),
-            ColorCacheable2 = (get({AutomaticCacheInterface, '$class'})):get(AutomaticCacheInterface, ColorInteger),
-            Color2 = (get({ColorCacheable, '$class'})):getColor(ColorCacheable),
-            case ((get({get({This, imageComparatorConstraintsInterface}), '$class'})):isColorAllowed(get({This, imageComparatorConstraintsInterface}), 0, Point, Color) orelse (get({get({This, imageComparatorConstraintsInterface}), '$class'})):isColorAllowed(get({This, imageComparatorConstraintsInterface}), 1, Point, Color2)) of
-                true ->
-                case (erlang:abs((Rgb1 - Rgb2)) =< (get({ImageComparisonInfo, '$class'})):getTolerance(ImageComparisonInfo)) of
-                    true ->
-                    put({ImageComparisonInfo, pixelsThatMatch}, get({ImageComparisonInfo, pixelsThatMatch}) + 1);
-                    false ->
-                    (get({ImageComparisonInfo, '$class'})):add(ImageComparisonInfo, 'PixelDeltaFactory':getInstance((get({Point, '$class'})):getX(Point), (get({Point, '$class'})):getY(Point), Rgb1, Rgb2))
-                end;
-                false -> ok
-            end;
-            false ->
-            put({ImageComparisonInfo, pixelsIgnored}, get({ImageComparisonInfo, pixelsIgnored}) + 1)
-        end.
 
-% throws Exception
-compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance) when is_integer(Tolerance) ->
-        (get({This, '$class'})):compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, get({'StringUtil':getInstance(), 'EMPTY_STRING'})).
+  def jnew(p_imageComparatorConstraintsInterface) do
+    this = JR.alloc(__MODULE__)
+    jinit(this, p_imageComparatorConstraintsInterface)
+    this
+  end
 
-% throws Exception
-compare(This, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance, Name) when is_integer(Tolerance), (is_list(Name) orelse Name =:= undefined) ->
-        case ((BufferedImage1 =:= undefined) orelse (BufferedImage2 =:= undefined)) of
-            true ->
-            erlang:error({'Exception', "Input images must not be null."});
-            false -> ok
-        end,
-        ImageComparisonInfo = 'ImageComparisonResult':new(Name, BufferedImage1, BufferedImage2, FrameOne, FrameTwo, Tolerance),
-        lists:foreach(fun(IndexY) ->
-            lists:foreach(fun(IndexX) ->
-                (get({This, '$class'})):process(This, ImageComparisonInfo, (fun(Target_N67536) -> (get({Target_N67536, '$class'})):createXY(Target_N67536, IndexX, IndexY) end)('PointFactory':getInstance())),
-                case ((fun(Target_N67589) -> (get({Target_N67589, '$class'})):size(Target_N67589) end)((get({ImageComparisonInfo, '$class'})):getNonMatchingPixelVector(ImageComparisonInfo)) > (get({get({This, imageComparatorConstraintsInterface}), '$class'})):getMaxNonMatchingPixelDeltas(get({This, imageComparatorConstraintsInterface}))) of
-                    true ->
-                    throw('$break');
-                    false -> ok
+  def jinit(this, p_imageComparatorConstraintsInterface) do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JObject.jinit(this)
+      jinitfields(this)
+        JR.rput(this, :imageComparatorConstraintsInterface, p_imageComparatorConstraintsInterface)
+    end)
+  end
+
+
+  def jm_process(this, p_imageComparisonInfo, p_point) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_isCollsionWithAvoidRectangles = JR.call(JR.get(this, :imageComparatorConstraintsInterface), :jm_isCollisionWithAvoidRectangles, [p_point])
+        if !l_isCollsionWithAvoidRectangles do
+            l_rgb1 = JR.call(JR.aget(JR.call(p_imageComparisonInfo, :jm_getBufferedImages, []), 0), :jm_getRGB, [JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, [])])
+            l_rgb2 = JR.call(JR.aget(JR.call(p_imageComparisonInfo, :jm_getBufferedImages, []), 1), :jm_getRGB, [JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, [])])
+            l_automaticCacheInterface = ColorCacheFactory.jm_getInstance()
+            l_colorInteger = l_rgb1
+            l_colorCacheable = JR.call(l_automaticCacheInterface, :jm_get, [l_colorInteger])
+            l_color = JR.call(l_colorCacheable, :jm_getColor, [])
+            l_colorInteger2 = l_rgb2
+            l_colorCacheable2 = JR.call(l_automaticCacheInterface, :jm_get, [l_colorInteger])
+            l_color2 = JR.call(l_colorCacheable, :jm_getColor, [])
+            if (JR.call(JR.get(this, :imageComparatorConstraintsInterface), :jm_isColorAllowed, [0, p_point, l_color]) || JR.call(JR.get(this, :imageComparatorConstraintsInterface), :jm_isColorAllowed, [1, p_point, l_color2])) do
+                if (JR.jabs(JR.int32(l_rgb1 - l_rgb2)) <= JR.call(p_imageComparisonInfo, :jm_getTolerance, [])) do
+                    JR.postinc(p_imageComparisonInfo, :pixelsThatMatch, 1, :int32)
+                else
+                    JR.call(p_imageComparisonInfo, :jm_add, [PixelDeltaFactory.jm_getInstance(JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, []), l_rgb1, l_rgb2)])
                 end
-            end, lists:seq(0, get({ImageComparisonInfo, imageWidth}) - 1))
-        end, lists:seq(0, get({ImageComparisonInfo, imageHeight}) - 1)),
-        ImageComparisonInfo.
+            end
+        else
+            JR.postinc(p_imageComparisonInfo, :pixelsIgnored, 1, :int32)
+        end
+    end)
+  end
+
+
+  def jm_compare(this, p_bufferedImage1, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance) when is_integer(p_tolerance) do
+    _ = this
+    JR.call(this, :jm_compare, [p_bufferedImage1, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING)])
+  end
+
+
+  def jm_compare(this, p_bufferedImage1, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance, p_name) when is_integer(p_tolerance) and (is_binary(p_name) or is_nil(p_name)) do
+    JR.method(fn ->
+      _ = this
+      f = JR.frame()
+      _ = f
+        if ((p_bufferedImage1 == nil) || (p_bufferedImage2 == nil)) do
+            throw({:jexception, JR.exception("Exception", "Input images must not be null.")})
+        end
+        l_imageComparisonInfo = ImageComparisonResult.jnew(p_name, p_bufferedImage1, p_bufferedImage2, p_frameOne, p_frameTwo, p_tolerance)
+        JR.lset(f, :indexY, 0)
+        JR.jfor(fn -> (JR.lget(f, :indexY) < JR.get(l_imageComparisonInfo, :imageHeight)) end, fn -> JR.lpostinc(f, :indexY, 1, :int32) end, fn ->
+            JR.lset(f, :indexX, 0)
+            JR.jfor(fn -> (JR.lget(f, :indexX) < JR.get(l_imageComparisonInfo, :imageWidth)) end, fn -> JR.lpostinc(f, :indexX, 1, :int32) end, fn ->
+                __MODULE__.jm_process(this, l_imageComparisonInfo, JR.call(PointFactory.jm_getInstance(), :jm_createXY, [JR.lget(f, :indexX), JR.lget(f, :indexY)]))
+                if (JR.call(JR.call(l_imageComparisonInfo, :jm_getNonMatchingPixelVector, []), :jm_size, []) > JR.call(JR.get(this, :imageComparatorConstraintsInterface), :jm_getMaxNonMatchingPixelDeltas, [])) do
+                    throw(:jbreak)
+                end
+            end)
+        end)
+        throw({:jreturn, l_imageComparisonInfo})
+    end)
+  end
+end
+
 

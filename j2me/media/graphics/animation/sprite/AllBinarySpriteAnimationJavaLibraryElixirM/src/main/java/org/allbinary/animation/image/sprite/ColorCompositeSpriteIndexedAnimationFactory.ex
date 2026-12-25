@@ -16,6 +16,7 @@
 defmodule ColorCompositeSpriteIndexedAnimationFactory do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: BaseImageAnimationFactory
   def jinterfaces(), do: [ProceduralAnimationInterfaceFactoryInterface]
   def jstatic_method?(_, _), do: false
@@ -35,7 +36,7 @@ defmodule ColorCompositeSpriteIndexedAnimationFactory do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
+        JR.rput(this, :animationFactorySpriteScaleUtil, AnimationFactorySpriteScaleUtil.jm_getInstance())
         
     nil
   end
@@ -53,7 +54,7 @@ defmodule ColorCompositeSpriteIndexedAnimationFactory do
       _ = f
         BaseImageAnimationFactory.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_width, p_height, 0, 0, p_animationBehaviorFactory)
         ColorCompositeSpriteIndexedAnimationFactory.jinitfields(this)
-        JR.put(this, :basicColorArray, p_basicColorArray)
+        JR.rput(this, :basicColorArray, p_basicColorArray)
     end)
   end
 

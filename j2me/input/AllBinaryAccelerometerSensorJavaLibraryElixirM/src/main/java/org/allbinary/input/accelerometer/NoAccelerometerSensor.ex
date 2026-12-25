@@ -14,7 +14,19 @@
 # package org.allbinary.input.accelerometer
 
 defmodule NoAccelerometerSensor do
+  def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
+
+  def jrc(), do: 1
   def jsuper(), do: AllBinaryOrientationSensor
+  def jstatic_method?(_, _), do: false
+
+  def jparam_type(_), do: nil
+
+
+  def jdefaults(this) do
+    _ = this
+    nil
+  end
 
   def jinitfields(this) do
     f = JR.frame()
@@ -42,20 +54,15 @@ defmodule NoAccelerometerSensor do
 
 
   def jm_getOrientation(this) do
-    JR.method(fn ->
-      _ = this
-      f = JR.frame()
-      _ = f
-        throw({:jreturn, Orientation.jstatic_NONE()})
-    end)
+    _ = this
+    Orientation.jstatic_NONE()
   end
 
 
   def jm_onSensorChange(this) do
     JR.method(fn ->
       _ = this
-      f = JR.frame()
-      _ = f
+      _ = nil
         nil
     end)
   end

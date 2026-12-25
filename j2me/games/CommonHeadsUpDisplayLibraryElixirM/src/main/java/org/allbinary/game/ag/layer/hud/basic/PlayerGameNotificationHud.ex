@@ -16,6 +16,7 @@
 defmodule PlayerGameNotificationHud do
   def unquote(:"$handle_undefined_function")(name, args), do: JR.inherited(__MODULE__, name, args)
 
+  def jrc(), do: 1
   def jsuper(), do: GameNotificationHud
   def jinterfaces(), do: [UpdateMyFontInterface]
   def jstatic_method?(_, _), do: false
@@ -49,20 +50,20 @@ defmodule PlayerGameNotificationHud do
     f = JR.frame()
     _ = f
     _ = this
-        JR.put(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
-        JR.put(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
-        JR.put(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
+        JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
+        JR.rput(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
         
-        JR.put(this, :gameNotification, GameNotification.jnew())
-        JR.put(this, :permanentGameNotification, GameNotification.jnew())
-        JR.put(this, :setAndRemoveProcessor, SetAndRemoveProcessor.jnew(this))
-        JR.put(this, :nextUnremoveableProcessor, NextUnremoveableProcessor.jnew(this))
-        JR.put(this, :processor, Processor.jm_getInstance())
-        JR.put(this, :PERMANENT_GAME_NOTIFICATION, "Permanent Game Notification: ")
-        JR.put(this, :lastString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.put(this, :string, JR.get(this, :EMPTY_STRING))
-        JR.put(this, :point, CustomGPoint.jstatic_NULL_CUSTOM_POINT())
+        JR.rput(this, :gameNotification, GameNotification.jnew())
+        JR.rput(this, :permanentGameNotification, GameNotification.jnew())
+        JR.rput(this, :setAndRemoveProcessor, SetAndRemoveProcessor.jnew(this))
+        JR.rput(this, :nextUnremoveableProcessor, NextUnremoveableProcessor.jnew(this))
+        JR.rput(this, :processor, Processor.jm_getInstance())
+        JR.rput(this, :PERMANENT_GAME_NOTIFICATION, "Permanent Game Notification: ")
+        JR.rput(this, :lastString, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
+        JR.rput(this, :string, JR.get(this, :EMPTY_STRING))
+        JR.rput(this, :point, CustomGPoint.jstatic_NULL_CUSTOM_POINT())
         
     nil
   end
@@ -80,7 +81,7 @@ defmodule PlayerGameNotificationHud do
       _ = f
         GameNotificationHud.jinit(this, p_location, p_direction, p_bufferZone, p_basicColor)
         PlayerGameNotificationHud.jinitfields(this)
-        JR.put(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(0))
+        JR.rput(this, :circularIndexUtil, CircularIndexUtil.jm_createInstance(0))
         l_gameNotificationEventHandler = GameNotificationEventHandler.jm_getInstance()
         JR.call(l_gameNotificationEventHandler, :jm_removeAllListeners, [])
         JR.call(l_gameNotificationEventHandler, :jm_addListenerInterface, [this])
@@ -98,13 +99,18 @@ defmodule PlayerGameNotificationHud do
             l_font = JR.call(p_graphics, :jm_getFont, [])
             JR.put(this, :width, JR.call(l_font, :jm_stringWidth, [JR.get(this, :string)]))
             JR.call(JR.get(this, :processor), :jm_process, [])
-            JR.put(this, :processor, Processor.jm_getInstance())
+            JR.rput(this, :processor, Processor.jm_getInstance())
         catch
-            {:jexception, jexception} ->
-                JR.lset(f, :e, jexception)
+            jkind, jreason ->
+                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                cond do
+                    JR.exception_is(jexception, "Exception", J.Exception) ->
+                        JR.lset(f, :e, jexception)
             l_logUtil = LogUtil.jm_getInstance()
             l_commonStrings = CommonStrings.jm_getInstance()
             JR.call(l_logUtil, :jm_put, [JR.get(l_commonStrings, :EXCEPTION), this, JR.get(l_commonStrings, :UPDATE), JR.lget(f, :e)])
+                    true -> throw({:jexception, jexception})
+                end
         end
     end)
   end
@@ -114,7 +120,7 @@ defmodule PlayerGameNotificationHud do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :point, CustomGPoint.jm_getInstance3(0, 0))
+        JR.rput(this, :point, CustomGPoint.jm_getInstance3(0, 0))
         JR.call(JR.get(this, :point), :jm_setX, [p_x])
         JR.call(JR.get(this, :point), :jm_setY, [p_y])
         throw({:jreturn, JR.get(this, :point)})
@@ -130,7 +136,7 @@ defmodule PlayerGameNotificationHud do
       _ = nil
         if JR.call(p_permanent, :jm_booleanValue, []) do
             if (JR.get(this, :lastString) != p_string) do
-                JR.put(this, :lastString, p_string)
+                JR.rput(this, :lastString, p_string)
                 JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :PERMANENT_GAME_NOTIFICATION)]), :jm_append, [p_string]), :jm_toString, []), this, JR.get(JR.get(this, :commonStrings), :ADD)])
             end
             JR.call(JR.get(this, :permanentGameNotification), :jm_add, [p_string, p_seconds, p_basicColor])
@@ -151,9 +157,9 @@ defmodule PlayerGameNotificationHud do
         if JR.call(JR.get(this, :timeDelayHelper), :jm_isTime, [JR.get(JR.get(this, :gameTickTimeDelayHelper), :startTime)]) do
             l_gameAdState = JR.call(GameAdStateFactory.jm_getInstance(), :jm_getCurrentInstance, [])
             if JR.call(l_gameAdState, :jm_isShowingAtLocation, [JR.call(this, :jm_getLocation, [])]) do
-                JR.put(this, :offsetY, -54)
+                JR.rput(this, :offsetY, -54)
             else
-                JR.put(this, :offsetY, 0)
+                JR.rput(this, :offsetY, 0)
             end
             if (JR.call(JR.get(this, :gameNotification), :jm_getSize, []) > 0) do
                 __MODULE__.jm_setAndRemove(this)
@@ -161,7 +167,7 @@ defmodule PlayerGameNotificationHud do
                 if (JR.call(JR.get(this, :permanentGameNotification), :jm_getSize, []) > 0) do
                 __MODULE__.jm_setNextUnremoveable(this)
             else
-                JR.put(this, :string, JR.get(this, :EMPTY_STRING))
+                JR.rput(this, :string, JR.get(this, :EMPTY_STRING))
             end
             end
         end
@@ -173,8 +179,9 @@ defmodule PlayerGameNotificationHud do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :string, JR.call(JR.get(JR.get(this, :gameNotification), :stringList), :jm_removeAt, [0]))
-        JR.put(this, :processor, JR.get(this, :setAndRemoveProcessor))
+        JR.rput(this, :string, JR.call(JR.get(JR.get(this, :gameNotification), :stringList), :jm_removeAt, [0]))
+        JR.rput(this, :processor, JR.get(this, :setAndRemoveProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -184,11 +191,11 @@ defmodule PlayerGameNotificationHud do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(this, :jm_setX, [Bitwise.bsr(((JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
+        JR.call(this, :jm_setX, [Bitwise.bsr((JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
         JR.call(JR.get(this, :point), :jm_setX, [JR.call(this, :jm_getX, [])])
         JR.call(JR.get(this, :point), :jm_setY, [JR.call(this, :jm_getY, [])])
         l_time = JR.call(JR.get(JR.get(this, :gameNotification), :timeList), :jm_removeAt, [0])
-        JR.lset(f, :iTime, (JR.call(l_time, :jm_intValue, []) * 1000))
+        JR.lset(f, :iTime, JR.int32(JR.call(l_time, :jm_intValue, []) * 1000))
         if (JR.lget(f, :iTime) == 0) do
             JR.lset(f, :iTime, 500)
         end
@@ -203,8 +210,9 @@ defmodule PlayerGameNotificationHud do
       _ = this
       _ = nil
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
-        JR.put(this, :string, JR.aget(JR.get(JR.get(JR.get(this, :permanentGameNotification), :stringList), :objectArray), l_index))
-        JR.put(this, :processor, JR.get(this, :nextUnremoveableProcessor))
+        JR.rput(this, :string, JR.aget(JR.get(JR.get(JR.get(this, :permanentGameNotification), :stringList), :objectArray), l_index))
+        JR.rput(this, :processor, JR.get(this, :nextUnremoveableProcessor))
+        JR.rput(this, :myFontProcessor, JR.get(this, :updateMyFontProcessor))
     end)
   end
 
@@ -214,11 +222,11 @@ defmodule PlayerGameNotificationHud do
       _ = this
       _ = nil
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
-        JR.call(this, :jm_setX, [Bitwise.bsr(((JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
+        JR.call(this, :jm_setX, [Bitwise.bsr((JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
         JR.call(JR.get(this, :point), :jm_setX, [JR.call(this, :jm_getX, [])])
         JR.call(JR.get(this, :point), :jm_setY, [JR.call(this, :jm_getY, [])])
         l_time = JR.aget(JR.get(JR.get(JR.get(this, :permanentGameNotification), :timeList), :objectArray), l_index)
-        JR.put(JR.get(this, :timeDelayHelper), :delay, (JR.call(l_time, :jm_intValue, []) * 1000))
+        JR.put(JR.get(this, :timeDelayHelper), :delay, JR.int32(JR.call(l_time, :jm_intValue, []) * 1000))
         JR.call(this, :jm_setBasicColorP, [JR.aget(JR.get(JR.get(JR.get(this, :permanentGameNotification), :colorList), :objectArray), l_index)])
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)
