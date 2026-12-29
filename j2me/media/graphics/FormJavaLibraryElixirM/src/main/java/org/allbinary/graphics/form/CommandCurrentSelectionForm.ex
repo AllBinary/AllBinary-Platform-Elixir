@@ -48,7 +48,7 @@ def jstatic_BUTTON_GAP(), do: 3
 
   def jm_centeredLeft(this, p_width) when is_integer(p_width) do
     _ = this
-    div((JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) - p_width)), 2)
+    JR.divide(((JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) - p_width)), 2)
   end
 
   def jm_centeredLeft(this, a1), do: JR.scall(ScrollCurrentSelectionForm, :jm_centeredLeft, [this, a1])

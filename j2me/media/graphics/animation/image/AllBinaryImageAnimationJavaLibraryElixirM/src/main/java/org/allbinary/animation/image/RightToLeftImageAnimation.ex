@@ -27,7 +27,7 @@ defmodule RightToLeftImageAnimation do
     _ = this
     JR.put(this, :startWidth, 0)
     JR.put(this, :currentWidth, 0)
-    JR.put(this, :anchor, 0)
+    JR.put(this, :anchor_pRightToLeftImageAnimation, 0)
     nil
   end
 
@@ -37,7 +37,7 @@ defmodule RightToLeftImageAnimation do
     _ = this
         
         
-        JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
+        JR.put(this, :anchor_pRightToLeftImageAnimation, Anchor.jstatic_TOP_LEFT())
     nil
   end
 
@@ -54,7 +54,7 @@ defmodule RightToLeftImageAnimation do
       _ = f
         ImageSegmentAnimation.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_animationBehavior)
         RightToLeftImageAnimation.jinitfields(this)
-        JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
+        JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
     end)
   end
 
@@ -95,8 +95,8 @@ defmodule RightToLeftImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :startWidth, JR.idiv(JR.int32(JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
-        JR.put(this, :currentWidth, JR.int32(JR.call(this, :jm_getDrawWidth, []) - JR.get(this, :startWidth)))
+        JR.put(this, :startWidth, JR.divide((JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentWidth, (JR.call(this, :jm_getDrawWidth, []) - JR.get(this, :startWidth)))
     end)
   end
 
@@ -105,7 +105,7 @@ defmodule RightToLeftImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.get(this, :startWidth), JR.call(this, :jm_getStartY, []), JR.get(this, :currentWidth), JR.call(this, :jm_getDrawHeight, []), Sprite.jstatic_TRANS_NONE(), JR.int32(p_x + JR.get(this, :startWidth)), p_y, JR.get(this, :anchor)])
+        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.get(this, :startWidth), JR.call(this, :jm_getStartY, []), JR.get(this, :currentWidth), JR.call(this, :jm_getDrawHeight, []), Sprite.jstatic_TRANS_NONE(), JR.int32(p_x + JR.get(this, :startWidth)), p_y, JR.get(this, :anchor_pRightToLeftImageAnimation)])
     end)
   end
 

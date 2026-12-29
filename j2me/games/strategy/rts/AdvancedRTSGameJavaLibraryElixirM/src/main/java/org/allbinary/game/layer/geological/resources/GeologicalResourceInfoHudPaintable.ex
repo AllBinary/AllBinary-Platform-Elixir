@@ -29,7 +29,7 @@ def jstatic_RESOURCES(), do: "Resources: "
 
   def jdefaults(this) do
     _ = this
-    JR.put(this, :keyvalueDrawString, nil)
+    JR.put(this, :keyvalueDrawString_pGeologicalResourceInfoHudPaintable, nil)
     JR.put(this, :fontHeight, 0)
     nil
   end
@@ -56,7 +56,7 @@ def jstatic_RESOURCES(), do: "Resources: "
       _ = f
       WaypointInfoHudPaintable.jinit(this)
       jinitfields(this)
-        JR.rput(this, :keyvalueDrawString, KeyValueDrawCharArray.jnew(GeologicalResourceInfoHudPaintable.jstatic_RESOURCES(), JR.get(this, :textX)))
+        JR.rput(this, :keyvalueDrawString_pGeologicalResourceInfoHudPaintable, KeyValueDrawCharArray.jnew(GeologicalResourceInfoHudPaintable.jstatic_RESOURCES(), JR.get(this, :textX)))
     end)
   end
 
@@ -67,7 +67,7 @@ def jstatic_RESOURCES(), do: "Resources: "
       _ = nil
         JR.scall(WaypointInfoHudPaintable, :jm_updateMeasurement, [this, p_graphics])
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.put(this, :fontHeight, (JR.int32(2 * JR.call(l_font, :jm_getHeight, []))))
+        JR.put(this, :fontHeight, ((2 * JR.call(l_font, :jm_getHeight, []))))
     end)
   end
 
@@ -86,7 +86,7 @@ def jstatic_RESOURCES(), do: "Resources: "
             l_geographicMapCellPosition = JR.call(l_list, :jm_get, [JR.lget(f, :index)])
             JR.lset(f, :total, JR.int32(JR.lget(f, :total) + JR.call(JR.call(l_geographicMapCellPosition, :jm_getGeologicalResource, []), :jm_getTotal, [])))
         end)
-        JR.call(JR.get(this, :keyvalueDrawString), :jm_update, [JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.lget(f, :total)]), JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, [])])
+        JR.call(JR.get(this, :keyvalueDrawString_pGeologicalResourceInfoHudPaintable), :jm_update, [JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCharArray, [JR.lget(f, :total)]), JR.call(JR.call(this, :jm_getPrimitiveLongUtil, []), :jm_getCurrentTotalDigits, [])])
     end)
   end
 
@@ -96,7 +96,7 @@ def jstatic_RESOURCES(), do: "Resources: "
       _ = this
       _ = nil
         JR.scall(WaypointInfoHudPaintable, :jm_paint, [this, p_graphics])
-        JR.call(JR.get(this, :keyvalueDrawString), :jm_paint, [p_graphics, (JR.add(JR.get(this, :y), JR.get(this, :fontHeight)))])
+        JR.call(JR.get(this, :keyvalueDrawString_pGeologicalResourceInfoHudPaintable), :jm_paint, [p_graphics, (JR.add(JR.get(this, :y), JR.get(this, :fontHeight)))])
     end)
   end
 end

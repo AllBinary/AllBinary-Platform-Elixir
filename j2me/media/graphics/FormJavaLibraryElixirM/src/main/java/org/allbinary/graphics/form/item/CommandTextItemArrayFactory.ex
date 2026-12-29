@@ -73,7 +73,7 @@ defmodule CommandTextItemArrayFactory do
             JR.lset(f, :priorityLimit, 3)
         end
         JR.lset(f, :command, nil)
-        (jloop_n73858 = fn jloop_n73858, l_index ->
+        (jloop_n66576 = fn jloop_n66576, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :command, JR.call(l_vectorUtil, :jm_elementAt, [p_vector, l_index]))
             if (JR.call(JR.lget(f, :command), :jm_getPriority, []) < JR.lget(f, :priorityLimit)) do
@@ -83,19 +83,19 @@ defmodule CommandTextItemArrayFactory do
                     JR.call(JR.get(this, :list), :jm_add, [JR.lget(f, :textItem)])
                 end
             end
-            jloop_n73858.(jloop_n73858, JR.int32(l_index + 1))
+            jloop_n66576.(jloop_n66576, JR.int32(l_index + 1))
           end
         end
-        jloop_n73858.(jloop_n73858, 0))
+        jloop_n66576.(jloop_n66576, 0))
         l_textItemArray = JR.anew(JR.call(JR.get(this, :list), :jm_size, []), nil)
         l_size2 = JR.alength(l_textItemArray)
-        (jloop_n74394 = fn jloop_n74394, l_index ->
+        (jloop_n67112 = fn jloop_n67112, l_index ->
           if (l_index < l_size2) do
             JR.aset(l_textItemArray, l_index, JR.aget(JR.get(JR.get(this, :list), :objectArray), l_index))
-            jloop_n74394.(jloop_n74394, JR.int32(l_index + 1))
+            jloop_n67112.(jloop_n67112, JR.int32(l_index + 1))
           end
         end
-        jloop_n74394.(jloop_n74394, 0))
+        jloop_n67112.(jloop_n67112, 0))
         throw({:jreturn, l_textItemArray})
     end)
   end

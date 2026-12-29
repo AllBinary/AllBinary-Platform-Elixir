@@ -26,7 +26,7 @@ defmodule HealthBarThreedAnimation do
   def jdefaults(this) do
     _ = this
     JR.put(this, :rectangle, nil)
-    JR.put(this, :basicColorFactory, nil)
+    JR.put(this, :basicColorFactory_pHealthBarThreedAnimation, nil)
     JR.put(this, :object3dProcessor, nil)
     nil
   end
@@ -36,7 +36,7 @@ defmodule HealthBarThreedAnimation do
     _ = f
     _ = this
         
-        JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
+        JR.rput(this, :basicColorFactory_pHealthBarThreedAnimation, BasicColorFactory.jm_getInstance())
         JR.rput(this, :object3dProcessor, JR.call(Object3dProcessorUtil.jm_getInstance(), :jm_getInstanceObject3dProcessor, []))
     nil
   end
@@ -54,7 +54,7 @@ defmodule HealthBarThreedAnimation do
       _ = f
         HealthBarAnimation.jinit(this, p_layerInterface, p_location)
         HealthBarThreedAnimation.jinitfields(this)
-        JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory), :GREEN))
+        JR.rput(this, :basicColor, JR.get(JR.get(this, :basicColorFactory_pHealthBarThreedAnimation), :GREEN))
         JR.rput(this, :colorP, JR.call(JR.get(this, :basicColor), :jm_intValue, []))
         JR.rput(this, :rectangle, Rectangle.jnew(0, 0, 1, 1, JR.get(this, :basicColor)))
         JR.call(JR.get(this, :rectangle), :jm_setDoubleSidedEnabled, [true])
@@ -128,9 +128,9 @@ defmodule HealthBarThreedAnimation do
         l_gl = JR.call(l_openGLESGraphics, :jm_getGl10, [])
         l_viewPosition = JR.call(JR.get(this, :allbinaryLayer), :jm_getViewPosition, [])
         l_positionNumber3d = JR.call(JR.get(this, :rectangle), :jm_getPosition, [])
-        JR.put(l_positionNumber3d, :x, JR.f32(-(JR.i2f(JR.call(l_viewPosition, :jm_getX, [])))))
-        JR.put(l_positionNumber3d, :z, JR.f32(-(JR.i2f(JR.call(l_viewPosition, :jm_getY, [])))))
-        JR.put(l_positionNumber3d, :y, JR.f32(JR.i2f(JR.int32(JR.call(l_viewPosition, :jm_getZ, []) + JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, [])))))
+        JR.rput(l_positionNumber3d, :x, -(JR.f32(JR.call(l_viewPosition, :jm_getX, []))))
+        JR.rput(l_positionNumber3d, :z, -(JR.f32(JR.call(l_viewPosition, :jm_getY, []))))
+        JR.rput(l_positionNumber3d, :y, JR.add(JR.call(l_viewPosition, :jm_getZ, []), JR.call(JR.get(this, :allbinaryLayer), :jm_getHeight, [])))
         JR.call(JR.get(this, :object3dProcessor), :jm_drawObject, [l_gl, JR.get(this, :rectangle)])
     end)
   end

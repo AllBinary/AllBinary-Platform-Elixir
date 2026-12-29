@@ -27,7 +27,7 @@ defmodule BottomToTopImageAnimation do
     _ = this
     JR.put(this, :startHeight, 0)
     JR.put(this, :currentHeight, 0)
-    JR.put(this, :anchor, 0)
+    JR.put(this, :anchor_pBottomToTopImageAnimation, 0)
     nil
   end
 
@@ -37,7 +37,7 @@ defmodule BottomToTopImageAnimation do
     _ = this
         
         
-        JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
+        JR.put(this, :anchor_pBottomToTopImageAnimation, Anchor.jstatic_TOP_LEFT())
     nil
   end
 
@@ -54,7 +54,7 @@ defmodule BottomToTopImageAnimation do
       _ = f
         ImageSegmentAnimation.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_animationBehavior)
         BottomToTopImageAnimation.jinitfields(this)
-        JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
+        JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
     end)
   end
 
@@ -95,8 +95,8 @@ defmodule BottomToTopImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :startHeight, JR.idiv(JR.int32(JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
-        JR.put(this, :currentHeight, JR.int32(JR.call(this, :jm_getDrawHeight, []) - JR.get(this, :startHeight)))
+        JR.put(this, :startHeight, JR.divide((JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentHeight, (JR.call(this, :jm_getDrawHeight, []) - JR.get(this, :startHeight)))
     end)
   end
 
@@ -105,7 +105,7 @@ defmodule BottomToTopImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.get(this, :startHeight), JR.call(this, :jm_getDrawWidth, []), JR.get(this, :currentHeight), Sprite.jstatic_TRANS_NONE(), p_x, JR.int32(p_y + JR.get(this, :startHeight)), JR.get(this, :anchor)])
+        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.get(this, :startHeight), JR.call(this, :jm_getDrawWidth, []), JR.get(this, :currentHeight), Sprite.jstatic_TRANS_NONE(), p_x, JR.int32(p_y + JR.get(this, :startHeight)), JR.get(this, :anchor_pBottomToTopImageAnimation)])
     end)
   end
 

@@ -49,7 +49,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
   def jdefaults(this) do
     _ = this
     JR.put(this, :logUtil, nil)
-    JR.put(this, :unitWaypointStrings, nil)
+    JR.put(this, :unitWaypointStrings_pUnitWaypointBehavior2, nil)
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :layerDistanceUtil, nil)
     JR.put(this, :pathFindingThreadPool, nil)
@@ -72,7 +72,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
     _ = f
     _ = this
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
-        JR.rput(this, :unitWaypointStrings, UnitWaypointStrings.jm_getInstance())
+        JR.rput(this, :unitWaypointStrings_pUnitWaypointBehavior2, UnitWaypointStrings.jm_getInstance())
         JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.rput(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
         JR.rput(this, :pathFindingThreadPool, PathFindingThreadPool.jm_getInstance())
@@ -229,7 +229,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
                 JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_teleportTo, [JR.get(this, :nextUnvisitedPathGeographicMapCellPosition)])
             end
             if JR.call(JR.call(this, :jm_getCompleteTimeDelayHelper, []), :jm_isTimeTNT, []) do
-                l_geographicMapCellPosition = JR.call(JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getTracked, []), :jm_get, [JR.int32(JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getSize, []) - 1)])
+                l_geographicMapCellPosition = JR.call(JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getTracked, []), :jm_get, [(JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_getSize, []) - 1)])
                 JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_teleportTo, [l_geographicMapCellPosition])
             end
         end
@@ -242,7 +242,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
       _ = this
       _ = nil
         JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_setTarget, [JR.get(this, :associatedAdvancedRTSGameLayer), this, p_layerInterface, p_anotherTargetDistance])
-        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :TARGET), JR.get(BasicColorFactory.jm_getInstance(), :GREEN)])
+        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :TARGET), JR.get(BasicColorFactory.jm_getInstance(), :GREEN)])
         JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_setLoad, [0])
         JR.call(this, :jm_setCurrentTargetDistance, [p_anotherTargetDistance])
         JR.call(this, :jm_setCurrentTargetLayerInterface, [p_layerInterface])
@@ -275,7 +275,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
         if (JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
             if JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_isDestroyed, []) do
                 JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_setTargetPath, [JR.get(this, :associatedAdvancedRTSGameLayer)])
-                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :KILL), JR.get(JR.get(this, :basicColorFactory), :ORANGE)])
+                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :KILL), JR.get(JR.get(this, :basicColorFactory), :ORANGE)])
                 JR.call(this, :jm_clearTarget, [])
                 throw({:jreturn, nil})
             end
@@ -309,8 +309,8 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
             l_targetLayer = JR.call(JR.get(this, :targetList), :jm_get, [0])
             JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processWaypoint, [JR.get(this, :associatedAdvancedRTSGameLayer), this, l_targetLayer, l_size])
             if JR.call(l_targetLayer, :jm_isDestroyed, []) do
-                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :WAYPOINT_DESTROYED_SHORT), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
-                __MODULE__.jm_removeWaypoint(this, l_targetLayer, JR.get(JR.get(this, :unitWaypointStrings), :WAYPOINT_DESTROYED))
+                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :WAYPOINT_DESTROYED_SHORT), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
+                __MODULE__.jm_removeWaypoint(this, l_targetLayer, JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :WAYPOINT_DESTROYED))
             else
                 l_geographicMapCellPosition = JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCurrentGeographicMapCellPosition, [])
                 if JR.call(this, :jm_isTrackingWaypoint, []) do
@@ -321,8 +321,8 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
                     if (JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_isAllVisited2, []) && (JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance())) do
                         l_oldWaypointLayer = JR.get(this, :currentTargetLayerInterfaceP)
                         JR.call(JR.call(JR.call(l_oldWaypointLayer, :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_visit, [JR.get(this, :associatedAdvancedRTSGameLayer)])
-                        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :ALL_VISITED_SHORT), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
-                        __MODULE__.jm_removeWaypoint(this, JR.get(this, :currentTargetLayerInterfaceP), JR.get(JR.get(this, :unitWaypointStrings), :ALL_VISITED))
+                        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :ALL_VISITED_SHORT), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+                        __MODULE__.jm_removeWaypoint(this, JR.get(this, :currentTargetLayerInterfaceP), JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :ALL_VISITED))
                     end
                 else
                     if ((JR.get(this, :currentTargetLayerInterfaceP) == nil) || JR.get(this, :waypointOverridesAttacking)) do
@@ -330,7 +330,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
                     JR.call(this, :jm_setWaypointPathsList, [l_list])
                     if (JR.get(this, :waypointPathsListP) == nil) do
                         JR.put(this, :waitingOnWaypointPath, true)
-                        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :THINKING), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+                        JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :THINKING), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
                         __MODULE__.jm_runWaypointPathTask(this, l_targetLayer)
                         throw({:jreturn, nil})
                     end
@@ -349,14 +349,14 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
       _ = nil
         if JR.call(JR.get(this, :currentGeographicMapCellHistoryP), :jm_isAllVisited2, []) do
             JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_wander, [JR.get(this, :associatedAdvancedRTSGameLayer)])
-            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :WANDERING), JR.get(JR.get(this, :basicColorFactory), :RED)])
+            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :WANDERING), JR.get(JR.get(this, :basicColorFactory), :RED)])
             JR.call(JR.get(this, :wanderPathsList), :jm_clear, [])
             JR.call(JR.get(this, :wanderPathsList), :jm_add, [JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getSurroundingGeographicMapCellPositionList, [])])
             JR.call(this, :jm_setRandomGeographicMapCellHistory, [JR.get(this, :wanderPathsList)])
         end
         __MODULE__.jm_visitIfAtMidPoint(this, JR.call(this, :jm_getCurrentPathGeographicMapCellPosition, []))
         __MODULE__.jm_updateCurrentPathGeographicMapCellPosition(this)
-        JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_trackTo, [JR.get(JR.get(this, :unitWaypointStrings), :NEXT_PATH_NODE)])
+        JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_trackTo, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :NEXT_PATH_NODE)])
     end)
   end
 
@@ -375,11 +375,11 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
                 nil
             else
                 if (JR.call(l_point, :jm_getX, []) < JR.call(l_afterNextPoint, :jm_getX, [])) do
-                if (JR.int32(JR.call(l_unitLayer, :jm_getXP, []) + JR.call(l_unitLayer, :jm_getHalfWidth, [])) < JR.call(l_point, :jm_getX, [])) do
+                if (JR.add(JR.call(l_unitLayer, :jm_getXP, []), JR.call(l_unitLayer, :jm_getHalfWidth, [])) < JR.call(l_point, :jm_getX, [])) do
                     JR.lset(f, :beyondMidPoint, false)
                 end
             else
-                if (JR.int32(JR.call(l_unitLayer, :jm_getXP, []) + JR.call(l_unitLayer, :jm_getHalfWidth, [])) > JR.call(l_point, :jm_getX, [])) do
+                if (JR.add(JR.call(l_unitLayer, :jm_getXP, []), JR.call(l_unitLayer, :jm_getHalfWidth, [])) > JR.call(l_point, :jm_getX, [])) do
                     JR.lset(f, :beyondMidPoint, false)
                 end
             end
@@ -388,11 +388,11 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
                 nil
             else
                 if (JR.call(l_point, :jm_getY, []) < JR.call(l_afterNextPoint, :jm_getY, [])) do
-                if (JR.int32(JR.call(l_unitLayer, :jm_getYP, []) + JR.call(l_unitLayer, :jm_getHalfHeight, [])) < JR.call(l_point, :jm_getY, [])) do
+                if (JR.add(JR.call(l_unitLayer, :jm_getYP, []), JR.call(l_unitLayer, :jm_getHalfHeight, [])) < JR.call(l_point, :jm_getY, [])) do
                     JR.lset(f, :beyondMidPoint, false)
                 end
             else
-                if (JR.int32(JR.call(l_unitLayer, :jm_getYP, []) + JR.call(l_unitLayer, :jm_getHalfHeight, [])) > JR.call(l_point, :jm_getY, [])) do
+                if (JR.add(JR.call(l_unitLayer, :jm_getYP, []), JR.call(l_unitLayer, :jm_getHalfHeight, [])) > JR.call(l_point, :jm_getY, [])) do
                     JR.lset(f, :beyondMidPoint, false)
                 end
             end
@@ -411,7 +411,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
       _ = this
       _ = nil
         JR.rput(this, :targetWithoutCachedPathLayerInterface, CollidableDestroyableDamageableLayer.jm_getNullInstance())
-        (jloop_n88816 = fn jloop_n88816, l_index ->
+        (jloop_n73583 = fn jloop_n73583, l_index ->
           if (l_index >= 0) do
             l_layerInterface = JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_get, [l_index])
             if JR.call(l_layerInterface, :jm_isDestroyed, []) do
@@ -419,13 +419,13 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
             else
                 __MODULE__.jm_onEnemyMovement(this, l_layerInterface)
             end
-            jloop_n88816.(jloop_n88816, JR.int32(l_index - 1))
+            jloop_n73583.(jloop_n73583, JR.int32(l_index - 1))
           end
         end
-        jloop_n88816.(jloop_n88816, JR.int32(JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_size, []) - 1)))
+        jloop_n73583.(jloop_n73583, JR.int32(JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_size, []) - 1)))
         if (JR.get(this, :targetWithoutCachedPathLayerInterface) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) do
             JR.put(this, :waitingOnTargetPath, true)
-            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :THINKING_ABOUT_TARGET), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
+            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :THINKING_ABOUT_TARGET), JR.get(JR.get(this, :basicColorFactory), :GREEN)])
             __MODULE__.jm_runWaypointPathTask(this, JR.get(this, :currentTargetLayerInterfaceP))
         end
         JR.call(JR.call(this, :jm_getPossibleTargetList, []), :jm_clear, [])
@@ -441,7 +441,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
         if ((JR.get(this, :currentTargetLayerInterfaceP) != CollidableDestroyableDamageableLayer.jm_getNullInstance()) && ((JR.call(this, :jm_isInSensorRange, [JR.get(this, :currentTargetLayerInterfaceP), JR.call(this, :jm_getCurrentTargetDistance, [])]) || JR.call(this, :jm_isTrackingWaypoint, [])))) do
             if JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_isDestroyed, []) do
                 JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_targetDestroyed, [JR.get(this, :associatedAdvancedRTSGameLayer)])
-                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :KILL), JR.get(JR.get(this, :basicColorFactory), :ORANGE)])
+                JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :KILL), JR.get(JR.get(this, :basicColorFactory), :ORANGE)])
                 JR.call(this, :jm_clearTarget, [])
                 throw({:jreturn, nil})
             end
@@ -450,13 +450,13 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
             if JR.call(this, :jm_isTrackingWaypoint, []) do
                 __MODULE__.jm_updateCurrentPathGeographicMapCellPosition(this)
                 l_point = JR.call(JR.get(this, :nextUnvisitedPathGeographicMapCellPosition), :jm_getMidPoint, [])
-                JR.lset(f, :dx, JR.int32(JR.int32(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getXP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfWidth, [])) - JR.call(l_point, :jm_getX, [])))
-                JR.lset(f, :dy, JR.int32(JR.int32(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getYP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfHeight, [])) - JR.call(l_point, :jm_getY, [])))
+                JR.lset(f, :dx, (JR.add(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getXP, []), JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfWidth, [])) - JR.call(l_point, :jm_getX, [])))
+                JR.lset(f, :dy, (JR.add(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getYP, []), JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfHeight, [])) - JR.call(l_point, :jm_getY, [])))
                 JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processTargeting, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :dx), JR.lget(f, :dy)])
             else
                 JR.call(JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :waypoint2LogHelperP), :jm_processTargetingNonWayPoint, [JR.get(this, :associatedAdvancedRTSGameLayer), JR.lget(f, :dx), JR.lget(f, :dy)])
-                JR.lset(f, :dx, JR.int32((JR.int32(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getXP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfWidth, []))) - (JR.int32(JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getXP, []) + JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfWidth, [])))))
-                JR.lset(f, :dy, JR.int32((JR.int32(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getYP, []) + JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfHeight, []))) - (JR.int32(JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getYP, []) + JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))))
+                JR.lset(f, :dx, ((JR.add(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getXP, []), JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfWidth, []))) - (JR.add(JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getXP, []), JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfWidth, [])))))
+                JR.lset(f, :dy, ((JR.add(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getYP, []), JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getHalfHeight, []))) - (JR.add(JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getYP, []), JR.call(JR.get(this, :currentTargetLayerInterfaceP), :jm_getHalfHeight, [])))))
             end
             JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_trackToDXY, [JR.lget(f, :dx), JR.lget(f, :dy)])
         else
@@ -464,7 +464,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
                 __MODULE__.jm_wander(this)
             else
                 if JR.get(JR.get(this, :associatedAdvancedRTSGameLayer), :showMoreCaptionStates) do
-                    JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :STOP), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
+                    JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :STOP), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
                 end
                 JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_allStop, [])
             end
@@ -499,8 +499,8 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
             JR.call(this, :jm_setRandomGeographicMapCellHistory, [JR.get(this, :waypointPathsListP)])
         else
             JR.call(JR.call(JR.call(p_waypointLayer, :jm_getWaypointBehavior, []), :jm_getWaypoint, []), :jm_visit, [JR.get(this, :associatedAdvancedRTSGameLayer)])
-            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings), :ALREADY_THERE_SHORT), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
-            __MODULE__.jm_removeWaypoint(this, p_waypointLayer, JR.get(JR.get(this, :unitWaypointStrings), :ALREADY_THERE))
+            JR.call(JR.call(JR.get(this, :associatedAdvancedRTSGameLayer), :jm_getCaptionAnimationHelper, []), :jm_update, [JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :ALREADY_THERE_SHORT), JR.get(JR.get(this, :basicColorFactory), :YELLOW)])
+            __MODULE__.jm_removeWaypoint(this, p_waypointLayer, JR.get(JR.get(this, :unitWaypointStrings_pUnitWaypointBehavior2), :ALREADY_THERE))
         end
     end)
   end
@@ -561,16 +561,16 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
         if (JR.call(l_list, :jm_size, []) == 0) do
             throw({:jreturn, true})
         end
-        (jloop_n92236 = fn jloop_n92236, l_index ->
+        (jloop_n77003 = fn jloop_n77003, l_index ->
           if (l_index >= 0) do
             l_layerInterface = JR.call(l_list, :jm_get, [l_index])
             if JR.call(l_layerInterface, :jm_isWaypointListEmptyOrOnlyTargets, []) do
                 throw({:jreturn, false})
             end
-            jloop_n92236.(jloop_n92236, JR.int32(l_index - 1))
+            jloop_n77003.(jloop_n77003, JR.int32(l_index - 1))
           end
         end
-        jloop_n92236.(jloop_n92236, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
+        jloop_n77003.(jloop_n77003, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
         throw({:jreturn, true})
     end)
   end
@@ -578,7 +578,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
 
   def jm_isCloseRange(this, p_layerInterface, p_targetDistance) when is_integer(p_targetDistance) do
     _ = this
-    (p_targetDistance < JR.int32(JR.get(this, :closeRange) + JR.call(p_layerInterface, :jm_getHalfHeight, [])))
+    (p_targetDistance < JR.add(JR.get(this, :closeRange), JR.call(p_layerInterface, :jm_getHalfHeight, [])))
   end
 
   def jm_isCloseRange(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_isCloseRange, [this, a1, a2])
@@ -586,7 +586,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
 
   def jm_isInSensorRange(this, p_layerInterface, p_targetDistance) when is_integer(p_targetDistance) do
     _ = this
-    (p_targetDistance < JR.int32(JR.get(this, :sensorRange) + JR.call(p_layerInterface, :jm_getHalfHeight, [])))
+    (p_targetDistance < JR.add(JR.get(this, :sensorRange), JR.call(p_layerInterface, :jm_getHalfHeight, [])))
   end
 
   def jm_isInSensorRange(this, a1, a2), do: JR.scall(UnitWaypointBehavior, :jm_isInSensorRange, [this, a1, a2])
@@ -604,7 +604,7 @@ def jstatic_TARGET_LAYER(), do: "Target Layer"
             JR.call(l_stringBuffer, :jm_append, [" with "])
             JR.call(l_stringBuffer, :jm_append, [UnitWaypointBehavior2.jstatic_TARGET_DISTANCE()])
             JR.call(l_stringBuffer, :jm_append, [JR.get(JR.get(this, :commonSeps), :SPACE)])
-            JR.call(l_stringBuffer, :jm_appendint, [JR.call(this, :jm_getCurrentTargetDistance, [])])
+            JR.call(l_stringBuffer, :jm_appendint, [JR.int32(JR.call(this, :jm_getCurrentTargetDistance, []))])
         end
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)

@@ -62,7 +62,7 @@ def jstatic_MOVE(), do: "Moving"
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :groupCommonFactory, nil)
     JR.put(this, :layerPartialCellPositionsUtil, nil)
-    JR.put(this, :layerDistanceUtil, nil)
+    JR.put(this, :layerDistanceUtil_pUnitLayer, nil)
     JR.put(this, :angleFactory, nil)
     JR.put(this, :cellPositionFactory, nil)
     JR.put(this, :maxResourceLoad, 0)
@@ -99,7 +99,7 @@ def jstatic_MOVE(), do: "Moving"
         JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.rput(this, :groupCommonFactory, GroupCommonFactory.jm_getInstance())
         JR.rput(this, :layerPartialCellPositionsUtil, LayerPartialCellPositionsUtil.jm_getInstance())
-        JR.rput(this, :layerDistanceUtil, LayerDistanceUtil.jm_getInstance())
+        JR.rput(this, :layerDistanceUtil_pUnitLayer, LayerDistanceUtil.jm_getInstance())
         JR.rput(this, :angleFactory, AngleFactory.jm_getInstance())
         JR.rput(this, :cellPositionFactory, CellPositionFactory.jm_getInstance())
         
@@ -228,7 +228,7 @@ def jstatic_MOVE(), do: "Moving"
             l_geographicMapCompositeInterface = JR.get(this, :allBinaryGameLayerManagerP)
             l_geographicMapInterface = JR.aget(JR.call(l_geographicMapCompositeInterface, :jm_getGeographicMapInterface, []), 0)
             l_tiledLayer = JR.call(l_geographicMapInterface, :jm_getAllBinaryTiledLayer, [])
-            l_totalCells = div((JR.idiv(l_sensorRange, JR.call(l_tiledLayer, :jm_getCellHeight, []))), 2)
+            l_totalCells = JR.divide((JR.divide(l_sensorRange, JR.call(l_tiledLayer, :jm_getCellHeight, []))), 2)
             l_geographicMapCellPositionFactory = JR.call(l_geographicMapInterface, :jm_getGeographicMapCellPositionFactory, [])
             l_column = JR.call(l_currentGeographicMapCellPosition, :jm_getColumn, [])
             l_row = JR.call(l_currentGeographicMapCellPosition, :jm_getRow, [])
@@ -248,22 +248,22 @@ def jstatic_MOVE(), do: "Moving"
             if (JR.lget(f, :firstRow) < 0) do
                 JR.lset(f, :firstRow, 0)
             end
-            (jloop_n100138 = fn jloop_n100138, l_index ->
+            (jloop_n74447 = fn jloop_n74447, l_index ->
               if (l_index >= JR.lget(f, :firstColumn)) do
-                (jloop_n100146 = fn jloop_n100146, l_index2 ->
+                (jloop_n74455 = fn jloop_n74455, l_index2 ->
                   if (l_index2 >= JR.lget(f, :firstRow)) do
                     l_geographicMapCellPosition = JR.call(l_geographicMapCellPositionFactory, :jm_getAt, [l_index, l_index2])
                     if !JR.call(JR.get(this, :sensorGeographicMapCellPositionList), :jm_contains, [l_geographicMapCellPosition]) do
                         JR.call(JR.get(this, :sensorGeographicMapCellPositionList), :jm_add, [l_geographicMapCellPosition])
                     end
-                    jloop_n100146.(jloop_n100146, JR.int32(l_index2 - 1))
+                    jloop_n74455.(jloop_n74455, JR.int32(l_index2 - 1))
                   end
                 end
-                jloop_n100146.(jloop_n100146, JR.int32(JR.lget(f, :lastRow) - 1)))
-                jloop_n100138.(jloop_n100138, JR.int32(l_index - 1))
+                jloop_n74455.(jloop_n74455, JR.int32(JR.lget(f, :lastRow) - 1)))
+                jloop_n74447.(jloop_n74447, JR.int32(l_index - 1))
               end
             end
-            jloop_n100138.(jloop_n100138, JR.int32(JR.lget(f, :lastColumn) - 1)))
+            jloop_n74447.(jloop_n74447, JR.int32(JR.lget(f, :lastColumn) - 1)))
         end
     end)
   end
@@ -326,19 +326,19 @@ def jstatic_MOVE(), do: "Moving"
         JR.lset(f, :closestIndex, -1)
         JR.lset(f, :shortestDistance, J.Integer.jstatic_MAX_VALUE())
         JR.lset(f, :currentDistance, J.Integer.jstatic_MAX_VALUE())
-        (jloop_n101172 = fn jloop_n101172, l_index ->
+        (jloop_n75481 = fn jloop_n75481, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(p_pathsList, :jm_get, [l_index]))
             JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionBasicArrayList), :jm_get, [JR.int32(JR.call(JR.lget(f, :geographicMapCellPositionBasicArrayList), :jm_size, []) - 1)]))
-            JR.lset(f, :currentDistance, JR.call(JR.get(this, :layerDistanceUtil), :jm_getDistanceAt, [this, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, [])]))
+            JR.lset(f, :currentDistance, JR.call(JR.get(this, :layerDistanceUtil_pUnitLayer), :jm_getDistanceAt, [this, JR.call(JR.lget(f, :geographicMapCellPosition), :jm_getMidPoint, [])]))
             if (JR.lget(f, :currentDistance) < JR.lget(f, :shortestDistance)) do
                 JR.lset(f, :shortestDistance, JR.lget(f, :currentDistance))
                 JR.lset(f, :closestIndex, l_index)
             end
-            jloop_n101172.(jloop_n101172, JR.int32(l_index - 1))
+            jloop_n75481.(jloop_n75481, JR.int32(l_index - 1))
           end
         end
-        jloop_n101172.(jloop_n101172, JR.int32(JR.call(p_pathsList, :jm_size, []) - 1)))
+        jloop_n75481.(jloop_n75481, JR.int32(JR.call(p_pathsList, :jm_size, []) - 1)))
         if (JR.lget(f, :closestIndex) >= 0) do
             JR.lset(f, :geographicMapCellPositionBasicArrayList, JR.call(p_pathsList, :jm_get, [JR.lget(f, :closestIndex)]))
             JR.lset(f, :geographicMapCellPosition, JR.call(JR.lget(f, :geographicMapCellPositionBasicArrayList), :jm_get, [0]))
@@ -405,7 +405,7 @@ def jstatic_MOVE(), do: "Moving"
         l_sensorRange = JR.int32(JR.get(this, :weaponRange) * UnitLayer.jstatic_SENSOR_RANGE_MULTIPLIER())
         JR.rput(this, :initSensorRangeAnimation, AdjustedCircleAnimation.jm_createW(l_sensorRange, l_sensorRange, JR.call(this, :jm_getWidth, []), JR.get(JR.get(this, :basicColorFactory), :RED)))
         JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_initRange, [JR.get(this, :weaponRange)])
-        JR.put(JR.get(this, :fireTimeHelper), :delay, (JR.int32(JR.call(l_weaponProperties, :jm_getReloadTime, []))))
+        JR.rput(JR.get(this, :fireTimeHelper), :delay, (JR.int32(JR.call(l_weaponProperties, :jm_getReloadTime, []))))
     end)
   end
 
@@ -417,7 +417,7 @@ def jstatic_MOVE(), do: "Moving"
         if !JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_isAlive, []) do
             if JR.call(this, :jm_isReadyForExplosion, []) do
                 l_currentFrame = JR.call(JR.get(this, :destroyAnimationInterface), :jm_getFrame, [])
-                l_size = JR.int32(JR.call(JR.get(this, :destroyAnimationInterface), :jm_getSize, []) - 1)
+                l_size = (JR.call(JR.get(this, :destroyAnimationInterface), :jm_getSize, []) - 1)
                 if (l_currentFrame == l_size) do
                     if !JR.call(JR.call(this, :jm_getHealthInterface, []), :jm_isAlive, []) do
                         JR.call(this, :jm_setDestroyed, [true])
@@ -446,7 +446,7 @@ def jstatic_MOVE(), do: "Moving"
       _ = this
       _ = nil
         l_point = JR.call(p_geographicMapCellPosition, :jm_getMidPoint, [])
-        JR.call(this, :jm_setPosition, [JR.int32(JR.call(l_point, :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), JR.int32(JR.call(l_point, :jm_getY, []) - JR.call(this, :jm_getHalfHeight, [])), JR.get(this, :z)])
+        JR.call(this, :jm_setPosition, [(JR.call(l_point, :jm_getX, []) - JR.call(this, :jm_getHalfWidth, [])), (JR.call(l_point, :jm_getY, []) - JR.call(this, :jm_getHalfHeight, [])), JR.get(this, :z)])
     end)
   end
 
@@ -547,15 +547,15 @@ def jstatic_MOVE(), do: "Moving"
       _ = nil
         l_list = JR.call(this, :jm_getGameKeyEventList, [])
         l_size = JR.call(l_list, :jm_size, [])
-        (jloop_n105644 = fn jloop_n105644, l_index ->
+        (jloop_n79953 = fn jloop_n79953, l_index ->
           if (l_index < l_size) do
             l_anyType = JR.call(l_list, :jm_get, [l_index])
             l_key = GameKeyEventUtil.jm_getKey(l_anyType)
             JR.call(JR.aget(JR.get(this, :inputProcessorArray), l_key), :jm_processEvent, [p_layerManager, GameKeyEvent.jstatic_NONE()])
-            jloop_n105644.(jloop_n105644, JR.int32(l_index + 1))
+            jloop_n79953.(jloop_n79953, JR.int32(l_index + 1))
           end
         end
-        jloop_n105644.(jloop_n105644, 0))
+        jloop_n79953.(jloop_n79953, 0))
         JR.call(l_list, :jm_clear, [])
         JR.call(this, :jm_groundFriction, [])
         JR.call(this, :jm_move, [])
@@ -623,8 +623,8 @@ def jstatic_MOVE(), do: "Moving"
         l_waypointBehaviorBase = JR.get(this, :waypointBehaviorBase)
         l_nextUnvisitedPathGeographicMapCellPosition = JR.call(l_waypointBehaviorBase, :jm_getNextUnvisitedPathGeographicMapCellPosition, [])
         l_point = JR.call(l_nextUnvisitedPathGeographicMapCellPosition, :jm_getMidPoint, [])
-        l_dx = JR.int32((JR.int32(JR.call(this, :jm_getXP, []) + JR.call(this, :jm_getHalfWidth, []))) - JR.call(l_point, :jm_getX, []))
-        l_dy = JR.int32((JR.int32(JR.call(this, :jm_getYP, []) + JR.call(this, :jm_getHalfHeight, []))) - JR.call(l_point, :jm_getY, []))
+        l_dx = ((JR.add(JR.call(this, :jm_getXP, []), JR.call(this, :jm_getHalfWidth, []))) - JR.call(l_point, :jm_getX, []))
+        l_dy = ((JR.add(JR.call(this, :jm_getYP, []), JR.call(this, :jm_getHalfHeight, []))) - JR.call(l_point, :jm_getY, []))
         JR.call(JR.get(this, :rtsLogHelper), :jm_trackTo, [this, l_nextUnvisitedPathGeographicMapCellPosition, l_dx, l_dy, p_reason])
         JR.call(this, :jm_trackToDXY, [l_dx, l_dy])
     end)
@@ -660,7 +660,7 @@ def jstatic_MOVE(), do: "Moving"
             JR.lset(f, :targetAngle, JR.int32(JR.lget(f, :targetAngle) + 180))
         end
         l_angleInfo = JR.call(JR.get(this, :rotationAnimationInterfaceP), :jm_getAngleInfoP, [])
-        l_angle = JR.call(FrameUtil.jm_getInstance(), :jm_adjustAngleToFrameAngle, [JR.int32(JR.int32(JR.call(l_angleInfo, :jm_getAngle, [])) - 270)])
+        l_angle = JR.call(FrameUtil.jm_getInstance(), :jm_adjustAngleToFrameAngle, [(JR.call(l_angleInfo, :jm_getAngle, []) - 270)])
         JR.call(JR.get(this, :rtsLogHelper), :jm_turnTo, [this, p_dx, p_dy, l_angleInfo, l_angle, JR.get(this, :movementAngle), JR.lget(f, :evading), JR.lget(f, :targetAngle)])
         l_gameKeyEventFactory = GameKeyEventFactory.jm_getInstance()
         if ((p_dx == 0) && (p_dy == 0)) do
@@ -773,17 +773,17 @@ def jstatic_MOVE(), do: "Moving"
       _ = nil
         l_list = JR.call(JR.call(this, :jm_getUnitWaypointBehavior, []), :jm_getSteeringVisitorList, [])
         if (JR.call(l_list, :jm_size, []) > 0) do
-            (jloop_n110611 = fn jloop_n110611, l_index ->
+            (jloop_n84920 = fn jloop_n84920, l_index ->
               if (l_index >= 0) do
                 l_steeringVisitor = JR.call(l_list, :jm_get, [l_index])
                 l_anyType = JR.call(l_steeringVisitor, :jm_visit, [this])
                 if (l_anyType == nil) do
                     JR.call(l_list, :jm_removeAt, [l_index])
                 end
-                jloop_n110611.(jloop_n110611, JR.int32(l_index - 1))
+                jloop_n84920.(jloop_n84920, JR.int32(l_index - 1))
               end
             end
-            jloop_n110611.(jloop_n110611, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
+            jloop_n84920.(jloop_n84920, JR.int32(JR.call(l_list, :jm_size, []) - 1)))
             JR.call(this, :jm_fireOrMove, [])
         else
             if !__MODULE__.jm_turnTo(this, p_dx, p_dy, p_targetAngle) do

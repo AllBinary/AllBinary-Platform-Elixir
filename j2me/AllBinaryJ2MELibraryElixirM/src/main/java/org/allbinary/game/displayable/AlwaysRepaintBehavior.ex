@@ -40,7 +40,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> nil end
 
   def jdefaults(this) do
     _ = this
-    JR.put(this, :NAME, nil)
+    JR.put(this, :NAME_pAlwaysRepaintBehavior, nil)
     nil
   end
 
@@ -48,7 +48,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> nil end
     f = JR.frame()
     _ = f
     _ = this
-        JR.rput(this, :NAME, "AlwaysRepaintBehavior")
+        JR.rput(this, :NAME_pAlwaysRepaintBehavior, "AlwaysRepaintBehavior")
     nil
   end
 
@@ -79,7 +79,7 @@ def jstatic_instanceC(), do: JR.static_get(__MODULE__, :instanceC, fn -> nil end
         if JR.call(l_features, :jm_isFeature, [JR.get(l_openGLFeatureFactory, :OPENGL)]) do
             JR.call(DisplayInfoSingleton.jm_getInstance(), :jm_process, [])
         else
-            l_thread = J.Thread.jnew(RepaintRunnable.jnew(p_canvas), JR.get(this, :NAME))
+            l_thread = J.Thread.jnew(RepaintRunnable.jnew(p_canvas), JR.get(this, :NAME_pAlwaysRepaintBehavior))
             JR.call(l_thread, :jm_start, [])
         end
     end)

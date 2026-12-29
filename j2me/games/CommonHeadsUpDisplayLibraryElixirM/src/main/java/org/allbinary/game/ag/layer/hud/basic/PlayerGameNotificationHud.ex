@@ -30,7 +30,7 @@ defmodule PlayerGameNotificationHud do
     _ = this
     JR.put(this, :gameTickTimeDelayHelper, nil)
     JR.put(this, :EMPTY_STRING, nil)
-    JR.put(this, :displayInfo, nil)
+    JR.put(this, :displayInfo_pPlayerGameNotificationHud, nil)
     JR.put(this, :timeDelayHelper, nil)
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :gameNotification, nil)
@@ -52,7 +52,7 @@ defmodule PlayerGameNotificationHud do
     _ = this
         JR.rput(this, :gameTickTimeDelayHelper, GameTickTimeDelayHelperFactory.jm_getInstance())
         JR.rput(this, :EMPTY_STRING, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
-        JR.rput(this, :displayInfo, DisplayInfoSingleton.jm_getInstance())
+        JR.rput(this, :displayInfo_pPlayerGameNotificationHud, DisplayInfoSingleton.jm_getInstance())
         JR.rput(this, :timeDelayHelper, TimeDelayHelper.jnew(0))
         
         JR.rput(this, :gameNotification, GameNotification.jnew())
@@ -191,15 +191,15 @@ defmodule PlayerGameNotificationHud do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(this, :jm_setX, [Bitwise.bsr((JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
+        JR.call(this, :jm_setX, [Bitwise.bsr(((JR.call(JR.get(this, :displayInfo_pPlayerGameNotificationHud), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
         JR.call(JR.get(this, :point), :jm_setX, [JR.call(this, :jm_getX, [])])
         JR.call(JR.get(this, :point), :jm_setY, [JR.call(this, :jm_getY, [])])
         l_time = JR.call(JR.get(JR.get(this, :gameNotification), :timeList), :jm_removeAt, [0])
-        JR.lset(f, :iTime, JR.int32(JR.call(l_time, :jm_intValue, []) * 1000))
+        JR.lset(f, :iTime, (JR.call(l_time, :jm_intValue, []) * 1000))
         if (JR.lget(f, :iTime) == 0) do
             JR.lset(f, :iTime, 500)
         end
-        JR.put(JR.get(this, :timeDelayHelper), :delay, JR.lget(f, :iTime))
+        JR.rput(JR.get(this, :timeDelayHelper), :delay, JR.lget(f, :iTime))
         JR.call(this, :jm_setBasicColorP, [JR.call(JR.get(JR.get(this, :gameNotification), :colorList), :jm_removeAt, [0])])
     end)
   end
@@ -222,11 +222,11 @@ defmodule PlayerGameNotificationHud do
       _ = this
       _ = nil
         l_index = JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, [])
-        JR.call(this, :jm_setX, [Bitwise.bsr((JR.int32(JR.call(JR.get(this, :displayInfo), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
+        JR.call(this, :jm_setX, [Bitwise.bsr(((JR.call(JR.get(this, :displayInfo_pPlayerGameNotificationHud), :jm_getLastWidth, []) - JR.get(this, :width))), 1)])
         JR.call(JR.get(this, :point), :jm_setX, [JR.call(this, :jm_getX, [])])
         JR.call(JR.get(this, :point), :jm_setY, [JR.call(this, :jm_getY, [])])
         l_time = JR.aget(JR.get(JR.get(JR.get(this, :permanentGameNotification), :timeList), :objectArray), l_index)
-        JR.put(JR.get(this, :timeDelayHelper), :delay, JR.int32(JR.call(l_time, :jm_intValue, []) * 1000))
+        JR.rput(JR.get(this, :timeDelayHelper), :delay, (JR.call(l_time, :jm_intValue, []) * 1000))
         JR.call(this, :jm_setBasicColorP, [JR.aget(JR.get(JR.get(JR.get(this, :permanentGameNotification), :colorList), :objectArray), l_index)])
         JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
     end)

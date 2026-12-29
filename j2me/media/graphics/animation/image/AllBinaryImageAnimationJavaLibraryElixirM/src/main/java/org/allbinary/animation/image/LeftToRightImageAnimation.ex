@@ -26,7 +26,7 @@ defmodule LeftToRightImageAnimation do
   def jdefaults(this) do
     _ = this
     JR.put(this, :currentWidth, 0)
-    JR.put(this, :anchor, 0)
+    JR.put(this, :anchor_pLeftToRightImageAnimation, 0)
     nil
   end
 
@@ -35,7 +35,7 @@ defmodule LeftToRightImageAnimation do
     _ = f
     _ = this
         
-        JR.put(this, :anchor, Anchor.jstatic_TOP_LEFT())
+        JR.put(this, :anchor_pLeftToRightImageAnimation, Anchor.jstatic_TOP_LEFT())
     nil
   end
 
@@ -54,7 +54,7 @@ defmodule LeftToRightImageAnimation do
         LeftToRightImageAnimation.jinitfields(this)
         JR.put(this, :currentWidth, 0)
         if (JR.aget(JR.call(this, :jm_getSequence, []), 0) == -1) do
-            JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
+            JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
         end
     end)
   end
@@ -104,7 +104,7 @@ defmodule LeftToRightImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentWidth, JR.idiv(JR.int32(JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentWidth, JR.divide((JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
     end)
   end
 
@@ -113,7 +113,7 @@ defmodule LeftToRightImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.call(this, :jm_getStartY, []), JR.get(this, :currentWidth), JR.call(this, :jm_getDrawHeight, []), Sprite.jstatic_TRANS_NONE(), p_x, p_y, JR.get(this, :anchor)])
+        JR.call(p_graphics, :jm_drawRegion, [JR.call(this, :jm_getImage, []), JR.call(this, :jm_getStartX, []), JR.call(this, :jm_getStartY, []), JR.get(this, :currentWidth), JR.call(this, :jm_getDrawHeight, []), Sprite.jstatic_TRANS_NONE(), p_x, p_y, JR.get(this, :anchor_pLeftToRightImageAnimation)])
     end)
   end
 

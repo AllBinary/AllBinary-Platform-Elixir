@@ -278,16 +278,16 @@ def jstatic_GET_SELECTED_INDEX(), do: "getSelectedIndexForPoint"
       _ = f
         JR.lset(f, :nextItem, nil)
         l_size = JR.call(this, :jm_size, [])
-        (jloop_n79538 = fn jloop_n79538, l_index ->
+        (jloop_n70550 = fn jloop_n70550, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :nextItem, JR.call(this, :jm_get, [l_index]))
             if (JR.lget(f, :nextItem) == p_item) do
                 throw({:jreturn, l_index})
             end
-            jloop_n79538.(jloop_n79538, JR.int32(l_index + 1))
+            jloop_n70550.(jloop_n70550, JR.int32(l_index + 1))
           end
         end
-        jloop_n79538.(jloop_n79538, 0))
+        jloop_n70550.(jloop_n70550, 0))
         throw({:jreturn, -1})
     end)
   end
@@ -418,7 +418,7 @@ def jstatic_GET_SELECTED_INDEX(), do: "getSelectedIndexForPoint"
     JR.method(fn ->
       _ = this
       _ = nil
-        if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.get(this, :x), (JR.get(this, :y) - JR.get(this, :halfBorder)), JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) + JR.get(this, :border)), JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxY, []) + JR.get(this, :border)), JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, [])]) do
+        if JR.call(JR.get(this, :rectangleCollisionUtil), :jm_isInside, [JR.get(this, :x), (JR.get(this, :y) - JR.get(this, :halfBorder)), JR.add(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []), JR.get(this, :border)), JR.add(JR.call(JR.get(this, :rectangle), :jm_getMaxY, []), JR.get(this, :border)), JR.call(p_point, :jm_getX, []), JR.call(p_point, :jm_getY, [])]) do
             JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [p_point])]), :jm_append, [ScrollSelectionForm.jstatic_INSIDE_FORM()]), :jm_toString, []), this, ScrollSelectionForm.jstatic_IS_IN_FORM()])
             throw({:jreturn, true})
         end
