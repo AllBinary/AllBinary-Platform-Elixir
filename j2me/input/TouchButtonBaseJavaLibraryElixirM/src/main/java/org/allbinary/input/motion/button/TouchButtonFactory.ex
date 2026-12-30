@@ -39,6 +39,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :LIST, nil)
     JR.put(this, :list, nil)
     JR.put(this, :savedList, nil)
@@ -50,6 +51,7 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :LIST, JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, []))
         JR.rput(this, :list, JR.get(this, :LIST))
         JR.rput(this, :savedList, JR.get(this, :LIST))
@@ -95,25 +97,27 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end
     JR.method(fn ->
       _ = this
       _ = nil
-        if (p_list != JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])) do
-            JR.rput(this, :savedList, p_list)
-            if !JR.get(this, :saved) do
-                JR.rput(this, :list, JR.get(this, :savedList))
-            end
-        else
-            if p_save do
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if (p_list != JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])) do
+                JR.rput(this, :savedList, p_list)
                 if !JR.get(this, :saved) do
-                    JR.put(this, :saved, true)
-                    JR.rput(this, :savedList, JR.get(this, :list))
-                    JR.rput(this, :list, JR.get(this, :LIST))
-                else
-                    nil
+                    JR.rput(this, :list, JR.get(this, :savedList))
                 end
             else
-                JR.rput(this, :list, JR.get(this, :savedList))
-                JR.put(this, :saved, false)
+                if p_save do
+                    if !JR.get(this, :saved) do
+                        JR.put(this, :saved, true)
+                        JR.rput(this, :savedList, JR.get(this, :list))
+                        JR.rput(this, :list, JR.get(this, :LIST))
+                    else
+                        nil
+                    end
+                else
+                    JR.rput(this, :list, JR.get(this, :savedList))
+                    JR.put(this, :saved, false)
+                end
             end
-        end
+        end)
     end)
   end
 

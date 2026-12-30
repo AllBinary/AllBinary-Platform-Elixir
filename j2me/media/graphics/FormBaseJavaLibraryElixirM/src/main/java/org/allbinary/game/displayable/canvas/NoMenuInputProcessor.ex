@@ -78,7 +78,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end
     JR.method(fn ->
       _ = this
       _ = nil
-        nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            nil
+        end)
     end)
   end
 
@@ -87,7 +89,9 @@ def jstatic_SINGLETON(), do: JR.static_get(__MODULE__, :SINGLETON, fn -> nil end
     JR.method(fn ->
       _ = this
       _ = nil
-        nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            nil
+        end)
     end)
   end
 

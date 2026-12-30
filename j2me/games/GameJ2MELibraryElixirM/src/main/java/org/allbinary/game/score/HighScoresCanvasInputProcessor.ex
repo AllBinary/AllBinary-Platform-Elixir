@@ -81,8 +81,10 @@ defmodule HighScoresCanvasInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.scall(PlayerGameInput, :jm_onPressGameKeyEvent, [this, p_gameKeyEvent])
-        JR.call(this, :jm_update, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.scall(PlayerGameInput, :jm_onPressGameKeyEvent, [this, p_gameKeyEvent])
+            JR.call(this, :jm_update, [])
+        end)
     end)
   end
 
@@ -91,8 +93,10 @@ defmodule HighScoresCanvasInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.scall(PlayerGameInput, :jm_onDownGameKeyEvent, [this, p_gameKeyEvent])
-        JR.call(this, :jm_update, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.scall(PlayerGameInput, :jm_onDownGameKeyEvent, [this, p_gameKeyEvent])
+            JR.call(this, :jm_update, [])
+        end)
     end)
   end
 
@@ -101,8 +105,10 @@ defmodule HighScoresCanvasInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.scall(PlayerGameInput, :jm_onUpGameKeyEvent, [this, p_gameKeyEvent])
-        JR.call(this, :jm_update, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.scall(PlayerGameInput, :jm_onUpGameKeyEvent, [this, p_gameKeyEvent])
+            JR.call(this, :jm_update, [])
+        end)
     end)
   end
 

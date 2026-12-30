@@ -42,6 +42,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :inputProcessorArray, nil)
     JR.put(this, :testInputPaintable, nil)
     nil
@@ -51,6 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :inputProcessorArray, JR.anew(JR.get(InputFactory.jm_getInstance(), :MAX), nil))
         JR.rput(this, :testInputPaintable, NullPaintable.jm_getInstance())
     nil
@@ -111,18 +113,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :key, 0)
-        JR.lset(f, :gameKeyEvent, nil)
-        l_size = JR.call(p_list, :jm_size, [])
-        (jloop_n73038 = fn jloop_n73038, l_index ->
-          if (l_index < l_size) do
-            JR.lset(f, :gameKeyEvent, (JR.aget(JR.get(p_list, :objectArray), l_index)))
-            JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
-            JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [p_allbinaryLayerManager, GameKeyEvent.jstatic_NONE()])
-            jloop_n73038.(jloop_n73038, JR.int32(l_index + 1))
-          end
-        end
-        jloop_n73038.(jloop_n73038, 0))
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.lset(f, :key, 0)
+            JR.lset(f, :gameKeyEvent, nil)
+            l_size = JR.call(p_list, :jm_size, [])
+            (jloop_n73209 = fn jloop_n73209, l_index ->
+              if (l_index < l_size) do
+                JR.lset(f, :gameKeyEvent, (JR.aget(JR.get(p_list, :objectArray), l_index)))
+                JR.lset(f, :key, JR.call(JR.lget(f, :gameKeyEvent), :jm_getKey, []))
+                JR.call(JR.aget(JR.get(this, :inputProcessorArray), JR.lget(f, :key)), :jm_processEvent, [p_allbinaryLayerManager, GameKeyEvent.jstatic_NONE()])
+                jloop_n73209.(jloop_n73209, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n73209.(jloop_n73209, 0))
+        end)
     end)
   end
 
@@ -131,8 +135,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_processInputList, [p_allbinaryLayerManager, JR.call(this, :jm_getGameKeyEventList, [])])
-        JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_clear, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_processInputList, [p_allbinaryLayerManager, JR.call(this, :jm_getGameKeyEventList, [])])
+            JR.call(JR.call(this, :jm_getGameKeyEventList, []), :jm_clear, [])
+        end)
     end)
   end
 

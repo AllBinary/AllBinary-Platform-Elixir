@@ -41,6 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jdefaults(this) do
     _ = this
     JR.put(this, :stringBuffer, nil)
+    JR.put(this, :lockObject, nil)
     nil
   end
 
@@ -49,6 +50,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     _ = f
     _ = this
         JR.rput(this, :stringBuffer, StringMaker.jnew())
+        JR.rput(this, :lockObject, JObject.jnew())
     nil
   end
 
@@ -74,11 +76,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        if (JR.call(JR.get(this, :stringBuffer), :jm_length, []) > 12000) do
-            JR.call(JR.get(this, :stringBuffer), :jm_delete, [0, JR.call(JR.get(this, :stringBuffer), :jm_length, [])])
-            JR.call(JR.get(this, :stringBuffer), :jm_append, ["Old Stats Cleared"])
-        end
-        JR.call(JR.get(this, :stringBuffer), :jm_append, [p_string])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if (JR.call(JR.get(this, :stringBuffer), :jm_length, []) > 12000) do
+                JR.call(JR.get(this, :stringBuffer), :jm_delete, [0, JR.call(JR.get(this, :stringBuffer), :jm_length, [])])
+                JR.call(JR.get(this, :stringBuffer), :jm_append, ["Old Stats Cleared"])
+            end
+            JR.call(JR.get(this, :stringBuffer), :jm_append, [p_string])
+        end)
     end)
   end
 
@@ -86,8 +90,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
 
   def jm_toString(this) do
-    _ = this
-    JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BaseGameStatistics, :jm_toString, [this])]), :jm_append, [JR.call(JR.get(this, :stringBuffer), :jm_toString, [])]), :jm_toString, [])
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.scall(BaseGameStatistics, :jm_toString, [this])]), :jm_append, [JR.call(JR.get(this, :stringBuffer), :jm_toString, [])]), :jm_toString, [])})
+        end)
+    end)
   end
 end
 

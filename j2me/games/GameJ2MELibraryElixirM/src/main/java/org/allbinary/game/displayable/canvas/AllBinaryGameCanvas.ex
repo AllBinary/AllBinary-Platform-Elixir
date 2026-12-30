@@ -489,13 +489,13 @@ def jstatic_TYPE(), do: 2
         l_commandTextItemArrayFactory = JR.call(l_gameLimitedCommandTextItemArrayFactory, :jm_getCommandTextItemArrayFactory, [])
         l_items = JR.call(l_commandTextItemArrayFactory, :jm_getInstance, [JR.call(this, :jm_getCommandStack, []), JR.call(JR.get(this, :gameLayerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.get(this, :gameLayerManager), :jm_getForegroundBasicColor, [])])
         l_size = JR.alength(l_items)
-        (jloop_n113126 = fn jloop_n113126, l_index ->
+        (jloop_n113358 = fn jloop_n113358, l_index ->
           if (l_index < l_size) do
             JR.call(l_scrollSelectionForm, :jm_append, [JR.aget(l_items, l_index)])
-            jloop_n113126.(jloop_n113126, JR.int32(l_index + 1))
+            jloop_n113358.(jloop_n113358, JR.int32(l_index + 1))
           end
         end
-        jloop_n113126.(jloop_n113126, 0))
+        jloop_n113358.(jloop_n113358, 0))
         l_formType = JR.call(FormTypeFactory.jm_getInstance(), :jm_getFormType, [])
         l_rectangle = JR.call(JR.get(this, :formUtil), :jm_createFormRectangle, [])
         JR.call(l_scrollSelectionForm, :jm_init, [l_rectangle, l_formType])
@@ -507,11 +507,13 @@ def jstatic_TYPE(), do: 2
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :gameBehavior), :jm_pause, [this])
-        JR.call(this, :jm_closeMenu, [])
-        JR.scall(RunnableCanvas, :jm_pause, [this])
-        JR.call(JR.get(this, :touchButtonFactory), :jm_toggle, [JR.call(this, :jm_isPaused, []), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])])
-        JR.call(JR.get(this, :tsUtil), :jm_gc, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :gameBehavior), :jm_pause, [this])
+            JR.call(this, :jm_closeMenu, [])
+            JR.scall(RunnableCanvas, :jm_pause, [this])
+            JR.call(JR.get(this, :touchButtonFactory), :jm_toggle, [JR.call(this, :jm_isPaused, []), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])])
+            JR.call(JR.get(this, :tsUtil), :jm_gc, [])
+        end)
     end)
   end
 
@@ -520,12 +522,14 @@ def jstatic_TYPE(), do: 2
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :gameStrings), :UNPAUSE)])
-        JR.call(this, :jm_closeMenu, [])
-        JR.call(JR.get(this, :tsUtil), :jm_gc, [])
-        JR.scall(RunnableCanvas, :jm_unPause, [this])
-        JR.call(JR.get(this, :touchButtonFactory), :jm_toggle, [JR.call(this, :jm_isPaused, []), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])])
-        JR.call(JR.get(this, :gameBehavior), :jm_unPause, [this])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :gameStrings), :UNPAUSE)])
+            JR.call(this, :jm_closeMenu, [])
+            JR.call(JR.get(this, :tsUtil), :jm_gc, [])
+            JR.scall(RunnableCanvas, :jm_unPause, [this])
+            JR.call(JR.get(this, :touchButtonFactory), :jm_toggle, [JR.call(this, :jm_isPaused, []), JR.call(BasicArrayListUtil.jm_getInstance(), :jm_getImmutableInstance, [])])
+            JR.call(JR.get(this, :gameBehavior), :jm_unPause, [this])
+        end)
     end)
   end
 
@@ -621,6 +625,11 @@ def jstatic_TYPE(), do: 2
       _ = nil
         JR.call(JR.get(this, :basicMotionGesturesHandler), :jm_removeListener, [JR.get(this, :menuInputProcessor)])
         JR.call(JR.get(this, :gameKeyEventHandler), :jm_removeListener, [JR.get(this, :menuInputProcessor)])
+        l_popupMenuInputProcessor = JR.call(this, :jm_getPopupMenuInputProcessor, [])
+        if (l_popupMenuInputProcessor != JR.get(this, :menuInputProcessor)) do
+            JR.call(JR.get(this, :basicMotionGesturesHandler), :jm_removeListener, [l_popupMenuInputProcessor])
+            JR.call(JR.get(this, :gameKeyEventHandler), :jm_removeListener, [l_popupMenuInputProcessor])
+        end
         JR.call(JR.get(this, :primaryPlayerQueue), :jm_clear, [])
         JR.call(JR.get(this, :secondaryPlayerQueue), :jm_clear, [])
     end)
@@ -725,25 +734,27 @@ def jstatic_TYPE(), do: 2
     JR.method(fn ->
       _ = this
       _ = nil
-        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
-        JR.call(l_progressCanvas, :jm_addNormalPortion, [50, "Setting Configurables"])
-        JR.call(GameInitializationUtil.jm_getInstance(), :jm_initGame, [p_abeClientInformation, this, JR.get(this, :gameInitializationInterfaceFactoryInterface)])
-        l_gameFeatureFactory = GameFeatureFactory.jm_getInstance()
-        l_changedGameFeatureListener = ChangedGameFeatureListener.jm_getInstance()
-        if JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_gameFeatureFactory, :SOUND)]) do
-            l_features = Features.jm_getInstance()
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Sound Changing To: "]), :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_gameFeatureFactory, :SOUND)])]), :jm_toString, []), this, "initConfigurable"])
-            JR.call(this, :jm_mediaInit, [])
-            JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_gameFeatureFactory, :SOUND)])
-        end
-        l_sensorFeatureFactory = SensorFeatureFactory.jm_getInstance()
-        if ((JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_sensorFeatureFactory, :ORIENTATION_SENSORS)]) || JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_sensorFeatureFactory, :NO_ORIENTATION)])) || JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_sensorFeatureFactory, :SIMULATED_ORIENTATION_SENSORS)])) do
-            JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_sensorFeatureFactory, :NO_ORIENTATION)])
-            JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_sensorFeatureFactory, :ORIENTATION_SENSORS)])
-            JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_sensorFeatureFactory, :SIMULATED_ORIENTATION_SENSORS)])
-        end
-        l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
-        JR.call(this, :jm_loadResourceLoadingLevel, [JR.get(l_resourceLoadingLevelFactory, :LOAD_GAME)])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+            JR.call(l_progressCanvas, :jm_addNormalPortion, [50, "Setting Configurables"])
+            JR.call(GameInitializationUtil.jm_getInstance(), :jm_initGame, [p_abeClientInformation, this, JR.get(this, :gameInitializationInterfaceFactoryInterface)])
+            l_gameFeatureFactory = GameFeatureFactory.jm_getInstance()
+            l_changedGameFeatureListener = ChangedGameFeatureListener.jm_getInstance()
+            if JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_gameFeatureFactory, :SOUND)]) do
+                l_features = Features.jm_getInstance()
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["Sound Changing To: "]), :jm_appendboolean, [JR.call(l_features, :jm_isFeature, [JR.get(l_gameFeatureFactory, :SOUND)])]), :jm_toString, []), this, "initConfigurable"])
+                JR.call(this, :jm_mediaInit, [])
+                JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_gameFeatureFactory, :SOUND)])
+            end
+            l_sensorFeatureFactory = SensorFeatureFactory.jm_getInstance()
+            if ((JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_sensorFeatureFactory, :ORIENTATION_SENSORS)]) || JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_sensorFeatureFactory, :NO_ORIENTATION)])) || JR.call(l_changedGameFeatureListener, :jm_isChangedFeature, [JR.get(l_sensorFeatureFactory, :SIMULATED_ORIENTATION_SENSORS)])) do
+                JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_sensorFeatureFactory, :NO_ORIENTATION)])
+                JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_sensorFeatureFactory, :ORIENTATION_SENSORS)])
+                JR.call(l_changedGameFeatureListener, :jm_remove, [JR.get(l_sensorFeatureFactory, :SIMULATED_ORIENTATION_SENSORS)])
+            end
+            l_resourceLoadingLevelFactory = ResourceLoadingLevelFactory.jm_getInstance()
+            JR.call(this, :jm_loadResourceLoadingLevel, [JR.get(l_resourceLoadingLevelFactory, :LOAD_GAME)])
+        end)
     end)
   end
 
@@ -947,8 +958,13 @@ def jstatic_TYPE(), do: 2
 
 
   def jm_isGameOver(this) do
-    _ = this
-    JR.get(this, :gameOver)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.get(this, :gameOver)})
+        end)
+    end)
   end
 
 
@@ -956,7 +972,9 @@ def jstatic_TYPE(), do: 2
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :gameOver, p_gameOver)
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.put(this, :gameOver, p_gameOver)
+        end)
     end)
   end
 
@@ -1066,15 +1084,15 @@ def jstatic_TYPE(), do: 2
       _ = this
       _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, ["Remove PlayerInput Listeners", this, "removeAllGameKeyInputListeners"])
-        (jloop_n121969 = fn jloop_n121969, l_index ->
+        (jloop_n122443 = fn jloop_n122443, l_index ->
           if (l_index >= 0) do
             l_playerGameInput = JR.call(JR.get(this, :localPlayerGameInputList), :jm_get, [l_index])
             JR.call(this, :jm_removeKeyInputListener, [l_playerGameInput])
             JR.call(l_playerGameInput, :jm_removeNonAIInputGameKeyEvents, [])
-            jloop_n121969.(jloop_n121969, JR.int32(l_index - 1))
+            jloop_n122443.(jloop_n122443, JR.int32(l_index - 1))
           end
         end
-        jloop_n121969.(jloop_n121969, JR.int32(JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, []) - 1)))
+        jloop_n122443.(jloop_n122443, JR.int32(JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, []) - 1)))
     end)
   end
 
@@ -1224,16 +1242,16 @@ def jstatic_TYPE(), do: 2
       _ = f
         PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :ENABLE_PLAYER_GAME_INPUTS)]), :jm_appendint, [JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, [])]), :jm_toString, []), this, JR.get(this, :BUILD_GAME))
         JR.lset(f, :playerGameInput, nil)
-        (jloop_n124565 = fn jloop_n124565, l_index ->
+        (jloop_n125039 = fn jloop_n125039, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :playerGameInput, JR.call(JR.get(this, :localPlayerGameInputList), :jm_get, [l_index]))
             PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :gameInputStrings), :ENABLE_PLAYER_GAME_INPUT)]), :jm_append, [JR.call(JR.lget(f, :playerGameInput), :jm_toString, [])]), :jm_toString, []), this, JR.get(this, :BUILD_GAME))
             JR.call(JR.lget(f, :playerGameInput), :jm_removeNonAIInputGameKeyEvents, [])
             JR.call(this, :jm_addKeyInputListener, [JR.lget(f, :playerGameInput)])
-            jloop_n124565.(jloop_n124565, JR.int32(l_index - 1))
+            jloop_n125039.(jloop_n125039, JR.int32(l_index - 1))
           end
         end
-        jloop_n124565.(jloop_n124565, JR.int32(JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, []) - 1)))
+        jloop_n125039.(jloop_n125039, JR.int32(JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, []) - 1)))
     end)
   end
 
@@ -1529,8 +1547,8 @@ def jstatic_TYPE(), do: 2
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.synchronized(this, fn ->
-            JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [this])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [JR.get(this, :lockObject)])
         end)
     end)
   end
@@ -1877,14 +1895,14 @@ def jstatic_TYPE(), do: 2
       f = JR.frame()
       _ = f
         JR.lset(f, :playerGameInput, nil)
-        (jloop_n133964 = fn jloop_n133964, l_index ->
+        (jloop_n134454 = fn jloop_n134454, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :playerGameInput, JR.call(JR.get(this, :localPlayerGameInputList), :jm_get, [l_index]))
             JR.call(JR.get(this, :gameKeyEventHandler), :jm_removeListener, [JR.lget(f, :playerGameInput)])
-            jloop_n133964.(jloop_n133964, JR.int32(l_index - 1))
+            jloop_n134454.(jloop_n134454, JR.int32(l_index - 1))
           end
         end
-        jloop_n133964.(jloop_n133964, JR.int32(JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, []) - 1)))
+        jloop_n134454.(jloop_n134454, JR.int32(JR.call(JR.get(this, :localPlayerGameInputList), :jm_size, []) - 1)))
         JR.call(JR.get(this, :localPlayerGameInputList), :jm_clear, [])
     end)
   end

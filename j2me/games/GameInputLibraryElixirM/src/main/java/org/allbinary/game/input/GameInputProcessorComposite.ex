@@ -65,19 +65,21 @@ defmodule GameInputProcessorComposite do
       _ = this
       f = JR.frame()
       _ = f
-        try do
-            l_list = JR.call(this, :jm_getGameKeyEventList, [])
-            JR.call(JR.get(this, :gameInputProcessorInterface), :jm_onInput, [l_list])
-        catch
-            jkind, jreason ->
-                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
-                cond do
-                    JR.exception_is(jexception, "Exception", J.Exception) ->
-                        JR.lset(f, :e, jexception)
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :UPDATE), JR.lget(f, :e)])
-                    true -> throw({:jexception, jexception})
-                end
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            try do
+                l_list = JR.call(this, :jm_getGameKeyEventList, [])
+                JR.call(JR.get(this, :gameInputProcessorInterface), :jm_onInput, [l_list])
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.get(JR.get(this, :commonStrings), :EXCEPTION), this, JR.get(JR.get(this, :commonStrings), :UPDATE), JR.lget(f, :e)])
+                        true -> throw({:jexception, jexception})
+                    end
+            end
+        end)
     end)
   end
 

@@ -27,6 +27,7 @@ defmodule ABRunnable do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :running, false)
     nil
   end
@@ -35,6 +36,7 @@ defmodule ABRunnable do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.put(this, :running, false)
     nil
   end
@@ -61,8 +63,13 @@ defmodule ABRunnable do
 
 
   def jm_isRunning(this) do
-    _ = this
-    JR.get(this, :running)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.get(this, :running)})
+        end)
+    end)
   end
 
 
@@ -70,7 +77,9 @@ defmodule ABRunnable do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :running, p_running)
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.put(this, :running, p_running)
+        end)
     end)
   end
 

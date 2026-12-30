@@ -26,6 +26,7 @@ defmodule BaseCircularPool do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :circularIndexUtil, nil)
     JR.put(this, :OBJECT_ARRAY, nil)
     nil
@@ -35,6 +36,7 @@ defmodule BaseCircularPool do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
         JR.rput(this, :circularIndexUtil, CircularIndexUtil.jstatic_NULL_CIRCULAR_INDEX_UTIL())
         JR.rput(this, :OBJECT_ARRAY, JR.get(NullUtil.jm_getInstance(), :NULL_OBJECT_ARRAY))
     nil
@@ -56,9 +58,11 @@ defmodule BaseCircularPool do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_anyType = JR.aget(JR.get(this, :OBJECT_ARRAY), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
-        JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
-        throw({:jreturn, l_anyType})
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_anyType = JR.aget(JR.get(this, :OBJECT_ARRAY), JR.call(JR.get(this, :circularIndexUtil), :jm_getIndex, []))
+            JR.call(JR.get(this, :circularIndexUtil), :jm_next, [])
+            throw({:jreturn, l_anyType})
+        end)
     end)
   end
 
@@ -69,13 +73,13 @@ defmodule BaseCircularPool do
       _ = nil
         JR.call(JR.get(this, :circularIndexUtil), :jm_setIndex, [0])
         l_size = JR.call(JR.get(this, :circularIndexUtil), :jm_getSize, [])
-        (jloop_n66749 = fn jloop_n66749, l_index ->
+        (jloop_n66818 = fn jloop_n66818, l_index ->
           if (l_index < l_size) do
             JR.aset(JR.get(this, :OBJECT_ARRAY), l_index, JR.call(p_allBinaryObjectFactoryInterface, :jm_getInstance, []))
-            jloop_n66749.(jloop_n66749, JR.int32(l_index + 1))
+            jloop_n66818.(jloop_n66818, JR.int32(l_index + 1))
           end
         end
-        jloop_n66749.(jloop_n66749, 0))
+        jloop_n66818.(jloop_n66818, 0))
     end)
   end
 

@@ -54,7 +54,7 @@ defmodule TopToBottomImageAnimation do
         TopToBottomImageAnimation.jinitfields(this)
         JR.put(this, :currentHeight, 0)
         if (JR.aget(JR.call(this, :jm_getSequence, []), 0) == -1) do
-            JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
+            JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
         end
     end)
   end
@@ -104,7 +104,7 @@ defmodule TopToBottomImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :currentHeight, JR.divide((JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentHeight, JR.idiv(JR.int32(JR.call(this, :jm_getDrawHeight, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
     end)
   end
 

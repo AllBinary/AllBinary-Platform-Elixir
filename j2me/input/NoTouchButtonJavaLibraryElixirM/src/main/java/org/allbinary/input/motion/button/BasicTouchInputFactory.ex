@@ -40,6 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :SPECIAL_BUTTON_SIX, nil)
     JR.put(this, :SPECIAL_BUTTON_FIVE, nil)
@@ -61,6 +62,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :SPECIAL_BUTTON_SIX, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 30), "Button 6"))
         JR.rput(this, :SPECIAL_BUTTON_FIVE, TouchButtonInput.jnew(JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 31), "Button 5"))
@@ -106,20 +108,22 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        if !JR.get(this, :initialized) do
-            JR.put(this, :initialized, true)
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :UP)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :LEFT)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :RIGHT)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :DOWN)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_TWO)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_FOUR)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_THREE)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_ONE)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_FIVE)])
-            JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_SIX)])
-            JR.call(this, :jm_updateAllList, [JR.get(this, :list), p_inputToGameKeyMapping])
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if !JR.get(this, :initialized) do
+                JR.put(this, :initialized, true)
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :UP)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :LEFT)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :RIGHT)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :DOWN)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_TWO)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_FOUR)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_THREE)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_ONE)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_FIVE)])
+                JR.call(JR.get(this, :list), :jm_add, [JR.get(this, :SPECIAL_BUTTON_SIX)])
+                JR.call(this, :jm_updateAllList, [JR.get(this, :list), p_inputToGameKeyMapping])
+            end
+        end)
     end)
   end
 
@@ -138,14 +142,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       _ = this
       _ = nil
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START)]), :jm_appendint, [JR.call(p_list, :jm_size, [])]), :jm_toString, []), this, "updateAll"])
-        (jloop_n71193 = fn jloop_n71193, l_index ->
+        (jloop_n71296 = fn jloop_n71296, l_index ->
           if (l_index >= 0) do
             l_touchButtonInput = JR.call(p_list, :jm_get, [l_index])
             JR.call(l_touchButtonInput, :jm_update, [p_inputToGameKeyMapping])
-            jloop_n71193.(jloop_n71193, JR.int32(l_index - 1))
+            jloop_n71296.(jloop_n71296, JR.int32(l_index - 1))
           end
         end
-        jloop_n71193.(jloop_n71193, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
+        jloop_n71296.(jloop_n71296, JR.int32(JR.call(p_list, :jm_size, []) - 1)))
     end)
   end
 

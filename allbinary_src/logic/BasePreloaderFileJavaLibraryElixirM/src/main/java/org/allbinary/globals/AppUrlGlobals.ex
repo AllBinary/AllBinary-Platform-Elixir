@@ -39,6 +39,7 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :path, nil)
     nil
   end
@@ -47,6 +48,7 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :path, JR.get(StringUtil.jm_getInstance(), :EMPTY_STRING))
     nil
   end
@@ -79,10 +81,12 @@ def jstatic_NULL_APP_URL_GLOBALS(), do: JR.static_get(__MODULE__, :NULL_APP_URL_
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.rput(this, :path, p_path)
-        if !((String.ends_with?(JR.get(this, :path), "\\") || String.ends_with?(JR.get(this, :path), "/"))) do
-            JR.rput(this, :path, JR.str(JR.get(this, :path)) <> "\\")
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.rput(this, :path, p_path)
+            if !((String.ends_with?(JR.get(this, :path), "\\") || String.ends_with?(JR.get(this, :path), "/"))) do
+                JR.rput(this, :path, JR.str(JR.get(this, :path)) <> "\\")
+            end
+        end)
     end)
   end
 

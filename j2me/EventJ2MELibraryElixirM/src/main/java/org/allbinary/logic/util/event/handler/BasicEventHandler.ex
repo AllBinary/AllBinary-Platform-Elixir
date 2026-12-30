@@ -33,6 +33,7 @@ defmodule BasicEventHandler do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :eventStrings, nil)
@@ -44,6 +45,7 @@ defmodule BasicEventHandler do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.rput(this, :eventStrings, EventStrings.jm_getInstance())
@@ -85,14 +87,14 @@ defmodule BasicEventHandler do
       _ = f
         JR.lset(f, :eventListenerInterface, nil)
         l_size = JR.call(p_vector, :jm_size, [])
-        (jloop_n68572 = fn jloop_n68572, l_index ->
+        (jloop_n68695 = fn jloop_n68695, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :eventListenerInterface, JR.call(p_vector, :jm_get, [l_index]))
             JR.call(this, :jm_addListenerInterface, [JR.lget(f, :eventListenerInterface)])
-            jloop_n68572.(jloop_n68572, JR.int32(l_index + 1))
+            jloop_n68695.(jloop_n68695, JR.int32(l_index + 1))
           end
         end
-        jloop_n68572.(jloop_n68572, 0))
+        jloop_n68695.(jloop_n68695, 0))
     end)
   end
 
@@ -104,14 +106,14 @@ defmodule BasicEventHandler do
       _ = f
         JR.lset(f, :eventListenerInterface, nil)
         l_size = JR.call(p_vector, :jm_size, [])
-        (jloop_n68872 = fn jloop_n68872, l_index ->
+        (jloop_n68995 = fn jloop_n68995, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :eventListenerInterface, JR.call(p_vector, :jm_get, [l_index]))
             JR.call(this, :jm_removeListener, [JR.lget(f, :eventListenerInterface)])
-            jloop_n68872.(jloop_n68872, JR.int32(l_index + 1))
+            jloop_n68995.(jloop_n68995, JR.int32(l_index + 1))
           end
         end
-        jloop_n68872.(jloop_n68872, 0))
+        jloop_n68995.(jloop_n68995, 0))
     end)
   end
 

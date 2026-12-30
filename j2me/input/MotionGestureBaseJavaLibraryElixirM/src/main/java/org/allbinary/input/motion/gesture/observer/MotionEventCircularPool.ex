@@ -27,6 +27,7 @@ defmodule MotionEventCircularPool do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :MIN, 0)
     JR.put(this, :eventPool, nil)
     nil
@@ -36,6 +37,7 @@ defmodule MotionEventCircularPool do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.put(this, :MIN, JR.call(JR.get(TouchMotionGestureFactory.jm_getInstance(), :LAST_MOTION), :jm_getId, []))
         JR.rput(this, :eventPool, AllBinaryEventCircularPool.jnew(JR.int32((JR.int32(JR.get(InputFactory.jm_getInstance(), :MAX) - 1)) - JR.get(this, :MIN))))
     nil
@@ -65,8 +67,13 @@ defmodule MotionEventCircularPool do
 
 
   def jm_getInstance(this, p_motionGestureInput) do
-    _ = this
-    JR.call(JR.get(this, :eventPool), :jm_getInstance, [JR.int32(JR.call(p_motionGestureInput, :jm_getId, []) - JR.get(this, :MIN))])
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.call(JR.get(this, :eventPool), :jm_getInstance, [JR.int32(JR.call(p_motionGestureInput, :jm_getId, []) - JR.get(this, :MIN))])})
+        end)
+    end)
   end
 end
 

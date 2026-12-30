@@ -39,6 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     nil
   end
 
@@ -46,6 +47,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
     nil
   end
 
@@ -89,7 +91,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            nil
+        end)
     end)
   end
 end

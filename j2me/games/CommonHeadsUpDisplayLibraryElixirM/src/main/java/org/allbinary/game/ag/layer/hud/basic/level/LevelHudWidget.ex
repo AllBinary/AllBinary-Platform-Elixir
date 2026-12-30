@@ -90,8 +90,8 @@ defmodule LevelHudWidget do
       _ = this
       _ = nil
         l_font = JR.call(p_graphics, :jm_getFont, [])
-        JR.rput(this, :updateMaxWidth, JR.int32(JR.call(l_font, :jm_getSize, []) * 4))
         JR.put(this, :offset, JR.int32(JR.call(l_font, :jm_charsWidth, [JR.get(this, :levelString), 0, JR.alength(JR.get(this, :levelString))]) + JR.call(l_font, :jm_getSize, [])))
+        JR.rput(this, :updateMaxWidth, max(JR.int32(JR.call(l_font, :jm_getSize, []) * 4), JR.int32(JR.get(this, :offset) + MyFontProcessor.jm_defaultStringWidth(l_font, 2))))
         JR.scall(BasicHud, :jm_updateMeasurement, [this, p_graphics])
     end)
   end

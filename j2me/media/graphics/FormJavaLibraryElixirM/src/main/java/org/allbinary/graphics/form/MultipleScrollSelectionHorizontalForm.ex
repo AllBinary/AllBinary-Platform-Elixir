@@ -167,7 +167,7 @@ defmodule MultipleScrollSelectionHorizontalForm do
             JR.call(JR.get(this, :rectPaintable), :jm_paint, [p_graphics])
             JR.call(p_graphics, :jm_drawString, [JR.call(this, :jm_getTitle, []), JR.get(this, :x), (JR.get(this, :y) - JR.get(this, :fontHeight)), 0])
             JR.lset(f, :item, nil)
-            (jloop_n68950 = fn jloop_n68950, l_index ->
+            (jloop_n77113 = fn jloop_n77113, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :item, JR.call(this, :jm_get, [l_index]))
                 if (JR.lget(f, :dx) >= JR.call(JR.get(this, :rectangle), :jm_getMaxX, [])) do
@@ -175,14 +175,14 @@ defmodule MultipleScrollSelectionHorizontalForm do
                         nil
                     else
                         JR.put(this, :logged, true)
-                        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["painting beyond maxx: "]), :jm_appendint, [JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []))]), :jm_toString, []), this, JR.get(JR.get(this, :canvasStrings), :PAINT))
+                        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, ["painting beyond maxx: "]), :jm_appendint, [JR.call(JR.get(this, :rectangle), :jm_getMaxX, [])]), :jm_toString, []), this, JR.get(JR.get(this, :canvasStrings), :PAINT))
                     end
                 end
                 JR.lset(f, :dx, JR.call(JR.get(this, :multipleScrollSelectionHorizontalFormTypeItemIndexPaintable), :jm_paint, [p_graphics, l_index, JR.lget(f, :item), JR.lget(f, :dx), l_dy]))
-                jloop_n68950.(jloop_n68950, JR.int32(l_index + 1))
+                jloop_n77113.(jloop_n77113, JR.int32(l_index + 1))
               end
             end
-            jloop_n68950.(jloop_n68950, l_start))
+            jloop_n77113.(jloop_n77113, l_start))
         catch
             jkind, jreason ->
                 jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)

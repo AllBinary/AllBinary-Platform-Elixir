@@ -59,6 +59,7 @@ def jstatic_TYPE(), do: 3
     JR.put(this, :paintedSpecialAnimationInterface, nil)
     JR.put(this, :fullScreenUtil, nil)
     JR.put(this, :gameCanvas, nil)
+    JR.put(this, :demoEnded, false)
     JR.put(this, :highScoresHelper, nil)
     JR.put(this, :realHighScoresPaintable, nil)
     JR.put(this, :highScoresPaintable, nil)
@@ -106,6 +107,7 @@ def jstatic_TYPE(), do: 3
         JR.rput(this, :paintedSpecialAnimationInterface, SpecialAnimation.jm_getInstance())
         JR.rput(this, :fullScreenUtil, FullScreenUtil.jm_getInstance())
         JR.rput(this, :gameCanvas, NullGameCanvas.jm_getInstance())
+        
         JR.rput(this, :highScoresHelper, HighScoresHelper.jnew())
         JR.rput(this, :realHighScoresPaintable, HighScoresPaintable.jnew())
         JR.rput(this, :highScoresPaintable, NullPaintable.jm_getInstance())
@@ -263,13 +265,13 @@ def jstatic_TYPE(), do: 3
         JR.call(this, :jm_removeAllCommands, [])
         l_commandArray = JR.call(this, :jm_getCustomCommands, [])
         l_size = JR.alength(l_commandArray)
-        (jloop_n107107 = fn jloop_n107107, l_index ->
+        (jloop_n107297 = fn jloop_n107297, l_index ->
           if (l_index < l_size) do
             JR.call(this, :jm_addCommand, [JR.aget(l_commandArray, l_index)])
-            jloop_n107107.(jloop_n107107, JR.int32(l_index + 1))
+            jloop_n107297.(jloop_n107297, JR.int32(l_index + 1))
           end
         end
-        jloop_n107107.(jloop_n107107, 0))
+        jloop_n107297.(jloop_n107297, 0))
         CustomGameMenuUtil.jm_add(this)
         JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
@@ -485,10 +487,12 @@ def jstatic_TYPE(), do: 3
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_close, [])
-        JR.call(this, :jm_setPaused, [true])
-        JR.rput(this, :gameRunnable, NullWaitGameRunnable.jm_getInstance())
-        JR.call(JR.get(this, :gameCanvas), :jm_pause, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_close, [])
+            JR.call(this, :jm_setPaused, [true])
+            JR.rput(this, :gameRunnable, NullWaitGameRunnable.jm_getInstance())
+            JR.call(JR.get(this, :gameCanvas), :jm_pause, [])
+        end)
     end)
   end
 
@@ -497,10 +501,12 @@ def jstatic_TYPE(), do: 3
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_open, [])
-        JR.call(JR.get(this, :gameCanvas), :jm_unPause, [])
-        JR.rput(this, :gameRunnable, JR.get(JR.get(this, :gameCanvas), :gameRunnable))
-        JR.call(this, :jm_setPaused, [false])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_open, [])
+            JR.call(JR.get(this, :gameCanvas), :jm_unPause, [])
+            JR.rput(this, :gameRunnable, JR.get(JR.get(this, :gameCanvas), :gameRunnable))
+            JR.call(this, :jm_setPaused, [false])
+        end)
     end)
   end
 
@@ -597,7 +603,9 @@ def jstatic_TYPE(), do: 3
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :logUtil), :jm_putF, ["Not Implemented since not a game", this, "setGameOver"])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Not Implemented since not a game", this, "setGameOver"])
+        end)
     end)
   end
 
@@ -923,6 +931,11 @@ def jstatic_TYPE(), do: 3
       _ = this
       f = JR.frame()
       _ = f
+        if p_running do
+            JR.synchronized(this, fn ->
+                JR.put(this, :demoEnded, false)
+            end)
+        end
         JR.scall(RunnableCanvas, :jm_setRunning, [this, p_running])
         try do
             l_features = Features.jm_getInstance()
@@ -956,6 +969,12 @@ def jstatic_TYPE(), do: 3
     JR.method(fn ->
       _ = this
       _ = nil
+        JR.synchronized(this, fn ->
+            if JR.get(this, :demoEnded) do
+                throw({:jreturn, nil})
+            end
+            JR.put(this, :demoEnded, true)
+        end)
         l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
         l_features = Features.jm_getInstance()
         JR.call(JR.get(this, :baseGameStatistics), :jm_add, [JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [DemoCanvas.jstatic_BOT_GAME_STATS()]), :jm_append, [JR.call(JR.get(this, :baseGameStatistics), :jm_toString, [])]), :jm_append, [JR.get(CommonSeps.jm_getInstance(), :NEW_LINE)]), :jm_toString, [])])

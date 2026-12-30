@@ -39,6 +39,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :EVENT_POOL, nil)
     nil
   end
@@ -47,6 +48,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :EVENT_POOL, AllBinaryEventCircularPool.jnew(20))
     nil
   end
@@ -82,9 +84,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        l_trackingEvent = JR.call(JR.get(this, :EVENT_POOL), :jm_getNextInstance, [])
-        JR.call(l_trackingEvent, :jm_setLayerInterfaceForCircularStaticPool, [p_layerInterface])
-        throw({:jreturn, l_trackingEvent})
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_trackingEvent = JR.call(JR.get(this, :EVENT_POOL), :jm_getNextInstance, [])
+            JR.call(l_trackingEvent, :jm_setLayerInterfaceForCircularStaticPool, [p_layerInterface])
+            throw({:jreturn, l_trackingEvent})
+        end)
     end)
   end
 end

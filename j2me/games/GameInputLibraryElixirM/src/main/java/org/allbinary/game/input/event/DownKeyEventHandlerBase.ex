@@ -99,8 +99,10 @@ def jstatic_LISTENER_LABEL(), do: " PlayerGameInput Listener: "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
-        JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
+            JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
+        end)
     end)
   end
 
@@ -222,7 +224,7 @@ def jstatic_LISTENER_LABEL(), do: " PlayerGameInput Listener: "
         JR.call(l_stringBuffer, :jm_append, [DownKeyEventHandlerBase.jstatic_TOTAL_LISTENERS()])
         JR.call(l_stringBuffer, :jm_appendint, [JR.call(JR.get(this, :list), :jm_size, [])])
         JR.lset(f, :eventListenerInterface, nil)
-        (jloop_n70530 = fn jloop_n70530, l_index ->
+        (jloop_n70567 = fn jloop_n70567, l_index ->
           if (l_index < JR.call(JR.get(this, :list), :jm_size, [])) do
             try do
                 JR.lset(f, :eventListenerInterface, JR.call(JR.get(this, :list), :jm_get, [l_index]))
@@ -238,10 +240,10 @@ def jstatic_LISTENER_LABEL(), do: " PlayerGameInput Listener: "
                         true -> throw({:jexception, jexception})
                     end
             end
-            jloop_n70530.(jloop_n70530, JR.int32(l_index + 1))
+            jloop_n70567.(jloop_n70567, JR.int32(l_index + 1))
           end
         end
-        jloop_n70530.(jloop_n70530, 0))
+        jloop_n70567.(jloop_n70567, 0))
         throw({:jreturn, JR.call(l_stringBuffer, :jm_toString, [])})
     end)
   end

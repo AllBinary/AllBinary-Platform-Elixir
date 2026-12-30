@@ -28,6 +28,7 @@ defmodule AllBinaryLayerManager do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :layerManagerEventHandler, nil)
     JR.put(this, :createLayerManagerEvent, nil)
     JR.put(this, :deleteLayerManagerEvent, nil)
@@ -39,6 +40,7 @@ defmodule AllBinaryLayerManager do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :layerManagerEventHandler, LayerManagerEventHandler.jm_getInstance())
         JR.rput(this, :createLayerManagerEvent, LayerManagerEvent.jnew(this, JR.get(JR.get(this, :layerManagerEventHandler), :CREATE)))
         JR.rput(this, :deleteLayerManagerEvent, LayerManagerEvent.jnew(this, JR.get(JR.get(this, :layerManagerEventHandler), :DELETE)))
@@ -83,13 +85,13 @@ defmodule AllBinaryLayerManager do
       _ = this
       _ = nil
         l_size = JR.alength(JR.get(this, :basicLayerProcessorArray))
-        (jloop_n70152 = fn jloop_n70152, l_index ->
+        (jloop_n70233 = fn jloop_n70233, l_index ->
           if (l_index < l_size) do
             l_layerProcessorInterface = JR.aget(JR.get(this, :basicLayerProcessorArray), l_index)
-            jloop_n70152.(jloop_n70152, JR.int32(l_index + 1))
+            jloop_n70233.(jloop_n70233, JR.int32(l_index + 1))
           end
         end
-        jloop_n70152.(jloop_n70152, 0))
+        jloop_n70233.(jloop_n70233, 0))
     end)
   end
 
@@ -144,15 +146,17 @@ defmodule AllBinaryLayerManager do
       _ = this
       f = JR.frame()
       _ = f
-        JR.call(JR.get(this, :deleteLayerManagerEvent), :jm_setLayerInterface, [p_layerInterface])
-        JR.call(JR.get(this, :layerManagerEventHandler), :jm_fireDeleteEvent, [JR.get(this, :deleteLayerManagerEvent)])
-        JR.lset(f, :layerProcessorInterface, nil)
-        JR.lset(f, :index, JR.alength(JR.get(this, :basicLayerProcessorArray)))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :layerProcessorInterface, JR.aget(JR.get(this, :basicLayerProcessorArray), JR.lget(f, :index)))
-            JR.call(JR.call(JR.lget(f, :layerProcessorInterface), :jm_getLayerManager, []), :jm_remove, [p_layerInterface])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :deleteLayerManagerEvent), :jm_setLayerInterface, [p_layerInterface])
+            JR.call(JR.get(this, :layerManagerEventHandler), :jm_fireDeleteEvent, [JR.get(this, :deleteLayerManagerEvent)])
+            JR.lset(f, :layerProcessorInterface, nil)
+            JR.lset(f, :index, JR.alength(JR.get(this, :basicLayerProcessorArray)))
+            JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+                JR.lset(f, :layerProcessorInterface, JR.aget(JR.get(this, :basicLayerProcessorArray), JR.lget(f, :index)))
+                JR.call(JR.call(JR.lget(f, :layerProcessorInterface), :jm_getLayerManager, []), :jm_remove, [p_layerInterface])
+            end)
+            JR.scall(LayerManager, :jm_remove, [this, p_layerInterface])
         end)
-        JR.scall(LayerManager, :jm_remove, [this, p_layerInterface])
     end)
   end
 
@@ -164,14 +168,14 @@ defmodule AllBinaryLayerManager do
       _ = f
         JR.lset(f, :layerProcessorInterface, nil)
         l_size = JR.alength(JR.get(this, :basicLayerProcessorArray))
-        (jloop_n71461 = fn jloop_n71461, l_index ->
+        (jloop_n71560 = fn jloop_n71560, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :layerProcessorInterface, JR.aget(JR.get(this, :basicLayerProcessorArray), l_index))
             JR.call(JR.lget(f, :layerProcessorInterface), :jm_process, [this])
-            jloop_n71461.(jloop_n71461, JR.int32(l_index + 1))
+            jloop_n71560.(jloop_n71560, JR.int32(l_index + 1))
           end
         end
-        jloop_n71461.(jloop_n71461, 0))
+        jloop_n71560.(jloop_n71560, 0))
     end)
   end
 
@@ -183,14 +187,14 @@ defmodule AllBinaryLayerManager do
       _ = f
         JR.lset(f, :layerProcessorInterface, nil)
         l_size = JR.alength(JR.get(this, :basicLayerProcessorArray))
-        (jloop_n71718 = fn jloop_n71718, l_index ->
+        (jloop_n71817 = fn jloop_n71817, l_index ->
           if (l_index < l_size) do
             JR.lset(f, :layerProcessorInterface, JR.aget(JR.get(this, :basicLayerProcessorArray), l_index))
             JR.call(JR.call(JR.lget(f, :layerProcessorInterface), :jm_getLayerManager, []), :jm_cleanup, [])
-            jloop_n71718.(jloop_n71718, JR.int32(l_index + 1))
+            jloop_n71817.(jloop_n71817, JR.int32(l_index + 1))
           end
         end
-        jloop_n71718.(jloop_n71718, 0))
+        jloop_n71817.(jloop_n71817, 0))
         JR.scall(LayerManager, :jm_cleanup, [this])
     end)
   end

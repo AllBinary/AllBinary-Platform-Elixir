@@ -40,6 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :pressGameKeyEventHandler, nil)
@@ -52,6 +53,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.rput(this, :pressGameKeyEventHandler, PressGameKeyEventHandler.jm_getInstance())
@@ -82,9 +84,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_removeAllListeners, [])
-        JR.call(JR.get(this, :upGameKeyEventHandler), :jm_removeAllListeners, [])
-        JR.call(JR.get(this, :downGameKeyEventHandler), :jm_removeAllListeners, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :pressGameKeyEventHandler), :jm_removeAllListeners, [])
+            JR.call(JR.get(this, :upGameKeyEventHandler), :jm_removeAllListeners, [])
+            JR.call(JR.get(this, :downGameKeyEventHandler), :jm_removeAllListeners, [])
+        end)
     end)
   end
 

@@ -32,6 +32,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :listenersList, nil)
     JR.put(this, :stateP, 0)
@@ -43,6 +44,7 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.rput(this, :listenersList, BasicArrayListD.jnew())
         
@@ -100,9 +102,11 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     JR.method(fn ->
       _ = this
       _ = nil
-        if !JR.call(JR.get(this, :listenersList), :jm_contains, [p_playerListener]) do
-            JR.call(JR.get(this, :listenersList), :jm_add, [p_playerListener])
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if !JR.call(JR.get(this, :listenersList), :jm_contains, [p_playerListener]) do
+                JR.call(JR.get(this, :listenersList), :jm_add, [p_playerListener])
+            end
+        end)
     end)
   end
 
@@ -126,7 +130,9 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :stateP, p_state)
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.put(this, :stateP, p_state)
+        end)
     end)
   end
 
@@ -174,7 +180,9 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :loopCountP, p_count)
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.put(this, :loopCountP, p_count)
+        end)
     end)
   end
 
@@ -186,8 +194,13 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
 
 
   def jm_setMediaTime(this, p_now) when is_integer(p_now) do
-    _ = this
-    0
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, 0})
+        end)
+    end)
   end
 
 
@@ -195,7 +208,9 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setState, [Player.jstatic_STARTED()])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_setState, [Player.jstatic_STARTED()])
+        end)
     end)
   end
 
@@ -204,7 +219,9 @@ def jstatic_CONTROL_TYPE(), do: JR.static_get(__MODULE__, :CONTROL_TYPE, fn -> "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setState, [Player.jstatic_PREFETCHED()])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_setState, [Player.jstatic_PREFETCHED()])
+        end)
     end)
   end
 

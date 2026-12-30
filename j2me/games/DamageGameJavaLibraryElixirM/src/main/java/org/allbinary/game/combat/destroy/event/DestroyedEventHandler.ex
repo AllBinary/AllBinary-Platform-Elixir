@@ -26,11 +26,18 @@ defmodule DestroyedEventHandler do
   def jparam_type(:jm_fireEvent), do: AllBinaryEventObject
   def jparam_type(_), do: nil
 
+def jstatic_CLASS_LOCK_OBJECT(), do: JR.static_get(__MODULE__, :CLASS_LOCK_OBJECT, fn -> nil end)
+  def jstatic_set_CLASS_LOCK_OBJECT(value), do: JR.static_put(__MODULE__, :CLASS_LOCK_OBJECT, value)
 def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jstatic_set_instance(value), do: JR.static_put(__MODULE__, :instance, value)
 
   # Java static initialization (field initializers and static blocks in source order)
   def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLASS_LOCK_OBJECT, fn -> jstatic_set_CLASS_LOCK_OBJECT(SynchObject.jnew()) end)
+    end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -55,8 +62,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
 
   def jm_getInstance() do
-    JR.class_init(__MODULE__)
-    DestroyedEventHandler.jstatic_instance()
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        JR.synchronized(DestroyedEventHandler.jstatic_CLASS_LOCK_OBJECT(), fn ->
+            throw({:jreturn, DestroyedEventHandler.jstatic_instance()})
+        end)
+    end)
   end
 
 
@@ -92,8 +104,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :list), :jm_clear, [])
-        JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :list), :jm_clear, [])
+            JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
+        end)
     end)
   end
 
@@ -102,8 +116,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
-        JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
+            JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
+        end)
     end)
   end
 

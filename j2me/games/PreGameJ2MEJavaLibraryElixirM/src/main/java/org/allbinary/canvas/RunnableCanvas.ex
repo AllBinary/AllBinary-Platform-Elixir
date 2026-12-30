@@ -144,8 +144,8 @@ defmodule RunnableCanvas do
         JR.put(this, :running, p_running)
         if !JR.get(this, :running) do
             JR.rput(this, :thread, NullThread.jstatic_NULL_THREAD())
-            JR.synchronized(this, fn ->
-                JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [this])
+            JR.synchronized(JR.get(this, :lockObject), fn ->
+                JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [JR.get(this, :lockObject)])
             end)
         end
         JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :IS_RUNNING)]), :jm_appendboolean, [JR.get(this, :running)]), :jm_toString, []), this, JR.get(this, :SET_RUNNING)])
@@ -159,21 +159,23 @@ defmodule RunnableCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        if (JR.get(this, :thread) == JR.get(this, :currentThread)) do
-            throw({:jreturn, JR.get(this, :running)})
-        else
-            l_stringBuffer = StringMaker.jnew()
-            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :THREAD)])
-            if (JR.get(this, :thread) != nil) do
-                JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :thread), :jm_toString, [])])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if (JR.get(this, :thread) == JR.get(this, :currentThread)) do
+                throw({:jreturn, JR.get(this, :running)})
+            else
+                l_stringBuffer = StringMaker.jnew()
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :THREAD)])
+                if (JR.get(this, :thread) != nil) do
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(JR.get(this, :thread), :jm_toString, [])])
+                end
+                JR.call(l_stringBuffer, :jm_append, [JR.get(this, :NOT_EQUAL)])
+                if (JR.get(this, :currentThread) != nil) do
+                    JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :currentThread)])])
+                end
+                JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :IS_RUNNING)])
+                throw({:jreturn, false})
             end
-            JR.call(l_stringBuffer, :jm_append, [JR.get(this, :NOT_EQUAL)])
-            if (JR.get(this, :currentThread) != nil) do
-                JR.call(l_stringBuffer, :jm_append, [JR.call(StringUtil.jm_getInstance(), :jm_toString, [JR.get(this, :currentThread)])])
-            end
-            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :IS_RUNNING)])
-            throw({:jreturn, false})
-        end
+        end)
     end)
   end
 
@@ -247,8 +249,8 @@ defmodule RunnableCanvas do
       _ = this
       _ = nil
         JR.put(this, :notified, true)
-        JR.synchronized(this, fn ->
-            JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [this])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :threadObjectUtil), :jm_notifyObject, [JR.get(this, :lockObject)])
         end)
         JR.call(this, :jm_repaint, [])
     end)
@@ -259,13 +261,15 @@ defmodule RunnableCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        if !JR.get(this, :notified) do
-            if (p_wait > 0) do
-                JR.call(JR.get(this, :threadObjectUtil), :jm_waitObjectFor, [this, p_wait])
-            else
-                JR.call(JR.get(this, :threadObjectUtil), :jm_waitObject, [this])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if !JR.get(this, :notified) do
+                if (p_wait > 0) do
+                    JR.call(JR.get(this, :threadObjectUtil), :jm_waitObjectFor, [JR.get(this, :lockObject), p_wait])
+                else
+                    JR.call(JR.get(this, :threadObjectUtil), :jm_waitObject, [JR.get(this, :lockObject)])
+                end
             end
-        end
+        end)
     end)
   end
 

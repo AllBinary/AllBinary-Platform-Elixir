@@ -108,13 +108,13 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       _ = this
       _ = nil
         JR.scall(DownKeyEventHandlerBase, :jm_removeAllListeners, [this])
-        (jloop_n67492 = fn jloop_n67492, l_index ->
+        (jloop_n67560 = fn jloop_n67560, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(DownKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeAllListeners, [])
-            jloop_n67492.(jloop_n67492, JR.int32(l_index - 1))
+            jloop_n67560.(jloop_n67560, JR.int32(l_index - 1))
           end
         end
-        jloop_n67492.(jloop_n67492, JR.int32(JR.alength(DownKeyEventHandler.jstatic_instanceArray()) - 1)))
+        jloop_n67560.(jloop_n67560, JR.int32(JR.alength(DownKeyEventHandler.jstatic_instanceArray()) - 1)))
     end)
   end
 
@@ -124,13 +124,13 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
       _ = this
       _ = nil
         JR.scall(DownKeyEventHandlerBase, :jm_removeListenerSingleThreaded, [this, p_eventListenerInterface])
-        (jloop_n67693 = fn jloop_n67693, l_index ->
+        (jloop_n67761 = fn jloop_n67761, l_index ->
           if (l_index >= 0) do
             JR.call(JR.aget(DownKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeListenerSingleThreaded, [p_eventListenerInterface])
-            jloop_n67693.(jloop_n67693, JR.int32(l_index - 1))
+            jloop_n67761.(jloop_n67761, JR.int32(l_index - 1))
           end
         end
-        jloop_n67693.(jloop_n67693, JR.int32(JR.alength(DownKeyEventHandler.jstatic_instanceArray()) - 1)))
+        jloop_n67761.(jloop_n67761, JR.int32(JR.alength(DownKeyEventHandler.jstatic_instanceArray()) - 1)))
     end)
   end
 
@@ -139,14 +139,16 @@ def jstatic_instanceArray(), do: JR.static_get(__MODULE__, :instanceArray, fn ->
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.scall(DownKeyEventHandlerBase, :jm_removeListener, [this, p_eventListenerInterface])
-        (jloop_n67925 = fn jloop_n67925, l_index ->
-          if (l_index >= 0) do
-            JR.call(JR.aget(DownKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeListener, [p_eventListenerInterface])
-            jloop_n67925.(jloop_n67925, JR.int32(l_index - 1))
-          end
-        end
-        jloop_n67925.(jloop_n67925, JR.int32(JR.alength(DownKeyEventHandler.jstatic_instanceArray()) - 1)))
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.scall(DownKeyEventHandlerBase, :jm_removeListener, [this, p_eventListenerInterface])
+            (jloop_n68001 = fn jloop_n68001, l_index ->
+              if (l_index >= 0) do
+                JR.call(JR.aget(DownKeyEventHandler.jstatic_instanceArray(), l_index), :jm_removeListener, [p_eventListenerInterface])
+                jloop_n68001.(jloop_n68001, JR.int32(l_index - 1))
+              end
+            end
+            jloop_n68001.(jloop_n68001, JR.int32(JR.alength(DownKeyEventHandler.jstatic_instanceArray()) - 1)))
+        end)
     end)
   end
 end

@@ -69,8 +69,10 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_add, [p_gameKeyEvent])
-        JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_add, [p_gameKeyEvent])
+            JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
+        end)
     end)
   end
 
@@ -79,7 +81,9 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_add, [p_gameKeyEvent])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_add, [p_gameKeyEvent])
+        end)
     end)
   end
 
@@ -88,8 +92,10 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_add, [p_gameKeyEvent])
-        JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_add, [p_gameKeyEvent])
+            JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
+        end)
     end)
   end
 
@@ -98,7 +104,9 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_append, [JR.call(p_gameKeyEvent, :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ON_DOWN_GAME_KEY))
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            PreLogUtil.jm_put(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(CommonLabels.jm_getInstance(), :START_LABEL)]), :jm_append, [JR.call(p_gameKeyEvent, :jm_toString, [])]), :jm_toString, []), this, JR.get(JR.get(this, :gameInputStrings), :ON_DOWN_GAME_KEY))
+        end)
     end)
   end
 
@@ -107,7 +115,9 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_addForRemoval, [p_gameKeyEvent])
+        end)
     end)
   end
 
@@ -116,7 +126,9 @@ defmodule PlayerGameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            nil
+        end)
     end)
   end
 

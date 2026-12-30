@@ -98,19 +98,20 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
         l_r = JR.get(p_basicColor, :red)
         l_g = JR.get(p_basicColor, :green)
         l_b = JR.get(p_basicColor, :blue)
-        l_width = JR.call(p_image, :jm_getWidth, [])
-        l_height = JR.call(p_image, :jm_getHeight, [])
         l_imageData = JR.call(JR.lget(f, :newBufferedImage), :jm_getImageData, [])
         if (JR.get(l_imageData, :depth) == 24) do
+            l_width = JR.get(l_imageData, :width)
+            l_height = JR.get(l_imageData, :height)
+            l_bytesPerPixel = JR.divide(JR.get(l_imageData, :depth), J.Byte.jstatic_SIZE())
             JR.lset(f, :rx, 0)
             JR.lset(f, :gx, 0)
             JR.lset(f, :bx, 0)
             JR.lset(f, :index3, 0)
-            (jloop_n75290 = fn jloop_n75290, l_index ->
+            (jloop_n75505 = fn jloop_n75505, l_index ->
               if (l_index < l_width) do
-                (jloop_n75298 = fn jloop_n75298, l_index2 ->
+                (jloop_n75513 = fn jloop_n75513, l_index2 ->
                   if (l_index2 < l_height) do
-                    JR.lset(f, :index3, JR.int32((JR.int32(l_index2 * JR.get(l_imageData, :bytesPerLine))) + (JR.int32(l_index * 4))))
+                    JR.lset(f, :index3, JR.int32((JR.int32(l_index2 * JR.get(l_imageData, :bytesPerLine))) + (JR.int32(l_index * l_bytesPerPixel))))
                     JR.lset(f, :rx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.lget(f, :index3)), JR.int32(0xFF))), 16)))
                     JR.lset(f, :gx, JR.int32(Bitwise.bsl((JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 1)), JR.int32(0xFF))), 8)))
                     JR.lset(f, :bx, (JR.bit_and(JR.aget(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 2)), JR.int32(0xFF))))
@@ -119,14 +120,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
                         JR.aset(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 1), JR.int8(l_g))
                         JR.aset(JR.get(l_imageData, :data), JR.int32(JR.lget(f, :index3) + 2), JR.int8(l_b))
                     end
-                    jloop_n75298.(jloop_n75298, JR.int32(l_index2 + 1))
+                    jloop_n75513.(jloop_n75513, JR.int32(l_index2 + 1))
                   end
                 end
-                jloop_n75298.(jloop_n75298, 0))
-                jloop_n75290.(jloop_n75290, JR.int32(l_index + 1))
+                jloop_n75513.(jloop_n75513, 0))
+                jloop_n75505.(jloop_n75505, JR.int32(l_index + 1))
               end
             end
-            jloop_n75290.(jloop_n75290, 0))
+            jloop_n75505.(jloop_n75505, 0))
         end
     end)
   end
@@ -227,15 +228,15 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
             l_newImageArray = JR.anew(JR.alength(p_originalImageArray), nil)
             l_size = JR.alength(l_newImageArray)
             JR.lset(f, :originalImage, nil)
-            (jloop_n79058 = fn jloop_n79058, l_index ->
+            (jloop_n79277 = fn jloop_n79277, l_index ->
               if (l_index < l_size) do
                 JR.lset(f, :originalImage, JR.aget(p_originalImageArray, l_index))
                 l_image = JR.call(JR.get(this, :imageCopyUtil), :jm_createImage, [JR.lget(f, :originalImage)])
                 JR.aset(l_newImageArray, l_index, l_image)
-                jloop_n79058.(jloop_n79058, JR.int32(l_index + 1))
+                jloop_n79277.(jloop_n79277, JR.int32(l_index + 1))
               end
             end
-            jloop_n79058.(jloop_n79058, 0))
+            jloop_n79277.(jloop_n79277, 0))
             throw({:jreturn, l_newImageArray})
         catch
             jkind, jreason ->

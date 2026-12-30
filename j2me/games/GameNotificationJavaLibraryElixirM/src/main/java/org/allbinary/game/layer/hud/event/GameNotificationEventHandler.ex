@@ -73,15 +73,17 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :eventListenerInterface, NullEventListener.jstatic_NULL_EVENT_LISTENER())
-        l_list = JR.get(this, :eventListenerInterfaceList)
-        if (JR.call(l_list, :jm_size, []) > 0) do
-            JR.lset(f, :eventListenerInterface, JR.aget(JR.get(l_list, :objectArray), 0))
-        end
-        JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
-        if (JR.lget(f, :eventListenerInterface) != NullEventListener.jstatic_NULL_EVENT_LISTENER()) do
-            JR.call(this, :jm_addListenerInterface, [JR.lget(f, :eventListenerInterface)])
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.lset(f, :eventListenerInterface, NullEventListener.jstatic_NULL_EVENT_LISTENER())
+            l_list = JR.get(this, :eventListenerInterfaceList)
+            if (JR.call(l_list, :jm_size, []) > 0) do
+                JR.lset(f, :eventListenerInterface, JR.aget(JR.get(l_list, :objectArray), 0))
+            end
+            JR.scall(BasicEventHandler, :jm_removeAllListeners, [this])
+            if (JR.lget(f, :eventListenerInterface) != NullEventListener.jstatic_NULL_EVENT_LISTENER()) do
+                JR.call(this, :jm_addListenerInterface, [JR.lget(f, :eventListenerInterface)])
+            end
+        end)
     end)
   end
 

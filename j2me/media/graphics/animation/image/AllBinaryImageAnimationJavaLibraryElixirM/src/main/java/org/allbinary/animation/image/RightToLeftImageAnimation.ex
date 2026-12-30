@@ -54,7 +54,7 @@ defmodule RightToLeftImageAnimation do
       _ = f
         ImageSegmentAnimation.jinit(this, p_image, PrimitiveIntUtil.jm_getArrayInstance(), p_animationBehavior)
         RightToLeftImageAnimation.jinitfields(this)
-        JR.call(this, :jm_setFrame, [(JR.call(this, :jm_getSize, []) - 1)])
+        JR.call(this, :jm_setFrame, [JR.int32(JR.call(this, :jm_getSize, []) - 1)])
     end)
   end
 
@@ -95,8 +95,8 @@ defmodule RightToLeftImageAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.put(this, :startWidth, JR.divide((JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
-        JR.put(this, :currentWidth, (JR.call(this, :jm_getDrawWidth, []) - JR.get(this, :startWidth)))
+        JR.put(this, :startWidth, JR.idiv(JR.int32(JR.call(this, :jm_getDrawWidth, []) * JR.call(this, :jm_getFrame, [])), JR.call(this, :jm_getSize, [])))
+        JR.put(this, :currentWidth, JR.int32(JR.call(this, :jm_getDrawWidth, []) - JR.get(this, :startWidth)))
     end)
   end
 

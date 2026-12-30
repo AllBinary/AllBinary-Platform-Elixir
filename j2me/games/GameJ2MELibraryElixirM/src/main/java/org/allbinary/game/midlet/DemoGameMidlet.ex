@@ -120,10 +120,12 @@ defmodule DemoGameMidlet do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "setDemo"])
-        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
-        JR.call(l_progressCanvas, :jm_start, [])
-        JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [DemoRunnable.jnew(this)])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, "setDemo"])
+            l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+            JR.call(l_progressCanvas, :jm_start, [])
+            JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [DemoRunnable.jnew(this)])
+        end)
     end)
   end
 
@@ -132,14 +134,16 @@ defmodule DemoGameMidlet do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_CREATE_GAME = "createGame"
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, l_CREATE_GAME])
-        l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
-        JR.call(l_progressCanvas, :jm_start, [])
-        l_hashtable = JR.call(this, :jm_getStartStateHashtable, [])
-        JR.call(this, :jm_setStartStateHashtable, [JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)])
-        JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [CreateGameRunnable.jnew(this, l_hashtable)])
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, l_CREATE_GAME])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_CREATE_GAME = "createGame"
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, l_CREATE_GAME])
+            l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+            JR.call(l_progressCanvas, :jm_start, [])
+            l_hashtable = JR.call(this, :jm_getStartStateHashtable, [])
+            JR.call(this, :jm_setStartStateHashtable, [JR.get(StdUtil.jm_getInstance(), :NULL_TABLE)])
+            JR.call(PrimaryThreadPool.jm_getInstance(), :jm_runTask, [CreateGameRunnable.jnew(this, l_hashtable)])
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :END), this, l_CREATE_GAME])
+        end)
     end)
   end
 

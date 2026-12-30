@@ -85,7 +85,11 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
         l_font = JR.call(p_graphics, :jm_getFont, [])
         JR.put(this, :charHeight, JR.call(l_font, :jm_getHeight, []))
         JR.put(this, :offsetY, 0)
-        if J2MEUtil.jm_isHTML() do
+        l_isExact = !TextAnimation.jm_isFontTextureOffset()
+        if l_isExact do
+            nil
+        else
+            if J2MEUtil.jm_isHTML() do
             JR.put(this, :charHeight, JR.int32(JR.get(this, :charHeight) + 1))
         else
             if JR.call(l_openGLFeatureUtil, :jm_isAnyThreed, []) do
@@ -97,19 +101,24 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
             end
         end
         end
+        end
         l_size = JR.string_length(p_string)
         JR.lset(f, :aChar, 0)
         l_offsetXArray = JR.anew(l_size, 0, "I")
-        (jloop_n68309 = fn jloop_n68309, l_index ->
+        (jloop_n69878 = fn jloop_n69878, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :aChar, JR.char_at(p_string, l_index))
-            if JR.call(l_openGLFeatureUtil, :jm_isAnyThreed, []) do
+            if l_isExact do
+                JR.aset(l_offsetXArray, l_index, JR.int32(-(Bitwise.bsr(JR.call(l_font, :jm_charWidth, [JR.lget(f, :aChar)]), 1))))
+            else
+                if JR.call(l_openGLFeatureUtil, :jm_isAnyThreed, []) do
                 JR.aset(l_offsetXArray, l_index, div(JR.call(l_font, :jm_charWidth, [JR.lget(f, :aChar)]), 2))
             end
-            jloop_n68309.(jloop_n68309, JR.int32(l_index - 1))
+            end
+            jloop_n69878.(jloop_n69878, JR.int32(l_index - 1))
           end
         end
-        jloop_n68309.(jloop_n68309, JR.int32(l_size - 1)))
+        jloop_n69878.(jloop_n69878, JR.int32(l_size - 1)))
         JR.rput(this, :offsetXArray, l_offsetXArray)
     end)
   end
@@ -122,14 +131,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       _ = f
         l_size = JR.string_length(p_string)
         JR.lset(f, :aChar, 0)
-        (jloop_n68701 = fn jloop_n68701, l_index ->
+        (jloop_n70367 = fn jloop_n70367, l_index ->
           if (l_index >= 0) do
             JR.lset(f, :aChar, JR.char_at(p_string, l_index))
             JR.call(p_graphics, :jm_drawChar, [JR.lget(f, :aChar), JR.int32(p_x + JR.aget(JR.get(this, :offsetXArray), l_index)), JR.int32(JR.int32(p_y + (JR.int32(JR.get(this, :charHeight) * l_index))) + JR.get(this, :offsetY)), p_anchor])
-            jloop_n68701.(jloop_n68701, JR.int32(l_index - 1))
+            jloop_n70367.(jloop_n70367, JR.int32(l_index - 1))
           end
         end
-        jloop_n68701.(jloop_n68701, JR.int32(l_size - 1)))
+        jloop_n70367.(jloop_n70367, JR.int32(l_size - 1)))
     end)
   end
 
@@ -162,7 +171,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       f = JR.frame()
       _ = f
         JR.lset(f, :extraLines, 0)
-        (jloop_n69645 = fn jloop_n69645, l_index ->
+        (jloop_n71311 = fn jloop_n71311, l_index ->
           if (l_index < JR.alength(p_stringArray)) do
             l_string = JR.aget(p_stringArray, l_index)
             if (l_string != JR.get(this, :EMPTY_STRING)) do
@@ -193,10 +202,10 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
                 end)
                 JR.lpostinc(f, :extraLines, -1, :int32)
             end
-            jloop_n69645.(jloop_n69645, JR.int32(l_index + 1))
+            jloop_n71311.(jloop_n71311, JR.int32(l_index + 1))
           end
         end
-        jloop_n69645.(jloop_n69645, 0))
+        jloop_n71311.(jloop_n71311, 0))
     end)
   end
 end

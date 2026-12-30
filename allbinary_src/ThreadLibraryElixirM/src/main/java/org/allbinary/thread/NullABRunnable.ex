@@ -67,8 +67,13 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
 
   def jm_isRunning(this) do
-    _ = this
-    false
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, false})
+        end)
+    end)
   end
 end
 

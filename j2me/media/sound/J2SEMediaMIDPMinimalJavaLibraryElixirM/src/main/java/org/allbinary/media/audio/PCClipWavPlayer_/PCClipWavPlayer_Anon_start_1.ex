@@ -25,6 +25,7 @@ defmodule PCClipWavPlayer_Anon_start_1 do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :token, 0)
     JR.put(this, :jouter, nil)
     nil
   end
@@ -34,22 +35,24 @@ defmodule PCClipWavPlayer_Anon_start_1 do
     _ = f
     _ = this
         
+        
     nil
   end
 
 
-  def jnew(p_jouter) do
+  def jnew(p_token, p_jouter) when is_integer(p_token) do
     this = JR.alloc(__MODULE__)
-    jinit(this, p_jouter)
+    jinit(this, p_token, p_jouter)
     this
   end
 
-  def jinit(this, p_jouter) do
+  def jinit(this, p_token, p_jouter) when is_integer(p_token) do
     JR.method(fn ->
       f = JR.frame()
       _ = f
         ARunnable.jinit(this)
         PCClipWavPlayer_Anon_start_1.jinitfields(this)
+        JR.put(this, :token, p_token)
         JR.rput(this, :jouter, p_jouter)
     end)
   end
@@ -61,7 +64,7 @@ defmodule PCClipWavPlayer_Anon_start_1 do
       f = JR.frame()
       _ = f
         try do
-            JR.call(JR.get(this, :jouter), :jm_start2, [])
+            JR.call(JR.get(this, :jouter), :jm_start2, [JR.get(this, :token)])
         catch
             jkind, jreason ->
                 jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)

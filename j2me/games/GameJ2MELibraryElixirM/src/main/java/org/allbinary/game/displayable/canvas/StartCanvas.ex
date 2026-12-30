@@ -246,13 +246,13 @@ def jstatic_BOT_GAME_STATS(), do: "Bot Game Statistics: "
         JR.call(this, :jm_removeAllCommands, [])
         l_commandArray = JR.call(this, :jm_getCustomCommands, [])
         l_size = JR.alength(l_commandArray)
-        (jloop_n100787 = fn jloop_n100787, l_index ->
+        (jloop_n100936 = fn jloop_n100936, l_index ->
           if (l_index < l_size) do
             JR.call(this, :jm_addCommand, [JR.aget(l_commandArray, l_index)])
-            jloop_n100787.(jloop_n100787, JR.int32(l_index + 1))
+            jloop_n100936.(jloop_n100936, JR.int32(l_index + 1))
           end
         end
-        jloop_n100787.(jloop_n100787, 0))
+        jloop_n100936.(jloop_n100936, 0))
         CustomGameMenuUtil.jm_add(this)
         JR.call(this, :jm_setCommandListener, [p_cmdListener])
     end)
@@ -452,8 +452,10 @@ def jstatic_BOT_GAME_STATS(), do: "Bot Game Statistics: "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_close, [])
-        JR.call(this, :jm_setPaused, [true])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_close, [])
+            JR.call(this, :jm_setPaused, [true])
+        end)
     end)
   end
 
@@ -462,8 +464,10 @@ def jstatic_BOT_GAME_STATS(), do: "Bot Game Statistics: "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_open, [])
-        JR.call(this, :jm_setPaused, [false])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_open, [])
+            JR.call(this, :jm_setPaused, [false])
+        end)
     end)
   end
 
@@ -559,7 +563,9 @@ def jstatic_BOT_GAME_STATS(), do: "Bot Game Statistics: "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :logUtil), :jm_putF, ["Not Implemented since not a game", this, "setGameOver"])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, ["Not Implemented since not a game", this, "setGameOver"])
+        end)
     end)
   end
 

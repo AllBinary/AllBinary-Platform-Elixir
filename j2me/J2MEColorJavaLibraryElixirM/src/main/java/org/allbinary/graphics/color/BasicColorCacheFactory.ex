@@ -40,6 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :hashtable, nil)
     nil
   end
@@ -48,6 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
         JR.rput(this, :hashtable, JR.call(StdUtil.jm_getInstance(), :jm_createHashtable, []))
     nil
   end
@@ -90,12 +92,14 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
       _ = this
       f = JR.frame()
       _ = f
-        JR.lset(f, :basicColor, JR.call(JR.get(this, :hashtable), :jm_get, [p_integer]))
-        if (JR.lget(f, :basicColor) == nil) do
-            JR.lset(f, :basicColor, JR.call(BasicColorFactory.jm_getInstance(), :jm_createInstance, [JR.call(p_integer, :jm_intValue, [])]))
-            JR.call(JR.get(this, :hashtable), :jm_put, [p_integer, JR.lget(f, :basicColor)])
-        end
-        throw({:jreturn, JR.lget(f, :basicColor)})
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.lset(f, :basicColor, JR.call(JR.get(this, :hashtable), :jm_get, [p_integer]))
+            if (JR.lget(f, :basicColor) == nil) do
+                JR.lset(f, :basicColor, JR.call(BasicColorFactory.jm_getInstance(), :jm_createInstance, [JR.call(p_integer, :jm_intValue, [])]))
+                JR.call(JR.get(this, :hashtable), :jm_put, [p_integer, JR.lget(f, :basicColor)])
+            end
+            throw({:jreturn, JR.lget(f, :basicColor)})
+        end)
     end)
   end
 end

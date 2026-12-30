@@ -43,6 +43,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :NULL_RUNNABLE, nil)
@@ -62,6 +63,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.rput(this, :NULL_RUNNABLE, NullRunnable.jm_getInstance())
@@ -106,15 +108,15 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
             JR.put(this, :isAlive, true)
             JR.rput(this, :taskQueue, BasicArrayListD.jnew())
             JR.lset(f, :pooledThread, nil)
-            (jloop_n70840 = fn jloop_n70840, l_i ->
+            (jloop_n70963 = fn jloop_n70963, l_i ->
               if (l_i < JR.get(this, :numThreads)) do
                 JR.lset(f, :pooledThread, PooledThread.jnew(this))
                 JR.call(JR.lget(f, :pooledThread), :jm_setPriority, [JR.get(this, :priority)])
                 JR.call(JR.lget(f, :pooledThread), :jm_start, [])
-                jloop_n70840.(jloop_n70840, JR.int32(l_i + 1))
+                jloop_n70963.(jloop_n70963, JR.int32(l_i + 1))
               end
             end
-            jloop_n70840.(jloop_n70840, 0))
+            jloop_n70963.(jloop_n70963, 0))
         end
     end)
   end
@@ -134,7 +136,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
       _ = this
       f = JR.frame()
       _ = f
-        JR.synchronized(this, fn ->
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             if !JR.get(this, :isAlive) do
                 JR.call(this, :jm_init, [])
             end
@@ -156,7 +158,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
                     JR.lset(f, :index, JR.call(JR.get(this, :taskQueue), :jm_indexOf, [JR.lget(f, :lowerPriorityRunnable)]))
                     JR.call(JR.get(this, :taskQueue), :jm_addAt, [JR.lget(f, :index), p_task])
                 end
-                JR.call(this, :jm_notify, [])
+                JR.call(JR.get(this, :lockObject), :jm_notify, [])
             end
         end)
     end)
@@ -167,13 +169,13 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.synchronized(this, fn ->
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             if !JR.get(this, :isAlive) do
                 JR.call(this, :jm_init, [])
             end
             if (p_task != nil) do
                 JR.call(JR.get(this, :taskQueue), :jm_add, [p_task])
-                JR.call(this, :jm_notify, [])
+                JR.call(JR.get(this, :lockObject), :jm_notify, [])
             end
         end)
     end)
@@ -184,12 +186,12 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.synchronized(this, fn ->
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             JR.jwhile(fn -> (JR.call(JR.get(this, :taskQueue), :jm_size, []) == 0) end, fn ->
                 if !JR.get(this, :isAlive) do
                     throw({:jreturn, JR.get(this, :NULL_RUNNABLE)})
                 end
-                JR.call(this, :jm_wait, [])
+                JR.call(JR.get(this, :lockObject), :jm_wait, [])
             end)
             l_runnable = JR.call(JR.get(this, :taskQueue), :jm_removeAt, [0])
             throw({:jreturn, l_runnable})
@@ -202,7 +204,7 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.synchronized(this, fn ->
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             if JR.get(this, :isAlive) do
                 JR.call(JR.get(this, :taskQueue), :jm_clear, [])
             end
@@ -215,10 +217,11 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.synchronized(this, fn ->
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             if JR.get(this, :isAlive) do
                 JR.put(this, :isAlive, false)
                 JR.call(JR.get(this, :taskQueue), :jm_clear, [])
+                JR.call(JR.get(this, :lockObject), :jm_notifyAll, [])
             end
         end)
     end)
@@ -229,10 +232,10 @@ def jstatic_NORMAL_PRIORITY(), do: JR.static_get(__MODULE__, :NORMAL_PRIORITY, f
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.synchronized(this, fn ->
+        JR.synchronized(JR.get(this, :lockObject), fn ->
             JR.put(this, :isAlive, false)
             JR.call(JR.get(this, :taskQueue), :jm_clear, [])
-            JR.call(this, :jm_notifyAll, [])
+            JR.call(JR.get(this, :lockObject), :jm_notifyAll, [])
         end)
     end)
   end

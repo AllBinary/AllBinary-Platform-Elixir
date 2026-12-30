@@ -123,8 +123,13 @@ def jstatic_TYPE(), do: 1
 
 
   def jm_isGameOver(this) do
-    _ = this
-    false
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, false})
+        end)
+    end)
   end
 
 
@@ -140,8 +145,13 @@ def jstatic_TYPE(), do: 1
 
 
   def jm_isRunning(this) do
-    _ = this
-    JR.get(this, :runningNull)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.get(this, :runningNull)})
+        end)
+    end)
   end
 
 
@@ -149,7 +159,9 @@ def jstatic_TYPE(), do: 1
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setPaused, [true])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_setPaused, [true])
+        end)
     end)
   end
 
@@ -158,7 +170,9 @@ def jstatic_TYPE(), do: 1
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(this, :jm_setPaused, [false])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(this, :jm_setPaused, [false])
+        end)
     end)
   end
 

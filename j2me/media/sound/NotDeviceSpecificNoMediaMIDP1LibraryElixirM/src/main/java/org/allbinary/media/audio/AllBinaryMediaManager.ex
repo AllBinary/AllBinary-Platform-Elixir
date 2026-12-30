@@ -33,8 +33,20 @@ defmodule AllBinaryMediaManager do
 
   def jparam_type(_), do: nil
 
+def jstatic_CLASS_LOCK_OBJECT(), do: JR.static_get(__MODULE__, :CLASS_LOCK_OBJECT, fn -> nil end)
+  def jstatic_set_CLASS_LOCK_OBJECT(value), do: JR.static_put(__MODULE__, :CLASS_LOCK_OBJECT, value)
 def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
   def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLASS_LOCK_OBJECT, fn -> jstatic_set_CLASS_LOCK_OBJECT(SynchObject.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -67,12 +79,14 @@ def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
 
 
   def jm_isMuted() do
+    JR.class_init(__MODULE__)
     false
   end
 
 
   def jm_setMuted(p_aMuted) when is_boolean(p_aMuted) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         nil
     end)
@@ -80,12 +94,14 @@ def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
 
 
   def jm_update() do
+    JR.class_init(__MODULE__)
     true
   end
 
 
   def jm_init(p_soundsFactoryInterface) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_logUtil = LogUtil.jm_getInstance()
         l_commonString = CommonStrings.jm_getInstance()
@@ -98,6 +114,7 @@ def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
 
   def jm_shutdown(p_soundsFactoryInterface) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_stopAll, [])
         JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_closeAll, [])
@@ -108,6 +125,7 @@ def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
 
   def jm_createPlayerFromInputStream(p_stream, p_type) when (is_binary(p_type) or is_nil(p_type)) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_logUtil = LogUtil.jm_getInstance()
         l_commonString = CommonStrings.jm_getInstance()
@@ -119,6 +137,7 @@ def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
 
   def jm_createPlayer(p_locator) when (is_binary(p_locator) or is_nil(p_locator)) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_logUtil = LogUtil.jm_getInstance()
         l_commonString = CommonStrings.jm_getInstance()
@@ -130,18 +149,23 @@ def jstatic_THIS(), do: "AllBinaryMediaManagerNoMediaMIDP1"
 
   def jm_playTone(p_frequency, p_time, p_volume) when is_integer(p_frequency) and is_integer(p_time) and is_integer(p_volume) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
-        nil
+        JR.synchronized(AllBinaryMediaManager.jstatic_CLASS_LOCK_OBJECT(), fn ->
+            nil
+        end)
     end)
   end
 
 
   def jm_getSupportedContentTypes(p_protocol) when (is_binary(p_protocol) or is_nil(p_protocol)) do
+    JR.class_init(__MODULE__)
     JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, [])
   end
 
 
   def jm_getSupportedProtocols(p_content_type) when (is_binary(p_content_type) or is_nil(p_content_type)) do
+    JR.class_init(__MODULE__)
     JR.call(StringUtil.jm_getInstance(), :jm_getArrayInstance, [])
   end
 end

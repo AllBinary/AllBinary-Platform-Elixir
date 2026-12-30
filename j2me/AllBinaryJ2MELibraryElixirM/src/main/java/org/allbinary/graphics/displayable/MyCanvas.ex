@@ -33,6 +33,7 @@ defmodule MyCanvas do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :canvasStrings, nil)
@@ -51,6 +52,7 @@ defmodule MyCanvas do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         JR.rput(this, :canvasStrings, CanvasStrings.jm_getInstance())
@@ -129,8 +131,13 @@ defmodule MyCanvas do
 
 
   def jm_isCommand(this, p_command) do
-    _ = this
-    JR.call(JR.get(this, :commandStack), :jm_contains, [p_command])
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.call(JR.get(this, :commandStack), :jm_contains, [p_command])})
+        end)
+    end)
   end
 
 
@@ -138,10 +145,12 @@ defmodule MyCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        if !JR.call(JR.get(this, :commandStack), :jm_contains, [p_command]) do
-            JR.call(JR.get(this, :commandStack), :jm_push, [p_command])
-            JR.scall(MidpCanvas, :jm_addCommand, [this, p_command])
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if !JR.call(JR.get(this, :commandStack), :jm_contains, [p_command]) do
+                JR.call(JR.get(this, :commandStack), :jm_push, [p_command])
+                JR.scall(MidpCanvas, :jm_addCommand, [this, p_command])
+            end
+        end)
     end)
   end
 
@@ -150,8 +159,10 @@ defmodule MyCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :commandStack), :jm_removeElement, [p_command])
-        JR.scall(MidpCanvas, :jm_removeCommand, [this, p_command])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :commandStack), :jm_removeElement, [p_command])
+            JR.scall(MidpCanvas, :jm_removeCommand, [this, p_command])
+        end)
     end)
   end
 
@@ -160,14 +171,16 @@ defmodule MyCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_size = JR.call(JR.get(this, :commandStack), :jm_size, [])
-        (jloop_n81045 = fn jloop_n81045, l_index ->
-          if (l_index < l_size) do
-            JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
-            jloop_n81045.(jloop_n81045, JR.int32(l_index + 1))
-          end
-        end
-        jloop_n81045.(jloop_n81045, 0))
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_size = JR.call(JR.get(this, :commandStack), :jm_size, [])
+            (jloop_n81208 = fn jloop_n81208, l_index ->
+              if (l_index < l_size) do
+                JR.scall(MidpCanvas, :jm_removeCommand, [this, JR.call(JR.get(this, :commandStack), :jm_pop, [])])
+                jloop_n81208.(jloop_n81208, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n81208.(jloop_n81208, 0))
+        end)
     end)
   end
 
@@ -189,8 +202,13 @@ defmodule MyCanvas do
 
 
   def jm_isPaused(this) do
-    _ = this
-    JR.get(this, :paused)
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.get(this, :paused)})
+        end)
+    end)
   end
 
 
@@ -207,10 +225,12 @@ defmodule MyCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :PAUSE)])
-        JR.call(this, :jm_removePauseCommand, [])
-        JR.call(this, :jm_addCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :RESUME_COMMAND)])
-        JR.call(this, :jm_setPaused, [true])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :PAUSE)])
+            JR.call(this, :jm_removePauseCommand, [])
+            JR.call(this, :jm_addCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :RESUME_COMMAND)])
+            JR.call(this, :jm_setPaused, [true])
+        end)
     end)
   end
 
@@ -219,10 +239,12 @@ defmodule MyCanvas do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :UN_PAUSE)])
-        JR.call(this, :jm_removeCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :RESUME_COMMAND)])
-        JR.call(this, :jm_addCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :PAUSE_COMMAND)])
-        JR.call(this, :jm_setPaused, [false])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :logUtil), :jm_putF, [JR.get(JR.get(this, :commonStrings), :START), this, JR.get(JR.get(this, :canvasStrings), :UN_PAUSE)])
+            JR.call(this, :jm_removeCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :RESUME_COMMAND)])
+            JR.call(this, :jm_addCommand, [JR.get(MyCommandsFactory.jm_getInstance(), :PAUSE_COMMAND)])
+            JR.call(this, :jm_setPaused, [false])
+        end)
     end)
   end
 

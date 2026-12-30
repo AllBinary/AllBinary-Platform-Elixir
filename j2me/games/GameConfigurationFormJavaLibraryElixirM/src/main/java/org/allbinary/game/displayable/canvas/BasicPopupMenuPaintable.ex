@@ -97,7 +97,7 @@ def jstatic_NAME(), do: "MENU"
         l_isOpenGL = JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])
         JR.call(JR.get(this, :drawStringUtil), :jm_updateMeasurement, [p_graphics, JR.get(this, :label)])
         JR.lset(f, :BORDER, 0)
-        if (J2MEUtil.jm_isHTML() || l_isOpenGL) do
+        if ((J2MEUtil.jm_isHTML() || l_isOpenGL) || JR.call(MyFontProcessor.jm_getInstance(), :jm_isFontLoaded, [])) do
             JR.lset(f, :BORDER, div(MyFontProcessor.jm_defaultCharWidth(l_font), 2))
         else
             if ((AndroidUtil.jm_isAndroid() || J2MEUtil.jm_isJ2SE()) || SWTUtil.jstatic_isSWT()) do
@@ -117,6 +117,10 @@ def jstatic_NAME(), do: "MENU"
             end
         end
         JR.put(this, :offset, JR.int32((Bitwise.bsr(JR.get(this, :heightOffset), 1)) + ((if JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []), do: 4, else: 0))))
+        if !TextAnimation.jm_isFontTextureOffset() do
+            JR.put(this, :BORDER, Bitwise.bsr(JR.call(JR.get(this, :rectangle), :jm_getWidth, []), 1))
+            JR.put(this, :offset, Bitwise.bsr((JR.int32(JR.call(JR.get(this, :rectangle), :jm_getHeight, []) - (JR.int32(JR.call(l_font, :jm_getHeight, []) * JR.string_length(JR.get(this, :label)))))), 1))
+        end
         JR.rput(this, :myFontProcessor, MyFontProcessor.jm_getInstance())
     end)
   end

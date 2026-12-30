@@ -81,7 +81,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
         l_displayInfo = DisplayInfoSingleton.jm_getInstance()
         l_features = Features.jm_getInstance()
         l_isOpenGL = JR.call(l_features, :jm_isDefault, [JR.get(OpenGLFeatureFactory.jm_getInstance(), :OPENGL)])
-        l_TOTAL_CHAR_WIDTH = (if (JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []) && l_isOpenGL), do: 2, else: 3)
+        l_TOTAL_CHAR_WIDTH = (if (((JR.call(SWTJOGLProcessor.jm_getInstance(), :jm_isJOGL, []) && l_isOpenGL)) || JR.call(MyFontProcessor.jm_getInstance(), :jm_isFontLoaded, [])), do: 2, else: 3)
         l_width = MyFontProcessor.jm_defaultStringWidth(l_font, l_TOTAL_CHAR_WIDTH)
         l_pointFactory = PointFactory.jm_getInstance()
         if (JR.call(l_displayInfo, :jm_getLastHeight, []) < 320) do

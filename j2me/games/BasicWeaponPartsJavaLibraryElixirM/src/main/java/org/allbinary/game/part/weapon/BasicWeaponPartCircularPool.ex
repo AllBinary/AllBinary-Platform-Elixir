@@ -38,6 +38,7 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :basicWeaponPart, nil)
     nil
   end
@@ -46,6 +47,7 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :basicWeaponPart, BasicWeaponPart.jstatic_NULL_BASIC_WEAPON_PART())
     nil
   end
@@ -75,8 +77,10 @@ def jstatic_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL(), do: JR.static_get(__MODULE__
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :basicWeaponPart), :jm_init, [p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship])
-        throw({:jreturn, JR.get(this, :basicWeaponPart)})
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :basicWeaponPart), :jm_init, [p_sourceLayerInterface, p_weaponProperties, p_scoreableInterface, p_relativeRelationship])
+            throw({:jreturn, JR.get(this, :basicWeaponPart)})
+        end)
     end)
   end
 end

@@ -111,7 +111,7 @@ defmodule CustomTextBoxIndexedAnimation do
     JR.method(fn ->
       _ = this
       _ = nil
-        if (JR.get(this, :lastText) != p_text) do
+        if ((JR.get(this, :lastText) != p_text) || (((p_text != nil) && !(p_text == JR.call(this, :jm_getText, []))))) do
             JR.put(this, :hasChanged, true)
             JR.rput(this, :lastText, p_text)
             JR.call(JR.call(JR.get(this, :customTextBox), :jm_getTextFieldItem, []), :jm_setString, [p_text])

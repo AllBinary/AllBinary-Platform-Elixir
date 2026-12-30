@@ -98,8 +98,10 @@ def jstatic_LISTENER_LABEL(), do: " PlayerGameInput Listener: "
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
-        JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :list), :jm_remove, [p_eventListenerInterface])
+            JR.scall(BasicEventHandler, :jm_removeListener, [this, p_eventListenerInterface])
+        end)
     end)
   end
 

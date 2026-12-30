@@ -24,11 +24,18 @@ defmodule WebappClassLoaderInfo do
 
   def jparam_type(_), do: nil
 
+def jstatic_CLASS_LOCK_OBJECT(), do: JR.static_get(__MODULE__, :CLASS_LOCK_OBJECT, fn -> nil end)
+  def jstatic_set_CLASS_LOCK_OBJECT(value), do: JR.static_put(__MODULE__, :CLASS_LOCK_OBJECT, value)
 def jstatic_classLoader(), do: JR.static_get(__MODULE__, :classLoader, fn -> nil end)
   def jstatic_set_classLoader(value), do: JR.static_put(__MODULE__, :classLoader, value)
 
   # Java static initialization (field initializers and static blocks in source order)
   def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLASS_LOCK_OBJECT, fn -> jstatic_set_CLASS_LOCK_OBJECT(SynchObject.jnew()) end)
+    end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -71,14 +78,21 @@ def jstatic_classLoader(), do: JR.static_get(__MODULE__, :classLoader, fn -> nil
     JR.method(fn ->
       JR.class_init(__MODULE__)
       _ = nil
-        WebappClassLoaderInfo.jstatic_set_classLoader(p_classLoader)
+        JR.synchronized(WebappClassLoaderInfo.jstatic_CLASS_LOCK_OBJECT(), fn ->
+            WebappClassLoaderInfo.jstatic_set_classLoader(p_classLoader)
+        end)
     end)
   end
 
 
   def jm_getLoader() do
-    JR.class_init(__MODULE__)
-    WebappClassLoaderInfo.jstatic_classLoader()
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        JR.synchronized(WebappClassLoaderInfo.jstatic_CLASS_LOCK_OBJECT(), fn ->
+            throw({:jreturn, WebappClassLoaderInfo.jstatic_classLoader()})
+        end)
+    end)
   end
 end
 

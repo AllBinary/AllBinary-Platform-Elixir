@@ -32,10 +32,22 @@ defmodule AllBinaryMediaManager do
 
   def jparam_type(_), do: nil
 
+def jstatic_CLASS_LOCK_OBJECT(), do: JR.static_get(__MODULE__, :CLASS_LOCK_OBJECT, fn -> nil end)
+  def jstatic_set_CLASS_LOCK_OBJECT(value), do: JR.static_put(__MODULE__, :CLASS_LOCK_OBJECT, value)
 def jstatic_THIS(), do: "AllBinaryMediaManagerPC"
   def jstatic_set_THIS(value), do: JR.static_put(__MODULE__, :THIS, value)
 def jstatic_CREATE_PLAYER(), do: "createPlayer"
   def jstatic_set_CREATE_PLAYER(value), do: JR.static_put(__MODULE__, :CREATE_PLAYER, value)
+
+  # Java static initialization (field initializers and static blocks in source order)
+  def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLASS_LOCK_OBJECT, fn -> jstatic_set_CLASS_LOCK_OBJECT(SynchObject.jnew()) end)
+    end)
+    nil
+  end
 
   def jdefaults(this) do
     _ = this
@@ -68,12 +80,14 @@ def jstatic_CREATE_PLAYER(), do: "createPlayer"
 
 
   def jm_isMuted() do
+    JR.class_init(__MODULE__)
     false
   end
 
 
   def jm_setMuted(p_aMuted) when is_boolean(p_aMuted) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         nil
     end)
@@ -81,12 +95,14 @@ def jstatic_CREATE_PLAYER(), do: "createPlayer"
 
 
   def jm_update() do
+    JR.class_init(__MODULE__)
     true
   end
 
 
   def jm_init(p_soundsFactoryInterface) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         l_logUtil = LogUtil.jm_getInstance()
         l_commonString = CommonStrings.jm_getInstance()
@@ -99,6 +115,7 @@ def jstatic_CREATE_PLAYER(), do: "createPlayer"
 
   def jm_shutdown(p_soundsFactoryInterface) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_stopAll, [])
         JR.call(Sounds.jnew(p_soundsFactoryInterface), :jm_closeAll, [])
@@ -109,6 +126,7 @@ def jstatic_CREATE_PLAYER(), do: "createPlayer"
 
   def jm_createPlayer(p_resource) when (is_binary(p_resource) or is_nil(p_resource)) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       f = JR.frame()
       _ = f
         if (((p_resource != nil) && (Manager.jstatic_TONE_DEVICE_LOCATOR() != nil)) && String.starts_with?(p_resource, Manager.jstatic_TONE_DEVICE_LOCATOR())) do
@@ -142,6 +160,7 @@ def jstatic_CREATE_PLAYER(), do: "createPlayer"
 
   def jm_createPlayerFromInputStream(p_stream, p_type) when (is_binary(p_type) or is_nil(p_type)) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
         throw({:jexception, MediaException.jnew("No Impl")})
     end)
@@ -150,13 +169,17 @@ def jstatic_CREATE_PLAYER(), do: "createPlayer"
 
   def jm_playTone(p_frequency, p_time, p_volume) when is_integer(p_frequency) and is_integer(p_time) and is_integer(p_volume) do
     JR.method(fn ->
+      JR.class_init(__MODULE__)
       _ = nil
-        throw({:jexception, MediaException.jnew("No Impl")})
+        JR.synchronized(AllBinaryMediaManager.jstatic_CLASS_LOCK_OBJECT(), fn ->
+            throw({:jexception, MediaException.jnew("No Impl")})
+        end)
     end)
   end
 
 
   def jm_isInitialized() do
+    JR.class_init(__MODULE__)
     true
   end
 end

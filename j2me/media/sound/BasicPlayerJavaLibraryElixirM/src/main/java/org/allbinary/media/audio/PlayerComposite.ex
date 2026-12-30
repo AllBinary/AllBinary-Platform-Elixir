@@ -30,6 +30,7 @@ defmodule PlayerComposite do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :player, nil)
@@ -42,6 +43,7 @@ defmodule PlayerComposite do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, JObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
@@ -73,7 +75,9 @@ defmodule PlayerComposite do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :player), :jm_addPlayerListener, [p_playerListener])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :player), :jm_addPlayerListener, [p_playerListener])
+        end)
     end)
   end
 

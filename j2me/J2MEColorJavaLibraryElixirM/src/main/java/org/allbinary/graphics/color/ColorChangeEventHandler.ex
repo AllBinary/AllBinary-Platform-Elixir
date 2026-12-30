@@ -23,11 +23,18 @@ defmodule ColorChangeEventHandler do
 
   def jparam_type(_), do: nil
 
+def jstatic_CLASS_LOCK_OBJECT(), do: JR.static_get(__MODULE__, :CLASS_LOCK_OBJECT, fn -> nil end)
+  def jstatic_set_CLASS_LOCK_OBJECT(value), do: JR.static_put(__MODULE__, :CLASS_LOCK_OBJECT, value)
 def jstatic_eventHandler(), do: JR.static_get(__MODULE__, :eventHandler, fn -> nil end)
   def jstatic_set_eventHandler(value), do: JR.static_put(__MODULE__, :eventHandler, value)
 
   # Java static initialization (field initializers and static blocks in source order)
   def jclinit() do
+    JR.method(fn ->
+      f = JR.frame()
+      _ = f
+      JR.clinit_field(__MODULE__, :CLASS_LOCK_OBJECT, fn -> jstatic_set_CLASS_LOCK_OBJECT(JObject.jnew()) end)
+    end)
     JR.method(fn ->
       f = JR.frame()
       _ = f
@@ -67,8 +74,13 @@ def jstatic_eventHandler(), do: JR.static_get(__MODULE__, :eventHandler, fn -> n
 
 
   def jm_getInstance() do
-    JR.class_init(__MODULE__)
-    ColorChangeEventHandler.jstatic_eventHandler()
+    JR.method(fn ->
+      JR.class_init(__MODULE__)
+      _ = nil
+        JR.synchronized(ColorChangeEventHandler.jstatic_CLASS_LOCK_OBJECT(), fn ->
+            throw({:jreturn, ColorChangeEventHandler.jstatic_eventHandler()})
+        end)
+    end)
   end
 end
 

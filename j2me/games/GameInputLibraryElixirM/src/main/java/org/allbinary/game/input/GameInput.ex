@@ -28,6 +28,7 @@ defmodule GameInput do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :logUtil, nil)
     JR.put(this, :commonStrings, nil)
     JR.put(this, :gameKeyEventList, nil)
@@ -40,6 +41,7 @@ defmodule GameInput do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :logUtil, LogUtil.jm_getInstance())
         JR.rput(this, :commonStrings, CommonStrings.jm_getInstance())
         
@@ -72,14 +74,16 @@ defmodule GameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        if (JR.get(this, :isRemoveDuplicateKeyPresses) && JR.call(JR.get(this, :gameKeyEventList), :jm_contains, [p_gameKeyEvent])) do
-            throw({:jreturn, nil})
-        end
-        if (p_gameKeyEvent != nil) do
-            JR.call(JR.get(this, :gameKeyEventList), :jm_add, [p_gameKeyEvent])
-        else
-            JR.call(JR.get(this, :logUtil), :jm_putF, ["Danger Passed Null GameKeyEvent", this, JR.get(JR.get(this, :commonStrings), :ADD)])
-        end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            if (JR.get(this, :isRemoveDuplicateKeyPresses) && JR.call(JR.get(this, :gameKeyEventList), :jm_contains, [p_gameKeyEvent])) do
+                throw({:jreturn, nil})
+            end
+            if (p_gameKeyEvent != nil) do
+                JR.call(JR.get(this, :gameKeyEventList), :jm_add, [p_gameKeyEvent])
+            else
+                JR.call(JR.get(this, :logUtil), :jm_putF, ["Danger Passed Null GameKeyEvent", this, JR.get(JR.get(this, :commonStrings), :ADD)])
+            end
+        end)
     end)
   end
 
@@ -88,14 +92,21 @@ defmodule GameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :removalGameKeyEventList), :jm_add, [p_gameKeyEvent])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :removalGameKeyEventList), :jm_add, [p_gameKeyEvent])
+        end)
     end)
   end
 
 
   def jm_isForRemoval(this, p_gameKeyEvent) do
-    _ = this
-    JR.call(JR.get(this, :removalGameKeyEventList), :jm_contains, [p_gameKeyEvent])
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.call(JR.get(this, :removalGameKeyEventList), :jm_contains, [p_gameKeyEvent])})
+        end)
+    end)
   end
 
 
@@ -103,7 +114,9 @@ defmodule GameInput do
     JR.method(fn ->
       _ = this
       _ = nil
-        JR.call(JR.get(this, :gameKeyEventList), :jm_clear, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            JR.call(JR.get(this, :gameKeyEventList), :jm_clear, [])
+        end)
     end)
   end
 
@@ -113,14 +126,16 @@ defmodule GameInput do
       _ = this
       f = JR.frame()
       _ = f
-        l_list = JR.get(this, :gameKeyEventList)
-        JR.lset(f, :gameKeyEvent, nil)
-        JR.lset(f, :index, JR.call(l_list, :jm_size, []))
-        JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
-            JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
-            if (JR.call(JR.lget(f, :gameKeyEvent), :jm_getSourceId, []) != 1) do
-                JR.call(l_list, :jm_removeAt, [JR.lget(f, :index)])
-            end
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_list = JR.get(this, :gameKeyEventList)
+            JR.lset(f, :gameKeyEvent, nil)
+            JR.lset(f, :index, JR.call(l_list, :jm_size, []))
+            JR.jfor(fn -> (JR.lpreinc(f, :index, -1, :int32) >= 0) end, fn -> nil end, fn ->
+                JR.lset(f, :gameKeyEvent, JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index)))
+                if (JR.call(JR.lget(f, :gameKeyEvent), :jm_getSourceId, []) != 1) do
+                    JR.call(l_list, :jm_removeAt, [JR.lget(f, :index)])
+                end
+            end)
         end)
     end)
   end
@@ -131,23 +146,25 @@ defmodule GameInput do
       _ = this
       f = JR.frame()
       _ = f
-        l_removeList = JR.get(this, :removalGameKeyEventList)
-        l_list = JR.get(this, :gameKeyEventList)
-        l_size = JR.call(l_removeList, :jm_size, [])
-        (jloop_n69410 = fn jloop_n69410, l_index ->
-          if (l_index < l_size) do
-            l_anyType = JR.aget(JR.get(l_removeList, :objectArray), l_index)
-            JR.lset(f, :index2, JR.call(l_list, :jm_size, []))
-            JR.jfor(fn -> (JR.lpreinc(f, :index2, -1, :int32) >= 0) end, fn -> nil end, fn ->
-                if (JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index2)) == l_anyType) do
-                    JR.call(l_list, :jm_removeAt, [JR.lget(f, :index2)])
-                end
-            end)
-            jloop_n69410.(jloop_n69410, JR.int32(l_index + 1))
-          end
-        end
-        jloop_n69410.(jloop_n69410, 0))
-        JR.call(l_removeList, :jm_clear, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_removeList = JR.get(this, :removalGameKeyEventList)
+            l_list = JR.get(this, :gameKeyEventList)
+            l_size = JR.call(l_removeList, :jm_size, [])
+            (jloop_n69593 = fn jloop_n69593, l_index ->
+              if (l_index < l_size) do
+                l_anyType = JR.aget(JR.get(l_removeList, :objectArray), l_index)
+                JR.lset(f, :index2, JR.call(l_list, :jm_size, []))
+                JR.jfor(fn -> (JR.lpreinc(f, :index2, -1, :int32) >= 0) end, fn -> nil end, fn ->
+                    if (JR.aget(JR.get(l_list, :objectArray), JR.lget(f, :index2)) == l_anyType) do
+                        JR.call(l_list, :jm_removeAt, [JR.lget(f, :index2)])
+                    end
+                end)
+                jloop_n69593.(jloop_n69593, JR.int32(l_index + 1))
+              end
+            end
+            jloop_n69593.(jloop_n69593, 0))
+            JR.call(l_removeList, :jm_clear, [])
+        end)
     end)
   end
 

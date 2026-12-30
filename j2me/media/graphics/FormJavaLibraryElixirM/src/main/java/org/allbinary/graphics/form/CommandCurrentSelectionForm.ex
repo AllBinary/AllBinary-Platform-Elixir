@@ -31,6 +31,7 @@ def jstatic_BUTTON_GAP(), do: 3
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :commandFormColors, nil)
     JR.put(this, :selectedAnimationArray, nil)
     JR.put(this, :unSelectedAnimationArray, nil)
     nil
@@ -40,6 +41,7 @@ def jstatic_BUTTON_GAP(), do: 3
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :commandFormColors, CommandFormColors.jm_getInstance())
         JR.rput(this, :selectedAnimationArray, JR.anew(16, nil))
         JR.rput(this, :unSelectedAnimationArray, JR.anew(16, nil))
     nil
@@ -48,7 +50,7 @@ def jstatic_BUTTON_GAP(), do: 3
 
   def jm_centeredLeft(this, p_width) when is_integer(p_width) do
     _ = this
-    JR.divide(((JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) - p_width)), 2)
+    div((JR.int32(JR.call(JR.get(this, :rectangle), :jm_getMaxX, []) - p_width)), 2)
   end
 
   def jm_centeredLeft(this, a1), do: JR.scall(ScrollCurrentSelectionForm, :jm_centeredLeft, [this, a1])
@@ -304,10 +306,32 @@ def jstatic_BUTTON_GAP(), do: 3
   end
 
 
+  def jm_paintButton(this, p_graphics, p_index, p_item, p_x, p_y, p_buttonBasicColor) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        l_offset = JR.add(JR.get(this, :halfBorder), CommandCurrentSelectionForm.jstatic_BUTTON_GAP())
+        l_width = (JR.add(JR.call(p_item, :jm_getMinimumWidth, []), JR.get(this, :border)) - CommandCurrentSelectionForm.jstatic_BUTTON_GAP())
+        l_height = (JR.add(JR.call(p_item, :jm_getMinimumHeight, []), JR.get(this, :border)) - CommandCurrentSelectionForm.jstatic_BUTTON_GAP())
+        JR.call(p_graphics, :jm_setColor, [JR.call(p_buttonBasicColor, :jm_intValue, [])])
+        JR.call(p_graphics, :jm_fillRect, [JR.int32(p_x - l_offset), JR.int32(p_y - l_offset), l_width, l_height])
+        JR.call(p_graphics, :jm_setColor, [JR.call(JR.call(JR.get(this, :commandFormColors), :jm_getTextBasicColor, []), :jm_intValue, [])])
+        JR.call(p_graphics, :jm_drawRect, [JR.int32(p_x - l_offset), JR.int32(p_y - l_offset), l_width, l_height])
+        JR.call(p_item, :jm_paintUnselected, [p_graphics, JR.int32(JR.int32(p_x - l_offset) + (Bitwise.bsr((JR.int32(l_width - JR.call(JR.call(p_graphics, :jm_getFont, []), :jm_stringWidth, [JR.call(p_item, :jm_getLabel, [])]))), 1))), JR.int32(JR.int32(p_y - l_offset) + (Bitwise.bsr((JR.int32(l_height - JR.call(p_item, :jm_getMinimumHeight, []))), 1)))])
+        throw({:jreturn, JR.call(JR.get(this, :scrollSelectionFormFormTypeItemIndexPaintable), :jm_paint, [p_graphics, p_index, p_item, p_x, p_y])})
+    end)
+  end
+
+  def jm_paintButton(this, a1, a2, a3, a4, a5, a6), do: JR.scall(ScrollCurrentSelectionForm, :jm_paintButton, [this, a1, a2, a3, a4, a5, a6])
+
+
   def jm_paintItem(this, p_graphics, p_index, p_item, p_x, p_y) when is_integer(p_index) and is_integer(p_x) and is_integer(p_y) do
     JR.method(fn ->
       _ = this
       _ = nil
+        if JR.call(JR.get(this, :commandFormColors), :jm_isSet, []) do
+            throw({:jreturn, __MODULE__.jm_paintButton(this, p_graphics, p_index, p_item, p_x, p_y, JR.call(JR.get(this, :commandFormColors), :jm_getSelectedButtonBasicColor, []))})
+        end
         JR.call(JR.aget(JR.get(this, :selectedAnimationArray), p_index), :jm_paintXY, [p_graphics, p_x, p_y])
         throw({:jreturn, JR.scall(ScrollCurrentSelectionForm, :jm_paintItem, [this, p_graphics, p_index, p_item, p_x, p_y])})
     end)
@@ -320,6 +344,9 @@ def jstatic_BUTTON_GAP(), do: 3
     JR.method(fn ->
       _ = this
       _ = nil
+        if JR.call(JR.get(this, :commandFormColors), :jm_isSet, []) do
+            throw({:jreturn, __MODULE__.jm_paintButton(this, p_graphics, p_index, p_item, p_x, p_y, JR.call(JR.get(this, :commandFormColors), :jm_getButtonBasicColor, []))})
+        end
         JR.call(JR.aget(JR.get(this, :unSelectedAnimationArray), p_index), :jm_paintXY, [p_graphics, p_x, p_y])
         throw({:jreturn, JR.scall(ScrollCurrentSelectionForm, :jm_paintUnselectedItem, [this, p_graphics, p_index, p_item, p_x, p_y])})
     end)

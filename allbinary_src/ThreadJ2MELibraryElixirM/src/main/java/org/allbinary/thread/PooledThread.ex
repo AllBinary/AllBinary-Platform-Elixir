@@ -74,6 +74,9 @@ defmodule PooledThread do
             JR.lset(f, :task2, JR.get(JR.get(this, :threadObjectUtil), :NULL_PRIORITY_RUNNABLE))
             try do
                 JR.lset(f, :task2, JR.call(JR.get(this, :threadPool), :jm_getTask, []))
+                if (JR.lget(f, :task2) == JR.get(JR.get(this, :threadPool), :NULL_RUNNABLE)) do
+                    throw({:jreturn, nil})
+                end
                 JR.put(JR.get(this, :threadPool), :runningTask, true)
                 JR.call(JR.get(this, :threadPool), :jm_startTask, [JR.lget(f, :task2)])
             catch

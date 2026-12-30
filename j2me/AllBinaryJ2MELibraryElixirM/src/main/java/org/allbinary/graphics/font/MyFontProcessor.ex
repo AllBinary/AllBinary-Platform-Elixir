@@ -41,6 +41,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :fontLoaded, false)
     nil
   end
 
@@ -48,6 +49,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.put(this, :fontLoaded, false)
     nil
   end
 
@@ -78,6 +80,21 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
   def jm_getInstance() do
     JR.class_init(__MODULE__)
     MyFontProcessor.jstatic_instance()
+  end
+
+
+  def jm_isFontLoaded(this) do
+    _ = this
+    JR.get(this, :fontLoaded)
+  end
+
+
+  def jm_setFontLoaded(this, p_fontLoaded) when is_boolean(p_fontLoaded) do
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.put(this, :fontLoaded, p_fontLoaded)
+    end)
   end
 
 

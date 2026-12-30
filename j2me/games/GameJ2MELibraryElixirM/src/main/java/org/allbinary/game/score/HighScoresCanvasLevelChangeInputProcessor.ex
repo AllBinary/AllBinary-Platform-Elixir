@@ -98,25 +98,27 @@ defmodule HighScoresCanvasLevelChangeInputProcessor do
     JR.method(fn ->
       _ = this
       _ = nil
-        l_list = JR.call(this, :jm_getGameKeyEventList, [])
-        l_size = JR.call(l_list, :jm_size, [])
-        (jloop_n79952 = fn jloop_n79952, l_index ->
-          if (l_index < l_size) do
-            l_anyType = JR.aget(JR.get(l_list, :objectArray), l_index)
-            l_key = GameKeyEventUtil.jm_getKey(l_anyType)
-            if (l_key == MidpCanvas.jstatic_RIGHT()) do
-                JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_nextGameLevel, [])
-            else
-                if (l_key == MidpCanvas.jstatic_LEFT()) do
-                JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_previousGameLevel, [])
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_list = JR.call(this, :jm_getGameKeyEventList, [])
+            l_size = JR.call(l_list, :jm_size, [])
+            (jloop_n80083 = fn jloop_n80083, l_index ->
+              if (l_index < l_size) do
+                l_anyType = JR.aget(JR.get(l_list, :objectArray), l_index)
+                l_key = GameKeyEventUtil.jm_getKey(l_anyType)
+                if (l_key == MidpCanvas.jstatic_RIGHT()) do
+                    JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_nextGameLevel, [])
+                else
+                    if (l_key == MidpCanvas.jstatic_LEFT()) do
+                    JR.call(JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_getGameInfo, []), :jm_previousGameLevel, [])
+                end
+                end
+                JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_executeUpdate, [])
+                jloop_n80083.(jloop_n80083, JR.int32(l_index + 1))
+              end
             end
-            end
-            JR.call(JR.call(this, :jm_getHighScoresCanvas, []), :jm_executeUpdate, [])
-            jloop_n79952.(jloop_n79952, JR.int32(l_index + 1))
-          end
-        end
-        jloop_n79952.(jloop_n79952, 0))
-        JR.call(l_list, :jm_clear, [])
+            jloop_n80083.(jloop_n80083, 0))
+            JR.call(l_list, :jm_clear, [])
+        end)
     end)
   end
 

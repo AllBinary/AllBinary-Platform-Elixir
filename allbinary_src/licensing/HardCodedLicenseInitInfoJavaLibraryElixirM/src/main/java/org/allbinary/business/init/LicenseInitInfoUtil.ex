@@ -40,6 +40,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :INITFILENAME, nil)
     JR.put(this, :ABOUT, nil)
     JR.put(this, :PRIVACY_POLICY, nil)
@@ -51,6 +52,7 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :INITFILENAME, "licenseinitdata.dat")
         JR.rput(this, :ABOUT, "about")
         JR.rput(this, :PRIVACY_POLICY, "privacy_policy")
@@ -69,7 +71,9 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            nil
+        end)
     end)
   end
 
@@ -95,14 +99,21 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            nil
+        end)
     end)
   end
 
 
   def jm_read(this) do
-    _ = this
-    JR.call(this, :jm_readAgain, [0])
+    JR.method(fn ->
+      _ = this
+      _ = nil
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            throw({:jreturn, JR.call(this, :jm_readAgain, [0])})
+        end)
+    end)
   end
 
 
@@ -110,10 +121,12 @@ def jstatic_instance(), do: JR.static_get(__MODULE__, :instance, fn -> nil end)
     JR.method(fn ->
       _ = this
       _ = nil
-        l_licenseInitInfo = LicenseInitInfo.jnew()
-        JR.call(l_licenseInitInfo, :jm_clearServers, [])
-        JR.call(l_licenseInitInfo, :jm_addServer, [JR.get(this, :OFFICIAL_ALLBINARY_SERVICES_SERVER)])
-        throw({:jreturn, l_licenseInitInfo})
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            l_licenseInitInfo = LicenseInitInfo.jnew()
+            JR.call(l_licenseInitInfo, :jm_clearServers, [])
+            JR.call(l_licenseInitInfo, :jm_addServer, [JR.get(this, :OFFICIAL_ALLBINARY_SERVICES_SERVER)])
+            throw({:jreturn, l_licenseInitInfo})
+        end)
     end)
   end
 end

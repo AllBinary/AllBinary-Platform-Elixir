@@ -29,6 +29,7 @@ defmodule GameMidlet do
 
   def jdefaults(this) do
     _ = this
+    JR.put(this, :lockObject, nil)
     JR.put(this, :enumerationUtil, nil)
     JR.put(this, :basicColorFactory, nil)
     JR.put(this, :features, nil)
@@ -64,6 +65,7 @@ defmodule GameMidlet do
     f = JR.frame()
     _ = f
     _ = this
+        JR.rput(this, :lockObject, SynchObject.jnew())
         JR.rput(this, :enumerationUtil, EnumerationUtil.jm_getInstance())
         JR.rput(this, :basicColorFactory, BasicColorFactory.jm_getInstance())
         JR.rput(this, :features, Features.jm_getInstance())
@@ -320,306 +322,308 @@ defmodule GameMidlet do
       _ = this
       f = JR.frame()
       _ = f
-        try do
-            JR.lset(f, :displayableAsString, JR.get(this, :NO_DISPLAYABLE))
-            if (p_displayable != nil) do
-                JR.lset(f, :displayableAsString, JR.call(p_displayable, :jm_toString, []))
-            end
-            JR.lset(f, :label, JR.get(this, :NO_COMMAND))
-            if (p_command != nil) do
-                JR.lset(f, :label, JR.call(p_command, :jm_getLabel, []))
-            end
-            PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :COMMAND_NAME)]), :jm_append, [JR.lget(f, :label)]), :jm_append, [JR.get(this, :DISPLAYABLE)]), :jm_append, [JR.lget(f, :displayableAsString)]), :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
-            l_gameCommandsFactory = GameCommandsFactory.jm_getInstance()
-            l_allbinaryGameCanvasRunnableInterface = JR.get(this, :allbinaryGameCanvasRunnableInterface)
-            l_gameCanvasRunnableInterface = l_allbinaryGameCanvasRunnableInterface
-            if (p_command == JR.get(l_gameCommandsFactory, :SHOW_GAME_CANVAS)) do
-                if ((JR.call(JR.call(this, :jm_getDisplay, []), :jm_getCurrent, []) != l_gameCanvasRunnableInterface) && (JR.call(l_allbinaryGameCanvasRunnableInterface, :jm_getType, []) != JR.call(NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE(), :jm_getType, []))) do
+        JR.synchronized(JR.get(this, :lockObject), fn ->
+            try do
+                JR.lset(f, :displayableAsString, JR.get(this, :NO_DISPLAYABLE))
+                if (p_displayable != nil) do
+                    JR.lset(f, :displayableAsString, JR.call(p_displayable, :jm_toString, []))
+                end
+                JR.lset(f, :label, JR.get(this, :NO_COMMAND))
+                if (p_command != nil) do
+                    JR.lset(f, :label, JR.call(p_command, :jm_getLabel, []))
+                end
+                PreLogUtil.jm_put(JR.call(JR.call(JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(this, :COMMAND_NAME)]), :jm_append, [JR.lget(f, :label)]), :jm_append, [JR.get(this, :DISPLAYABLE)]), :jm_append, [JR.lget(f, :displayableAsString)]), :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
+                l_gameCommandsFactory = GameCommandsFactory.jm_getInstance()
+                l_allbinaryGameCanvasRunnableInterface = JR.get(this, :allbinaryGameCanvasRunnableInterface)
+                l_gameCanvasRunnableInterface = l_allbinaryGameCanvasRunnableInterface
+                if (p_command == JR.get(l_gameCommandsFactory, :SHOW_GAME_CANVAS)) do
+                    if ((JR.call(JR.call(this, :jm_getDisplay, []), :jm_getCurrent, []) != l_gameCanvasRunnableInterface) && (JR.call(l_allbinaryGameCanvasRunnableInterface, :jm_getType, []) != JR.call(NullGameCanvasRunnable.jstatic_NULL_GAME_CANVAS_RUNNABLE(), :jm_getType, []))) do
+                        JR.call(this, :jm_setDisplay, [l_gameCanvasRunnableInterface])
+                    end
+                    JR.call(this, :jm_unPauseAppBackground, [false])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS)) do
+                    JR.lset(f, :menuListener, p_displayable)
+                    JR.call(JR.lget(f, :menuListener), :jm_close, [])
                     JR.call(this, :jm_setDisplay, [l_gameCanvasRunnableInterface])
-                end
-                JR.call(this, :jm_unPauseAppBackground, [false])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS)) do
-                JR.lset(f, :menuListener, p_displayable)
-                JR.call(JR.lget(f, :menuListener), :jm_close, [])
-                JR.call(this, :jm_setDisplay, [l_gameCanvasRunnableInterface])
-                JR.call(this, :jm_unPauseAppBackground, [false])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :EXIT_COMMAND)) do
-                if (JR.call(JR.call(GameMidletEventHandler.jm_getInstance(), :jm_getEventListenerInterfaceListP, []), :jm_size, []) == 0) do
-                    JR.call(this, :jm_exitProgress, [true])
-                end
-                JR.call(GameMidletEventHandler.jm_getInstance(), :jm_fireEvent, [DemoGameMidletEvent.jnew(this, JR.get(DemoGameMidletStateFactory.jm_getInstance(), :NONE))])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :EXIT_WITHOUT_PROGRESS_COMMAND)) do
-                JR.call(this, :jm_exitProgress, [false])
-            else
-                if (((p_command == JR.get(l_gameCommandsFactory, :START_COMMAND)) || (p_command == JR.get(l_gameCommandsFactory, :RESTART_COMMAND))) || (p_command == JR.get(l_gameCommandsFactory, :CONTINUE_COMMAND))) do
-                if ((JR.call(JR.get(this, :gameMidletStateFactory), :jm_getCurrentGameState, []) != JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)) || (p_command == JR.get(l_gameCommandsFactory, :RESTART_COMMAND))) do
-                    if JR.call(JR.get(this, :gameStartTimeHelper), :jm_isTimeTNT, []) do
-                        if ((p_command == JR.get(l_gameCommandsFactory, :START_COMMAND)) && JR.call(this, :jm_isDemoLoading, [])) do
-                            JR.call(JR.get(this, :logUtil), :jm_putF, ["Trying to Start Game Before Loading Complete", this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION)])
+                    JR.call(this, :jm_unPauseAppBackground, [false])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :EXIT_COMMAND)) do
+                    if (JR.call(JR.call(GameMidletEventHandler.jm_getInstance(), :jm_getEventListenerInterfaceListP, []), :jm_size, []) == 0) do
+                        JR.call(this, :jm_exitProgress, [true])
+                    end
+                    JR.call(GameMidletEventHandler.jm_getInstance(), :jm_fireEvent, [DemoGameMidletEvent.jnew(this, JR.get(DemoGameMidletStateFactory.jm_getInstance(), :NONE))])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :EXIT_WITHOUT_PROGRESS_COMMAND)) do
+                    JR.call(this, :jm_exitProgress, [false])
+                else
+                    if (((p_command == JR.get(l_gameCommandsFactory, :START_COMMAND)) || (p_command == JR.get(l_gameCommandsFactory, :RESTART_COMMAND))) || (p_command == JR.get(l_gameCommandsFactory, :CONTINUE_COMMAND))) do
+                    if ((JR.call(JR.get(this, :gameMidletStateFactory), :jm_getCurrentGameState, []) != JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)) || (p_command == JR.get(l_gameCommandsFactory, :RESTART_COMMAND))) do
+                        if JR.call(JR.get(this, :gameStartTimeHelper), :jm_isTimeTNT, []) do
+                            if ((p_command == JR.get(l_gameCommandsFactory, :START_COMMAND)) && JR.call(this, :jm_isDemoLoading, [])) do
+                                JR.call(JR.get(this, :logUtil), :jm_putF, ["Trying to Start Game Before Loading Complete", this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION)])
+                            else
+                                JR.put(this, :startedBefore, true)
+                                JR.call(this, :jm_createGame, [])
+                                JR.call(JR.get(this, :gameMidletStateFactory), :jm_setCurrentGameState, [JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)])
+                            end
                         else
-                            JR.put(this, :startedBefore, true)
-                            JR.call(this, :jm_createGame, [])
-                            JR.call(JR.get(this, :gameMidletStateFactory), :jm_setCurrentGameState, [JR.get(JR.get(this, :gameStateFactory), :PLAYING_GAME_STATE)])
+                            JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting Game Too Often", this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION)])
                         end
                     else
-                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Starting Game Too Often", this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION)])
+                        JR.call(JR.get(this, :logUtil), :jm_putF, ["Already in playing state", this, JR.get(this, :COMMAND_ACTION)])
                     end
                 else
-                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Already in playing state", this, JR.get(this, :COMMAND_ACTION)])
-                end
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :BUY_COMMAND)) do
-                l_inApplicationPurchaseFactory = InApplicationPurchaseFactory.jm_getInstance()
-                l_list = JR.call(LockableFeatureFactory.jm_getInstance(), :jm_getList, [])
-                l_lockableFeature = JR.call(l_list, :jm_get, [0])
-                if ((JR.call(l_list, :jm_size, []) > 0) && !JR.call(l_inApplicationPurchaseFactory, :jm_isPurchased, [l_lockableFeature])) do
-                    JR.call(l_inApplicationPurchaseFactory, :jm_purchase, [l_lockableFeature])
-                else
-                    JR.call(TextNotificationUtil.jm_getInstance(), :jm_fireSuccess, ["Already Purchased"])
-                end
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :QUIT_COMMAND)) do
-                if JR.call(JR.get(this, :gameStartTimeHelper), :jm_isTimeTNT, []) do
-                    if JR.instance_of(p_displayable, HighScoreTextBox) do
-                        JR.lset(f, :menuListener, p_displayable)
-                        JR.call(JR.lget(f, :menuListener), :jm_close, [])
+                    if (p_command == JR.get(l_gameCommandsFactory, :BUY_COMMAND)) do
+                    l_inApplicationPurchaseFactory = InApplicationPurchaseFactory.jm_getInstance()
+                    l_list = JR.call(LockableFeatureFactory.jm_getInstance(), :jm_getList, [])
+                    l_lockableFeature = JR.call(l_list, :jm_get, [0])
+                    if ((JR.call(l_list, :jm_size, []) > 0) && !JR.call(l_inApplicationPurchaseFactory, :jm_isPurchased, [l_lockableFeature])) do
+                        JR.call(l_inApplicationPurchaseFactory, :jm_purchase, [l_lockableFeature])
+                    else
+                        JR.call(TextNotificationUtil.jm_getInstance(), :jm_fireSuccess, ["Already Purchased"])
                     end
-                    JR.call(this, :jm_stopGameCanvasRunnableInterface, [])
-                    JR.call(JR.get(this, :gameMidletStateFactory), :jm_setCurrentGameState, [JR.get(JR.get(this, :gameStateFactory), :NO_GAME_STATE)])
-                    JR.call(this, :jm_setDemo, [])
-                end
-            else
-                if (p_command == JR.get(JR.get(this, :myCommandsFactory), :RESUME_COMMAND)) do
-                JR.call(this, :jm_unPauseAppBackground, [false])
-            else
-                if (p_command == JR.get(JR.get(this, :myCommandsFactory), :PAUSE_COMMAND)) do
-                JR.call(this, :jm_pauseAppBackground, [false])
-            else
-                if (p_command == JR.get(JR.get(this, :myCommandsFactory), :SET_DISPLAYABLE)) do
-                JR.call(this, :jm_pauseAppBackground, [false])
-                JR.call(this, :jm_setDisplay, [p_displayable])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE)) do
-                JR.call(this, :jm_pauseAppBackground, [false])
-                JR.lset(f, :menuListener, p_displayable)
-                JR.call(JR.lget(f, :menuListener), :jm_open, [])
-                JR.call(this, :jm_setDisplay, [p_displayable])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :START_TRACE)) do
-                JR.call(JR.get(this, :debugInterface), :jm_start, [])
-                JR.lset(f, :gameCanvas, l_allbinaryGameCanvasRunnableInterface)
-                JR.call(JR.lget(f, :gameCanvas), :jm_addCommand, [JR.get(l_gameCommandsFactory, :STOP_TRACE)])
-                JR.call(JR.lget(f, :gameCanvas), :jm_removeCommand, [JR.get(l_gameCommandsFactory, :START_TRACE)])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :STOP_TRACE)) do
-                JR.call(this, :jm_pauseAppBackground, [false])
-                JR.call(JR.get(this, :debugInterface), :jm_stop, [])
-                JR.call(this, :jm_unPauseAppBackground, [false])
-                JR.lset(f, :gameCanvas, l_allbinaryGameCanvasRunnableInterface)
-                JR.call(JR.lget(f, :gameCanvas), :jm_addCommand, [JR.get(l_gameCommandsFactory, :START_TRACE)])
-                JR.call(JR.lget(f, :gameCanvas), :jm_removeCommand, [JR.get(l_gameCommandsFactory, :STOP_TRACE)])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :DEFAULT_OPTIONS)) do
-                JR.lset(f, :tempDisplayable, p_displayable)
-                if JR.instance_of(JR.lget(f, :tempDisplayable), GameOptionsForm) do
-                    JR.call(GameFeatureFormUtil.jm_getInstance(), :jm_setDefault, [JR.lget(f, :tempDisplayable)])
-                end
-            else
-                if (p_command == GameInputMappingInstructionsCanvas.jstatic_DISPLAY()) do
-                JR.lset(f, :tempDisplayable, p_displayable)
-                if JR.instance_of(JR.lget(f, :tempDisplayable), GameInputMappingCanvas) do
-                    JR.lset(f, :gameInputMappingCanvas, JR.lget(f, :tempDisplayable))
-                    JR.call(JR.lget(f, :gameInputMappingCanvas), :jm_update, [])
-                end
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getInputMappingInstructionsCanvas, [])])
-            else
-                if JR.call(HighScoreCommandsFactory.jm_getInstance(), :jm_isHighScoreCommand, [p_command]) do
-                JR.lset(f, :tempDisplayable, p_displayable)
-                if JR.instance_of(JR.lget(f, :tempDisplayable), HighScoresCanvas) do
-                    l_highScoresCanvas = JR.lget(f, :tempDisplayable)
-                    JR.call(l_highScoresCanvas, :jm_updateCommand, [p_command])
-                end
-            else
-                if (p_command == JR.get(HighScoreCommands.jm_getInstance(), :DISPLAY)) do
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_createHighScoresCanvas, [])])
-            else
-                if (p_command == GameInputMappingInstructionsCanvas.jstatic_CLOSE()) do
-                JR.lset(f, :menuListener, p_displayable)
-                JR.call(JR.lget(f, :menuListener), :jm_close, [])
-                JR.call(this, :jm_commandAction, [GameInputMappingCanvas.jstatic_DISPLAY(), NullCanvas.jstatic_NULL_CANVAS()])
-            else
-                if (p_command == GameInputMappingCanvas.jstatic_DISPLAY()) do
-                if J2MEUtil.jm_isHTML() do
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :QUIT_COMMAND)) do
+                    if JR.call(JR.get(this, :gameStartTimeHelper), :jm_isTimeTNT, []) do
+                        if JR.instance_of(p_displayable, HighScoreTextBox) do
+                            JR.lset(f, :menuListener, p_displayable)
+                            JR.call(JR.lget(f, :menuListener), :jm_close, [])
+                        end
+                        JR.call(this, :jm_stopGameCanvasRunnableInterface, [])
+                        JR.call(JR.get(this, :gameMidletStateFactory), :jm_setCurrentGameState, [JR.get(JR.get(this, :gameStateFactory), :NO_GAME_STATE)])
+                        JR.call(this, :jm_setDemo, [])
+                    end
+                else
+                    if (p_command == JR.get(JR.get(this, :myCommandsFactory), :RESUME_COMMAND)) do
+                    JR.call(this, :jm_unPauseAppBackground, [false])
+                else
+                    if (p_command == JR.get(JR.get(this, :myCommandsFactory), :PAUSE_COMMAND)) do
                     JR.call(this, :jm_pauseAppBackground, [false])
-                end
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getInputMappingCanvas, [])])
-            else
-                if (p_command == GameInputMappingCanvas.jstatic_DEFAULT()) do
-                JR.lset(f, :tempDisplayable, p_displayable)
-                if JR.instance_of(JR.lget(f, :tempDisplayable), GameInputMappingCanvas) do
-                    JR.lset(f, :gameInputMappingCanvas, JR.lget(f, :tempDisplayable))
-                    JR.call(JR.lget(f, :gameInputMappingCanvas), :jm_setDefault, [])
-                end
-            else
-                if (p_command == InGameOptionsForm.jstatic_DISPLAY()) do
-                JR.call(this, :jm_pauseAppBackground, [false])
-                l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
-                JR.call(l_progressCanvas, :jm_addNormalPortion, [50, "In Game Options"])
-                JR.lset(f, :layerManager, JR.call(this, :jm_createGameLayerManager, []))
-                l_inGameOptionsFormFactory = InGameOptionsFormFactory.jm_getInstance()
-                JR.call(l_inGameOptionsFormFactory, :jm_init, [this, InGameFeatures.jnew(), "Options In Game", JR.call(JR.lget(f, :layerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :layerManager), :jm_getForegroundBasicColor, [])])
-                JR.lset(f, :inGameOptionsForm, JR.call(l_inGameOptionsFormFactory, :jm_get, []))
-                JR.call(JR.lget(f, :inGameOptionsForm), :jm_setItemStateListener, [l_allbinaryGameCanvasRunnableInterface])
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.lget(f, :inGameOptionsForm)])
-            else
-                if (p_command == InGameOptionsForm.jstatic_DEFAULT()) do
-                JR.lset(f, :inGameOptionsForm, JR.call(InGameOptionsFormFactory.jm_getInstance(), :jm_get, []))
-                JR.call(GameFeatureFormUtil.jm_getInstance(), :jm_setDefault, [JR.lget(f, :inGameOptionsForm)])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :DISPLAY_OPTIONS)) do
-                AllBinaryMediaManager.jm_setMuted(true)
-                JR.call(this, :jm_stopAll, [])
-                JR.lset(f, :mainFeatureFactory, MainFeatureFactory.jm_getInstance())
-                JR.put(this, :isFullScreen, JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)]))
-                JR.call(ResizableListenerHandler.jm_getInstance(), :jm_fireEvent, [true])
-                JR.call(this, :jm_setResized, [false])
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getGameOptionsForm, [])])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :CLOSE_OPTIONS)) do
-                JR.call(ResizableListenerHandler.jm_getInstance(), :jm_fireEvent, [false])
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS), p_displayable])
-                l_stringBuffer = StringMaker.jnew()
-                JR.call(l_stringBuffer, :jm_append, ["Close isFullScreen/change: "])
-                JR.call(l_stringBuffer, :jm_appendboolean, [JR.get(this, :isFullScreen)])
-                JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(JR.get(this, :fullScreenUtil), :jm_isScreenChange, [JR.get(this, :isFullScreen)])])
-                JR.call(l_stringBuffer, :jm_append, [" isResized: "])
-                JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isResized, [])])
-                PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
-                if (JR.call(this, :jm_isResized, []) || JR.call(JR.get(this, :fullScreenUtil), :jm_isScreenChange, [JR.get(this, :isFullScreen)])) do
+                else
+                    if (p_command == JR.get(JR.get(this, :myCommandsFactory), :SET_DISPLAYABLE)) do
+                    JR.call(this, :jm_pauseAppBackground, [false])
+                    JR.call(this, :jm_setDisplay, [p_displayable])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE)) do
+                    JR.call(this, :jm_pauseAppBackground, [false])
+                    JR.lset(f, :menuListener, p_displayable)
+                    JR.call(JR.lget(f, :menuListener), :jm_open, [])
+                    JR.call(this, :jm_setDisplay, [p_displayable])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :START_TRACE)) do
+                    JR.call(JR.get(this, :debugInterface), :jm_start, [])
+                    JR.lset(f, :gameCanvas, l_allbinaryGameCanvasRunnableInterface)
+                    JR.call(JR.lget(f, :gameCanvas), :jm_addCommand, [JR.get(l_gameCommandsFactory, :STOP_TRACE)])
+                    JR.call(JR.lget(f, :gameCanvas), :jm_removeCommand, [JR.get(l_gameCommandsFactory, :START_TRACE)])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :STOP_TRACE)) do
+                    JR.call(this, :jm_pauseAppBackground, [false])
+                    JR.call(JR.get(this, :debugInterface), :jm_stop, [])
+                    JR.call(this, :jm_unPauseAppBackground, [false])
+                    JR.lset(f, :gameCanvas, l_allbinaryGameCanvasRunnableInterface)
+                    JR.call(JR.lget(f, :gameCanvas), :jm_addCommand, [JR.get(l_gameCommandsFactory, :START_TRACE)])
+                    JR.call(JR.lget(f, :gameCanvas), :jm_removeCommand, [JR.get(l_gameCommandsFactory, :STOP_TRACE)])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :DEFAULT_OPTIONS)) do
+                    JR.lset(f, :tempDisplayable, p_displayable)
+                    if JR.instance_of(JR.lget(f, :tempDisplayable), GameOptionsForm) do
+                        JR.call(GameFeatureFormUtil.jm_getInstance(), :jm_setDefault, [JR.lget(f, :tempDisplayable)])
+                    end
+                else
+                    if (p_command == GameInputMappingInstructionsCanvas.jstatic_DISPLAY()) do
+                    JR.lset(f, :tempDisplayable, p_displayable)
+                    if JR.instance_of(JR.lget(f, :tempDisplayable), GameInputMappingCanvas) do
+                        JR.lset(f, :gameInputMappingCanvas, JR.lget(f, :tempDisplayable))
+                        JR.call(JR.lget(f, :gameInputMappingCanvas), :jm_update, [])
+                    end
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getInputMappingInstructionsCanvas, [])])
+                else
+                    if JR.call(HighScoreCommandsFactory.jm_getInstance(), :jm_isHighScoreCommand, [p_command]) do
+                    JR.lset(f, :tempDisplayable, p_displayable)
+                    if JR.instance_of(JR.lget(f, :tempDisplayable), HighScoresCanvas) do
+                        l_highScoresCanvas = JR.lget(f, :tempDisplayable)
+                        JR.call(l_highScoresCanvas, :jm_updateCommand, [p_command])
+                    end
+                else
+                    if (p_command == JR.get(HighScoreCommands.jm_getInstance(), :DISPLAY)) do
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_createHighScoresCanvas, [])])
+                else
+                    if (p_command == GameInputMappingInstructionsCanvas.jstatic_CLOSE()) do
+                    JR.lset(f, :menuListener, p_displayable)
+                    JR.call(JR.lget(f, :menuListener), :jm_close, [])
+                    JR.call(this, :jm_commandAction, [GameInputMappingCanvas.jstatic_DISPLAY(), NullCanvas.jstatic_NULL_CANVAS()])
+                else
+                    if (p_command == GameInputMappingCanvas.jstatic_DISPLAY()) do
+                    if J2MEUtil.jm_isHTML() do
+                        JR.call(this, :jm_pauseAppBackground, [false])
+                    end
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getInputMappingCanvas, [])])
+                else
+                    if (p_command == GameInputMappingCanvas.jstatic_DEFAULT()) do
+                    JR.lset(f, :tempDisplayable, p_displayable)
+                    if JR.instance_of(JR.lget(f, :tempDisplayable), GameInputMappingCanvas) do
+                        JR.lset(f, :gameInputMappingCanvas, JR.lget(f, :tempDisplayable))
+                        JR.call(JR.lget(f, :gameInputMappingCanvas), :jm_setDefault, [])
+                    end
+                else
+                    if (p_command == InGameOptionsForm.jstatic_DISPLAY()) do
+                    JR.call(this, :jm_pauseAppBackground, [false])
+                    l_progressCanvas = ProgressCanvasFactory.jm_getInstance()
+                    JR.call(l_progressCanvas, :jm_addNormalPortion, [50, "In Game Options"])
+                    JR.lset(f, :layerManager, JR.call(this, :jm_createGameLayerManager, []))
+                    l_inGameOptionsFormFactory = InGameOptionsFormFactory.jm_getInstance()
+                    JR.call(l_inGameOptionsFormFactory, :jm_init, [this, InGameFeatures.jnew(), "Options In Game", JR.call(JR.lget(f, :layerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :layerManager), :jm_getForegroundBasicColor, [])])
+                    JR.lset(f, :inGameOptionsForm, JR.call(l_inGameOptionsFormFactory, :jm_get, []))
+                    JR.call(JR.lget(f, :inGameOptionsForm), :jm_setItemStateListener, [l_allbinaryGameCanvasRunnableInterface])
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.lget(f, :inGameOptionsForm)])
+                else
+                    if (p_command == InGameOptionsForm.jstatic_DEFAULT()) do
+                    JR.lset(f, :inGameOptionsForm, JR.call(InGameOptionsFormFactory.jm_getInstance(), :jm_get, []))
+                    JR.call(GameFeatureFormUtil.jm_getInstance(), :jm_setDefault, [JR.lget(f, :inGameOptionsForm)])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :DISPLAY_OPTIONS)) do
+                    AllBinaryMediaManager.jm_setMuted(true)
+                    JR.call(this, :jm_stopAll, [])
+                    JR.lset(f, :mainFeatureFactory, MainFeatureFactory.jm_getInstance())
+                    JR.put(this, :isFullScreen, JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)]))
+                    JR.call(ResizableListenerHandler.jm_getInstance(), :jm_fireEvent, [true])
+                    JR.call(this, :jm_setResized, [false])
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getGameOptionsForm, [])])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :CLOSE_OPTIONS)) do
+                    JR.call(ResizableListenerHandler.jm_getInstance(), :jm_fireEvent, [false])
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS), p_displayable])
+                    l_stringBuffer = StringMaker.jnew()
+                    JR.call(l_stringBuffer, :jm_append, ["Close isFullScreen/change: "])
+                    JR.call(l_stringBuffer, :jm_appendboolean, [JR.get(this, :isFullScreen)])
+                    JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(JR.get(this, :fullScreenUtil), :jm_isScreenChange, [JR.get(this, :isFullScreen)])])
+                    JR.call(l_stringBuffer, :jm_append, [" isResized: "])
+                    JR.call(l_stringBuffer, :jm_appendboolean, [JR.call(this, :jm_isResized, [])])
+                    PreLogUtil.jm_put(JR.call(l_stringBuffer, :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
+                    if (JR.call(this, :jm_isResized, []) || JR.call(JR.get(this, :fullScreenUtil), :jm_isScreenChange, [JR.get(this, :isFullScreen)])) do
+                        __MODULE__.jm_updateFullScreen(this)
+                    end
+                    AllBinaryMediaManager.jm_setMuted(false)
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :DISPLAY_LOAD_FORM)) do
+                    JR.call(this, :jm_pauseAppBackground, [false])
+                    JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
+                    JR.call(JR.lget(f, :keyValuePersistance), :jm_clear, [])
+                    JR.call(JR.lget(f, :keyValuePersistance), :jm_loadAll, [JR.get(this, :abeClientInformation)])
+                    if (JR.call(this, :jm_getLoadGameForm, []) == CommandForm.jm_getNullCommandForm()) do
+                        JR.lset(f, :layerManager, JR.call(this, :jm_createGameLayerManager, []))
+                        JR.call(this, :jm_setLoadGameForm, [LoadGameForm.jnew(this, "Load Game", JR.call(JR.lget(f, :layerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :layerManager), :jm_getForegroundBasicColor, []))])
+                    else
+                        JR.call(JR.call(this, :jm_getLoadGameForm, []), :jm_update, [])
+                    end
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getLoadGameForm, [])])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :LOAD_FILE)) do
+                    JR.lset(f, :loadGameForm, JR.call(this, :jm_getLoadGameForm, []))
+                    JR.lset(f, :index, JR.call(JR.lget(f, :loadGameForm), :jm_getSelectedId, []))
+                    if (JR.lget(f, :index) != -1) do
+                        JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
+                        JR.call(this, :jm_setStartStateHashtable, [JR.call(JR.lget(f, :keyValuePersistance), :jm_get, [JR.lget(f, :index)])])
+                        JR.lset(f, :menuListener, JR.call(this, :jm_getLoadGameForm, []))
+                        JR.call(JR.lget(f, :menuListener), :jm_close, [])
+                        PreLogUtil.jm_put(JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
+                        JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :START_COMMAND), NullCanvas.jstatic_NULL_CANVAS()])
+                        PreLogUtil.jm_put(JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
+                    end
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :DELETE_FILE)) do
+                    JR.lset(f, :loadGameForm, JR.call(this, :jm_getLoadGameForm, []))
+                    JR.lset(f, :index, JR.call(JR.lget(f, :loadGameForm), :jm_getSelectedText, []))
+                    if (JR.lget(f, :index) != -1) do
+                        JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
+                        JR.call(JR.lget(f, :keyValuePersistance), :jm_delete, [JR.get(this, :abeClientInformation), JR.lget(f, :index)])
+                        JR.call(JR.lget(f, :keyValuePersistance), :jm_clear, [])
+                        JR.call(JR.lget(f, :keyValuePersistance), :jm_loadAllSize, [JR.get(this, :abeClientInformation), 1])
+                        JR.call(JR.call(this, :jm_getLoadGameForm, []), :jm_update, [])
+                    end
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :SAVE)) do
+                    JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
+                    JR.call(this, :jm_pauseAppBackground, [false])
+                    JR.call(JR.lget(f, :keyValuePersistance), :jm_save, [JR.get(this, :abeClientInformation), JR.call(this, :jm_getCurrentStateHashtable, [])])
+                    JR.call(this, :jm_unPauseAppBackground, [false])
+                else
+                    if (p_command == HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND()) do
+                    JR.call(JR.get(this, :logUtil), :jm_putF, ["Submitted Score", this, JR.get(this, :COMMAND_ACTION)])
+                    if JR.instance_of(p_displayable, HighScoreTextBox) do
+                        l_highScoreTextBox = p_displayable
+                        JR.put(l_highScoreTextBox, :submitted, true)
+                    end
+                    JR.call(l_allbinaryGameCanvasRunnableInterface, :jm_setHighScoreSubmitted, [true])
+                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS), p_displayable])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :DISPLAY_ABOUT)) do
+                    JR.call(JR.get(this, :aboutCommandProcessor), :jm_process, [this, JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getAboutCanvas, [])])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :OPEN_WEB_URL)) do
+                    JR.call(JR.get(this, :webCommandProcessor), :jm_process, [this, JR.get(l_gameCommandsFactory, :OPEN_WEB_URL), NullCanvas.jstatic_NULL_CANVAS()])
+                else
+                    if (p_command == JR.get(l_gameCommandsFactory, :TOGGLE_KEYBOARD)) do
+                    l_virtualKeyboardEventHandler = VirtualKeyboardEventHandler.jm_getInstance()
+                    JR.call(l_virtualKeyboardEventHandler, :jm_fireEvent, [JR.get(l_virtualKeyboardEventHandler, :SHOW_EVENT)])
+                else
+                    if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [JR.call(p_command, :jm_getLabel, []), JR.call(JR.get(l_gameCommandsFactory, :TOGGLE_FULLSCREEN), :jm_getLabel, [])]) == 0) do
+                    JR.lset(f, :mainFeatureFactory, MainFeatureFactory.jm_getInstance())
+                    l_isFullScreen = JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
+                    if l_isFullScreen do
+                        JR.call(JR.get(this, :features), :jm_removeDefault, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
+                    else
+                        JR.call(JR.get(this, :features), :jm_addDefault, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
+                    end
                     __MODULE__.jm_updateFullScreen(this)
                 end
-                AllBinaryMediaManager.jm_setMuted(false)
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :DISPLAY_LOAD_FORM)) do
-                JR.call(this, :jm_pauseAppBackground, [false])
-                JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
-                JR.call(JR.lget(f, :keyValuePersistance), :jm_clear, [])
-                JR.call(JR.lget(f, :keyValuePersistance), :jm_loadAll, [JR.get(this, :abeClientInformation)])
-                if (JR.call(this, :jm_getLoadGameForm, []) == CommandForm.jm_getNullCommandForm()) do
-                    JR.lset(f, :layerManager, JR.call(this, :jm_createGameLayerManager, []))
-                    JR.call(this, :jm_setLoadGameForm, [LoadGameForm.jnew(this, "Load Game", JR.call(JR.lget(f, :layerManager), :jm_getBackgroundBasicColor, []), JR.call(JR.lget(f, :layerManager), :jm_getForegroundBasicColor, []))])
-                else
-                    JR.call(JR.call(this, :jm_getLoadGameForm, []), :jm_update, [])
                 end
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getLoadGameForm, [])])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :LOAD_FILE)) do
-                JR.lset(f, :loadGameForm, JR.call(this, :jm_getLoadGameForm, []))
-                JR.lset(f, :index, JR.call(JR.lget(f, :loadGameForm), :jm_getSelectedId, []))
-                if (JR.lget(f, :index) != -1) do
-                    JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
-                    JR.call(this, :jm_setStartStateHashtable, [JR.call(JR.lget(f, :keyValuePersistance), :jm_get, [JR.lget(f, :index)])])
-                    JR.lset(f, :menuListener, JR.call(this, :jm_getLoadGameForm, []))
-                    JR.call(JR.lget(f, :menuListener), :jm_close, [])
-                    PreLogUtil.jm_put(JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
-                    JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :START_COMMAND), NullCanvas.jstatic_NULL_CANVAS()])
-                    PreLogUtil.jm_put(JR.call(BasicMotionGesturesHandler.jm_getInstance(), :jm_toString, []), this, JR.get(this, :COMMAND_ACTION))
                 end
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :DELETE_FILE)) do
-                JR.lset(f, :loadGameForm, JR.call(this, :jm_getLoadGameForm, []))
-                JR.lset(f, :index, JR.call(JR.lget(f, :loadGameForm), :jm_getSelectedText, []))
-                if (JR.lget(f, :index) != -1) do
-                    JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
-                    JR.call(JR.lget(f, :keyValuePersistance), :jm_delete, [JR.get(this, :abeClientInformation), JR.lget(f, :index)])
-                    JR.call(JR.lget(f, :keyValuePersistance), :jm_clear, [])
-                    JR.call(JR.lget(f, :keyValuePersistance), :jm_loadAllSize, [JR.get(this, :abeClientInformation), 1])
-                    JR.call(JR.call(this, :jm_getLoadGameForm, []), :jm_update, [])
                 end
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :SAVE)) do
-                JR.lset(f, :keyValuePersistance, GamePersistanceSingleton.jm_getInstance())
-                JR.call(this, :jm_pauseAppBackground, [false])
-                JR.call(JR.lget(f, :keyValuePersistance), :jm_save, [JR.get(this, :abeClientInformation), JR.call(this, :jm_getCurrentStateHashtable, [])])
-                JR.call(this, :jm_unPauseAppBackground, [false])
-            else
-                if (p_command == HighScoreUtil.jstatic_SUBMIT_TEXTBOX_COMMAND()) do
-                JR.call(JR.get(this, :logUtil), :jm_putF, ["Submitted Score", this, JR.get(this, :COMMAND_ACTION)])
-                if JR.instance_of(p_displayable, HighScoreTextBox) do
-                    l_highScoreTextBox = p_displayable
-                    JR.put(l_highScoreTextBox, :submitted, true)
                 end
-                JR.call(l_allbinaryGameCanvasRunnableInterface, :jm_setHighScoreSubmitted, [true])
-                JR.call(this, :jm_commandAction, [JR.get(l_gameCommandsFactory, :CLOSE_AND_SHOW_GAME_CANVAS), p_displayable])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :DISPLAY_ABOUT)) do
-                JR.call(JR.get(this, :aboutCommandProcessor), :jm_process, [this, JR.get(l_gameCommandsFactory, :SET_MENU_DISPLAYABLE), JR.call(this, :jm_getAboutCanvas, [])])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :OPEN_WEB_URL)) do
-                JR.call(JR.get(this, :webCommandProcessor), :jm_process, [this, JR.get(l_gameCommandsFactory, :OPEN_WEB_URL), NullCanvas.jstatic_NULL_CANVAS()])
-            else
-                if (p_command == JR.get(l_gameCommandsFactory, :TOGGLE_KEYBOARD)) do
-                l_virtualKeyboardEventHandler = VirtualKeyboardEventHandler.jm_getInstance()
-                JR.call(l_virtualKeyboardEventHandler, :jm_fireEvent, [JR.get(l_virtualKeyboardEventHandler, :SHOW_EVENT)])
-            else
-                if (JR.call(JR.get(this, :tsUtil), :jm_compareTo, [JR.call(p_command, :jm_getLabel, []), JR.call(JR.get(l_gameCommandsFactory, :TOGGLE_FULLSCREEN), :jm_getLabel, [])]) == 0) do
-                JR.lset(f, :mainFeatureFactory, MainFeatureFactory.jm_getInstance())
-                l_isFullScreen = JR.call(JR.get(this, :features), :jm_isFeature, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
-                if l_isFullScreen do
-                    JR.call(JR.get(this, :features), :jm_removeDefault, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
-                else
-                    JR.call(JR.get(this, :features), :jm_addDefault, [JR.get(JR.lget(f, :mainFeatureFactory), :FULL_SCREEN)])
                 end
-                __MODULE__.jm_updateFullScreen(this)
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-            end
-        catch
-            jkind, jreason ->
-                jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
-                cond do
-                    JR.exception_is(jexception, "Exception", J.Exception) ->
-                        JR.lset(f, :e, jexception)
-            JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(p_command, :jm_getLabel, [])]), :jm_toString, []), this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION), JR.lget(f, :e)])
-            if (p_command != JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND)) do
-                JR.call(this, :jm_exitProgress, [false])
-            end
-                    true -> throw({:jexception, jexception})
                 end
-        end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+                end
+            catch
+                jkind, jreason ->
+                    jexception = JR.jcatch(jkind, jreason, __STACKTRACE__)
+                    cond do
+                        JR.exception_is(jexception, "Exception", J.Exception) ->
+                            JR.lset(f, :e, jexception)
+                JR.call(JR.get(this, :logUtil), :jm_put, [JR.call(JR.call(JR.call(StringMaker.jnew(), :jm_append, [JR.get(JR.get(this, :commonStrings), :EXCEPTION_LABEL)]), :jm_append, [JR.call(p_command, :jm_getLabel, [])]), :jm_toString, []), this, JR.get(JR.get(this, :midletStrings), :COMMAND_ACTION), JR.lget(f, :e)])
+                if (p_command != JR.get(GameCommandsFactory.jm_getInstance(), :EXIT_COMMAND)) do
+                    JR.call(this, :jm_exitProgress, [false])
+                end
+                        true -> throw({:jexception, jexception})
+                    end
+            end
+        end)
     end)
   end
 
